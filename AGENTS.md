@@ -15,5 +15,6 @@
 
 ## Trabajo en el repositorio
 
+- Cuando se pida subir cambios, haz commit y push directamente a `main`, sin ramas ni pull requests, salvo que se indique lo contrario.
 - Aplica automáticamente Conventional Commits a cada mensaje de commit y escríbelo en inglés.
 - Sigue los principios KISS y YAGNI. Elige la solución más sencilla que cubra los requisitos actuales y evita añadir funcionalidades o abstracciones para necesidades hipotéticas.
