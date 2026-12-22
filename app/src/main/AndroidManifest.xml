@@ -4,6 +4,13 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Para usar la voz del sistema en Android 11 o posterior. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"

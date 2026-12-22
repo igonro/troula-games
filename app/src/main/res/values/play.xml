@@ -268,6 +268,89 @@
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
     <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
 
+    <!-- La aldea. Las listas siguen el orden de AldeaRole y NightStep. -->
+    <string name="aldea_classic">Clásica</string>
+    <string name="aldea_classic_help">Cada noche los lobos eliminan a alguien. De día, la aldea vota a quién echar.</string>
+    <string name="aldea_one_night">Una noche</string>
+    <string name="aldea_one_night_help">Una sola noche, un debate y una votación. Nadie queda eliminado antes de tiempo y puede que tu papel cambie sin que lo sepas.</string>
+    <string name="aldea_wolves">Lobos</string>
+    <string name="aldea_doctor">Médico</string>
+    <string name="aldea_hunter">Cazador</string>
+    <string name="aldea_no_voice">El móvil no va a narrar en voz alta porque el sonido está desactivado o no hay una voz en español instalada. Alguien que no juegue tendrá que leer la pantalla.</string>
+    <string-array name="aldea_roles">
+        <item>Lobo</item>
+        <item>Vidente</item>
+        <item>Médico</item>
+        <item>Cazador</item>
+        <item>Ladrón</item>
+        <item>Alborotadora</item>
+        <item>Aldeano</item>
+    </string-array>
+    <string-array name="aldea_role_help">
+        <item>Cada noche eliges una víctima con los demás lobos. De día, disimula.</item>
+        <item>Cada noche descubres si alguien es un lobo.</item>
+        <item>Cada noche proteges a alguien. No puedes repetir dos noches seguidas.</item>
+        <item>Si te eliminan, te llevas a alguien contigo.</item>
+        <item>No se usa en la partida clásica.</item>
+        <item>No se usa en la partida clásica.</item>
+        <item>Duerme por la noche y descubre a los lobos durante el día.</item>
+    </string-array>
+    <string-array name="aldea_one_night_role_help">
+        <item>Por la noche sabrás quiénes son los demás lobos. Que no os descubran.</item>
+        <item>Por la noche verás el papel de otra persona.</item>
+        <item>No se usa en la partida de una noche.</item>
+        <item>No se usa en la partida de una noche.</item>
+        <item>Por la noche cambias tu papel por el de otra persona y ves cuál te llevas. Pasas a ser de su bando.</item>
+        <item>Por la noche intercambias los papeles de otras dos personas sin verlos.</item>
+        <item>Duerme por la noche y descubre a los lobos en el debate.</item>
+    </string-array>
+    <string-array name="aldea_night_steps">
+        <item>Dejad el móvil en el centro. Se hace de noche. Cerrad todos los ojos.</item>
+        <item>Lobos, abrid los ojos. Elegid una víctima.</item>
+        <item>Vidente, abre los ojos. Elige a quién quieres investigar.</item>
+        <item>Médico, abre los ojos. Elige a quién quieres proteger.</item>
+        <item></item>
+        <item></item>
+    </string-array>
+    <string-array name="aldea_one_night_steps">
+        <item>Dejad el móvil en el centro. Se hace de noche. Cerrad todos los ojos.</item>
+        <item>Lobos, abrid los ojos y miraos entre vosotros.</item>
+        <item>Vidente, abre los ojos. Elige a alguien para ver su papel.</item>
+        <item></item>
+        <item>Ladrón, abre los ojos. Elige a quién le cambias el papel.</item>
+        <item>Alborotadora, abre los ojos. Elige a dos personas para intercambiar sus papeles.</item>
+    </string-array>
+    <string-array name="aldea_close">
+        <item></item>
+        <item>Lobos, cerrad los ojos.</item>
+        <item>Vidente, cierra los ojos.</item>
+        <item>Médico, cierra los ojos.</item>
+        <item>Ladrón, cierra los ojos.</item>
+        <item>Alborotadora, cierra los ojos.</item>
+    </string-array>
+    <string name="aldea_wolves_are">Lobos: %1$s</string>
+    <string name="aldea_lone_wolf">No hay más lobos. En el centro hay una carta de %1$s.</string>
+    <string name="aldea_not_wolf">No es un lobo</string>
+    <string name="aldea_role_of">%1$s: %2$s</string>
+    <string name="aldea_role_changed">%1$s: %2$s → %3$s</string>
+    <string name="aldea_stolen">Ahora eres: %1$s</string>
+    <string name="aldea_dawn">Se hace de día.</string>
+    <string name="aldea_wake_up">Se hace de día. Abrid los ojos. Tenéis cinco minutos para debatir.</string>
+    <string name="aldea_died">Esta noche los lobos han eliminado a %1$s.</string>
+    <string name="aldea_nobody_died">Esta noche no ha muerto nadie.</string>
+    <string name="aldea_was">Su papel era: %1$s.</string>
+    <string name="aldea_out">%1$s queda fuera. Su papel era: %2$s.</string>
+    <string name="aldea_hunter_title">¡El cazador dispara!</string>
+    <string name="aldea_hunter_help">Antes de caer, el cazador señala a quién se lleva.</string>
+    <string name="aldea_day">Debate</string>
+    <string name="aldea_debate">¿Quién se comporta de forma sospechosa? Quienes están fuera no pueden hablar.</string>
+    <string name="aldea_debate_one_night">Contad la verdad o mentid. Si echáis a un lobo, gana la aldea. Estas son las cartas en juego, contando las tres del centro:</string>
+    <string name="aldea_alive">Siguen en la aldea</string>
+    <string name="aldea_vote">¿A quién echáis?</string>
+    <string name="aldea_nobody">A nadie</string>
+    <string name="aldea_village_wins">¡Gana la aldea!</string>
+    <string name="aldea_wolves_win">¡Ganan los lobos!</string>
+
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>
