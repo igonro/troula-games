@@ -4,6 +4,21 @@
     <string name="back">Volver</string>
 
     <string name="home_title">¿A qué jugamos?</string>
+    <plurals name="home_room">
+        <item quantity="one">Sala abierta · %1$d persona</item>
+        <item quantity="many">Sala abierta · %1$d personas</item>
+        <item quantity="other">Sala abierta · %1$d personas</item>
+    </plurals>
+    <string name="home_room_open">Toca para invitar a más gente o cerrarla</string>
+    <string name="home_room_ready">Cada persona con su móvil</string>
+    <string name="home_room_others">Con más o menos gente</string>
+    <string name="home_room_one_phone">Pasando un solo móvil</string>
+    <plurals name="people_missing">
+        <item quantity="one">Falta %1$d persona</item>
+        <item quantity="many">Faltan %1$d personas</item>
+        <item quantity="other">Faltan %1$d personas</item>
+    </plurals>
+    <string name="people_too_many">Hasta %1$d personas</string>
     <string name="filter_devices">Filtrar por móviles</string>
     <string name="filter_players">Filtrar por número de jugadores</string>
     <string name="filter_all">Todos</string>
@@ -23,24 +38,33 @@
 
     <string name="game_how_to_play">Cómo se juega</string>
     <string name="close">Cerrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="play_one_phone">Jugar con un solo móvil</string>
+    <string name="play_phone_each">Jugar con un móvil por persona</string>
+    <string name="invite">Invitar a más personas</string>
 
     <string name="connect_title">Conectar móviles</string>
     <string name="connect_subtitle">Para jugar cada uno con el suyo</string>
     <string name="connect_name">Tu nombre</string>
     <string name="connect_name_needed">Escribe tu nombre para que los demás sepan quién eres.</string>
-    <string name="connect_wifi">Conectaos todos al mismo wifi. Si no hay, uno puede compartir su zona wifi. No hace falta internet. Quien no tenga la aplicación, por ejemplo con un iPhone, puede entrar desde el navegador cuando la sala esté creada.</string>
+    <string name="connect_wifi">Conectaos todos al mismo wifi o a la zona wifi de uno de los móviles. No hace falta internet. Solo uno crea la sala.</string>
     <string name="connect_create">Crear sala</string>
     <string name="connect_join">Unirse a una sala</string>
     <string name="connect_denied">Sin el permiso de dispositivos cercanos no se pueden conectar los móviles. Puedes darlo en los ajustes de Android.</string>
     <string name="lobby_title">Sala</string>
     <string name="lobby_players">En la sala</string>
     <string name="lobby_host">Anfitrión</string>
-    <string name="lobby_waiting">Aquí aparecerán los demás móviles cuando se unan.</string>
+    <string name="lobby_waiting">Aquí aparecerán los demás cuando entren.</string>
     <string name="lobby_choose_game">Elegir juego</string>
-    <string name="lobby_guest">%1$s elegirá el juego.</string>
-    <string name="lobby_address">Con la aplicación, la sala aparece sola. Si no aparece, se puede entrar con esta dirección: %1$s</string>
-    <string name="lobby_web">iPhone o sin la aplicación</string>
-    <string name="lobby_web_help">Conéctate al mismo wifi y escanea este código con la cámara, o escribe la dirección en el navegador.</string>
+    <string name="lobby_guest">Estás en la sala de %1$s. La partida empezará aquí sola cuando elija un juego.</string>
+    <string name="lobby_address">Si la sala no aparece en la aplicación, se puede entrar con esta dirección: %1$s</string>
+    <string name="lobby_continue">Seguir con %1$s</string>
+    <string name="lobby_close">Cerrar la sala</string>
+    <string name="lobby_close_title">¿Cerrar la sala?</string>
+    <string name="lobby_close_text">Los demás dejarán de estar conectados.</string>
+    <string name="lobby_invite">Invita a los demás</string>
+    <string name="lobby_app">Con la aplicación: «Conectar móviles» y «Unirse a una sala».</string>
+    <string name="lobby_web">Sin la aplicación o con un iPhone: escanea este código con la cámara, o escribe la dirección en el navegador.</string>
     <string name="lobby_qr">Código QR para entrar en la sala</string>
     <!-- Solo en el navegador. -->
     <string name="web_welcome">Escribe tu nombre y entra. No hay que instalar nada, pero deja esta página abierta mientras jugáis.</string>
@@ -65,8 +89,8 @@
     <string name="room_full">La sala está llena.</string>
     <string name="room_wait_game">Hay una partida en curso. Entrarás en la siguiente.</string>
     <string name="room_waiting">Esperando a…</string>
-    <string name="room_force">No esperar más</string>
-    <string name="room_back">Volver a la sala</string>
+    <string name="room_force">Seguir sin esperar</string>
+    <string name="room_other_game">Elegir otro juego</string>
     <string name="host_continues">%1$s decide cuándo continuar.</string>
 
     <string name="settings_title">Ajustes</string>

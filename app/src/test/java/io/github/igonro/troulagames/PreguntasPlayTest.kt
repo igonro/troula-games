@@ -9,7 +9,7 @@ class PreguntasPlayTest : PlayTest() {
         repeat(2) { tapIcon("Reducir: Jugadores") }
         repeat(4) { tapIcon("Reducir: Preguntas por persona") }
         tap("Historia")
-        tap("Jugar")
+        tap("Empezar partida")
         shows("Responde Jugador 1")
         shows("Historia")
         tap("Ver la solución")

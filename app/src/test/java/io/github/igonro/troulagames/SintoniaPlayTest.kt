@@ -13,7 +13,7 @@ class SintoniaPlayTest : PlayTest() {
         open("Sintonía")
         tapIcon("Aumentar: Equipos")
         repeat(4) { tapIcon("Reducir: Rondas") }
-        tap("Jugar")
+        tap("Empezar partida")
         repeat(2) {
             tap("Ver el objetivo")
             tap("Cambiar de escala")

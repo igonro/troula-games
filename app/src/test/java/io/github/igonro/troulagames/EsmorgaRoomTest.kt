@@ -98,6 +98,27 @@ class EsmorgaRoomTest {
     }
 
     @Test
+    fun onlyTheTeamGuessesAndRivalsWatch() {
+        val race = RaceRoom(names, 1, team = listOf(1, 3)) { "Carta" }
+        assertEquals(listOf(true, true, true, false), names.indices.map { race.view(it).has("card") })
+        assertEquals(0, race.view(1).getJSONArray("names").length())
+        race.send(1, "hit", 0)
+        repeat(2) { race.send(1, "hit", 1) }
+        race.wait(45)
+        assertEquals(listOf(0, 2, 0, 0), race.coins)
+    }
+
+    @Test
+    fun withTwoPeopleTheMajorityIsTheOther() {
+        val room = PrefieresRoom(names.take(2), 1, "Volar: ser invisible")
+        assertEquals("Ana", room.view(1).getString("rival"))
+        room.send(1, "choice", 0)
+        room.send(0, "choice", 0)
+        room.send(0, "next")
+        assertEquals(listOf(0, 3), room.coins)
+    }
+
+    @Test
     fun touchingTooEarlyLosesTheDuel() {
         val early = duel()
         early.send(3, "touch", -1)

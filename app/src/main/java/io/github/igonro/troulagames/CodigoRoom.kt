@@ -175,7 +175,7 @@ private fun TeamsScreen(play: RoomPlay, yourTeam: CodeColor, isGuide: Boolean, s
         step = TEAMS,
         actions = {
             if (play.isHost) {
-                BigButton(stringResource(R.string.play), { send("start", true) }, enabled = view.getBoolean("ready"))
+                BigButton(stringResource(R.string.start_match), { send("start", true) }, enabled = view.getBoolean("ready"))
             } else {
                 Hint(stringResource(R.string.host_continues, play.hostName))
             }

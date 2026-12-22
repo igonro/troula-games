@@ -26,8 +26,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -44,15 +42,15 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Cada una tiene su archivo, con una pregunta por línea: «pregunta|respuesta|falsa|falsa|falsa». */
-enum class QuizCategory(@param:StringRes val title: Int, @param:RawRes val file: Int, val color: Color) {
-    GEOGRAPHY(R.string.quiz_geography, R.raw.preguntas_geografia, Color(0xFF63BDFF)),
-    HISTORY(R.string.quiz_history, R.raw.preguntas_historia, Color(0xFFFFCB3D)),
-    SOCIETY(R.string.quiz_society, R.raw.preguntas_sociedad, Color(0xFFB9BFCC)),
-    SCIENCE(R.string.quiz_science, R.raw.preguntas_ciencia, Color(0xFF3FD3A5)),
-    TECHNOLOGY(R.string.quiz_technology, R.raw.preguntas_tecnologia, Color(0xFF5FD0D0)),
-    ARTS(R.string.quiz_arts, R.raw.preguntas_arte, Color(0xFFB59BFF)),
-    SHOWS(R.string.quiz_shows, R.raw.preguntas_cine, Color(0xFFFF94CB)),
-    SPORTS(R.string.quiz_sports, R.raw.preguntas_deportes, Color(0xFFFFA95C)),
+enum class QuizCategory(@param:StringRes val title: Int, @param:RawRes val file: Int) {
+    GEOGRAPHY(R.string.quiz_geography, R.raw.preguntas_geografia),
+    HISTORY(R.string.quiz_history, R.raw.preguntas_historia),
+    SOCIETY(R.string.quiz_society, R.raw.preguntas_sociedad),
+    SCIENCE(R.string.quiz_science, R.raw.preguntas_ciencia),
+    TECHNOLOGY(R.string.quiz_technology, R.raw.preguntas_tecnologia),
+    ARTS(R.string.quiz_arts, R.raw.preguntas_arte),
+    SHOWS(R.string.quiz_shows, R.raw.preguntas_cine),
+    SPORTS(R.string.quiz_sports, R.raw.preguntas_deportes),
 }
 
 data class Question(val category: QuizCategory, val text: String, val answer: String, val wrong: List<String>) : Serializable
@@ -80,9 +78,6 @@ data class QuizOptions(
 private val QuizSeconds = listOf(10, 15, 20, 30)
 private const val SPOKEN_SECONDS = 30
 
-/** Colores de las cuatro respuestas, iguales en todos los móviles. */
-val AnswerColors = TeamColors
-
 @Composable
 fun QuizSetup(options: QuizOptions, spoken: Boolean = false, onChange: (QuizOptions) -> Unit) = Panel {
     Stepper(stringResource(if (spoken) R.string.quiz_count_each else R.string.quiz_count), options.count, 1..30) { onChange(options.copy(count = it)) }
@@ -102,12 +97,12 @@ fun QuizSetup(options: QuizOptions, spoken: Boolean = false, onChange: (QuizOpti
     }
 }
 
-/** La pregunta, con el color de su categoría. */
+/** La pregunta, con su categoría. */
 @Composable
 private fun QuestionCard(category: QuizCategory, text: String, fontSize: TextUnit = 25.sp) {
-    Surface(Modifier.fillMaxWidth(), CardShape, category.color, Ink) {
+    Surface(Modifier.fillMaxWidth(), CardShape, MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(12.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
-            Text(stringResource(category.title), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(category.title), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
             Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(fontSize = fontSize, lineHeight = 1.2.em))
         }
     }
@@ -173,7 +168,7 @@ fun PreguntasGame(party: Party, onExit: () -> Unit) {
             onExit,
             step = null,
             actions = {
-                BigButton(stringResource(R.string.play), {
+                BigButton(stringResource(R.string.start_match), {
                     names = current
                     scores = List(current.size) { 0 }
                     turn = 0
@@ -289,6 +284,8 @@ class QuizRoom(
         if (phase == Phase.END) return view.put("scores", scoresToJson(names, scores))
         view.put("category", question.category.name).put("question", question.text).put("choices", JSONArray(choices)).put("yours", answers[player]?.choice ?: -1)
         if (phase == Phase.ASK) {
+            // Quien falla una carrera lo sabe ya. En el concurso no, para que nadie se aproveche.
+            if (race) answers[player]?.let { view.put("failed", choices[it.choice] != question.answer) }
             return view.put("read", readMs).put("waiting", JSONArray((names.indices - answers.keys).map(names::get)))
         }
         val winners = names.indices.filter { gains[it] > 0 }
@@ -377,9 +374,13 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
             val answer = view.optInt("answer", -1)
             val picks = view.optJSONArray("picks")
             view.getJSONArray("choices").strings().forEachIndexed { choice, text ->
-                // Al responder destaca la elegida y al final, la correcta.
-                val dimmed = if (asking) yours >= 0 && yours != choice else answer != choice
-                AnswerButton(text, choice, dimmed, enabled = asking && yours < 0 && left > 0, picks?.getJSONArray(choice)?.strings().orEmpty()) {
+                val mark = when {
+                    choice == answer -> Mark.RIGHT
+                    choice != yours -> Mark.NONE
+                    asking && !view.optBoolean("failed") -> Mark.CHOSEN
+                    else -> Mark.WRONG
+                }
+                AnswerButton(text, mark, dimmed = mark == Mark.NONE && (yours >= 0 || !asking), enabled = asking && yours < 0 && left > 0, picks?.getJSONArray(choice)?.strings().orEmpty()) {
                     val time = SystemClock.elapsedRealtime() - shownAt
                     chosen = choice
                     play.send(JSONObject().put("round", round).put("choice", choice).put("ms", time))
@@ -405,12 +406,10 @@ private fun AllAtOnce(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun AnswerButton(text: String, choice: Int, dimmed: Boolean, enabled: Boolean, names: List<String>, onClick: () -> Unit) {
-    Surface(onClick, Modifier.fillMaxWidth().alpha(if (dimmed) 0.45f else 1f), enabled, CardShape, AnswerColors[choice], Ink) {
-        Column(Modifier.heightIn(min = 52.dp).padding(12.dp, 6.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-            Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 1.2.em))
-            if (names.isNotEmpty()) Text(names.joinToString(", "), textAlign = TextAlign.Center)
-        }
+private fun AnswerButton(text: String, mark: Mark, dimmed: Boolean, enabled: Boolean, names: List<String>, onClick: () -> Unit) {
+    OptionCard(mark, enabled, onClick, Modifier.heightIn(min = 52.dp).padding(12.dp, 6.dp), dimmed) {
+        Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 1.2.em))
+        if (names.isNotEmpty()) Text(names.joinToString(", "), textAlign = TextAlign.Center)
     }
 }
 

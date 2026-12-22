@@ -14,7 +14,7 @@ class AldeaPlayTest : PlayTest() {
     @Test
     fun playsANightAndVotes() {
         open("La aldea")
-        tap("Jugar")
+        tap("Empezar partida")
         repeat(5) {
             tap("Soy Jugador ${it + 1}")
             tap("Ocultar")

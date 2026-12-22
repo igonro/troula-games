@@ -122,7 +122,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
         team = current?.takeIf { it.phase == TeamTurns.Phase.SUMMARY && it.scores.size > 1 }?.team,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) }, enabled = seconds in TurnSeconds)
+                null -> BigButton(stringResource(R.string.start_match), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) }, enabled = seconds in TurnSeconds)
                 TeamTurns.Phase.SUMMARY -> BigButton(
                     stringResource(if (current.isLastTurn) R.string.see_result else R.string.next_turn),
                     { state = current.endTurn() },
@@ -142,8 +142,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                     ThemesChoice(party.decks, themes) { themes = it }
                 }
                 Panel {
-                    Stepper(stringResource(R.string.teams), teams, 1..TeamCounts.last) { teams = it }
-                    if (teams == 1) Text(stringResource(R.string.cooperative), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TeamsStepper(teams, 1..TeamCounts.last) { teams = it }
                     Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
                     SecondsChoice(seconds) { seconds = it }
                     if (accelerometer != null) Toggle(stringResource(R.string.frente_tilt), tilt) { tilt = it }
@@ -202,7 +201,10 @@ fun FrenteMini(mini: MiniPlay) {
         Game.FRENTE,
         mini,
         step = state.phase,
-        actions = { BigButton(stringResource(R.string.next), { mini.finish { if (it == mini.active) state.turnPoints else 0 } }) },
+        actions = { BigButton(stringResource(R.string.next), {
+            // Todos contra todos, los demás ganan la mitad por dar buenas pistas.
+            mini.finish { if (it == mini.active) state.turnPoints else if (mini.teams) 0 else state.turnPoints / 2 }
+        }) },
     ) {
         Headline(pluralStringResource(R.plurals.points, state.turnPoints, state.turnPoints))
         Hint(stringResource(R.string.summary_hint))

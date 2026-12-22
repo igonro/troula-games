@@ -47,7 +47,7 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
         step = current?.let { listOf(it.phase, it.step, it.player) },
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = deal() })
+                null -> BigButton(stringResource(R.string.start_match), { state = deal() })
                 Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {

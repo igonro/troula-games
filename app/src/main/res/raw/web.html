@@ -22,11 +22,11 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.45 system-ui, sans-serif; }
 #app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 header {
-  background: var(--game, var(--background)); color: var(--ink); display: flex; align-items: center;
+  background: var(--background); display: flex; align-items: center;
   padding: calc(8px + env(safe-area-inset-top)) 12px 8px 20px; min-height: 56px;
 }
-header.plain { color: var(--text); }
 header h1 { flex: 1; margin: 0; }
+.badge { width: 32px; height: 32px; margin-right: 12px; border-radius: 50%; background: var(--game); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 h1, h2, .big { font-family: Lilita, sans-serif; font-weight: normal; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: 22px; }
 h2 { font-size: 21px; }
@@ -106,9 +106,15 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 button.duel { flex: 1; min-height: 60vh; border: 0; background: #E8857F; color: var(--ink); font: 38px Lilita, sans-serif; touch-action: none; }
 button.duel.go { background: #3FD3A5; }
-button.reply { border: 0; min-height: 52px; padding: 6px 12px; color: var(--ink); font-size: 18px; margin-top: -6px; }
-button.reply:disabled { opacity: 1; }
-button.reply.dim { opacity: .45; }
+/* Solo tienen color la opción elegida y, al resolver, la correcta y la fallada. */
+.option { position: relative; border: 0; border-radius: 20px; padding: 14px 44px; text-align: center; background: var(--strong-panel); color: var(--text); }
+.option:disabled { opacity: 1; }
+.option.dim { opacity: .6; }
+.option.chosen { background: var(--primary); color: var(--on-primary); }
+.option.right { background: #3FD3A5; color: var(--ink); }
+.option.wrong { background: #E8857F; color: var(--ink); }
+.option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
+.option.reply { min-height: 52px; padding-top: 6px; padding-bottom: 6px; font-size: 18px; margin-top: -6px; }
 .word { font: 21px/1.3 Lilita, sans-serif; text-align: center; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
 .dialog footer { margin-top: 0; }
@@ -174,6 +180,9 @@ const hint = text => h('p', { class: 'hint' }, text)
 const big = text => h('h2', { class: 'big' }, text)
 const title = text => h('h2', null, text)
 const panel = (...children) => h('div', { class: 'panel' }, children)
+/** Opción para elegir. Con mark «right» o «wrong» lleva también un icono, para no depender del color. */
+const option = (mark, props, ...children) => h(props.onclick ? 'button' : 'div', { ...props, class: `option ${mark} ${props.class || ''}` },
+  mark === 'right' ? icon('CHECK', 28, t.mark_right) : mark === 'wrong' && icon('CLOSE', 28, t.mark_wrong), children)
 const card = text => h('div', { class: 'card' }, big(text))
 const button = (text, onclick, props) => h('button', { onclick, ...props }, text)
 const mainButton = (text, onclick, disabled) => button(text, onclick, { class: 'main', disabled })
@@ -182,7 +191,7 @@ const field = (label, value, maxlength, oninput, props) => h('label', null, labe
   type: 'text', value, maxlength, autocomplete: 'off', enterkeyhint: 'done',
   oninput: e => { oninput(e.target.value); render() }, ...props,
 }))
-const icon = (name, size) => h('svg', { viewBox: `0 0 ${icons[name].size} ${icons[name].size}`, width: size, height: size, fill: 'currentColor', 'aria-hidden': 'true' }, h('path', { d: icons[name].path }))
+const icon = (name, size, label) => h('svg', { viewBox: `0 0 ${icons[name].size} ${icons[name].size}`, width: size, height: size, fill: 'currentColor', role: 'img', 'aria-label': label, 'aria-hidden': label ? null : 'true' }, h('path', { d: icons[name].path }))
 const bar = (value, max) => h('div', { class: 'bar' }, h('div', { style: `width:${100 * value / max}%` }))
 
 // ——— Conexión con el anfitrión ———
@@ -476,7 +485,8 @@ const standings = (game, order, gains) => panel((order || game.sides.map((_, i) 
     h('span', { class: 'count' }, icon('STAR', 20), side.stars), h('span', { class: 'count' }, icon('COIN', 18), side.coins))
 }))
 
-const rivals = (game, onSelect) => h('div', { class: 'two' }, game.sides.map((_, i) => i).filter(i => i !== game.turn % game.sides.length)
+const otherSides = game => game.sides.map((_, i) => i).filter(i => i !== game.turn % game.sides.length)
+const rivals = (game, onSelect) => h('div', { class: 'two' }, otherSides(game)
   .map(i => button(sideName(game, i), () => onSelect(i))))
 
 /** Primero giran los dados y después avanza la ficha casilla a casilla. */
@@ -500,7 +510,8 @@ function turnActions(game) {
   const key = 'using' + game.turn + item
   if (!item || !read(key)) {
     return [
-      item && button(f(t.item_use, party.items[item].title), () => item === 'DOUBLE' ? send({ double: true }) : write(key, true)),
+      item && button(f(t.item_use, party.items[item].title), () => item === 'DOUBLE' ? send({ double: true })
+        : item === 'ROB' && otherSides(game).length === 1 ? send({ rob: otherSides(game)[0] }) : write(key, true)),
       mainButton(t.esmorga_roll, () => send({ roll: true })),
     ]
   }
@@ -512,12 +523,19 @@ function turnActions(game) {
   ]
 }
 
+/** Si solo hay un rival, no hay que elegir. */
+function duelActions(game) {
+  const others = otherSides(game)
+  return others.length === 1 ? mainButton(f(t.esmorga_duel_start, sideName(game, others[0])), () => send({ rival: others[0] }))
+    : [hint(t.esmorga_duel_choose), rivals(game, rival => send({ rival }))]
+}
+
 function landing(game, view) {
   const side = game.sides[game.turn % game.sides.length]
   const { tile } = game
   const isGame = tile === 'GAME'
   const texts = isGame ? null : party.tiles[tile]
-  const help = isGame ? party.minis[game.game] : {
+  const help = isGame ? party.minis[game.game][+teamNames(game)] : {
     COINS: () => f(texts.help, view.tileCoins), LOSE: () => f(texts.help, view.tileCoins), DUEL: () => f(texts.help, limits.duelCoins),
     SURPRISE: () => f(party.surprises[game.surprise], game.rival >= 0 ? sideName(game, game.rival) : ''),
     GIFT: () => `${party.items[side.item].title}. ${party.items[side.item].help}`, QUIZ: () => texts.help,
@@ -529,17 +547,19 @@ function landing(game, view) {
       panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
     ],
     actions: isGame ? h('div', { class: 'pair' }, view.canChange && button(t.esmorga_other_game, () => send({ other: true })), mainButton(t.play, () => send({ play: true })))
-      : tile === 'QUIZ' ? mainButton(t.esmorga_quiz_show, () => send({ play: true })) : tile === 'DUEL' ? rivals(game, rival => send({ rival })) : mainButton(t.next, () => send({ next: true })),
+      : tile === 'QUIZ' ? mainButton(t.esmorga_quiz_show, () => send({ play: true })) : tile === 'DUEL' ? duelActions(game) : mainButton(t.next, () => send({ next: true })),
   }
 }
 
 /** Una persona explica o hace mímica y marca quién acierta. */
-function race(view, content, text) {
+function race(view, content, text, watch) {
+  // Por equipos, los rivales ven la carta para vigilar.
+  if (!view.plays && view.card) return { step: view.card, content: [seconds(view.left), hint(f(watch, view.name)), content] }
   if (!view.plays) return { content: [seconds(view.left), big(f(text, view.name)), view.last && hint(f(t.dibuja_guessed, view.last))] }
   return {
     content: [seconds(view.left), content],
     actions: [
-      hint(t.mini_who_guessed),
+      !view.names.length ? mainButton(t.mini_team_hit, () => send({ hit: view.active })) : hint(t.mini_who_guessed),
       h('div', { class: 'two' }, view.names.map((name, hit) => hit !== view.active && mainButton(name, () => send({ hit })))),
       h('div', { class: 'pair' }, button(f(t.mini_undo_hit, view.hits), () => send({ undo: true }), { class: 'text', disabled: !view.hits }),
         button(t.pass, () => send({ pass: true }), { class: 'text' })),
@@ -577,8 +597,8 @@ function duel(view) {
   }
 }
 
-const question = (view, size = 25) => h('div', { class: 'card center', style: `padding:12px;background:${party.quiz[view.category].color}` },
-  h('strong', null, party.quiz[view.category].title), h('h2', { style: `font-size:${size}px;margin-top:4px` }, view.question))
+const question = (view, size = 25) => h('div', { class: 'panel center', style: 'padding:12px;gap:4px' },
+  h('p', { class: 'soft', style: 'font-size:15px' }, party.quiz[view.category]), h('h2', { style: `font-size:${size}px` }, view.question))
 
 /** Responde en voz alta quien ha caído en la casilla. Los rivales ven la solución y dicen si ha acertado. */
 const starQuiz = view => ({
@@ -606,8 +626,8 @@ function quiz(view, isRace) {
     return { step: round, content: [top, question(view, 20), hint(t.quiz_read)] }
   }
   const chosen = view.yours >= 0 ? view.yours : read('chosen' + round, -1)
-  const answers = enabled => choices.map((text, i) => h('button', {
-    class: (asking ? chosen >= 0 && chosen !== i : view.answer !== i) ? 'reply dim' : 'reply', style: `background:${party.replies[i]}`, disabled: !enabled,
+  const answers = enabled => choices.map((text, i) => option(i === view.answer ? 'right' : i !== chosen ? '' : asking && !view.failed ? 'chosen' : 'wrong', {
+    class: i !== view.answer && i !== chosen && (chosen >= 0 || !asking) ? 'reply dim' : 'reply', disabled: !enabled,
     onclick: () => {
       send({ round, choice: i, ms: Date.now() - read('shown' + round) })
       write('chosen' + round, i)
@@ -692,11 +712,11 @@ const screens = {
   PALABRAS(view) {
     const [word, details] = (view.card || '').split(':')
     return race(view, h('div', { class: 'card' }, big(word), h('hr'), h('div', { class: 'two' },
-      (details || '').split(',').map(it => h('div', { class: 'word' }, it.trim().replace(/^./, c => c.toUpperCase()))))), t.mini_explains)
+      (details || '').split(',').map(it => h('div', { class: 'word' }, it.trim().replace(/^./, c => c.toUpperCase()))))), t.mini_explains, t.mini_watch_words)
   },
 
   RONDAS(view) {
-    return race(view, [card(view.card), hint(t.mini_mime)], t.mini_mimes)
+    return race(view, [card(view.card), view.plays && hint(t.mini_mime)], t.mini_mimes, t.mini_watch_mime)
   },
 
   BOMBA(view) {
@@ -717,12 +737,12 @@ const screens = {
   PREFIERES(view) {
     const shown = view.phase === 'RESULT'
     if (view.done) return { content: waiting(view.waiting) }
-    const option = (text, i) => h('button', { style: `background:${party.options[i]};color:var(--ink);border:0;opacity:1;padding:20px`, disabled: shown, onclick: () => send({ choice: i }) },
+    const dilemma = (text, i) => option(shown && view.bet === i ? view.right ? 'right' : 'wrong' : '', { disabled: shown, onclick: () => send({ choice: i }) },
       big(text), shown && view.bet === i && h('p', null, f(t.mini_prefieres_says, view.name)), shown && h('p', null, view.voters[i].join(', ') || '—'))
     return {
       content: [
-        shown ? big(view.right ? t.mini_prefieres_right : t.mini_prefieres_wrong) : hint(view.predicts ? f(t.mini_prefieres_bet, view.name) : t.mini_prefieres_secret),
-        option(view.options[0], 0), hint(t.prefieres_or), option(view.options[1], 1),
+        shown ? big(view.right ? t.mini_prefieres_right : t.mini_prefieres_wrong) : hint(view.predicts ? f(t.mini_prefieres_bet, view.name, view.rival || t.mini_prefieres_majority) : t.mini_prefieres_secret),
+        dilemma(view.options[0], 0), hint(t.prefieres_or), dilemma(view.options[1], 1),
       ],
       actions: shown && hostContinues(),
     }
@@ -791,9 +811,9 @@ const screens = {
     // Primero las mentiras, para terminar con la verdad.
     const options = [...view.options.filter(it => it.authors.length), ...view.options.filter(it => !it.authors.length)]
     return {
-      content: [top, options.map(it => panel(
+      content: [top, options.map(it => option(!it.authors.length ? 'right' : it.yours ? 'wrong' : '', {},
         title(it.text),
-        it.authors.length ? h('p', { class: 'soft' }, f(t.respuestas_lie, it.authors.join(', '))) : h('p', { class: 'accent' }, t.respuestas_truth),
+        h('p', null, it.authors.length ? f(t.respuestas_lie, it.authors.join(', ')) : t.respuestas_truth),
         it.voters.length > 0 && h('p', null, f(t.respuestas_voters, it.voters.join(', '))),
       )), scores(view)],
       actions: hostContinues(),
@@ -1206,7 +1226,7 @@ function render() {
   const view = game && room.view || {}
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
   patch(document.getElementById('app'), [
-    h('header', { class: game ? '' : 'plain' }, h('h1', null, game ? game.title : 'Troula Games'),
+    h('header', null, game && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),

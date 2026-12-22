@@ -10,7 +10,7 @@ class CodigoPlayTest : PlayTest() {
     @Test
     fun givesAClueAndPassesTheTurn() {
         open("Código secreto")
-        tap("Jugar")
+        tap("Empezar partida")
         tap("Soy la guía")
         tapIcon("Aumentar: Número de la pista")
         rule.activityRule.scenario.recreate()
@@ -28,6 +28,6 @@ class CodigoPlayTest : PlayTest() {
         rule.onNodeWithText("Código de la partida").performTextInput("1234")
         rule.onNode(hasText("Empieza el equipo", substring = true)).assertExists()
         tap("Cerrar la clave")
-        shows("Jugar")
+        shows("Empezar partida")
     }
 }

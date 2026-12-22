@@ -12,7 +12,7 @@ class BombaPlayTest : PlayTest() {
         tap("Corta")
         repeat(2) { tapIcon("Reducir: Vidas") }
         repeat(2) { tapIcon("Reducir: Jugadores") }
-        tap("Jugar")
+        tap("Empezar partida")
         tap("Encender la mecha")
         tap("A")
         rule.onNodeWithText("A").assertIsNotEnabled()

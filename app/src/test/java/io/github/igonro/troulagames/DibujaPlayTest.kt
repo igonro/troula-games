@@ -11,7 +11,7 @@ class DibujaPlayTest : PlayTest() {
     @Test
     fun drawsAndGuesses() {
         open("Dibuja y adivina")
-        tap("Jugar")
+        tap("Empezar partida")
         tap("Empezar turno")
         tap("Ocultar y dibujar")
         rule.onNodeWithText("Deshacer").assertIsNotEnabled()

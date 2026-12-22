@@ -38,8 +38,16 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
+/** Ficha de un juego. [people] son las personas que hay en la sala, si este móvil tiene una abierta. */
 @Composable
-fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: () -> Unit) {
+fun GameScreen(
+    game: Game,
+    people: Int?,
+    onBack: () -> Unit,
+    onPlay: () -> Unit,
+    onConnect: () -> Unit,
+    onRoomPlay: () -> Unit,
+) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             CompositionLocalProvider(LocalContentColor provides Ink) { Hero(game, onBack) }
@@ -66,14 +74,32 @@ fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: ()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             Arrangement.spacedBy(8.dp),
         ) {
-            val connect = stringResource(R.string.connect_title)
-            when {
-                !game.playsOnOnePhone -> BigButton(connect, onConnect)
-                game.playsInRoom -> SecondaryButton(connect, onConnect)
+            if (people != null && game.playsInRoom) {
+                RoomActions(game, people, onPlay, onConnect, onRoomPlay)
+                return@Column
             }
-            if (game.playsOnOnePhone) BigButton(stringResource(R.string.play), onPlay)
+            when (game.devices) {
+                Devices.ONE -> BigButton(stringResource(R.string.play), onPlay)
+                Devices.SEVERAL -> BigButton(stringResource(R.string.connect_title), onConnect)
+                Devices.ONE_OR_MORE -> {
+                    SecondaryButton(stringResource(R.string.play_phone_each), onConnect)
+                    BigButton(stringResource(R.string.play_one_phone), onPlay)
+                }
+            }
         }
     }
+}
+
+/** Con la sala abierta se empieza para todos, o se explica por qué no se puede. */
+@Composable
+private fun RoomActions(game: Game, people: Int, onPlay: () -> Unit, onInvite: () -> Unit, onRoomPlay: () -> Unit) {
+    if (people in game.minPlayers..game.maxPlayers) {
+        BigButton(stringResource(R.string.play), onRoomPlay)
+        return
+    }
+    Hint(peopleNeeded(game, people))
+    if (game.playsOnOnePhone) SecondaryButton(stringResource(R.string.play_one_phone), onPlay)
+    if (people < game.minPlayers) BigButton(stringResource(R.string.invite), onInvite)
 }
 
 @Composable

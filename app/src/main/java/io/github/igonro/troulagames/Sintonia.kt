@@ -110,7 +110,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
         },
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = Sintonia(rounds, List(teams) { 0 }) })
+                null -> BigButton(stringResource(R.string.start_match), { state = Sintonia(rounds, List(teams) { 0 }) })
                 Sintonia.Phase.READY -> BigButton(stringResource(R.string.sintonia_see_target), { state = newClue(current) })
                 Sintonia.Phase.CLUE -> {
                     SecondaryButton(stringResource(R.string.sintonia_change), { state = newClue(current) })
@@ -139,8 +139,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
     ) {
         when (current?.phase) {
             null -> Panel {
-                Stepper(stringResource(R.string.teams), teams, 1..TeamCounts.last) { teams = it }
-                if (teams == 1) Text(stringResource(R.string.cooperative), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                TeamsStepper(teams, 1..TeamCounts.last) { teams = it }
                 Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
             }
             Sintonia.Phase.READY -> {

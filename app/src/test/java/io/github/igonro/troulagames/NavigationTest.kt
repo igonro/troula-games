@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -39,6 +40,7 @@ class NavigationTest {
     val rule = createAndroidComposeRule<MainActivity>()
 
     private fun tap(text: String) = rule.onNodeWithText(text).performClick()
+    private fun scrollTo(text: String) = rule.onNodeWithText(text).performScrollTo()
     private fun back() = rule.onNodeWithContentDescription("Volver").performClick()
     private fun shows(text: String) = rule.onNodeWithText(text).assertIsDisplayed()
 
@@ -69,10 +71,15 @@ class NavigationTest {
         tap("Conectar móviles")
         rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
         tap("Crear sala")
-        shows("En la sala")
         shows("Uxía")
+        // Al volver, la sala sigue abierta y el inicio lo dice.
         back()
-        tap("Salir")
+        shows("¿A qué jugamos?")
+        shows("Sala abierta · 1 persona")
+        tap("Sala abierta · 1 persona")
+        scrollTo("Cerrar la sala").performClick()
+        rule.onAllNodesWithText("Cerrar la sala").onLast().performClick()
+        tap("Conectar móviles")
         tap("Unirse a una sala")
         shows("Buscando salas…")
     }
@@ -100,10 +107,10 @@ class NavigationTest {
     private fun host(game: String, vararg names: String, play: (List<GuestRoom>) -> Unit) {
         rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(game))
         tap(game)
-        tap("Conectar móviles")
+        rule.onNode(hasText("Conectar móviles") or hasText("Jugar con un móvil por persona")).performClick()
         rule.onNodeWithText("Tu nombre").performTextInput("Ana")
         tap("Crear sala")
-        until { rule.onAllNodesWithText("En la sala").fetchSemanticsNodes().isNotEmpty() }
+        until { rule.onAllNodesWithText("Seguir con $game").fetchSemanticsNodes().isNotEmpty() }
         val guests = mutableListOf<GuestRoom>()
         try {
             // De uno en uno, para que el orden sea siempre el mismo.
@@ -112,7 +119,9 @@ class NavigationTest {
                 until { guests.last().state != null }
             }
             // El juego ya está elegido.
-            rule.onNodeWithText("Jugar").performScrollTo().performClick()
+            tap("Seguir con $game")
+            tap("Jugar")
+            if (Game.entries.first { rule.activity.getString(it.title) == game } in GamesWithSetup) tap("Empezar partida")
             until { guests.all { it.state?.view != null } }
             play(guests)
         } finally {
@@ -171,7 +180,7 @@ class NavigationTest {
         until { guests[1].state?.view?.getBoolean("isGuide") == true }
         tapWhenShown("Ir al equipo azul")
         tapWhenShown("Quiero ser la guía")
-        tapButton("Jugar")
+        tapButton("Empezar partida")
         until { guests[0].phase() == "PASS" }
         // Si empieza el otro equipo, el anfitrión puede pasar su turno.
         if (guests[0].state?.view?.getString("team") == "RED") tapButton("Pasar el turno del equipo rojo")
@@ -188,7 +197,7 @@ class NavigationTest {
         val guest = guests.single()
         fun phase() = guest.state?.view?.getJSONObject("state")?.getString("phase")
         // Empieza cualquiera. Si le toca a Leo, el anfitrión puede jugar por él.
-        if (guest.state?.view?.getBoolean("acts") == true) tapButton("Jugar por Leo")
+        if (guest.state?.view?.getBoolean("acts") == true) tapButton("¿Leo no puede jugar? Hazlo en su lugar")
         tapButton("Tirar el dado")
         until { phase() == "MOVE" }
         until { phase() == "LAND" }

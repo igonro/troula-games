@@ -1,5 +1,8 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -7,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.github.igonro.troulagames.Esmorga.Phase
 import org.json.JSONArray
@@ -104,7 +108,7 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
         } else {
             {
                 Hint(stringResource(if (hostOnly) R.string.host_continues else R.string.esmorga_waiting, if (hostOnly) play.hostName else name))
-                if (play.isHost && !hostOnly) SecondaryButton(stringResource(R.string.esmorga_stand_in, name), { standsIn = true })
+                if (play.isHost && !hostOnly) TextButton({ standsIn = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.esmorga_stand_in, name)) }
             }
         },
     )

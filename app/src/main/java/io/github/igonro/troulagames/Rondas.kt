@@ -106,7 +106,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                         enabled = words.size >= MIN_OWN_WORDS,
                     )
                 } else {
-                    BigButton(stringResource(R.string.play), {
+                    BigButton(stringResource(R.string.start_match), {
                         if (ownWords) writing = true else start(party.decks.draw("temas", party.decks.themed(themes), cards).map(::cardTitle))
                     }, enabled = seconds in TurnSeconds)
                 }
@@ -142,7 +142,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                     }
                 }
                 Panel {
-                    Stepper(stringResource(R.string.teams), teams, TeamCounts) { teams = it }
+                    TeamsStepper(teams) { teams = it }
                     SecondsChoice(seconds) { seconds = it }
                     Toggle(stringResource(R.string.rondas_extra), extraRound) { extraRound = it }
                 }

@@ -41,6 +41,8 @@ const val GROUP_COINS = 3
 const val IMPOSTOR_COINS = 5
 private const val DRAW_COINS = 2
 const val GUESSER_COINS = 3
+private const val QUIZ_COINS = 2
+const val BOARD_QUESTIONS = 3
 private val ReadyMs = 2_000L..6_000L
 
 /** Minijuego del Modo Esmorga en un solo móvil. */
@@ -57,20 +59,27 @@ class MiniPlay(
     fun finish(coins: (player: Int) -> Int) = onResult(names.indices.map(coins))
 }
 
-/** Versión corta de un juego. [help] explica qué hay que hacer y cuánto se gana. */
-class Mini(@param:StringRes val help: Int, val minPlayers: Int = 2)
+/**
+ * Versión corta de un juego. [help] explica qué hay que hacer y cuánto se gana, y [teamHelp], lo mismo si se juega por
+ * equipos. Los que consisten en ayudar a otra persona necesitan tres, porque siendo dos solo se ayudaría al rival. Con
+ * [byTeams] a falso no salen por equipos, porque habría que ayudar al contrario o ir contra el compañero.
+ */
+class Mini(@param:StringRes private val help: Int, val minPlayers: Int = 2, @param:StringRes private val teamHelp: Int = help, val byTeams: Boolean = true) {
+    fun help(teams: Boolean) = if (teams) teamHelp else help
+}
 
 /** Los juegos que se pueden meter en el tablero cuando hay un solo móvil. */
 val OnePhoneMinis = mapOf(
-    Game.PALABRAS to Mini(R.string.mini_palabras),
-    Game.IMPOSTOR to Mini(R.string.mini_impostor, 3),
-    Game.RONDAS to Mini(R.string.mini_rondas),
-    Game.FRENTE to Mini(R.string.mini_frente),
-    Game.SINTONIA to Mini(R.string.mini_sintonia),
+    Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras),
+    Game.IMPOSTOR to Mini(R.string.mini_impostor, 3, byTeams = false),
+    Game.RONDAS to Mini(R.string.mini_rondas, 3, R.string.mini_team_rondas),
+    Game.FRENTE to Mini(R.string.mini_frente, 3, R.string.mini_team_frente),
+    Game.SINTONIA to Mini(R.string.mini_sintonia, 3, R.string.mini_team_sintonia),
     Game.BOMBA to Mini(R.string.mini_bomba),
-    Game.ARTISTA to Mini(R.string.mini_artista, 4),
-    Game.PISTA to Mini(R.string.mini_pista, 3),
-    Game.DIBUJA to Mini(R.string.mini_dibuja),
+    Game.ARTISTA to Mini(R.string.mini_artista, 4, byTeams = false),
+    Game.PREGUNTAS to Mini(R.string.mini_spoken_preguntas),
+    Game.PISTA to Mini(R.string.mini_pista, 3, byTeams = false),
+    Game.DIBUJA to Mini(R.string.mini_dibuja, 3, R.string.mini_team_dibuja),
     Game.PREFIERES to Mini(R.string.mini_prefieres),
 )
 
@@ -83,6 +92,7 @@ fun MiniGame(game: Game, mini: MiniPlay) {
         Game.SINTONIA -> SintoniaMini(mini)
         Game.BOMBA -> BombaMini(mini)
         Game.PREFIERES -> PrefieresMini(mini)
+        Game.PREGUNTAS -> QuizMini(mini)
         Game.IMPOSTOR -> ImpostorGame(
             mini.party,
             mini.onExit,
@@ -124,7 +134,7 @@ fun MiniScreen(
     content: @Composable ColumnScope.() -> Unit,
 ) = PlayScreen(game, playing = true, mini.onExit, step, actions = actions, content = content)
 
-/** Una persona explica, imita o dibuja, y cobra a medias con quien lo adivine. */
+/** Una persona explica, imita o dibuja, y cobra igual que quien lo adivine. Por equipos solo adivina el suyo. */
 @Composable
 private fun RaceMini(game: Game, mini: MiniPlay) {
     val decks = mini.party.decks
@@ -159,11 +169,16 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
                 BigButton(stringResource(R.string.dibuja_hide), { hidden = true })
                 return@MiniScreen
             }
-            Hint(stringResource(R.string.mini_who_guessed))
-            Names(mini.names, mini.active) {
+            fun hit(player: Int) {
                 effects.hit()
-                hits = hits + it
+                hits = hits + player
                 next()
+            }
+            if (mini.teams) {
+                BigButton(stringResource(R.string.mini_team_hit), { hit(mini.active) })
+            } else {
+                Hint(stringResource(R.string.mini_who_guessed))
+                Names(mini.names, mini.active, ::hit)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton({ hits = hits.dropLast(1) }, Modifier.weight(1f), enabled = hits.isNotEmpty()) {
@@ -209,7 +224,7 @@ fun Names(names: List<String>, except: Int, onClick: (Int) -> Unit) {
     }
 }
 
-/** Quien ha caído predice qué elegirá la mayoría. */
+/** Quien ha caído predice en secreto qué elegirá la mayoría o, si solo son dos, la otra persona. */
 @Composable
 private fun PrefieresMini(mini: MiniPlay) {
     val decks = mini.party.decks
@@ -218,27 +233,65 @@ private fun PrefieresMini(mini: MiniPlay) {
 
     var card by rememberSaveable { mutableStateOf(draw()) }
     var bet by rememberSaveable { mutableIntStateOf(-1) }
+    // La apuesta no se ve hasta que se ha votado. Si no, los demás podrían llevarle la contraria.
+    var shown by rememberSaveable { mutableStateOf(false) }
+    val name = mini.names[mini.active]
+    val rival = mini.names.filterIndexed { player, _ -> player != mini.active }.singleOrNull()
     MiniScreen(
         Game.PREFIERES,
         mini,
-        step = bet,
+        step = listOf(bet, shown),
         actions = {
-            if (bet < 0) {
-                SecondaryButton(stringResource(R.string.prefieres_next), { card = draw() })
-            } else {
-                SecondaryButton(stringResource(R.string.mini_prefieres_wrong), { mini.finish { if (it == mini.active) 0 else 1 } })
-                BigButton(stringResource(R.string.mini_prefieres_right), { mini.finish { if (it == mini.active) GUESSER_COINS else 0 } })
+            when {
+                bet < 0 -> SecondaryButton(stringResource(R.string.prefieres_next), { card = draw() })
+                !shown -> BigButton(stringResource(R.string.mini_prefieres_show, name), { shown = true })
+                else -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SecondaryButton(
+                        stringResource(R.string.mini_prefieres_wrong),
+                        { mini.finish { if (it == mini.active) 0 else 1 } },
+                        Modifier.weight(1f),
+                    )
+                    BigButton(
+                        stringResource(R.string.mini_prefieres_right),
+                        { mini.finish { if (it == mini.active) GUESSER_COINS else 0 } },
+                        Modifier.weight(1f),
+                    )
+                }
             }
         },
     ) {
-        val name = mini.names[mini.active]
-        Hint(if (bet < 0) stringResource(R.string.mini_prefieres_bet, name) else stringResource(R.string.mini_prefieres_vote))
+        when {
+            bet < 0 -> {
+                Hint(prefieresBet(name, rival))
+                Hint(stringResource(R.string.mini_prefieres_hide))
+            }
+            shown -> Unit
+            rival != null -> Hint(stringResource(R.string.mini_prefieres_answer, rival))
+            else -> Hint(stringResource(R.string.mini_prefieres_vote))
+        }
         listOf(cardTitle(card), card.substringAfter(':').trim()).forEachIndexed { option, text ->
             if (option == 1) Hint(stringResource(R.string.prefieres_or))
-            PrefieresOption(option, text, enabled = bet < 0, onClick = { bet = option }) {
-                if (bet == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
+            PrefieresOption(text, if (bet == option && shown) Mark.CHOSEN else Mark.NONE, enabled = bet < 0, onClick = { bet = option }) {
+                if (shown && bet == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
             }
         }
+    }
+}
+
+/** Lo que tiene que adivinar [name]. Hay [rival] si solo juegan dos personas. */
+@Composable
+fun prefieresBet(name: String, rival: String?) =
+    stringResource(R.string.mini_prefieres_bet, name, rival ?: stringResource(R.string.mini_prefieres_majority))
+
+/** Tres preguntas seguidas para quien ha caído. */
+@Composable
+private fun QuizMini(mini: MiniPlay) {
+    var asked by rememberSaveable { mutableIntStateOf(0) }
+    var hits by rememberSaveable { mutableIntStateOf(0) }
+    val question = rememberSaveable(asked) { drawQuestion(mini.party.decks) }
+    SpokenQuestion(mini.party, mini.names[mini.active], question, mini.onExit) { hit ->
+        if (hit) hits++
+        if (asked + 1 < BOARD_QUESTIONS) asked++ else mini.finish { if (it == mini.active) hits * QUIZ_COINS else 0 }
     }
 }
 
@@ -286,9 +339,6 @@ fun ReflexDuel(names: List<String>, effects: Effects, onExit: () -> Unit, onWinn
         }
     }
 }
-
-val WaitColor = Color(0xFFE8857F)
-val GoColor = Color(0xFF3FD3A5)
 
 @Composable
 fun DuelHalf(name: String, green: Boolean, modifier: Modifier, onTouch: () -> Unit) {

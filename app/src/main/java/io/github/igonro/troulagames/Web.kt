@@ -97,6 +97,8 @@ val WebStrings = mapOf(
     "duel_wait" to R.string.duel_wait,
     "duel_watch" to R.string.duel_watch,
     "esmorga_bonus_star" to R.string.esmorga_bonus_star,
+    "esmorga_duel_choose" to R.string.esmorga_duel_choose,
+    "esmorga_duel_start" to R.string.esmorga_duel_start,
     "esmorga_final" to R.string.esmorga_final,
     "esmorga_last_round" to R.string.esmorga_last_round,
     "esmorga_other_game" to R.string.esmorga_other_game,
@@ -145,6 +147,8 @@ val WebStrings = mapOf(
     "item_later" to R.string.item_later,
     "item_use" to R.string.item_use,
     "join_enter" to R.string.join_enter,
+    "mark_right" to R.string.mark_right,
+    "mark_wrong" to R.string.mark_wrong,
     "keep_talking" to R.string.keep_talking,
     "lobby_guest" to R.string.lobby_guest,
     "lobby_host" to R.string.lobby_host,
@@ -159,11 +163,15 @@ val WebStrings = mapOf(
     "mini_mime" to R.string.mini_mime,
     "mini_mimes" to R.string.mini_mimes,
     "mini_prefieres_bet" to R.string.mini_prefieres_bet,
+    "mini_prefieres_majority" to R.string.mini_prefieres_majority,
     "mini_prefieres_right" to R.string.mini_prefieres_right,
     "mini_prefieres_says" to R.string.mini_prefieres_says,
     "mini_prefieres_secret" to R.string.mini_prefieres_secret,
     "mini_prefieres_wrong" to R.string.mini_prefieres_wrong,
+    "mini_team_hit" to R.string.mini_team_hit,
     "mini_undo_hit" to R.string.mini_undo_hit,
+    "mini_watch_mime" to R.string.mini_watch_mime,
+    "mini_watch_words" to R.string.mini_watch_words,
     "mini_who_guessed" to R.string.mini_who_guessed,
     "miss" to R.string.miss,
     "next" to R.string.next,
@@ -284,6 +292,7 @@ private fun webData(resources: Resources): JSONObject {
     val games = JSONObject()
     val icons = JSONObject().put("STAR", vectorIcon(resources, R.drawable.ic_star)).put("COIN", vectorIcon(resources, R.drawable.ic_coin))
         .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
+        .put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
         icons.put(it.name, vectorIcon(resources, it.icon))
         games.put(
@@ -324,12 +333,10 @@ private fun partyData(resources: Resources): JSONObject {
         .put("items", JSONObject(Item.entries.associate { it.name to texts(it.title, it.help) }))
         .put("surprises", JSONObject(Surprise.entries.associate { it.name to resources.getString(it.text) }))
         .put("bonuses", JSONObject(Bonus.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("icon", bonusIcons[it]) }))
-        .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to resources.getString(mini.help) }))
+        .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to JSONArray(listOf(false, true).map { resources.getString(mini.help(it)) }) }))
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
         .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).toCss() }))
-        .put("options", JSONArray(OptionColors.map { it.toCss() }))
-        .put("replies", JSONArray(AnswerColors.map { it.toCss() }))
-        .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("color", it.color.toCss()) }))
+        .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to resources.getString(it.title) }))
         .put("quizColor", QuizColor.toCss())
 }
 

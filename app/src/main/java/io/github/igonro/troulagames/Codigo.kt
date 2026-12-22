@@ -130,7 +130,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
                     })
                 } else {
                     SecondaryButton(stringResource(R.string.codigo_view_key), { viewingKey = true })
-                    BigButton(stringResource(R.string.play), ::start)
+                    BigButton(stringResource(R.string.start_match), ::start)
                 }
                 Codigo.Phase.PASS -> BigButton(stringResource(R.string.codigo_i_am_guide), {
                     number = 1

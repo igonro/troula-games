@@ -122,6 +122,9 @@ data class Esmorga(
     /** Persona a la que le toca. En los equipos se van turnando. */
     val active get() = memberOf(current)
     val rivalPlayer get() = memberOf(rival)
+
+    /** El otro bando, si solo hay dos y no hace falta elegir. */
+    val onlyRival get() = (sides.indices - current).singleOrNull()
     private val factor get() = if (isLastRound) 2 else 1
     val tileCoins get() = TILE_COINS * factor
 
@@ -237,7 +240,15 @@ data class Esmorga(
     /** Termina el minijuego. [coins] son las que se ha ganado cada persona. */
     fun finishGame(coins: List<Int>): Esmorga {
         if (phase != Phase.MINI) return this
-        return reward(sides.map { side -> side.members.sumOf(coins::get).coerceAtMost(MAX_PRIZE) * factor })
+        // Con equipos desiguales, en los grandes solo cuentan los mejores, para que nadie gane más por ser más gente.
+        val counted = sides.minOf { it.members.size }
+        return reward(
+            sides.map { side ->
+                val earned = side.members.map(coins::get)
+                val total = if (this.game == Game.BOMBA) earned.min() else earned.sortedDescending().take(counted).sum()
+                total.coerceAtMost(MAX_PRIZE) * factor
+            },
+        )
     }
 
     fun finishDuel(rivalWins: Boolean): Esmorga {

@@ -11,7 +11,7 @@ class PrefieresPlayTest : PlayTest() {
         open("¿Qué prefieres?")
         rule.onAllNodesWithText("0 votos").onFirst().performClick()
         shows("1 voto")
-        shows("Que empiece a defenderse la minoría.")
+        shows("De momento, todos de acuerdo.")
         tap("0 votos")
         shows("¡Empate! Convenced a alguien del otro bando.")
         rule.activityRule.scenario.recreate()

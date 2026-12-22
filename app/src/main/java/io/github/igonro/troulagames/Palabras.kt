@@ -62,7 +62,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
         actions = {
             when (current?.phase) {
                 null -> BigButton(
-                    stringResource(R.string.play),
+                    stringResource(R.string.start_match),
                     { state = TeamTurns(seconds, rounds, List(teams) { 0 }) },
                     enabled = seconds in TurnSeconds,
                 )
@@ -91,7 +91,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                     Text(stringResource(deck.help), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Panel {
-                    Stepper(stringResource(R.string.teams), teams, TeamCounts) { teams = it }
+                    TeamsStepper(teams) { teams = it }
                     Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
                     SecondsChoice(seconds) { seconds = it }
                 }

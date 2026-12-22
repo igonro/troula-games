@@ -5,6 +5,7 @@ import kotlin.random.Random
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -94,12 +95,21 @@ class EsmorgaTest {
         val landed = teams.walk(1)
         assertEquals(Game.BOMBA, landed.game)
         assertEquals(Game.PISTA, landed.send("other").game)
-        val paid = landed.send("play").finishGame(listOf(3, 0, 1, 2))
+        val paid = landed.send("other").send("play").finishGame(listOf(3, 0, 1, 2))
         assertEquals(listOf(4, 2), paid.gains)
         assertEquals(listOf(9, 7), paid.sides.map { it.coins })
         assertEquals(listOf(1, 0), paid.sides.map { it.wins })
         // En la ronda siguiente le toca a la otra persona del equipo.
         assertEquals(listOf(0, 1, 2, 3), generateSequence(teams) { it.copy(turn = it.turn + 1) }.take(4).map { it.active }.toList())
+    }
+
+    @Test
+    fun havingMorePeopleGivesNoAdvantage() {
+        val bomb = board(Tile.GAME, Side(listOf(0, 2, 4), item = Item.CHOOSE), Side(listOf(1, 3))).walk(1).send("play")
+        // En los demás juegos se suman los dos mejores de cada equipo.
+        assertEquals(listOf(4, 3), bomb.copy(game = Game.PALABRAS).finishGame(listOf(2, 2, 1, 1, 2)).gains)
+        // En la bomba, el equipo cobra lo que quien peor lo ha hecho.
+        assertEquals(listOf(0, 2), bomb.finishGame(listOf(2, 2, 2, 2, 0)).gains)
     }
 
     @Test
@@ -183,5 +193,18 @@ class EsmorgaTest {
             }
         }
         assertEquals(options.rounds * game.sides.size, game.turn + 1)
+    }
+
+    /** Siendo dos no sirven los que consisten en ayudar a otra persona, porque solo se ayudaría al rival. */
+    @Test
+    fun twoPeopleOnlyCompete() {
+        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.PREFIERES), esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 2))
+        assertEquals(
+            listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS, Game.PREFIERES),
+            esmorgaGames(RoomMinis, EsmorgaOptions(), 2),
+        )
+        assertTrue(Game.PALABRAS in esmorgaGames(RoomMinis, EsmorgaOptions(), 3))
+        assertEquals(1, startEsmorga(listOf("Ana", "Leo"), EsmorgaOptions(), listOf(Game.BOMBA)).onlyRival)
+        assertNull(startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions(), listOf(Game.BOMBA)).onlyRival)
     }
 }

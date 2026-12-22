@@ -14,7 +14,7 @@ class ArtistaPlayTest : PlayTest() {
     fun drawsAndVotes() {
         open("El falso artista")
         tapIcon("Reducir: Trazos por persona")
-        tap("Jugar")
+        tap("Empezar partida")
         repeat(4) {
             tap("Soy Jugador ${it + 1}")
             tap("Ocultar")

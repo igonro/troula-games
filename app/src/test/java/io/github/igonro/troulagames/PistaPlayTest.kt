@@ -8,7 +8,7 @@ class PistaPlayTest : PlayTest() {
     @Test
     fun hidesRepeatedCluesFromTheGuesser() {
         open("Pista única")
-        tap("Jugar")
+        tap("Empezar partida")
         shows("Adivina Jugador 1")
         tap("Jugador 1 no está mirando")
         listOf("xilófono", "Xilófonos", "zigzag").forEachIndexed { index, clue ->

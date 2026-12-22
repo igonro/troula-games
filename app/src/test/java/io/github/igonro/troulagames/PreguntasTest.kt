@@ -33,6 +33,7 @@ class PreguntasTest {
         // Solo vale la primera respuesta, y hasta el final no se sabe si es la buena.
         quiz.answer(0, "Perth", 100)
         assertFalse(quiz.view(1).has("answer"))
+        assertFalse(quiz.view(0).has("failed"))
         assertEquals("[\"Leo\",\"Sol\"]", quiz.view(1).getJSONArray("waiting").toString())
         quiz.answer(1, "Canberra", 0)
         quiz.answer(2, "Perth", 0)
@@ -56,6 +57,10 @@ class PreguntasTest {
     fun onlyTheFastestRightAnswerWinsTheRace() {
         val race = quiz(race = true)
         race.answer(0, "Perth", 200)
+        // Quien falla lo sabe en el momento, pero no cuál era la buena.
+        assertTrue(race.view(0).getBoolean("failed"))
+        assertFalse(race.view(0).has("answer"))
+        assertFalse(race.view(1).has("failed"))
         race.answer(1, "Canberra", 1500)
         // Sol ha acertado antes, aunque su respuesta llega después por la conexión.
         race.tick()

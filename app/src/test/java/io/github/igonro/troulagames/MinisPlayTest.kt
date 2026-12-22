@@ -21,10 +21,10 @@ class MinisPlayTest : PlayTest() {
     private var coins: List<Int>? = null
 
     /** Empieza el minijuego cuando ha caído en la casilla la segunda persona. */
-    private fun play(game: Game, vararg names: String = arrayOf("Ana", "Leo", "Sol", "Uxía")) = rule.runOnUiThread {
+    private fun play(game: Game, vararg names: String = arrayOf("Ana", "Leo", "Sol", "Uxía"), teams: Boolean = false) = rule.runOnUiThread {
         val party = Party(rule.activity.application)
         rule.activity.setContent {
-            TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, teams = false, onExit = {}) { coins = it }) }
+            TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, teams, onExit = {}) { coins = it }) }
         }
     }
 
@@ -52,6 +52,15 @@ class MinisPlayTest : PlayTest() {
         tap("Quitar el último (3)")
         wait(46)
         assertCoins(1, 2, 1, 0)
+    }
+
+    @Test
+    fun onlyTheTeamGuesses() {
+        play(Game.PALABRAS, teams = true)
+        rule.onNodeWithText("Ana").assertDoesNotExist()
+        repeat(2) { tap("¡Ha acertado mi equipo!") }
+        wait(46)
+        assertCoins(0, 2, 0, 0)
     }
 
     @Test
@@ -83,7 +92,7 @@ class MinisPlayTest : PlayTest() {
         wait(46)
         shows("2 puntos")
         tap("Continuar")
-        assertCoins(0, 2, 0, 0)
+        assertCoins(1, 2, 1, 1)
     }
 
     @Test
@@ -106,16 +115,43 @@ class MinisPlayTest : PlayTest() {
         assertCoins(2, 2, -2, 2)
     }
 
+    /** Los dilemas salen al azar, así que se toca por su posición: la primera opción va antes del botón de cambiar. */
+    private fun tapFirstOption() =
+        rule.onAllNodes(hasClickAction() and !hasContentDescription("Volver") and !hasContentDescription("Cómo se juega")).onFirst().performClick()
+
     @Test
     fun predictsTheMajority() {
         play(Game.PREFIERES)
         shows("Leo, toca lo que crees que va a elegir la mayoría.")
-        // Los dilemas salen al azar, así que se toca por su posición: la primera opción va antes del botón de cambiar.
-        val clickable = rule.onAllNodes(hasClickAction() and !hasContentDescription("Volver") and !hasContentDescription("Cómo se juega"))
-        clickable.onFirst().performClick()
+        tapFirstOption()
+        // Los demás votan sin saber qué ha dicho.
+        rule.onNodeWithText("Leo cree que ganará esta").assertDoesNotExist()
+        tap("Ver qué ha dicho Leo")
         shows("Leo cree que ganará esta")
         tap("Ha acertado")
         assertCoins(0, 3, 0, 0)
+    }
+
+    @Test
+    fun predictsTheOtherPerson() {
+        play(Game.PREFIERES, "Ana", "Leo")
+        shows("Leo, toca lo que crees que va a elegir Ana.")
+        tapFirstOption()
+        shows("Ana, di en voz alta con cuál te quedas.")
+        tap("Ver qué ha dicho Leo")
+        tap("Ha fallado")
+        assertCoins(1, 0)
+    }
+
+    @Test
+    fun answersThreeQuestions() {
+        play(Game.PREGUNTAS, "Ana", "Leo")
+        listOf("Ha acertado", "Ha fallado", "Ha acertado").forEach {
+            shows("Responde Leo")
+            tap("Ver la solución")
+            tap(it)
+        }
+        assertCoins(0, 4)
     }
 
     @Test

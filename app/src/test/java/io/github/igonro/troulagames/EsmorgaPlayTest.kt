@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -25,12 +24,12 @@ class EsmorgaPlayTest : PlayTest() {
         shows("Jugador 1 + Jugador 3")
         repeat(2) { tapIcon("Reducir: Jugadores") }
         shows("Para jugar por equipos hacen falta al menos 4 personas.")
-        // Con dos personas no hay ni impostor ni falso artista ni pista única.
-        assertTrue(!has("El impostor"))
-        listOf("Palabras prohibidas", "Tres rondas", "En la frente", "Sintonía", "La bomba", "Dibuja y adivina", "¿Qué prefieres?").forEach {
+        // Con dos personas solo quedan los juegos en los que compiten.
+        assertTrue(!has("Palabras prohibidas") && !has("El impostor"))
+        listOf("La bomba", "Preguntas", "¿Qué prefieres?").forEach {
             scrollTo(it).performClick()
         }
-        rule.onNodeWithText("Jugar").assertIsNotEnabled()
+        rule.onNodeWithText("Empezar partida").assertIsNotEnabled()
     }
 
     /** Todas las casillas y sorpresas, también las que mueven la ficha a otra casilla. */
@@ -61,10 +60,10 @@ class EsmorgaPlayTest : PlayTest() {
         open("Modo Esmorga")
         repeat(2) { tapIcon("Reducir: Jugadores") }
         repeat(3) { tapIcon("Reducir: Rondas") }
-        listOf("Palabras prohibidas", "Tres rondas", "En la frente", "Sintonía", "Dibuja y adivina", "¿Qué prefieres?").forEach {
+        listOf("Preguntas", "¿Qué prefieres?").forEach {
             scrollTo(it).performClick()
         }
-        tap("Jugar")
+        tap("Empezar partida")
         shows("Ronda 1 de 3")
         rule.activityRule.scenario.recreate()
         shows("Ronda 1 de 3")
@@ -87,8 +86,8 @@ class EsmorgaPlayTest : PlayTest() {
                     tap("Ver la solución")
                     tap("Ha acertado")
                 }
-                has("Elige a quién retas. Quien gane se queda hasta 5 monedas del otro.") -> {
-                    rule.onAllNodes(hasText("Jugador", substring = true) and hasClickAction()).onFirst().performClick()
+                has("Quien gane se queda hasta 5 monedas del otro.") -> {
+                    rule.onNode(hasText("Retar a", substring = true)).performClick()
                     tap("Empezar")
                     wait(7)
                     rule.onAllNodesWithText("¡Ya!").onFirst().performClick()

@@ -91,7 +91,7 @@ fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((P
         step = current?.let { it.phase to it.clues.size },
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = Pista(names, rounds) })
+                null -> BigButton(stringResource(R.string.start_match), { state = Pista(names, rounds) })
                 Pista.Phase.READY -> BigButton(
                     stringResource(R.string.pista_not_looking, current.names[current.guesser]),
                     { state = current.start(cardTitle(party.decks.draw("temas", party.decks.themed(SimpleThemes)))) },

@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.keepScreenOn
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 
@@ -66,11 +67,16 @@ private const val STATE_VERSION = "state_version"
 private const val HOME = "home"
 private const val CONNECT = "connect"
 private const val ROOM = "room"
+private const val MATCH = "match"
 private const val JOIN = "join"
 private const val SETTINGS = "settings"
 private const val PLAY = "play:"
+private const val SETUP = "setup:"
 
-/** La pila son nombres de pantalla. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida. */
+/**
+ * La pila son nombres de pantalla. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida en este
+ * móvil y con [SETUP] si se prepara para la sala.
+ */
 @Composable
 private fun TroulaApp(party: Party) {
     val settings = party.settings
@@ -92,10 +98,36 @@ private fun TroulaApp(party: Party) {
         stack = stack.dropLast(1)
     }
 
+    /** Cambia la pantalla actual por otra, para que al volver no se pase por ella. */
+    fun replace(screen: String) {
+        goingBack = false
+        savedScreens.removeState(stack.last())
+        stack = stack.dropLast(1) + screen
+    }
+
+    fun home() {
+        goingBack = true
+        stack.drop(1).forEach(savedScreens::removeState)
+        stack = listOf(HOME)
+    }
+
+    // La sala de este móvil sigue abierta mientras se elige juego.
+    val room = (party.room as? HostRoom)?.takeIf { it.status == Room.Status.CONNECTING || it.status == Room.Status.CONNECTED }
+    val people = room?.state?.players?.map { it.name }
+
+    fun startInRoom(game: Game) {
+        party.roomOptions = party.roomOptions.choose(game)
+        if (room == null || !canPlay(party.roomOptions, room.state)) return
+        room.play(party)
+        open(MATCH)
+    }
+
     BackHandler(enabled = stack.size > 1, onBack = ::back)
 
     AnimatedContent(
         targetState = stack.last(),
+        // Si se apaga la pantalla, se corta la conexión con los demás.
+        modifier = if (party.room != null || stack.last().startsWith(PLAY)) Modifier.keepScreenOn() else Modifier,
         transitionSpec = {
             val direction = if (goingBack) -1 else 1
             (fadeIn() + slideInHorizontally { direction * it / 8 }) togetherWith fadeOut()
@@ -105,8 +137,9 @@ private fun TroulaApp(party: Party) {
         savedScreens.SaveableStateProvider(screen) {
             when (screen) {
                 HOME -> HomeScreen(
+                    people,
                     onGame = { open(it.name) },
-                    onConnect = { open(CONNECT) },
+                    onConnect = { open(if (room == null) CONNECT else ROOM) },
                     onSettings = { open(SETTINGS) },
                 )
                 CONNECT -> ConnectScreen(
@@ -114,7 +147,7 @@ private fun TroulaApp(party: Party) {
                     ::back,
                     onCreate = {
                         party.createRoom()
-                        open(ROOM)
+                        replace(ROOM)
                     },
                     onJoin = { open(JOIN) },
                 )
@@ -122,17 +155,28 @@ private fun TroulaApp(party: Party) {
                     party.joinRoom(address)
                     open(ROOM)
                 }
-                ROOM -> RoomScreen(party, ::back)
+                ROOM, MATCH -> RoomScreen(
+                    party,
+                    inMatch = screen == MATCH,
+                    chosen = remember { stack.getOrNull(stack.lastIndex - 1)?.let { previous -> Game.entries.find { it.name == previous } } },
+                    ::back,
+                    ::home,
+                )
                 SETTINGS -> SettingsScreen(settings, ::back)
-                else -> if (screen.startsWith(PLAY)) {
-                    PlayGame(Game.valueOf(screen.removePrefix(PLAY)), party, ::back)
-                } else {
-                    val game = Game.valueOf(screen)
-                    GameScreen(game, ::back, onPlay = { open(PLAY + screen) }, onConnect = {
-                        // La sala se abrirá con este juego ya elegido.
-                        party.roomOptions = party.roomOptions.choose(game)
-                        open(CONNECT)
-                    })
+                else -> {
+                    val game = Game.valueOf(screen.substringAfter(':'))
+                    when {
+                        screen.startsWith(PLAY) -> PlayGame(game, party, ::back)
+                        screen.startsWith(SETUP) -> RoomSetup(party, game, people.orEmpty(), ::back, onStart = { startInRoom(game) })
+                        else -> GameScreen(
+                            game,
+                            people?.size,
+                            ::back,
+                            onPlay = { open(PLAY + screen) },
+                            onConnect = { open(if (room == null) CONNECT else ROOM) },
+                            onRoomPlay = { if (game in GamesWithSetup) open(SETUP + screen) else startInRoom(game) },
+                        )
+                    }
                 }
             }
         }

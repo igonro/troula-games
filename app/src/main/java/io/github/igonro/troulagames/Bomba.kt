@@ -90,7 +90,7 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
         step = current?.phase,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = Bomba(mode, names, List(names.size) { lives }) })
+                null -> BigButton(stringResource(R.string.start_match), { state = Bomba(mode, names, List(names.size) { lives }) })
                 Bomba.Phase.READY ->
                     BigButton(stringResource(R.string.bomba_light), { state = current.light(prompt(), fuse.seconds.random()) })
                 Bomba.Phase.PLAY -> SecondaryButton(

@@ -45,7 +45,11 @@ private const val STEP_MS = 260L
 
 /** Juegos que acaban en el tablero con estos ajustes. */
 fun esmorgaGames(minis: Map<Game, Mini>, options: EsmorgaOptions, players: Int) =
-    minis.filter { (game, mini) -> players >= mini.minPlayers && game !in options.excluded }.keys.toList()
+    availableMinis(minis, options, players).filter { it !in options.excluded }
+
+/** Los que se pueden jugar siendo [players], aunque se hayan quitado. */
+private fun availableMinis(minis: Map<Game, Mini>, options: EsmorgaOptions, players: Int) =
+    minis.filterValues { players >= it.minPlayers && (it.byTeams || esmorgaTeams(options, players) == 0) }.keys.toList()
 
 /** Equipos que se pueden hacer con [players] personas, o 0 si no se juega por equipos. */
 fun esmorgaTeams(options: EsmorgaOptions, players: Int) =
@@ -77,7 +81,7 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
         Text(stringResource(R.string.esmorga_games), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.esmorga_games_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            minis.filter { names.size >= it.value.minPlayers }.keys.forEach { game ->
+            availableMinis(minis, options, names.size).forEach { game ->
                 val included = game !in options.excluded
                 FilterChip(
                     included,
@@ -107,7 +111,7 @@ fun EsmorgaGame(party: Party, onExit: () -> Unit) {
             onExit,
             step = null,
             actions = {
-                BigButton(stringResource(R.string.play), {
+                BigButton(stringResource(R.string.start_match), {
                     state = startEsmorga(names, options.copy(teams = esmorgaTeams(options, names.size)), games)
                 }, enabled = games.isNotEmpty())
             },
@@ -282,7 +286,7 @@ private fun LandHelp(game: Esmorga, minis: Map<Game, Mini>) {
     Panel {
         val tile = game.tile!!
         val text = when (tile) {
-            Tile.GAME -> stringResource(minis.getValue(game.game!!).help)
+            Tile.GAME -> stringResource(minis.getValue(game.game!!).help(game.teams))
             Tile.COINS, Tile.LOSE -> stringResource(tile.help, game.tileCoins)
             Tile.QUIZ -> stringResource(tile.help)
             Tile.DUEL -> stringResource(tile.help, DUEL_COINS)
@@ -301,7 +305,15 @@ private fun LandActions(game: Esmorga, send: (String, Any) -> Unit) {
             if (game.canChange) SecondaryButton(stringResource(R.string.esmorga_other_game), { send("other", true) }, Modifier.weight(1f))
             BigButton(stringResource(R.string.play), { send("play", true) }, Modifier.weight(1f))
         }
-        Tile.DUEL -> Rivals(game) { send("rival", it) }
+        Tile.DUEL -> {
+            val only = game.onlyRival
+            if (only == null) {
+                Hint(stringResource(R.string.esmorga_duel_choose))
+                Rivals(game) { send("rival", it) }
+            } else {
+                BigButton(stringResource(R.string.esmorga_duel_start, game.sideName(only)), { send("rival", only) })
+            }
+        }
         Tile.QUIZ -> BigButton(stringResource(R.string.esmorga_quiz_show), { send("play", true) })
         else -> BigButton(stringResource(R.string.next), { send("next", true) })
     }
@@ -325,7 +337,14 @@ private fun TurnActions(game: Esmorga, send: (String, Any) -> Unit) {
         if (item != null) {
             SecondaryButton(
                 stringResource(R.string.item_use, stringResource(item.title)),
-                { if (item == Item.DOUBLE) send("double", true) else using = true },
+                {
+                    val only = game.onlyRival
+                    when {
+                        item == Item.DOUBLE -> send("double", true)
+                        item == Item.ROB && only != null -> send("rob", only)
+                        else -> using = true
+                    }
+                },
             )
         }
         BigButton(stringResource(R.string.esmorga_roll), { send("roll", true) })

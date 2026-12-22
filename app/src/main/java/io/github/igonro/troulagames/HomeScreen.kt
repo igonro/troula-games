@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
@@ -37,13 +38,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -56,8 +60,9 @@ private enum class DeviceFilter(@param:StringRes val label: Int, val excluded: D
 /** Del grupo más pequeño al más grande que limita algún juego. */
 private val PlayerCounts = 2..20
 
+/** Catálogo. [room] son los nombres de quienes están en la sala, si este móvil tiene una abierta. */
 @Composable
-fun HomeScreen(onGame: (Game) -> Unit, onConnect: () -> Unit, onSettings: () -> Unit) {
+fun HomeScreen(room: List<String>?, onGame: (Game) -> Unit, onConnect: () -> Unit, onSettings: () -> Unit) {
     var devices by rememberSaveable { mutableStateOf(DeviceFilter.ALL) }
     var players by rememberSaveable { mutableStateOf<Int?>(null) }
     val games = remember(devices, players) {
@@ -87,7 +92,11 @@ fun HomeScreen(onGame: (Game) -> Unit, onConnect: () -> Unit, onSettings: () -> 
                 }
             }
         }
-        item(span = { GridItemSpan(maxLineSpan) }) { ConnectBanner(onConnect) }
+        item(span = { GridItemSpan(maxLineSpan) }) { ConnectBanner(room, onConnect) }
+        if (room != null) {
+            roomGames(room.size, onGame)
+            return@LazyVerticalGrid
+        }
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column {
                 FilterRow(R.drawable.ic_phone, R.string.filter_devices) {
@@ -117,6 +126,28 @@ fun HomeScreen(onGame: (Game) -> Unit, onConnect: () -> Unit, onSettings: () -> 
     }
 }
 
+/** Con una sala abierta, primero va lo que se puede jugar con quienes hay. */
+private fun LazyGridScope.roomGames(people: Int, onGame: (Game) -> Unit) {
+    val (inRoom, onePhone) = Game.entries.partition { it.playsInRoom }
+    val (ready, others) = inRoom.partition { people in it.minPlayers..it.maxPlayers }
+
+    fun section(@StringRes title: Int, games: List<Game>, people: Int? = null) {
+        if (games.isEmpty()) return
+        item(key = title, span = { GridItemSpan(maxLineSpan) }) {
+            Text(stringResource(title), Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        }
+        items(
+            games,
+            key = { it },
+            span = { GridItemSpan(if (it == Game.ESMORGA) maxLineSpan else 1) },
+            contentType = { "game" },
+        ) { GameCard(it, onGame, people) }
+    }
+    section(R.string.home_room_ready, ready)
+    section(R.string.home_room_others, others, people)
+    section(R.string.home_room_one_phone, onePhone)
+}
+
 @Composable
 private fun FilterRow(@DrawableRes icon: Int, @StringRes description: Int, chips: LazyListScope.() -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -126,7 +157,7 @@ private fun FilterRow(@DrawableRes icon: Int, @StringRes description: Int, chips
 }
 
 @Composable
-private fun ConnectBanner(onClick: () -> Unit) {
+private fun ConnectBanner(room: List<String>?, onClick: () -> Unit) {
     Surface(onClick, Modifier.fillMaxWidth(), shape = CardShape, color = MaterialTheme.colorScheme.secondaryContainer) {
         Row(
             Modifier.padding(16.dp),
@@ -135,19 +166,27 @@ private fun ConnectBanner(onClick: () -> Unit) {
         ) {
             Icon(painterResource(R.drawable.ic_connect), null, Modifier.size(32.dp))
             Column {
-                Text(stringResource(R.string.connect_title), style = MaterialTheme.typography.titleLarge)
-                Text(stringResource(R.string.connect_subtitle), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    if (room == null) stringResource(R.string.connect_title) else pluralStringResource(R.plurals.home_room, room.size, room.size),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                if (room != null) Text(room.joinToString(", "), maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(if (room == null) R.string.connect_subtitle else R.string.home_room_open),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
     }
 }
 
+/** Con [people] se explica por qué no se puede jugar siendo esas personas. */
 @Composable
-private fun GameCard(game: Game, onGame: (Game) -> Unit) {
+private fun GameCard(game: Game, onGame: (Game) -> Unit, people: Int? = null) {
     // El Modo Esmorga junta los demás juegos, así que ocupa todo el ancho.
     val wide = game == Game.ESMORGA
     val height = if (wide) Modifier.heightIn(min = 144.dp) else Modifier.height(176.dp * fontScale())
-    Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height), shape = CardShape, color = game.color, contentColor = Ink) {
+    Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height).alpha(if (people == null) 1f else 0.6f), shape = CardShape, color = game.color, contentColor = Ink) {
         Box {
             Icon(
                 painterResource(game.icon),
@@ -161,7 +200,9 @@ private fun GameCard(game: Game, onGame: (Game) -> Unit) {
                     style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 23.sp),
                 )
                 if (wide) Text(stringResource(game.tagline), Modifier.fillMaxWidth(0.7f), style = MaterialTheme.typography.bodyMedium)
-                if (wide) {
+                if (people != null) {
+                    Text(peopleNeeded(game, people), style = MaterialTheme.typography.labelLarge)
+                } else if (wide) {
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         PlayersFact(game)
                         DevicesFact(game.devices, short = true)

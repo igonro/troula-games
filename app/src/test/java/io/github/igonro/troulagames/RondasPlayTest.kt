@@ -9,7 +9,7 @@ class RondasPlayTest : PlayTest() {
     fun playsThreeRoundsWithOwnWords() {
         open("Tres rondas")
         tap("Las vuestras")
-        tap("Jugar")
+        tap("Empezar partida")
         repeat(8) {
             rule.onNodeWithText("Palabra, personaje, película…").performTextInput("palabra $it")
             tap("Añadir")

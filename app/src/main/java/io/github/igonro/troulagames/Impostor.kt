@@ -186,7 +186,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
         step = current?.phase,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = dealImpostor(names, options, party.decks) })
+                null -> BigButton(stringResource(R.string.start_match), { state = dealImpostor(names, options, party.decks) })
                 Impostor.Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {

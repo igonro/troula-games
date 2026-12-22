@@ -41,21 +41,19 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -79,15 +77,10 @@ import kotlinx.coroutines.delay
 /** Los temporizadores se detienen mientras se pregunta si salir de la partida. */
 val LocalPaused = compositionLocalOf { false }
 
-/** Mantiene la pantalla encendida y, con [playing], pide confirmación antes de salir. [content] recibe cómo salir. */
+/** Con [playing], pide confirmación antes de salir. [content] recibe cómo salir. */
 @Composable
 fun LeaveGuard(playing: Boolean, onExit: () -> Unit, content: @Composable (leave: () -> Unit) -> Unit) {
     var leaving by rememberSaveable { mutableStateOf(false) }
-    val view = LocalView.current
-    DisposableEffect(view) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
-    }
     BackHandler(playing) { leaving = true }
     CompositionLocalProvider(LocalPaused provides leaving) {
         content { if (playing) leaving = true else onExit() }
@@ -135,7 +128,8 @@ private fun PlayFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Surface(Modifier.fillMaxWidth(), color = game.color, contentColor = Ink) {
+        // El color del juego se queda en su icono, para no competir con lo que importa en cada momento.
+        Surface(Modifier.fillMaxWidth()) {
             Row(
                 Modifier
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
@@ -143,9 +137,12 @@ private fun PlayFrame(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 BackButton(leave)
+                Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
+                    Icon(painterResource(game.icon), null, Modifier.size(22.dp), Ink)
+                }
                 Text(
                     stringResource(game.title),
-                    Modifier.weight(1f).padding(start = 4.dp).semantics { heading() },
+                    Modifier.weight(1f).padding(start = 12.dp).semantics { heading() },
                     style = MaterialTheme.typography.titleLarge,
                 )
                 IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
@@ -250,6 +247,45 @@ fun Hint(text: String) {
     )
 }
 
+val GoColor = Color(0xFF3FD3A5)
+val WaitColor = Color(0xFFE8857F)
+
+/** Cómo se ve una opción. Solo tienen color la elegida y, al resolver, la correcta y la fallada. */
+enum class Mark { NONE, CHOSEN, RIGHT, WRONG }
+
+@Composable
+fun OptionCard(
+    mark: Mark,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    /** Atenuada, cuando ya se ha elegido otra. */
+    dimmed: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val (color, contentColor) = when (mark) {
+        Mark.NONE -> colors.surfaceContainerHighest to colors.onSurface
+        Mark.CHOSEN -> colors.primary to colors.onPrimary
+        Mark.RIGHT -> GoColor to Ink
+        Mark.WRONG -> WaitColor to Ink
+    }
+    Surface(onClick, Modifier.fillMaxWidth().alpha(if (dimmed) 0.6f else 1f), enabled, CardShape, color, contentColor) {
+        Box(modifier, Alignment.Center) {
+            // Con el mismo hueco a los dos lados, para que el texto no se mueva al salir el icono.
+            Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content)
+            if (mark == Mark.RIGHT || mark == Mark.WRONG) {
+                val right = mark == Mark.RIGHT
+                Icon(
+                    painterResource(if (right) R.drawable.ic_check else R.drawable.ic_close),
+                    stringResource(if (right) R.string.mark_right else R.string.mark_wrong),
+                    Modifier.align(Alignment.CenterStart).size(28.dp),
+                )
+            }
+        }
+    }
+}
+
 /** Carta con una palabra grande, que encoge si no cabe. */
 @Composable
 fun WordCard(word: String, color: Color, contentColor: Color = Ink, details: @Composable ColumnScope.() -> Unit = {}) {
@@ -289,6 +325,16 @@ fun SecondaryButton(
 fun EndActions(onAgain: () -> Unit, onExit: () -> Unit) {
     BigButton(stringResource(R.string.play_again), onAgain)
     SecondaryButton(stringResource(R.string.finish), onExit)
+}
+
+/** Cuántos equipos juegan. Con uno, si [range] lo permite, se juega sin rivales. */
+@Composable
+fun TeamsStepper(teams: Int, range: IntRange = TeamCounts, onChange: (Int) -> Unit) {
+    Stepper(stringResource(R.string.teams), teams, range, onChange)
+    Text(
+        if (teams == 1) stringResource(R.string.cooperative) else stringResource(R.string.teams_need, teams * 2),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable

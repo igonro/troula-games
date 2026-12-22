@@ -10,7 +10,7 @@ class PalabrasPlayTest : PlayTest() {
     fun palabras() {
         open("Palabras prohibidas")
         repeat(2) { tapIcon("Reducir: Rondas") }
-        tap("Jugar")
+        tap("Empezar partida")
 
         shows("Equipo azul")
         tap("Empezar turno")
@@ -42,11 +42,11 @@ class PalabrasPlayTest : PlayTest() {
         tap("Otro")
         val field = rule.onNodeWithText("Segundos por turno")
         field.performTextReplacement("4")
-        rule.onNodeWithText("Jugar").assertIsNotEnabled()
+        rule.onNodeWithText("Empezar partida").assertIsNotEnabled()
         field.performTextReplacement("301")
-        rule.onNodeWithText("Jugar").assertIsNotEnabled()
+        rule.onNodeWithText("Empezar partida").assertIsNotEnabled()
         field.performTextReplacement("5")
-        tap("Jugar")
+        tap("Empezar partida")
         tap("Empezar turno")
         tap("¡Acierto!")
         wait(6)
@@ -56,7 +56,7 @@ class PalabrasPlayTest : PlayTest() {
     @Test
     fun readingTheRulesPausesTheTimer() {
         open("Palabras prohibidas")
-        tap("Jugar")
+        tap("Empezar partida")
         tap("Empezar turno")
         tapIcon("Cómo se juega")
         wait(120)
@@ -67,7 +67,7 @@ class PalabrasPlayTest : PlayTest() {
     @Test
     fun asksBeforeLeavingAndPausesTheTimer() {
         open("Palabras prohibidas")
-        tap("Jugar")
+        tap("Empezar partida")
         tap("Empezar turno")
         tapIcon("Volver")
         wait(120)

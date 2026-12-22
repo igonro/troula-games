@@ -109,7 +109,7 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
         step = current?.phase,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = dealArtista(names, options, party.decks) })
+                null -> BigButton(stringResource(R.string.start_match), { state = dealArtista(names, options, party.decks) })
                 Artista.Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {

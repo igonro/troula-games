@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -7,7 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -108,6 +112,7 @@ class RespuestasRoom(private val names: List<String>, private val rounds: Int, p
                     options.mapIndexed { index, option ->
                         JSONObject()
                             .put("text", option.text)
+                            .put("yours", votes[player] == index)
                             .put("authors", JSONArray(option.authors.map { names[it] }))
                             .put("voters", JSONArray(votes.filterValues { it == index }.keys.sorted().map { names[it] }))
                     },
@@ -188,12 +193,13 @@ fun RespuestasScreen(play: RoomPlay) {
 private fun RevealedOption(option: JSONObject) {
     val authors = option.getJSONArray("authors").strings()
     val voters = option.getJSONArray("voters").strings()
-    Panel {
-        Text(option.getString("text"), style = MaterialTheme.typography.titleLarge)
+    val mark = if (authors.isEmpty()) Mark.RIGHT else if (option.getBoolean("yours")) Mark.WRONG else Mark.NONE
+    OptionCard(mark, enabled = false, {}, Modifier.padding(12.dp)) {
+        Text(option.getString("text"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
         Text(
             if (authors.isEmpty()) stringResource(R.string.respuestas_truth) else stringResource(R.string.respuestas_lie, authors.joinToString(", ")),
-            color = if (authors.isEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
-        if (voters.isNotEmpty()) Text(stringResource(R.string.respuestas_voters, voters.joinToString(", ")))
+        if (voters.isNotEmpty()) Text(stringResource(R.string.respuestas_voters, voters.joinToString(", ")), textAlign = TextAlign.Center)
     }
 }

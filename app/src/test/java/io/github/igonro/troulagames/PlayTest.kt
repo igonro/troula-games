@@ -27,7 +27,8 @@ abstract class PlayTest {
     fun open(game: String) {
         rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(game))
         tap(game)
-        tap("Jugar")
+        val onePhone = "Jugar con un solo móvil"
+        tap(if (rule.onAllNodesWithText(onePhone).fetchSemanticsNodes().isEmpty()) "Jugar" else onePhone)
     }
 
     fun tap(text: String) = rule.onNodeWithText(text).performClick()

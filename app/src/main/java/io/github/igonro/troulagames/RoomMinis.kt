@@ -25,32 +25,32 @@ const val MINI_TICK_MS = 500L
 private const val TICKS_PER_SECOND = (1000 / MINI_TICK_MS).toInt()
 private const val BOARD_CATEGORIES = 3
 private const val BOARD_CATEGORIES_SECONDS = 60
-private const val BOARD_QUESTIONS = 3
 private const val BOARD_QUESTION_SECONDS = 15
 
 /** Los juegos que se pueden meter en el tablero cuando hay un móvil por persona. */
 val RoomMinis = mapOf(
-    Game.PALABRAS to Mini(R.string.mini_palabras),
-    Game.IMPOSTOR to Mini(R.string.mini_impostor, 3),
-    Game.RONDAS to Mini(R.string.mini_rondas),
+    Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras),
+    Game.IMPOSTOR to Mini(R.string.mini_impostor, 3, byTeams = false),
+    Game.RONDAS to Mini(R.string.mini_rondas, 3, R.string.mini_team_rondas),
     Game.BOMBA to Mini(R.string.mini_room_bomba),
-    Game.ARTISTA to Mini(R.string.mini_artista, 4),
+    Game.ARTISTA to Mini(R.string.mini_artista, 4, byTeams = false),
     Game.PREGUNTAS to Mini(R.string.mini_preguntas),
-    Game.PISTA to Mini(R.string.mini_pista, 3),
+    Game.PISTA to Mini(R.string.mini_pista, 3, byTeams = false),
     Game.RESPUESTAS to Mini(R.string.mini_respuestas, 3),
     Game.REBANO to Mini(R.string.mini_rebano, 4),
     Game.GATILLO to Mini(R.string.mini_gatillo),
     Game.CATEGORIAS to Mini(R.string.mini_categorias),
-    Game.DIBUJA to Mini(R.string.mini_room_dibuja),
-    Game.PREFIERES to Mini(R.string.mini_room_prefieres, 3),
+    Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3),
+    Game.PREFIERES to Mini(R.string.mini_room_prefieres),
 )
 
 fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
     val names = esmorga.names
     val active = esmorga.active
+    val team = esmorga.side.members
     return when (val game = esmorga.game) {
-        Game.PALABRAS -> RaceRoom(names, active) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
-        Game.RONDAS -> RaceRoom(names, active) { drawMime(decks) }
+        Game.PALABRAS -> RaceRoom(names, active, team) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
+        Game.RONDAS -> RaceRoom(names, active, team) { drawMime(decks) }
         Game.BOMBA -> {
             val syllable = Random.nextBoolean()
             BombaRoom(names, active, syllable, (15..45).random()) { drawBomba(decks, syllable) }
@@ -70,8 +70,17 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
     }
 }
 
-/** Una persona explica o hace mímica. Va marcando quién acierta y cobran las dos. */
-class RaceRoom(private val names: List<String>, private val active: Int, private val draw: () -> String) : RoomGame {
+/**
+ * Una persona explica o hace mímica. Va marcando quién acierta y cobran las dos. Por equipos solo adivina el suyo,
+ * [team], y los rivales ven la carta para vigilar.
+ */
+class RaceRoom(
+    private val names: List<String>,
+    private val active: Int,
+    private val team: List<Int> = listOf(active),
+    private val draw: () -> String,
+) : RoomGame {
+    private val byTeams = team.size > 1
     private var card = draw()
     private var hits = emptyList<Int>()
     private var ticks = MINI_SECONDS * TICKS_PER_SECOND
@@ -87,7 +96,7 @@ class RaceRoom(private val names: List<String>, private val active: Int, private
         if (player != active) return
         val guesser = action.optInt("hit", -1)
         when {
-            guesser in names.indices && guesser != active -> {
+            guesser in names.indices && (guesser == active) == byTeams -> {
                 hits = hits + guesser
                 card = draw()
             }
@@ -98,8 +107,12 @@ class RaceRoom(private val names: List<String>, private val active: Int, private
 
     override fun view(player: Int): JSONObject = JSONObject().put("phase", "PLAY").put("name", names[active]).put("active", active)
         .put("plays", player == active).put("left", (ticks + 1) / TICKS_PER_SECOND).put("hits", hits.size)
-        .put("last", hits.lastOrNull()?.let(names::get).orEmpty())
-        .also { if (player == active) it.put("card", card).put("names", JSONArray(names)) }
+        .put("last", if (byTeams) "" else hits.lastOrNull()?.let(names::get).orEmpty())
+        .also {
+            if (player == active || (byTeams && player !in team)) it.put("card", card)
+            // Por equipos basta con un botón.
+            if (player == active) it.put("names", JSONArray(if (byTeams) emptyList() else names))
+        }
 }
 
 @Composable
@@ -117,8 +130,13 @@ fun RaceScreen(game: Game, play: RoomPlay) {
         step = view.optString("card"),
         actions = {
             if (!plays) return@PlayScreen
-            Hint(stringResource(R.string.mini_who_guessed))
-            Names(view.getJSONArray("names").strings(), view.getInt("active")) { send("hit", it) }
+            val names = view.getJSONArray("names").strings()
+            if (names.isEmpty()) {
+                BigButton(stringResource(R.string.mini_team_hit), { send("hit", view.getInt("active")) })
+            } else {
+                Hint(stringResource(R.string.mini_who_guessed))
+                Names(names, view.getInt("active")) { send("hit", it) }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton({ send("undo") }, Modifier.weight(1f), enabled = hits > 0) { Text(stringResource(R.string.mini_undo_hit, hits)) }
                 TextButton({ send("pass") }, Modifier.weight(1f)) { Text(stringResource(R.string.pass)) }
@@ -126,8 +144,10 @@ fun RaceScreen(game: Game, play: RoomPlay) {
         },
     ) {
         Clock(view.getInt("left"), effects)
+        val watches = !plays && view.has("card")
+        if (watches) Hint(stringResource(if (game == Game.PALABRAS) R.string.mini_watch_words else R.string.mini_watch_mime, view.getString("name")))
         when {
-            !plays -> {
+            !plays && !watches -> {
                 Headline(stringResource(if (game == Game.PALABRAS) R.string.mini_explains else R.string.mini_mimes, view.getString("name")))
                 val last = view.getString("last")
                 if (last.isNotEmpty()) Hint(stringResource(R.string.dibuja_guessed, last))
@@ -135,7 +155,7 @@ fun RaceScreen(game: Game, play: RoomPlay) {
             game == Game.PALABRAS -> PalabrasCard(view.getString("card"))
             else -> {
                 WordCard(view.getString("card"), game.color)
-                Hint(stringResource(R.string.mini_mime))
+                if (plays) Hint(stringResource(R.string.mini_mime))
             }
         }
     }
@@ -220,6 +240,9 @@ class PrefieresRoom(private val names: List<String>, private val active: Int, ca
     private var closed = false
 
     private fun votes(option: Int) = choices.filter { (player, choice) -> player != active && choice == option }.keys.sorted()
+
+    /** La otra persona, si solo juegan dos. */
+    private val rival = names.filterIndexed { player, _ -> player != active }.singleOrNull()
     private val right: Boolean
         get() = choices[active]?.let { votes(it).size > votes(1 - it).size } == true
 
@@ -239,7 +262,7 @@ class PrefieresRoom(private val names: List<String>, private val active: Int, ca
 
     override fun view(player: Int): JSONObject {
         val view = JSONObject().put("phase", if (shown) "RESULT" else "WRITE").put("options", JSONArray(options))
-            .put("name", names[active]).put("predicts", player == active)
+            .put("name", names[active]).put("rival", rival.orEmpty()).put("predicts", player == active)
         if (!shown) return view.put("done", player in choices).put("waiting", JSONArray((names.indices - choices.keys).map(names::get)))
         return view.put("bet", choices[active] ?: -1).put("right", right)
             .put("voters", JSONArray(options.indices.map { option -> JSONArray(votes(option).map(names::get)) }))
@@ -265,12 +288,13 @@ fun PrefieresScreen(play: RoomPlay) {
         }
         when {
             shown -> Headline(stringResource(if (view.getBoolean("right")) R.string.mini_prefieres_right else R.string.mini_prefieres_wrong))
-            view.getBoolean("predicts") -> Hint(stringResource(R.string.mini_prefieres_bet, name))
+            view.getBoolean("predicts") -> Hint(prefieresBet(name, view.getString("rival").ifEmpty { null }))
             else -> Hint(stringResource(R.string.mini_prefieres_secret))
         }
         view.getJSONArray("options").strings().forEachIndexed { option, text ->
             if (option == 1) Hint(stringResource(R.string.prefieres_or))
-            PrefieresOption(option, text, enabled = !shown, onClick = { play.send(JSONObject().put("choice", option)) }) {
+            val mark = if (!shown || view.getInt("bet") != option) Mark.NONE else if (view.getBoolean("right")) Mark.RIGHT else Mark.WRONG
+            PrefieresOption(text, mark, enabled = !shown, onClick = { play.send(JSONObject().put("choice", option)) }) {
                 if (!shown) return@PrefieresOption
                 if (view.getInt("bet") == option) Text(stringResource(R.string.mini_prefieres_says, name))
                 Text(view.getJSONArray("voters").getJSONArray(option).strings().joinToString(", ").ifEmpty { "—" })
