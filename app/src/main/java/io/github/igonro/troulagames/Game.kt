@@ -40,7 +40,7 @@ enum class Game(
     SINTONIA(R.string.sintonia_name, R.string.sintonia_tagline, R.array.sintonia_steps, R.drawable.game_sintonia, PINK, ONE, 2),
     BOMBA(R.string.bomba_name, R.string.bomba_tagline, R.array.bomba_steps, R.drawable.game_bomba, CORAL, ONE, 2),
     ARTISTA(R.string.artista_name, R.string.artista_tagline, R.array.artista_steps, R.drawable.game_artista, MINT, ONE, 4, 12),
-    PISTA(R.string.pista_name, R.string.pista_tagline, R.array.pista_steps, R.drawable.game_pista, YELLOW, ONE, 3, 10),
+    PISTA(R.string.pista_name, R.string.pista_tagline, R.array.pista_steps, R.drawable.game_pista, YELLOW, ONE_OR_MORE, 3, 10),
     RESPUESTAS(R.string.respuestas_name, R.string.respuestas_tagline, R.array.respuestas_steps, R.drawable.game_respuestas, SKY, SEVERAL, 3, 16),
     REBANO(R.string.rebano_name, R.string.rebano_tagline, R.array.rebano_steps, R.drawable.game_rebano, PINK, SEVERAL, 4, 20),
     ALDEA(R.string.aldea_name, R.string.aldea_tagline, R.array.aldea_steps, R.drawable.game_aldea, VIOLET, ONE, 5, 20),
@@ -51,6 +51,9 @@ enum class Game(
     PREFIERES(R.string.prefieres_name, R.string.prefieres_tagline, R.array.prefieres_steps, R.drawable.game_prefieres, YELLOW, ONE, 2),
     ;
 
-    /** Juegos en los que cada persona usa su móvil, conectados en una sala. */
-    val playsInRoom get() = devices == SEVERAL
+    /** Se puede jugar pasando un solo móvil. */
+    val playsOnOnePhone get() = devices != SEVERAL
+
+    /** Se puede jugar en una sala, con un móvil por persona. Las pantallas extra de Código secreto no se conectan. */
+    val playsInRoom get() = devices == SEVERAL || this == PISTA
 }

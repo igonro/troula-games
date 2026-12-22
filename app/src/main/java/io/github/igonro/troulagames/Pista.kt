@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import java.io.Serializable
 
 private val PistaPlayers = Game.PISTA.minPlayers..Game.PISTA.maxPlayers
-private const val MAX_CLUE_LENGTH = 24
+const val MAX_CLUE_LENGTH = 24
 
 /** Temas con palabras sueltas, que se prestan a dar pistas de una palabra. */
 val SimpleThemes = setOf(
@@ -136,18 +136,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
             }
             Pista.Phase.WRITE -> if (current.revealed) {
                 WordCard(current.word, Game.PISTA.color)
-                val error = clueError(text, current.word)
-                OutlinedTextField(
-                    text,
-                    { text = it.take(MAX_CLUE_LENGTH) },
-                    Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.pista_clue)) },
-                    supportingText = { if (error != null) Text(stringResource(error)) },
-                    isError = error != null,
-                    keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                    singleLine = true,
-                    shape = CardShape,
-                )
+                ClueField(text, current.word) { text = it }
             } else {
                 PassPhone(current.names[current.writer])
             }
@@ -155,33 +144,58 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
                 Headline(stringResource(R.string.pista_review))
                 Hint(stringResource(R.string.pista_review_help, current.names[current.guesser]))
                 WordCard(current.word, Game.PISTA.color)
-                current.clues.forEachIndexed { index, clue ->
-                    SecondaryButton(
-                        clue.text,
-                        { state = current.toggle(index) },
-                        textDecoration = if (clue.valid) null else TextDecoration.LineThrough,
-                    )
-                }
+                current.clues.forEachIndexed { index, clue -> ClueButton(clue.text, clue.valid) { state = current.toggle(index) } }
             }
             Pista.Phase.GUESS -> if (current.revealed) {
-                val valid = current.clues.filter { it.valid }
-                Hint(stringResource(if (valid.isEmpty()) R.string.pista_none else R.string.pista_guess))
-                valid.forEach { WordCard(it.text, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface) }
+                ValidClues(current.clues.filter { it.valid }.map { it.text })
             } else {
                 PassPhone(current.names[current.guesser])
             }
-            Pista.Phase.RESULT -> {
-                Headline(stringResource(if (current.lastHit) R.string.hit else R.string.miss))
-                WordCard(current.word, Game.PISTA.color)
-                Hint(pluralStringResource(R.plurals.hits, current.hits, current.hits))
-            }
-            Pista.Phase.END -> {
-                Headline(pluralStringResource(R.plurals.hits, current.hits, current.hits))
-                Hint(stringResource(R.string.sintonia_max, current.rounds))
-                Hint(stringResource(R.string.cooperative_end))
-            }
+            Pista.Phase.RESULT -> PistaRoundResult(current.lastHit, current.word, current.hits)
+            Pista.Phase.END -> PistaTotal(current.hits, current.rounds)
         }
     }
+}
+
+@Composable
+fun ClueField(text: String, word: String, onChange: (String) -> Unit) {
+    val error = clueError(text, word)
+    OutlinedTextField(
+        text,
+        { onChange(it.take(MAX_CLUE_LENGTH)) },
+        Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.pista_clue)) },
+        supportingText = { if (error != null) Text(stringResource(error)) },
+        isError = error != null,
+        keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+        singleLine = true,
+        shape = CardShape,
+    )
+}
+
+/** Pista en la revisión, tachada si se descarta. */
+@Composable
+fun ClueButton(text: String, valid: Boolean, onToggle: () -> Unit) =
+    SecondaryButton(text, onToggle, textDecoration = if (valid) null else TextDecoration.LineThrough)
+
+@Composable
+fun ValidClues(clues: List<String>) {
+    Hint(stringResource(if (clues.isEmpty()) R.string.pista_none else R.string.pista_guess))
+    clues.forEach { WordCard(it, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface) }
+}
+
+@Composable
+fun PistaRoundResult(hit: Boolean, word: String, hits: Int) {
+    Headline(stringResource(if (hit) R.string.hit else R.string.miss))
+    WordCard(word, Game.PISTA.color)
+    Hint(pluralStringResource(R.plurals.hits, hits, hits))
+}
+
+@Composable
+fun PistaTotal(hits: Int, rounds: Int) {
+    Headline(pluralStringResource(R.plurals.hits, hits, hits))
+    Hint(stringResource(R.string.sintonia_max, rounds))
+    Hint(stringResource(R.string.cooperative_end))
 }
 
 /** Por qué no vale una pista, o null si no hay nada que objetar. */

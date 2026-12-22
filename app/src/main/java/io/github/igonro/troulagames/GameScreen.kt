@@ -50,12 +50,14 @@ fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: ()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
                 .widthIn(max = 600.dp)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
+            Arrangement.spacedBy(8.dp),
         ) {
-            if (game.playsInRoom) {
-                BigButton(stringResource(R.string.connect_title), onConnect)
-            } else {
-                BigButton(stringResource(R.string.play), onPlay)
+            val connect = stringResource(R.string.connect_title)
+            when {
+                !game.playsOnOnePhone -> BigButton(connect, onConnect)
+                game.playsInRoom -> SecondaryButton(connect, onConnect)
             }
+            if (game.playsOnOnePhone) BigButton(stringResource(R.string.play), onPlay)
         }
     }
 }

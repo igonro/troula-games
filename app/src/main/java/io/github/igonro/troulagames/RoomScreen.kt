@@ -28,7 +28,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Juegos de sala en los que se elige cuántas rondas se juegan. */
-private val GamesWithRounds = setOf(Game.RESPUESTAS, Game.CATEGORIAS)
+private val GamesWithRounds = setOf(Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS)
 
 /** Lo que necesita la pantalla de una partida de varios móviles. */
 class RoomPlay(
@@ -90,6 +90,7 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                 Game.TELEFONO -> TelefonoScreen(play)
                 Game.RESPUESTAS -> RespuestasScreen(play)
                 Game.REBANO -> RebanoScreen(play)
+                Game.PISTA -> PistaScreen(play)
                 Game.CATEGORIAS -> CategoriasScreen(play)
                 Game.CAOS -> CaosScreen(play)
                 else -> error("${state.game} no se juega con varios móviles")
@@ -102,6 +103,7 @@ private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: 
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
+    Game.PISTA -> PistaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
     Game.CATEGORIAS -> CategoriasRoom(names, rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
     else -> error("$game no se juega con varios móviles")

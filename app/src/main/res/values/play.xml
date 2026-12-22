@@ -266,6 +266,9 @@
     <string name="pista_review">Revisad las pistas</string>
     <string name="pista_review_help">Todos menos %1$s. Las repetidas ya están tachadas. Toca una pista para tacharla o recuperarla.</string>
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
+    <string name="pista_you_guess">Te toca adivinar</string>
+    <string name="pista_reviewing">Los demás están revisando las pistas.</string>
+    <string name="pista_show">Enseñar a %1$s</string>
     <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
 
     <!-- La aldea. Las listas siguen el orden de AldeaRole y NightStep. -->
