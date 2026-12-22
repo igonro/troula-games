@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 val CardShape = RoundedCornerShape(20.dp)
@@ -68,7 +69,7 @@ fun DetailScreen(title: String, onBack: () -> Unit, content: @Composable ColumnS
 @Composable
 fun BigButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     Button(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape) {
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
     }
 }
 

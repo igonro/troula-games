@@ -89,6 +89,7 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
             when (state.game) {
                 Game.TELEFONO -> TelefonoScreen(play)
                 Game.RESPUESTAS -> RespuestasScreen(play)
+                Game.REBANO -> RebanoScreen(play)
                 else -> error("${state.game} no se juega con varios móviles")
             }
         }
@@ -98,6 +99,7 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
 private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: Decks): RoomGame = when (game) {
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
+    Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
     else -> error("$game no se juega con varios móviles")
 }
 

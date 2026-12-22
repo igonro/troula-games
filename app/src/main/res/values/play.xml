@@ -398,6 +398,13 @@
     <string name="respuestas_lie">Mentira de %1$s</string>
     <string name="respuestas_voters">Elegida por %1$s</string>
 
+    <!-- Mentalidad de rebaño -->
+    <string name="rebano_answer">Tu respuesta</string>
+    <string name="rebano_help">Piensa qué responderá la mayoría. Gana quien llegue antes a %1$d puntos.</string>
+    <string name="rebano_merge">¿Hay respuestas que significan lo mismo? Toca una y luego la otra para juntarlas.</string>
+    <string name="rebano_count">Contar puntos</string>
+    <string name="rebano_black_sheep">🐑 %1$s es la oveja negra. No puede ganar hasta que otra persona se quede sola con su respuesta.</string>
+
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>

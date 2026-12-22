@@ -55,5 +55,5 @@ enum class Game(
     val playsInRoom get() = devices == SEVERAL
 
     /** Los demás todavía están en desarrollo. */
-    val playable get() = this in setOf(PALABRAS, IMPOSTOR, RONDAS, FRENTE, TELEFONO, SINTONIA, BOMBA, ARTISTA, PISTA, RESPUESTAS, ALDEA, CODIGO, DIBUJA, PREFIERES)
+    val playable get() = this in setOf(PALABRAS, IMPOSTOR, RONDAS, FRENTE, TELEFONO, SINTONIA, BOMBA, ARTISTA, PISTA, RESPUESTAS, REBANO, ALDEA, CODIGO, DIBUJA, PREFIERES)
 }
