@@ -13,8 +13,8 @@
     <group
         android:pivotX="54"
         android:pivotY="54"
-        android:scaleX="0.9"
-        android:scaleY="0.9">
+        android:scaleX="0.8"
+        android:scaleY="0.8">
     <group
         android:rotation="-20"
         android:translateX="41"
@@ -39,7 +39,7 @@
             android:fillColor="#FFCB3D"
             android:pathData="M-12,-23h24a5,5 0 0 1 5,5v36a5,5 0 0 1 -5,5h-24a5,5 0 0 1 -5,-5v-36a5,5 0 0 1 5,-5z" />
         <path
-            android:fillColor="#2A1B66"
+            android:fillColor="@color/icon_background"
             android:pathData="M0,-11L3.2,-4.4L10.5,-3.4L5.2,1.7L6.5,8.9L0,5.5L-6.5,8.9L-5.2,1.7L-10.5,-3.4L-3.2,-4.4Z" />
     </group>
     </group>
