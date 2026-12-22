@@ -27,6 +27,12 @@ class DecksTest {
     }
 
     @Test
+    fun drawsDifferentCardsWhenTheDeckRunsOut() {
+        val cards = List(10) { "carta $it" }
+        repeat(3) { assertEquals(7, decks.draw("test", cards, 7).toSet().size) }
+    }
+
+    @Test
     fun palabrasCardsAreComplete() {
         val sections = decks.sections(R.raw.palabras)
         assertEquals(setOf("Clásico", "Difícil"), sections.keys)

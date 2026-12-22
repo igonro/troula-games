@@ -52,5 +52,5 @@ enum class Game(
     ;
 
     /** Los demás todavía están en desarrollo. */
-    val playable get() = this in setOf(PALABRAS, IMPOSTOR)
+    val playable get() = this in setOf(PALABRAS, IMPOSTOR, RONDAS)
 }

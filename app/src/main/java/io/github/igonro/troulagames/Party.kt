@@ -25,14 +25,20 @@ class Decks(private val context: Context) {
     /** Todas las cartas del archivo, sin distinguir secciones. */
     fun cards(@RawRes file: Int): List<String> = sections(file).values.flatten()
 
+    /** Palabras de los temas elegidos, o de todos si no hay ninguno. */
+    fun themed(themes: Set<String>) = sections(R.raw.temas).filterKeys { themes.isEmpty() || it in themes }.values.flatten()
+
     /** Saca una carta al azar. [name] identifica el mazo entre partidas. */
-    fun draw(name: String, cards: List<String>): String {
+    fun draw(name: String, cards: List<String>) = draw(name, cards, 1).first()
+
+    /** Saca varias cartas distintas. */
+    fun draw(name: String, cards: List<String>, count: Int): List<String> {
         val used = seen.getStringSet(name, null).orEmpty()
-        val fresh = cards.filter { cardTitle(it) !in used }
-        val card = fresh.ifEmpty { cards }.random()
-        val kept = if (fresh.isEmpty()) used - cards.map(::cardTitle).toSet() else used
-        seen.edit { putStringSet(name, kept + cardTitle(card)) }
-        return card
+        val (repeated, fresh) = cards.shuffled().partition { cardTitle(it) in used }
+        val drawn = (fresh + repeated).take(count)
+        val kept = if (fresh.size < count) used - cards.map(::cardTitle).toSet() else used
+        seen.edit { putStringSet(name, kept + drawn.map(::cardTitle)) }
+        return drawn
     }
 }
 

@@ -1,6 +1,7 @@
 package io.github.igonro.troulagames
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import java.io.Serializable
 import kotlinx.coroutines.delay
 
 /** Los temporizadores se detienen mientras se pregunta si salir de la partida. */
@@ -338,4 +340,58 @@ fun PassPhone(name: String) {
     Hint(stringResource(R.string.pass_phone))
     Headline(name)
     Hint(stringResource(R.string.pass_phone_secret))
+}
+
+enum class Outcome(@param:StringRes val label: Int, val points: Int) {
+    HIT(R.string.outcome_hit, 1),
+    PASS(R.string.outcome_pass, 0),
+    FOUL(R.string.outcome_foul, -1),
+}
+
+/** Carta que ha salido en un turno. */
+data class Played(val card: String, val outcome: Outcome) : Serializable
+
+/** Cambia el resultado de una carta por el siguiente de [outcomes]. */
+fun List<Played>.change(index: Int, outcomes: List<Outcome>) = mapIndexed { i, it ->
+    if (i == index) it.copy(outcome = outcomes[(outcomes.indexOf(it.outcome) + 1) % outcomes.size]) else it
+}
+
+/** Cartas del turno. Al tocar una cambia su resultado, por si hubo un error al marcarla. */
+@Composable
+fun PlayedCards(played: List<Played>, onChange: (Int) -> Unit) {
+    played.forEachIndexed { index, it ->
+        Surface(
+            { onChange(index) },
+            Modifier.fillMaxWidth(),
+            shape = CardShape,
+            color = MaterialTheme.colorScheme.surfaceContainer,
+        ) {
+            Row(Modifier.heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(cardTitle(it.card), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(it.outcome.label),
+                    color = when (it.outcome) {
+                        Outcome.HIT -> MaterialTheme.colorScheme.primary
+                        Outcome.PASS -> MaterialTheme.colorScheme.onSurfaceVariant
+                        Outcome.FOUL -> MaterialTheme.colorScheme.error
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        }
+    }
+}
+
+/** Temas de los que salen las palabras. Sin ninguno elegido, valen todos. */
+@Composable
+fun ThemesChoice(decks: Decks, selected: Set<String>, onChange: (Set<String>) -> Unit) {
+    Column {
+        Text(stringResource(R.string.themes), style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected.isEmpty(), { onChange(emptySet()) }, { Text(stringResource(R.string.filter_all)) })
+            decks.sections(R.raw.temas).keys.forEach { theme ->
+                FilterChip(theme in selected, { onChange(if (theme in selected) selected - theme else selected + theme) }, { Text(theme) })
+            }
+        }
+    }
 }

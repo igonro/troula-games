@@ -5,11 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -17,7 +15,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -31,14 +28,6 @@ enum class PalabrasDeck(@param:StringRes val label: Int, val section: String) {
     HARD(R.string.palabras_hard, "Difícil"),
     CUSTOM(R.string.palabras_custom, ""),
 }
-
-enum class Outcome(@param:StringRes val label: Int, val points: Int) {
-    HIT(R.string.outcome_hit, 1),
-    PASS(R.string.outcome_pass, 0),
-    FOUL(R.string.outcome_foul, -1),
-}
-
-data class Played(val card: String, val outcome: Outcome) : Serializable
 
 data class Palabras(
     val deck: PalabrasDeck,
@@ -65,11 +54,7 @@ data class Palabras(
     /** La carta que queda a medias entra en el resumen por si se acertó en el último segundo. */
     fun timeUp() = copy(phase = Phase.SUMMARY, played = played + Played(card, Outcome.PASS))
 
-    fun correct(index: Int) = copy(
-        played = played.mapIndexed { i, it ->
-            if (i == index) it.copy(outcome = Outcome.entries[(it.outcome.ordinal + 1) % Outcome.entries.size]) else it
-        },
-    )
+    fun correct(index: Int) = copy(played = played.change(index, Outcome.entries))
 
     fun endTurn() = copy(
         scores = scores.mapIndexed { i, score -> if (i == team) score + turnPoints else score },
@@ -183,30 +168,4 @@ private fun PlayActions(passesLeft: Int, onOutcome: (Outcome) -> Unit) {
         )
     }
     BigButton(stringResource(R.string.hit), { onOutcome(Outcome.HIT) }, Modifier.heightIn(min = 72.dp))
-}
-
-/** Cartas del turno. Al tocar una cambia su resultado, por si hubo un error al marcarla. */
-@Composable
-private fun PlayedCards(played: List<Played>, onChange: (Int) -> Unit) {
-    played.forEachIndexed { index, it ->
-        Surface(
-            { onChange(index) },
-            Modifier.fillMaxWidth(),
-            shape = CardShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
-        ) {
-            Row(Modifier.heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(cardTitle(it.card), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    stringResource(it.outcome.label),
-                    color = when (it.outcome) {
-                        Outcome.HIT -> MaterialTheme.colorScheme.primary
-                        Outcome.PASS -> MaterialTheme.colorScheme.onSurfaceVariant
-                        Outcome.FOUL -> MaterialTheme.colorScheme.error
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                )
-            }
-        }
-    }
 }
