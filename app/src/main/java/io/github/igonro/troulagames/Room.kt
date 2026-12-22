@@ -22,10 +22,18 @@ private const val RETRY_MS = 1_500L
 data class RoomPlayer(val name: String, val online: Boolean)
 
 /** Lo que un móvil sabe de la sala. Sin [view], la partida en curso empezó antes de que entrara. */
-class RoomState(val players: List<RoomPlayer>, val you: Int, val game: Game?, val view: JSONObject?) {
+class RoomState(
+    val players: List<RoomPlayer>,
+    val you: Int,
+    /** Número de la partida, para no mezclar lo que se escribe en una con la siguiente. */
+    val match: Int,
+    val game: Game?,
+    val view: JSONObject?,
+) {
     constructor(json: JSONObject) : this(
         json.getJSONArray("players").objects().map { RoomPlayer(it.getString("name"), it.getBoolean("online")) },
         json.getInt("you"),
+        json.getInt("match"),
         json.optString("game").takeIf(String::isNotEmpty)?.let(Game::valueOf),
         json.optJSONObject("view"),
     )
@@ -76,6 +84,7 @@ class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
     private val host = Member("", name, null)
     private val members = mutableListOf(host)
     private val waiting = mutableSetOf<Connection>()
+    private var match = 0
     private var game: Game? = null
     private var engine: RoomGame? = null
     private var seats = emptyList<Member>()
@@ -151,6 +160,7 @@ class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
     fun start(game: Game, create: (names: List<String>) -> RoomGame) {
         seats = members.toList()
         this.game = game
+        match++
         val started = create(seats.map { it.name })
         engine = started
         broadcast()
@@ -185,7 +195,8 @@ class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
     private fun broadcast() {
         val players = JSONArray(members.map { JSONObject().put("name", it.name).put("online", it === host || it.connection != null) })
         members.forEachIndexed { index, member ->
-            val message = JSONObject().put("players", players).put("you", index).put("game", game?.name.orEmpty())
+            val message = JSONObject().put("players", players).put("you", index)
+                .put("match", match).put("game", game?.name.orEmpty())
             val seat = seats.indexOf(member)
             if (seat >= 0) message.put("view", engine?.view(seat))
             val text = message.toString()

@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +55,8 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
         Room.Status.FULL -> R.string.room_full
         else -> null
     }
+    // Conserva lo que se estaba escribiendo o dibujando si se pierde la conexión un momento.
+    val saved = rememberSaveableStateHolder()
     val leave = {
         party.leaveRoom()
         onExit()
@@ -86,16 +89,18 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                 onEnd = { (room as? HostRoom)?.endGame() },
                 onLeave = leave,
             )
-            when (state.game) {
-                Game.TELEFONO -> TelefonoScreen(play)
-                Game.RESPUESTAS -> RespuestasScreen(play)
-                Game.REBANO -> RebanoScreen(play)
-                Game.PISTA -> PistaScreen(play)
-                Game.ALDEA -> AldeaScreen(play)
-                Game.DIBUJA -> DibujaScreen(play)
-                Game.CATEGORIAS -> CategoriasScreen(play)
-                Game.CAOS -> CaosScreen(play)
-                else -> error("${state.game} no se juega con varios móviles")
+            saved.SaveableStateProvider(state.match) {
+                when (state.game) {
+                    Game.TELEFONO -> TelefonoScreen(play)
+                    Game.RESPUESTAS -> RespuestasScreen(play)
+                    Game.REBANO -> RebanoScreen(play)
+                    Game.PISTA -> PistaScreen(play)
+                    Game.ALDEA -> AldeaScreen(play)
+                    Game.DIBUJA -> DibujaScreen(play)
+                    Game.CATEGORIAS -> CategoriasScreen(play)
+                    Game.CAOS -> CaosScreen(play)
+                    else -> error("${state.game} no se juega con varios móviles")
+                }
             }
         }
     }
