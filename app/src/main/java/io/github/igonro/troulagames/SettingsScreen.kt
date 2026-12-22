@@ -54,7 +54,7 @@ fun SettingsScreen(settings: Settings, onBack: () -> Unit) {
 }
 
 @Composable
-private fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()

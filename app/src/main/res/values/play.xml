@@ -45,6 +45,21 @@
     <string name="outcome_foul">Infracción</string>
     <string name="summary_hint">Toca una palabra si hay que corregir su resultado.</string>
 
+    <string name="mode">Modalidad</string>
+    <string name="players">Jugadores</string>
+    <string name="player_number">Jugador %1$d</string>
+    <string name="edit_names">Escribir nombres</string>
+    <string name="pass_phone">Pasa el móvil a</string>
+    <string name="pass_phone_secret">Que nadie más mire la pantalla.</string>
+    <string name="i_am">Soy %1$s</string>
+    <string name="hide">Ocultar</string>
+    <string name="next">Continuar</string>
+    <string name="starts">Empieza %1$s</string>
+    <string name="vote">Votar</string>
+    <string name="vote_title">¿Quién es?</string>
+    <string name="vote_hint">Contad tres y señalad todos a la vez. Después, tocad a quien tenga más votos. Si hay empate, seguid hablando.</string>
+    <string name="keep_talking">Seguir hablando</string>
+
     <!-- Palabras prohibidas -->
     <string name="palabras_classic">Clásico</string>
     <string name="palabras_hard">Difícil</string>
@@ -53,4 +68,46 @@
     <string name="palabras_custom_example">paraguas: lluvia, agua, mojarse</string>
     <string name="palabras_custom_help">Una por línea. Escribe la palabra, dos puntos y las prohibidas separadas por comas. Se guardan en este móvil.</string>
     <string name="palabras_ready">Una persona del equipo coge el móvil y explica. Alguien de otro equipo mira la pantalla para vigilar.</string>
+
+    <!-- El impostor -->
+    <string name="impostors">Impostores</string>
+    <string name="impostor_classic">Clásico</string>
+    <string name="impostor_classic_help">El impostor no recibe ninguna palabra.</string>
+    <string name="impostor_undercover">Encubierto</string>
+    <string name="impostor_undercover_help">El impostor recibe una palabra parecida y no sabe que lo es.</string>
+    <string name="impostor_mixed">Mixto</string>
+    <string name="impostor_mixed_help">Hay impostores sin palabra y otros con una parecida.</string>
+    <string name="impostor_mixed_players">Hacen falta al menos 5 jugadores.</string>
+    <string name="impostor_spy">El espía</string>
+    <string name="impostor_spy_help">Todos saben en qué lugar están salvo el espía.</string>
+    <string name="impostor_show_hint">El impostor ve el tema</string>
+    <string name="impostor_you">Eres el impostor</string>
+    <string name="impostor_you_spy">Eres el espía</string>
+    <string name="impostor_hint">Tema: %1$s</string>
+    <string name="impostor_secret_innocent">Recuérdalo y no lo digas. Hay alguien que no lo sabe.</string>
+    <string name="impostor_secret_blank">Disimula e intenta averiguar qué saben los demás.</string>
+    <string name="impostor_secret_undercover">Recuérdala y no la digas. Puede que no sea la misma que la de los demás.</string>
+    <string name="impostor_talk">Por turnos, decid una pista sobre vuestra palabra. No seáis demasiado evidentes. Cuando sospechéis de alguien, votad.</string>
+    <string name="impostor_spy_talk">Haceos preguntas sobre el lugar, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente.</string>
+    <string name="impostor_places">Lugares posibles</string>
+    <string name="impostor_spy_guess">Soy el espía y sé dónde estamos</string>
+    <string name="impostor_was_innocent">Era inocente.</string>
+    <string name="impostor_was_undercover">¡Era un impostor! Tenía otra palabra.</string>
+    <string name="impostor_was_blank">¡Le habéis pillado! No sabía nada.</string>
+    <string name="impostor_guess_title">Última oportunidad</string>
+    <string name="impostor_guess_hint">Que diga en voz alta qué cree que era. Si acierta, gana.</string>
+    <string name="impostor_guess_right">Ha acertado</string>
+    <string name="impostor_guess_wrong">Ha fallado</string>
+    <string name="impostor_group_wins">¡Gana el grupo!</string>
+    <plurals name="impostor_impostors_win">
+        <item quantity="one">¡Gana el impostor!</item>
+        <item quantity="many">¡Ganan los impostores!</item>
+        <item quantity="other">¡Ganan los impostores!</item>
+    </plurals>
+    <plurals name="impostor_were">
+        <item quantity="one">El impostor era %1$s.</item>
+        <item quantity="many">Los impostores eran %1$s.</item>
+        <item quantity="other">Los impostores eran %1$s.</item>
+    </plurals>
+    <string name="impostor_decoy">La palabra parecida era «%1$s».</string>
 </resources>

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -28,6 +29,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -53,6 +55,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -288,4 +292,50 @@ fun Scoreboard(scores: List<Score>) {
             }
         }
     }
+}
+
+private fun Settings.playersIn(range: IntRange) = List(players.size.coerceIn(range)) { players.getOrElse(it) { "" } }
+
+/** Nombres para la partida. Quien no lo haya escrito es «Jugador N». */
+@Composable
+fun playerNames(settings: Settings, range: IntRange) =
+    settings.playersIn(range).mapIndexed { index, name -> name.trim().ifEmpty { stringResource(R.string.player_number, index + 1) } }
+
+/** Cuántas personas juegan y, si se quiere, cómo se llaman. Se recuerda entre juegos. */
+@Composable
+fun PlayersPanel(settings: Settings, range: IntRange) {
+    val names = settings.playersIn(range)
+    var editing by rememberSaveable { mutableStateOf(false) }
+    Panel {
+        Stepper(stringResource(R.string.players), names.size, range) { count ->
+            settings.changePlayers(List(count) { names.getOrElse(it) { "" } })
+        }
+        if (editing) {
+            names.forEachIndexed { index, name ->
+                OutlinedTextField(
+                    name,
+                    { value ->
+                        val clean = value.replace("\n", "").take(MAX_NAME_LENGTH)
+                        settings.changePlayers(names.mapIndexed { i, old -> if (i == index) clean else old })
+                    },
+                    Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.player_number, index + 1)) },
+                    keyboardOptions = KeyboardOptions(KeyboardCapitalization.Words, imeAction = ImeAction.Next),
+                    singleLine = true,
+                    shape = CardShape,
+                )
+            }
+        } else {
+            Text(playerNames(settings, range).joinToString(", "), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton({ editing = true }) { Text(stringResource(R.string.edit_names)) }
+        }
+    }
+}
+
+/** Pide pasar el móvil antes de enseñar algo secreto. */
+@Composable
+fun PassPhone(name: String) {
+    Hint(stringResource(R.string.pass_phone))
+    Headline(name)
+    Hint(stringResource(R.string.pass_phone_secret))
 }

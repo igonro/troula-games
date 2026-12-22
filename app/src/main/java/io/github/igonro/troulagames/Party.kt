@@ -22,6 +22,9 @@ class Decks(private val context: Context) {
         context.resources.openRawResource(file).bufferedReader().useLines(::parseDeck)
     }
 
+    /** Todas las cartas del archivo, sin distinguir secciones. */
+    fun cards(@RawRes file: Int): List<String> = sections(file).values.flatten()
+
     /** Saca una carta al azar. [name] identifica el mazo entre partidas. */
     fun draw(name: String, cards: List<String>): String {
         val used = seen.getStringSet(name, null).orEmpty()

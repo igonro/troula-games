@@ -16,7 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
-private const val MAX_NAME_LENGTH = 20
+const val MAX_NAME_LENGTH = 20
 
 // Estas pantallas solo muestran el flujo: la conexión local se implementará con el primer juego que la use.
 

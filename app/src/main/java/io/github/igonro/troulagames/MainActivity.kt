@@ -123,6 +123,7 @@ private fun TroulaApp(party: Party) {
 private fun PlayGame(game: Game, party: Party, onExit: () -> Unit) {
     when (game) {
         Game.PALABRAS -> PalabrasGame(party, onExit)
+        Game.IMPOSTOR -> ImpostorGame(party, onExit)
         else -> error("$game todavía no se puede jugar")
     }
 }

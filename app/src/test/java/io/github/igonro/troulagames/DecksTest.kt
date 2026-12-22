@@ -38,4 +38,17 @@ class DecksTest {
             assertTrue(card, cardTitle(card) !in forbidden)
         }
     }
+
+    @Test
+    fun themesHaveNoRepeatedWords() {
+        assertNoRepeats(decks.cards(R.raw.temas))
+        assertNoRepeats(decks.cards(R.raw.lugares))
+    }
+
+    @Test
+    fun everyPairHasTwoDifferentWords() {
+        val pairs = decks.cards(R.raw.parejas)
+        assertNoRepeats(pairs)
+        pairs.forEach { assertTrue(it, cardDetails(it).size == 1 && cardDetails(it).first() != cardTitle(it)) }
+    }
 }

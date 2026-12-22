@@ -30,6 +30,10 @@ class Settings(context: Context) {
     var customCards by mutableStateOf(prefs.getString("custom_cards", null).orEmpty())
         private set
 
+    /** Nombres de quienes juegan con este móvil. Los que están en blanco no se han escrito. */
+    var players by mutableStateOf(prefs.getString("players", null)?.split('\n') ?: List(4) { "" })
+        private set
+
     fun changeTheme(value: ThemeMode) {
         theme = value
         prefs.edit { putInt("theme", value.ordinal) }
@@ -48,6 +52,11 @@ class Settings(context: Context) {
     fun changePlayerName(value: String) {
         playerName = value
         prefs.edit { putString("player_name", value) }
+    }
+
+    fun changePlayers(value: List<String>) {
+        players = value
+        prefs.edit { putString("players", value.joinToString("\n")) }
     }
 
     fun changeCustomCards(value: String) {

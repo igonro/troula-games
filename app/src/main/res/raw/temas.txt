@@ -1,0 +1,727 @@
+# Animales
+perro
+gato
+elefante
+jirafa
+león
+tigre
+mono
+gorila
+cocodrilo
+serpiente
+tortuga
+rana
+delfín
+ballena
+tiburón
+pulpo
+medusa
+cangrejo
+caballito de mar
+pingüino
+foca
+oso panda
+oso polar
+canguro
+koala
+camello
+caballo
+burro
+vaca
+cerdo
+oveja
+cabra
+gallina
+pato
+pavo real
+águila
+búho
+loro
+flamenco
+cigüeña
+murciélago
+ratón
+ardilla
+erizo
+conejo
+zorro
+lobo
+ciervo
+rinoceronte
+hipopótamo
+cebra
+hormiga
+abeja
+mariposa
+mosquito
+araña
+caracol
+saltamontes
+mariquita
+pez payaso
+
+# Comida
+pizza
+hamburguesa
+tortilla de patatas
+paella
+croqueta
+gazpacho
+ensalada
+sopa
+macarrones
+espaguetis
+lentejas
+cocido
+empanada
+bocadillo
+perrito caliente
+patatas fritas
+huevo frito
+jamón
+queso
+pan
+sushi
+kebab
+tacos
+pollo asado
+calamares
+gambas
+mejillones
+aceitunas
+palomitas
+churros
+chocolate
+helado
+tarta
+galleta
+magdalena
+dónut
+flan
+arroz con leche
+turrón
+roscón de Reyes
+gominola
+chupachups
+plátano
+manzana
+naranja
+fresa
+sandía
+melón
+piña
+uvas
+aguacate
+tomate
+zanahoria
+brócoli
+cebolla
+ajo
+champiñón
+miel
+café
+batido
+
+# Objetos
+paraguas
+tijeras
+martillo
+destornillador
+escalera
+bombilla
+linterna
+vela
+espejo
+peine
+cepillo de dientes
+papel higiénico
+secador
+plancha
+lavadora
+nevera
+microondas
+sartén
+cuchara
+sacacorchos
+tostadora
+aspiradora
+escoba
+cubo de basura
+almohada
+manta
+sofá
+mecedora
+reloj
+despertador
+televisión
+mando a distancia
+ordenador
+teléfono móvil
+auriculares
+cámara de fotos
+micrófono
+guitarra
+piano
+tambor
+globo terráqueo
+mapa
+brújula
+prismáticos
+telescopio
+libro
+lápiz
+sacapuntas
+calculadora
+mochila
+maleta
+cartera
+llave
+candado
+gafas de sol
+anillo
+abanico
+globo
+cometa
+peonza
+yoyó
+puzle
+dado
+imán
+
+# Lugares
+playa
+montaña
+desierto
+isla
+volcán
+cueva
+bosque
+cascada
+piscina
+hospital
+colegio
+biblioteca
+museo
+cine
+teatro
+restaurante
+discoteca
+supermercado
+panadería
+farmacia
+peluquería
+gasolinera
+aeropuerto
+estación de tren
+hotel
+camping
+granja
+zoo
+circo
+parque de atracciones
+estadio
+gimnasio
+iglesia
+castillo
+faro
+cárcel
+cementerio
+ayuntamiento
+banco
+oficina
+fábrica
+puerto
+ascensor
+azotea
+garaje
+cocina
+cuarto de baño
+Torre Eiffel
+Estatua de la Libertad
+Gran Muralla China
+Sagrada Familia
+La Alhambra
+pirámides de Egipto
+Coliseo de Roma
+Torre de Pisa
+Polo Norte
+Venecia
+Nueva York
+Hollywood
+la Luna
+
+# Profesiones
+bombero
+policía
+médico
+enfermera
+dentista
+veterinario
+profesor
+cocinero
+camarero
+panadero
+pescadero
+carnicero
+peluquero
+fontanero
+electricista
+carpintero
+albañil
+mecánico
+jardinero
+agricultor
+pastor
+pescador
+cartero
+taxista
+camionero
+piloto
+azafata
+astronauta
+científico
+arquitecto
+abogado
+juez
+periodista
+fotógrafo
+escritor
+pintor
+escultor
+cantante
+bailarina
+actor
+director de cine
+mago
+payaso
+domador
+futbolista
+árbitro
+socorrista
+buzo
+detective
+espía
+militar
+modelo
+youtuber
+programador
+barrendero
+farmacéutico
+bibliotecario
+guía turístico
+canguro de niños
+director de orquesta
+
+# Deportes y juegos
+fútbol
+baloncesto
+tenis
+pádel
+voleibol
+balonmano
+rugby
+béisbol
+golf
+hockey
+natación
+waterpolo
+surf
+regata
+piragüismo
+buceo
+esquí
+snowboard
+patinaje sobre hielo
+ciclismo
+atletismo
+maratón
+salto de pértiga
+salto de longitud
+lanzamiento de peso
+gimnasia rítmica
+boxeo
+judo
+kárate
+esgrima
+tiro con arco
+escalada
+senderismo
+equitación
+paracaidismo
+Fórmula 1
+motociclismo
+halterofilia
+yoga
+petanca
+bolos
+billar
+dardos
+ping-pong
+futbolín
+ajedrez
+parchís
+oca
+cartas
+dominó
+bingo
+escondite
+rayuela
+saltar a la comba
+la gallinita ciega
+el pañuelo
+tres en raya
+piedra, papel o tijera
+sillas musicales
+karaoke
+
+# Personajes
+Papá Noel
+los Reyes Magos
+ratoncito Pérez
+Caperucita Roja
+Cenicienta
+Blancanieves
+la Bella Durmiente
+Pinocho
+Peter Pan
+Campanilla
+Aladdín
+la Sirenita
+los tres cerditos
+el Gato con Botas
+el patito feo
+Alicia en el país de las maravillas
+Robin Hood
+el rey Arturo
+don Quijote
+Sherlock Holmes
+Drácula
+Frankenstein
+King Kong
+Godzilla
+Tarzán
+el Zorro
+Superman
+Batman
+Spiderman
+Hulk
+Wonder Woman
+Capitán América
+Harry Potter
+Gandalf
+Darth Vader
+Yoda
+Indiana Jones
+James Bond
+Shrek
+Mickey Mouse
+Pato Donald
+Bugs Bunny
+Bob Esponja
+Homer Simpson
+Bart Simpson
+Doraemon
+Pikachu
+Super Mario
+Sonic
+Son Goku
+Astérix
+Obélix
+Tintín
+Mafalda
+Mortadelo
+Barbie
+Elsa de Frozen
+Simba
+Buzz Lightyear
+Mary Poppins
+
+# Famosos
+Rafa Nadal
+Leo Messi
+Cristiano Ronaldo
+Pau Gasol
+Fernando Alonso
+Carlos Alcaraz
+Michael Jordan
+Usain Bolt
+Shakira
+Rosalía
+Michael Jackson
+Elvis Presley
+Freddie Mercury
+Madonna
+Taylor Swift
+Beyoncé
+Raphael
+Julio Iglesias
+Penélope Cruz
+Antonio Banderas
+Charlie Chaplin
+Marilyn Monroe
+Brad Pitt
+Leonardo DiCaprio
+Will Smith
+Pedro Almodóvar
+Steven Spielberg
+Alfred Hitchcock
+Walt Disney
+Albert Einstein
+Isaac Newton
+Marie Curie
+Charles Darwin
+Galileo Galilei
+Leonardo da Vinci
+Pablo Picasso
+Salvador Dalí
+Vincent van Gogh
+Frida Kahlo
+Diego Velázquez
+Miguel de Cervantes
+William Shakespeare
+Mozart
+Beethoven
+Cleopatra
+Julio César
+Napoleón
+Cristóbal Colón
+Juana de Arco
+Gandhi
+Nelson Mandela
+Martin Luther King
+Neil Armstrong
+la reina Isabel II
+Steve Jobs
+Bill Gates
+Ferran Adrià
+Agatha Christie
+Bruce Lee
+Mr. Bean
+
+# Cine y series
+Titanic
+La guerra de las galaxias
+El señor de los anillos
+Jurassic Park
+Karate Kid
+E.T.
+Regreso al futuro
+Los cazafantasmas
+Matrix
+Gladiator
+Avatar
+Terminator
+Rocky
+El padrino
+Psicosis
+El resplandor
+Forrest Gump
+Piratas del Caribe
+Misión imposible
+Solo en casa
+Mamma Mia
+Grease
+Dirty Dancing
+Pretty Woman
+Sonrisas y lágrimas
+El mago de Oz
+Charlie y la fábrica de chocolate
+El rey león
+Buscando a Nemo
+Toy Story
+Los increíbles
+Frozen
+Up
+Coco
+Ratatouille
+Monstruos, S. A.
+Cars
+Bambi
+Dumbo
+Gru, mi villano favorito
+Kung Fu Panda
+Ice Age
+Madagascar
+Los Simpson
+Juego de tronos
+La casa de papel
+Stranger Things
+Friends
+Breaking Bad
+Aquí no hay quien viva
+La que se avecina
+Verano azul
+El juego del calamar
+Cuéntame cómo pasó
+Heidi
+Dragon Ball
+Pokémon
+Los Picapiedra
+Scooby-Doo
+Torrente
+
+# Naturaleza y mundo
+sol
+luna
+estrella fugaz
+arcoíris
+nube
+rayo
+tormenta
+nieve
+muñeco de nieve
+tornado
+terremoto
+ola
+río
+lago
+iceberg
+árbol
+palmera
+pino
+cactus
+girasol
+rosa
+margarita
+trébol
+seta
+hoja seca
+semilla
+piedra
+arena
+oro
+diamante
+fuego
+humo
+sombra
+eco
+noche
+primavera
+verano
+otoño
+invierno
+planeta Tierra
+Saturno
+cohete
+satélite
+extraterrestre
+ovni
+dinosaurio
+fósil
+nido
+telaraña
+colmena
+huella
+pluma
+concha
+coral
+petróleo
+agujero negro
+marea
+niebla
+eclipse
+aurora boreal
+
+# Transporte
+coche
+bicicleta
+moto
+patinete
+patines
+monopatín
+autobús
+tren
+metro
+tranvía
+taxi
+camión
+furgoneta
+caravana
+ambulancia
+coche de bomberos
+coche de policía
+grúa
+tractor
+excavadora
+hormigonera
+avión
+helicóptero
+globo aerostático
+parapente
+paracaídas
+barco de vela
+crucero
+submarino
+canoa
+moto de agua
+barco pirata
+góndola
+teleférico
+trineo
+carroza
+triciclo
+silla de ruedas
+carrito de bebé
+coche de carreras
+
+# Acciones
+bailar
+cantar
+dormir
+roncar
+estornudar
+bostezar
+llorar
+reír a carcajadas
+silbar
+aplaudir
+nadar
+bucear
+esquiar
+patinar
+trepar
+gatear
+saltar
+hacer el pino
+hacer flexiones
+lavarse los dientes
+ducharse
+afeitarse
+peinarse
+maquillarse
+vestirse
+atarse los cordones
+planchar
+barrer
+fregar los platos
+tender la ropa
+cocinar
+freír un huevo
+pelar una cebolla
+hacer una pizza
+poner la mesa
+abrir una lata
+conducir
+aparcar
+cambiar una rueda
+montar a caballo
+pescar
+remar
+cortar leña
+plantar un árbol
+regar las plantas
+pasear al perro
+bañar al gato
+dar de comer a las palomas
+cambiar un pañal
+hacerse un selfi
+hacer una maleta
+perder el autobús
+hacer cola
+jugar al escondite
+hinchar un globo
+soplar las velas
+abrir un regalo
+pedir matrimonio
+tocar la guitarra
+tener hipo
