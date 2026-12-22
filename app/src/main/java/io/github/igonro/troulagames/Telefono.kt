@@ -1,9 +1,6 @@
 package io.github.igonro.troulagames
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -12,10 +9,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import kotlin.math.roundToInt
 import org.json.JSONArray
 import org.json.JSONObject
@@ -170,15 +164,8 @@ fun TelefonoScreen(play: RoomPlay) {
                 } else {
                     DrawingPad(strokesFromJson(prompt.getJSONArray("strokes")))
                 }
-                OutlinedTextField(
-                    text,
-                    { text = it.replace("\n", " ").take(MAX_TEXT) },
-                    Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(if (prompt == null) R.string.telefono_phrase else R.string.telefono_what)) },
-                    keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                    maxLines = 3,
-                    shape = CardShape,
-                )
+                val label = stringResource(if (prompt == null) R.string.telefono_phrase else R.string.telefono_what)
+                AnswerField(label, text, MAX_TEXT) { text = it }
                 if (prompt == null) {
                     val decks = play.party.decks
                     TextButton({ text = decks.draw("frases", decks.cards(R.raw.frases)) }) { Text(stringResource(R.string.telefono_idea)) }
@@ -199,11 +186,7 @@ private fun TelefonoReveal(play: RoomPlay) {
         play.onLeave,
         step = view.getInt("chain"),
         actions = {
-            when {
-                last -> RoomEndActions(play)
-                play.isHost -> BigButton(stringResource(R.string.next), { play.send(JSONObject().put("next", true)) })
-                else -> Hint(stringResource(R.string.host_continues, play.hostName))
-            }
+            if (last) RoomEndActions(play) else HostNext(play)
         },
     ) {
         Headline(stringResource(R.string.telefono_chain, view.getString("owner")))

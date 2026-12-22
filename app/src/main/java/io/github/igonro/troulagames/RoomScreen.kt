@@ -3,12 +3,15 @@ package io.github.igonro.troulagames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,8 +21,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import org.json.JSONArray
 import org.json.JSONObject
+
+/** Juegos de sala en los que se elige cuántas rondas se juegan. */
+private val GamesWithRounds = setOf(Game.RESPUESTAS)
 
 /** Lo que necesita la pantalla de una partida de varios móviles. */
 class RoomPlay(
@@ -79,20 +88,23 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
             )
             when (state.game) {
                 Game.TELEFONO -> TelefonoScreen(play)
+                Game.RESPUESTAS -> RespuestasScreen(play)
                 else -> error("${state.game} no se juega con varios móviles")
             }
         }
     }
 }
 
-private fun createRoomGame(game: Game, names: List<String>): RoomGame = when (game) {
+private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: Decks): RoomGame = when (game) {
     Game.TELEFONO -> TelefonoRoom(names)
+    Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     else -> error("$game no se juega con varios móviles")
 }
 
 @Composable
 private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Unit) = LeaveGuard(playing = true, onLeave) { askLeave ->
     var chosen by rememberSaveable { mutableStateOf<Game?>(null) }
+    var rounds by rememberSaveable { mutableIntStateOf(5) }
     DetailScreen(stringResource(R.string.lobby_title), askLeave) {
         Panel {
             Text(stringResource(R.string.lobby_players), style = MaterialTheme.typography.titleLarge)
@@ -126,11 +138,12 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
             val game = chosen ?: return@Panel
             stringArrayResource(game.steps).forEach { Text(it) }
             PlayersFact(game)
+            if (game in GamesWithRounds) Stepper(stringResource(R.string.rounds), rounds, 1..15) { rounds = it }
         }
         val game = chosen
         BigButton(
             stringResource(R.string.play),
-            { if (game != null) room.start(game) { names -> createRoomGame(game, names) } },
+            { if (game != null) room.start(game) { names -> createRoomGame(game, names, rounds, party.decks) } },
             enabled = game != null && state.players.size in game.minPlayers..game.maxPlayers,
         )
     }
@@ -156,4 +169,45 @@ fun RoomEndActions(play: RoomPlay) {
     } else {
         Hint(stringResource(R.string.host_continues, play.hostName))
     }
+}
+
+/** El anfitrión marca el ritmo y los demás esperan. */
+@Composable
+fun HostNext(play: RoomPlay, label: Int = R.string.next) {
+    if (play.isHost) {
+        BigButton(stringResource(label), { play.send(JSONObject().put("next", true)) })
+    } else {
+        Hint(stringResource(R.string.host_continues, play.hostName))
+    }
+}
+
+@Composable
+fun AnswerField(label: String, value: String, maxLength: Int, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        value,
+        { onChange(it.replace("\n", " ").take(maxLength)) },
+        Modifier.fillMaxWidth(),
+        label = { Text(label) },
+        keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+        maxLines = 3,
+        shape = CardShape,
+    )
+}
+
+fun scoresToJson(names: List<String>, scores: IntArray) =
+    JSONArray(names.mapIndexed { player, name -> JSONObject().put("name", name).put("points", scores[player]) })
+
+private fun scoresOf(view: JSONObject) = view.getJSONArray("scores").objects().map { Score(it.getString("name"), it.getInt("points")) }
+
+@Composable
+fun RoomScores(view: JSONObject) = Scoreboard(scoresOf(view))
+
+/** Marcador final con quien gana, o el empate. */
+@Composable
+fun RoomResult(view: JSONObject) {
+    val scores = scoresOf(view)
+    val best = scores.maxOf { it.points }
+    val winner = scores.singleOrNull { it.points == best }
+    Headline(if (winner == null) stringResource(R.string.tie) else stringResource(R.string.winner, winner.name))
+    RoomScores(view)
 }

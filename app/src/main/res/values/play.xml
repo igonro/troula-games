@@ -389,6 +389,15 @@
     <string name="telefono_idea">Dame una idea</string>
     <string name="telefono_chain">La frase de %1$s</string>
 
+    <!-- Respuestas falsas -->
+    <string name="respuestas_write">Tu mentira</string>
+    <string name="respuestas_write_help">Inventa una respuesta creíble. Ganas un punto por cada persona que la elija.</string>
+    <string name="respuestas_too_good">¡Esa es la respuesta verdadera! Inventa otra y guarda el secreto.</string>
+    <string name="respuestas_vote">¿Cuál es la verdadera? Acertarla vale dos puntos.</string>
+    <string name="respuestas_truth">Es la verdadera</string>
+    <string name="respuestas_lie">Mentira de %1$s</string>
+    <string name="respuestas_voters">Elegida por %1$s</string>
+
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>

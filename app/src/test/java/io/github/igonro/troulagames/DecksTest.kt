@@ -63,8 +63,8 @@ class DecksTest {
     }
 
     @Test
-    fun everyDilemmaHasTwoOptions() {
-        val cards = decks.cards(R.raw.dilemas)
+    fun dilemmasAndQuestionsHaveTwoParts() = listOf(R.raw.dilemas, R.raw.curiosidades).forEach { deck ->
+        val cards = decks.cards(deck)
         assertNoRepeats(cards)
         cards.forEach { assertEquals(it, 2, it.split(':').filter(String::isNotBlank).size) }
     }
