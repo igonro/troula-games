@@ -81,6 +81,14 @@
         <item quantity="other">%1$d aciertos</item>
     </plurals>
     <string name="drawing">Dibujo</string>
+    <string-array name="pen_colors">
+        <item>Negro</item>
+        <item>Rojo</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Naranja</item>
+        <item>Morado</item>
+    </string-array>
     <string name="undo">Deshacer</string>
     <string name="done">Listo</string>
 
@@ -259,6 +267,11 @@
     <string name="pista_review_help">Todos menos %1$s. Las repetidas ya están tachadas. Toca una pista para tacharla o recuperarla.</string>
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
     <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
+
+    <!-- Dibuja y adivina -->
+    <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
+    <string name="dibuja_hide">Ocultar y dibujar</string>
+    <string name="dibuja_see">Ver la palabra</string>
 
     <!-- ¿Qué prefieres? -->
     <string name="prefieres_or">o</string>

@@ -2,13 +2,22 @@ package io.github.igonro.troulagames
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,9 +36,12 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import java.io.Serializable
 import kotlin.math.abs
 
@@ -96,6 +108,27 @@ fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int
             },
     ) {
         Canvas(Modifier.fillMaxSize()) { current?.let { drawPen(it.color, it.path(size)) } }
+    }
+}
+
+/** Primeros colores de [PenColors], suficientes para dibujar. */
+@Composable
+fun PenPicker(selected: Int, onSelect: (Int) -> Unit) {
+    val names = stringArrayResource(R.array.pen_colors)
+    Row(Modifier.fillMaxWidth().selectableGroup(), Arrangement.SpaceBetween) {
+        names.forEachIndexed { pen, name ->
+            Box(
+                Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .selectable(pen == selected, role = Role.RadioButton) { onSelect(pen) }
+                    .semantics { contentDescription = name }
+                    .padding(if (pen == selected) 2.dp else 8.dp)
+                    // El borde distingue los colores oscuros del fondo oscuro.
+                    .border(2.dp, MaterialTheme.colorScheme.surfaceContainer, CircleShape)
+                    .background(PenColors[pen], CircleShape),
+            )
+        }
     }
 }
 
