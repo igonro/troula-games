@@ -39,6 +39,9 @@ fun pickForbidden(card: String, count: Int, random: Random = Random): String {
     return "${cardTitle(card)}: ${chosen.shuffled(random).joinToString()}"
 }
 
+fun drawPalabras(decks: Decks, deck: PalabrasDeck) =
+    pickForbidden(decks.draw("palabras", decks.sections(R.raw.palabras).getValue(deck.section)), deck.forbidden)
+
 @Composable
 fun PalabrasGame(party: Party, onExit: () -> Unit) {
     var state by rememberSaveable { mutableStateOf<TeamTurns?>(null) }
@@ -47,7 +50,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
     var rounds by rememberSaveable { mutableIntStateOf(3) }
     var seconds by rememberSaveable { mutableIntStateOf(60) }
 
-    fun draw() = pickForbidden(party.decks.draw("palabras", party.decks.sections(R.raw.palabras).getValue(deck.section)), deck.forbidden)
+    fun draw() = drawPalabras(party.decks, deck)
 
     val current = state
     PlayScreen(
@@ -101,17 +104,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
             }
             TeamTurns.Phase.PLAY -> {
                 Countdown(current.turn, current.seconds, party.effects) { state = state?.timeUp() }
-                WordCard(cardTitle(current.card), Game.PALABRAS.color) {
-                    HorizontalDivider(color = Ink)
-                    // En dos columnas para que quepan todas sin desplazar la pantalla.
-                    cardDetails(current.card).chunked(2).forEach { pair ->
-                        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                            pair.forEach {
-                                Text(it, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
-                            }
-                        }
-                    }
-                }
+                PalabrasCard(current.card)
             }
             TeamTurns.Phase.SUMMARY -> {
                 Headline(pluralStringResource(R.plurals.points, current.turnPoints, current.turnPoints))
@@ -119,6 +112,18 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                 PlayedCards(current.played) { state = current.correct(it, Outcome.entries) }
             }
             TeamTurns.Phase.END -> TeamResult(current.scores)
+        }
+    }
+}
+
+/** La palabra con las prohibidas debajo. */
+@Composable
+fun PalabrasCard(card: String) = WordCard(cardTitle(card), Game.PALABRAS.color) {
+    HorizontalDivider(color = Ink)
+    // En dos columnas para que quepan todas sin desplazar la pantalla.
+    cardDetails(card).chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            pair.forEach { Text(it, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
         }
     }
 }

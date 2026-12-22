@@ -44,20 +44,11 @@ fun PrefieresGame(party: Party, onExit: () -> Unit) {
     ) {
         listOf(cardTitle(card), card.substringAfter(':').trim()).forEachIndexed { option, text ->
             if (option == 1) Hint(stringResource(R.string.prefieres_or))
-            Surface(
-                {
-                    party.effects.pass()
-                    votes = votes.mapIndexed { i, it -> if (i == option) it + 1 else it }
-                },
-                Modifier.fillMaxWidth(),
-                shape = CardShape,
-                color = OptionColors[option],
-                contentColor = Ink,
-            ) {
-                Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
-                    Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
-                    Text(pluralStringResource(R.plurals.votes, votes[option], votes[option]), style = MaterialTheme.typography.titleMedium)
-                }
+            PrefieresOption(option, text, onClick = {
+                party.effects.pass()
+                votes = votes.mapIndexed { i, it -> if (i == option) it + 1 else it }
+            }) {
+                Text(pluralStringResource(R.plurals.votes, votes[option], votes[option]), style = MaterialTheme.typography.titleMedium)
             }
         }
         Hint(
@@ -69,5 +60,15 @@ fun PrefieresGame(party: Party, onExit: () -> Unit) {
                 },
             ),
         )
+    }
+}
+
+@Composable
+fun PrefieresOption(option: Int, text: String, enabled: Boolean = true, onClick: () -> Unit, details: @Composable () -> Unit) {
+    Surface(onClick, Modifier.fillMaxWidth(), enabled, CardShape, OptionColors[option], Ink) {
+        Column(Modifier.padding(20.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
+            Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+            details()
+        }
     }
 }

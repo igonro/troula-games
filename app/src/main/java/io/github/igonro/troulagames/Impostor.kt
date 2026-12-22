@@ -68,6 +68,8 @@ data class Impostor(
     val places: List<String> = emptyList(),
     val seconds: Int = 0,
     val timeUp: Boolean = false,
+    /** Si se echa a un inocente, el impostor gana sin seguir jugando. */
+    val singleVote: Boolean = false,
 ) : Serializable {
     enum class Phase { DEAL, TALK, VOTE, OUT, GUESS, END }
 
@@ -99,12 +101,13 @@ data class Impostor(
     fun afterElimination() = when {
         mode == ImpostorMode.SPY -> copy(phase = Phase.END, groupWins = roles[out.last()] == ImpostorRole.BLANK)
         roles[out.last()] == ImpostorRole.BLANK -> copy(phase = Phase.GUESS)
+        singleVote -> copy(phase = Phase.END, groupWins = roles[out.last()] != ImpostorRole.INNOCENT)
         else -> keepPlaying()
     }
 
     fun guess(right: Boolean) = when {
         right -> copy(phase = Phase.END, groupWins = false)
-        mode == ImpostorMode.SPY -> copy(phase = Phase.END, groupWins = true)
+        mode == ImpostorMode.SPY || singleVote -> copy(phase = Phase.END, groupWins = true)
         else -> keepPlaying()
     }
 
@@ -168,16 +171,17 @@ fun ImpostorSetup(options: ImpostorOptions, players: Int, onChange: (ImpostorOpt
     }
 }
 
+/** Con [start] se juega una sola partida ya repartida, que termina en [onEnd]. */
 @Composable
-fun ImpostorGame(party: Party, onExit: () -> Unit) {
-    var state by rememberSaveable { mutableStateOf<Impostor?>(null) }
+fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEnd: ((Impostor) -> Unit)? = null) {
+    var state by rememberSaveable { mutableStateOf(start) }
     var options by rememberSaveable { mutableStateOf(ImpostorOptions()) }
     val names = playerNames(party.settings, ImpostorPlayers)
 
     val current = state
     PlayScreen(
         Game.IMPOSTOR,
-        playing = current != null && current.phase != Impostor.Phase.END,
+        playing = onEnd != null || (current != null && current.phase != Impostor.Phase.END),
         onExit,
         step = current?.phase,
         actions = {
@@ -211,7 +215,11 @@ fun ImpostorGame(party: Party, onExit: () -> Unit) {
                     SecondaryButton(stringResource(R.string.impostor_guess_wrong), { state = current.guess(false) })
                     BigButton(stringResource(R.string.impostor_guess_right), { state = current.guess(true) })
                 }
-                Impostor.Phase.END -> EndActions({ state = null }, onExit)
+                Impostor.Phase.END -> if (onEnd == null) {
+                    EndActions({ state = null }, onExit)
+                } else {
+                    BigButton(stringResource(R.string.next), { onEnd(current) })
+                }
             }
         },
     ) {

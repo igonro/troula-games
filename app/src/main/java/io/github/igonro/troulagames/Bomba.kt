@@ -152,6 +152,44 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
     }
 }
 
+/** Una sola bomba para La esmorga: quien la tenga al explotar pierde monedas. */
+@Composable
+fun BombaMini(mini: MiniPlay) {
+    val effects = mini.party.effects
+    val decks = mini.party.decks
+    val syllable by rememberSaveable { mutableStateOf(listOf(true, false).random()) }
+
+    fun prompt() = if (syllable) decks.draw("silabas", decks.cards(R.raw.silabas)).uppercase() else cardTitle(decks.draw("categorias", decks.cards(R.raw.categorias)))
+
+    var prompt by rememberSaveable { mutableStateOf(prompt()) }
+    val fuse by rememberSaveable { mutableIntStateOf((15..45).random()) }
+    var boom by rememberSaveable { mutableStateOf(false) }
+    MiniScreen(
+        Game.BOMBA,
+        mini,
+        step = boom,
+        actions = {
+            if (!boom) {
+                SecondaryButton(stringResource(if (syllable) R.string.bomba_change_syllable else R.string.bomba_change), { prompt = prompt() })
+            }
+        },
+    ) {
+        if (boom) {
+            Headline(stringResource(R.string.bomba_boom))
+            Hint(stringResource(R.string.bomba_who))
+            mini.names.forEachIndexed { loser, name -> SecondaryButton(name, { mini.finish { if (it == loser) -BOMB_COINS else BOMB_COINS } }) }
+            return@MiniScreen
+        }
+        val left = rememberTimer("bomb", fuse) {
+            effects.boom()
+            boom = true
+        }
+        LaunchedEffect(left) { effects.tick() }
+        WordCard(prompt, Game.BOMBA.color) { Icon(painterResource(R.drawable.game_bomba), null, Modifier.size(96.dp)) }
+        Hint(stringResource(if (syllable) R.string.bomba_syllables_help else R.string.bomba_categories_help))
+    }
+}
+
 @Composable
 private fun Letters(used: String, onUse: (Char) -> Unit) {
     FlowRow(

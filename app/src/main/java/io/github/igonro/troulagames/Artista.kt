@@ -94,16 +94,17 @@ fun ArtistaSetup(options: ArtistaOptions, players: Int, onChange: (ArtistaOption
     Stepper(stringResource(R.string.artista_laps), options.laps, 1..4) { onChange(options.copy(laps = it)) }
 }
 
+/** Con [start] se juega una sola partida ya repartida, que termina en [onEnd]. */
 @Composable
-fun ArtistaGame(party: Party, onExit: () -> Unit) {
-    var state by rememberSaveable { mutableStateOf<Artista?>(null) }
+fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd: ((Artista) -> Unit)? = null) {
+    var state by rememberSaveable { mutableStateOf(start) }
     var options by rememberSaveable { mutableStateOf(ArtistaOptions()) }
     val names = playerNames(party.settings, ArtistaPlayers)
 
     val current = state
     PlayScreen(
         Game.ARTISTA,
-        playing = current != null && current.phase != Artista.Phase.END,
+        playing = onEnd != null || (current != null && current.phase != Artista.Phase.END),
         onExit,
         step = current?.phase,
         actions = {
@@ -133,7 +134,11 @@ fun ArtistaGame(party: Party, onExit: () -> Unit) {
                     SecondaryButton(stringResource(R.string.impostor_guess_wrong), { state = current.guess(false) })
                     BigButton(stringResource(R.string.impostor_guess_right), { state = current.guess(true) })
                 }
-                Artista.Phase.END -> EndActions({ state = null }, onExit)
+                Artista.Phase.END -> if (onEnd == null) {
+                    EndActions({ state = null }, onExit)
+                } else {
+                    BigButton(stringResource(R.string.next), { onEnd(current) })
+                }
             }
         },
     ) {

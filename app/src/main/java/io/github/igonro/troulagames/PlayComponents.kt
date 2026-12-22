@@ -357,7 +357,7 @@ val TeamBlue = Color(0xFF7AA5E6)
 val TeamRed = Color(0xFFE8857F)
 
 /** Los equipos se distinguen por su color, así no hay que escribir nombres. */
-private val TeamColors = listOf(TeamBlue, TeamRed, Color(0xFF97D3A2), Color(0xFFF2D479))
+val TeamColors = listOf(TeamBlue, TeamRed, Color(0xFF97D3A2), Color(0xFFF2D479))
 val TeamCounts = 2..TeamColors.size
 
 @Composable

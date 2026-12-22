@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="esmorga_name">La esmorga</string>
+    <string name="esmorga_tagline">Todos los juegos en un tablero. Tira el dado y ve a por las estrellas.</string>
+    <string-array name="esmorga_steps">
+        <item>Tirad el dado por turnos y avanzad por el tablero. Gana quien tenga más estrellas al terminar las rondas. Si hay empate, cuentan las monedas.</item>
+        <item>Siempre hay dos estrellas en el tablero y cuestan 10 monedas cada una. Si pasas por una y te llega el dinero, la compras sin tener que parar. Después aparece en otra casilla.</item>
+        <item>Las monedas se consiguen sobre todo en los minijuegos, que son versiones cortas de los juegos que elijáis al empezar.</item>
+        <item>En la última ronda, las casillas y los minijuegos dan el doble de monedas.</item>
+        <item># Las casillas</item>
+        <item>Las que tienen el dibujo de un juego son minijuegos. Son la mitad del tablero.</item>
+        <item>Las de +3 y −3 dan o quitan monedas.</item>
+        <item>La interrogación es una sorpresa. Puede ser buena o mala.</item>
+        <item>El rayo es un duelo de reflejos contra quien elijas. El que gana se queda hasta 5 monedas del otro.</item>
+        <item>El regalo da un objeto que puedes usar antes de tirar: un dado doble, un dado en el que eliges el número o un guante para robar monedas.</item>
+        <item># Por equipos</item>
+        <item>Cada equipo comparte ficha, monedas y estrellas, y en cada ronda tira una persona distinta.</item>
+        <item># Premios finales</item>
+        <item>Al terminar se reparten tres estrellas más: para quien haya ganado más minijuegos, para quien haya tenido peor suerte y para quien tenga más monedas. Podéis quitarlas en los ajustes.</item>
+    </string-array>
+
+    <!-- Preparación. -->
+    <string name="esmorga_who">Quién juega contra quién</string>
+    <string name="esmorga_everyone">Todos contra todos</string>
+    <string name="esmorga_by_teams">Por equipos</string>
+    <string name="esmorga_teams_need">Para jugar por equipos hacen falta al menos 4 personas.</string>
+    <string name="esmorga_games">Juegos del tablero</string>
+    <string name="esmorga_games_help">Tocad los que no queráis para quitarlos.</string>
+    <string name="esmorga_no_games">Elegid al menos un juego.</string>
+    <string name="esmorga_bonus">Estrellas de premio al final</string>
+    <plurals name="esmorga_minutes">
+        <item quantity="one">Durará más o menos %1$d minuto.</item>
+        <item quantity="many">Durará más o menos %1$d minutos.</item>
+        <item quantity="other">Durará más o menos %1$d minutos.</item>
+    </plurals>
+
+    <!-- Tablero. -->
+    <string name="esmorga_board">Tablero</string>
+    <string name="esmorga_turn">Le toca a</string>
+    <string name="esmorga_last_round">¡Última ronda! Monedas dobles</string>
+    <string name="esmorga_roll">Tirar el dado</string>
+    <plurals name="esmorga_star_bought">
+        <item quantity="one">¡Estrella comprada!</item>
+        <item quantity="many">¡%1$d estrellas compradas!</item>
+        <item quantity="other">¡%1$d estrellas compradas!</item>
+    </plurals>
+    <string name="esmorga_star_price">Pasa por una estrella con %1$d monedas para comprarla.</string>
+    <string name="esmorga_game">Minijuego</string>
+    <string name="esmorga_other_game">Otro juego</string>
+    <string name="esmorga_coins">¡Monedas!</string>
+    <string name="esmorga_coins_help">Ganas %1$d monedas.</string>
+    <string name="esmorga_lose">¡Mala suerte!</string>
+    <string name="esmorga_lose_help">Pierdes %1$d monedas.</string>
+    <string name="esmorga_surprise">Sorpresa</string>
+    <string name="esmorga_duel">Duelo de reflejos</string>
+    <string name="esmorga_duel_help">Elige a quién retas. Quien gane se queda hasta %1$d monedas del otro.</string>
+    <string name="esmorga_gift">¡Un regalo!</string>
+    <string name="esmorga_reward">Reparto de monedas</string>
+    <string name="esmorga_stars_coins">%1$d estrellas y %2$d monedas</string>
+    <string name="esmorga_final">Premios finales</string>
+    <string name="esmorga_bonus_star">Una estrella más para %1$s</string>
+    <string name="esmorga_tie">Empatan %1$s</string>
+
+    <!-- Objetos. -->
+    <string name="item_double">Dado doble</string>
+    <string name="item_double_help">Tiras dos dados a la vez.</string>
+    <string name="item_choose">Dado trucado</string>
+    <string name="item_choose_help">Eliges qué número sale.</string>
+    <string name="item_rob">Guante de ladrón</string>
+    <string name="item_rob_help">Le quitas hasta 5 monedas a quien quieras.</string>
+    <string name="item_use">Usar: %1$s</string>
+    <string name="item_later">Puedes usarlo en tu próximo turno, antes de tirar.</string>
+    <string name="item_choose_number">¿Qué número quieres?</string>
+    <string name="item_choose_victim">¿A quién le robas?</string>
+
+    <!-- Sorpresas. -->
+    <string name="surprise_star">¡Las estrellas se han ido a otras casillas!</string>
+    <string name="surprise_rain">¡Lluvia de monedas! Todo el mundo gana 3.</string>
+    <string name="surprise_tax">Quien más monedas tiene de los demás te da 3.</string>
+    <string name="surprise_swap">Cambias de sitio con %1$s.</string>
+    <string name="surprise_again">¡Tiras otra vez!</string>
+    <string name="surprise_treat">Invitas tú: das 1 moneda a cada uno.</string>
+    <string name="surprise_taxi">¡Taxi! Te lleva justo antes de una estrella.</string>
+
+    <!-- Premios finales. -->
+    <string name="bonus_wins">Más minijuegos ganados</string>
+    <string name="bonus_unlucky">La peor suerte</string>
+    <string name="bonus_coins">Más monedas</string>
+
+    <!-- Minijuegos: qué se hace y cuánto se gana. -->
+    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Adivina todo el mundo. Cada acierto os da 1 moneda a ti y a quien lo adivine. Si dices una prohibida, pasa a la siguiente.</string>
+    <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad una sola vez. Si le pilláis y no adivina la palabra, 3 monedas para cada uno. Si no, 5 para él.</string>
+    <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Cada acierto os da 1 moneda a ti y a quien lo adivine.</string>
+    <string name="mini_frente">Ponte el móvil en la frente y adivina lo que pone con las pistas de los demás. Tienes 45 segundos y ganas 1 moneda por acierto.</string>
+    <string name="mini_sintonia">Ves un punto secreto en una escala y das una pista para que lo encuentren. Ganas hasta 4 monedas según lo cerca que se queden. Si jugáis todos contra todos, los demás ganan la mitad.</string>
+    <string name="mini_bomba">Responded por turnos y pasad el móvil. A quien le explote pierde 2 monedas y los demás ganan 2.</string>
+    <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si le pilláis y no lo adivina, 3 monedas para cada uno. Si no, 5 para él.</string>
+    <string name="mini_pista">Los demás escriben una pista de una palabra y las repetidas se borran. Si adivinas la palabra, ganas 3 monedas y los demás, 1.</string>
+    <string name="mini_dibuja">Dibuja durante 60 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 monedas a ti y a quien lo adivine.</string>
+    <string name="mini_prefieres">Predice qué elegirá la mayoría entre dos opciones. Si aciertas, ganas 3 monedas. Si no, los demás ganan 1.</string>
+    <string name="mini_who_guessed">¿Quién lo ha adivinado?</string>
+    <string name="mini_undo_hit">Quitar el último (%1$d)</string>
+    <string name="mini_mime">Sin hablar ni hacer sonidos.</string>
+    <string name="mini_sintonia_guess">Decidid entre todos los demás y arrastrad la aguja. La guía no puede hablar ni hacer gestos.</string>
+    <string name="mini_prefieres_bet">%1$s, toca lo que crees que va a elegir la mayoría.</string>
+    <string name="mini_prefieres_vote">Los demás, contad tres y levantad la mano por una opción. En caso de empate, no acierta.</string>
+    <string name="mini_prefieres_says">%1$s cree que ganará esta</string>
+    <string name="mini_prefieres_right">Ha acertado</string>
+    <string name="mini_prefieres_wrong">Ha fallado</string>
+
+    <!-- Duelo de reflejos. -->
+    <string name="duel_versus">%1$s contra %2$s</string>
+    <string name="duel_help">Dejad el móvil entre los dos, con una mitad de la pantalla para cada uno. Tocad vuestra mitad en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
+    <string name="duel_start">Empezar</string>
+    <string name="duel_wait">Espera…</string>
+    <string name="duel_now">¡Ya!</string>
+    <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
+</resources>

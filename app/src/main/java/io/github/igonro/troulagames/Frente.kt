@@ -78,8 +78,7 @@ class TiltDetector {
 
 @Composable
 fun FrenteGame(party: Party, onExit: () -> Unit) {
-    val context = LocalContext.current
-    val sensors = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
+    val sensors = rememberSensors()
     val accelerometer = remember { sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) }
     var state by rememberSaveable { mutableStateOf<TeamTurns?>(null) }
     var preparing by rememberSaveable { mutableStateOf(false) }
@@ -172,6 +171,49 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
             }
         }
     }
+}
+
+/** Un solo turno de En la frente para La esmorga. */
+@Composable
+fun FrenteMini(mini: MiniPlay) {
+    val effects = mini.party.effects
+    val sensors = rememberSensors()
+    val accelerometer = remember { sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) }
+
+    fun draw() = cardTitle(mini.party.decks.draw("temas", mini.party.decks.cards(R.raw.temas)))
+
+    var state by rememberSaveable { mutableStateOf(TeamTurns(MINI_SECONDS, 1, listOf(0)).start(draw())) }
+    var preparing by rememberSaveable { mutableStateOf(true) }
+    if (state.phase == TeamTurns.Phase.PLAY) {
+        LeaveGuard(playing = true, mini.onExit) {
+            Landscape()
+            if (preparing) {
+                Prepare(0, effects, accelerometer != null) { preparing = false }
+            } else {
+                FrenteTurn(state, effects, sensors, accelerometer, onOutcome = {
+                    if (it == Outcome.HIT) effects.hit() else effects.pass()
+                    state = state.resolve(it, draw())
+                }, onTimeUp = { state = state.timeUp() })
+            }
+        }
+        return
+    }
+    MiniScreen(
+        Game.FRENTE,
+        mini,
+        step = state.phase,
+        actions = { BigButton(stringResource(R.string.next), { mini.finish { if (it == mini.active) state.turnPoints else 0 } }) },
+    ) {
+        Headline(pluralStringResource(R.plurals.points, state.turnPoints, state.turnPoints))
+        Hint(stringResource(R.string.summary_hint))
+        PlayedCards(state.played) { state = state.correct(it, listOf(Outcome.HIT, Outcome.PASS)) }
+    }
+}
+
+@Composable
+private fun rememberSensors(): SensorManager {
+    val context = LocalContext.current
+    return remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
 }
 
 @Composable

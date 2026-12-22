@@ -182,6 +182,47 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
     }
 }
 
+/** Un solo turno de Sintonía para La esmorga. */
+@Composable
+fun SintoniaMini(mini: MiniPlay) {
+    fun newClue(game: Sintonia) = game.clue(mini.party.decks.draw("escalas", mini.party.decks.cards(R.raw.escalas)), (5..95).random())
+
+    var state by rememberSaveable { mutableStateOf(newClue(Sintonia(1, listOf(0)))) }
+    MiniScreen(
+        Game.SINTONIA,
+        mini,
+        step = state.phase,
+        actions = {
+            when (state.phase) {
+                Sintonia.Phase.CLUE -> {
+                    SecondaryButton(stringResource(R.string.sintonia_change), { state = newClue(state) })
+                    BigButton(stringResource(R.string.hide), { state = state.copy(phase = Sintonia.Phase.GUESS) })
+                }
+                Sintonia.Phase.GUESS -> BigButton(stringResource(R.string.sintonia_lock), {
+                    state = state.lockGuess()
+                    mini.party.playPoints(state.points)
+                })
+                else -> BigButton(stringResource(R.string.next), {
+                    // En equipos solo cobra el que juega. Si no, el resto también gana algo por ayudar.
+                    mini.finish { if (it == mini.active) state.points else if (mini.teams) 0 else state.points / 2 }
+                })
+            }
+        },
+    ) {
+        Dial(
+            state,
+            showTarget = state.phase != Sintonia.Phase.GUESS,
+            needle = state.phase != Sintonia.Phase.CLUE,
+            onMove = if (state.phase == Sintonia.Phase.GUESS) ({ state = state.copy(guess = it) }) else null,
+        )
+        when (state.phase) {
+            Sintonia.Phase.CLUE -> Hint(stringResource(R.string.sintonia_clue))
+            Sintonia.Phase.GUESS -> Hint(stringResource(if (mini.teams) R.string.sintonia_guess else R.string.mini_sintonia_guess))
+            else -> Headline(pluralStringResource(R.plurals.points, state.points, state.points))
+        }
+    }
+}
+
 private fun Party.playPoints(points: Int) = if (points > 0) effects.hit() else effects.foul()
 
 /** Escala en semicírculo, de 0 a la izquierda a 100 a la derecha. Con [onMove] se puede arrastrar la aguja. */

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -107,7 +108,12 @@ fun HomeScreen(onGame: (Game) -> Unit, onConnect: () -> Unit, onSettings: () -> 
                 }
             }
         }
-        items(games, key = { it }, contentType = { "game" }) { GameCard(it, onGame) }
+        items(
+            games,
+            key = { it },
+            span = { GridItemSpan(if (it == Game.ESMORGA) maxLineSpan else 1) },
+            contentType = { "game" },
+        ) { GameCard(it, onGame) }
     }
 }
 
@@ -138,12 +144,15 @@ private fun ConnectBanner(onClick: () -> Unit) {
 
 @Composable
 private fun GameCard(game: Game, onGame: (Game) -> Unit) {
-    Surface({ onGame(game) }, Modifier.fillMaxWidth().height(176.dp * fontScale()), shape = CardShape, color = game.color, contentColor = Ink) {
+    // La esmorga junta los demás juegos, así que ocupa todo el ancho.
+    val wide = game == Game.ESMORGA
+    val height = if (wide) Modifier.heightIn(min = 144.dp) else Modifier.height(176.dp * fontScale())
+    Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height), shape = CardShape, color = game.color, contentColor = Ink) {
         Box {
             Icon(
                 painterResource(game.icon),
                 contentDescription = null,
-                Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(76.dp).rotate(-12f),
+                Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(if (wide) 112.dp else 76.dp).rotate(-12f),
             )
             Column(Modifier.padding(12.dp), Arrangement.spacedBy(6.dp)) {
                 Text(
@@ -151,8 +160,16 @@ private fun GameCard(game: Game, onGame: (Game) -> Unit) {
                     // El tamaño justo para que «escacharrado» quepa en un móvil de 320 dp.
                     style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 23.sp),
                 )
-                PlayersFact(game)
-                DevicesFact(game.devices, short = true)
+                if (wide) Text(stringResource(game.tagline), Modifier.fillMaxWidth(0.7f), style = MaterialTheme.typography.bodyMedium)
+                if (wide) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        PlayersFact(game)
+                        DevicesFact(game.devices, short = true)
+                    }
+                } else {
+                    PlayersFact(game)
+                    DevicesFact(game.devices, short = true)
+                }
             }
         }
     }

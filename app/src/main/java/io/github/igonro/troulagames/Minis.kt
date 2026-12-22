@@ -1,0 +1,317 @@
+package io.github.igonro.troulagames
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+
+const val MINI_SECONDS = 45
+private const val DRAW_SECONDS = 60
+const val BOMB_COINS = 2
+const val GROUP_COINS = 3
+const val IMPOSTOR_COINS = 5
+private const val DRAW_COINS = 2
+private const val GUESSER_COINS = 3
+private val ReadyMs = 2_000L..6_000L
+
+/** Minijuego de La esmorga en un solo móvil. */
+class MiniPlay(
+    val party: Party,
+    val names: List<String>,
+    /** Quien ha caído en la casilla. */
+    val active: Int,
+    val teams: Boolean,
+    val onExit: () -> Unit,
+    private val onResult: (List<Int>) -> Unit,
+) {
+    /** Termina con las monedas que se lleva cada persona. */
+    fun finish(coins: (player: Int) -> Int) = onResult(names.indices.map(coins))
+}
+
+/** Versión corta de un juego. [help] explica qué hay que hacer y cuánto se gana. */
+class Mini(@param:StringRes val help: Int, val minPlayers: Int = 2)
+
+/** Los juegos que se pueden meter en el tablero cuando hay un solo móvil. */
+val OnePhoneMinis = mapOf(
+    Game.PALABRAS to Mini(R.string.mini_palabras),
+    Game.IMPOSTOR to Mini(R.string.mini_impostor, 3),
+    Game.RONDAS to Mini(R.string.mini_rondas),
+    Game.FRENTE to Mini(R.string.mini_frente),
+    Game.SINTONIA to Mini(R.string.mini_sintonia),
+    Game.BOMBA to Mini(R.string.mini_bomba),
+    Game.ARTISTA to Mini(R.string.mini_artista, 4),
+    Game.PISTA to Mini(R.string.mini_pista, 3),
+    Game.DIBUJA to Mini(R.string.mini_dibuja),
+    Game.PREFIERES to Mini(R.string.mini_prefieres),
+)
+
+@Composable
+fun MiniGame(game: Game, mini: MiniPlay) {
+    val decks = mini.party.decks
+    when (game) {
+        Game.PALABRAS, Game.RONDAS, Game.DIBUJA -> RaceMini(game, mini)
+        Game.FRENTE -> FrenteMini(mini)
+        Game.SINTONIA -> SintoniaMini(mini)
+        Game.BOMBA -> BombaMini(mini)
+        Game.PREFIERES -> PrefieresMini(mini)
+        Game.IMPOSTOR -> ImpostorGame(
+            mini.party,
+            mini.onExit,
+            start = rememberSaveable { dealImpostor(mini.names, ImpostorOptions(), decks).copy(singleVote = true) },
+            onEnd = { end -> mini.finish { player -> hiddenCoins(end.roles[player] != ImpostorRole.INNOCENT, end.groupWins) } },
+        )
+        Game.ARTISTA -> ArtistaGame(
+            mini.party,
+            mini.onExit,
+            start = rememberSaveable { dealArtista(mini.names, ArtistaOptions(laps = 1), decks) },
+            onEnd = { end -> mini.finish { player -> hiddenCoins(player in end.fakes, !end.fakesWin) } },
+        )
+        Game.PISTA -> PistaGame(
+            mini.party,
+            mini.onExit,
+            // La ronda decide quién adivina.
+            start = rememberSaveable { Pista(mini.names, mini.active + 1, mini.active) },
+            onEnd = { end -> mini.finish { player -> clueCoins(player == mini.active, end.lastHit) } },
+        )
+        else -> error("$game no está en el tablero")
+    }
+}
+
+/** En los juegos con alguien que finge, gana el grupo o gana esa persona. */
+fun hiddenCoins(isHidden: Boolean, groupWins: Boolean) = when {
+    isHidden == groupWins -> 0
+    isHidden -> IMPOSTOR_COINS
+    else -> GROUP_COINS
+}
+
+fun clueCoins(isGuesser: Boolean, hit: Boolean) = if (!hit) 0 else if (isGuesser) GUESSER_COINS else 1
+
+@Composable
+fun MiniScreen(
+    game: Game,
+    mini: MiniPlay,
+    step: Any?,
+    actions: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) = PlayScreen(game, playing = true, mini.onExit, step, actions = actions, content = content)
+
+/** Una persona explica, imita o dibuja, y cobra a medias con quien lo adivine. */
+@Composable
+private fun RaceMini(game: Game, mini: MiniPlay) {
+    val decks = mini.party.decks
+    val effects = mini.party.effects
+    val draws = game == Game.DIBUJA
+
+    fun draw() = when (game) {
+        Game.PALABRAS -> drawPalabras(decks, PalabrasDeck.CLASSIC)
+        Game.RONDAS -> cardTitle(decks.draw("temas", decks.themed(MimeThemes)))
+        else -> cardTitle(decks.draw("temas", decks.themed(DrawingThemes)))
+    }
+
+    var card by rememberSaveable { mutableStateOf(draw()) }
+    /** Quién ha acertado cada palabra. */
+    var hits by rememberSaveable { mutableStateOf(emptyList<Int>()) }
+    var strokes by rememberSaveable { mutableStateOf(emptyList<PenStroke>()) }
+    var pen by rememberSaveable { mutableIntStateOf(0) }
+    var hidden by rememberSaveable { mutableStateOf(false) }
+
+    fun next() {
+        card = draw()
+        strokes = emptyList()
+        hidden = false
+    }
+
+    MiniScreen(
+        game,
+        mini,
+        step = card,
+        actions = {
+            if (draws && !hidden) {
+                BigButton(stringResource(R.string.dibuja_hide), { hidden = true })
+                return@MiniScreen
+            }
+            Hint(stringResource(R.string.mini_who_guessed))
+            Names(mini.names, mini.active) {
+                effects.hit()
+                hits = hits + it
+                next()
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton({ hits = hits.dropLast(1) }, Modifier.weight(1f), enabled = hits.isNotEmpty()) {
+                    Text(stringResource(R.string.mini_undo_hit, hits.size))
+                }
+                TextButton({
+                    effects.pass()
+                    next()
+                }, Modifier.weight(1f)) { Text(stringResource(R.string.pass)) }
+            }
+        },
+    ) {
+        Countdown("race", if (draws) DRAW_SECONDS else MINI_SECONDS, effects) {
+            val each = if (draws) DRAW_COINS else 1
+            mini.finish { player -> each * if (player == mini.active) hits.size else hits.count { it == player } }
+        }
+        when {
+            game == Game.PALABRAS -> PalabrasCard(card)
+            draws && hidden -> {
+                DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
+                PenPicker(pen) { pen = it }
+            }
+            else -> {
+                WordCard(card, game.color)
+                Hint(stringResource(if (draws) R.string.pass_phone_secret else R.string.mini_mime))
+            }
+        }
+    }
+}
+
+/** Lo que se puede contar con gestos. */
+private val MimeThemes = setOf("Animales", "Objetos", "Profesiones", "Deportes y juegos", "Transporte", "Acciones")
+
+/** Botones con el resto de personas, dos por fila. */
+@Composable
+private fun Names(names: List<String>, except: Int, onClick: (Int) -> Unit) {
+    names.indices.filter { it != except }.chunked(2).forEach { pair ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            pair.forEach { BigButton(names[it], { onClick(it) }, Modifier.weight(1f)) }
+        }
+    }
+}
+
+/** Quien ha caído predice qué elegirá la mayoría. */
+@Composable
+private fun PrefieresMini(mini: MiniPlay) {
+    val decks = mini.party.decks
+
+    fun draw() = decks.draw("dilemas", decks.cards(R.raw.dilemas))
+
+    var card by rememberSaveable { mutableStateOf(draw()) }
+    var bet by rememberSaveable { mutableIntStateOf(-1) }
+    MiniScreen(
+        Game.PREFIERES,
+        mini,
+        step = bet,
+        actions = {
+            if (bet < 0) {
+                SecondaryButton(stringResource(R.string.prefieres_next), { card = draw() })
+            } else {
+                SecondaryButton(stringResource(R.string.mini_prefieres_wrong), { mini.finish { if (it == mini.active) 0 else 1 } })
+                BigButton(stringResource(R.string.mini_prefieres_right), { mini.finish { if (it == mini.active) GUESSER_COINS else 0 } })
+            }
+        },
+    ) {
+        val name = mini.names[mini.active]
+        Hint(if (bet < 0) stringResource(R.string.mini_prefieres_bet, name) else stringResource(R.string.mini_prefieres_vote))
+        listOf(cardTitle(card), card.substringAfter(':').trim()).forEachIndexed { option, text ->
+            if (option == 1) Hint(stringResource(R.string.prefieres_or))
+            PrefieresOption(option, text, enabled = bet < 0, onClick = { bet = option }) {
+                if (bet == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
+
+/** Duelo de reflejos: cada persona tiene media pantalla y gana la primera que toca cuando se pone verde. */
+@Composable
+fun ReflexDuel(names: List<String>, effects: Effects, onExit: () -> Unit, onWinner: (Int) -> Unit) {
+    var started by rememberSaveable { mutableStateOf(false) }
+    var green by rememberSaveable { mutableStateOf(false) }
+    var winner by rememberSaveable { mutableIntStateOf(-1) }
+    /** Quien ha tocado antes de tiempo, que pierde. */
+    var early by rememberSaveable { mutableStateOf(false) }
+    val paused = LocalPaused.current
+    LeaveGuard(playing = true, onExit) {
+        if (!started || winner >= 0) {
+            // La pantalla partida se explica antes, porque en el duelo no da tiempo a leer.
+            Column(Modifier.fillMaxSize().padding(24.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
+                if (winner < 0) {
+                    Headline(stringResource(R.string.duel_versus, names[0], names[1]))
+                    Hint(stringResource(R.string.duel_help))
+                    BigButton(stringResource(R.string.duel_start), { started = true })
+                } else {
+                    Headline(stringResource(R.string.winner, names[winner]))
+                    if (early) Hint(stringResource(R.string.duel_early, names[1 - winner]))
+                    BigButton(stringResource(R.string.next), { onWinner(winner) })
+                }
+            }
+            return@LeaveGuard
+        }
+        LaunchedEffect(paused) {
+            if (paused || green) return@LaunchedEffect
+            delay(ReadyMs.random())
+            effects.hit()
+            green = true
+        }
+
+        fun touch(player: Int) {
+            if (winner >= 0) return
+            early = !green
+            winner = if (green) player else 1 - player
+            if (early) effects.foul() else effects.hit()
+        }
+        Column(Modifier.fillMaxSize()) {
+            DuelHalf(names[1], green, Modifier.weight(1f).rotate(180f)) { touch(1) }
+            DuelHalf(names[0], green, Modifier.weight(1f)) { touch(0) }
+        }
+    }
+}
+
+private val WaitColor = Color(0xFFE8857F)
+private val GoColor = Color(0xFF3FD3A5)
+
+@Composable
+private fun DuelHalf(name: String, green: Boolean, modifier: Modifier, onTouch: () -> Unit) {
+    val text = stringResource(if (green) R.string.duel_now else R.string.duel_wait)
+    Surface(
+        modifier
+            .fillMaxWidth()
+            .padding(4.dp)
+            .semantics {
+                onClick(name) {
+                    onTouch()
+                    true
+                }
+            }
+            // Cuenta al apoyar el dedo, no al levantarlo.
+            .pointerInput(green) { awaitEachGesture { awaitFirstDown().consume().also { onTouch() } } },
+        CardShape,
+        if (green) GoColor else WaitColor,
+        Ink,
+    ) {
+        Box(Modifier.fillMaxSize(), Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(name, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+                Text(text, style = MaterialTheme.typography.displaySmall)
+            }
+        }
+    }
+}

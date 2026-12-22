@@ -142,6 +142,7 @@ private fun TroulaApp(party: Party) {
 @Composable
 private fun PlayGame(game: Game, party: Party, onExit: () -> Unit) {
     when (game) {
+        Game.ESMORGA -> EsmorgaGame(party, onExit)
         Game.PALABRAS -> PalabrasGame(party, onExit)
         Game.IMPOSTOR -> ImpostorGame(party, onExit)
         Game.RONDAS -> RondasGame(party, onExit)

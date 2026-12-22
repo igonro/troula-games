@@ -2,6 +2,8 @@
 
 Colección de juegos de fiesta para Android pensada para jugar con amigos y familia sin internet. Se puede compartir un móvil o conectar varios en una red local. Solo hace falta la aplicación en el móvil que crea la sala: quien tenga un iPhone o no quiera instalarla entra desde el navegador con un código QR.
 
+**Modo tablero:** La esmorga junta versiones cortas de los juegos en un tablero con dado, monedas y estrellas, todos contra todos o por equipos.
+
 **Juegos:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Teléfono escacharrado, Sintonía, La bomba, El falso artista, Pista única, Respuestas falsas, Mentalidad de rebaño, La aldea, Código secreto, Categorías, Caos cooperativo, Dibuja y adivina y ¿Qué prefieres?
 
 ## Instalar
