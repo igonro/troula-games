@@ -19,7 +19,7 @@ class EsmorgaPlayTest : PlayTest() {
 
     @Test
     fun choosesTeamsAndGames() {
-        open("La esmorga")
+        open("Modo Esmorga")
         shows("Todos contra todos")
         tap("Por equipos")
         shows("Jugador 1 + Jugador 3")
@@ -58,7 +58,7 @@ class EsmorgaPlayTest : PlayTest() {
     /** Partida entera con un solo juego. Los dados son al azar, así que en cada paso se hace lo que pida la pantalla. */
     @Test
     fun playsAWholeGame() {
-        open("La esmorga")
+        open("Modo Esmorga")
         repeat(2) { tapIcon("Reducir: Jugadores") }
         repeat(3) { tapIcon("Reducir: Rondas") }
         listOf("Palabras prohibidas", "Tres rondas", "En la frente", "Sintonía", "Dibuja y adivina", "¿Qué prefieres?").forEach {

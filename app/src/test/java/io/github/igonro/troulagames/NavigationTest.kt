@@ -184,7 +184,7 @@ class NavigationTest {
     }
 
     @Test
-    fun playsEsmorgaWithOnePhoneEach() = host("La esmorga", "Leo") { guests ->
+    fun playsEsmorgaWithOnePhoneEach() = host("Modo Esmorga", "Leo") { guests ->
         val guest = guests.single()
         fun phase() = guest.state?.view?.getJSONObject("state")?.getString("phase")
         // Empieza cualquiera. Si le toca a Leo, el anfitrión puede jugar por él.

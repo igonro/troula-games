@@ -16,7 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Los minijuegos de La esmorga, jugados sueltos. */
+/** Los minijuegos del Modo Esmorga, jugados sueltos. */
 class MinisPlayTest : PlayTest() {
     private var coins: List<Int>? = null
 

@@ -12,7 +12,7 @@ import io.github.igonro.troulagames.Esmorga.Phase
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** La esmorga con un móvil por persona. Los minijuegos son las partidas de varios móviles de cada juego. */
+/** Modo Esmorga con un móvil por persona. Los minijuegos son las partidas de varios móviles de cada juego. */
 class EsmorgaRoom(private var game: Esmorga, private val games: List<Game>, private val createMini: (Esmorga) -> RoomGame) : RoomGame {
     private var mini: RoomGame? = null
 

@@ -182,7 +182,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
     }
 }
 
-/** Un solo turno de Sintonía para La esmorga. */
+/** Un solo turno de Sintonía para el Modo Esmorga. */
 @Composable
 fun SintoniaMini(mini: MiniPlay) {
     fun newClue(game: Sintonia) = game.clue(mini.party.decks.draw("escalas", mini.party.decks.cards(R.raw.escalas)), (5..95).random())

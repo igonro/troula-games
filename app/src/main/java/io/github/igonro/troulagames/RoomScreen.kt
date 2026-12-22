@@ -58,7 +58,7 @@ data class RoomPlay(
     /** Empieza otra igual con quienes sigan en la sala. Solo puede hacerlo el anfitrión. */
     val onAgain: () -> Unit,
     val onLeave: () -> Unit,
-    /** Si es un minijuego de La esmorga. Al terminar se vuelve al tablero. */
+    /** Si es un minijuego del Modo Esmorga. Al terminar se vuelve al tablero. */
     val onBoard: Boolean = false,
 )
 
@@ -133,7 +133,7 @@ fun RoomGameScreen(game: Game, play: RoomPlay) = when (game) {
     Game.IMPOSTOR -> ImpostorScreen(play)
     Game.ARTISTA -> ArtistaScreen(play)
     Game.CODIGO -> CodigoScreen(play)
-    // Estos solo se juegan con varios móviles dentro de La esmorga.
+    // Estos solo se juegan con varios móviles dentro del Modo Esmorga.
     Game.PALABRAS, Game.RONDAS -> RaceScreen(game, play)
     Game.BOMBA -> BombaScreen(play)
     Game.PREFIERES -> PrefieresScreen(play)

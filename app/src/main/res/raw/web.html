@@ -271,7 +271,7 @@ document.addEventListener('visibilitychange', () => {
 // ——— Lo que se escribe o dibuja en la partida, que se conserva aunque se recargue la página. ———
 
 let boxes = {}
-/** Va delante de cada clave para que un minijuego de La esmorga no vea lo que se escribió en otro. */
+/** Va delante de cada clave para que un minijuego del Modo Esmorga no vea lo que se escribió en otro. */
 let scope = ''
 const loadBoxes = match => {
   const saved = JSON.parse(stored(sessionStorage, 'boxes') || 'null')
@@ -420,7 +420,7 @@ const legend = () => h('div', { class: 'board' }, Object.values(codes).map(it =>
   h('button', { disabled: true, style: `font-size:13px;background:${it.color};color:${it.text}` }, it.label)))
 const team = (code, ...children) => h('div', { class: 'team', style: `background:${code.color};color:${code.text}` }, children)
 
-// ——— La esmorga: el tablero y los minijuegos que solo existen dentro de ella ———
+// ——— Modo Esmorga: el tablero y los minijuegos que solo existen dentro de ella ———
 
 const SPECIAL = '#3B2A85'
 const FACE_MS = 640
@@ -733,7 +733,7 @@ const screens = {
     if (view.phase === 'END') return { content: [big(f(t.winner, view.winner)), scores(view)], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
-    // Sin meta es una sola pregunta de La esmorga.
+    // Sin meta es una sola pregunta del Modo Esmorga.
     const top = [view.goal > 0 && hint(f(t.round, view.round)), title(view.question)]
     if (view.done) return { content: [top, waiting(view.waiting)] }
     if (view.phase === 'WRITE') {
@@ -1130,7 +1130,7 @@ function render() {
   const playing = inside && room.game && room.view
   if (!playing || !room.view.state || room.view.state.phase !== 'MOVE') rollStart = 0
   const screen = !inside ? outside() : !room.game ? lobby() : playing ? screens[room.game](room.view) : { content: hint(t.room_wait_game) }
-  // En La esmorga, la cabecera y las instrucciones son las del minijuego.
+  // En el Modo Esmorga, la cabecera y las instrucciones son las del minijuego.
   const game = inside && room.game && games[screen.game || room.game]
   const view = game && room.view || {}
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')

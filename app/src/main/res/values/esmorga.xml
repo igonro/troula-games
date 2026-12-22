@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="esmorga_name">La esmorga</string>
+    <string name="esmorga_name">Modo Esmorga</string>
     <string name="esmorga_tagline">Todos los juegos en un tablero. Tira el dado y ve a por las estrellas.</string>
     <string-array name="esmorga_steps">
         <item>Tirad el dado por turnos y avanzad por el tablero. Gana quien tenga más estrellas al terminar las rondas. Si hay empate, cuentan las monedas.</item>

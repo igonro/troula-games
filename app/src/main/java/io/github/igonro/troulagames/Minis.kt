@@ -43,7 +43,7 @@ private const val DRAW_COINS = 2
 const val GUESSER_COINS = 3
 private val ReadyMs = 2_000L..6_000L
 
-/** Minijuego de La esmorga en un solo móvil. */
+/** Minijuego del Modo Esmorga en un solo móvil. */
 class MiniPlay(
     val party: Party,
     val names: List<String>,

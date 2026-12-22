@@ -56,7 +56,7 @@ interface RoomGame {
     val tickMs: Long get() = 0
     fun tick() = Unit
 
-    /** Monedas que gana cada persona cuando se juega dentro de La esmorga, o null si aún no ha terminado. */
+    /** Monedas que gana cada persona cuando se juega dentro del Modo Esmorga, o null si aún no ha terminado. */
     val coins: List<Int>? get() = null
 }
 

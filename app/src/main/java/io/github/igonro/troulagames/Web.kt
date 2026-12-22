@@ -295,7 +295,7 @@ private fun webData(resources: Resources): JSONObject {
         )
 }
 
-/** Textos y colores de La esmorga. */
+/** Textos y colores del Modo Esmorga. */
 private fun partyData(resources: Resources): JSONObject {
     fun texts(title: Int, help: Int) = JSONObject().put("title", resources.getString(title)).put("help", resources.getString(help))
     val bonusIcons = mapOf(Bonus.WINS to Game.ESMORGA.name, Bonus.UNLUCKY to Game.BOMBA.name, Bonus.COINS to "COIN")

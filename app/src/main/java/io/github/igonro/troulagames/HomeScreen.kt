@@ -144,7 +144,7 @@ private fun ConnectBanner(onClick: () -> Unit) {
 
 @Composable
 private fun GameCard(game: Game, onGame: (Game) -> Unit) {
-    // La esmorga junta los demás juegos, así que ocupa todo el ancho.
+    // El Modo Esmorga junta los demás juegos, así que ocupa todo el ancho.
     val wide = game == Game.ESMORGA
     val height = if (wide) Modifier.heightIn(min = 144.dp) else Modifier.height(176.dp * fontScale())
     Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height), shape = CardShape, color = game.color, contentColor = Ink) {

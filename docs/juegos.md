@@ -4,7 +4,7 @@ Propuestas para una aplicación Android de juegos para fiestas, sobremesas y reu
 
 Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los de retos y los de confesiones al estilo de «Yo nunca».
 
-## La esmorga
+## Modo Esmorga
 
 **2–10 · Individual o por equipos · 1 o varios móviles.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
 

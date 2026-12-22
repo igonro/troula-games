@@ -14,7 +14,7 @@ import org.json.JSONObject
 private const val MAX_ANSWER = 40
 private const val REBANO_GOAL = 8
 
-/** Monedas en La esmorga por acertar con la mayoría y las que pierde quien responde lo más raro. */
+/** Monedas en el Modo Esmorga por acertar con la mayoría y las que pierde quien responde lo más raro. */
 private const val HERD_COINS = 3
 private const val SHEEP_COINS = 2
 

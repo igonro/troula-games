@@ -173,7 +173,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
     }
 }
 
-/** Un solo turno de En la frente para La esmorga. */
+/** Un solo turno de En la frente para el Modo Esmorga. */
 @Composable
 fun FrenteMini(mini: MiniPlay) {
     val effects = mini.party.effects

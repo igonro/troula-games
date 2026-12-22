@@ -155,7 +155,7 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
 fun drawBomba(decks: Decks, syllable: Boolean) =
     if (syllable) decks.draw("silabas", decks.cards(R.raw.silabas)).uppercase() else cardTitle(decks.draw("categorias", decks.cards(R.raw.categorias)))
 
-/** Una sola bomba para La esmorga: quien la tenga al explotar pierde monedas. */
+/** Una sola bomba para el Modo Esmorga: quien la tenga al explotar pierde monedas. */
 @Composable
 fun BombaMini(mini: MiniPlay) {
     val effects = mini.party.effects

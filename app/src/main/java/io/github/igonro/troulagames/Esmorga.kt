@@ -79,7 +79,7 @@ data class EsmorgaOptions(
 ) : Serializable
 
 /**
- * La esmorga: un tablero circular en el que se tira el dado, se ganan monedas con minijuegos y se compran estrellas.
+ * Modo Esmorga: un tablero circular en el que se tira el dado, se ganan monedas con minijuegos y se compran estrellas.
  * Sirve igual con un móvil que con varios. Todo avanza con [act], que ignora lo que no tenga sentido en cada momento.
  */
 data class Esmorga(
