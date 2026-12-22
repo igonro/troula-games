@@ -63,13 +63,13 @@ class Decks(private val context: Context) {
     /** Saca una carta al azar. [name] identifica el mazo entre partidas. */
     fun draw(name: String, cards: List<String>) = draw(name, cards, 1).first()
 
-    /** Saca varias cartas distintas. */
-    fun draw(name: String, cards: List<String>, count: Int): List<String> {
+    /** Saca varias cartas distintas. [key] es lo que se guarda para recordar cada una. */
+    fun draw(name: String, cards: List<String>, count: Int, key: (String) -> String = ::cardTitle): List<String> {
         val used = seen.getStringSet(name, null).orEmpty()
-        val (repeated, fresh) = cards.shuffled().partition { cardTitle(it) in used }
+        val (repeated, fresh) = cards.shuffled().partition { key(it) in used }
         val drawn = (fresh + repeated).take(count)
-        val kept = if (fresh.size < count) used - cards.map(::cardTitle).toSet() else used
-        seen.edit { putStringSet(name, kept + drawn.map(::cardTitle)) }
+        val kept = if (fresh.size < count) used - cards.map(key).toSet() else used
+        seen.edit { putStringSet(name, kept + drawn.map(key)) }
         return drawn
     }
 }

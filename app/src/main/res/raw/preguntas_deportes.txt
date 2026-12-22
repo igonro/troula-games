@@ -1,0 +1,500 @@
+¿Qué deporte practica o practicaba Rafa Nadal?|Tenis|Piragüismo|Esquí|Ciclismo
+¿Qué deporte practica o practicaba Pau Gasol?|Baloncesto|Golf|Automovilismo|Halterofilia
+¿Qué deporte practica o practicaba Fernando Alonso?|Automovilismo|Motociclismo|Piragüismo|Carreras de montaña
+¿Qué deporte practica o practicaba Miguel Induráin?|Ciclismo|Carreras de montaña|Automovilismo|Gimnasia artística
+¿Qué deporte practica o practicaba Marc Márquez?|Motociclismo|Baloncesto|Automovilismo|Piragüismo
+¿Qué deporte practica o practicaba Mireia Belmonte?|Natación|Patinaje artístico|Fútbol|Automovilismo
+¿Qué deporte practica o practicaba Seve Ballesteros?|Golf|Triatlón|Automovilismo|Boxeo
+¿Qué deporte practica o practicaba Carolina Marín?|Bádminton|Patinaje artístico|Gimnasia artística|Baloncesto
+¿Qué deporte practica o practicaba Saúl Craviotto?|Piragüismo|Carreras de montaña|Tenis|Natación
+¿Qué deporte practica o practicaba Iker Casillas?|Fútbol|Patinaje artístico|Boxeo|Piragüismo
+¿Qué deporte practica o practicaba Javier Fernández, campeón del mundo sobre hielo?|Patinaje artístico|Ciclismo|Halterofilia|Triatlón
+¿Qué deporte practica o practicaba Lydia Valentín?|Halterofilia|Natación|Esquí|Carreras de montaña
+¿Qué deporte practica o practicaba Ona Carbonell?|Natación artística|Patinaje artístico|Gimnasia artística|Esquí
+¿Qué deporte practica o practicaba Garbiñe Muguruza?|Tenis|Triatlón|Golf|Boxeo
+¿Qué deporte practica o practicaba Teresa Perales?|Natación|Baloncesto|Gimnasia artística|Esquí
+¿Qué deporte practica o practicaba Carlos Sainz padre?|Automovilismo|Patinaje artístico|Ciclismo|Halterofilia
+¿Qué deporte practica o practicaba Javier Gómez Noya?|Triatlón|Automovilismo|Boxeo|Piragüismo
+¿Qué deporte practica o practicaba Paquito Fernández Ochoa?|Esquí|Ciclismo|Motociclismo|Carreras de montaña
+¿Qué deporte practica o practicaba Ángel Nieto?|Motociclismo|Natación artística|Natación|Carreras de montaña
+¿Qué deporte practica o practicaba Poli Díaz, el Potro de Vallecas?|Boxeo|Patinaje artístico|Halterofilia|Ciclismo
+¿Qué deporte practica o practicaba Gervasio Deferr?|Gimnasia artística|Automovilismo|Natación artística|Natación
+¿Qué deporte practica o practicaba Jon Rahm?|Golf|Patinaje artístico|Halterofilia|Carreras de montaña
+¿Qué deporte practica o practicaba Kilian Jornet?|Carreras de montaña|Natación artística|Piragüismo|Patinaje artístico
+¿Qué deporte practica o practicaba Michael Jordan?|Baloncesto|Rugby|Esquí|Fútbol
+¿Qué deporte practica o practicaba Usain Bolt?|Atletismo|Boxeo|Motociclismo|Hockey sobre hielo
+¿Qué deporte practica o practicaba Michael Phelps?|Natación|Fútbol|Skateboard|Atletismo
+¿Qué deporte practica o practicaba Roger Federer?|Tenis|Natación|Surf|Ciclismo
+¿Qué deporte practica o practicaba Muhammad Ali?|Boxeo|Natación|Béisbol|Yudo
+¿Qué deporte practica o practicaba Tiger Woods?|Golf|Ajedrez|Surf|Baloncesto
+¿Qué deporte practica o practicaba Simone Biles?|Gimnasia artística|Tenis|Baloncesto|Skateboard
+¿Qué deporte practica o practicaba Pelé?|Fútbol|Hockey sobre hielo|Tenis|Ajedrez
+¿Qué deporte practica o practicaba Valentino Rossi?|Motociclismo|Ciclismo|Golf|Automovilismo
+¿Qué deporte practica o practicaba Michael Schumacher?|Automovilismo|Ajedrez|Motociclismo|Surf
+¿Qué deporte practica o practicaba Eddy Merckx?|Ciclismo|Motociclismo|Ajedrez|Surf
+¿Qué deporte practica o practicaba Magnus Carlsen?|Ajedrez|Esquí|Boxeo|Baloncesto
+¿Qué deporte practica o practicaba Tom Brady?|Fútbol americano|Béisbol|Golf|Boxeo
+¿Qué deporte practica o practicaba Babe Ruth?|Béisbol|Natación|Rugby|Fútbol americano
+¿Qué deporte practica o practicaba Jonah Lomu?|Rugby|Ciclismo|Natación|Motociclismo
+¿Qué deporte practica o practicaba Tony Hawk?|Skateboard|Esquí|Golf|Fútbol americano
+¿Qué deporte practica o practicaba Serena Williams?|Tenis|Béisbol|Golf|Automovilismo
+¿Qué deporte practica o practicaba Kelly Slater?|Surf|Boxeo|Béisbol|Automovilismo
+¿Qué deporte practica o practicaba Teddy Riner?|Yudo|Rugby|Baloncesto|Hockey sobre hielo
+¿Qué deporte practica o practicaba Eliud Kipchoge?|Atletismo|Gimnasia artística|Hockey sobre hielo|Fútbol americano
+¿Qué deporte practica o practicaba Wayne Gretzky?|Hockey sobre hielo|Esquí|Yudo|Tenis
+¿Qué deporte practica o practicaba Lindsey Vonn?|Esquí|Gimnasia artística|Fútbol|Boxeo
+¿Con qué selección jugaba el futbolista Diego Armando Maradona?|Argentina|Alemania|Liberia|Bélgica
+¿Con qué selección jugaba el futbolista Johan Cruyff?|Países Bajos|Liberia|Bulgaria|Italia
+¿Con qué selección jugaba el futbolista Zinedine Zidane?|Francia|Egipto|Portugal|México
+¿Con qué selección jugaba el futbolista Franz Beckenbauer?|Alemania|España|Brasil|Suecia
+¿Con qué selección jugaba el futbolista Ronaldinho?|Brasil|Suecia|Italia|Costa de Marfil
+¿Con qué selección jugaba el futbolista Cristiano Ronaldo?|Portugal|Alemania|Argentina|Camerún
+¿Con qué selección jugaba el futbolista Paolo Maldini?|Italia|Inglaterra|Francia|Brasil
+¿Con qué selección jugaba el futbolista David Beckham?|Inglaterra|Países Bajos|Brasil|Camerún
+¿Con qué selección jugaba el futbolista Samuel Eto'o?|Camerún|Bulgaria|Alemania|Gales
+¿Con qué selección jugaba el futbolista Hugo Sánchez?|México|Portugal|Croacia|España
+¿Con qué selección jugaba el futbolista Luka Modrić?|Croacia|Polonia|Bulgaria|Suecia
+¿Con qué selección jugaba el futbolista Zlatan Ibrahimović?|Suecia|Portugal|Uruguay|Gales
+¿Con qué selección jugaba el futbolista Hristo Stoichkov?|Bulgaria|México|Alemania|Costa de Marfil
+¿Con qué selección jugaba el futbolista Didier Drogba?|Costa de Marfil|Camerún|Países Bajos|Suecia
+¿Con qué selección jugaba el futbolista Luis Suárez, delantero famoso por un mordisco?|Uruguay|Países Bajos|Croacia|México
+¿Con qué selección jugaba el futbolista George Weah?|Liberia|Noruega|Portugal|Alemania
+¿Con qué selección jugaba el futbolista Gareth Bale?|Gales|Países Bajos|Polonia|Italia
+¿Con qué selección jugaba el futbolista Robert Lewandowski?|Polonia|Brasil|Italia|Alemania
+¿Con qué selección jugaba el futbolista Erling Haaland?|Noruega|Egipto|Brasil|Gales
+¿Con qué selección jugaba el futbolista Mohamed Salah?|Egipto|Suecia|Gales|Bulgaria
+¿Con qué selección jugaba el futbolista Kevin De Bruyne?|Bélgica|Suecia|Noruega|Francia
+¿Con qué selección jugaba el futbolista Andrés Iniesta?|España|Suecia|Bulgaria|Costa de Marfil
+¿De qué ciudad es el equipo de fútbol Celta?|Vigo|Madrid|Santander|San Sebastián
+¿De qué ciudad es el equipo de fútbol Deportivo?|A Coruña|Bilbao|Gijón|Barcelona
+¿De qué ciudad es el equipo de fútbol Betis?|Sevilla|Gijón|A Coruña|San Sebastián
+¿De qué ciudad es el equipo de fútbol Atlético Osasuna?|Pamplona|San Sebastián|Vigo|Gijón
+¿De qué ciudad es el equipo de fútbol Real Sociedad?|San Sebastián|Madrid|Huelva|Barcelona
+¿De qué ciudad es el equipo de fútbol Sporting?|Gijón|San Sebastián|Barcelona|Bilbao
+¿De qué ciudad es el equipo de fútbol Athletic Club?|Bilbao|Pamplona|Santander|San Sebastián
+¿De qué ciudad es el equipo de fútbol Levante?|Valencia|Bilbao|Pamplona|Gijón
+¿De qué ciudad es el equipo de fútbol Espanyol?|Barcelona|Santiago de Compostela|Pamplona|San Sebastián
+¿De qué ciudad es el equipo de fútbol Rayo Vallecano?|Madrid|Valencia|Pamplona|Gijón
+¿De qué ciudad es el equipo de fútbol Racing, con camiseta blanca y verde?|Santander|A Coruña|Vigo|Valencia
+¿De qué ciudad es el equipo de fútbol Recreativo, decano del fútbol español?|Huelva|Santiago de Compostela|A Coruña|Vigo
+¿De qué ciudad es el equipo de fútbol Compostela?|Santiago de Compostela|Vigo|Huelva|Valencia
+¿De qué ciudad es el equipo de fútbol Juventus?|Turín|Ámsterdam|Buenos Aires|Estambul
+¿De qué ciudad es el equipo de fútbol Inter?|Milán|Londres|Múnich|Ámsterdam
+¿De qué ciudad es el equipo de fútbol Lazio?|Roma|Milán|Lisboa|Ámsterdam
+¿De qué ciudad es el equipo de fútbol Ajax?|Ámsterdam|Estambul|Turín|Bruselas
+¿De qué ciudad es el equipo de fútbol Benfica?|Lisboa|Roma|Dortmund|Glasgow
+¿De qué ciudad es el equipo de fútbol Boca Juniors?|Buenos Aires|Milán|Bruselas|Glasgow
+¿De qué ciudad es el equipo de fútbol Everton?|Liverpool|Ámsterdam|Estambul|Bruselas
+¿De qué ciudad es el equipo de fútbol Arsenal?|Londres|Turín|Ámsterdam|Múnich
+¿De qué ciudad es el equipo de fútbol Celtic?|Glasgow|Dortmund|Turín|Roma
+¿De qué ciudad es el equipo de fútbol Galatasaray?|Estambul|Glasgow|Buenos Aires|Ámsterdam
+¿De qué ciudad es el equipo de fútbol Borussia más famoso, de camiseta amarilla?|Dortmund|Múnich|Bruselas|Glasgow
+¿De qué ciudad es el equipo de fútbol Bayern?|Múnich|Bruselas|Ámsterdam|Turín
+¿De qué ciudad es el equipo de fútbol Anderlecht?|Bruselas|Estambul|Buenos Aires|Liverpool
+¿Qué equipo juega en el estadio Santiago Bernabéu?|Real Madrid|Barcelona|Málaga|Valencia
+¿Qué equipo juega en el estadio Camp Nou?|Barcelona|Real Madrid|Sporting|Manchester United
+¿Qué equipo juega en el estadio San Mamés?|Athletic Club|Real Madrid|Málaga|Sporting
+¿Qué equipo juega en el estadio Mestalla?|Valencia|Barcelona|River Plate|Sevilla
+¿Qué equipo juega en el estadio Benito Villamarín?|Betis|Sporting|River Plate|Barcelona
+¿Qué equipo juega en el estadio Ramón Sánchez-Pizjuán?|Sevilla|River Plate|Barcelona|Osasuna
+¿Qué equipo juega en el estadio Balaídos?|Celta|Liverpool|Valencia|Barcelona
+¿Qué equipo juega en el estadio Riazor?|Deportivo de La Coruña|Boca Juniors|River Plate|Betis
+¿Qué equipo juega en el estadio La Rosaleda?|Málaga|Deportivo de La Coruña|Real Madrid|Sevilla
+¿Qué equipo juega en el estadio El Molinón?|Sporting|Sevilla|Boca Juniors|Osasuna
+¿Qué equipo juega en el estadio Anfield?|Liverpool|Celta|Sevilla|Osasuna
+¿Qué equipo juega en el estadio Old Trafford?|Manchester United|Deportivo de La Coruña|Liverpool|River Plate
+¿Qué equipo juega en el estadio La Bombonera?|Boca Juniors|River Plate|Valencia|Betis
+¿Qué equipo juega en el estadio el Monumental de Buenos Aires?|River Plate|Liverpool|Valencia|Barcelona
+¿Qué equipo juega en el estadio El Sadar?|Osasuna|Barcelona|Sporting|Málaga
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1992?|Barcelona|París|Atenas|Los Ángeles
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1996?|Atlanta|Berlín|México|Moscú
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2000?|Sídney|Montreal|París|Seúl
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2004?|Atenas|Moscú|Tokio|Río de Janeiro
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2008?|Pekín|Múnich|Moscú|México
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2012?|Londres|Sídney|Moscú|Seúl
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2016?|Río de Janeiro|Barcelona|Pekín|Atlanta
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2020, celebrados en 2021?|Tokio|Londres|Los Ángeles|México
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 2024?|París|Los Ángeles|Seúl|Múnich
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1936?|Berlín|Londres|Los Ángeles|Río de Janeiro
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1968?|México|Moscú|Berlín|Seúl
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1972?|Múnich|Atlanta|Londres|Montreal
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1976?|Montreal|Los Ángeles|Londres|México
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1980?|Moscú|Tokio|Londres|Río de Janeiro
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1984?|Los Ángeles|México|Moscú|Atlanta
+¿En qué ciudad fueron los Juegos Olímpicos de verano de 1988?|Seúl|Atenas|Barcelona|Atlanta
+¿Qué selección ganó el Mundial masculino de fútbol de 1930?|Uruguay|Francia|Inglaterra|Alemania Federal
+¿Qué selección ganó el Mundial masculino de fútbol de 1966?|Inglaterra|Brasil|Alemania|España
+¿Qué selección ganó el Mundial masculino de fútbol de 1970?|Brasil|Italia|Francia|Argentina
+¿Qué selección ganó el Mundial masculino de fútbol de 1974?|Alemania Federal|España|Brasil|Francia
+¿Qué selección ganó el Mundial masculino de fútbol de 1978?|Argentina|Francia|Inglaterra|Alemania
+¿Qué selección ganó el Mundial masculino de fútbol de 1982?|Italia|Alemania Federal|Francia|Uruguay
+¿Qué selección ganó el Mundial masculino de fútbol de 1986?|Argentina|Alemania Federal|Inglaterra|Brasil
+¿Qué selección ganó el Mundial masculino de fútbol de 1990?|Alemania Federal|Inglaterra|Alemania|Brasil
+¿Qué selección ganó el Mundial masculino de fútbol de 1994?|Brasil|Alemania Federal|España|Uruguay
+¿Qué selección ganó el Mundial masculino de fútbol de 1998?|Francia|España|Alemania Federal|Alemania
+¿Qué selección ganó el Mundial masculino de fútbol de 2002?|Brasil|Argentina|Alemania Federal|Uruguay
+¿Qué selección ganó el Mundial masculino de fútbol de 2006?|Italia|España|Francia|Uruguay
+¿Qué selección ganó el Mundial masculino de fútbol de 2010?|España|Uruguay|Inglaterra|Argentina
+¿Qué selección ganó el Mundial masculino de fútbol de 2014?|Alemania|Brasil|España|Alemania Federal
+¿Qué selección ganó el Mundial masculino de fútbol de 2018?|Francia|Inglaterra|Brasil|Argentina
+¿Qué selección ganó el Mundial masculino de fútbol de 2022?|Argentina|Francia|España|Inglaterra
+¿En qué país se jugó el Mundial masculino de fútbol de 1982?|España|Catar|Sudáfrica|México
+¿En qué país se jugó el Mundial masculino de fútbol de 1986?|México|Rusia|Alemania|Brasil
+¿En qué país se jugó el Mundial masculino de fútbol de 1990?|Italia|Rusia|Catar|México
+¿En qué país se jugó el Mundial masculino de fútbol de 1994?|Estados Unidos|Francia|Alemania|México
+¿En qué país se jugó el Mundial masculino de fútbol de 1998?|Francia|España|Italia|Brasil
+¿En qué país se jugó el Mundial masculino de fútbol de 2006?|Alemania|España|Francia|Brasil
+¿En qué país se jugó el Mundial masculino de fútbol de 2010?|Sudáfrica|Francia|España|Rusia
+¿En qué país se jugó el Mundial masculino de fútbol de 2014?|Brasil|Estados Unidos|Sudáfrica|Italia
+¿En qué país se jugó el Mundial masculino de fútbol de 2018?|Rusia|Sudáfrica|España|México
+¿En qué país se jugó el Mundial masculino de fútbol de 2022?|Catar|Francia|España|Brasil
+¿Cuántos jugadores tiene en el campo un equipo de fútbol?|11|5|2|7
+¿Cuántos jugadores tiene en el campo un equipo de baloncesto?|5|7|15|2
+¿Cuántos jugadores tiene en el campo un equipo de fútbol sala?|5|7|9|2
+¿Cuántos jugadores tiene en el campo un equipo de balonmano?|7|2|15|6
+¿Cuántos jugadores tiene en el campo un equipo de voleibol?|6|11|7|15
+¿Cuántos jugadores tiene en el campo un equipo de rugby a quince, contando todos?|15|5|9|11
+¿Cuántos jugadores tiene en el campo un equipo de waterpolo?|7|2|6|11
+¿Cuántos jugadores tiene en el campo un equipo de hockey hierba?|11|5|15|9
+¿Cuántos jugadores tiene en el campo un equipo de béisbol en defensa?|9|6|11|7
+¿Cuántos jugadores tiene en el campo un equipo de vóley playa?|2|15|6|9
+¿En qué deporte se usa un green y varios palos?|Golf|Pelota vasca|Yudo|Atletismo
+¿En qué deporte se usa un tatami y un cinturón de colores?|Yudo|Escalada|Bádminton|Gimnasia artística
+¿En qué deporte se usa un puck o disco?|Hockey sobre hielo|Pelota vasca|Voleibol|Atletismo
+¿En qué deporte se usa un florete?|Esgrima|Polo|Rugby|Pelota vasca
+¿En qué deporte se usa un volante con plumas?|Bádminton|Yudo|Voleibol|Polo
+¿En qué deporte se usa una red a 2,43 metros de altura?|Voleibol|Golf|Polo|Esgrima
+¿En qué deporte se usa un balón ovalado y una melé?|Rugby|Hockey sobre hielo|Esgrima|Gimnasia rítmica
+¿En qué deporte se usa una canasta a 3,05 metros?|Baloncesto|Hockey sobre hielo|Curling|Voleibol
+¿En qué deporte se usa una pértiga?|Atletismo|Polo|Bádminton|Gimnasia artística
+¿En qué deporte se usa piedras de granito que se deslizan y cepillos?|Curling|Rugby|Bádminton|Yudo
+¿En qué deporte se usa una pala y paredes de cristal?|Pádel|Voleibol|Yudo|Atletismo
+¿En qué deporte se usa magnesio y presas en una pared?|Escalada|Rugby|Pádel|Bádminton
+¿En qué deporte se usa una cesta punta y un frontón?|Pelota vasca|Baloncesto|Yudo|Pádel
+¿En qué deporte se usa caballos y mazos?|Polo|Esgrima|Gimnasia artística|Pelota vasca
+¿En qué deporte se usa un potro con arcos y unas anillas?|Gimnasia artística|Golf|Pelota vasca|Esgrima
+¿En qué deporte se usa una cinta, mazas y un aro?|Gimnasia rítmica|Atletismo|Golf|Hockey sobre hielo
+¿De qué deporte es el término «home run»?|Béisbol|Automovilismo|Bolos|Fútbol americano
+¿De qué deporte es el término «birdie»?|Golf|Ajedrez|Baloncesto|Tenis
+¿De qué deporte es el término «ippon»?|Yudo|Automovilismo|Fútbol americano|Béisbol
+¿De qué deporte es el término «touchdown»?|Fútbol americano|Automovilismo|Ciclismo|Golf
+¿De qué deporte es el término «set» y «ace»?|Tenis|Baloncesto|Ajedrez|Bolos
+¿De qué deporte es el término «jaque»?|Ajedrez|Automovilismo|Béisbol|Ciclismo
+¿De qué deporte es el término «triple doble»?|Baloncesto|Esgrima|Automovilismo|Béisbol
+¿De qué deporte es el término «pole position»?|Automovilismo|Bolos|Golf|Ciclismo
+¿De qué deporte es el término «maillot amarillo»?|Ciclismo|Automovilismo|Tenis|Baloncesto
+¿De qué deporte es el término «touché»?|Esgrima|Boxeo|Yudo|Ajedrez
+¿De qué deporte es el término «pleno» al tirar diez de golpe?|Bolos|Béisbol|Yudo|Baloncesto
+¿De qué deporte es el término «KO»?|Boxeo|Ciclismo|Yudo|Ajedrez
+¿Con qué país se relaciona el origen del yudo?|Japón|Brasil|Corea|China
+¿Con qué país se relaciona el origen del taekwondo?|Corea|China|Japón|Brasil
+¿Con qué país se relaciona el origen de la capoeira?|Brasil|China|Tailandia|Corea
+¿Con qué país se relaciona el origen del kung-fu?|China|Israel|Japón|Brasil
+¿Con qué país se relaciona el origen del muay thai?|Tailandia|Brasil|Corea|Israel
+¿Con qué país se relaciona el origen del krav magá?|Israel|China|Japón|Brasil
+¿De qué videojuego o saga es Mario?|Super Mario|Halo|The Legend of Zelda|Sonic the Hedgehog
+¿De qué videojuego o saga es Link?|The Legend of Zelda|Final Fantasy|Pokémon|Monkey Island
+¿De qué videojuego o saga es Pikachu?|Pokémon|The Last of Us|Sonic the Hedgehog|Super Mario
+¿De qué videojuego o saga es Lara Croft?|Tomb Raider|Sonic the Hedgehog|Minecraft|The Last of Us
+¿De qué videojuego o saga es Ryu y Ken?|Street Fighter|Assassin's Creed|The Last of Us|Minecraft
+¿De qué videojuego o saga es Sub-Zero y Scorpion?|Mortal Kombat|Pokémon|Sonic the Hedgehog|Metal Gear
+¿De qué videojuego o saga es Kratos?|God of War|Animal Crossing|Tomb Raider|Sonic the Hedgehog
+¿De qué videojuego o saga es Sonic?|Sonic the Hedgehog|Grand Theft Auto|Halo|The Legend of Zelda
+¿De qué videojuego o saga es el Creeper, que explota?|Minecraft|Uncharted|Street Fighter|Final Fantasy
+¿De qué videojuego o saga es Geralt de Rivia?|The Witcher|The Legend of Zelda|Sonic the Hedgehog|Super Mario
+¿De qué videojuego o saga es Ezio Auditore?|Assassin's Creed|Halo|Street Fighter|Uncharted
+¿De qué videojuego o saga es Blinky, Pinky, Inky y Clyde?|Pac-Man|Assassin's Creed|Monkey Island|The Witcher
+¿De qué videojuego o saga es Nathan Drake?|Uncharted|Minecraft|The Witcher|God of War
+¿De qué videojuego o saga es Master Chief?|Halo|Monkey Island|The Last of Us|Sonic the Hedgehog
+¿De qué videojuego o saga es Solid Snake?|Metal Gear|Grand Theft Auto|Assassin's Creed|Super Mario
+¿De qué videojuego o saga es Ellie y Joel?|The Last of Us|Minecraft|Grand Theft Auto|Monkey Island
+¿De qué videojuego o saga es Cloud y Sefirot?|Final Fantasy|God of War|Mortal Kombat|Pac-Man
+¿De qué videojuego o saga es Tom Nook?|Animal Crossing|Monkey Island|God of War|The Last of Us
+¿De qué videojuego o saga es Guybrush Threepwood?|Monkey Island|Grand Theft Auto|The Legend of Zelda|Tomb Raider
+¿De qué videojuego o saga es CJ en San Andreas?|Grand Theft Auto|Mortal Kombat|Pac-Man|The Witcher
+¿Quién marcó el gol de España en la final del Mundial de 2010?|Andrés Iniesta|David Villa|Fernando Torres|Carles Puyol
+¿Contra qué selección ganó España la final del Mundial de 2010?|Países Bajos|Alemania|Portugal|Uruguay
+¿Quién era el seleccionador de España en el Mundial de 2010?|Vicente del Bosque|Luis Aragonés|Luis Enrique|José Antonio Camacho
+¿Quién era el seleccionador de España en la Eurocopa de 2008?|Luis Aragonés|Vicente del Bosque|Javier Clemente|Iñaki Sáez
+¿Quién marcó el gol de España en la final de la Eurocopa de 2008?|Fernando Torres|David Villa|Xavi|Marcos Senna
+¿Quién marcó de cabeza a Alemania en la semifinal del Mundial de 2010?|Carles Puyol|Gerard Piqué|Sergio Ramos|Xabi Alonso
+¿En qué ciudad se jugó la final del Mundial de 2010?|Johannesburgo|Ciudad del Cabo|Durban|Pretoria
+¿Contra quién ganó España la final de la Eurocopa de 2024?|Inglaterra|Francia|Alemania|Italia
+¿Quién era el seleccionador de España en la Eurocopa de 2024?|Luis de la Fuente|Luis Enrique|Robert Moreno|Julen Lopetegui
+¿Qué selección ganó el Mundial femenino de fútbol de 2023?|España|Inglaterra|Estados Unidos|Suecia
+¿Quién marcó el gol de España en la final del Mundial femenino de 2023?|Olga Carmona|Aitana Bonmatí|Alexia Putellas|Jennifer Hermoso
+¿Quién fue la primera española en ganar el Balón de Oro?|Alexia Putellas|Aitana Bonmatí|Jennifer Hermoso|Vero Boquete
+¿De qué ciudad es la futbolista Vero Boquete?|Santiago de Compostela|Vigo|Lugo|Ferrol
+¿Qué selección tiene más Mundiales masculinos de fútbol?|Brasil|Alemania|Italia|Argentina
+¿Cada cuántos años se juega el Mundial de fútbol?|4|2|3|5
+¿Qué fruta era la mascota del Mundial de fútbol de 1982?|Una naranja|Un limón|Una sandía|Una manzana
+¿Cómo se llamaba la mascota de los Juegos de Barcelona 92?|Cobi|Curro|Naranjito|Petra
+¿Cómo se llamaba la mascota de la Expo de Sevilla?|Curro|Cobi|Fluvi|Naranjito
+¿Qué animal era Cobi?|Un perro|Un gato|Un oso|Un pájaro
+¿Cómo se encendió el pebetero en Barcelona 92?|Con una flecha|Con un cohete|Con una antorcha gigante|Con un rayo láser
+¿Qué arquero encendió el pebetero de Barcelona 92?|Antonio Rebollo|Epi|Herminio Menéndez|Juan Carlos Holgado
+¿Cuántos anillos tiene el símbolo olímpico?|5|4|6|7
+¿Qué representan los anillos olímpicos?|Los continentes|Los deportes|Los mares|Los dioses griegos
+¿Cuál es el lema olímpico clásico?|Más rápido, más alto, más fuerte|Lo importante es participar|Unidos por el deporte|Citius, pax, victoria
+¿Quién fundó los Juegos Olímpicos modernos?|Pierre de Coubertin|Juan Antonio Samaranch|Jules Rimet|Henri Delaunay
+¿En qué ciudad fueron los primeros Juegos Olímpicos modernos?|Atenas|París|Olimpia|Londres
+¿En qué año fueron los primeros Juegos Olímpicos modernos?|1896|1900|1886|1912
+¿Qué país desfila primero siempre en los Juegos Olímpicos?|Grecia|El anfitrión|Francia|Italia
+¿Dónde se enciende la llama olímpica?|Olimpia|Atenas|Lausana|Roma
+¿Qué español presidió el Comité Olímpico Internacional?|Juan Antonio Samaranch|Alfredo Goyeneche|Alejandro Blanco|Carlos Ferrer Salat
+¿Cada cuántos años se celebran los Juegos Olímpicos de verano?|4|2|3|5
+¿Cómo se llaman los Juegos para deportistas con discapacidad?|Paralímpicos|Deaflympics|Special Games|Universiada
+¿Quién es el deportista con más medallas olímpicas?|Michael Phelps|Usain Bolt|Carl Lewis|Simone Biles
+¿Cuántos oros olímpicos ganó Michael Phelps?|23|18|28|9
+¿Qué atleta negro ganó cuatro oros en Berlín 1936 ante Hitler?|Jesse Owens|Carl Lewis|Bob Beamon|Tommie Smith
+¿Qué saltador batió el récord de longitud en México 68 por más de medio metro?|Bob Beamon|Mike Powell|Carl Lewis|Jesse Owens
+¿Qué gimnasta rumana logró el primer 10 olímpico?|Nadia Comaneci|Olga Korbut|Simona Amânar|Larisa Latýnina
+¿En qué Juegos logró Nadia Comaneci el primer 10?|Montreal 1976|Múnich 1972|Moscú 1980|México 1968
+¿De qué país es Usain Bolt?|Jamaica|Estados Unidos|Barbados|Bahamas
+¿En cuánto tiempo tiene Usain Bolt el récord de los 100 metros?|9,58 s|9,69 s|9,79 s|9,48 s
+¿Cuántos kilómetros tiene un maratón, redondeando?|42|40|45|50
+¿Cuántos metros tiene una vuelta a una pista de atletismo por la calle 1?|400|300|500|200
+¿Cuántas pruebas tiene el decatlón?|10|7|12|5
+¿Cuántas pruebas tiene el heptatlón?|7|5|6|10
+¿Qué tres deportes forman el triatlón?|Natación, ciclismo y carrera|Natación, remo y carrera|Ciclismo, esgrima y tiro|Carrera, salto y lanzamiento
+¿En qué orden se hacen los deportes del triatlón?|Nadar, pedalear y correr|Correr, nadar y pedalear|Pedalear, nadar y correr|Nadar, correr y pedalear
+¿De qué localidad gallega se considera a Javier Gómez Noya, el triatleta?|Ferrol|Pontevedra|Vigo|Lugo
+¿Qué atleta española ganó el oro en salto de altura en Río 2016?|Ruth Beitia|Marta Domínguez|Niurka Montalvo|María Vicente
+¿Qué español ganó el oro en 1500 metros en Barcelona 92?|Fermín Cacho|José Luis González|Abel Antón|José Manuel Abascal
+¿Qué español ganó la medalla de oro en marcha en Barcelona 92?|Daniel Plaza|Valentí Massana|Jesús Ángel García Bragado|Josep Marín
+¿Cuántas medallas de oro ganó España en Barcelona 92?|13|22|7|9
+¿En qué deporte ganó David Cal sus medallas olímpicas?|Piragüismo|Remo|Natación|Vela
+¿De qué municipio gallego es David Cal?|Cangas|Sanxenxo|Ribeira|Foz
+¿Qué palista de Cangas ganó una medalla olímpica en Tokio con 39 años?|Teresa Portela|Teresa Perales|Teresa Rabal|Teresa Zabell
+¿Cuántos Roland Garros ganó Rafa Nadal?|14|12|11|13
+¿Cuántos títulos de Grand Slam individuales ganó Rafa Nadal?|22|20|24|18
+¿En qué isla nació Rafa Nadal?|Mallorca|Menorca|Ibiza|Tenerife
+¿Con qué mano jugaba Rafa Nadal?|Con la izquierda|Con la derecha|Con las dos por igual|Cambiaba según el rival
+¿En qué superficie se juega Roland Garros?|Tierra batida|Hierba|Pista dura|Moqueta
+¿En qué superficie se juega Wimbledon?|Hierba|Tierra batida|Pista dura|Moqueta
+¿En qué ciudad se juega Roland Garros?|París|Londres|Montecarlo|Lyon
+¿En qué ciudad se juega Wimbledon?|Londres|París|Dublín|Edimburgo
+¿En qué ciudad se juega el Abierto de Australia?|Melbourne|Sídney|Brisbane|Perth
+¿En qué ciudad se juega el Abierto de Estados Unidos de tenis?|Nueva York|Los Ángeles|Miami|Chicago
+¿De qué color hay que vestir en Wimbledon?|Blanco|Verde|Azul|Morado
+¿Qué fruta se come con nata en Wimbledon?|Fresas|Cerezas|Frambuesas|Melocotón
+¿Qué puntuación va después de 30 en un juego de tenis?|40|45|50|35
+¿Cómo se llama el empate a 40 en tenis?|Deuce o iguales|Break|Tie-break|Let
+¿De qué país es Novak Djokovic?|Serbia|Croacia|Eslovenia|Bosnia
+¿De qué país es Roger Federer?|Suiza|Alemania|Austria|Bélgica
+¿De qué región española es Carlos Alcaraz?|Murcia|Andalucía|Comunidad Valenciana|Castilla-La Mancha
+¿Qué tenista española ganó tres Roland Garros en los ochenta y noventa?|Arantxa Sánchez Vicario|Conchita Martínez|Garbiñe Muguruza|Virginia Ruano
+¿Qué tenista española ganó Wimbledon en 1994?|Conchita Martínez|Arantxa Sánchez Vicario|Garbiñe Muguruza|Vivi Ruano
+¿Cómo se llama la competición de tenis por países masculina?|Copa Davis|Copa Ryder|Copa América|Copa Webb Ellis
+¿Qué copa de golf enfrenta a Europa y Estados Unidos?|Copa Ryder|Copa Davis|Copa Stanley|Copa Solheim
+¿Cuántos hoyos tiene un campo de golf completo?|18|9|12|21
+¿De qué color es la chaqueta que gana el campeón del Masters de Augusta?|Verde|Amarilla|Roja|Azul
+¿Cuántos Tours de Francia ganó Miguel Induráin?|5|4|6|7
+¿De qué comunidad es Miguel Induráin?|Navarra|País Vasco|La Rioja|Aragón
+¿De qué color es el maillot del líder del Tour de Francia?|Amarillo|Rosa|Rojo|Verde
+¿De qué color es el maillot del líder del Giro de Italia?|Rosa|Amarillo|Azul|Rojo
+¿De qué color es el maillot del líder de la Vuelta a España desde 2010?|Rojo|Amarillo|Oro|Rosa
+¿Cómo es el maillot del mejor escalador del Tour?|Blanco con lunares rojos|Verde|Blanco entero|A rayas azules
+¿En qué ciudad termina casi siempre el Tour de Francia?|París|Niza|Lyon|Marsella
+¿Qué ciclista perdió siete Tours por dopaje?|Lance Armstrong|Jan Ullrich|Marco Pantani|Alberto Contador
+¿Qué ciclista español ganó el Tour en 2007 y 2009?|Alberto Contador|Carlos Sastre|Óscar Pereiro|Alejandro Valverde
+¿Qué ciclista gallego ganó el Tour de 2006 tras la descalificación de Landis?|Óscar Pereiro|Álvaro Pino|Ezequiel Mosquera|Carlos Sastre
+¿Qué ciclista de Segovia ganó el Tour de 1988?|Perico Delgado|Miguel Induráin|Luis Ocaña|Federico Martín Bahamontes
+¿Quién fue el primer español en ganar el Tour de Francia?|Federico Martín Bahamontes|Luis Ocaña|Perico Delgado|Miguel Induráin
+¿Qué apodo tenía Federico Martín Bahamontes?|El Águila de Toledo|El Relojero de Ávila|El Tarangu|El Pistolero
+¿De qué país es Tadej Pogačar?|Eslovenia|Eslovaquia|Croacia|Serbia
+¿Cuántos Mundiales de Fórmula 1 ha ganado Fernando Alonso?|2|1|3|4
+¿Con qué equipo ganó Fernando Alonso sus Mundiales?|Renault|Ferrari|McLaren|Aston Martin
+¿De qué ciudad es Fernando Alonso?|Oviedo|Gijón|Avilés|León
+¿De qué color son los coches de Ferrari en Fórmula 1?|Rojos|Plateados|Verdes|Naranjas
+¿Quiénes comparten el récord de siete Mundiales de Fórmula 1?|Schumacher y Hamilton|Senna y Prost|Hamilton y Verstappen|Schumacher y Fangio
+¿De qué país era Ayrton Senna?|Brasil|Argentina|Portugal|Italia
+¿En qué circuito murió Ayrton Senna?|Imola|Monza|Mónaco|Interlagos
+¿En qué ciudad está el circuito de la Fórmula 1 que pasa junto a un casino y un puerto de yates?|Montecarlo|Singapur|Bakú|Miami
+¿De qué color es la bandera que indica el final de una carrera de coches?|A cuadros blancos y negros|Roja|Amarilla|Verde
+¿Qué bandera detiene una carrera de Fórmula 1?|Roja|Amarilla|Azul|Negra
+¿De qué localidad es Marc Márquez?|Cervera|Lleida|Reus|Vic
+¿Cuántos Mundiales decía haber ganado Ángel Nieto, por superstición?|12 + 1|10|15|9 + 1
+¿Qué número llevaba Valentino Rossi?|46|93|99|27
+¿Qué número lleva Marc Márquez?|93|46|99|26
+¿Cuántos minutos dura un partido de fútbol sin prórroga?|90|80|100|120
+¿Cuánto dura la prórroga en fútbol?|30 minutos|20 minutos|15 minutos|40 minutos
+¿A cuántos metros está el punto de penalti?|11|9|12|10
+¿Qué tarjeta expulsa a un futbolista?|Roja|Amarilla|Azul|Verde
+¿Cuántos puntos da ganar un partido de liga de fútbol?|3|2|1|4
+¿Cómo se llama marcar tres goles en un partido?|Hat-trick|Póquer|Doblete|Triplete olímpico
+¿Cómo se llama el gol directo de córner?|Gol olímpico|Gol de vaselina|Gol de chilena|Gol fantasma
+¿Cómo se llama el remate de espaldas en el aire?|Chilena|Vaselina|Rabona|Ruleta
+¿Cómo se llama el penalti que se pica con suavidad por el centro?|A lo Panenka|A lo Pelé|A lo Zidane|A lo Cruyff
+¿Cómo se llamó al gol ilegal de Maradona a Inglaterra?|La mano de Dios|El gol del siglo|El gol fantasma|La mano negra
+¿A quién dio un cabezazo Zidane en la final de 2006?|Materazzi|Cannavaro|Gattuso|Buffon
+¿Qué equipo tiene más Copas de Europa?|Real Madrid|Milan|Bayern|Liverpool
+¿Qué equipo ganó la primera Copa de Europa?|Real Madrid|Stade de Reims|Milan|Benfica
+¿Quién fue el entrenador del Barcelona del sextete de 2009?|Pep Guardiola|Frank Rijkaard|Luis Enrique|Johan Cruyff
+¿Quién marcó de volea en la final de Champions de 2002 en Glasgow?|Zinedine Zidane|Raúl|Luís Figo|Roberto Carlos
+¿Quién marcó en el minuto 93 la final de Champions de Lisboa en 2014?|Sergio Ramos|Gareth Bale|Cristiano Ronaldo|Marcelo
+¿Quién marcó el gol de la primera Copa de Europa del Barcelona en 1992?|Ronald Koeman|Hristo Stoichkov|Michael Laudrup|Pep Guardiola
+¿Qué equipo gallego ganó la Liga en el año 2000?|Deportivo de La Coruña|Celta|Compostela|Racing de Ferrol
+¿Qué jugador del Deportivo falló el penalti decisivo de 1994?|Djukić|Bebeto|Donato|Fran
+¿Cómo se llamó al triunfo del Deportivo en la Copa del Rey de 2002 en el Bernabéu?|Centenariazo|Maracanazo|Riazorazo|Alcorconazo
+¿Cómo se llamó a la derrota de Brasil en su Mundial de 1950?|Maracanazo|Centenariazo|Mineirazo|Bernabeuzo
+¿Qué país ganó a Brasil en el Maracanazo?|Uruguay|Argentina|España|Italia
+¿Por cuánto ganó Alemania a Brasil en la semifinal de 2014?|7-1|5-0|6-1|4-1
+¿De qué ciudad argentina es Lionel Messi?|Rosario|Buenos Aires|Córdoba|Mendoza
+¿En qué isla nació Cristiano Ronaldo?|Madeira|Azores|Córcega|Cabo Verde
+¿Qué jugador del Celta, de Moaña, es su máximo goleador histórico?|Iago Aspas|Hugo Mallo|Vlado Gudelj|Borja Iglesias
+¿De qué color viste el Celta?|Celeste|Blanco|Verde|Rojo
+¿Qué equipos juegan el derbi gallego?|Celta y Deportivo|Celta y Lugo|Deportivo y Racing de Ferrol|Compostela y Ourense
+¿Qué equipos juegan el clásico español?|Real Madrid y Barcelona|Real Madrid y Atlético|Barcelona y Espanyol|Sevilla y Betis
+¿Cómo se llaman los aficionados del Atlético de Madrid?|Colchoneros|Merengues|Culés|Periquitos
+¿Cómo se llaman los aficionados del Barcelona?|Culés|Colchoneros|Merengues|Leones
+¿Qué trofeo recibe el máximo goleador de la Liga?|Pichichi|Zamora|Balón de Oro|Zarra
+¿Qué trofeo recibe el portero menos goleado de la Liga?|Zamora|Pichichi|Yashin|Zarra
+¿Qué portero es el único que ha ganado el Balón de Oro?|Lev Yashin|Iker Casillas|Gianluigi Buffon|Dino Zoff
+¿Qué español ganó el Balón de Oro masculino en 1960?|Luis Suárez|Alfredo Di Stéfano|Paco Gento|Ladislao Kubala
+¿Qué centrocampista español ganó el Balón de Oro masculino en 2024?|Rodri|Pedri|Xavi|Iniesta
+¿Cuántos puntos vale una canasta desde detrás de la línea en baloncesto?|3|2|1|4
+¿Cuántos puntos vale un tiro libre en baloncesto?|1|2|3|0
+¿Cuántos cuartos tiene un partido de baloncesto?|4|2|3|5
+¿Cuántos minutos dura un cuarto en la NBA?|12|10|15|8
+¿Cuántas faltas personales eliminan a un jugador en baloncesto FIBA?|5|6|4|3
+¿Cuántas faltas personales eliminan a un jugador en la NBA?|6|5|4|7
+¿Con qué equipo ganó Michael Jordan sus anillos?|Chicago Bulls|Los Angeles Lakers|Boston Celtics|Miami Heat
+¿Cuántos anillos ganó Michael Jordan?|6|5|7|4
+¿Qué número llevó casi siempre Michael Jordan?|23|32|45|24
+¿Con qué equipo ganó Pau Gasol sus anillos?|Los Angeles Lakers|Memphis Grizzlies|Chicago Bulls|San Antonio Spurs
+¿Cuántos anillos de la NBA ganó Pau Gasol?|2|1|3|5
+¿Con qué equipo ganó Kobe Bryant sus anillos?|Los Angeles Lakers|Chicago Bulls|Boston Celtics|Golden State Warriors
+¿Qué jugador batió en 2023 el récord de puntos de la NBA?|LeBron James|Stephen Curry|Kevin Durant|Kobe Bryant
+¿En qué año ganó España por primera vez el Mundial de baloncesto?|2006|2010|2019|2002
+¿De qué ciudad son los Celtics de la NBA?|Boston|Chicago|Nueva York|Filadelfia
+¿De qué ciudad son los Knicks?|Nueva York|Boston|Chicago|Detroit
+¿De qué ciudad son los Heat?|Miami|Orlando|Houston|Phoenix
+¿Quién inventó el baloncesto?|James Naismith|William Webb Ellis|Pierre de Coubertin|Abner Doubleday
+¿Con qué objetos se jugó el primer partido de baloncesto como canastas?|Cestos de melocotones|Cubos de agua|Aros de barril|Redes de pesca
+¿Qué colegio inglés da nombre a un deporte de balón ovalado?|Rugby|Eton|Harrow|Oxford
+¿Cómo se llama el equipo de rugby de Nueva Zelanda?|All Blacks|Springboks|Wallabies|Pumas
+¿Cómo se llama el baile que hace el equipo de rugby de Nueva Zelanda?|Haka|Hula|Hakama|Maorí
+¿Cómo se llama el equipo de rugby de Sudáfrica?|Springboks|All Blacks|Wallabies|Pumas
+¿Cuántos puntos vale un ensayo en rugby a quince?|5|3|7|6
+¿Cuántos puntos vale un touchdown?|6|7|3|5
+¿Cómo se llama la final de la liga de fútbol americano?|Super Bowl|World Series|All-Star|Copa Stanley
+¿Cómo se llaman las finales de las Grandes Ligas de béisbol?|Series Mundiales|Super Bowl|Copa Stanley|Final Four
+¿Cuántas bases hay que recorrer para anotar una carrera en béisbol, contando la última?|4|3|5|6
+¿Cuántos strikes eliminan a un bateador?|3|4|2|5
+¿Qué boxeador mordió la oreja a Evander Holyfield?|Mike Tyson|Muhammad Ali|George Foreman|Lennox Lewis
+¿Cómo se llamaba Muhammad Ali antes de cambiarse el nombre?|Cassius Clay|Joe Louis|Sonny Liston|Sugar Ray
+¿En qué país fue el combate «Rumble in the Jungle» entre Ali y Foreman?|Zaire|Filipinas|Kenia|Brasil
+¿Qué color de cinturón de yudo va después del marrón?|Negro|Marrón|Rojo|Blanco
+¿De qué color es el cinturón de un principiante de yudo?|Blanco|Amarillo|Negro|Verde
+¿Cómo se llama el luchador de sumo de máxima categoría?|Yokozuna|Sensei|Ronin|Dan
+¿Cómo se llama el estilo de natación más rápido?|Crol|Braza|Espalda|Mariposa
+¿Qué estilo de natación se nada como una rana?|Braza|Crol|Mariposa|Espalda
+¿Cuánto mide de largo una piscina olímpica?|50 metros|25 metros|100 metros|33 metros
+¿Cuántas calles suele usar una final olímpica de natación?|8|6|10|4
+¿Qué famosa regata enfrenta a Oxford y a Cambridge?|The Boat Race|La Copa América|La Fastnet|La Whitbread
+¿Cómo se llama en gallego y asturiano la barca de remo de las regatas del Cantábrico?|Trainera|Dorna|Gamela|Trirreme
+¿En qué playa se celebra la famosa regata de traineras de San Sebastián?|La Concha|Ondarreta|Zurriola|Sardinero
+¿Cuántos remeros lleva una trainera, sin contar al patrón?|13|8|10|12
+¿Cuántas piezas tiene cada jugador al empezar una partida de ajedrez?|16|12|18|8
+¿Cuántas casillas tiene un tablero de ajedrez?|64|100|49|81
+¿Cuántos peones tiene cada jugador de ajedrez?|8|10|6|16
+¿Qué pieza de ajedrez se mueve en L?|Caballo|Alfil|Torre|Dama
+¿Qué pieza de ajedrez se mueve solo en diagonal?|Alfil|Torre|Caballo|Rey
+¿Qué pieza de ajedrez es la que más se puede mover?|Dama|Torre|Rey|Alfil
+¿Cómo se llama la jugada de ajedrez en la que se mueven rey y torre a la vez?|Enroque|Gambito|Al paso|Coronación
+¿En qué se puede convertir normalmente un peón que llega al final?|Dama|Rey|Otro peón|Dos caballos
+¿Qué color empieza en el ajedrez?|Blancas|Negras|Se sortea|El que elija
+¿Cómo se llama el mate más rápido posible, en dos jugadas?|Mate del loco|Mate del pastor|Mate de Legal|Mate ahogado
+¿Cómo se llama la miniserie de 2020 sobre una ajedrecista?|Gambito de dama|Jaque mate|La reina negra|Enroque
+¿Qué ajedrecista estadounidense fue campeón contra Spassky en 1972?|Bobby Fischer|Garri Kaspárov|Anatoli Kárpov|Paul Morphy
+¿Qué ajedrecista era conocido como el Ogro de Bakú?|Garri Kaspárov|Anatoli Kárpov|Mijaíl Tal|Viswanathan Anand
+¿Cuántas cartas tiene la baraja española normal sin ochos ni nueves?|40|48|52|36
+¿Cuántas cartas tiene la baraja de póquer sin comodines?|52|54|48|40
+¿Cuáles son los palos de la baraja española?|Oros, copas, espadas y bastos|Oros, picas, tréboles y copas|Corazones, diamantes, picas y tréboles|Oros, copas, picas y bastos
+¿Cuáles son los palos rojos de la baraja francesa?|Corazones y diamantes|Picas y tréboles|Corazones y picas|Diamantes y tréboles
+¿Qué figura es el número 10 de la baraja española?|Sota|Caballo|Rey|As
+¿Qué figura es el número 12 de la baraja española?|Rey|Caballo|Sota|As
+¿Cuántos puntos vale el as en la brisca y el tute?|11|10|1|4
+¿Cuántos puntos vale el tres en la brisca y el tute?|10|11|3|0
+¿Cómo se llama cantar rey y caballo del palo de triunfo en el tute?|Las cuarenta|Las veinte|Tute|Las diez últimas
+¿En qué juego de cartas se dice «órdago»?|Mus|Tute|Brisca|Chinchón
+¿En qué juego se cantan grande, chica, pares y juego?|Mus|Tute|Escoba|Póquer
+¿Cuánto hay que sumar en la escoba?|15|21|10|31
+¿Cuánto no se puede pasar en el blackjack?|21|15|31|25
+¿A cuánto hay que acercarse en las siete y media sin pasarse?|7,5|7|8,5|15
+¿Cuánto valen las figuras en las siete y media?|Medio punto|Un punto|Diez puntos|Cero
+¿Cuál es la mejor jugada del póquer clásico?|Escalera real de color|Póquer|Full|Color
+¿Qué jugada de póquer es un trío y una pareja?|Full|Color|Escalera|Doble pareja
+¿Qué jugada de póquer son cinco cartas del mismo palo sin orden?|Color|Escalera|Full|Póquer
+¿Cuántas fichas tiene un dominó normal?|28|24|32|55
+¿Cuál es la ficha más alta del dominó normal?|Seis doble|Cinco doble|Blanca doble|Nueve doble
+¿Cuántas fichas roba al empezar cada jugador de dominó entre cuatro?|7|6|8|5
+¿Cuántas fichas tiene cada jugador de parchís?|4|2|6|8
+¿Con qué número se saca ficha en el parchís español?|5|6|1|3
+¿Cuántas casillas avanzas al comer una ficha en el parchís?|20|10|15|25
+¿Cuántas casillas avanzas al meter una ficha en la meta en el parchís?|10|20|15|5
+¿Cuáles son los colores del parchís clásico?|Rojo, azul, verde y amarillo|Rojo, azul, negro y blanco|Rojo, naranja, verde y morado|Amarillo, verde, rosa y azul
+¿Cuántas casillas tiene el juego de la oca?|63|64|100|50
+¿Qué se dice al caer en una oca?|De oca a oca y tiro porque me toca|Pares y nones|Ocas al agua|A la oca loca
+¿En qué casilla de la oca se vuelve a empezar?|La muerte|El pozo|La cárcel|La posada
+¿Cuál es la calle más cara del Monopoly español clásico?|Paseo del Prado|Gran Vía|Puerta del Sol|Paseo de la Castellana
+¿Qué cobras al pasar por la salida en el Monopoly?|Dinero|Una casa|Una carta|Nada
+¿A dónde vas si sacas tres dobles seguidos en el Monopoly?|A la cárcel|A la salida|Al parking|A la estación
+¿Cuántas casas hacen falta antes de poner un hotel en el Monopoly?|4|3|5|2
+¿En qué juego hay que averiguar el asesino, el arma y la habitación?|Cluedo|Monopoly|Risk|Catan
+¿En qué juego se conquista el mundo con ejércitos y dados?|Risk|Cluedo|Catan|Stratego
+¿En qué juego se cambian ovejas, trigo, madera, ladrillo y piedra?|Catan|Risk|Carcassonne|Monopoly
+¿En qué juego se forman palabras con letras que dan puntos?|Scrabble|Boggle|Pictionary|Tabú
+¿En qué juego se quitan bloques de madera de una torre?|Jenga|Mikado|Cluedo|Operación
+¿En qué juego se tocan círculos de colores con pies y manos?|Twister|Jenga|Simón|Limbo
+¿Qué hay que gritar en el UNO cuando te queda una carta?|¡Uno!|¡Última!|¡Órdago!|¡Bingo!
+¿Cuántas cartas se reparten a cada jugador al empezar en el UNO?|7|5|8|10
+¿Cuántas cifras tiene cada fila de un sudoku normal?|9|6|10|12
+¿Cuántas caras tiene un cubo de Rubik?|6|8|4|9
+¿Cuántos colores tiene un cubo de Rubik clásico?|6|5|7|9
+¿De qué país era Ernő Rubik?|Hungría|Polonia|Rumanía|Checoslovaquia
+¿Cuántos cuadraditos de colores tiene cada cara de un cubo de Rubik normal?|9|6|12|16
+¿Qué juego consiste en hacer tres en línea con cruces y círculos?|Tres en raya|Hundir la flota|Ahorcado|Damas
+¿Qué se dice al acertar un barco entero en hundir la flota?|Tocado y hundido|Agua|Jaque|Bingo
+¿Cuántas bolas tiene el bingo español?|90|75|99|49
+¿Cuántos números se eligen en una apuesta normal de La Primitiva?|6|5|7|8
+¿Cuál es el número más alto de la ruleta?|36|32|40|24
+¿De qué color es el cero de la ruleta?|Verde|Rojo|Negro|Blanco
+¿Qué día es el sorteo de la Lotería de Navidad?|22 de diciembre|24 de diciembre|6 de enero|31 de diciembre
+¿Cómo se llama el primer premio de la Lotería de Navidad?|El Gordo|El Niño|La Pedrea|El Grande
+¿Quiénes cantan los premios de la Lotería de Navidad?|Los niños de San Ildefonso|Los niños cantores de Viena|El coro de la ONCE|Los loteros
+¿Cuántos partidos tiene una quiniela con el pleno?|15|14|12|10
+¿Qué signo se pone en la quiniela si hay empate?|X|1|2|0
+¿Qué juego infantil usa una piedra y casillas pintadas en el suelo?|Rayuela|Comba|Peonza|Canicas
+¿Qué juguete se hace girar lanzándolo con una cuerda?|Peonza|Yoyó|Diábolo|Cometa
+¿Qué gana al papel en piedra, papel o tijera?|Tijera|Piedra|Papel|Nada
+¿Qué gana a las tijeras en piedra, papel o tijera?|Piedra|Papel|Tijera|Nada
+¿Con qué se golpea la chave en el juego tradicional gallego?|Con pellos o discos de hierro|Con bolos|Con palos|Con pelotas
+¿De qué país es la empresa Nintendo?|Japón|Estados Unidos|Corea del Sur|China
+¿Qué oficio tiene Super Mario?|Fontanero|Carpintero|Cocinero|Bombero
+¿Cómo se llama el hermano de Mario?|Luigi|Wario|Toad|Yoshi
+¿De qué color viste Luigi?|Verde|Rojo|Amarillo|Azul
+¿Cómo se llama el malo de Super Mario?|Bowser|Ganon|Eggman|Wario
+¿Cómo se llama la princesa a la que rescata Mario?|Peach|Zelda|Daisy|Rosalina
+¿Cómo se llama el dinosaurio verde de Mario?|Yoshi|Dino|Birdo|Rex
+¿Qué animal es Sonic?|Un erizo|Un zorro|Un topo|Un gato
+¿De qué color es Sonic?|Azul|Rojo|Amarillo|Verde
+¿De qué color es Pac-Man?|Amarillo|Azul|Rojo|Naranja
+¿De qué es Pikachu su tipo Pokémon?|Eléctrico|Fuego|Agua|Planta
+¿Cómo se llama el entrenador protagonista del anime de Pokémon?|Ash|Brock|Red|Misty
+¿Con qué se capturan los Pokémon?|Con una Poké Ball|Con una red|Con una trampa|Con una caja
+¿Cuántos Pokémon había en la primera generación?|151|100|250|75
+¿Cuáles son los tres Pokémon iniciales de la primera generación?|Bulbasaur, Charmander y Squirtle|Pikachu, Eevee y Mew|Chikorita, Cyndaquil y Totodile|Charizard, Blastoise y Venusaur
+¿Qué juego de móvil hizo salir a la calle a buscar criaturas en 2016?|Pokémon GO|Candy Crush|Angry Birds|Clash Royale
+¿Qué juego de móvil consiste en lanzar pájaros contra cerdos?|Angry Birds|Flappy Bird|Candy Crush|Plants vs. Zombies
+¿Cuántos jugadores empiezan una partida normal de Fortnite?|100|50|60|150
+¿Qué juego de naves arcade japonés de 1978 tenía marcianitos que bajaban?|Space Invaders|Asteroids|Galaga|Pong
+¿Qué videojuego de 1972 simulaba el tenis de mesa?|Pong|Tetris|Breakout|Tennis for One
+¿Qué deporte juegan los coches en Rocket League?|Fútbol|Baloncesto|Hockey|Rugby
+¿Cuál es la consola más vendida de la historia?|PlayStation 2|Nintendo DS|Wii|Game Boy
+¿Qué consola de Nintendo se jugaba moviendo el mando en el aire?|Wii|GameCube|Switch|Nintendo 64
+¿Qué videojuego muy popular en 2020 consiste en descubrir al impostor en una nave?|Among Us|Fall Guys|Roblox|Gang Beasts
+¿Cómo se llamaba el videojuego español de 1987 inspirado en «El nombre de la rosa»?|La abadía del crimen|El monasterio|La biblioteca|El códice
+¿En qué país se inventó el pádel?|México|España|Argentina|Brasil
+¿Cuántos jugadores juegan un partido normal de pádel?|4|2|6|3

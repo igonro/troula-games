@@ -40,6 +40,7 @@ data class RoomOptions(
     val impostor: ImpostorOptions = ImpostorOptions(),
     val artista: ArtistaOptions = ArtistaOptions(),
     val esmorga: EsmorgaOptions = EsmorgaOptions(),
+    val quiz: QuizOptions = QuizOptions(),
 ) {
     // En Dibuja y adivina, en cada ronda dibujan todas las personas.
     fun choose(game: Game) = copy(game = game, rounds = if (game == Game.DIBUJA) 2 else 5)
@@ -125,6 +126,7 @@ fun RoomGameScreen(game: Game, play: RoomPlay) = when (game) {
     Game.TELEFONO -> TelefonoScreen(play)
     Game.RESPUESTAS -> RespuestasScreen(play)
     Game.REBANO -> RebanoScreen(play)
+    Game.PREGUNTAS, Game.GATILLO -> QuizRoomScreen(game, play)
     Game.PISTA -> PistaScreen(play)
     Game.ALDEA -> AldeaScreen(play)
     Game.DIBUJA -> DibujaScreen(play)
@@ -156,13 +158,16 @@ private fun createRoomGame(game: Game, names: List<String>, options: RoomOptions
     Game.ESMORGA -> {
         val games = esmorgaGames(RoomMinis, options.esmorga, names.size)
         val start = startEsmorga(names, options.esmorga.copy(teams = esmorgaTeams(options.esmorga, names.size)), games)
-        EsmorgaRoom(start, games) { createRoomMini(it, decks) }
+        EsmorgaRoom(start, games, { StarQuizRoom(names, it.active, it.side.members, drawQuestion(decks)) }) { createRoomMini(it, decks) }
     }
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, options.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
     Game.DIBUJA -> DibujaRoom(names, options.rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
     Game.ALDEA -> AldeaRoom(names, roomRoles(names.size).shuffled())
+    Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, options.quiz.count, options.quiz.seconds) {
+        drawQuestion(decks, options.quiz.categories)
+    }
     Game.PISTA -> PistaRoom(names, options.rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
     Game.CATEGORIAS -> CategoriasRoom(names, options.rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
@@ -210,6 +215,7 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
             Game.IMPOSTOR -> ImpostorSetup(options.impostor, state.players.size) { party.roomOptions = options.copy(impostor = it) }
             Game.ESMORGA -> EsmorgaSetup(options.esmorga, state.players.map { it.name }, RoomMinis) { party.roomOptions = options.copy(esmorga = it) }
             Game.ARTISTA -> ArtistaSetup(options.artista, state.players.size) { party.roomOptions = options.copy(artista = it) }
+            Game.PREGUNTAS, Game.GATILLO -> QuizSetup(options.quiz) { party.roomOptions = options.copy(quiz = it) }
             else -> Unit
         }
         if (game != null) RulesButton(game)

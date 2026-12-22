@@ -106,6 +106,9 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 button.duel { flex: 1; min-height: 60vh; border: 0; background: #E8857F; color: var(--ink); font: 38px Lilita, sans-serif; touch-action: none; }
 button.duel.go { background: #3FD3A5; }
+button.reply { border: 0; min-height: 52px; padding: 6px 12px; color: var(--ink); font-size: 18px; margin-top: -6px; }
+button.reply:disabled { opacity: 1; }
+button.reply.dim { opacity: .45; }
 .word { font: 21px/1.3 Lilita, sans-serif; text-align: center; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
 .dialog footer { margin-top: 0; }
@@ -420,7 +423,7 @@ const legend = () => h('div', { class: 'board' }, Object.values(codes).map(it =>
   h('button', { disabled: true, style: `font-size:13px;background:${it.color};color:${it.text}` }, it.label)))
 const team = (code, ...children) => h('div', { class: 'team', style: `background:${code.color};color:${code.text}` }, children)
 
-// ——— Modo Esmorga: el tablero y los minijuegos que solo existen dentro de ella ———
+// ——— Modo Esmorga: el tablero y los minijuegos que solo existen dentro de él ———
 
 const SPECIAL = '#3B2A85'
 const FACE_MS = 640
@@ -445,6 +448,7 @@ function tile(square, index, game) {
     COINS: h('span', { style: 'color:#FFCB3D' }, '+' + limits.tileCoins), LOSE: h('span', { style: 'color:#E8857F' }, '−' + limits.tileCoins),
     SURPRISE: h('span', { style: 'color:#fff' }, '?'), DUEL: h('span', { style: 'color:#FFCB3D;display:flex' }, icon('DUEL', 24)),
     GIFT: h('span', { style: 'color:#FF94CB;display:flex' }, icon('GIFT', 24)),
+    QUIZ: h('span', { style: `color:${party.quizColor};display:flex` }, icon('PREGUNTAS', 24)),
   }[square]
   const star = game.stars.includes(index)
   return h('div', { class: star ? 'tile star' : 'tile', style: `grid-area:${row + 1}/${column + 1};background:${paint}` },
@@ -516,7 +520,7 @@ function landing(game, view) {
   const help = isGame ? party.minis[game.game] : {
     COINS: () => f(texts.help, view.tileCoins), LOSE: () => f(texts.help, view.tileCoins), DUEL: () => f(texts.help, limits.duelCoins),
     SURPRISE: () => f(party.surprises[game.surprise], game.rival >= 0 ? sideName(game, game.rival) : ''),
-    GIFT: () => `${party.items[side.item].title}. ${party.items[side.item].help}`,
+    GIFT: () => `${party.items[side.item].title}. ${party.items[side.item].help}`, QUIZ: () => texts.help,
   }[tile]()
   return {
     center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice[game.dice.length - 1]), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
@@ -525,7 +529,7 @@ function landing(game, view) {
       panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
     ],
     actions: isGame ? h('div', { class: 'pair' }, view.canChange && button(t.esmorga_other_game, () => send({ other: true })), mainButton(t.play, () => send({ play: true })))
-      : tile === 'DUEL' ? rivals(game, rival => send({ rival })) : mainButton(t.next, () => send({ next: true })),
+      : tile === 'QUIZ' ? mainButton(t.esmorga_quiz_show, () => send({ play: true })) : tile === 'DUEL' ? rivals(game, rival => send({ rival })) : mainButton(t.next, () => send({ next: true })),
   }
 }
 
@@ -573,19 +577,83 @@ function duel(view) {
   }
 }
 
+const question = (view, size = 25) => h('div', { class: 'card center', style: `padding:12px;background:${party.quiz[view.category].color}` },
+  h('strong', null, party.quiz[view.category].title), h('h2', { style: `font-size:${size}px;margin-top:4px` }, view.question))
+
+/** Responde en voz alta quien ha caído en la casilla. Los rivales ven la solución y dicen si ha acertado. */
+const starQuiz = view => ({
+  content: [
+    big(f(t.quiz_your_turn, view.name)), seconds(view.left), question(view),
+    view.answer && [hint(t.quiz_solution), h('div', { class: 'card', style: 'background:#3FD3A5' }, big(view.answer))],
+    hint(view.judges ? t.quiz_judge : view.answers ? t.quiz_you_answer : t.quiz_mate_answers),
+  ],
+  actions: view.judges && h('div', { class: 'pair' }, button(t.quiz_missed, () => send({ hit: false })), mainButton(t.quiz_right, () => send({ hit: true }))),
+})
+
+/** La misma pregunta para todos. Se mide lo que se tarda desde que esta pantalla enseña las respuestas. */
+let quizTimer = 0
+function quiz(view, isRace) {
+  const { phase, round, rounds, choices } = view
+  if (phase === 'END') return { content: result(view), actions: hostContinues() }
+  const asking = phase === 'ASK'
+  const top = rounds > 1 && hint(f(t.quiz_number, round, rounds))
+  // No se usa write() porque ya se está pintando la pantalla.
+  const arrived = boxes[scope + 'arrived' + round] = read('arrived' + round, Date.now())
+  const wait = arrived + view.read - Date.now()
+  if (asking && wait > 0) {
+    clearTimeout(quizTimer)
+    quizTimer = setTimeout(render, wait)
+    return { step: round, content: [top, question(view, 20), hint(t.quiz_read)] }
+  }
+  const chosen = view.yours >= 0 ? view.yours : read('chosen' + round, -1)
+  const answers = enabled => choices.map((text, i) => h('button', {
+    class: (asking ? chosen >= 0 && chosen !== i : view.answer !== i) ? 'reply dim' : 'reply', style: `background:${party.replies[i]}`, disabled: !enabled,
+    onclick: () => {
+      send({ round, choice: i, ms: Date.now() - read('shown' + round) })
+      write('chosen' + round, i)
+    },
+  }, text, !asking && view.picks[i].length > 0 && h('p', { style: 'font-weight:normal;font-size:15px' }, view.picks[i].join(', '))))
+  if (asking) {
+    boxes[scope + 'shown' + round] = read('shown' + round, Date.now())
+    const left = Math.max(0, view.seconds - Math.floor((Date.now() - read('shown' + round)) / 1000))
+    ticking = true
+    return {
+      step: round,
+      content: [
+        seconds(left), question(view, 20), answers(chosen < 0 && left > 0),
+        chosen >= 0 ? hint(f(t.quiz_answered, view.waiting.join(', '))) : left === 0 && hint(t.quiz_time_up),
+      ],
+    }
+  }
+  const { winners, gain } = view
+  return {
+    step: round,
+    content: [
+      !isRace ? big(gain > 0 ? f(t.quiz_points, gain) : chosen < 0 ? t.quiz_no_answer : t.quiz_wrong)
+        : winners.length ? [big(f(t.quiz_race_point, winners.join(', '))), hint(f(t.quiz_race_time, view.time))] : big(t.quiz_race_nobody),
+      question(view, 20), answers(false), scores(view),
+    ],
+    actions: hostContinues(),
+  }
+}
+
 /** Cada juego recibe lo que ve este jugador y devuelve el contenido y los botones de abajo. */
 const screens = {
   ESMORGA(view) {
     const game = view.state
     if (view.mini) {
       scope = `mini${game.played}-`
-      const isDuel = game.phase === 'DUEL'
-      const screen = isDuel ? duel(view.mini) : screens[game.game](view.mini)
-      return { ...screen, game: isDuel ? 'ESMORGA' : game.game, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
+      const [name, draw] = { DUEL: ['ESMORGA', duel], QUIZ: ['PREGUNTAS', starQuiz] }[game.phase] || [game.game, screens[game.game]]
+      const screen = draw(view.mini)
+      return { ...screen, game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
     }
     const { phase } = game
     const step = [phase, game.turn, game.bonuses.length].join()
     const winners = view.winners.map(it => sideName(game, it)).join(', ')
+    if (phase === 'REWARD' && game.tile === 'QUIZ') {
+      const star = h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(f(t.esmorga_quiz_star, sideName(game, game.turn % game.sides.length))), icon('STAR', 72))
+      return { step, content: [game.starWon ? star : big(t.esmorga_quiz_none), standings(game)], actions: hostContinues() }
+    }
     if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, null, game.gains)], actions: hostContinues() }
     if (phase === 'BONUS') {
       const bonus = party.bonuses[game.bonuses[0]]
@@ -696,6 +764,9 @@ const screens = {
       actions: mainButton(t.done, () => send({ step, text }), !text.trim()),
     }
   },
+
+  PREGUNTAS(view) { return quiz(view, false) },
+  GATILLO(view) { return quiz(view, true) },
 
   RESPUESTAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }

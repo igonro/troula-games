@@ -127,6 +127,10 @@ fun EsmorgaGame(party: Party, onExit: () -> Unit) {
             Phase.DUEL -> ReflexDuel(listOf(current.active, current.rivalPlayer).map(current.names::get), party.effects, onExit) {
                 state = current.finishDuel(rivalWins = it == 1)
             }
+            Phase.QUIZ -> {
+                val question = rememberSaveable { drawQuestion(party.decks) }
+                SpokenQuestion(party, current.names[current.active], question, onExit) { state = current.finishQuiz(it) }
+            }
             else -> EsmorgaScreen(party, current, OnePhoneMinis, onAction = { state = state?.act(it, games) }, onExit) {
                 EndActions({ state = null }, onExit)
             }
@@ -151,7 +155,7 @@ fun EsmorgaScreen(
         when {
             game.phase == Phase.LAND && (game.bought > 0 || game.tile in setOf(Tile.COINS, Tile.GIFT)) -> party.effects.hit()
             game.phase == Phase.LAND && game.tile == Tile.LOSE -> party.effects.foul()
-            game.phase == Phase.BONUS || game.phase == Phase.END -> party.effects.hit()
+            game.phase == Phase.BONUS || game.phase == Phase.END || (game.phase == Phase.REWARD && game.starWon) -> party.effects.hit()
         }
     }
     PlayScreen(
@@ -162,7 +166,7 @@ fun EsmorgaScreen(
         actions = {
             when (game.phase) {
                 Phase.END -> endActions()
-                Phase.MOVE, Phase.MINI, Phase.DUEL -> Unit
+                Phase.MOVE, Phase.MINI, Phase.DUEL, Phase.QUIZ -> Unit
                 else -> when {
                     waiting != null -> waiting()
                     game.phase == Phase.TURN -> TurnActions(game, ::send)
@@ -173,7 +177,14 @@ fun EsmorgaScreen(
         },
     ) {
         when (game.phase) {
-            Phase.REWARD -> {
+            Phase.REWARD -> if (game.tile == Tile.QUIZ) {
+                if (game.starWon) {
+                    WordCard(stringResource(R.string.esmorga_quiz_star, game.sideName(game.current)), Gold) { Icon(painterResource(R.drawable.ic_star), null, Modifier.size(72.dp)) }
+                } else {
+                    Headline(stringResource(R.string.esmorga_quiz_none))
+                }
+                Standings(game)
+            } else {
                 Headline(stringResource(R.string.esmorga_reward))
                 Standings(game, gains = game.gains)
             }
@@ -273,6 +284,7 @@ private fun LandHelp(game: Esmorga, minis: Map<Game, Mini>) {
         val text = when (tile) {
             Tile.GAME -> stringResource(minis.getValue(game.game!!).help)
             Tile.COINS, Tile.LOSE -> stringResource(tile.help, game.tileCoins)
+            Tile.QUIZ -> stringResource(tile.help)
             Tile.DUEL -> stringResource(tile.help, DUEL_COINS)
             Tile.SURPRISE -> stringResource(game.surprise!!.text, if (game.rival >= 0) game.sideName(game.rival) else "")
             Tile.GIFT -> stringResource(item!!.title) + ". " + stringResource(item.help)
@@ -290,6 +302,7 @@ private fun LandActions(game: Esmorga, send: (String, Any) -> Unit) {
             BigButton(stringResource(R.string.play), { send("play", true) }, Modifier.weight(1f))
         }
         Tile.DUEL -> Rivals(game) { send("rival", it) }
+        Tile.QUIZ -> BigButton(stringResource(R.string.esmorga_quiz_show), { send("play", true) })
         else -> BigButton(stringResource(R.string.next), { send("next", true) })
     }
 }

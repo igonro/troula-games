@@ -4,7 +4,7 @@ Colección de juegos de fiesta para Android pensada para jugar con amigos y fami
 
 **Modo tablero:** el Modo Esmorga junta versiones cortas de los juegos en un tablero con dado, monedas y estrellas, todos contra todos o por equipos.
 
-**Juegos:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Teléfono escacharrado, Sintonía, La bomba, El falso artista, Pista única, Respuestas falsas, Mentalidad de rebaño, La aldea, Código secreto, Categorías, Caos cooperativo, Dibuja y adivina y ¿Qué prefieres?
+**Juegos:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Teléfono escacharrado, Sintonía, La bomba, El falso artista, Preguntas, Pista única, Respuestas falsas, Mentalidad de rebaño, Gatillo rápido, La aldea, Código secreto, Categorías, Caos cooperativo, Dibuja y adivina y ¿Qué prefieres?
 
 ## Instalar
 

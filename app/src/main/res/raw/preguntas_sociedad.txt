@@ -1,0 +1,500 @@
+¿Cuál es la moneda de Japón?|Yen|Franco|Florín|Lira
+¿Cuál es la moneda del Reino Unido?|Libra esterlina|Rublo|Yen|Florín
+¿Cuál es la moneda de Suiza?|Franco|Yuan|Dong|Corona
+¿Cuál es la moneda de Suecia?|Corona|Florín|Leu|Yuan
+¿Cuál es la moneda de China?|Yuan|Esloti|Baht|Leu
+¿Cuál es la moneda de Rusia?|Rublo|Yen|Rupia|Esloti
+¿Cuál es la moneda de la India?|Rupia|Dírham|Libra esterlina|Yuan
+¿Cuál es la moneda de Turquía?|Lira|Baht|Yuan|Florín
+¿Cuál es la moneda de Polonia?|Esloti|Won|Corona|Rublo
+¿Cuál es la moneda de Hungría?|Florín|Séquel|Rupia|Dong
+¿Cuál es la moneda de Rumanía?|Leu|Baht|Séquel|Libra esterlina
+¿Cuál es la moneda de Marruecos?|Dírham|Yuan|Dong|Yen
+¿Cuál es la moneda de Corea del Sur?|Won|Leu|Esloti|Rupia
+¿Cuál es la moneda de Tailandia?|Baht|Libra esterlina|Rublo|Florín
+¿Cuál es la moneda de Israel?|Séquel|Franco|Baht|Libra esterlina
+¿Cuál es la moneda de Vietnam?|Dong|Esloti|Rupia|Lira
+¿Cuál es la moneda de México?|Peso|Balboa|Guaraní|Córdoba
+¿Cuál es la moneda de Brasil?|Real|Bolívar|Colón|Sol
+¿Cuál es la moneda de Perú?|Sol|Bolívar|Real|Córdoba
+¿Cuál es la moneda de Venezuela?|Bolívar|Sol|Córdoba|Lempira
+¿Cuál es la moneda de Honduras?|Lempira|Córdoba|Balboa|Sol
+¿Cuál es la moneda de Costa Rica?|Colón|Quetzal|Sol|Lempira
+¿Cuál es la moneda de Paraguay?|Guaraní|Córdoba|Sol|Bolívar
+¿Cuál es la moneda de Guatemala?|Quetzal|Bolívar|Lempira|Real
+¿Cuál es la moneda de Panamá, además del dólar?|Balboa|Guaraní|Sol|Bolívar
+¿Cuál es la moneda de Nicaragua?|Córdoba|Bolívar|Real|Sol
+¿De qué país viene la pizza?|Italia|España|Marruecos|Perú
+¿De qué país viene la paella?|España|Ucrania|Marruecos|Hungría
+¿De qué país viene el sushi?|Japón|España|Portugal|Marruecos
+¿De qué país viene el goulash?|Hungría|Tailandia|Perú|Reino Unido
+¿De qué país viene la feijoada?|Brasil|Estados Unidos|Hungría|Italia
+¿De qué país viene el kimchi?|Corea del Sur|Vietnam|Japón|Reino Unido
+¿De qué país viene la musaka?|Grecia|Marruecos|España|Estados Unidos
+¿De qué país viene el ceviche?|Perú|Japón|Vietnam|Tailandia
+¿De qué país viene la fondue de queso?|Suiza|Japón|Ucrania|Tailandia
+¿De qué país viene el pho, una sopa de fideos?|Vietnam|Ucrania|Hungría|Japón
+¿De qué país viene el pad thai?|Tailandia|Ucrania|Brasil|Marruecos
+¿De qué país viene la hamburguesa con patatas como comida rápida?|Estados Unidos|Hungría|Vietnam|Perú
+¿De qué país viene el borsch, la sopa de remolacha?|Ucrania|Corea del Sur|Grecia|Brasil
+¿De qué país viene el cuscús, junto con sus vecinos del Magreb?|Marruecos|Italia|Suiza|Reino Unido
+¿De qué país viene la francesinha?|Portugal|Brasil|Hungría|Grecia
+¿De qué país viene el haggis?|Reino Unido|Italia|Perú|España
+¿De qué comunidad autónoma es típico el salmorejo?|Andalucía|Asturias|Región de Murcia|Castilla-La Mancha
+¿De qué comunidad autónoma es típico la fabada?|Asturias|Canarias|Castilla-La Mancha|Comunidad Valenciana
+¿De qué comunidad autónoma es típico el pulpo á feira?|Galicia|Islas Baleares|Canarias|País Vasco
+¿De qué comunidad autónoma es típico el marmitako?|País Vasco|Asturias|Comunidad Valenciana|Galicia
+¿De qué comunidad autónoma es típico el pan con tomate?|Cataluña|Comunidad Valenciana|País Vasco|Islas Baleares
+¿De qué comunidad autónoma es típico el cocido montañés?|Cantabria|Andalucía|Comunidad Valenciana|Región de Murcia
+¿De qué comunidad autónoma es típico las papas arrugadas con mojo?|Canarias|Cataluña|Galicia|Castilla-La Mancha
+¿De qué comunidad autónoma es típico la ensaimada?|Islas Baleares|Cataluña|Región de Murcia|Castilla-La Mancha
+¿De qué comunidad autónoma es típico el pisto manchego?|Castilla-La Mancha|Asturias|Cataluña|Andalucía
+¿De qué comunidad autónoma es típico las migas y la torta del Casar?|Extremadura|Comunidad Valenciana|Islas Baleares|Galicia
+¿De qué comunidad autónoma es típico la horchata de chufa?|Comunidad Valenciana|Región de Murcia|Cantabria|Canarias
+¿De qué comunidad autónoma es típico el paparajote?|Región de Murcia|Islas Baleares|Cataluña|Extremadura
+¿Con qué se hace principalmente el tofu?|Soja|Repollo|Berenjena|Aguacate
+¿Con qué se hace principalmente el guacamole?|Aguacate|Garbanzos|Tomate|Berenjena
+¿Con qué se hace principalmente el hummus?|Garbanzos|Repollo|Almendra|Agave
+¿Con qué se hace principalmente el sake?|Arroz|Almendra|Manzana|Garbanzos
+¿Con qué se hace principalmente la ginebra, para darle su sabor característico?|Enebro|Berenjena|Manzana|Almendra
+¿Con qué se hace principalmente el tequila?|Agave|Enebro|Tomate|Caña de azúcar
+¿Con qué se hace principalmente el ron?|Caña de azúcar|Berenjena|Almendra|Garbanzos
+¿Con qué se hace principalmente el tzatziki, además de yogur?|Pepino|Aguacate|Tomate|Enebro
+¿Con qué se hace principalmente el gazpacho?|Tomate|Repollo|Almendra|Caña de azúcar
+¿Con qué se hace principalmente la sidra?|Manzana|Garbanzos|Enebro|Agave
+¿Con qué se hace principalmente el chucrut?|Repollo|Garbanzos|Aguacate|Caña de azúcar
+¿Con qué se hace principalmente el baba ganoush?|Berenjena|Almendra|Aguacate|Garbanzos
+¿Con qué se hace principalmente el mazapán, además de azúcar?|Almendra|Garbanzos|Manzana|Enebro
+¿Qué idioma se habla en Austria?|Alemán|Árabe|Húngaro|Portugués
+¿Qué idioma se habla en Brasil?|Portugués|Alemán|Catalán|Inglés
+¿Qué idioma se habla en Egipto?|Árabe|Francés|Sueco|Portugués
+¿Qué idioma se habla en Irán?|Persa|Portugués|Inglés|Árabe
+¿Qué idioma se habla en Israel, además de árabe?|Hebreo|Español|Portugués|Catalán
+¿Qué idioma se habla en Jamaica?|Inglés|Portugués|Francés|Catalán
+¿Qué idioma se habla en Senegal, como lengua oficial?|Francés|Húngaro|Alemán|Español
+¿Qué idioma se habla en Cataluña, además de castellano?|Catalán|Hebreo|Sueco|Árabe
+¿Qué idioma se habla en Argentina?|Español|Húngaro|Árabe|Portugués
+¿Qué idioma se habla en Hungría?|Húngaro|Árabe|Francés|Alemán
+¿Qué idioma se habla en Suecia?|Sueco|Inglés|Árabe|Hebreo
+¿De qué país es la marca IKEA?|Suecia|Austria|India|Italia
+¿De qué país es la marca Lego?|Dinamarca|Alemania|Japón|Corea del Sur
+¿De qué país es la marca Nokia?|Finlandia|Corea del Sur|Países Bajos|Estados Unidos
+¿De qué país es la marca Samsung?|Corea del Sur|Alemania|India|Austria
+¿De qué país es la marca Toyota?|Japón|Dinamarca|Países Bajos|Suecia
+¿De qué país es la marca Volkswagen?|Alemania|Estados Unidos|Francia|India
+¿De qué país es la marca Ferrari?|Italia|Países Bajos|Suiza|India
+¿De qué país es la marca Renault?|Francia|Suecia|Austria|Países Bajos
+¿De qué país es la marca Rolex?|Suiza|Dinamarca|Japón|Finlandia
+¿De qué país es la marca Zara?|España|República Checa|Finlandia|Dinamarca
+¿De qué país es la marca Philips?|Países Bajos|Finlandia|Francia|India
+¿De qué país es la marca Huawei?|China|Italia|Estados Unidos|Austria
+¿De qué país es la marca Coca-Cola?|Estados Unidos|Dinamarca|Países Bajos|Suiza
+¿De qué país es la marca Tata?|India|Estados Unidos|Italia|Países Bajos
+¿De qué país es la marca Red Bull?|Austria|Corea del Sur|Alemania|Suiza
+¿De qué país es la marca Skoda?|República Checa|Italia|Estados Unidos|Corea del Sur
+¿Qué se celebra el 8 de marzo?|Día de la Mujer|Día del Medio Ambiente|Día Mundial del Sida|Día del Niño
+¿Qué se celebra el 1 de mayo?|Día del Trabajo|Día del Niño|Día Mundial del Sida|Día de la Mujer
+¿Qué se celebra el 5 de junio?|Día del Medio Ambiente|Día de la Tierra|Día Mundial del Sida|Día del Libro
+¿Qué se celebra el 22 de abril?|Día de la Tierra|Día del Medio Ambiente|Día sin Tabaco|Día de la Mujer
+¿Qué se celebra el 1 de diciembre?|Día Mundial del Sida|Día del Niño|Día sin Tabaco|Día del Medio Ambiente
+¿Qué se celebra el 28 de junio?|Día del Orgullo LGTBI|Día Mundial del Sida|Día de la Tierra|Día del Medio Ambiente
+¿Qué se celebra el 31 de mayo?|Día sin Tabaco|Día del Niño|Día de la Mujer|Día de la Tierra
+¿Qué se celebra el 20 de noviembre?|Día del Niño|Día del Libro|Día del Medio Ambiente|Día Mundial del Sida
+¿Qué se celebra el 23 de abril?|Día del Libro|Día de la Mujer|Día del Medio Ambiente|Día del Orgullo LGTBI
+¿De qué ciudad son las fiestas de las Fallas?|Valencia|Buñol|Sevilla|Pamplona
+¿De qué ciudad son las fiestas de San Fermín?|Pamplona|Madrid|Valencia|Buñol
+¿De qué ciudad son las fiestas de la Feria de Abril?|Sevilla|Alcoy|Valencia|Bilbao
+¿De qué ciudad son las fiestas de San Isidro?|Madrid|Barcelona|Sevilla|Bilbao
+¿De qué ciudad son las fiestas de la Mercè?|Barcelona|Cádiz|Alcoy|Sevilla
+¿De qué ciudad son las fiestas de la Tomatina?|Buñol|Valencia|Barcelona|Bilbao
+¿De qué ciudad son las fiestas del Carnaval de las chirigotas?|Cádiz|Buñol|Valencia|Madrid
+¿De qué ciudad son las fiestas de los Moros y Cristianos más famosos?|Alcoy|Valencia|Barcelona|Buñol
+¿De qué ciudad son las fiestas de la Aste Nagusia de Marijaia?|Bilbao|Alcoy|Pamplona|Buñol
+¿Cuántos diputados tiene el Congreso de España?|350|300|400|265
+¿Cuántos años dura como máximo una legislatura en España?|4|5|6|3
+¿A qué edad se puede votar en España?|18|16|21|17
+¿Cuántos países forman la Unión Europea desde la salida del Reino Unido?|27|28|25|30
+¿En qué ciudad tiene su sede la Comisión Europea?|Bruselas|Estrasburgo|Luxemburgo|Fráncfort
+¿En qué ciudad francesa se reúne el pleno del Parlamento Europeo?|Estrasburgo|París|Lyon|Lille
+¿En qué ciudad está el Banco Central Europeo?|Fráncfort|Bruselas|Luxemburgo|Berlín
+¿En qué ciudad está la sede principal de la ONU?|Nueva York|Ginebra|Washington|Viena
+¿En qué ciudad está la sede de la UNESCO?|París|Ginebra|Roma|Nueva York
+¿En qué ciudad está la sede de la OMS?|Ginebra|París|Nueva York|Viena
+¿En qué ciudad está la sede de la FAO?|Roma|Ginebra|París|Madrid
+¿En qué ciudad está la Corte Penal Internacional?|La Haya|Ginebra|Estrasburgo|Bruselas
+¿En qué ciudad está la sede de la OTAN?|Bruselas|Washington|Londres|París
+¿En qué ciudad está la Interpol?|Lyon|París|Bruselas|Ginebra
+¿En qué ciudad está el Tribunal Constitucional de España?|Madrid|Barcelona|Valencia|Toledo
+¿En qué ciudad está la Oficina de Propiedad Intelectual de la Unión Europea?|Alicante|Madrid|Barcelona|Múnich
+¿Qué país salió de la Unión Europea en 2020?|Reino Unido|Noruega|Suiza|Islandia
+¿Cuál de los países nórdicos no pertenece a la Unión Europea ni es una isla?|Noruega|Suecia|Finlandia|Dinamarca
+¿Qué país neutral de Europa celebra referendos con mucha frecuencia?|Suiza|Austria|Irlanda|Suecia
+¿Cuántos miembros permanentes tiene el Consejo de Seguridad de la ONU?|5|10|15|7
+¿Qué derecho tienen los miembros permanentes del Consejo de Seguridad?|Veto|Voto doble|Indulto|Amnistía
+¿De qué color son los cascos de las fuerzas de paz de la ONU?|Azul|Blanco|Verde|Rojo
+¿Qué organización fundó Henri Dunant?|Cruz Roja|Amnistía Internacional|Greenpeace|Unicef
+¿Qué organización tiene como símbolo una vela rodeada de alambre de espino?|Amnistía Internacional|Greenpeace|Cruz Roja|Médicos Sin Fronteras
+¿Qué animal es el logotipo de WWF?|Panda|Tigre|Elefante|Oso polar
+¿Qué agencia de la ONU se ocupa de la infancia?|Unicef|ACNUR|UNESCO|FAO
+¿Qué agencia de la ONU se ocupa de los refugiados?|ACNUR|Unicef|UNESCO|OIT
+¿Qué significan las siglas ONG?|Organización no gubernamental|Oficina nacional de gestión|Organización de naciones globales|Orden nacional general
+¿Qué significan las siglas IVA?|Impuesto sobre el valor añadido|Impuesto de ventas anuales|Ingreso variable autonómico|Índice de valor actual
+¿Qué significan las siglas PIB?|Producto interior bruto|Precio inicial base|Producto industrial básico|Plan de inversión bancaria
+¿Qué significan las siglas IPC?|Índice de precios de consumo|Impuesto por compra|Índice de producción central|Informe de paro y contratación
+¿Qué significan las siglas DNI?|Documento nacional de identidad|Dato numérico individual|Documento de número identificativo|Declaración nacional de ingresos
+¿Qué significan las siglas BOE?|Boletín Oficial del Estado|Banco Oficial de España|Boletín de Órdenes Europeas|Base Oficial de Empleo
+¿Qué significan las siglas ITV?|Inspección técnica de vehículos|Impuesto de tráfico y vías|Información del transporte viario|Instituto técnico del volante
+¿Qué significan las siglas ERTE?|Expediente de regulación temporal de empleo|Estatuto del régimen de trabajo eventual|Ente regulador del trabajo estatal|Examen de reincorporación al trabajo
+¿Qué significan las siglas RAE?|Real Academia Española|Registro Administrativo Estatal|Red de Archivos de España|Real Asociación de Escritores
+¿Cuál es el tipo general del IVA en España desde 2012?|21 %|18 %|16 %|10 %
+¿Cómo se llama la subida general y sostenida de los precios?|Inflación|Deflación|Recesión|Devaluación
+¿Cómo se llama la bajada general de los precios?|Deflación|Inflación|Estanflación|Recesión
+¿Cómo se llama el préstamo que se pide para comprar una casa?|Hipoteca|Fianza|Aval|Leasing
+¿Cómo se llama la parte de los beneficios que una empresa reparte a sus accionistas?|Dividendo|Interés|Cupón|Plusvalía
+¿Cómo se llama el principal índice de la bolsa española?|IBEX 35|Dow Jones|Nikkei|DAX
+¿Cómo se llama el principal índice de la bolsa de Tokio?|Nikkei|Hang Seng|IBEX|FTSE
+¿En qué calle está la bolsa de Nueva York?|Wall Street|Broadway|Quinta Avenida|Madison Avenue
+¿Qué economista escribió «La riqueza de las naciones»?|Adam Smith|John Maynard Keynes|Karl Marx|David Ricardo
+¿Cómo se llama el mercado con un solo vendedor?|Monopolio|Oligopolio|Monopsonio|Cártel
+¿Qué mano mueve el mercado según Adam Smith?|La mano invisible|La mano negra|La mano dura|La mano blanca
+¿Cómo se llama el sistema en que un rey tiene todo el poder?|Monarquía absoluta|Monarquía parlamentaria|República|Teocracia
+¿Qué forma política tiene el Estado español?|Monarquía parlamentaria|República federal|Monarquía absoluta|República presidencialista
+¿Cómo se llama el gobierno de unos pocos?|Oligarquía|Democracia|Anarquía|Monarquía
+¿Cómo se llama el gobierno de los sacerdotes o de la religión?|Teocracia|Aristocracia|Plutocracia|Tecnocracia
+¿Cómo se llama el gobierno de los ricos?|Plutocracia|Meritocracia|Teocracia|Gerontocracia
+¿Cómo se llama el gobierno de los ancianos?|Gerontocracia|Aristocracia|Plutocracia|Matriarcado
+¿Qué significa «democracia» en griego?|Poder del pueblo|Voto secreto|Gobierno de los mejores|Igualdad
+¿Cuáles son los tres poderes del Estado?|Legislativo, ejecutivo y judicial|Militar, civil y religioso|Central, regional y local|Económico, político y social
+¿Qué filósofo francés propuso la separación de poderes?|Montesquieu|Voltaire|Rousseau|Diderot
+¿Quién escribió «El contrato social»?|Jean-Jacques Rousseau|Montesquieu|Thomas Hobbes|John Locke
+¿Qué poder del Estado ejercen los jueces?|Judicial|Legislativo|Ejecutivo|Moderador
+¿Cómo se llama la cámara alta del Parlamento español?|Senado|Congreso|Cortes|Consejo
+¿Cómo se llama el conjunto de Congreso y Senado en España?|Cortes Generales|Consejo de Estado|Parlamento Nacional|Asamblea General
+¿Cómo se llama el parlamento de Israel?|Knéset|Duma|Dáil|Bundestag
+¿Cómo se llama la cámara baja del parlamento ruso?|Duma|Knéset|Sejm|Rada
+¿Cómo se llama la cámara baja del parlamento alemán?|Bundestag|Bundesrat|Reichstag|Landtag
+¿Cómo se llama el Parlamento de Islandia, uno de los más antiguos?|Althing|Storting|Riksdag|Folketing
+¿Cómo se llaman las dos cámaras del Parlamento británico?|Comunes y Lores|Senado y Congreso|Comunes y Senado|Lores y Congreso
+¿Cómo se llaman las dos cámaras del Congreso de Estados Unidos?|Senado y Cámara de Representantes|Comunes y Lores|Senado y Congreso|Duma y Consejo
+¿Cuántos senadores tiene cada estado de Estados Unidos?|2|1|3|Depende de la población
+¿Cuántos años dura el mandato del presidente de Estados Unidos?|4|5|6|7
+¿Cuántas veces puede ser elegido presidente de Estados Unidos alguien como máximo?|2|1|3|Sin límite
+¿En qué mes son las elecciones presidenciales de Estados Unidos?|Noviembre|Octubre|Enero|Junio
+¿Qué animal representa al Partido Republicano de Estados Unidos?|Elefante|Burro|Águila|Oso
+¿Qué animal representa al Partido Demócrata de Estados Unidos?|Burro|Elefante|Águila|Caballo
+¿En qué número de Downing Street vive el primer ministro británico?|10|1|7|12
+¿En qué edificio trabaja el presidente de Estados Unidos?|La Casa Blanca|El Capitolio|El Pentágono|La Casa Rosada
+¿Cómo se llama la sede de la Presidencia de Argentina?|Casa Rosada|Palacio de la Moneda|Palacio de Miraflores|Los Pinos
+¿Cómo se llama la sede de la Presidencia de Chile?|Palacio de La Moneda|Casa Rosada|Casa de Nariño|Palacio Quemado
+¿Cómo se llama la residencia del presidente de Francia?|Palacio del Elíseo|Versalles|Palacio de Matignon|Louvre
+¿Cómo se llama la residencia oficial del presidente del Gobierno de España?|La Moncloa|La Zarzuela|El Pardo|El Quirinal
+¿Dónde vive el rey de España?|La Zarzuela|La Moncloa|Palacio Real|El Escorial
+¿Cómo se llama la sede del presidente de Italia?|Palacio del Quirinal|Palacio Chigi|Villa Borghese|Palacio Pitti
+¿Cómo se llama el edificio con forma de cinco lados del ejército de Estados Unidos?|Pentágono|Capitolio|Hexágono|Langley
+¿Cómo se llama el complejo fortificado donde está el Gobierno ruso?|Kremlin|Ermitage|Lubianka|Duma
+¿Cómo se llama el heredero de la Corona española?|Príncipe o princesa de Asturias|Príncipe o princesa de Gales|Duque o duquesa de Palma|Infante o infanta de España
+¿Cómo se llama la hija mayor de Felipe VI?|Leonor|Sofía|Letizia|Elena
+¿Qué título tiene el heredero al trono británico?|Príncipe de Gales|Duque de York|Príncipe de Escocia|Duque de Sussex
+¿Qué dinastía reina en España?|Borbón|Austria|Saboya|Trastámara
+¿Qué familia reina en Mónaco?|Grimaldi|Borbón|Windsor|Orange
+¿Qué familia reina en el Reino Unido?|Windsor|Tudor|Estuardo|Grimaldi
+¿Qué familia reina en los Países Bajos?|Orange-Nassau|Windsor|Bernadotte|Grimaldi
+¿Qué artículo de la Constitución española reconoce el derecho a la vivienda?|47|14|155|2
+¿Qué artículo de la Constitución permite al Estado intervenir una autonomía?|155|47|135|1
+¿Qué artículo de la Constitución declara iguales ante la ley a los españoles?|14|1|47|155
+¿Qué estatuto regula las relaciones laborales en España?|Estatuto de los Trabajadores|Código Civil|Código Penal|Estatuto de Autonomía
+¿Cuántos miembros forman el Tribunal Constitucional español?|12|9|15|20
+¿Cuántos ciudadanos forman un jurado popular en España, sin suplentes?|9|12|7|6
+¿Cuántos jurados suele haber en un juicio penal en Estados Unidos?|12|9|10|6
+¿Cómo se llama el defensor de los ciudadanos ante la administración en España?|Defensor del Pueblo|Fiscal general|Abogado del Estado|Procurador
+¿Quién acusa en nombre del Estado en un juicio?|El fiscal|El juez|El procurador|El notario
+¿Quién da fe de escrituras y testamentos?|El notario|El juez|El gestor|El fiscal
+¿Cómo se llama matar a otra persona sin alevosía ni ensañamiento?|Homicidio|Asesinato|Parricidio|Lesiones
+¿Cómo se llama el perdón de una pena concreto que concede el Gobierno?|Indulto|Amnistía|Fianza|Absolución
+¿Cómo se llama el dinero que se deja para salir de prisión antes del juicio?|Fianza|Multa|Indemnización|Costas
+¿Qué derecho protege a los detenidos ilegalmente y obliga a llevarlos ante el juez?|Habeas corpus|In dubio pro reo|Dura lex|De facto
+¿Qué significa la expresión latina «in fraganti»?|En el momento del delito|Con fragancia|A escondidas|Sin pruebas
+¿Qué significa la expresión latina «grosso modo»?|Más o menos|De mala manera|Con todo detalle|En gran cantidad
+¿Qué significa la expresión latina «carpe diem»?|Aprovecha el momento|Recuerda que morirás|Pan y circo|La suerte está echada
+¿Qué significa la expresión latina «alea iacta est»?|La suerte está echada|Llegué, vi, vencí|Aprovecha el momento|Hasta la victoria
+¿Qué significa la expresión latina «veni, vidi, vici»?|Llegué, vi, vencí|Ver, oír y callar|Vivir y dejar vivir|La unión hace la fuerza
+¿Qué significa la expresión latina «mea culpa»?|Por mi culpa|Mi derecho|Mi perdón|Sin culpa
+¿Qué significa la expresión latina «ipso facto»?|En el acto|De hecho falso|Por escrito|Nunca más
+¿Qué significa la expresión latina «vox populi»?|La voz del pueblo|Voto popular|En voz baja|Fiesta popular
+¿Cuál es la religión con más fieles del mundo?|Cristianismo|Islam|Hinduismo|Budismo
+¿Cuál es la religión mayoritaria en la India?|Hinduismo|Budismo|Islam|Sijismo
+¿Cuál es la religión mayoritaria en Tailandia?|Budismo|Hinduismo|Islam|Cristianismo
+¿Cuál es la religión tradicional propia de Japón?|Sintoísmo|Taoísmo|Sijismo|Jainismo
+¿Cuál es la religión mayoritaria en Indonesia?|Islam|Budismo|Hinduismo|Cristianismo
+¿Cuál es el libro sagrado del islam?|Corán|Torá|Biblia|Vedas
+¿Cuál es el libro sagrado del judaísmo formado por los cinco primeros libros bíblicos?|Torá|Corán|Talmud|Evangelio
+¿Cómo se llama el templo de los judíos?|Sinagoga|Mezquita|Pagoda|Iglesia
+¿Cómo se llama el templo de los musulmanes?|Mezquita|Sinagoga|Pagoda|Ermita
+¿Cómo se llama la torre desde la que se llama a la oración en el islam?|Minarete|Campanario|Pagoda|Mihrab
+¿Cómo se llama el mes de ayuno musulmán?|Ramadán|Muharram|Cuaresma|Sabbat
+¿Hacia qué ciudad rezan los musulmanes?|La Meca|Medina|Jerusalén|El Cairo
+¿Cuántas veces al día rezan los musulmanes practicantes?|5|3|7|1
+¿Cómo se llama la peregrinación a La Meca?|Hach|Yihad|Ramadán|Sharía
+¿Qué día de la semana es sagrado para los judíos?|Sábado|Domingo|Viernes|Lunes
+¿Cómo se llama el candelabro judío?|Menorá|Kipá|Dreidel|Shofar
+¿Cómo se llama el gorro que llevan los judíos practicantes?|Kipá|Fez|Turbante|Mitra
+¿Cómo se llama la ceremonia judía al cumplir 13 años los chicos?|Bar mitzvá|Pésaj|Yom Kipur|Janucá
+¿Cómo se llama la comida permitida por la ley judía?|Kosher|Halal|Vegana|Tref
+¿Cómo se llama la comida permitida por la ley islámica?|Halal|Kosher|Haram|Tajín
+¿Quién fundó el budismo?|Siddhartha Gautama|Confucio|Lao-Tse|Mahavira
+¿Cómo se llama el estado de liberación final en el budismo?|Nirvana|Karma|Zen|Mantra
+¿Qué animal es sagrado para los hindúes?|La vaca|El cerdo|El perro|El camello
+¿Cuántos mandamientos recibió Moisés?|10|7|12|5
+¿En qué monte recibió Moisés los mandamientos?|Sinaí|Olivos|Sion|Ararat
+¿Cuántos apóstoles tuvo Jesús?|12|10|11|13
+¿Qué apóstol traicionó a Jesús?|Judas|Pedro|Tomás|Juan
+¿Qué apóstol negó a Jesús tres veces?|Pedro|Judas|Santiago|Mateo
+¿Qué apóstol dudó de la resurrección?|Tomás|Andrés|Felipe|Bartolomé
+¿Por cuántas monedas vendió Judas a Jesús?|30|10|50|100
+¿En qué ciudad nació Jesús según los Evangelios?|Belén|Nazaret|Jerusalén|Jericó
+¿En qué río fue bautizado Jesús?|Jordán|Nilo|Éufrates|Tigris
+¿Quién bautizó a Jesús?|Juan el Bautista|San Pedro|San José|Juan Evangelista
+¿Cómo se llama el primer libro de la Biblia?|Génesis|Éxodo|Levítico|Mateo
+¿Cómo se llama el último libro de la Biblia?|Apocalipsis|Génesis|Hechos|Salmos
+¿Quién construyó el arca según la Biblia?|Noé|Moisés|Abraham|David
+¿Quién mató a Goliat?|David|Sansón|Saúl|Salomón
+¿A quién mató Caín?|Abel|Set|Adán|Jacob
+¿Dónde perdía la fuerza Sansón?|En el pelo|En el talón|En las manos|En los ojos
+¿Qué profeta fue tragado por un gran pez?|Jonás|Elías|Isaías|Daniel
+¿En qué se convirtió la mujer de Lot?|Estatua de sal|Piedra|Árbol|Serpiente
+¿Cuántas plagas cayeron sobre Egipto según la Biblia?|10|7|12|9
+¿Cuántos pecados capitales hay?|7|10|5|12
+¿Qué santo es el patrón de España?|Santiago|San Isidro|San Jorge|San Fermín
+¿Qué santo es el patrón de Irlanda?|San Patricio|San Jorge|San Andrés|San David
+¿Qué santo es el patrón de los animales?|San Antón|San Isidro|San Roque|San Blas
+¿Qué santo es el patrón de los enamorados?|San Valentín|San Antonio|San José|San Juan
+¿Qué santo mató al dragón según la leyenda?|San Jorge|San Miguel|San Patricio|San Cristóbal
+¿Qué santa es la patrona de los músicos?|Santa Cecilia|Santa Bárbara|Santa Lucía|Santa Teresa
+¿Qué santa es la patrona de los mineros y artilleros?|Santa Bárbara|Santa Cecilia|Santa Lucía|Santa Rita
+¿En qué ciudad termina el Camino de Santiago más famoso?|Santiago de Compostela|Finisterre|León|Oviedo
+¿Qué objeto es el símbolo de los peregrinos a Santiago?|La concha de vieira|La cruz|El bastón|La paloma
+¿Cómo se llama el certificado que recibe el peregrino en Santiago?|Compostela|Credencial|Indulgencia|Bula
+¿Cómo se llama la reunión de cardenales para elegir papa?|Cónclave|Concilio|Sínodo|Consistorio
+¿De qué color es el humo cuando hay nuevo papa?|Blanco|Negro|Gris|Amarillo
+¿Qué guardia protege al papa?|Guardia Suiza|Guardia Civil|Guardia Real|Guardia Pretoriana
+¿Cuántos días dura la Cuaresma, según la tradición?|40|30|50|20
+¿Qué día se celebra la Epifanía o los Reyes Magos?|6 de enero|25 de diciembre|1 de enero|28 de diciembre
+¿Cómo se llaman los tres Reyes Magos?|Melchor, Gaspar y Baltasar|Melchor, Pedro y Baltasar|Gaspar, Tomás y Baltasar|Melchor, Gaspar y Daniel
+¿Qué regalaron los Reyes Magos a Jesús?|Oro, incienso y mirra|Oro, plata y bronce|Pan, vino y aceite|Oro, miel e incienso
+¿Qué día se gastan inocentadas en España?|28 de diciembre|1 de abril|31 de octubre|5 de enero
+¿Qué día se gastan bromas en Francia y Reino Unido?|1 de abril|28 de diciembre|31 de octubre|14 de febrero
+¿Qué se comen los españoles en Nochevieja a medianoche?|12 uvas|12 lentejas|Un trozo de roscón|Turrón
+¿Qué legumbre se come en Italia en Nochevieja para tener dinero?|Lentejas|Garbanzos|Alubias|Guisantes
+¿En qué plaza se retransmiten las campanadas más famosas de España?|Puerta del Sol|Plaza Mayor|Plaza de Cibeles|Plaza de Cataluña
+¿Qué día se celebra la noche de San Juan?|23 de junio|21 de junio|29 de junio|15 de agosto
+¿Qué se celebra en Estados Unidos el 4 de julio?|La independencia|Acción de Gracias|El Día de los Veteranos|El Día del Trabajo
+¿Qué ave se come en Acción de Gracias?|Pavo|Pollo|Pato|Ganso
+¿En qué mes se celebra Acción de Gracias en Estados Unidos?|Noviembre|Octubre|Diciembre|Septiembre
+¿En qué ciudad se celebra la Oktoberfest original?|Múnich|Berlín|Viena|Hamburgo
+¿En qué mes empieza la Oktoberfest?|Septiembre|Octubre|Agosto|Noviembre
+¿En qué país se celebra el Día de Muertos con calaveras de azúcar?|México|Perú|España|Cuba
+¿En qué ciudad italiana son famosas las máscaras de carnaval?|Venecia|Roma|Nápoles|Milán
+¿Qué festival indio llena las calles de polvos de colores?|Holi|Diwali|Vesak|Pongal
+¿Qué festival hindú es la fiesta de las luces?|Diwali|Holi|Navratri|Onam
+¿Qué flor es el símbolo nacional de Japón junto al crisantemo?|Flor de cerezo|Rosa|Tulipán|Loto
+¿Qué flor es el símbolo de los Países Bajos?|Tulipán|Rosa|Margarita|Clavel
+¿Qué planta es el símbolo de Escocia?|Cardo|Trébol|Rosa|Narciso
+¿Qué planta es el símbolo de Irlanda?|Trébol|Cardo|Hiedra|Brezo
+¿Qué queso italiano es típico en el tiramisú?|Mascarpone|Ricota|Mozzarella|Gorgonzola
+¿De qué leche se hace la mozzarella tradicional de Campania?|Búfala|Vaca|Oveja|Cabra
+¿De qué leche es el queso manchego?|Oveja|Vaca|Cabra|Búfala
+¿De qué leche es el queso roquefort?|Oveja|Vaca|Cabra|Búfala
+¿De qué comunidad es el queso de tetilla?|Galicia|Asturias|Cantabria|Extremadura
+¿De qué comunidad es el queso Cabrales?|Asturias|Cantabria|Galicia|País Vasco
+¿De qué comunidad es el queso Idiazábal?|País Vasco|Asturias|Aragón|La Rioja
+¿Cuál es la especia más cara del mundo?|Azafrán|Vainilla|Cardamomo|Canela
+¿Qué especia da el color amarillo al curri?|Cúrcuma|Azafrán|Comino|Mostaza
+¿Qué cereal lleva la polenta?|Maíz|Trigo|Arroz|Avena
+¿Qué cereal se usa para hacer la mayoría de las cervezas?|Cebada|Maíz|Avena|Arroz
+¿Qué fruta seca es una ciruela deshidratada?|Ciruela pasa|Dátil|Orejón|Pasa de Corinto
+¿De qué fruta son los orejones?|Albaricoque|Ciruela|Higo|Uva
+¿Qué país produce más aceite de oliva?|España|Italia|Grecia|Túnez
+¿Qué país produce más café?|Brasil|Colombia|Vietnam|Etiopía
+¿Qué país es el mayor productor de té?|China|Reino Unido|Japón|Sri Lanka
+¿De qué región española son famosos los vinos con uva tempranillo de Haro y Logroño?|La Rioja|Galicia|Jerez|Penedés
+¿Qué vino blanco es típico de las Rías Baixas?|Albariño|Verdejo|Godello|Txakoli
+¿Qué vino espumoso se hace en Cataluña con método tradicional?|Cava|Champán|Prosecco|Lambrusco
+¿De qué región es el champán?|Champaña|Borgoña|Burdeos|Alsacia
+¿Qué cóctel lleva ron, hierbabuena, lima, azúcar y soda?|Mojito|Daiquiri|Caipiriña|Margarita
+¿Qué cóctel lleva cachaza y lima?|Caipiriña|Mojito|Margarita|Piña colada
+¿Qué cóctel lleva tequila, lima y licor de naranja?|Margarita|Cosmopolitan|Mojito|Manhattan
+¿Qué cóctel lleva vodka y zumo de tomate?|Bloody Mary|Destornillador|Cosmopolitan|Sex on the Beach
+¿Qué salsa lleva albahaca, piñones y parmesano?|Pesto|Carbonara|Boloñesa|Alfredo
+¿Qué salsa se hace con harina, mantequilla y leche?|Bechamel|Holandesa|Velouté|Pesto
+¿Qué lleva la carbonara auténtica en lugar de nata?|Huevo|Leche|Mantequilla|Yogur
+¿Qué pescado se usa para hacer anchoas?|Boquerón|Sardina|Arenque|Caballa
+¿Qué se come en un «steak tartar»?|Carne cruda|Pescado crudo|Hígado|Carne ahumada
+¿De qué animal es el jamón ibérico?|Cerdo|Ternera|Jabalí|Cordero
+¿De qué animal se obtienen las huevas del caviar auténtico?|Esturión|Salmón|Trucha|Bacalao
+¿Cómo se llama la pasta con forma de lazo o mariposa?|Farfalle|Penne|Fusilli|Rigatoni
+¿Cómo se llama la pasta con forma de espiral?|Fusilli|Farfalle|Penne|Linguine
+¿Qué guía da estrellas a los restaurantes?|Michelin|Repsol|Campsa|Lonely Planet
+¿Cuántas estrellas Michelin puede tener como máximo un restaurante?|3|5|4|10
+¿Qué cocinero dirigió elBulli?|Ferran Adrià|Juan Mari Arzak|José Andrés|Martín Berasategui
+¿Qué cocinero vasco es famoso en la tele por decir «rico, rico»?|Karlos Arguiñano|Juan Mari Arzak|Martín Berasategui|Pedro Subijana
+¿Quién fundó Inditex?|Amancio Ortega|Isidoro Álvarez|Juan Roig|Isak Andic
+¿En qué municipio gallego tiene su sede Inditex?|Arteixo|Santiago de Compostela|Vigo|Lugo
+¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Aracnofobia
+¿Cómo se llama el miedo a los espacios abiertos o las multitudes?|Agorafobia|Claustrofobia|Xenofobia|Hidrofobia
+¿Cómo se llama el miedo a las alturas?|Acrofobia|Agorafobia|Aerofobia|Claustrofobia
+¿Cómo se llama el miedo a las arañas?|Aracnofobia|Entomofobia|Ofidiofobia|Cinofobia
+¿Cómo se llama el rechazo a los extranjeros?|Xenofobia|Misoginia|Homofobia|Aporofobia
+¿Cómo se llama el rechazo a los pobres?|Aporofobia|Xenofobia|Misantropía|Plutofobia
+¿Cómo se llama el odio a las mujeres?|Misoginia|Misantropía|Xenofobia|Androfobia
+¿Quién es considerado el padre del psicoanálisis?|Sigmund Freud|Carl Jung|Jacques Lacan|Iván Pávlov
+¿Qué científico hizo experimentos con perros que salivaban?|Pávlov|Skinner|Freud|Darwin
+¿En qué ciudad se entregan la mayoría de los premios Nobel?|Estocolmo|Oslo|Copenhague|Helsinki
+¿En qué ciudad se entrega el Nobel de la Paz?|Oslo|Estocolmo|Ginebra|La Haya
+¿Qué inventó Alfred Nobel?|La dinamita|La pólvora|La ametralladora|El submarino
+¿En qué ciudad se entregan los Premios Princesa de Asturias?|Oviedo|Gijón|Avilés|Madrid
+¿Qué premio Nobel ganó Barack Obama?|De la Paz|De Economía|De Literatura|Ninguno
+¿Qué mujer fue la persona más joven en ganar el Nobel de la Paz?|Malala Yousafzai|Greta Thunberg|Madre Teresa|Rigoberta Menchú
+¿De qué país es Malala Yousafzai?|Pakistán|Afganistán|India|Irán
+¿De qué país es Greta Thunberg?|Suecia|Noruega|Dinamarca|Finlandia
+¿En qué ciudad india trabajó la madre Teresa?|Calcuta|Bombay|Nueva Delhi|Madrás
+¿Qué guatemalteca ganó el Nobel de la Paz en 1992?|Rigoberta Menchú|Berta Cáceres|Violeta Chamorro|Gabriela Mistral
+¿Quién fue el primer presidente negro de Sudáfrica?|Nelson Mandela|Desmond Tutu|Thabo Mbeki|Steve Biko
+¿Quién fue la primera mujer que gobernó el Reino Unido?|Margaret Thatcher|Theresa May|Isabel II|Liz Truss
+¿Quién fue la primera mujer canciller de Alemania?|Angela Merkel|Ursula von der Leyen|Annalena Baerbock|Petra Kelly
+¿Quién fue la primera mujer que presidió la Comisión Europea?|Ursula von der Leyen|Angela Merkel|Christine Lagarde|Roberta Metsola
+¿Quién fue la primera mujer que presidió el Banco Central Europeo?|Christine Lagarde|Ursula von der Leyen|Nadia Calviño|Janet Yellen
+¿Qué español fue secretario general de la OTAN en los años noventa?|Javier Solana|Josep Borrell|Rodrigo Rato|Federico Mayor Zaragoza
+¿Quién fue secretario general de la ONU entre 1997 y 2006?|Kofi Annan|Ban Ki-moon|Butros Butros-Ghali|António Guterres
+¿De qué país es António Guterres?|Portugal|Brasil|España|Italia
+¿Qué empresario compró Twitter en 2022?|Elon Musk|Jeff Bezos|Mark Zuckerberg|Bill Gates
+¿Qué idioma es el más hablado del mundo como lengua materna?|Chino mandarín|Español|Inglés|Hindi
+¿Qué idioma europeo no está emparentado con ningún otro conocido?|Euskera|Finés|Húngaro|Gallego
+¿Qué idioma se inventó en el siglo XIX para ser internacional?|Esperanto|Latín|Interlingua|Klingon
+¿Quién creó el esperanto?|Zamenhof|Tolkien|Chomsky|Saussure
+¿Cuántas letras tiene el alfabeto español?|27|26|28|29
+¿Qué alfabeto se usa en ruso?|Cirílico|Latino|Griego|Hebreo
+¿De qué lengua vienen el español, el francés y el italiano?|Latín|Griego|Árabe|Celta
+¿De qué lengua vienen palabras como «almohada», «aceite» y «azúcar»?|Árabe|Griego|Germánico|Vasco
+¿Cómo se dice «gracias» en japonés?|Arigato|Sayonara|Konnichiwa|Kampai
+¿Cómo se dice «gracias» en portugués si habla un hombre?|Obrigado|Bom dia|Por favor|Saudade
+¿Cómo se dice «gracias» en ruso?|Spasibo|Privet|Da|Pozhaluista
+¿Cómo se dice «gracias» en euskera?|Eskerrik asko|Kaixo|Agur|Egun on
+¿Cómo se dice «adiós» en italiano, igual que «hola»?|Ciao|Grazie|Prego|Scusi
+¿Cómo se dice «salud» al brindar en japonés?|Kampai|Banzai|Arigato|Sushi
+¿Cómo se dice «ventana» en francés?|Fenêtre|Porte|Table|Maison
+¿Cómo se dice «ventana» en gallego?|Fiestra|Porta|Cadeira|Fogar
+¿Cómo se llama el sistema de lectura táctil para personas ciegas?|Braille|Morse|Lengua de signos|Taquigrafía
+¿Qué dice la señal de socorro en código morse?|SOS|HLP|MAY|SAV
+¿Cuál es el teléfono de emergencias en toda la Unión Europea?|112|911|061|091
+¿Cuál es el teléfono contra la violencia de género en España?|016|112|024|010
+¿Cuál es el teléfono de atención a la conducta suicida en España?|024|016|112|061
+¿De qué color es la caja negra de los aviones?|Naranja|Negra|Amarilla|Roja
+¿Qué forma tiene la señal de stop?|Octógono|Hexágono|Triángulo|Círculo
+¿Cuál es la velocidad máxima general en las autopistas españolas para turismos?|120 km/h|110 km/h|130 km/h|100 km/h
+¿Cuántos puntos tiene al principio el carné de conducir español de un conductor con experiencia?|12|8|15|10
+¿Por qué lado se conduce en el Reino Unido?|Por la izquierda|Por la derecha|Por el centro|Depende de la zona
+¿Cuál es el prefijo telefónico internacional de España?|34|33|39|351
+¿Cuál es el prefijo telefónico internacional de Estados Unidos?|1|44|11|001
+¿Qué dominio de internet corresponde a Alemania?|.de|.al|.ge|.dl
+¿Qué dominio de internet corresponde a Galicia?|.gal|.ga|.gl|.gz
+¿Cuál es la fiesta nacional de España?|12 de octubre|6 de diciembre|2 de mayo|25 de julio
+¿Cuál es la fiesta nacional de Francia?|14 de julio|4 de julio|8 de mayo|1 de mayo
+¿Cuándo es el Día de Galicia?|25 de julio|17 de mayo|15 de agosto|24 de junio
+¿Cuándo es la Diada de Cataluña?|11 de septiembre|23 de abril|24 de junio|1 de octubre
+¿Cuándo es el Día de Andalucía?|28 de febrero|30 de mayo|9 de octubre|2 de febrero
+¿Cuándo se celebra el Día de las Letras Gallegas?|17 de mayo|25 de julio|23 de abril|30 de enero
+¿Qué organismo se encarga de recaudar los impuestos en España?|Agencia Tributaria|Instituto Nacional de Estadística|Dirección General de Tráfico|Banco de España
+¿Qué organismo se encarga de vigilar el tráfico en España?|Dirección General de Tráfico|Banco de España|Instituto Nacional de Estadística|Agencia Tributaria
+¿Qué organismo se encarga de publicar los datos de población y paro en España?|Instituto Nacional de Estadística|Agencia Tributaria|Banco de España|Dirección General de Tráfico
+¿Qué organismo se encarga de vigilar los bancos en España?|Banco de España|Agencia Tributaria|Dirección General de Tráfico|Instituto Nacional de Estadística
+¿Qué profesional arregla tuberías?|Fontanero|Cantero|Ebanista|Herrador
+¿Qué profesional hace y repara zapatos?|Zapatero|Herrador|Cantero|Odontólogo
+¿Qué profesional cuida las colmenas?|Apicultor|Odontólogo|Óptico|Zapatero
+¿Qué profesional talla piedra para edificios?|Cantero|Entomólogo|Herrador|Cartógrafo
+¿Qué profesional hace el vino?|Enólogo|Zapatero|Cartógrafo|Herrador
+¿Qué profesional estudia los insectos?|Entomólogo|Herrador|Cantero|Ebanista
+¿Qué profesional estudia los restos de civilizaciones antiguas?|Arqueólogo|Cartógrafo|Cantero|Óptico
+¿Qué profesional gradúa la vista y vende gafas?|Óptico|Orfebre|Ebanista|Cantero
+¿Qué profesional trata los dientes?|Odontólogo|Ebanista|Orfebre|Apicultor
+¿Qué profesional dibuja mapas?|Cartógrafo|Enólogo|Zapatero|Arqueólogo
+¿Qué profesional restaura y hace muebles finos?|Ebanista|Zapatero|Odontólogo|Orfebre
+¿Qué profesional pone las herraduras a los caballos?|Herrador|Zapatero|Ebanista|Óptico
+¿Qué profesional trabaja el oro y las joyas?|Orfebre|Odontólogo|Óptico|Apicultor
+¿Qué médico trata el corazón?|Cardiólogo|Endocrino|Neumólogo|Nefrólogo
+¿Qué médico trata la piel?|Dermatólogo|Nefrólogo|Neumólogo|Geriatra
+¿Qué médico trata los ojos?|Oftalmólogo|Nefrólogo|Cardiólogo|Neurólogo
+¿Qué médico trata los niños?|Pediatra|Nefrólogo|Neumólogo|Geriatra
+¿Qué médico trata el sistema nervioso?|Neurólogo|Otorrinolaringólogo|Nefrólogo|Oncólogo
+¿Qué médico trata los huesos rotos?|Traumatólogo|Nefrólogo|Geriatra|Pediatra
+¿Qué médico trata los tumores?|Oncólogo|Otorrinolaringólogo|Dermatólogo|Traumatólogo
+¿Qué médico trata los riñones?|Nefrólogo|Geriatra|Traumatólogo|Dermatólogo
+¿Qué médico trata el oído, la nariz y la garganta?|Otorrinolaringólogo|Oftalmólogo|Neumólogo|Nefrólogo
+¿Qué médico trata las enfermedades de los ancianos?|Geriatra|Cardiólogo|Oncólogo|Endocrino
+¿Qué médico trata los pulmones?|Neumólogo|Otorrinolaringólogo|Nefrólogo|Oftalmólogo
+¿Qué médico trata las hormonas y el tiroides?|Endocrino|Oftalmólogo|Dermatólogo|Pediatra
+¿Qué color tiene en España el contenedor de vidrio?|Verde|Amarillo|Azul|Marrón
+¿Qué color tiene en España el contenedor de papel y cartón?|Azul|Amarillo|Verde|Marrón
+¿Qué color tiene en España el contenedor de envases de plástico y latas?|Amarillo|Azul|Marrón|Verde
+¿Qué color tiene en España el contenedor de restos orgánicos?|Marrón|Amarillo|Verde|Azul
+¿Quién dijo «Pienso, luego existo»?|Descartes|Sócrates|Kant|Platón
+¿Quién dijo «Solo sé que no sé nada», según la tradición?|Sócrates|Descartes|Aristóteles|Nietzsche
+¿Quién dijo «Dios ha muerto»?|Nietzsche|Marx|Voltaire|Freud
+¿Quién dijo «Yo soy yo y mi circunstancia»?|José Ortega y Gasset|Miguel de Unamuno|Antonio Machado|Jean-Paul Sartre
+¿Quién dijo «El hombre es un lobo para el hombre» en el siglo XVII?|Thomas Hobbes|John Locke|Rousseau|Maquiavelo
+¿Qué filósofo describió el mito de la caverna?|Platón|Aristóteles|Heráclito|Epicuro
+¿Qué filósofo griego vivía en una tinaja?|Diógenes|Tales|Zenón|Pitágoras
+¿Qué filósofo cordobés fue maestro de Nerón?|Séneca|Averroes|Maimónides|Cicerón
+¿Qué filósofa escribió «El segundo sexo»?|Simone de Beauvoir|Hannah Arendt|Simone Weil|María Zambrano
+¿Qué filósofa acuñó la expresión «la banalidad del mal»?|Hannah Arendt|Simone de Beauvoir|María Zambrano|Judith Butler
+¿Qué filósofo alemán escribió la «Crítica de la razón pura»?|Kant|Hegel|Nietzsche|Heidegger
+¿Qué filósofo inglés defendió el utilitarismo junto a Bentham?|John Stuart Mill|John Locke|David Hume|Thomas Hobbes
+¿Qué pensador chino dio nombre al confucianismo?|Confucio|Lao-Tse|Sun Tzu|Mencio
+¿Quién escribió «El arte de la guerra»?|Sun Tzu|Confucio|Maquiavelo|Clausewitz
+¿Cómo se llama el espacio europeo sin controles en las fronteras?|Schengen|Maastricht|Erasmus|Benelux
+¿Qué tres países forman el Benelux?|Bélgica, Países Bajos y Luxemburgo|Bélgica, Noruega y Luxemburgo|Bulgaria, Estonia y Letonia|Bélgica, Francia y Luxemburgo
+¿Cómo se llama el programa europeo de intercambio de estudiantes?|Erasmus|Schengen|Leonardo|Galileo
+¿Cuál es el himno de la Unión Europea?|Himno de la alegría|La Marsellesa|Aleluya|Marcha triunfal
+¿Cómo se llama el himno de Francia?|La Marsellesa|La Internacional|La Parisina|La Carmañola
+¿Qué particularidad tiene el himno de España?|No tiene letra oficial|Es el más corto|Se canta en latín|Lo compuso Falla
+¿Qué himno obrero empieza por «Arriba, parias de la tierra»?|La Internacional|La Marsellesa|Bella ciao|A las barricadas
+¿Qué sindicato español tiene las siglas CC. OO.?|Comisiones Obreras|Confederación Obrera|Centro de Oficios|Comité de Oficiales
+¿Qué significan las siglas UGT?|Unión General de Trabajadores|Unidad de Gremios Textiles|Unión Gallega del Trabajo|Unión de Gestión Territorial
+¿Qué partido fundó Pablo Iglesias Posse en 1879?|PSOE|PCE|UGT|Izquierda Unida
+¿Qué partido político nació en 2014 con Pablo Iglesias Turrión?|Podemos|Ciudadanos|Vox|Sumar
+¿Qué movimiento de protesta acampó en la Puerta del Sol en 2011?|15-M|Nunca Máis|No a la guerra|Mareas
+¿Qué plataforma gallega nació tras el hundimiento del Prestige?|Nunca Máis|Queremos Galego|Galicia Ceibe|Adega
+¿Cómo se llama la votación para decidir directamente sobre un asunto?|Referéndum|Moción|Primarias|Enmienda
+¿Cómo se llama la votación del Congreso para cambiar de presidente proponiendo a otro?|Moción de censura|Cuestión de confianza|Voto de investidura|Enmienda a la totalidad
+¿Qué presidente llegó a la Moncloa en 2018 por una moción de censura?|Pedro Sánchez|Mariano Rajoy|José Luis Rodríguez Zapatero|José María Aznar
+¿Con qué sistema se reparten los escaños en España?|Ley D'Hondt|Sistema mayoritario|Voto alternativo|Sorteo
+¿Cada cuántos años son las elecciones europeas?|5|4|6|3
+¿Cada cuántos años son las elecciones municipales en España?|4|5|6|3
+¿Qué documento recoge los gastos e ingresos previstos del Estado cada año?|Los presupuestos|El censo|El catastro|La cuenta corriente
+¿Qué edad mínima hace falta para conducir un coche en España?|18|16|17|21
+¿Hasta qué edad es obligatoria la educación en España?|16|14|18|15
+¿Cuántos cursos tiene la ESO?|4|3|6|2
+¿Cuántos cursos tiene la educación primaria en España?|6|5|8|4
+¿Cuántos signos tiene el zodiaco occidental?|12|10|13|7
+¿Qué signo del zodiaco es una balanza?|Libra|Acuario|Capricornio|Virgo
+¿Qué signo del zodiaco son unos peces?|Piscis|Cáncer|Acuario|Escorpio
+¿Con qué signo empieza el zodiaco?|Aries|Capricornio|Acuario|Leo
+¿Cuántos animales tiene el horóscopo chino?|12|10|9|13
+¿Cuántos años dura un lustro?|5|10|4|20
+¿Cuántos años se celebran en unas bodas de plata?|25|50|10|15
+¿Cuántos años se celebran en unas bodas de oro?|50|25|60|75
+¿Cómo se llama el marido de tu hija?|Yerno|Cuñado|Nuera|Suegro
+¿Cómo se llama la mujer de tu hijo?|Nuera|Cuñada|Yerno|Suegra
+¿Qué prenda tradicional usan los escoceses?|Kilt|Poncho|Kimono|Sari
+¿Qué prenda tradicional usan las mujeres en la India?|Sari|Kimono|Kilt|Hanbok
+¿Cómo se llama el vestido tradicional japonés?|Kimono|Sari|Hanbok|Qipao
+¿Qué instrumento anuncia tradicionalmente las verbenas gallegas?|Gaita|Guitarra|Castañuelas|Acordeón
+¿Cómo se llama el carnaval en Galicia?|Entroido|Magosto|Samaín|Maios
+¿Cómo se llama la fiesta gallega de las castañas?|Magosto|Entroido|Samaín|Maios
+¿Cómo se llama la procesión de ánimas en pena en la tradición gallega?|Santa Compaña|Meigas|Mouros|Trasnos
+¿Cómo se llaman las brujas en Galicia?|Meigas|Xanas|Lamias|Trasnos
+¿Qué bebida gallega se quema recitando un conjuro?|Queimada|Licor café|Albariño|Sidra
+¿Qué graneros sobre pilares son típicos de Galicia?|Hórreos|Pazos|Masías|Pallozas
+¿Cómo se llaman las casas señoriales gallegas?|Pazos|Masías|Cortijos|Caseríos
+¿Cómo se llaman las casas de campo típicas de Cataluña?|Masías|Pazos|Cortijos|Alquerías
+¿Cómo se llaman las torres humanas de Cataluña?|Castells|Sardanas|Correfocs|Gegants
+¿Cómo se llama el baile en corro típico de Cataluña?|Sardana|Jota|Muñeira|Chotis

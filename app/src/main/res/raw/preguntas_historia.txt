@@ -1,0 +1,500 @@
+¿En qué año llegó Colón a América?|1492|1755|1453|1812
+¿En qué año cayó Constantinopla en manos de los otomanos?|1453|1571|1517|1815
+¿En qué año empezó la Revolución francesa?|1789|1812|1517|1700
+¿En qué año se firmó la Declaración de Independencia de Estados Unidos?|1776|1812|1571|1588
+¿En qué año fue la batalla de Waterloo?|1815|1700|1492|1789
+¿En qué año se aprobó la primera Constitución española, la Pepa?|1812|1805|1571|1492
+¿En qué año murió Carlos II, el último Austria español?|1700|1492|1755|1812
+¿En qué año cayó Granada, último reino musulmán de la península?|1492|1755|1588|1453
+¿En qué año se hundió la Armada Invencible?|1588|1789|1805|1492
+¿En qué año fue la batalla de Lepanto?|1571|1789|1492|1815
+¿En qué año publicó Lutero sus 95 tesis?|1517|1492|1700|1571
+¿En qué año se produjo el gran terremoto de Lisboa?|1755|1492|1812|1517
+¿En qué año fue la batalla de Trafalgar?|1805|1588|1571|1812
+¿En qué año empezó la Primera Guerra Mundial?|1914|1936|1912|1898
+¿En qué año terminó la Primera Guerra Mundial?|1918|1945|1917|1909
+¿En qué año empezó la Segunda Guerra Mundial?|1939|1923|1912|1914
+¿En qué año terminó la Segunda Guerra Mundial?|1945|1939|1936|1933
+¿En qué año empezó la guerra civil española?|1936|1914|1918|1945
+¿En qué año se proclamó la Segunda República española?|1931|1912|1945|1914
+¿En qué año fue la Revolución de Octubre en Rusia?|1917|1933|1931|1912
+¿En qué año se hundió la bolsa en el crac de Wall Street?|1929|1914|1912|1931
+¿En qué año se hundió el Titanic?|1912|1917|1933|1939
+¿En qué año perdió España Cuba, Puerto Rico y Filipinas?|1898|1933|1931|1939
+¿En qué año fue la Semana Trágica de Barcelona?|1909|1918|1933|1931
+¿En qué año dio Primo de Rivera su golpe de Estado?|1923|1936|1898|1909
+¿En qué año llegó Hitler al poder como canciller?|1933|1945|1929|1939
+¿En qué año fue la Exposición Iberoamericana de Sevilla?|1929|1945|1909|1933
+¿En qué año cayó el Muro de Berlín?|1989|1981|1986|1997
+¿En qué año se levantó el Muro de Berlín?|1961|1968|2014|1959
+¿En qué año murió Franco?|1975|2004|2014|2016
+¿En qué año se aprobó la actual Constitución española?|1978|1963|2001|1989
+¿En qué año llegó el ser humano a la Luna?|1969|1947|2020|1992
+¿En qué año asesinaron a John F. Kennedy?|1963|1986|1947|1997
+¿En qué año se disolvió la Unión Soviética?|1991|2004|2001|1961
+¿En qué año ingresó España en la Comunidad Económica Europea?|1986|2022|1990|1997
+¿En qué año fue el intento de golpe de Estado de Tejero?|1981|1992|2016|1989
+¿En qué año fueron los Juegos Olímpicos de Barcelona?|1992|1975|1978|1974
+¿En qué año explotó la central de Chernóbil?|1986|2004|1959|2001
+¿En qué año empezaron a circular las monedas y billetes de euro?|2002|1969|1961|2014
+¿En qué año fueron los atentados de las Torres Gemelas?|2001|1959|1969|1997
+¿En qué año fueron los atentados del 11-M en Madrid?|2004|1947|1991|1959
+¿En qué año se independizó la India?|1947|1961|1974|2022
+¿En qué año triunfó la Revolución cubana?|1959|1961|1974|1963
+¿En qué año fue la Revolución de los Claveles en Portugal?|1974|1997|1968|1959
+¿En qué año salió Nelson Mandela de la cárcel?|1990|1947|1997|2020
+¿En qué año fue la revuelta de Mayo del 68 en París?|1968|1989|1961|1969
+¿En qué año abdicó Juan Carlos I?|2014|2002|1992|1975
+¿En qué año votó el Reino Unido a favor del Brexit?|2016|1997|1959|1969
+¿En qué año declaró la OMS la pandemia de covid-19?|2020|1961|1990|1969
+¿En qué año murió Diana de Gales?|1997|2020|2001|1989
+¿En qué año murió la reina Isabel II del Reino Unido?|2022|2020|1981|2014
+¿En qué año se firmó el Tratado de Maastricht?|1992|2020|1991|1978
+¿En qué siglo empezó la Reconquista tras la batalla de Covadonga?|VIII|XVII|I a. C.|XVIII
+¿En qué siglo cayó el Imperio romano de Occidente?|V|XIII|I a. C.|XI
+¿En qué siglo nació Cervantes?|XVI|V|XI|XIII
+¿En qué siglo vivió el Cid?|XI|V|I a. C.|XV
+¿En qué siglo fue la peste negra en Europa?|XIV|I a. C.|XIII|XIX
+¿En qué siglo se inventó la imprenta de Gutenberg?|XV|VIII|V|I a. C.
+¿En qué siglo empezó la Revolución Industrial?|XVIII|XIX|XVII|XI
+¿En qué siglo fue la batalla de las Navas de Tolosa?|XIII|V|XIV|XIX
+¿En qué siglo se construyó la Torre Eiffel?|XIX|XIV|XVI|XVII
+¿En qué siglo vivió Julio César?|I a. C.|XVIII|XVI|XV
+¿En qué siglo fue la guerra de los Treinta Años?|XVII|VIII|V|XVI
+¿En qué siglo llegaron las tropas de Tariq a la península ibérica?|VIII|XVI|XIII|XIX
+¿De qué país fue presidente, primer ministro o canciller Charles de Gaulle?|Francia|Argentina|Chile|Reino Unido
+¿De qué país fue presidente, primer ministro o canciller Winston Churchill?|Reino Unido|Uruguay|México|Vietnam
+¿De qué país fue presidente, primer ministro o canciller Konrad Adenauer?|Alemania|Argentina|Chile|Egipto
+¿De qué país fue presidente, primer ministro o canciller Nelson Mandela?|Sudáfrica|Italia|Israel|Francia
+¿De qué país fue presidente, primer ministro o canciller Salvador Allende?|Chile|México|Vietnam|Israel
+¿De qué país fue presidente, primer ministro o canciller Juan Domingo Perón?|Argentina|Turquía|Francia|Sudáfrica
+¿De qué país fue presidente, primer ministro o canciller Golda Meir?|Israel|Chile|Reino Unido|Vietnam
+¿De qué país fue presidente, primer ministro o canciller Indira Gandhi?|India|México|Reino Unido|Israel
+¿De qué país fue presidente, primer ministro o canciller Gamal Abdel Nasser?|Egipto|Turquía|Argentina|Uruguay
+¿De qué país fue presidente, primer ministro o canciller Olof Palme?|Suecia|Turquía|Chile|Francia
+¿De qué país fue presidente, primer ministro o canciller Ho Chi Minh?|Vietnam|Suecia|Egipto|México
+¿De qué país fue presidente, primer ministro o canciller Lázaro Cárdenas?|México|Uruguay|Sudáfrica|Vietnam
+¿De qué país fue presidente, primer ministro o canciller José Mujica?|Uruguay|Israel|Alemania|Turquía
+¿De qué país fue presidente, primer ministro o canciller Silvio Berlusconi?|Italia|Francia|Vietnam|Argentina
+¿De qué país fue presidente, primer ministro o canciller Atatürk?|Turquía|Israel|Uruguay|Vietnam
+¿Qué país gobernó el dictador Benito Mussolini?|Italia|Haití|Nicaragua|Chile
+¿Qué país gobernó el dictador António de Oliveira Salazar?|Portugal|Cuba|Argentina|Nicaragua
+¿Qué país gobernó el dictador Augusto Pinochet?|Chile|Irak|Cuba|Uganda
+¿Qué país gobernó el dictador Nicolae Ceaușescu?|Rumanía|Paraguay|Uganda|Chile
+¿Qué país gobernó el dictador Idi Amin?|Uganda|Irak|Camboya|Nicaragua
+¿Qué país gobernó el dictador Pol Pot?|Camboya|Irak|Nicaragua|República Dominicana
+¿Qué país gobernó el dictador Alfredo Stroessner?|Paraguay|Italia|Rumanía|Portugal
+¿Qué país gobernó el dictador Muamar el Gadafi?|Libia|Paraguay|Uganda|Italia
+¿Qué país gobernó el dictador Sadam Husein?|Irak|República Dominicana|Rumanía|Uganda
+¿Qué país gobernó el dictador Rafael Leónidas Trujillo?|República Dominicana|Uganda|Cuba|Portugal
+¿Qué país gobernó el dictador Jorge Rafael Videla?|Argentina|Rumanía|Chile|Uganda
+¿Qué país gobernó el dictador Anastasio Somoza?|Nicaragua|Rumanía|Haití|Uganda
+¿Qué país gobernó el dictador François Duvalier, Papa Doc?|Haití|Libia|Cuba|Camboya
+¿Qué país gobernó el dictador Fulgencio Batista?|Cuba|Haití|Rumanía|Nicaragua
+¿De qué nacionalidad era Cristóbal Colón, según la mayoría de historiadores?|Genovés|Neerlandés|Veneciano|Español
+¿De qué nacionalidad era Fernando de Magallanes?|Portugués|Noruego|Neerlandés|Veneciano
+¿De qué nacionalidad era Marco Polo?|Veneciano|Británico|Neerlandés|Portugués
+¿De qué nacionalidad era James Cook?|Británico|Veneciano|Neerlandés|Florentino
+¿De qué nacionalidad era Roald Amundsen?|Noruego|Británico|Neerlandés|Francés
+¿De qué nacionalidad era Américo Vespucio?|Florentino|Veneciano|Genovés|Británico
+¿De qué nacionalidad era Abel Tasman?|Neerlandés|Veneciano|Portugués|Británico
+¿De qué nacionalidad era Juan Sebastián Elcano?|Español|Noruego|Genovés|Neerlandés
+¿De qué nacionalidad era Jacques Cartier?|Francés|Veneciano|Noruego|Británico
+¿De qué civilización era la diosa Isis?|Egipcia|Persa|Griega|Cartaginesa
+¿De qué civilización era Moctezuma?|Azteca|Romana|Cartaginesa|Babilónica
+¿De qué civilización era Atahualpa?|Inca|Babilónica|Cartaginesa|Romana
+¿De qué civilización era Aníbal?|Cartaginesa|Griega|Egipcia|Persa
+¿De qué civilización era Pericles?|Griega|Cartaginesa|Persa|Azteca
+¿De qué civilización era Trajano?|Romana|Egipcia|Cartaginesa|Inca
+¿De qué civilización era Darío el Grande?|Persa|Romana|Azteca|Babilónica
+¿De qué civilización era el rey Hammurabi?|Babilónica|Inca|Cartaginesa|Persa
+¿De qué civilización era la ciudad de Palenque?|Maya|Azteca|Inca|Cartaginesa
+¿Quién fue el primer emperador romano?|Augusto|Nerón|Constantino|Adriano
+¿Quién fue el emperador que incendió Roma según la leyenda?|Nerón|Trajano|Constantino|Marco Aurelio
+¿Quién fue el emperador que hizo construir un gran muro en Britania?|Adriano|Calígula|Nerón|Augusto
+¿Quién fue el emperador romano que legalizó el cristianismo?|Constantino|Augusto|Nerón|Adriano
+¿Quién fue el emperador que quiso nombrar cónsul a su caballo, según se cuenta?|Calígula|Augusto|Trajano|Adriano
+¿Quién fue el emperador filósofo, autor de las Meditaciones?|Marco Aurelio|Augusto|Nerón|Calígula
+¿Quién fue el emperador nacido en Itálica que conquistó la Dacia?|Trajano|Marco Aurelio|Calígula|Adriano
+¿Qué rey o reina de España inauguró el Museo del Prado?|Fernando VII|Isabel II|Felipe VI|Felipe II
+¿Qué rey o reina de España fue llamado el Rey Prudente?|Felipe II|Felipe V|Isabel II|Felipe VI
+¿Qué rey o reina de España fue llamado el Hechizado?|Carlos II|Alfonso XIII|Carlos III|Felipe VI
+¿Qué rey o reina de España fue el primer Borbón español?|Felipe V|Felipe II|Fernando VII|Isabel II
+¿Qué rey o reina de España fue llamado el mejor alcalde de Madrid?|Carlos III|Felipe II|Carlos II|Fernando VII
+¿Qué rey o reina de España se exilió al proclamarse la Segunda República?|Alfonso XIII|Fernando VII|Felipe VI|Isabel II
+¿Qué rey o reina de España fue emperador del Sacro Imperio como Carlos V?|Carlos I|Isabel II|Felipe V|Fernando VII
+¿Qué rey o reina de España fue destronada por la Revolución de 1868?|Isabel II|Carlos III|Carlos I|Felipe II
+¿Qué rey o reina de España sucedió a Juan Carlos I?|Felipe VI|Isabel II|Felipe II|Carlos III
+¿Qué presidente de Estados Unidos fue el primero?|George Washington|Thomas Jefferson|John F. Kennedy|Richard Nixon
+¿Qué presidente de Estados Unidos abolió la esclavitud?|Abraham Lincoln|Jimmy Carter|Barack Obama|Ronald Reagan
+¿Qué presidente de Estados Unidos dimitió por el caso Watergate?|Richard Nixon|John F. Kennedy|Thomas Jefferson|George Washington
+¿Qué presidente de Estados Unidos fue asesinado en Dallas?|John F. Kennedy|Barack Obama|Ronald Reagan|Jimmy Carter
+¿Qué presidente de Estados Unidos fue el primer presidente negro?|Barack Obama|John F. Kennedy|George Washington|Thomas Jefferson
+¿Qué presidente de Estados Unidos impulsó el New Deal?|Franklin D. Roosevelt|Harry S. Truman|George W. Bush|Abraham Lincoln
+¿Qué presidente de Estados Unidos ordenó lanzar las bombas atómicas?|Harry S. Truman|Jimmy Carter|Thomas Jefferson|Ronald Reagan
+¿Qué presidente de Estados Unidos había sido actor de Hollywood?|Ronald Reagan|Richard Nixon|Franklin D. Roosevelt|Jimmy Carter
+¿Qué presidente de Estados Unidos estaba en el cargo durante los atentados del 11-S?|George W. Bush|Franklin D. Roosevelt|Harry S. Truman|George Washington
+¿Qué presidente de Estados Unidos era cultivador de cacahuetes en Georgia?|Jimmy Carter|George W. Bush|Franklin D. Roosevelt|Richard Nixon
+¿Qué presidente de Estados Unidos redactó buena parte de la Declaración de Independencia?|Thomas Jefferson|Ronald Reagan|George W. Bush|John F. Kennedy
+¿Quién era el rey de Aragón casado con Isabel la Católica?|Fernando|Alfonso|Jaime|Pedro
+¿Quién fue la hija de los Reyes Católicos apodada la Loca?|Juana|Catalina|María|Isabel
+¿Con quién estaba casada Juana la Loca?|Felipe el Hermoso|Carlos el Temerario|Enrique VIII|Maximiliano I
+¿Cómo se llamaban las tres naves de Colón?|La Pinta, la Niña y la Santa María|La Pinta, la Niña y la Victoria|La Santa María, la Trinidad y la Pinta|La Niña, la Concepción y la Santa María
+¿De qué puerto salió Colón en su primer viaje?|Palos de la Frontera|Sevilla|Cádiz|Sanlúcar de Barrameda
+¿Quién gritó «¡Tierra!» desde la Pinta en 1492?|Rodrigo de Triana|Martín Alonso Pinzón|Juan de la Cosa|Vicente Yáñez Pinzón
+¿Cómo se llamaba la nave que completó la primera vuelta al mundo?|Victoria|Trinidad|Santa María|Concepción
+¿Quién completó la primera vuelta al mundo tras la muerte de Magallanes?|Juan Sebastián Elcano|Vasco Núñez de Balboa|Francisco Pizarro|Andrés de Urdaneta
+¿Quién fue el primer europeo que vio el Pacífico desde América?|Vasco Núñez de Balboa|Hernán Cortés|Fernando de Magallanes|Américo Vespucio
+¿Quién conquistó el Imperio azteca?|Hernán Cortés|Francisco Pizarro|Diego de Almagro|Pedro de Valdivia
+¿Quién conquistó el Imperio inca?|Francisco Pizarro|Hernán Cortés|Pedro de Alvarado|Vasco Núñez de Balboa
+¿Cómo se llamaba la capital de los aztecas?|Tenochtitlan|Cuzco|Teotihuacán|Chichén Itzá
+¿Cómo se llamaba la capital de los incas?|Cuzco|Tenochtitlan|Lima|Quito
+¿Cómo llamaban los conquistadores a la intérprete Malintzin?|La Malinche|La Quintrala|Pocahontas|Anacaona
+¿Qué navegante llegó a la India rodeando África en 1498?|Vasco da Gama|Bartolomé Díaz|Pedro Álvares Cabral|Enrique el Navegante
+¿Qué navegante portugués llegó a Brasil en 1500?|Pedro Álvares Cabral|Vasco da Gama|Fernando de Magallanes|Bartolomé Díaz
+¿De qué navegante viene el nombre de América?|Américo Vespucio|Cristóbal Colón|Sebastián Caboto|John Cabot
+¿Qué tratado repartió el mundo entre España y Portugal en 1494?|Tordesillas|Utrecht|Westfalia|Alcáçovas
+¿Con qué tratado perdió España Gibraltar?|Utrecht|París|Tordesillas|Los Pirineos
+¿Quién fue el líder lusitano que resistió a los romanos?|Viriato|Indíbil|Sertorio|Orisón
+¿Qué ciudad celtíbera resistió a los romanos hasta morir de hambre?|Numancia|Sagunto|Cartago|Emérita
+¿Qué ciudad aliada de Roma atacó Aníbal en Hispania?|Sagunto|Numancia|Ampurias|Tarraco
+¿Con qué animales cruzó Aníbal los Alpes?|Elefantes|Camellos|Leones|Bueyes
+¿Cómo se llamaban las guerras entre Roma y Cartago?|Guerras púnicas|Guerras médicas|Guerras del Peloponeso|Guerras gálicas
+¿Qué general romano derrotó a Aníbal en Zama?|Escipión el Africano|Julio César|Pompeyo|Craso
+¿Qué río cruzó Julio César para iniciar la guerra civil?|Rubicón|Tíber|Po|Rin
+¿En qué día del calendario romano mataron a Julio César?|Idus de marzo|Calendas de enero|Nonas de abril|Idus de agosto
+¿Quién fue uno de los asesinos de César, al que este consideraba casi un hijo?|Bruto|Marco Antonio|Octavio|Cicerón
+¿Quién lideró la gran rebelión de esclavos contra Roma?|Espartaco|Viriato|Vercingétorix|Boudica
+¿Quién lideró a los galos contra Julio César?|Vercingétorix|Asterión|Arminio|Clodoveo
+¿Con qué reina egipcia tuvo un hijo Julio César?|Cleopatra|Nefertiti|Hatshepsut|Berenice
+¿Quiénes fundaron Roma según la leyenda?|Rómulo y Remo|Eneas y Dido|Cástor y Pólux|Numa y Tarquinio
+¿Qué animal amamantó a los fundadores de Roma?|Una loba|Una osa|Una cabra|Una yegua
+¿Qué volcán destruyó Pompeya?|Vesubio|Etna|Estrómboli|Vulcano
+¿Cómo se llamaba el edificio romano donde luchaban los gladiadores?|Anfiteatro|Teatro|Circo|Basílica
+¿Cómo se llamaba la provincia romana cuya capital era Mérida?|Lusitania|Bética|Tarraconense|Gallaecia
+¿Cómo llamaban los romanos a la península ibérica?|Hispania|Iberia|Lusitania|Sefarad
+¿Cómo llamaban los romanos a Zaragoza?|Caesaraugusta|Emérita Augusta|Asturica Augusta|Barcino
+¿Cómo llamaban los romanos a Barcelona?|Barcino|Tarraco|Valentia|Emporion
+¿Cómo llamaban los romanos a Lisboa?|Olisipo|Bracara|Gades|Conimbriga
+¿Cómo llamaban los romanos a París?|Lutecia|Lugdunum|Massilia|Burdigala
+¿Qué pueblo fundó Cádiz?|Fenicios|Griegos|Romanos|Cartagineses
+¿Qué pueblo germánico tuvo su capital en Toledo?|Visigodos|Suevos|Vándalos|Ostrogodos
+¿Qué pueblo germánico formó un reino en Galicia en el siglo V?|Suevos|Visigodos|Francos|Vándalos
+¿Qué rey visigodo se convirtió al catolicismo?|Recaredo|Leovigildo|Rodrigo|Wamba
+¿Quién fue el último rey visigodo?|Rodrigo|Witiza|Recaredo|Pelayo
+¿Quién ganó la batalla de Covadonga?|Pelayo|Alfonso II|El Cid|Fernando III
+¿Cómo llamaban los musulmanes a sus territorios en la península?|Al-Ándalus|Magreb|Sefarad|Medina
+¿Qué ciudad fue la capital del Califato de los omeyas en la península?|Córdoba|Granada|Sevilla|Toledo
+¿Quién se proclamó califa de Córdoba en 929?|Abderramán III|Almanzor|Boabdil|Alhakén II
+¿Qué caudillo musulmán arrasó Santiago de Compostela en 997?|Almanzor|Abderramán III|Tariq|Muza
+¿Quién fue el último rey nazarí de Granada?|Boabdil|Almanzor|Abderramán III|Yusuf I
+¿Cómo se llamaban los reinos en que se dividió el Califato de Córdoba?|Taifas|Marcas|Condados|Señoríos
+¿Cuál era el nombre real del Cid?|Rodrigo Díaz de Vivar|Gonzalo Fernández de Córdoba|Álvar Fáñez|Fernán González
+¿Cómo se llamaba el caballo del Cid?|Babieca|Bucéfalo|Rocinante|Marengo
+¿Cómo se llamaba el caballo de Alejandro Magno?|Bucéfalo|Babieca|Incitatus|Marengo
+¿Qué ciudad conquistó el Cid?|Valencia|Toledo|Sevilla|Zaragoza
+¿Qué rey castellano fue apodado el Sabio?|Alfonso X|Alfonso VI|Sancho IV|Fernando III
+¿Qué rey aragonés conquistó Mallorca y Valencia?|Jaime I|Pedro IV|Alfonso V|Fernando I
+¿Qué rey conquistó Sevilla en 1248?|Fernando III|Alfonso X|Jaime I|Alfonso VIII
+¿Quién ganó la batalla de Aljubarrota en 1385?|Portugal|Castilla|Aragón|Francia
+¿Quién era apodado el Gran Capitán?|Gonzalo Fernández de Córdoba|El duque de Alba|Juan de Austria|Ambrosio Spínola
+¿Quién mandaba la flota cristiana en la batalla de Lepanto?|Juan de Austria|Álvaro de Bazán|Andrea Doria|El duque de Alba
+¿Contra qué imperio se luchó en la batalla de Lepanto?|Otomano|Bizantino|Persa|Mongol
+¿Qué escritor español fue herido en la batalla de Lepanto?|Miguel de Cervantes|Lope de Vega|Garcilaso de la Vega|Francisco de Quevedo
+¿Cómo se llamaban los rebeldes castellanos de Padilla, Bravo y Maldonado?|Comuneros|Agermanados|Carlistas|Remensas
+¿En qué batalla fueron derrotados los comuneros de Castilla?|Villalar|Pavía|San Quintín|Almansa
+¿Qué monasterio mandó construir Felipe II?|El Escorial|Yuste|Poblet|Guadalupe
+¿En qué monasterio murió Carlos I de España?|Yuste|El Escorial|Guadalupe|Las Huelgas
+¿A qué ciudad trasladó Felipe II la corte en 1561?|Madrid|Valladolid|Toledo|Sevilla
+¿Qué rey de España expulsó a los moriscos?|Felipe III|Felipe II|Felipe IV|Carlos II
+¿En qué año expulsaron los Reyes Católicos a los judíos?|1492|1502|1478|1609
+¿Cómo se llama a los judíos descendientes de los expulsados de España?|Sefardíes|Asquenazíes|Mozárabes|Moriscos
+¿Cómo se llamaba al cristiano que vivía en territorio musulmán?|Mozárabe|Mudéjar|Muladí|Morisco
+¿Cómo se llamaba al musulmán que vivía en territorio cristiano?|Mudéjar|Mozárabe|Muladí|Converso
+¿Qué valido de Felipe IV fue retratado a caballo por Velázquez?|Conde-duque de Olivares|Duque de Lerma|Godoy|Marqués de la Ensenada
+¿Quién fue el valido de Carlos IV?|Manuel Godoy|Duque de Lerma|Floridablanca|Esquilache
+¿Contra qué ministro fue el motín de 1766 por capas y sombreros?|Esquilache|Godoy|Floridablanca|Ensenada
+¿Quién fue el almirante inglés que murió en Trafalgar?|Nelson|Drake|Wellington|Cook
+¿Qué día se levantó Madrid contra los franceses en 1808?|2 de mayo|19 de marzo|14 de abril|12 de octubre
+¿Qué hermano de Napoleón fue rey de España?|José Bonaparte|Luis Bonaparte|Jerónimo Bonaparte|Luciano Bonaparte
+¿Qué apodo pusieron los españoles a José Bonaparte?|Pepe Botella|El Tuerto|El Corso|Pepe Corona
+¿En qué ciudad se aprobó la Constitución de 1812?|Cádiz|Madrid|Sevilla|Bayona
+¿En qué batalla de 1808 perdió Napoleón por primera vez en España?|Bailén|Vitoria|Arapiles|Ocaña
+¿Qué heroína defendió Zaragoza de los franceses?|Agustina de Aragón|Mariana Pineda|María Pita|Manuela Malasaña
+¿Qué heroína defendió A Coruña de los ingleses en 1589?|María Pita|Agustina de Aragón|Mariana Pineda|Inés de Ben
+¿Qué pirata inglés atacó A Coruña en 1589?|Francis Drake|Henry Morgan|Barbanegra|Walter Raleigh
+¿Por qué fue ejecutada Mariana Pineda?|Por bordar una bandera liberal|Por espiar para Francia|Por matar a un ministro|Por brujería
+¿Cómo se llamaban las guerras del siglo XIX entre partidarios de Isabel II y de su tío?|Guerras carlistas|Guerras cantonales|Guerras de Sucesión|Guerras del Rif
+¿Qué italiano fue rey de España entre 1871 y 1873?|Amadeo I|Humberto I|Víctor Manuel II|Carlos Alberto
+¿Cuántos presidentes tuvo la Primera República española?|4|1|2|7
+¿Quién fue el primer presidente de la Primera República española?|Estanislao Figueras|Emilio Castelar|Nicolás Salmerón|Francisco Pi y Margall
+¿Qué dos políticos se turnaban en el poder en la Restauración?|Cánovas y Sagasta|Azaña y Lerroux|Prim y Serrano|Maura y Canalejas
+¿Qué barco estadounidense explotó en La Habana en 1898?|Maine|Arizona|Lusitania|Missouri
+¿Contra qué país luchó España en 1898?|Estados Unidos|Francia|Reino Unido|Alemania
+¿Qué desastre militar sufrió España en Marruecos en 1921?|Annual|Alhucemas|Barranco del Lobo|Sidi Ifni
+¿Quién fue el primer presidente de la Segunda República española?|Niceto Alcalá-Zamora|Manuel Azaña|Francisco Largo Caballero|Juan Negrín
+¿Quién era presidente de la República al terminar la guerra civil, hasta que dimitió?|Manuel Azaña|Juan Negrín|Niceto Alcalá-Zamora|Diego Martínez Barrio
+¿Qué política logró el voto femenino en España?|Clara Campoamor|Victoria Kent|Dolores Ibárruri|Federica Montseny
+¿Quién era conocida como la Pasionaria?|Dolores Ibárruri|Federica Montseny|Clara Campoamor|Margarita Nelken
+¿En qué año votaron por primera vez las mujeres en unas elecciones generales en España?|1933|1931|1936|1977
+¿Quién fue la primera ministra de España?|Federica Montseny|Soledad Becerril|Clara Campoamor|Victoria Kent
+¿Qué ciudad vasca bombardeó la Legión Cóndor en 1937?|Guernica|Durango|Éibar|Irún
+¿Cuál fue la batalla más larga de la guerra civil española?|Ebro|Jarama|Brunete|Guadalajara
+¿Quién dijo «Venceréis, pero no convenceréis», según la tradición?|Miguel de Unamuno|José Ortega y Gasset|Antonio Machado|Manuel Azaña
+¿Cómo se llamaban los voluntarios extranjeros que lucharon por la República?|Brigadas Internacionales|Legión Extranjera|División Azul|Cascos Azules
+¿Qué unidad española luchó junto a Alemania en el frente ruso?|División Azul|Legión Cóndor|Tercio de Flandes|Guardia Mora
+¿Dónde estuvo enterrado Franco hasta 2019?|Valle de los Caídos|El Escorial|El Pardo|Ferrol
+¿En qué ciudad nació Franco?|Ferrol|A Coruña|Melilla|Zaragoza
+¿Qué presidente del Gobierno franquista murió en un atentado de ETA en 1973?|Luis Carrero Blanco|Carlos Arias Navarro|Manuel Fraga|Laureano López Rodó
+¿Quién anunció en televisión la muerte de Franco?|Carlos Arias Navarro|Adolfo Suárez|Manuel Fraga|Torcuato Fernández-Miranda
+¿Quién fue el primer presidente del Gobierno elegido tras la dictadura?|Adolfo Suárez|Leopoldo Calvo-Sotelo|Felipe González|Manuel Fraga
+¿Quién sucedió a Adolfo Suárez como presidente del Gobierno?|Leopoldo Calvo-Sotelo|Felipe González|José María Aznar|Manuel Fraga
+¿Qué presidente del Gobierno español estuvo más años seguidos en el cargo en democracia?|Felipe González|José María Aznar|Adolfo Suárez|Mariano Rajoy
+¿Quién era presidente del Gobierno español cuando entró en vigor el euro en billetes?|José María Aznar|Felipe González|José Luis Rodríguez Zapatero|Mariano Rajoy
+¿Qué partido legalizó Adolfo Suárez un Sábado Santo de 1977?|Partido Comunista de España|PSOE|Alianza Popular|PNV
+¿Cómo se llamaron los acuerdos económicos y políticos de 1977?|Pactos de la Moncloa|Pactos de Toledo|Pacto de Ajuria Enea|Pacto de San Sebastián
+¿Qué militar entró en el Congreso el 23-F?|Antonio Tejero|Jaime Milans del Bosch|Alfonso Armada|Manuel Gutiérrez Mellado
+¿Qué ciudad española organizó la Expo de 1992?|Sevilla|Barcelona|Madrid|Zaragoza
+¿Qué ciudad española organizó la Expo de 2008?|Zaragoza|Sevilla|Valencia|Málaga
+¿Qué petrolero causó una marea negra en Galicia en 2002?|Prestige|Mar Egeo|Urquiola|Erika
+¿Qué moneda había en España antes del euro?|Peseta|Real|Escudo|Duro
+¿Cuántas pesetas valía un euro, redondeando?|166|100|200|150
+¿Cuántas pesetas era un duro?|5|10|25|1
+¿Cómo se llama la historia anterior a la escritura?|Prehistoria|Edad Antigua|Protohistoria|Paleontología
+¿Qué invento marca el paso de la prehistoria a la historia?|La escritura|La rueda|El fuego|La agricultura
+¿Cuál es la primera etapa de la Edad de Piedra?|Paleolítico|Neolítico|Mesolítico|Calcolítico
+¿En qué periodo empezó la agricultura?|Neolítico|Paleolítico|Edad del Hierro|Edad del Bronce
+¿Cuál es la última de las edades de los metales?|Edad del Hierro|Edad del Bronce|Edad del Cobre|Edad del Acero
+¿En qué cueva cántabra hay famosos bisontes pintados?|Altamira|El Castillo|Covalanas|Tito Bustillo
+¿Qué especie humana convivió con el Homo sapiens en Europa?|Neandertal|Homo habilis|Australopiteco|Homo erectus
+¿Cómo se llama el famoso fósil de australopiteco hallado en 1974?|Lucy|Eva|Ardi|Selam
+¿En qué yacimiento español se halló el Homo antecessor?|Atapuerca|Altamira|Orce|Ambrona
+¿Entre qué dos ríos se desarrolló Mesopotamia?|Tigris y Éufrates|Nilo y Jordán|Indo y Ganges|Tigris y Nilo
+¿Cómo se llama la escritura de los sumerios?|Cuneiforme|Jeroglífica|Demótica|Lineal B
+¿Cómo se llama la escritura con dibujos del antiguo Egipto?|Jeroglífica|Cuneiforme|Rúnica|Ogámica
+¿Qué piedra permitió descifrar los jeroglíficos?|Piedra de Rosetta|Piedra Negra|Piedra del Sol|Piedra de Palermo
+¿Quién descifró los jeroglíficos egipcios?|Champollion|Howard Carter|Schliemann|Napoleón
+¿Quién descubrió la tumba de Tutankamón?|Howard Carter|Champollion|Lord Byron|Arthur Evans
+¿Qué faraón mandó construir la Gran Pirámide de Guiza?|Keops|Kefrén|Micerinos|Ramsés II
+¿Qué faraón intentó imponer el culto a un solo dios, Atón?|Akenatón|Tutankamón|Ramsés II|Tutmosis III
+¿Quién fue la esposa de Akenatón, famosa por su busto?|Nefertiti|Cleopatra|Nefertari|Hatshepsut
+¿Cómo se llaman los rollos en los que escribían los egipcios?|Papiros|Pergaminos|Códices|Tablillas
+¿Dónde enterraban a muchos faraones del Imperio Nuevo?|Valle de los Reyes|Guiza|Saqqara|Abu Simbel
+¿Qué ciudad griega era famosa por sus soldados?|Esparta|Atenas|Corinto|Tebas
+¿En qué batalla resistieron Leónidas y sus 300 espartanos?|Termópilas|Maratón|Salamina|Platea
+¿De qué batalla viene el nombre de la carrera de 42 kilómetros?|Maratón|Termópilas|Salamina|Queronea
+¿Qué guerra enfrentó a Atenas y Esparta?|Guerra del Peloponeso|Guerras médicas|Guerra de Troya|Guerras púnicas
+¿Quién fue maestro de Alejandro Magno?|Aristóteles|Platón|Sócrates|Diógenes
+¿De qué reino era Alejandro Magno?|Macedonia|Esparta|Persia|Tracia
+¿Qué filósofo murió por beber cicuta?|Sócrates|Platón|Séneca|Epicuro
+¿En qué ciudad griega nació la democracia?|Atenas|Esparta|Tebas|Olimpia
+¿Quién descubrió las ruinas de Troya?|Heinrich Schliemann|Howard Carter|Arthur Evans|Hiram Bingham
+¿Quién dio a conocer Machu Picchu al mundo en 1911?|Hiram Bingham|Howard Carter|Heinrich Schliemann|Alexander von Humboldt
+¿Cuál de las siete maravillas del mundo antiguo sigue en pie?|La Gran Pirámide de Guiza|El Coloso de Rodas|El Faro de Alejandría|Los Jardines de Babilonia
+¿En qué isla griega estaba el Coloso?|Rodas|Creta|Delos|Samos
+¿En qué ciudad estaba la biblioteca más famosa de la Antigüedad?|Alejandría|Atenas|Pérgamo|Roma
+¿Qué ruta comercial unía China con Europa?|Ruta de la Seda|Ruta de las Especias|Ruta del Ámbar|Ruta de la Plata
+¿Qué construyeron los chinos para protegerse de los pueblos del norte?|La Gran Muralla|El Gran Canal|La Ciudad Prohibida|Los guerreros de terracota
+¿Qué emperador chino tenía un ejército de terracota en su tumba?|Qin Shi Huang|Kublai Kan|Puyi|Wu Di
+¿Quién fue el último emperador de China?|Puyi|Qin Shi Huang|Cixi|Kangxi
+¿Quién fundó el Imperio mongol?|Gengis Kan|Kublai Kan|Tamerlán|Atila
+¿De qué pueblo era rey Atila?|Hunos|Vándalos|Mongoles|Godos
+¿A qué nieto de Gengis Kan visitó Marco Polo?|Kublai Kan|Ogodei|Batú|Tamerlán
+¿Quién fue coronado emperador en Roma el día de Navidad del año 800?|Carlomagno|Otón I|Clodoveo|Pipino el Breve
+¿En qué batalla frenó Carlos Martel a los musulmanes en 732?|Poitiers|Roncesvalles|Hastings|Covadonga
+¿Quién venció en la batalla de Hastings en 1066?|Guillermo el Conquistador|Harold II|Ricardo Corazón de León|Canuto el Grande
+¿Qué guerreros nórdicos saquearon el monasterio de Lindisfarne?|Vikingos|Hunos|Sajones|Normandos
+¿Qué vikingo llegó a América hacia el año 1000?|Leif Erikson|Erik el Rojo|Ragnar Lodbrok|Harald Hardrada
+¿Qué rey inglés firmó la Carta Magna en 1215?|Juan sin Tierra|Ricardo Corazón de León|Enrique VIII|Eduardo I
+¿Cómo se llamaban las expediciones cristianas para conquistar Jerusalén?|Cruzadas|Yihads|Peregrinaciones|Razias
+¿Qué líder musulmán reconquistó Jerusalén en 1187?|Saladino|Solimán|Mahoma|Almanzor
+¿Qué orden de monjes guerreros fue disuelta en 1312?|Templarios|Hospitalarios|Franciscanos|Teutones
+¿Qué guerra enfrentó a Inglaterra y Francia entre 1337 y 1453?|Guerra de los Cien Años|Guerra de las Dos Rosas|Guerra de los Treinta Años|Guerra de los Siete Años
+¿Quién fue la heroína francesa quemada en Ruan en 1431?|Juana de Arco|María Antonieta|Leonor de Aquitania|Catalina de Médici
+¿Cómo murió Juana de Arco?|En la hoguera|Decapitada|Ahorcada|De peste
+¿Qué guerra enfrentó a las casas de Lancaster y York?|Guerra de las Dos Rosas|Guerra de los Cien Años|Guerra de los Siete Años|Guerra de Sucesión
+¿Cuántas esposas tuvo Enrique VIII?|6|5|8|3
+¿Qué rey inglés rompió con el papa para divorciarse?|Enrique VIII|Enrique V|Jacobo I|Carlos I
+¿Quién fue la primera esposa de Enrique VIII, hija de los Reyes Católicos?|Catalina de Aragón|Ana Bolena|Juana la Loca|María Tudor
+¿Quién fue la madre de Isabel I de Inglaterra?|Ana Bolena|Catalina de Aragón|Jane Seymour|María Estuardo
+¿Cómo se conocía a Isabel I de Inglaterra?|La Reina Virgen|La Reina Roja|La Reina Triste|La Abuela de Europa
+¿Qué reina británica dio nombre a una época del siglo XIX?|Victoria|Isabel I|Ana|María II
+¿Quién intentó volar el Parlamento inglés en 1605?|Guy Fawkes|Oliver Cromwell|Jack el Destripador|Robin Hood
+¿Quién gobernó Inglaterra como Lord Protector tras decapitar a Carlos I?|Oliver Cromwell|Guy Fawkes|Tomás Moro|Guillermo de Orange
+¿Qué enfermedad causó la peste negra?|Peste bubónica|Viruela|Cólera|Tifus
+¿Qué familia gobernó Florencia en el Renacimiento?|Médici|Borgia|Sforza|Este
+¿De qué familia de origen valenciano era el papa Alejandro VI?|Borgia|Médici|Farnesio|Della Rovere
+¿Quién escribió «El príncipe», tratado político del siglo XVI?|Maquiavelo|Dante|Erasmo|Tomás Moro
+¿Qué monje alemán inició la Reforma protestante?|Martín Lutero|Juan Calvino|Erasmo de Róterdam|Thomas Müntzer
+¿Qué santo fundó la Compañía de Jesús?|Ignacio de Loyola|Francisco Javier|Domingo de Guzmán|Juan de la Cruz
+¿Qué concilio respondió a la Reforma protestante?|Trento|Nicea|Letrán|Vaticano I
+¿Qué astrónomo fue juzgado por la Inquisición por defender que la Tierra se mueve?|Galileo Galilei|Nicolás Copérnico|Johannes Kepler|Tycho Brahe
+¿Qué rey francés era llamado el Rey Sol?|Luis XIV|Luis XVI|Luis XIII|Enrique IV
+¿Qué palacio mandó construir Luis XIV a las afueras de París?|Versalles|Louvre|Fontainebleau|Chambord
+¿Qué rey francés murió en la guillotina?|Luis XVI|Luis XIV|Luis XV|Luis Felipe
+¿Quién era la reina de Francia ejecutada en la Revolución?|María Antonieta|Josefina|Catalina de Médici|Ana de Austria
+¿Qué prisión tomaron los parisinos el 14 de julio de 1789?|La Bastilla|La Conciergerie|Las Tullerías|El Temple
+¿Cuál era el lema de la Revolución francesa?|Libertad, igualdad, fraternidad|Dios, patria, rey|Paz, pan y tierra|Todo por la patria
+¿Qué líder jacobino dirigió el Terror?|Robespierre|Danton|Marat|Lafayette
+¿Qué revolucionario fue asesinado en su bañera?|Marat|Danton|Robespierre|Saint-Just
+¿Quién mató a Marat?|Charlotte Corday|Olympe de Gouges|Madame Roland|María Antonieta
+¿En qué isla nació Napoleón?|Córcega|Cerdeña|Elba|Sicilia
+¿En qué isla murió Napoleón?|Santa Elena|Elba|Córcega|Malta
+¿Dónde estuvo desterrado Napoleón antes de los Cien Días?|Elba|Santa Elena|Córcega|Capri
+¿Quién fue la primera esposa de Napoleón?|Josefina|María Luisa|Desirée|Paulina
+¿Quién derrotó a Napoleón en Waterloo, junto con los prusianos de Blücher?|Wellington|Nelson|Kutúzov|Metternich
+¿En qué país actual está Waterloo?|Bélgica|Francia|Países Bajos|Alemania
+¿Qué país invadió Napoleón en 1812 con un resultado desastroso?|Rusia|España|Egipto|Inglaterra
+¿Qué zar fundó San Petersburgo?|Pedro el Grande|Iván el Terrible|Nicolás II|Alejandro I
+¿Qué emperatriz rusa de origen alemán reinó en el siglo XVIII?|Catalina la Grande|Ana Karenina|Anastasia|Isabel I
+¿Quién fue el último zar de Rusia?|Nicolás II|Alejandro III|Pedro el Grande|Alejandro II
+¿Qué monje influyó en la familia del último zar?|Rasputín|Tolstói|Kérenski|Gapón
+¿Quién lideró a los bolcheviques en 1917?|Lenin|Stalin|Trotski|Kérenski
+¿Quién sucedió a Lenin al frente de la Unión Soviética?|Stalin|Trotski|Jruschov|Brézhnev
+¿En qué país fue asesinado Trotski?|México|Francia|España|Turquía
+¿Qué español mató a Trotski?|Ramón Mercader|Mateo Morral|Andreu Nin|José Calvo Sotelo
+¿Quién era el líder de la URSS durante la crisis de los misiles?|Nikita Jruschov|Iósif Stalin|Leonid Brézhnev|Mijaíl Gorbachov
+¿Quién fue el último líder de la Unión Soviética?|Mijaíl Gorbachov|Borís Yeltsin|Leonid Brézhnev|Yuri Andrópov
+¿Cómo se llamó la política de apertura y transparencia de Gorbachov?|Glásnost|Perestroika|Komsomol|Sputnik
+¿En qué motín se tiró té al mar en 1773?|Motín del té de Boston|Motín de Filadelfia|Motín de Nueva York|Motín de la Bounty
+¿De qué país se independizó Estados Unidos?|Gran Bretaña|Francia|España|Países Bajos
+¿Qué país regaló la Estatua de la Libertad a Estados Unidos?|Francia|Reino Unido|España|Italia
+¿A qué país compró Estados Unidos Alaska?|Rusia|Canadá|Reino Unido|Francia
+¿A qué país compró Estados Unidos la Luisiana en 1803?|Francia|España|Reino Unido|México
+¿Quién mató a Abraham Lincoln?|John Wilkes Booth|Lee Harvey Oswald|Jesse James|James Earl Ray
+¿A quién acusaron de matar a Kennedy?|Lee Harvey Oswald|Jack Ruby|John Wilkes Booth|Sirhan Sirhan
+¿Qué bandos lucharon en la guerra de Secesión estadounidense?|Norte y sur|Este y oeste|Indios y colonos|Ingleses y franceses
+¿Qué general mandaba las tropas del sur en la guerra de Secesión?|Robert E. Lee|Ulysses S. Grant|George Custer|William Sherman
+¿Qué general estadounidense murió en Little Bighorn?|Custer|Grant|Lee|Sherman
+¿Qué jefe sioux venció junto a Caballo Loco en Little Bighorn?|Toro Sentado|Gerónimo|Cochise|Nube Roja
+¿De qué pueblo era el jefe Gerónimo?|Apache|Sioux|Comanche|Cheroqui
+¿Quién fue el líder del movimiento por los derechos civiles que dijo «Tengo un sueño»?|Martin Luther King|Malcolm X|Jesse Jackson|Muhammad Ali
+¿En qué ciudad mataron a Martin Luther King?|Memphis|Dallas|Atlanta|Nueva York
+¿Qué mujer se negó a ceder su asiento en un autobús de Alabama?|Rosa Parks|Angela Davis|Harriet Tubman|Coretta King
+¿En qué escándalo se espió la sede del Partido Demócrata en 1972?|Watergate|Irán-Contra|Whitewater|Dreyfus
+¿Qué ley prohibió el alcohol en Estados Unidos en los años veinte?|Ley seca|Ley marcial|Ley sálica|Ley de fugas
+¿Qué gánster de Chicago fue encarcelado por no pagar impuestos?|Al Capone|Lucky Luciano|John Dillinger|Bugsy Siegel
+¿Quién es conocido como el Libertador en Sudamérica?|Simón Bolívar|José de San Martín|Bernardo O'Higgins|Antonio José de Sucre
+¿Qué general argentino cruzó los Andes para liberar Chile?|José de San Martín|Simón Bolívar|Manuel Belgrano|Juan Manuel de Rosas
+¿Qué cura dio el Grito de Dolores en México?|Miguel Hidalgo|José María Morelos|Bartolomé de las Casas|Junípero Serra
+¿Qué revolucionario mexicano era llamado el Caudillo del Sur?|Emiliano Zapata|Pancho Villa|Porfirio Díaz|Venustiano Carranza
+¿Qué emperador de México fue fusilado en 1867?|Maximiliano|Agustín de Iturbide|Moctezuma|Benito Juárez
+¿En qué país nació el Che Guevara?|Argentina|Cuba|Bolivia|Uruguay
+¿En qué país murió el Che Guevara?|Bolivia|Cuba|Argentina|Congo
+¿Quién lideró la Revolución cubana?|Fidel Castro|Fulgencio Batista|José Martí|Camilo Cienfuegos
+¿Qué bahía cubana intentaron invadir exiliados apoyados por la CIA en 1961?|Bahía de Cochinos|Guantánamo|Bahía de Matanzas|Mariel
+¿Qué islas se disputaron Argentina y Reino Unido en 1982?|Malvinas|Galápagos|Bahamas|Orcadas
+¿Quién gobernaba el Reino Unido durante la guerra de las Malvinas?|Margaret Thatcher|Tony Blair|John Major|Edward Heath
+¿Qué mote tenía Margaret Thatcher?|La Dama de Hierro|La Dama de las Camelias|La Reina de Hielo|La Leona
+¿Qué asesinato desencadenó la Primera Guerra Mundial?|El del archiduque Francisco Fernando|El del zar Nicolás II|El de Jean Jaurès|El del káiser Guillermo II
+¿En qué ciudad mataron al archiduque Francisco Fernando?|Sarajevo|Viena|Belgrado|Budapest
+¿Qué tratado puso fin a la Primera Guerra Mundial con Alemania?|Versalles|Utrecht|París|Trianón
+¿Cómo se llamaban las líneas excavadas donde luchaban los soldados en la Gran Guerra?|Trincheras|Casamatas|Baterías|Fortines
+¿Quién fue el piloto alemán apodado el Barón Rojo?|Manfred von Richthofen|Hermann Göring|Ernst Udet|Oswald Boelcke
+¿Qué espía holandesa fue fusilada en Francia en 1917?|Mata Hari|Edith Cavell|Christine Keeler|Virginia Hall
+¿Qué transatlántico hundió un submarino alemán en 1915?|Lusitania|Titanic|Britannic|Andrea Doria
+¿Qué organización antecedió a la ONU?|Sociedad de Naciones|Santa Alianza|OTAN|Triple Entente
+¿Con la invasión de qué país empezó la Segunda Guerra Mundial?|Polonia|Francia|Austria|Checoslovaquia
+¿Qué país atacó Pearl Harbor?|Japón|Alemania|Italia|Unión Soviética
+¿Sobre qué ciudad cayó la primera bomba atómica?|Hiroshima|Nagasaki|Tokio|Osaka
+¿Sobre qué ciudad cayó la segunda bomba atómica?|Nagasaki|Hiroshima|Kioto|Kobe
+¿Cómo se llamaba el avión que lanzó la bomba de Hiroshima?|Enola Gay|Memphis Belle|Spirit of St. Louis|Bockscar
+¿En qué región francesa desembarcaron los aliados el Día D?|Normandía|Bretaña|Provenza|Alsacia
+¿En qué mes y año fue el desembarco de Normandía?|Junio de 1944|Mayo de 1945|Agosto de 1943|Septiembre de 1944
+¿Qué general mandó el desembarco de Normandía?|Dwight Eisenhower|George Patton|Bernard Montgomery|Douglas MacArthur
+¿Qué general alemán era conocido como el Zorro del Desierto?|Erwin Rommel|Friedrich Paulus|Heinz Guderian|Hermann Göring
+¿En qué ciudad soviética sufrió Alemania su gran derrota en 1943?|Stalingrado|Leningrado|Moscú|Kiev
+¿Cómo se llamaba el plan alemán para invadir la Unión Soviética?|Operación Barbarroja|Operación León Marino|Operación Overlord|Operación Valquiria
+¿Cómo se llamaba la policía secreta nazi?|Gestapo|Stasi|KGB|SS
+¿Cómo se llamaba la policía secreta de la Alemania Oriental?|Stasi|Gestapo|Securitate|KGB
+¿Dónde estaba el mayor campo de exterminio nazi?|Auschwitz|Dachau|Mauthausen|Buchenwald
+¿A qué campo nazi fueron deportados la mayoría de republicanos españoles?|Mauthausen|Auschwitz|Dachau|Treblinka
+¿En qué ciudad se juzgó a los dirigentes nazis?|Núremberg|Berlín|Múnich|La Haya
+¿En qué ciudad se escondió Ana Frank?|Ámsterdam|Berlín|Fráncfort|Róterdam
+¿Qué libro escribió Hitler en la cárcel?|Mi lucha|Mi vida|El Estado|La raza
+¿Cómo se llamaban los pilotos suicidas japoneses de la Segunda Guerra Mundial?|Kamikazes|Samuráis|Ninjas|Ronin
+¿Quién era el emperador de Japón en la Segunda Guerra Mundial?|Hirohito|Akihito|Meiji|Naruhito
+¿Qué matemático ayudó a descifrar la máquina Enigma?|Alan Turing|John von Neumann|Bertrand Russell|Kurt Gödel
+¿Qué general dirigió la Francia Libre desde Londres?|Charles de Gaulle|Philippe Pétain|Ferdinand Foch|Joseph Joffre
+¿Quién dirigió la Francia de Vichy?|Philippe Pétain|Charles de Gaulle|Pierre Laval|Georges Clemenceau
+¿Qué espía español engañó a los nazis sobre el desembarco de Normandía?|Garbo|Cicerón|Zigzag|Triciclo
+¿Qué plan estadounidense ayudó a reconstruir Europa?|Plan Marshall|Plan Dawes|Plan Schuman|Plan Monroe
+¿Cómo se llamó la tensión entre Estados Unidos y la URSS?|Guerra Fría|Guerra Sucia|Guerra Relámpago|Paz Armada
+¿Qué nombre dio Churchill a la división de Europa tras la guerra?|Telón de acero|Muro de hierro|Cortina de humo|Línea roja
+¿Qué alianza militar dirigía la URSS?|Pacto de Varsovia|OTAN|COMECON|Entente
+¿En qué país asiático hubo una guerra entre 1950 y 1953?|Corea|Vietnam|Laos|Birmania
+¿Qué país europeo dominaba Vietnam antes de 1954?|Francia|Reino Unido|Países Bajos|Portugal
+¿De qué país fue colonia la India?|Reino Unido|Francia|Portugal|Países Bajos
+¿Qué líder indio defendió la resistencia no violenta?|Mahatma Gandhi|Jawaharlal Nehru|Rabindranath Tagore|Subhas Chandra Bose
+¿Contra qué impuesto marchó Gandhi en 1930?|El de la sal|El del té|El del algodón|El de la seda
+¿De qué país fue colonia el Congo que explotó Leopoldo II?|Bélgica|Francia|Alemania|Portugal
+¿De qué país fue colonia Angola?|Portugal|España|Francia|Bélgica
+¿De qué país fue colonia Indonesia?|Países Bajos|Reino Unido|Francia|Portugal
+¿Qué país africano fue colonia española hasta 1968?|Guinea Ecuatorial|Marruecos|Mauritania|Senegal
+¿Cómo se llamaba el régimen racista de Sudáfrica?|Apartheid|Segregación|Pogromo|Intifada
+¿Qué líder chino proclamó la República Popular en 1949?|Mao Zedong|Chiang Kai-shek|Deng Xiaoping|Sun Yat-sen
+¿En qué plaza de Pekín fueron las protestas de 1989?|Tiananmén|Plaza Roja|Tahrir|Taksim
+¿Cómo se llamó la gran marcha de los comunistas chinos en 1934?|Larga Marcha|Gran Salto|Marcha Verde|Marcha de la Sal
+¿Qué movimiento hizo Marruecos para ocupar el Sáhara Occidental en 1975?|Marcha Verde|Larga Marcha|Marcha Roja|Primavera Árabe
+¿En qué país empezó la Primavera Árabe?|Túnez|Egipto|Libia|Siria
+¿Qué país se partió en dos repúblicas en 1993 de forma pacífica?|Checoslovaquia|Yugoslavia|Unión Soviética|Austria-Hungría
+¿Quién gobernó Yugoslavia desde el final de la Segunda Guerra Mundial hasta 1980?|Tito|Milošević|Karadžić|Hoxha
+¿Qué capital de Bosnia sufrió un largo asedio en los años noventa?|Sarajevo|Mostar|Belgrado|Zagreb
+¿En qué ciudad bosnia hubo una matanza de más de 8000 personas en 1995?|Srebrenica|Sarajevo|Mostar|Tuzla
+¿Qué sindicato polaco dirigió Lech Walesa?|Solidaridad|Libertad|Unidad|Esperanza
+¿En qué país fue la Revolución de Terciopelo?|Checoslovaquia|Hungría|Polonia|Rumanía
+¿Qué etnia fue la principal víctima del genocidio de Ruanda de 1994?|Tutsis|Hutus|Zulúes|Masáis
+¿Qué pueblo sufrió un genocidio en el Imperio otomano desde 1915?|Armenio|Kurdo|Griego|Búlgaro
+¿Qué líder religioso dirigió la Revolución iraní de 1979?|Jomeini|Jamenei|El sah|Mosadeq
+¿Qué terrorista dirigía Al Qaeda el 11-S?|Osama bin Laden|Sadam Husein|Abu Bakr al-Baghdadi|El Mulá Omar
+¿Qué papa sufrió un atentado en 1981?|Juan Pablo II|Pablo VI|Juan XXIII|Benedicto XVI
+¿De qué país era Juan Pablo II?|Polonia|Italia|Alemania|Hungría
+¿Qué papa renunció en 2013?|Benedicto XVI|Juan Pablo II|Francisco|Pablo VI
+¿Qué papa estuvo solo 33 días en el cargo en 1978?|Juan Pablo I|Juan XXIII|Pablo VI|Pío XII
+¿De qué país era el papa Francisco?|Argentina|Brasil|España|Italia
+¿En qué ciudad francesa vivieron los papas en el siglo XIV?|Aviñón|Lyon|Reims|Marsella
+¿Quién dirigió la unificación de Alemania en el siglo XIX?|Otto von Bismarck|Guillermo II|Metternich|Hindenburg
+¿Qué militar lideró a los Camisas Rojas en la unificación italiana?|Garibaldi|Cavour|Mazzini|Mussolini
+¿Qué sistema político medieval se basaba en señores y vasallos?|Feudalismo|Capitalismo|Absolutismo|Mercantilismo
+¿Cómo se llamaba el tributo que se pagaba a la Iglesia, la décima parte?|Diezmo|Alcabala|Gabela|Montazgo
+¿Cómo se llamaba el campesino atado a la tierra de su señor?|Siervo de la gleba|Hidalgo|Vasallo|Burgués
+¿Cómo se llamaban los guerreros japoneses al servicio de un señor?|Samuráis|Ninjas|Sogunes|Mandarines
+¿Cómo se llamaba el jefe militar que gobernaba Japón?|Sogún|Emperador|Daimio|Sultán
+¿En qué país surgió la Revolución Industrial?|Reino Unido|Alemania|Francia|Estados Unidos
+¿Qué máquina de James Watt impulsó la Revolución Industrial?|Máquina de vapor|Telar mecánico|Locomotora|Dinamo
+¿Entre qué dos ciudades circuló la primera línea de tren de la España peninsular?|Barcelona y Mataró|Madrid y Aranjuez|Sevilla y Cádiz|Bilbao y Santander
+¿Cómo se llamaban las mujeres que luchaban por el derecho al voto?|Sufragistas|Amazonas|Sans-culottes|Luditas
+¿Cuál fue el primer país en aprobar el voto femenino, en 1893?|Nueva Zelanda|Reino Unido|Estados Unidos|Suecia
+¿Quién escribió «El capital»?|Karl Marx|Friedrich Engels|Adam Smith|Lenin
+¿Junto a quién escribió Marx el Manifiesto comunista?|Friedrich Engels|Mijaíl Bakunin|Lenin|Rosa Luxemburgo
+¿Qué fecha se celebra el Día de los Trabajadores?|1 de mayo|8 de marzo|14 de abril|12 de octubre
+¿Qué ciudad se dividió en cuatro sectores tras la Segunda Guerra Mundial, además de Viena?|Berlín|Praga|Budapest|Varsovia
+¿Cuál era la capital de la Alemania Occidental?|Bonn|Berlín|Múnich|Fráncfort
+¿Qué pueblo construyó las murallas de Lugo?|Romano|Celta|Visigodo|Árabe
+¿Cómo se llaman los poblados fortificados de la Edad del Hierro típicos de Galicia?|Castros|Pazos|Dólmenes|Taulas
+¿En qué isla española están las taulas y los talayots más famosos?|Menorca|Mallorca|Ibiza|Formentera
+¿Cómo se llamaban los antiguos habitantes de Tenerife?|Guanches|Íberos|Tartesios|Bereberes
+¿Qué civilización legendaria del sur peninsular tuvo como rey a Argantonio?|Tartessos|Atlántida|Cartago|Lusitania
+¿En qué ciudad se conserva la Dama de Elche?|Madrid|Elche|Alicante|Valencia
+¿Quién mandó el asalto al cuartel de Moncada en 1953?|Fidel Castro|Che Guevara|José Martí|Fulgencio Batista
+¿Qué rebelión gallega del siglo XV destruyó castillos de los señores?|Revuelta irmandiña|Guerra de las Comunidades|Las Germanías|Revuelta de los remensas
+¿Cómo se llamaba la moneda de plata española también conocida como peso duro?|Real de a ocho|Maravedí|Doblón|Ducado
+¿De qué ciudad boliviana salía gran parte de la plata del Imperio español?|Potosí|La Paz|Sucre|Cochabamba
+¿Qué fraile denunció los abusos contra los indígenas de América?|Bartolomé de las Casas|Tomás de Torquemada|Junípero Serra|Bernardino de Sahagún
+¿Quién fue el primer inquisidor general de Castilla y Aragón?|Tomás de Torquemada|El cardenal Cisneros|Bartolomé de las Casas|Diego de Deza
+¿Qué cardenal fue regente de Castilla y fundó la Universidad de Alcalá?|Cisneros|Mendoza|Torquemada|Richelieu
+¿Qué cardenal gobernó Francia con Luis XIII?|Richelieu|Mazarino|Cisneros|Wolsey
+¿Qué ministro ilustrado hizo un famoso catastro de Castilla?|Ensenada|Floridablanca|Campomanes|Olavide
+¿Cuál es la universidad más antigua de España que sigue funcionando?|Salamanca|Valladolid|Alcalá|Santiago de Compostela
+¿Cuál es la universidad más antigua de Europa?|Bolonia|Oxford|París|Salamanca
+¿Qué epidemia mató a millones de personas entre 1918 y 1920?|La gripe española|El cólera|La viruela|El tifus
+¿Qué dirigible se incendió en Nueva Jersey en 1937?|Hindenburg|Graf Zeppelin|Italia|Norge
+¿Quién hizo el primer vuelo transatlántico en solitario sin escalas?|Charles Lindbergh|Amelia Earhart|Louis Blériot|Orville Wright
+¿Qué aviadora desapareció en el Pacífico en 1937?|Amelia Earhart|Bessie Coleman|Beryl Markham|Harriet Quimby
+¿Cómo se llamaba el hidroavión español que voló de Palos a Buenos Aires en 1926?|Plus Ultra|Jesús del Gran Poder|Cuatro Vientos|Dornier Atlántico
+¿Quién llegó primero al Polo Sur?|Roald Amundsen|Robert Scott|Ernest Shackleton|Robert Peary
+¿Cómo se llamaba el barco de Shackleton atrapado en el hielo?|Endurance|Terra Nova|Fram|Discovery
+¿Quiénes fueron los primeros en llegar a la cima del Everest, en 1953?|Hillary y Tenzing|Mallory e Irvine|Messner y Habeler|Herzog y Lachenal
+¿En qué continente nació la especie humana?|África|Asia|Europa|América
+¿Qué rey persa fue derrotado en Salamina?|Jerjes|Darío III|Ciro|Artajerjes
+¿Qué legislador babilonio dictó la ley del ojo por ojo?|Hammurabi|Nabucodonosor|Solón|Gilgamesh

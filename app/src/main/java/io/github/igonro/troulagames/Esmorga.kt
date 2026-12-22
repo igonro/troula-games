@@ -28,6 +28,7 @@ enum class Tile(@param:StringRes val title: Int, @param:StringRes val help: Int)
     SURPRISE(R.string.esmorga_surprise, R.string.esmorga_surprise),
     DUEL(R.string.esmorga_duel, R.string.esmorga_duel_help),
     GIFT(R.string.esmorga_gift, R.string.esmorga_gift),
+    QUIZ(R.string.esmorga_quiz, R.string.esmorga_quiz_help),
 }
 
 /** Casilla del tablero. [game] solo lo tienen las de minijuego. */
@@ -103,12 +104,14 @@ data class Esmorga(
     val rival: Int = -1,
     /** Monedas que ha ganado o perdido cada bando en el último minijuego o duelo. */
     val gains: List<Int> = emptyList(),
+    /** Si se ha ganado la estrella de la última casilla de pregunta. */
+    val starWon: Boolean = false,
     /** Minijuegos jugados, para distinguir uno del siguiente. */
     val played: Int = 0,
     /** Premios finales que quedan por anunciar. El primero es el que se ve. */
     val bonuses: List<Bonus> = emptyList(),
 ) : Serializable {
-    enum class Phase { TURN, MOVE, LAND, MINI, DUEL, REWARD, BONUS, END }
+    enum class Phase { TURN, MOVE, LAND, MINI, DUEL, QUIZ, REWARD, BONUS, END }
 
     val current get() = turn % sides.size
     val side get() = sides[current]
@@ -163,12 +166,13 @@ data class Esmorga(
                 val target = action.optInt("rival", -1)
                 if (target in sides.indices && target != current) copy(phase = Phase.DUEL, rival = target, played = played + 1) else this
             }
+            Tile.QUIZ -> if (action.has("play")) copy(phase = Phase.QUIZ, played = played + 1) else this
             else -> if (action.has("next")) endTurn(again = surprise == Surprise.AGAIN) else this
         }
         Phase.REWARD -> if (action.has("next")) endTurn() else this
         Phase.BONUS -> if (action.has("next")) nextBonus() else this
-        // Los minijuegos terminan con finishGame y finishDuel.
-        Phase.MINI, Phase.DUEL, Phase.END -> this
+        // Los minijuegos terminan con finishGame, finishDuel y finishQuiz.
+        Phase.MINI, Phase.DUEL, Phase.QUIZ, Phase.END -> this
     }
 
     private fun prepare(action: JSONObject, random: Random): Esmorga {
@@ -202,13 +206,13 @@ data class Esmorga(
 
     private fun land(random: Random): Esmorga {
         val square = board[side.square]
-        val landed = copy(phase = Phase.LAND, tile = square.tile, game = square.game, surprise = null, rival = -1, gains = emptyList())
+        val landed = copy(phase = Phase.LAND, tile = square.tile, game = square.game, surprise = null, rival = -1, gains = emptyList(), starWon = false)
         return when (square.tile) {
             Tile.COINS -> landed.change(current) { earn(tileCoins) }
             Tile.LOSE -> landed.change(current) { earn(-tileCoins).copy(badLuck = badLuck + 1) }
             Tile.GIFT -> landed.change(current) { copy(item = Item.entries.random(random)) }
             Tile.SURPRISE -> landed.surprised(Surprise.entries.random(random), random)
-            Tile.GAME, Tile.DUEL -> landed
+            Tile.GAME, Tile.DUEL, Tile.QUIZ -> landed
         }
     }
 
@@ -242,6 +246,12 @@ data class Esmorga(
         val bet = DUEL_COINS.coerceAtMost(sides[loser].coins)
         // Si quien pierde no tiene nada, el premio lo pone la banca.
         return reward(sides.indices.map { if (it == winner) bet.coerceAtLeast(TILE_COINS) else if (it == loser) -bet else 0 })
+    }
+
+    /** Acertar la pregunta de una casilla da una estrella. Fallar no quita nada. */
+    fun finishQuiz(hit: Boolean): Esmorga {
+        if (phase != Phase.QUIZ) return this
+        return change(current) { if (hit) copy(stars = stars + 1) else this }.copy(phase = Phase.REWARD, starWon = hit)
     }
 
     private fun reward(gains: List<Int>): Esmorga {
@@ -279,7 +289,7 @@ fun esmorgaSides(players: Int, teams: Int): List<List<Int>> =
 /** Una casilla de cada dos es de minijuego, y los juegos se reparten por igual. */
 fun esmorgaBoard(games: List<Game>, random: Random = Random): List<Square> {
     val order = generateSequence { games.shuffled(random) }.flatten().take(BOARD_SIZE / 2).toList()
-    val others = List(2) { Tile.COINS } + List(2) { Tile.LOSE } + List(3) { Tile.SURPRISE } + List(2) { Tile.DUEL } + List(2) { Tile.GIFT }
+    val others = List(3) { Tile.QUIZ } + List(2) { Tile.LOSE } + List(2) { Tile.SURPRISE } + List(2) { Tile.DUEL } + Tile.GIFT + Tile.COINS
     // En la salida siempre hay monedas.
     val rest = listOf(Tile.COINS) + others.shuffled(random)
     return List(BOARD_SIZE) { if (it % 2 == 0) Square(rest[it / 2]) else Square(Tile.GAME, order[it / 2]) }
@@ -298,7 +308,7 @@ fun startEsmorga(names: List<String>, options: EsmorgaOptions, games: List<Game>
 fun Esmorga.toJson(): JSONObject = JSONObject()
     .put("names", JSONArray(names)).put("rounds", rounds).put("bonus", bonus).put("stars", JSONArray(stars)).put("turn", turn).put("phase", phase.name)
     .put("dice", JSONArray(dice)).put("bought", bought).put("tile", tile?.name.orEmpty()).put("game", game?.name.orEmpty()).put("surprise", surprise?.name.orEmpty())
-    .put("rival", rival).put("gains", JSONArray(gains)).put("played", played).put("bonuses", JSONArray(bonuses.map { it.name }))
+    .put("rival", rival).put("gains", JSONArray(gains)).put("starWon", starWon).put("played", played).put("bonuses", JSONArray(bonuses.map { it.name }))
     .put("board", JSONArray(board.map { it.game?.name ?: it.tile.name }))
     .put(
         "sides",
@@ -336,6 +346,7 @@ fun esmorgaFromJson(json: JSONObject) = Esmorga(
     named<Surprise>(json.getString("surprise")),
     json.getInt("rival"),
     json.getJSONArray("gains").ints(),
+    json.getBoolean("starWon"),
     json.getInt("played"),
     json.getJSONArray("bonuses").strings().map(Bonus::valueOf),
 )

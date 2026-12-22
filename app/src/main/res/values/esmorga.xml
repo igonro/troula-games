@@ -12,6 +12,7 @@
         <item>Las de +3 y −3 dan o quitan monedas.</item>
         <item>La interrogación es una sorpresa. Puede ser buena o mala.</item>
         <item>El rayo es un duelo de reflejos contra quien elijas. El que gana se queda hasta 5 monedas del otro.</item>
+        <item>El bocadillo con una interrogación es una pregunta sin opciones. Si la aciertas, te llevas una estrella gratis.</item>
         <item>El regalo da un objeto que puedes usar antes de tirar: un dado doble, un dado en el que eliges el número o un guante para robar monedas.</item>
         <item># Con un móvil por persona</item>
         <item>Cada persona juega desde el suyo. Algunos minijuegos cambian, porque hay juegos que solo funcionan así.</item>
@@ -57,6 +58,11 @@
     <string name="esmorga_duel">Duelo de reflejos</string>
     <string name="esmorga_duel_help">Elige a quién retas. Quien gane se queda hasta %1$d monedas del otro.</string>
     <string name="esmorga_gift">¡Un regalo!</string>
+    <string name="esmorga_quiz">Pregunta de estrella</string>
+    <string name="esmorga_quiz_help">Te hacen una pregunta y no hay opciones para elegir. Si aciertas, te llevas una estrella gratis.</string>
+    <string name="esmorga_quiz_show">Ver la pregunta</string>
+    <string name="esmorga_quiz_star">¡Estrella para %1$s!</string>
+    <string name="esmorga_quiz_none">Esta vez no hay estrella</string>
     <string name="esmorga_reward">Reparto de monedas</string>
     <string name="esmorga_stars_coins">%1$d estrellas y %2$d monedas</string>
     <string name="esmorga_final">Premios finales</string>
@@ -110,6 +116,8 @@
     <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
     <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 monedas, y las repetidas, 1.</string>
+    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes acertéis, más puntos. Los tres primeros ganan 5, 3 y 1 monedas.</string>
+    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. La primera persona que acierte cada una gana 3 monedas.</string>
     <string name="mini_explains">%1$s explica. ¡Adivina en voz alta!</string>
     <string name="mini_mimes">%1$s hace mímica. ¡Adivina en voz alta!</string>
     <string name="mini_bomba_yours">¡Tienes la bomba!</string>

@@ -1,0 +1,500 @@
+¿Cuál es la capital de Alemania?|Berlín|Berna|Bucarest|París
+¿Cuál es la capital de Francia?|París|Tirana|Bucarest|Roma
+¿Cuál es la capital de Italia?|Roma|Bratislava|Zagreb|Viena
+¿Cuál es la capital de Portugal?|Lisboa|Minsk|Sofía|Belgrado
+¿Cuál es la capital de Suiza?|Berna|Varsovia|Bruselas|Berlín
+¿Cuál es la capital de Austria?|Viena|Berna|Minsk|Sofía
+¿Cuál es la capital de Bélgica?|Bruselas|Kiev|Belgrado|Berna
+¿Cuál es la capital de Polonia?|Varsovia|Zagreb|Viena|Roma
+¿Cuál es la capital de Hungría?|Budapest|Bratislava|Belgrado|Kiev
+¿Cuál es la capital de Rumanía?|Bucarest|Zagreb|Lisboa|Bruselas
+¿Cuál es la capital de Bulgaria?|Sofía|Berna|París|Praga
+¿Cuál es la capital de Grecia?|Atenas|Bruselas|Zagreb|Berlín
+¿Cuál es la capital de Croacia?|Zagreb|París|Varsovia|Bucarest
+¿Cuál es la capital de Serbia?|Belgrado|Varsovia|Zagreb|Minsk
+¿Cuál es la capital de Eslovenia?|Liubliana|Sofía|Viena|Bucarest
+¿Cuál es la capital de Eslovaquia?|Bratislava|Berlín|Sofía|Viena
+¿Cuál es la capital de la República Checa?|Praga|Sofía|Budapest|Roma
+¿Cuál es la capital de Albania?|Tirana|Liubliana|París|Bratislava
+¿Cuál es la capital de Ucrania?|Kiev|Tirana|Minsk|Varsovia
+¿Cuál es la capital de Bielorrusia?|Minsk|Berna|Liubliana|Praga
+¿Cuál es la capital de Noruega?|Oslo|Estocolmo|Dublín|Edimburgo
+¿Cuál es la capital de Suecia?|Estocolmo|Vilna|Reikiavik|Riga
+¿Cuál es la capital de Finlandia?|Helsinki|Riga|Copenhague|Estocolmo
+¿Cuál es la capital de Dinamarca?|Copenhague|Estocolmo|Oslo|Tallin
+¿Cuál es la capital de Islandia?|Reikiavik|Cardiff|Tallin|Riga
+¿Cuál es la capital de Estonia?|Tallin|Riga|Copenhague|Estocolmo
+¿Cuál es la capital de Letonia?|Riga|Cardiff|Vilna|Reikiavik
+¿Cuál es la capital de Lituania?|Vilna|Helsinki|Oslo|Edimburgo
+¿Cuál es la capital de Irlanda?|Dublín|Copenhague|Oslo|Estocolmo
+¿Cuál es la capital de Escocia?|Edimburgo|Copenhague|Helsinki|Riga
+¿Cuál es la capital de Gales?|Cardiff|Oslo|Tallin|Estocolmo
+¿Cuál es la capital de Turquía?|Ankara|Beirut|Riad|Ammán
+¿Cuál es la capital de Irán?|Teherán|Abu Dabi|Mascate|Ankara
+¿Cuál es la capital de Irak?|Bagdad|Ammán|Riad|Mascate
+¿Cuál es la capital de Siria?|Damasco|Teherán|Doha|Bakú
+¿Cuál es la capital de Líbano?|Beirut|Teherán|Abu Dabi|Saná
+¿Cuál es la capital de Jordania?|Ammán|Beirut|Bagdad|Teherán
+¿Cuál es la capital de Arabia Saudí?|Riad|Teherán|Kabul|Taskent
+¿Cuál es la capital de Catar?|Doha|Ankara|Teherán|Abu Dabi
+¿Cuál es la capital de Omán?|Mascate|Saná|Taskent|Teherán
+¿Cuál es la capital de Yemen?|Saná|Mascate|Abu Dabi|Teherán
+¿Cuál es la capital de los Emiratos Árabes Unidos?|Abu Dabi|Mascate|Saná|Taskent
+¿Cuál es la capital de Afganistán?|Kabul|Doha|Beirut|Riad
+¿Cuál es la capital de Pakistán?|Islamabad|Ammán|Bakú|Bagdad
+¿Cuál es la capital de Uzbekistán?|Taskent|Bagdad|Ereván|Abu Dabi
+¿Cuál es la capital de Georgia?|Tiflis|Ammán|Damasco|Islamabad
+¿Cuál es la capital de Armenia?|Ereván|Islamabad|Saná|Tiflis
+¿Cuál es la capital de Azerbaiyán?|Bakú|Teherán|Ammán|Kabul
+¿Cuál es la capital de Japón?|Tokio|Vientián|Ulán Bator|Nom Pen
+¿Cuál es la capital de China?|Pekín|Hanói|Daca|Vientián
+¿Cuál es la capital de Corea del Sur?|Seúl|Nom Pen|Ulán Bator|Pionyang
+¿Cuál es la capital de Corea del Norte?|Pionyang|Hanói|Manila|Ulán Bator
+¿Cuál es la capital de Mongolia?|Ulán Bator|Pekín|Hanói|Katmandú
+¿Cuál es la capital de Tailandia?|Bangkok|Vientián|Ulán Bator|Hanói
+¿Cuál es la capital de Vietnam?|Hanói|Manila|Nom Pen|Taipéi
+¿Cuál es la capital de Camboya?|Nom Pen|Pekín|Tokio|Katmandú
+¿Cuál es la capital de Laos?|Vientián|Taipéi|Katmandú|Pionyang
+¿Cuál es la capital de Malasia?|Kuala Lumpur|Nueva Delhi|Tokio|Nom Pen
+¿Cuál es la capital de Filipinas?|Manila|Taipéi|Hanói|Ulán Bator
+¿Cuál es la capital de la India?|Nueva Delhi|Bangkok|Tokio|Nom Pen
+¿Cuál es la capital de Nepal?|Katmandú|Nueva Delhi|Hanói|Kuala Lumpur
+¿Cuál es la capital de Bangladés?|Daca|Pionyang|Katmandú|Kuala Lumpur
+¿Cuál es la capital de Taiwán?|Taipéi|Daca|Pionyang|Nueva Delhi
+¿Cuál es la capital de Marruecos?|Rabat|Trípoli|Antananarivo|Maputo
+¿Cuál es la capital de Argelia?|Argel|Acra|Bamako|Harare
+¿Cuál es la capital de Túnez?|Túnez capital|Kampala|Jartum|Kigali
+¿Cuál es la capital de Egipto?|El Cairo|Antananarivo|Kampala|Túnez capital
+¿Cuál es la capital de Libia?|Trípoli|Antananarivo|Mogadiscio|Kigali
+¿Cuál es la capital de Senegal?|Dakar|Acra|Adís Abeba|Luanda
+¿Cuál es la capital de Nigeria?|Abuya|Praia|Kampala|Harare
+¿Cuál es la capital de Ghana?|Acra|Bamako|Trípoli|Túnez capital
+¿Cuál es la capital de Kenia?|Nairobi|Jartum|Rabat|Malabo
+¿Cuál es la capital de Etiopía?|Adís Abeba|Mogadiscio|Kampala|Kigali
+¿Cuál es la capital de Tanzania?|Dodoma|Kigali|Antananarivo|Harare
+¿Cuál es la capital de Angola?|Luanda|Kampala|Adís Abeba|Acra
+¿Cuál es la capital de Mozambique?|Maputo|Túnez capital|Luanda|Dakar
+¿Cuál es la capital de Mali?|Bamako|Dodoma|Praia|Túnez capital
+¿Cuál es la capital de Madagascar?|Antananarivo|Kigali|Bamako|Dakar
+¿Cuál es la capital de Somalia?|Mogadiscio|Kampala|Nairobi|Abuya
+¿Cuál es la capital de Sudán?|Jartum|Kigali|Nairobi|Luanda
+¿Cuál es la capital de Uganda?|Kampala|Maputo|Jartum|Harare
+¿Cuál es la capital de Ruanda?|Kigali|Dodoma|Luanda|Rabat
+¿Cuál es la capital de Zimbabue?|Harare|Adís Abeba|El Cairo|Malabo
+¿Cuál es la capital de Guinea Ecuatorial?|Malabo|Rabat|Antananarivo|Luanda
+¿Cuál es la capital de Cabo Verde?|Praia|Adís Abeba|Acra|Maputo
+¿Cuál es la capital de Namibia?|Windhoek|El Cairo|Maputo|Trípoli
+¿Cuál es la capital de Argentina?|Buenos Aires|Asunción|Managua|Tegucigalpa
+¿Cuál es la capital de Chile?|Santiago|San Juan|Buenos Aires|Montevideo
+¿Cuál es la capital de Perú?|Lima|Kingston|Bogotá|Santo Domingo
+¿Cuál es la capital de Colombia?|Bogotá|Montevideo|La Habana|Puerto Príncipe
+¿Cuál es la capital de Venezuela?|Caracas|La Habana|Bogotá|Asunción
+¿Cuál es la capital de Ecuador?|Quito|La Habana|Puerto Príncipe|Montevideo
+¿Cuál es la capital de Uruguay?|Montevideo|Brasilia|Santiago|Kingston
+¿Cuál es la capital de Paraguay?|Asunción|Montevideo|Kingston|Bogotá
+¿Cuál es la capital de Brasil?|Brasilia|Montevideo|Santiago|Santo Domingo
+¿Cuál es la capital de Cuba?|La Habana|Lima|Tegucigalpa|Santo Domingo
+¿Cuál es la capital de la República Dominicana?|Santo Domingo|Asunción|Montevideo|Kingston
+¿Cuál es la capital de Costa Rica?|San José|Kingston|Caracas|La Habana
+¿Cuál es la capital de Honduras?|Tegucigalpa|Lima|Montevideo|Santo Domingo
+¿Cuál es la capital de Nicaragua?|Managua|Santo Domingo|San José|Puerto Príncipe
+¿Cuál es la capital de Haití?|Puerto Príncipe|Tegucigalpa|Brasilia|Kingston
+¿Cuál es la capital de Jamaica?|Kingston|Lima|Managua|Quito
+¿Cuál es la capital de Puerto Rico?|San Juan|Kingston|La Habana|Asunción
+¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth
+¿Cuál es la capital de Nueva Zelanda?|Wellington|Auckland|Christchurch|Queenstown
+¿Cuál es la capital de Canadá?|Ottawa|Toronto|Montreal|Vancouver
+¿Cuál es la capital de Estados Unidos?|Washington D. C.|Nueva York|Filadelfia|Boston
+¿Cuál es la capital de Fiyi?|Suva|Apia|Nukualofa|Port Vila
+¿Cuál es la capital de Groenlandia?|Nuuk|Reikiavik|Tórshavn|Tromsø
+¿Cuál es la capital de Chipre?|Nicosia|Lárnaca|Limasol|Pafos
+¿Cuál es la capital de Malta?|La Valeta|Sliema|Mdina|Rabat
+¿En qué ciudad tienen su sede el Gobierno y la Presidencia de Bolivia?|La Paz|Sucre|Santa Cruz de la Sierra|Cochabamba
+¿A qué provincia española pertenece Gijón?|Asturias|A Coruña|Jaén|Granada
+¿A qué provincia española pertenece Vigo?|Pontevedra|Granada|Girona|Ciudad Real
+¿A qué provincia española pertenece Ferrol?|A Coruña|Tarragona|Ciudad Real|Burgos
+¿A qué provincia española pertenece Ponferrada?|León|Toledo|Cádiz|Pontevedra
+¿A qué provincia española pertenece Aranda de Duero?|Burgos|Girona|Málaga|Zaragoza
+¿A qué provincia española pertenece Calatayud?|Zaragoza|León|Burgos|Pontevedra
+¿A qué provincia española pertenece Reus?|Tarragona|Ciudad Real|Murcia|León
+¿A qué provincia española pertenece Figueres?|Girona|Valencia|Pontevedra|Córdoba
+¿A qué provincia española pertenece Mérida?|Badajoz|Granada|Jaén|Alicante
+¿A qué provincia española pertenece Plasencia?|Cáceres|Córdoba|Jaén|Burgos
+¿A qué provincia española pertenece Talavera de la Reina?|Toledo|León|Córdoba|Badajoz
+¿A qué provincia española pertenece Puertollano?|Ciudad Real|Badajoz|Jaén|Murcia
+¿A qué provincia española pertenece Alcoy?|Alicante|A Coruña|Badajoz|Jaén
+¿A qué provincia española pertenece Gandía?|Valencia|Cáceres|Tarragona|Burgos
+¿A qué provincia española pertenece Cartagena?|Murcia|Tarragona|Valencia|Girona
+¿A qué provincia española pertenece Algeciras?|Cádiz|Murcia|Valencia|A Coruña
+¿A qué provincia española pertenece Ronda?|Málaga|Ciudad Real|Cáceres|Pontevedra
+¿A qué provincia española pertenece Linares?|Jaén|Toledo|Zaragoza|Asturias
+¿A qué provincia española pertenece Motril?|Granada|Tarragona|Zaragoza|Málaga
+¿A qué provincia española pertenece Lucena?|Córdoba|Cáceres|Alicante|Málaga
+¿En qué comunidad autónoma está Santander?|Cantabria|Galicia|Comunidad Valenciana|País Vasco
+¿En qué comunidad autónoma está Logroño?|La Rioja|Castilla y León|País Vasco|Cataluña
+¿En qué comunidad autónoma está Cuenca?|Castilla-La Mancha|País Vasco|Andalucía|Cantabria
+¿En qué comunidad autónoma está Soria?|Castilla y León|Comunidad Valenciana|Castilla-La Mancha|Cantabria
+¿En qué comunidad autónoma está Huesca?|Aragón|País Vasco|Castilla y León|Cataluña
+¿En qué comunidad autónoma está Lugo?|Galicia|País Vasco|Comunidad Valenciana|Castilla y León
+¿En qué comunidad autónoma está Vitoria?|País Vasco|Castilla y León|Galicia|Andalucía
+¿En qué comunidad autónoma está Lleida?|Cataluña|Aragón|Andalucía|Galicia
+¿En qué comunidad autónoma está Castellón de la Plana?|Comunidad Valenciana|Aragón|País Vasco|La Rioja
+¿En qué comunidad autónoma está Almería?|Andalucía|País Vasco|Castilla y León|Galicia
+¿Qué río pasa por París?|Sena|Manzanares|Guadalquivir|Ebro
+¿Qué río pasa por Londres?|Támesis|Moscova|Tíber|Rin
+¿Qué río pasa por Roma?|Tíber|Nevá|Nervión|Arlanzón
+¿Qué río pasa por Florencia?|Arno|Duero|Ebro|Támesis
+¿Qué río pasa por Sevilla?|Guadalquivir|Moldava|Ebro|Tíber
+¿Qué río pasa por Zaragoza?|Ebro|Arlanzón|Pisuerga|Tíber
+¿Qué río pasa por Valladolid?|Pisuerga|Tíber|Guadiana|Guadalquivir
+¿Qué río pasa por Oporto?|Duero|Liffey|Vístula|Tormes
+¿Qué río pasa por Toledo?|Tajo|Sena|Rin|Tíber
+¿Qué río pasa por Mérida, en España?|Guadiana|Vístula|Elba|Nervión
+¿Qué río pasa por Madrid?|Manzanares|Nevá|Duero|Nervión
+¿Qué río pasa por Salamanca?|Tormes|Moldava|Liffey|Spree
+¿Qué río pasa por Burgos?|Arlanzón|Moscova|Guadalquivir|Moldava
+¿Qué río pasa por Bilbao?|Nervión|Manzanares|Moscova|Rin
+¿Qué río pasa por Praga?|Moldava|Pisuerga|Nevá|Arno
+¿Qué río pasa por Varsovia?|Vístula|Danubio|Rin|Tajo
+¿Qué río pasa por Hamburgo?|Elba|Guadalquivir|Rin|Moldava
+¿Qué río pasa por Colonia, en Alemania?|Rin|Guadiana|Duero|Támesis
+¿Qué río pasa por Budapest?|Danubio|Elba|Moldava|Spree
+¿Qué río pasa por Berlín?|Spree|Liffey|Arno|Tormes
+¿Qué río pasa por Dublín?|Liffey|Pisuerga|Spree|Nervión
+¿Qué río pasa por Moscú?|Moscova|Támesis|Spree|Tajo
+¿Qué río pasa por San Petersburgo?|Nevá|Guadalquivir|Duero|Arlanzón
+¿En qué país está la ciudad de Múnich?|Alemania|Croacia|Polonia|Austria
+¿En qué país está la ciudad de Marsella?|Francia|Italia|Países Bajos|Austria
+¿En qué país está la ciudad de Nápoles?|Italia|Suiza|Croacia|Irlanda
+¿En qué país está la ciudad de Cracovia?|Polonia|Croacia|Italia|Ucrania
+¿En qué país está la ciudad de Gotemburgo?|Suecia|Italia|Grecia|Suiza
+¿En qué país está la ciudad de Bergen?|Noruega|Alemania|Dinamarca|Bélgica
+¿En qué país está la ciudad de Salzburgo?|Austria|Alemania|Croacia|Irlanda
+¿En qué país está la ciudad de Ginebra?|Suiza|Bélgica|Noruega|Suecia
+¿En qué país está la ciudad de Brujas?|Bélgica|Alemania|Noruega|Grecia
+¿En qué país está la ciudad de Róterdam?|Países Bajos|Suecia|Polonia|Bélgica
+¿En qué país está la ciudad de Salónica?|Grecia|Portugal|Países Bajos|Polonia
+¿En qué país está la ciudad de Braga?|Portugal|Noruega|Ucrania|Suiza
+¿En qué país está la ciudad de Dubrovnik?|Croacia|Países Bajos|Austria|Italia
+¿En qué país está la ciudad de Odesa?|Ucrania|Dinamarca|Polonia|Irlanda
+¿En qué país está la ciudad de Aarhus?|Dinamarca|Noruega|Francia|Austria
+¿En qué país está la ciudad de Cork?|Irlanda|Portugal|Países Bajos|Alemania
+¿En qué país está la ciudad de Marrakech?|Marruecos|Mali|Japón|Arabia Saudí
+¿En qué país está la ciudad de Casablanca?|Marruecos|Sudáfrica|Tailandia|Egipto
+¿En qué país está la ciudad de Alejandría?|Egipto|China|Argelia|Japón
+¿En qué país está la ciudad de Ciudad del Cabo?|Sudáfrica|Argelia|Emiratos Árabes Unidos|Turquía
+¿En qué país está la ciudad de Lagos?|Nigeria|Sudáfrica|Tailandia|Turquía
+¿En qué país está la ciudad de Mombasa?|Kenia|Egipto|Emiratos Árabes Unidos|China
+¿En qué país está la ciudad de Tombuctú?|Mali|Pakistán|China|Japón
+¿En qué país está la ciudad de Orán?|Argelia|Turquía|Egipto|Sudáfrica
+¿En qué país está la ciudad de Estambul?|Turquía|Sudáfrica|Vietnam|Japón
+¿En qué país está la ciudad de Bombay?|India|Emiratos Árabes Unidos|Corea del Sur|China
+¿En qué país está la ciudad de Karachi?|Pakistán|China|Corea del Sur|Marruecos
+¿En qué país está la ciudad de Osaka?|Japón|India|Nigeria|Sudáfrica
+¿En qué país está la ciudad de Shanghái?|China|Tailandia|Kenia|India
+¿En qué país está la ciudad de Busan?|Corea del Sur|Sudáfrica|Marruecos|Emiratos Árabes Unidos
+¿En qué país está la ciudad de Ciudad Ho Chi Minh?|Vietnam|Nigeria|Turquía|Egipto
+¿En qué país está la ciudad de Chiang Mai?|Tailandia|Japón|Corea del Sur|Pakistán
+¿En qué país está la ciudad de Dubái?|Emiratos Árabes Unidos|Vietnam|Egipto|Mali
+¿En qué país está la ciudad de La Meca?|Arabia Saudí|Pakistán|Vietnam|India
+¿En qué país está la ciudad de Guadalajara, la de los mariachis?|México|Ecuador|Canadá|República Dominicana
+¿En qué país está la ciudad de Medellín?|Colombia|México|Australia|República Dominicana
+¿En qué país está la ciudad de Rosario?|Argentina|Perú|México|Canadá
+¿En qué país está la ciudad de Valparaíso?|Chile|Australia|Paraguay|Perú
+¿En qué país está la ciudad de Cusco?|Perú|República Dominicana|México|Canadá
+¿En qué país está la ciudad de Guayaquil?|Ecuador|Argentina|República Dominicana|Canadá
+¿En qué país está la ciudad de Maracaibo?|Venezuela|Brasil|México|Australia
+¿En qué país está la ciudad de São Paulo?|Brasil|México|Ecuador|República Dominicana
+¿En qué país está la ciudad de Punta del Este?|Uruguay|Paraguay|Australia|Venezuela
+¿En qué país está la ciudad de Punta Cana?|República Dominicana|Chile|Colombia|Venezuela
+¿En qué país está la ciudad de Ciudad del Este?|Paraguay|Australia|República Dominicana|Brasil
+¿En qué país está la ciudad de Vancouver?|Canadá|Brasil|Perú|Argentina
+¿En qué país está la ciudad de Brisbane?|Australia|Paraguay|Canadá|Colombia
+¿Cuál es el país más grande del mundo?|Rusia|Canadá|China|Estados Unidos
+¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Liechtenstein
+¿Cuál es el segundo país más grande del mundo?|Canadá|China|Estados Unidos|Brasil
+¿Cuál es el continente más grande?|Asia|África|América|Europa
+¿Cuál es el continente más pequeño?|Oceanía|Europa|Antártida|África
+¿Cuál es el océano más grande?|Pacífico|Atlántico|Índico|Ártico
+¿Cuál es el océano más pequeño?|Ártico|Índico|Antártico|Atlántico
+¿Cuál es la montaña más alta del mundo sobre el nivel del mar?|Everest|K2|Kangchenjunga|Aconcagua
+¿Cuál es la segunda montaña más alta del mundo?|K2|Everest|Lhotse|Annapurna
+¿Cuál es la montaña más alta de África?|Kilimanjaro|Monte Kenia|Toubkal|Atlas
+¿Cuál es la montaña más alta de América?|Aconcagua|Denali|Chimborazo|Huascarán
+¿Cuál es la montaña más alta de España?|Teide|Mulhacén|Aneto|Pico Veleta
+¿Cuál es la montaña más alta de la península ibérica?|Mulhacén|Aneto|Teide|Torre de Cerredo
+¿Cuál es la montaña más alta de los Pirineos?|Aneto|Monte Perdido|Posets|Mulhacén
+¿Cuál es la montaña más alta de los Alpes?|Mont Blanc|Cervino|Eiger|Monte Rosa
+¿Cuál es la montaña más alta de Norteamérica?|Denali|Monte Logan|Pico de Orizaba|Monte Whitney
+¿Cuál es la montaña más alta de Japón?|Monte Fuji|Monte Aso|Monte Kita|Sakurajima
+¿Cuál es la montaña más alta de Grecia?|Monte Olimpo|Monte Athos|Monte Parnaso|Monte Ida
+¿Cuál es el río más largo de Europa?|Volga|Danubio|Rin|Dniéper
+¿Cuál es el río más largo de la península ibérica?|Tajo|Ebro|Duero|Guadiana
+¿Cuál es el río más caudaloso del mundo?|Amazonas|Nilo|Congo|Misisipi
+¿Cuál es el río más largo de África?|Nilo|Congo|Níger|Zambeze
+¿Cuál es el río más largo de Asia?|Yangtsé|Río Amarillo|Mekong|Ganges
+¿Cuál es el río más caudaloso de España?|Ebro|Tajo|Duero|Guadalquivir
+¿En qué mar desemboca el Ebro?|Mediterráneo|Cantábrico|Negro|Tirreno
+¿En qué mar desemboca el Danubio?|Mar Negro|Mar Mediterráneo|Mar Adriático|Mar Báltico
+¿En qué mar desemboca el Volga?|Mar Caspio|Mar Negro|Mar de Azov|Mar Báltico
+¿En qué mar desemboca el Nilo?|Mar Mediterráneo|Mar Rojo|Mar Arábigo|Mar Negro
+¿En qué mar desemboca el Rin?|Mar del Norte|Mar Báltico|Mar Mediterráneo|Mar Negro
+¿En qué ciudad desemboca el Tajo?|Lisboa|Oporto|Faro|Huelva
+¿En qué localidad gaditana desemboca el Guadalquivir?|Sanlúcar de Barrameda|Barbate|Tarifa|Rota
+¿Qué río forma parte de la frontera entre Estados Unidos y México?|Río Bravo|Colorado|Misisipi|Misuri
+¿Qué río separa Galicia del norte de Portugal en su tramo final?|Miño|Duero|Sil|Limia
+¿Qué río ha excavado el Gran Cañón?|Colorado|Misisipi|Columbia|Arkansas
+¿Qué río atraviesa Viena, Bratislava, Budapest y Belgrado?|Danubio|Rin|Elba|Sava
+¿En qué río están las cataratas Victoria?|Zambeze|Nilo|Congo|Níger
+¿Entre qué dos países están las cataratas de Iguazú?|Argentina y Brasil|Brasil y Perú|Chile y Argentina|Uruguay y Brasil
+¿Entre qué dos países están las cataratas del Niágara?|Estados Unidos y Canadá|Estados Unidos y México|Argentina y Brasil|Zambia y Zimbabue
+¿En qué país está el salto Ángel, la cascada más alta del mundo?|Venezuela|Brasil|Ecuador|Colombia
+¿Cuál es el desierto cálido más grande del mundo?|Sáhara|Gobi|Kalahari|Arábigo
+¿Cuál es el desierto no polar más seco del mundo?|Atacama|Gobi|Sáhara|Mojave
+¿En qué país está la mayor parte del desierto de Atacama?|Chile|Perú|Bolivia|Argentina
+¿En qué dos países está el desierto del Gobi?|China y Mongolia|India y Pakistán|Irán e Irak|Rusia y Kazajistán
+¿En qué provincia está el desierto de Tabernas?|Almería|Granada|Murcia|Zaragoza
+¿Cuál es la isla más grande del mundo?|Groenlandia|Nueva Guinea|Borneo|Madagascar
+¿Cuál es la isla más grande del Mediterráneo?|Sicilia|Cerdeña|Chipre|Creta
+¿Cuál es la isla más grande de Grecia?|Creta|Rodas|Corfú|Lesbos
+¿Cuál es la isla más grande de España?|Mallorca|Tenerife|Fuerteventura|Gran Canaria
+¿Cuál es la isla más grande de las Canarias?|Tenerife|Gran Canaria|Fuerteventura|Lanzarote
+¿Cuál es la isla más grande del Caribe?|Cuba|La Española|Jamaica|Puerto Rico
+¿Qué dos países comparten la isla de La Española?|Haití y República Dominicana|Cuba y Jamaica|Haití y Cuba|Trinidad y Tobago
+¿Qué isla comparten Indonesia, Malasia y Brunéi?|Borneo|Sumatra|Java|Célebes
+¿En qué isla está Yakarta?|Java|Sumatra|Bali|Borneo
+¿En qué isla está Palma?|Mallorca|Menorca|Ibiza|Formentera
+¿En qué isla está Mahón?|Menorca|Mallorca|Ibiza|Formentera
+¿En qué isla está Arrecife?|Lanzarote|Fuerteventura|La Gomera|El Hierro
+¿En qué isla está Puerto del Rosario?|Fuerteventura|Lanzarote|La Palma|Tenerife
+¿En qué isla está Valverde?|El Hierro|La Gomera|La Palma|Lanzarote
+¿En qué isla está el Parque Nacional de Garajonay?|La Gomera|La Palma|El Hierro|Tenerife
+¿En qué isla está el Parque Nacional de Timanfaya?|Lanzarote|Fuerteventura|Tenerife|La Palma
+¿En qué isla está la Caldera de Taburiente?|La Palma|El Hierro|Tenerife|Gran Canaria
+¿En qué isla entró en erupción un volcán en 2021 cerca de Cumbre Vieja?|La Palma|El Hierro|Lanzarote|Tenerife
+¿A qué país pertenece Sicilia?|Italia|Grecia|Malta|Francia
+¿A qué país pertenece Córcega?|Francia|Italia|España|Mónaco
+¿A qué país pertenece Groenlandia?|Dinamarca|Noruega|Islandia|Canadá
+¿A qué país pertenecen las Azores?|Portugal|España|Francia|Reino Unido
+¿A qué país pertenecen las islas Galápagos?|Ecuador|Perú|Chile|Colombia
+¿A qué país pertenece la isla de Pascua?|Chile|Perú|Ecuador|Australia
+¿A qué país pertenece Tasmania?|Australia|Nueva Zelanda|Indonesia|Sudáfrica
+¿A qué país pertenece Bali?|Indonesia|Tailandia|Filipinas|Malasia
+¿A qué país pertenece Zanzíbar?|Tanzania|Kenia|Mozambique|Madagascar
+¿A qué país pertenecen las islas Feroe?|Dinamarca|Reino Unido|Noruega|Islandia
+¿A qué país pertenece Hawái?|Estados Unidos|Japón|Australia|Francia
+¿A qué país pertenece la Polinesia Francesa?|Francia|Australia|Nueva Zelanda|Estados Unidos
+¿Cuántas comunidades autónomas tiene España?|17|15|19|16
+¿Cuántas provincias tiene España?|50|52|48|47
+¿Cuántas provincias tiene Andalucía?|8|7|9|6
+¿Cuántas provincias tiene Galicia?|4|3|5|6
+¿Cuántas provincias tiene Aragón?|3|2|4|5
+¿Cuántas provincias tiene Castilla y León?|9|8|10|7
+¿Cuál es la provincia más grande de España?|Badajoz|Cáceres|Ciudad Real|Zaragoza
+¿Cuál es la provincia más pequeña de España?|Guipúzcoa|Vizcaya|Álava|Pontevedra
+¿Cuál es la comunidad autónoma más extensa?|Castilla y León|Andalucía|Castilla-La Mancha|Aragón
+¿Cuál es la comunidad autónoma más poblada?|Andalucía|Cataluña|Comunidad de Madrid|Comunidad Valenciana
+¿Cuál es la capital de provincia más alta de España?|Ávila|Soria|Segovia|Teruel
+¿Cuál es la capital de Galicia?|Santiago de Compostela|A Coruña|Vigo|Lugo
+¿Cuál es la capital de Extremadura?|Mérida|Badajoz|Cáceres|Plasencia
+¿Cuál es la capital de Castilla-La Mancha?|Toledo|Albacete|Ciudad Real|Guadalajara
+¿En qué ciudad tiene su sede la Junta de Castilla y León?|Valladolid|León|Burgos|Salamanca
+¿En qué ciudad está la Alhambra?|Granada|Córdoba|Sevilla|Málaga
+¿En qué ciudad está la Mezquita más famosa de España?|Córdoba|Granada|Toledo|Jaén
+¿En qué ciudad está la Giralda?|Sevilla|Córdoba|Cádiz|Huelva
+¿En qué ciudad está el acueducto romano más famoso de España?|Segovia|Ávila|Zamora|Toledo
+¿En qué ciudad está la Torre de Hércules?|A Coruña|Vigo|Cádiz|Gijón
+¿En qué ciudad está la Sagrada Familia?|Barcelona|Tarragona|Girona|Lleida
+¿En qué ciudad está la basílica del Pilar?|Zaragoza|Huesca|Teruel|Pamplona
+¿En qué ciudad están las Casas Colgadas?|Cuenca|Ronda|Toledo|Teruel
+¿En qué ciudad está la playa de la Concha?|San Sebastián|Santander|Gijón|Bilbao
+¿En qué ciudad está la Ciudad de las Artes y las Ciencias?|Valencia|Alicante|Bilbao|Málaga
+¿En qué ciudad gallega hay una muralla romana completa?|Lugo|Ourense|Pontevedra|Santiago de Compostela
+¿En qué provincia está la playa de las Catedrales?|Lugo|A Coruña|Asturias|Pontevedra
+¿En qué provincia está el Parque Nacional de Ordesa?|Huesca|Lleida|Navarra|Teruel
+¿En qué provincia están las Lagunas de Ruidera, junto con Ciudad Real?|Albacete|Cuenca|Toledo|Jaén
+¿En qué provincia está el parque natural del Cabo de Gata?|Almería|Murcia|Granada|Cádiz
+¿En qué provincia está Benidorm?|Alicante|Valencia|Castellón|Murcia
+¿En qué provincia está Atapuerca?|Burgos|Soria|Palencia|León
+¿En qué provincia está la mayor parte del Parque Nacional de Doñana?|Huelva|Cádiz|Sevilla|Málaga
+¿En qué provincia está el delta del Ebro?|Tarragona|Castellón|Barcelona|Girona
+¿En qué provincia está Finisterre?|A Coruña|Pontevedra|Lugo|Asturias
+¿En qué provincia está la Isla de Ons?|Pontevedra|A Coruña|Lugo|Asturias
+¿Frente a qué ciudad están las islas Cíes?|Vigo|A Coruña|Santander|Gijón
+¿Cuál es el punto más al sur de la península ibérica?|Punta de Tarifa|Cabo de Gata|Cabo de San Vicente|Punta de Europa
+¿Cuál es el punto más al norte de la península ibérica?|Estaca de Bares|Finisterre|Cabo de Peñas|Cabo Ortegal
+¿Cuál es el punto más al oeste de la península ibérica?|Cabo da Roca|Finisterre|Cabo de San Vicente|Cabo Touriñán
+¿Cuál es el punto más al este de la península ibérica?|Cabo de Creus|Cabo de la Nao|Cabo de Gata|Cabo de Palos
+¿Qué estrecho separa España de Marruecos?|Gibraltar|Bósforo|Mesina|Ormuz
+¿Qué estrecho separa Europa y Asia en Estambul?|Bósforo|Dardanelos|Gibraltar|Ormuz
+¿Qué estrecho separa Sicilia de la península italiana?|Mesina|Bonifacio|Otranto|Gibraltar
+¿Qué estrecho separa Córcega de Cerdeña?|Bonifacio|Mesina|Otranto|Kerch
+¿Qué estrecho separa Asia de América?|Bering|Magallanes|Drake|Davis
+¿Qué estrecho está en el extremo sur de Chile, al norte de Tierra del Fuego?|Magallanes|Bering|Drake|Cook
+¿Qué estrecho separa las dos islas principales de Nueva Zelanda?|Cook|Bass|Torres|Bering
+¿Qué canal une el Mediterráneo con el mar Rojo?|Suez|Panamá|Corinto|Kiel
+¿Qué canal une el Atlántico con el Pacífico?|Panamá|Suez|Corinto|Erie
+¿Qué cordillera separa España de Francia?|Pirineos|Alpes|Cordillera Cantábrica|Sistema Ibérico
+¿Qué cordillera separa tradicionalmente Europa de Asia?|Urales|Cáucaso|Cárpatos|Himalaya
+¿Qué cordillera recorre Italia de norte a sur?|Apeninos|Alpes|Dolomitas|Cárpatos
+¿Qué cordillera recorre el oeste de Sudamérica?|Andes|Montañas Rocosas|Apalaches|Sierra Madre
+¿Qué cordillera cruza Marruecos?|Atlas|Rif|Drakensberg|Tibesti
+¿Qué cordillera atraviesa Rumanía?|Cárpatos|Balcanes|Alpes Dináricos|Urales
+¿En qué cordillera está el Everest?|Himalaya|Karakórum|Hindú Kush|Andes
+¿Entre qué dos países está el Everest?|Nepal y China|Nepal e India|India y China|Pakistán y China
+¿Entre qué dos países está el Cervino?|Suiza e Italia|Francia e Italia|Austria e Italia|Suiza y Austria
+¿En qué sistema montañoso está el Mulhacén?|Sierra Nevada|Sistema Central|Sierra Morena|Sistema Ibérico
+¿En qué país está el volcán Etna?|Italia|Grecia|Islandia|España
+¿En qué país está el volcán Vesubio?|Italia|Grecia|Turquía|Portugal
+¿En qué país está el volcán Cotopaxi?|Ecuador|Perú|Colombia|Bolivia
+¿En qué país está el volcán Popocatépetl?|México|Guatemala|Nicaragua|Colombia
+¿En qué país está el volcán Krakatoa?|Indonesia|Filipinas|Japón|Papúa Nueva Guinea
+¿En qué país está el Kilimanjaro?|Tanzania|Kenia|Uganda|Etiopía
+¿Cuál es el lago más grande del mundo por superficie?|Mar Caspio|Lago Superior|Lago Victoria|Lago Baikal
+¿Cuál es el lago más profundo del mundo?|Baikal|Tanganica|Titicaca|Victoria
+¿En qué país está el lago Baikal?|Rusia|Mongolia|Kazajistán|China
+¿Cuál es el lago más grande de África?|Victoria|Tanganica|Chad|Malaui
+¿Entre qué dos países está el lago Titicaca?|Perú y Bolivia|Chile y Argentina|Ecuador y Perú|Bolivia y Paraguay
+¿Cuál es el lago natural más grande de España?|Lago de Sanabria|Lago de Banyoles|Lagos de Covadonga|Laguna Negra
+¿Cuál es el lago más grande de Italia?|Garda|Como|Mayor|Trasimeno
+¿En qué país está el lago Ness?|Reino Unido|Irlanda|Noruega|Islandia
+¿En qué lago está Ginebra?|Lago Lemán|Lago de Constanza|Lago de Lucerna|Lago Mayor
+¿Cuál de los Grandes Lagos está por completo dentro de Estados Unidos?|Míchigan|Superior|Erie|Ontario
+¿Entre qué países está el mar Muerto, además de Palestina?|Israel y Jordania|Egipto y Sudán|Líbano y Siria|Irak e Irán
+¿Qué mar separa Italia de Croacia?|Adriático|Egeo|Tirreno|Jónico
+¿Qué mar separa Grecia de Turquía?|Egeo|Adriático|Negro|Jónico
+¿Qué mar baña Suecia y Finlandia por el sur?|Báltico|Del Norte|De Barents|Negro
+¿Qué mar baña el norte de España?|Cantábrico|Mediterráneo|De Alborán|Del Norte
+¿Qué mar separa Egipto de Arabia Saudí?|Rojo|Arábigo|Muerto|Negro
+¿Qué mar separa Japón de Corea?|Mar de Japón|Mar Amarillo|Mar de Ojotsk|Mar de Filipinas
+¿En qué océano está Madagascar?|Índico|Pacífico|Atlántico|Ártico
+¿En qué océano está Cabo Verde?|Atlántico|Índico|Pacífico|Ártico
+¿En qué océano están las Maldivas?|Índico|Pacífico|Atlántico|Ártico
+¿En qué océano está Hawái?|Pacífico|Atlántico|Índico|Ártico
+¿Cuál es el punto más profundo de los océanos?|Fosa de las Marianas|Fosa de Java|Fosa de Puerto Rico|Fosa de Tonga
+¿Con cuántos países tiene frontera terrestre Portugal?|1|2|3|0
+¿Con cuántos países tiene frontera terrestre la España peninsular, sin contar Gibraltar?|3|2|4|1
+¿Cuál es el único país que limita con Dinamarca por tierra en Europa?|Alemania|Suecia|Países Bajos|Polonia
+¿Qué pequeño país está en los Pirineos entre España y Francia?|Andorra|Mónaco|Liechtenstein|San Marino
+¿Qué pequeño país está entre Suiza y Austria?|Liechtenstein|Andorra|Luxemburgo|San Marino
+¿Qué país está completamente rodeado por Sudáfrica?|Lesoto|Botsuana|Namibia|Zimbabue
+¿Qué microestado está rodeado por Italia, además del Vaticano?|San Marino|Mónaco|Andorra|Malta
+¿Cuáles son los dos únicos países de Sudamérica sin mar?|Bolivia y Paraguay|Uruguay y Paraguay|Bolivia y Perú|Ecuador y Paraguay
+¿Con qué dos países de Sudamérica no limita Brasil?|Chile y Ecuador|Perú y Chile|Uruguay y Ecuador|Bolivia y Chile
+¿Qué país limita al norte con Estados Unidos?|Canadá|México|Rusia|Groenlandia
+¿Qué dos países ocupan la península ibérica junto con Andorra y Gibraltar?|España y Portugal|España y Francia|Francia y Portugal|España y Marruecos
+¿Qué península ocupan Noruega y Suecia?|Escandinava|Balcánica|Itálica|De Jutlandia
+¿Qué península mexicana incluye Cancún?|Yucatán|Baja California|Florida|Nicoya
+¿En qué península está Seúl?|Corea|Indochina|Kamchatka|Malaca
+¿Qué país tiene forma de bota?|Italia|Grecia|Croacia|Portugal
+¿Qué país es el más largo y estrecho de Sudamérica?|Chile|Perú|Argentina|Ecuador
+¿Qué línea imaginaria divide la Tierra en hemisferio norte y sur?|Ecuador|Meridiano de Greenwich|Trópico de Cáncer|Círculo polar ártico
+¿Qué línea marca la longitud cero?|Meridiano de Greenwich|Ecuador|Trópico de Capricornio|Línea de cambio de fecha
+¿Cómo se llama el trópico del hemisferio norte?|Trópico de Cáncer|Trópico de Capricornio|Trópico de Aries|Trópico de Leo
+¿Cómo se llama el trópico del hemisferio sur?|Trópico de Capricornio|Trópico de Cáncer|Trópico de Escorpio|Trópico de Acuario
+¿Qué país sudamericano debe su nombre a la línea que divide el planeta?|Ecuador|Colombia|Bolivia|Paraguay
+¿Cuál es el estado más grande de Estados Unidos?|Alaska|Texas|California|Montana
+¿Cuál es el estado más pequeño de Estados Unidos?|Rhode Island|Delaware|Connecticut|Hawái
+¿Cuántos estados tiene Estados Unidos?|50|51|48|52
+¿En qué estado está Los Ángeles?|California|Nevada|Arizona|Florida
+¿En qué estado está Miami?|Florida|Georgia|Texas|Luisiana
+¿En qué estado está Las Vegas?|Nevada|California|Arizona|Utah
+¿En qué estado está Chicago?|Illinois|Míchigan|Ohio|Wisconsin
+¿En qué estado está Nueva Orleans?|Luisiana|Misisipi|Alabama|Texas
+¿En qué estado está Seattle?|Washington|Oregón|California|Idaho
+¿En qué estado está Houston?|Texas|Oklahoma|Nuevo México|Luisiana
+¿En qué estado está Boston?|Massachusetts|Connecticut|Maine|Vermont
+¿En qué estado está el Gran Cañón?|Arizona|Utah|Nevada|Colorado
+¿En qué estado está la mayor parte del parque de Yellowstone?|Wyoming|Montana|Idaho|Colorado
+¿Cuál es la capital de California?|Sacramento|Los Ángeles|San Francisco|San Diego
+¿Cuál es la capital de Texas?|Austin|Houston|Dallas|San Antonio
+¿Cuál es la capital de Florida?|Tallahassee|Miami|Orlando|Tampa
+¿Cuál es la capital de Hawái?|Honolulu|Hilo|Pearl City|Lahaina
+¿Qué famosa isla es el distrito central de Nueva York?|Manhattan|Staten Island|Long Island|Coney Island
+¿En qué bahía está la isla de Alcatraz?|San Francisco|Nueva York|Hudson|Chesapeake
+¿En qué ciudad está la Torre Eiffel?|París|Lyon|Burdeos|Niza
+¿En qué ciudad está el Coliseo?|Roma|Atenas|Nápoles|Verona
+¿En qué ciudad está la Acrópolis más famosa?|Atenas|Esparta|Corinto|Roma
+¿En qué ciudad está la Puerta de Brandeburgo?|Berlín|Múnich|Viena|Hamburgo
+¿En qué ciudad está Santa Sofía?|Estambul|Ankara|Atenas|Sofía
+¿En qué ciudad está la Sirenita?|Copenhague|Oslo|Estocolmo|Helsinki
+¿En qué ciudad está el Atomium?|Bruselas|Ámsterdam|Berlín|Luxemburgo
+¿En qué ciudad está el puente de Carlos?|Praga|Budapest|Viena|Cracovia
+¿En qué ciudad está la Fontana de Trevi?|Roma|Milán|Venecia|Florencia
+¿En qué ciudad está el Ponte Vecchio?|Florencia|Venecia|Roma|Verona
+¿En qué ciudad está la plaza de San Marcos?|Venecia|Roma|Milán|Turín
+¿En qué ciudad está la Plaza Roja?|Moscú|San Petersburgo|Kiev|Minsk
+¿En qué ciudad está el Cristo Redentor?|Río de Janeiro|São Paulo|Brasilia|Salvador de Bahía
+¿En qué ciudad está la Torre de Belém?|Lisboa|Oporto|Coímbra|Braga
+¿En qué ciudad está la Ópera con forma de velas?|Sídney|Melbourne|Auckland|Singapur
+¿En qué ciudad está el Burj Khalifa?|Dubái|Abu Dabi|Doha|Riad
+¿En qué ciudad están las Torres Petronas?|Kuala Lumpur|Singapur|Bangkok|Yakarta
+¿En qué ciudad está el Taj Mahal?|Agra|Nueva Delhi|Jaipur|Bombay
+¿En qué país está Machu Picchu?|Perú|Bolivia|Ecuador|México
+¿En qué país está Petra?|Jordania|Egipto|Israel|Siria
+¿En qué país está Angkor Wat?|Camboya|Tailandia|Vietnam|Laos
+¿En qué país está Chichén Itzá?|México|Guatemala|Honduras|Perú
+¿En qué país está Stonehenge?|Reino Unido|Irlanda|Francia|Dinamarca
+¿En qué país están las pirámides de Guiza?|Egipto|Sudán|Libia|Marruecos
+¿En qué país está la ciudad maya de Tikal?|Guatemala|México|Belice|Honduras
+¿En qué país está el castillo de Neuschwanstein?|Alemania|Austria|Suiza|República Checa
+¿En qué país está la Capadocia?|Turquía|Grecia|Irán|Armenia
+¿En qué país está la bahía de Ha Long?|Vietnam|Tailandia|Filipinas|China
+¿En qué país está la región de Transilvania?|Rumanía|Hungría|Bulgaria|Eslovaquia
+¿En qué país está la Toscana?|Italia|Francia|España|Suiza
+¿En qué país está la Provenza?|Francia|Italia|Suiza|Bélgica
+¿En qué país está Baviera?|Alemania|Austria|Suiza|Polonia
+¿En qué país está el Algarve?|Portugal|España|Marruecos|Italia
+¿En qué país está el Tirol, además de en Italia?|Austria|Suiza|Alemania|Eslovenia
+¿En qué país está Laponia, además de en Noruega, Suecia y Rusia?|Finlandia|Islandia|Dinamarca|Estonia
+¿En qué país está el salar de Uyuni?|Bolivia|Chile|Perú|Argentina
+¿En qué país está el glaciar Perito Moreno?|Argentina|Chile|Perú|Bolivia
+¿En qué país está el Serengueti?|Tanzania|Kenia|Sudáfrica|Botsuana
+¿En qué país está la Gran Barrera de Coral?|Australia|Filipinas|Indonesia|Nueva Zelanda
+¿En qué país está el monte Uluru?|Australia|Nueva Zelanda|Sudáfrica|Namibia
+¿En qué país está el monte Rushmore?|Estados Unidos|Canadá|México|Australia
+¿Cómo se llamaba antes Estambul, justo antes de su nombre actual?|Constantinopla|Alejandría|Antioquía|Troya
+¿Cómo se llamaba Sri Lanka hasta 1972?|Ceilán|Siam|Birmania|Formosa
+¿Cómo se llamaba antes Tailandia?|Siam|Ceilán|Birmania|Persia
+¿Cómo se llamaba antes Irán?|Persia|Mesopotamia|Babilonia|Siam
+¿Qué país se conoce también como Birmania?|Myanmar|Bangladés|Laos|Camboya
+¿Qué nombre tiene desde 2018 el país africano antes llamado Suazilandia?|Esuatini|Lesoto|Botsuana|Burundi
+¿Qué país se llamaba antes Zaire?|República Democrática del Congo|Zambia|Angola|Zimbabue
+¿Qué país se llamaba antes Alto Volta?|Burkina Faso|Ghana|Mali|Benín
+¿Qué ciudad se llamó Leningrado?|San Petersburgo|Moscú|Volgogrado|Kiev
+¿Qué ciudad se llamó Saigón?|Ciudad Ho Chi Minh|Hanói|Bangkok|Nom Pen
+¿Qué ciudad rusa se llamó Stalingrado?|Volgogrado|San Petersburgo|Kazán|Sochi
+¿En qué país se habla sobre todo portugués en América?|Brasil|Uruguay|Surinam|Guyana
+¿Qué país europeo tiene cuatro lenguas nacionales, entre ellas el romanche?|Suiza|Bélgica|Luxemburgo|Austria
+¿Cuál es el país más poblado de África?|Nigeria|Egipto|Etiopía|Sudáfrica
+¿Cuál es el país más poblado de Sudamérica?|Brasil|Colombia|Argentina|Perú
+¿Cuál es el país más poblado de la Unión Europea?|Alemania|Francia|Italia|España
+¿Cuál es el país más extenso de África?|Argelia|Sudán|República Democrática del Congo|Libia
+¿Cuál es el país más extenso de Sudamérica?|Brasil|Argentina|Perú|Colombia
+¿Cuál es el país más extenso de la Unión Europea?|Francia|España|Alemania|Suecia
+¿Cuál es el país hispanohablante más poblado?|México|España|Colombia|Argentina
+¿Cuál es el país hispanohablante más extenso?|Argentina|México|Perú|España
+¿Cuál es la ciudad más poblada de Turquía?|Estambul|Ankara|Esmirna|Antalya
+¿Cuál es la ciudad más poblada de Brasil?|São Paulo|Río de Janeiro|Brasilia|Salvador de Bahía
+¿Cuál es la ciudad más poblada de Suiza?|Zúrich|Ginebra|Berna|Basilea
+¿Cuál es la ciudad más poblada de Canadá?|Toronto|Montreal|Vancouver|Ottawa
+¿Cuál es la ciudad más poblada de Marruecos?|Casablanca|Rabat|Marrakech|Fez
+¿Cuál es la ciudad más poblada de Estados Unidos?|Nueva York|Los Ángeles|Chicago|Houston
+¿Qué capital está más al norte de todas las de países soberanos?|Reikiavik|Helsinki|Oslo|Moscú
+¿Qué capital sudamericana está más al sur?|Montevideo|Buenos Aires|Santiago|Asunción
+¿Qué país tiene territorio en Europa y en Asia y su ciudad más grande está en ambos?|Turquía|Rusia|Georgia|Egipto
+¿Qué país tiene más husos horarios contando sus territorios de ultramar?|Francia|Rusia|Estados Unidos|China
+¿Cuántos husos horarios oficiales usa China?|1|3|5|4
+¿De qué color es el fondo de la bandera de Suiza?|Rojo|Blanco|Azul|Amarillo
+¿Qué árbol aparece en la bandera de Líbano?|Cedro|Olivo|Palmera|Ciprés
+¿Qué hoja aparece en la bandera de Canadá?|Arce|Roble|Olmo|Laurel
+¿Qué país tiene la única bandera nacional que no es un cuadrilátero?|Nepal|Bután|Suiza|Catar
+¿Cuántas estrellas tiene la bandera de la Unión Europea?|12|15|27|10
+¿Cuántas estrellas tiene la bandera de China?|5|1|6|4
+¿Cuántas franjas tiene la bandera de Estados Unidos?|13|12|15|50
+¿Qué país tiene un sol rojo sobre fondo blanco en su bandera?|Japón|Corea del Sur|Bangladés|Palaos
+¿Qué país tiene un sol rojo sobre fondo verde en su bandera?|Bangladés|Japón|Pakistán|Níger
+¿Qué animal aparece en la bandera de Albania?|Águila de dos cabezas|León|Dragón|Caballo
+¿Qué animal aparece en la bandera de Gales?|Dragón|León|Águila|Unicornio
+¿Qué animal aparece en la bandera de Sri Lanka?|León|Elefante|Tigre|Pavo real
+¿De qué tres colores es la bandera de Italia?|Verde, blanco y rojo|Rojo, blanco y azul|Verde, blanco y naranja|Rojo, amarillo y verde

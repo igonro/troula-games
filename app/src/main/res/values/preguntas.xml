@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preguntas_name">Preguntas</string>
+    <string name="preguntas_tagline">4000 preguntas de ocho categorías. Cuanto antes aciertes, más puntos.</string>
+    <string-array name="preguntas_steps">
+        <item>Elegid las categorías y cuántas preguntas queréis. Hay 500 de cada una.</item>
+        <item># Con un móvil por persona</item>
+        <item>La misma pregunta sale a la vez en todos los móviles. Tenéis unos segundos para leerla y después aparecen cuatro respuestas.</item>
+        <item>Solo se puede responder una vez. Acertar da entre 500 y 1000 puntos: cuanto antes respondas, más. Fallar no da nada.</item>
+        <item>Cada móvil mide lo que tardas desde que ves las respuestas, así que da igual tener peor wifi.</item>
+        <item>Gana quien tenga más puntos al final.</item>
+        <item># Con un solo móvil</item>
+        <item>Se responde por turnos. Otra persona lee la pregunta en voz alta y no hay respuestas para elegir.</item>
+        <item>Cuando respondas, o al acabarse el tiempo, enseñad la solución y marcad si has acertado. Cada acierto es un punto.</item>
+    </string-array>
+    <string name="gatillo_name">Gatillo rápido</string>
+    <string name="gatillo_tagline">La misma pregunta para todos. Solo puntúa quien acierte primero.</string>
+    <string-array name="gatillo_steps">
+        <item>La misma pregunta sale a la vez en todos los móviles. Tenéis unos segundos para leerla y después aparecen cuatro respuestas.</item>
+        <item>Tocad la correcta lo antes posible. Solo se puede responder una vez, así que, si fallas, te quedas fuera hasta la siguiente.</item>
+        <item>Se lleva el punto la primera persona que acierte. Si fallan todas, no se lo lleva nadie.</item>
+        <item>Cada móvil mide lo que tardas desde que ves las respuestas, así que da igual tener peor wifi.</item>
+        <item>Gana quien tenga más puntos al final.</item>
+    </string-array>
+
+    <string name="quiz_geography">Geografía</string>
+    <string name="quiz_history">Historia</string>
+    <string name="quiz_society">Política y sociedad</string>
+    <string name="quiz_science">Ciencia y naturaleza</string>
+    <string name="quiz_technology">Matemáticas y tecnología</string>
+    <string name="quiz_arts">Arte y letras</string>
+    <string name="quiz_shows">Cine, tele y música</string>
+    <string name="quiz_sports">Deportes y juegos</string>
+
+    <string name="quiz_categories">Categorías</string>
+    <string name="quiz_all">Todas</string>
+    <string name="quiz_count">Preguntas</string>
+    <string name="quiz_count_each">Preguntas por persona</string>
+    <string name="quiz_seconds">Tiempo para responder</string>
+    <string name="quiz_seconds_short">%1$d s</string>
+    <string name="quiz_number">Pregunta %1$d de %2$d</string>
+    <string name="quiz_read">Lee la pregunta. Ahora salen las respuestas…</string>
+    <string name="quiz_time_up">¡Tiempo!</string>
+    <string name="quiz_answered">Respuesta enviada. Falta: %1$s</string>
+    <string name="quiz_points">¡Has acertado! +%1$d</string>
+    <string name="quiz_wrong">Has fallado</string>
+    <string name="quiz_no_answer">No has respondido</string>
+    <string name="quiz_race_point">¡Punto para %1$s!</string>
+    <string name="quiz_race_time">Ha tardado %1$s segundos.</string>
+    <string name="quiz_race_nobody">No ha acertado nadie</string>
+    <string name="quiz_your_turn">Responde %1$s</string>
+    <string name="quiz_aloud">Que la lea otra persona. Responde en voz alta antes de ver la solución.</string>
+    <string name="quiz_show_answer">Ver la solución</string>
+    <string name="quiz_solution">Solución</string>
+    <string name="quiz_right">Ha acertado</string>
+    <string name="quiz_missed">Ha fallado</string>
+    <string name="quiz_you_answer">¡Te toca! Responde en voz alta. Los demás ven la solución y dirán si has acertado.</string>
+    <string name="quiz_mate_answers">Responde alguien de tu equipo. No le ayudes.</string>
+    <string name="quiz_judge">Que no vea tu pantalla. ¿Ha acertado?</string>
+</resources>

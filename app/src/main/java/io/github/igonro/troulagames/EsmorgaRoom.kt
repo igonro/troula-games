@@ -13,7 +13,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Modo Esmorga con un móvil por persona. Los minijuegos son las partidas de varios móviles de cada juego. */
-class EsmorgaRoom(private var game: Esmorga, private val games: List<Game>, private val createMini: (Esmorga) -> RoomGame) : RoomGame {
+class EsmorgaRoom(
+    private var game: Esmorga,
+    private val games: List<Game>,
+    private val createQuiz: (Esmorga) -> RoomGame,
+    private val createMini: (Esmorga) -> RoomGame,
+) : RoomGame {
     private var mini: RoomGame? = null
 
     override val tickMs = MINI_TICK_MS
@@ -38,13 +43,18 @@ class EsmorgaRoom(private var game: Esmorga, private val games: List<Game>, priv
         mini = when (game.phase) {
             Phase.MINI -> createMini(game)
             Phase.DUEL -> DuelRoom(game.names, listOf(game.active, game.rivalPlayer))
+            Phase.QUIZ -> createQuiz(game)
             else -> null
         }
     }
 
     private fun finishMini() {
         val coins = mini?.coins ?: return
-        game = if (game.phase == Phase.DUEL) game.finishDuel(rivalWins = coins[game.rivalPlayer] > 0) else game.finishGame(coins)
+        game = when (game.phase) {
+            Phase.DUEL -> game.finishDuel(rivalWins = coins[game.rivalPlayer] > 0)
+            Phase.QUIZ -> game.finishQuiz(hit = coins[game.active] > 0)
+            else -> game.finishGame(coins)
+        }
         mini = null
     }
 
@@ -69,7 +79,11 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
         // Cada minijuego empieza de cero aunque sea el mismo que el anterior.
         key(game.played) {
             val inner = play.copy(view = mini, onBoard = true)
-            if (game.phase == Phase.DUEL) DuelScreen(inner) else RoomGameScreen(game.game!!, inner)
+            when (game.phase) {
+                Phase.DUEL -> DuelScreen(inner)
+                Phase.QUIZ -> StarQuizScreen(inner)
+                else -> RoomGameScreen(game.game!!, inner)
+            }
         }
         return
     }

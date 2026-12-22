@@ -1,0 +1,500 @@
+¿Quién pintó Las meninas?|Diego Velázquez|Francisco de Goya|Joan Miró|Joaquín Sorolla
+¿Quién pintó el Guernica?|Pablo Picasso|Joan Miró|Diego Velázquez|Salvador Dalí
+¿Quién pintó La persistencia de la memoria, la de los relojes blandos?|Salvador Dalí|Joan Miró|Joaquín Sorolla|Pablo Picasso
+¿Quién pintó El 3 de mayo en Madrid o Los fusilamientos?|Francisco de Goya|El Greco|Pablo Picasso|Joaquín Sorolla
+¿Quién pintó El entierro del conde de Orgaz?|El Greco|Pablo Picasso|Joaquín Sorolla|Francisco de Goya
+¿Quién pintó El carnaval del arlequín?|Joan Miró|Joaquín Sorolla|El Greco|Salvador Dalí
+¿Quién pintó Niños en la playa y muchas otras escenas del mar valenciano?|Joaquín Sorolla|Joan Miró|Diego Velázquez|Salvador Dalí
+¿Quién pintó La Gioconda?|Leonardo da Vinci|Miguel Ángel|Artemisia Gentileschi|Tiziano
+¿Quién pintó la bóveda de la Capilla Sixtina?|Miguel Ángel|Caravaggio|Leonardo da Vinci|Giuseppe Arcimboldo
+¿Quién pintó El nacimiento de Venus?|Sandro Botticelli|Giuseppe Arcimboldo|Miguel Ángel|Rafael
+¿Quién pintó La escuela de Atenas?|Rafael|Artemisia Gentileschi|Giuseppe Arcimboldo|Caravaggio
+¿Quién pintó el retrato ecuestre de Carlos V en Mühlberg?|Tiziano|Rafael|Caravaggio|Giuseppe Arcimboldo
+¿Quién pintó La vocación de san Mateo?|Caravaggio|Miguel Ángel|Tiziano|Giuseppe Arcimboldo
+¿Quién pintó rostros hechos con frutas y verduras?|Giuseppe Arcimboldo|Caravaggio|Sandro Botticelli|Artemisia Gentileschi
+¿Quién pintó Judit decapitando a Holofernes, siendo una de las pocas pintoras del siglo XVII?|Artemisia Gentileschi|Giuseppe Arcimboldo|Caravaggio|Rafael
+¿Quién pintó La noche estrellada?|Vincent van Gogh|Eugène Delacroix|Frida Kahlo|Caspar David Friedrich
+¿Quién pintó El grito?|Edvard Munch|Alberto Durero|Rembrandt|Johannes Vermeer
+¿Quién pintó El beso, con mucho dorado?|Gustav Klimt|Piet Mondrian|René Magritte|Caspar David Friedrich
+¿Quién pintó La joven de la perla?|Johannes Vermeer|El Bosco|Edgar Degas|Edvard Munch
+¿Quién pintó La ronda de noche?|Rembrandt|Johannes Vermeer|Vincent van Gogh|Paul Gauguin
+¿Quién pintó El jardín de las delicias?|El Bosco|Paul Gauguin|Andy Warhol|Vincent van Gogh
+¿Quién pintó Las tres gracias que están en el Prado?|Pedro Pablo Rubens|El Bosco|Henri de Toulouse-Lautrec|Andy Warhol
+¿Quién pintó La libertad guiando al pueblo?|Eugène Delacroix|Henri de Toulouse-Lautrec|Edvard Munch|Vincent van Gogh
+¿Quién pintó muchas bailarinas de ballet?|Edgar Degas|El Bosco|Jackson Pollock|Henri de Toulouse-Lautrec
+¿Quién pintó las latas de sopa Campbell?|Andy Warhol|Caspar David Friedrich|Rembrandt|Paul Gauguin
+¿Quién pintó un hombre con bombín y una manzana en la cara?|René Magritte|Edgar Degas|Alberto Durero|Edvard Munch
+¿Quién pintó Nighthawks, la cafetería de noche?|Edward Hopper|Johannes Vermeer|Eugène Delacroix|Gustav Klimt
+¿Quién pintó Las dos Fridas?|Frida Kahlo|Edvard Munch|Andy Warhol|Edward Hopper
+¿Quién pintó composiciones de líneas negras y cuadros de colores primarios?|Piet Mondrian|Gustav Klimt|Johannes Vermeer|Caspar David Friedrich
+¿Quién pintó los carteles del Moulin Rouge más famosos?|Henri de Toulouse-Lautrec|Pedro Pablo Rubens|Edvard Munch|Edward Hopper
+¿Quién pintó mujeres de Tahití?|Paul Gauguin|Johannes Vermeer|Edward Hopper|Jackson Pollock
+¿Quién pintó una liebre famosa y un autorretrato con abrigo de pieles?|Alberto Durero|Edward Hopper|Johannes Vermeer|Paul Gauguin
+¿Quién pintó El caminante sobre el mar de nubes?|Caspar David Friedrich|Paul Gauguin|Edgar Degas|El Bosco
+¿Quién pintó cuadros salpicados de pintura en el suelo?|Jackson Pollock|Rembrandt|Eugène Delacroix|Edward Hopper
+¿Quién esculpió el David de Florencia, el más famoso?|Miguel Ángel|Maestro Mateo|Louise Bourgeois|Auguste Rodin
+¿Quién esculpió El pensador?|Auguste Rodin|Miguel Ángel|Maestro Mateo|Gian Lorenzo Bernini
+¿Quién esculpió El éxtasis de santa Teresa?|Gian Lorenzo Bernini|Louise Bourgeois|Maestro Mateo|Eduardo Chillida
+¿Quién esculpió El peine del viento, en San Sebastián?|Eduardo Chillida|Auguste Rodin|Miguel Ángel|Louise Bourgeois
+¿Quién esculpió el Pórtico de la Gloria?|Maestro Mateo|Louise Bourgeois|Miguel Ángel|Gian Lorenzo Bernini
+¿Quién esculpió arañas gigantes, como la del Guggenheim de Bilbao?|Louise Bourgeois|Gian Lorenzo Bernini|Eduardo Chillida|Maestro Mateo
+¿Qué arquitecto o arquitecta diseñó la Sagrada Familia?|Antoni Gaudí|I. M. Pei|Frank Lloyd Wright|Frank Gehry
+¿Qué arquitecto o arquitecta diseñó el museo Guggenheim de Bilbao?|Frank Gehry|I. M. Pei|Antoni Gaudí|Jørn Utzon
+¿Qué arquitecto o arquitecta diseñó la Ciudad de las Artes y las Ciencias de Valencia, en su mayor parte?|Santiago Calatrava|Jørn Utzon|Frank Lloyd Wright|I. M. Pei
+¿Qué arquitecto o arquitecta diseñó la pirámide de cristal del Louvre?|I. M. Pei|Antoni Gaudí|Oscar Niemeyer|Santiago Calatrava
+¿Qué arquitecto o arquitecta diseñó la Casa de la Cascada?|Frank Lloyd Wright|I. M. Pei|Oscar Niemeyer|Frank Gehry
+¿Qué arquitecto o arquitecta diseñó la Ópera de Sídney?|Jørn Utzon|Oscar Niemeyer|Lluís Domènech i Montaner|Santiago Calatrava
+¿Qué arquitecto o arquitecta diseñó los edificios principales de Brasilia?|Oscar Niemeyer|Jørn Utzon|Frank Lloyd Wright|Antoni Gaudí
+¿Qué arquitecto o arquitecta diseñó el Palau de la Música Catalana?|Lluís Domènech i Montaner|Santiago Calatrava|Antoni Gaudí|Frank Gehry
+¿En qué ciudad está el museo del Louvre?|París|Madrid|Bilbao|Ámsterdam
+¿En qué ciudad está el museo del Prado?|Madrid|Nueva York|Florencia|Bilbao
+¿En qué ciudad está el museo del Hermitage?|San Petersburgo|Londres|Nueva York|Figueres
+¿En qué ciudad está el museo de los Uffizi?|Florencia|San Petersburgo|Londres|Nueva York
+¿En qué ciudad está el museo Británico?|Londres|Florencia|París|Madrid
+¿En qué ciudad está el museo del MoMA?|Nueva York|París|Atenas|Ámsterdam
+¿En qué ciudad está el museo Rijksmuseum?|Ámsterdam|Florencia|Figueres|París
+¿En qué ciudad está el museo Guggenheim español?|Bilbao|Florencia|Madrid|Ámsterdam
+¿En qué ciudad está el museo Teatro-Museo Dalí?|Figueres|Nueva York|Málaga|París
+¿En qué ciudad está el museo de la Acrópolis?|Atenas|Figueres|San Petersburgo|Málaga
+¿En qué ciudad está el museo Picasso de la ciudad natal del pintor?|Málaga|Figueres|Atenas|San Petersburgo
+¿Quién escribió Don Quijote de la Mancha?|Miguel de Cervantes|Lope de Vega|Santa Teresa de Jesús|Jorge Manrique
+¿Quién escribió La vida es sueño?|Pedro Calderón de la Barca|Lope de Vega|Fernando de Rojas|Miguel de Cervantes
+¿Quién escribió Fuenteovejuna?|Lope de Vega|Tirso de Molina|Pedro Calderón de la Barca|Fernando de Rojas
+¿Quién escribió La Celestina?|Fernando de Rojas|Miguel de Cervantes|Francisco de Quevedo|Jorge Manrique
+¿Quién escribió El Buscón?|Francisco de Quevedo|Santa Teresa de Jesús|Jorge Manrique|Fernando de Rojas
+¿Quién escribió El burlador de Sevilla, según la atribución tradicional?|Tirso de Molina|Francisco de Quevedo|Lope de Vega|Santa Teresa de Jesús
+¿Quién escribió Vivo sin vivir en mí?|Santa Teresa de Jesús|Fernando de Rojas|Francisco de Quevedo|Miguel de Cervantes
+¿Quién escribió Coplas a la muerte de su padre?|Jorge Manrique|Pedro Calderón de la Barca|Tirso de Molina|Santa Teresa de Jesús
+¿Quién escribió La Regenta?|Leopoldo Alas «Clarín»|José Zorrilla|Gustavo Adolfo Bécquer|Emilia Pardo Bazán
+¿Quién escribió Fortunata y Jacinta?|Benito Pérez Galdós|José de Espronceda|Emilia Pardo Bazán|Gustavo Adolfo Bécquer
+¿Quién escribió Los pazos de Ulloa?|Emilia Pardo Bazán|Leopoldo Alas «Clarín»|Gustavo Adolfo Bécquer|José Zorrilla
+¿Quién escribió Don Juan Tenorio?|José Zorrilla|José de Espronceda|Leopoldo Alas «Clarín»|Gustavo Adolfo Bécquer
+¿Quién escribió Rimas y leyendas?|Gustavo Adolfo Bécquer|Rosalía de Castro|Emilia Pardo Bazán|Leopoldo Alas «Clarín»
+¿Quién escribió Cantares gallegos?|Rosalía de Castro|José de Espronceda|Leopoldo Alas «Clarín»|José Zorrilla
+¿Quién escribió La canción del pirata?|José de Espronceda|Emilia Pardo Bazán|Rosalía de Castro|José Zorrilla
+¿Quién escribió La casa de Bernarda Alba?|Federico García Lorca|Pío Baroja|Ramón María del Valle-Inclán|Antonio Machado
+¿Quién escribió Niebla?|Miguel de Unamuno|Antonio Machado|Miguel Delibes|Fernando Aramburu
+¿Quién escribió El árbol de la ciencia?|Pío Baroja|Miguel de Unamuno|Eduardo Blanco Amor|Camilo José Cela
+¿Quién escribió Luces de bohemia?|Ramón María del Valle-Inclán|Carlos Ruiz Zafón|Antonio Machado|Castelao
+¿Quién escribió Campos de Castilla?|Antonio Machado|Manuel Rivas|Fernando Aramburu|Miguel de Unamuno
+¿Quién escribió Platero y yo?|Juan Ramón Jiménez|Elvira Lindo|Miguel Delibes|Miguel de Unamuno
+¿Quién escribió Nanas de la cebolla?|Miguel Hernández|Castelao|Pío Baroja|Camilo José Cela
+¿Quién escribió La colmena?|Camilo José Cela|Miguel de Unamuno|Arturo Pérez-Reverte|Ramón María del Valle-Inclán
+¿Quién escribió Nada?|Carmen Laforet|Elvira Lindo|Arturo Pérez-Reverte|Juan Ramón Jiménez
+¿Quién escribió Los santos inocentes?|Miguel Delibes|Ramón María del Valle-Inclán|Fernando Aramburu|Federico García Lorca
+¿Quién escribió La sombra del viento?|Carlos Ruiz Zafón|Juan Ramón Jiménez|Eduardo Blanco Amor|Manuel Rivas
+¿Quién escribió Las aventuras del capitán Alatriste?|Arturo Pérez-Reverte|Ramón María del Valle-Inclán|Carlos Ruiz Zafón|Castelao
+¿Quién escribió Patria?|Fernando Aramburu|Carlos Ruiz Zafón|Antonio Machado|Miguel Delibes
+¿Quién escribió Manolito Gafotas?|Elvira Lindo|Antonio Machado|Federico García Lorca|Castelao
+¿Quién escribió Sempre en Galiza?|Castelao|Federico García Lorca|Miguel de Unamuno|Miguel Hernández
+¿Quién escribió A esmorga?|Eduardo Blanco Amor|Miguel de Unamuno|Ramón María del Valle-Inclán|Federico García Lorca
+Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Blanco Amor|Miguel Hernández
+¿Quién escribió Cien años de soledad?|Gabriel García Márquez|José Hernández|Juan Rulfo|Mario Vargas Llosa
+¿Quién escribió La ciudad y los perros?|Mario Vargas Llosa|Laura Esquivel|Julio Cortázar|Juan Rulfo
+¿Quién escribió Rayuela?|Julio Cortázar|José Hernández|Isabel Allende|Pablo Neruda
+¿Quién escribió El Aleph?|Jorge Luis Borges|Pablo Neruda|Isabel Allende|Julio Cortázar
+¿Quién escribió Pedro Páramo?|Juan Rulfo|Laura Esquivel|Jorge Luis Borges|Pablo Neruda
+¿Quién escribió La casa de los espíritus?|Isabel Allende|Mario Vargas Llosa|Gabriel García Márquez|Jorge Luis Borges
+¿Quién escribió Veinte poemas de amor y una canción desesperada?|Pablo Neruda|Isabel Allende|Juan Rulfo|Gabriel García Márquez
+¿Quién escribió Como agua para chocolate?|Laura Esquivel|Julio Cortázar|Isabel Allende|Pablo Neruda
+¿Quién escribió Martín Fierro?|José Hernández|Jorge Luis Borges|Mario Vargas Llosa|Juan Rulfo
+¿Quién escribió Romeo y Julieta?|William Shakespeare|J. M. Barrie|Mary Shelley|J. K. Rowling
+¿Quién escribió Orgullo y prejuicio?|Jane Austen|James Joyce|Robert Louis Stevenson|Oscar Wilde
+¿Quién escribió Cumbres borrascosas?|Emily Brontë|Jonathan Swift|Mary Shelley|William Shakespeare
+¿Quién escribió Oliver Twist?|Charles Dickens|George Orwell|J. R. R. Tolkien|William Golding
+¿Quién escribió Frankenstein?|Mary Shelley|William Shakespeare|J. K. Rowling|Jane Austen
+¿Quién escribió Drácula?|Bram Stoker|Mary Shelley|Oscar Wilde|Jane Austen
+¿Quién escribió El retrato de Dorian Gray?|Oscar Wilde|Lewis Carroll|Agatha Christie|Jane Austen
+¿Quién escribió La isla del tesoro?|Robert Louis Stevenson|Rudyard Kipling|J. K. Rowling|Emily Brontë
+¿Quién escribió Alicia en el país de las maravillas?|Lewis Carroll|J. R. R. Tolkien|Arthur Conan Doyle|Rudyard Kipling
+¿Quién escribió Robinson Crusoe?|Daniel Defoe|Agatha Christie|J. K. Rowling|J. M. Barrie
+¿Quién escribió Los viajes de Gulliver?|Jonathan Swift|Arthur Conan Doyle|Emily Brontë|Jane Austen
+¿Quién escribió 1984?|George Orwell|J. K. Rowling|Roald Dahl|Robert Louis Stevenson
+¿Quién escribió El señor de los anillos?|J. R. R. Tolkien|Daniel Defoe|Emily Brontë|James Joyce
+¿Quién escribió Diez negritos?|Agatha Christie|William Shakespeare|Jane Austen|William Golding
+¿Quién escribió Ulises?|James Joyce|Bram Stoker|Jonathan Swift|Oscar Wilde
+¿Quién escribió El señor de las moscas?|William Golding|Agatha Christie|James Joyce|Lewis Carroll
+¿Quién escribió Matilda?|Roald Dahl|George Orwell|J. M. Barrie|William Shakespeare
+¿Quién escribió El libro de la selva?|Rudyard Kipling|Lewis Carroll|William Shakespeare|Charles Dickens
+¿Quién escribió Peter Pan?|J. M. Barrie|Oscar Wilde|Arthur Conan Doyle|James Joyce
+¿Quién escribió Harry Potter?|J. K. Rowling|Lewis Carroll|James Joyce|Charles Dickens
+¿Quién escribió Estudio en escarlata?|Arthur Conan Doyle|J. M. Barrie|Jonathan Swift|Lewis Carroll
+¿Quién escribió Moby Dick?|Herman Melville|F. Scott Fitzgerald|Ernest Hemingway|Stephen King
+¿Quién escribió Las aventuras de Tom Sawyer?|Mark Twain|Herman Melville|Stephen King|F. Scott Fitzgerald
+¿Quién escribió El cuervo?|Edgar Allan Poe|Stephenie Meyer|George R. R. Martin|Ernest Hemingway
+¿Quién escribió El gran Gatsby?|F. Scott Fitzgerald|Ernest Hemingway|Ray Bradbury|Suzanne Collins
+¿Quién escribió El viejo y el mar?|Ernest Hemingway|George R. R. Martin|Harper Lee|Stephenie Meyer
+¿Quién escribió El guardián entre el centeno?|J. D. Salinger|Mark Twain|Ray Bradbury|Ernest Hemingway
+¿Quién escribió Matar a un ruiseñor?|Harper Lee|Suzanne Collins|Stephen King|Stephenie Meyer
+¿Quién escribió Mujercitas?|Louisa May Alcott|Mark Twain|Suzanne Collins|Dan Brown
+¿Quién escribió It?|Stephen King|J. D. Salinger|Louisa May Alcott|Stephenie Meyer
+¿Quién escribió Fahrenheit 451?|Ray Bradbury|Edgar Allan Poe|Herman Melville|Stephenie Meyer
+¿Quién escribió Juego de tronos?|George R. R. Martin|Harper Lee|Suzanne Collins|Edgar Allan Poe
+¿Quién escribió El código Da Vinci?|Dan Brown|Ray Bradbury|Louisa May Alcott|Mark Twain
+¿Quién escribió Los juegos del hambre?|Suzanne Collins|Stephen King|F. Scott Fitzgerald|Dan Brown
+¿Quién escribió Crepúsculo?|Stephenie Meyer|Mark Twain|Dan Brown|Louisa May Alcott
+¿Quién escribió Los miserables?|Victor Hugo|Marcel Proust|Albert Camus|Charles Baudelaire
+¿Quién escribió Madame Bovary?|Gustave Flaubert|Julio Verne|Marcel Proust|Antoine de Saint-Exupéry
+¿Quién escribió La vuelta al mundo en ochenta días?|Julio Verne|Antoine de Saint-Exupéry|Gustave Flaubert|Victor Hugo
+¿Quién escribió Los tres mosqueteros?|Alejandro Dumas|Victor Hugo|Marcel Proust|Julio Verne
+¿Quién escribió En busca del tiempo perdido?|Marcel Proust|Albert Camus|Alejandro Dumas|Antoine de Saint-Exupéry
+¿Quién escribió El principito?|Antoine de Saint-Exupéry|Julio Verne|Gustave Flaubert|Alejandro Dumas
+¿Quién escribió El extranjero?|Albert Camus|Victor Hugo|Charles Baudelaire|Antoine de Saint-Exupéry
+¿Quién escribió Las flores del mal?|Charles Baudelaire|Alejandro Dumas|Julio Verne|Albert Camus
+¿Quién escribió Guerra y paz?|León Tolstói|Stieg Larsson|Carlo Collodi|Henrik Ibsen
+¿Quién escribió Crimen y castigo?|Fiódor Dostoyevski|Umberto Eco|Hans Christian Andersen|Dante
+¿Quién escribió Lolita?|Vladimir Nabokov|Astrid Lindgren|Dante|Michael Ende
+¿Quién escribió La metamorfosis?|Franz Kafka|Umberto Eco|Patrick Süskind|Astrid Lindgren
+¿Quién escribió Fausto?|Goethe|José Saramago|Hans Christian Andersen|Stieg Larsson
+¿Quién escribió El perfume?|Patrick Süskind|Franz Kafka|Carlo Collodi|Dante
+¿Quién escribió La historia interminable?|Michael Ende|Franz Kafka|Hans Christian Andersen|Carlo Collodi
+¿Quién escribió La divina comedia?|Dante|Stieg Larsson|Umberto Eco|Patrick Süskind
+¿Quién escribió El nombre de la rosa?|Umberto Eco|Dante|Fiódor Dostoyevski|Franz Kafka
+¿Quién escribió Casa de muñecas?|Henrik Ibsen|Astrid Lindgren|Dante|Franz Kafka
+¿Quién escribió Pippi Calzaslargas?|Astrid Lindgren|Michael Ende|Carlo Collodi|José Saramago
+¿Quién escribió Los hombres que no amaban a las mujeres?|Stieg Larsson|Michael Ende|Henrik Ibsen|Fiódor Dostoyevski
+¿Quién escribió Ensayo sobre la ceguera?|José Saramago|Hans Christian Andersen|Fiódor Dostoyevski|León Tolstói
+¿Quién escribió Pinocho?|Carlo Collodi|José Saramago|Hans Christian Andersen|Goethe
+¿Quién escribió La sirenita?|Hans Christian Andersen|José Saramago|Stieg Larsson|Henrik Ibsen
+¿Cómo se llama el equivalente romano de Zeus?|Júpiter|Minerva|Marte|Juno
+¿Cómo se llama el equivalente romano de Poseidón?|Neptuno|Júpiter|Juno|Cupido
+¿Cómo se llama el equivalente romano de Ares?|Marte|Cupido|Júpiter|Mercurio
+¿Cómo se llama el equivalente romano de Afrodita?|Venus|Júpiter|Mercurio|Juno
+¿Cómo se llama el equivalente romano de Atenea?|Minerva|Cupido|Neptuno|Juno
+¿Cómo se llama el equivalente romano de Hermes?|Mercurio|Neptuno|Cupido|Marte
+¿Cómo se llama el equivalente romano de Hera?|Juno|Marte|Venus|Júpiter
+¿Cómo se llama el equivalente romano de Eros?|Cupido|Minerva|Júpiter|Juno
+¿Qué dios o diosa de la mitología griega era el rey del Olimpo?|Zeus|Ares|Hermes|Apolo
+¿Qué dios o diosa de la mitología griega era el del mar?|Poseidón|Hermes|Hades|Artemisa
+¿Qué dios o diosa de la mitología griega era el del inframundo?|Hades|Apolo|Artemisa|Hermes
+¿Qué dios o diosa de la mitología griega era la de la sabiduría?|Atenea|Hermes|Zeus|Hades
+¿Qué dios o diosa de la mitología griega era la del amor?|Afrodita|Dioniso|Poseidón|Hermes
+¿Qué dios o diosa de la mitología griega era el del vino?|Dioniso|Deméter|Hermes|Poseidón
+¿Qué dios o diosa de la mitología griega era el mensajero?|Hermes|Afrodita|Hefesto|Artemisa
+¿Qué dios o diosa de la mitología griega era el de la guerra?|Ares|Deméter|Artemisa|Dioniso
+¿Qué dios o diosa de la mitología griega era la de la caza?|Artemisa|Poseidón|Hades|Dioniso
+¿Qué dios o diosa de la mitología griega era el herrero?|Hefesto|Artemisa|Poseidón|Atenea
+¿Qué dios o diosa de la mitología griega era la de la agricultura?|Deméter|Hades|Atenea|Zeus
+¿Qué dios o diosa de la mitología griega era el de la música y el sol?|Apolo|Hefesto|Dioniso|Ares
+¿En qué obra aparece Sancho Panza?|Don Quijote de la Mancha|Libro de buen amor|Luces de bohemia|Rayuela
+¿En qué obra aparece la Trotaconventos?|Libro de buen amor|La vida es sueño|Don Quijote de la Mancha|La Regenta
+¿En qué obra aparece Max Estrella?|Luces de bohemia|Don Juan Tenorio|Los santos inocentes|Don Quijote de la Mancha
+¿En qué obra aparece Ana Ozores?|La Regenta|Don Quijote de la Mancha|Rayuela|Libro de buen amor
+¿En qué obra aparece Doña Inés?|Don Juan Tenorio|Don Quijote de la Mancha|Los santos inocentes|La vida es sueño
+¿En qué obra aparece Segismundo?|La vida es sueño|Don Juan Tenorio|La Regenta|Luces de bohemia
+¿En qué obra aparece Macondo?|Cien años de soledad|Los santos inocentes|Rayuela|La vida es sueño
+¿En qué obra aparece el pueblo de Comala?|Pedro Páramo|Libro de buen amor|Rayuela|Los santos inocentes
+¿En qué obra aparece la Maga?|Rayuela|Luces de bohemia|Cien años de soledad|Don Quijote de la Mancha
+¿En qué obra aparece Azarías con su milana bonita?|Los santos inocentes|Rayuela|Don Quijote de la Mancha|La Regenta
+¿En qué obra aparece el capitán Ahab?|Moby Dick|Matar a un ruiseñor|El guardián entre el centeno|Robinson Crusoe
+¿En qué obra aparece el pirata John Silver el Largo?|La isla del tesoro|El nombre de la rosa|Cumbres borrascosas|Los miserables
+¿En qué obra aparece Mr. Darcy?|Orgullo y prejuicio|Alicia en el país de las maravillas|Matar a un ruiseñor|Robinson Crusoe
+¿En qué obra aparece Heathcliff?|Cumbres borrascosas|Moby Dick|Los miserables|Crimen y castigo
+¿En qué obra aparece Jean Valjean?|Los miserables|La metamorfosis|Los tres mosqueteros|La vuelta al mundo en ochenta días
+¿En qué obra aparece Raskólnikov?|Crimen y castigo|Mujercitas|La isla del tesoro|El nombre de la rosa
+¿En qué obra aparece Gregorio Samsa?|La metamorfosis|Mujercitas|El gran Gatsby|Orgullo y prejuicio
+¿En qué obra aparece Phileas Fogg?|La vuelta al mundo en ochenta días|La metamorfosis|Los tres mosqueteros|Orgullo y prejuicio
+¿En qué obra aparece el Gran Hermano que todo lo vigila?|1984|Moby Dick|Orgullo y prejuicio|Alicia en el país de las maravillas
+¿En qué obra aparece Holden Caulfield?|El guardián entre el centeno|Orgullo y prejuicio|Alicia en el país de las maravillas|La vuelta al mundo en ochenta días
+¿En qué obra aparece el Sombrerero Loco?|Alicia en el país de las maravillas|El guardián entre el centeno|Cumbres borrascosas|Moby Dick
+¿En qué obra aparece Atreyu?|La historia interminable|Mujercitas|Crimen y castigo|Moby Dick
+¿En qué obra aparece Atticus Finch?|Matar a un ruiseñor|La metamorfosis|La isla del tesoro|Los miserables
+¿En qué obra aparece Jo March?|Mujercitas|Los miserables|El gran Gatsby|Alicia en el país de las maravillas
+¿En qué obra aparece Viernes, el compañero de un náufrago?|Robinson Crusoe|La historia interminable|Orgullo y prejuicio|El nombre de la rosa
+¿En qué obra aparece Daisy Buchanan?|El gran Gatsby|1984|Orgullo y prejuicio|Robinson Crusoe
+¿En qué obra aparece D'Artagnan?|Los tres mosqueteros|Matar a un ruiseñor|Mujercitas|Robinson Crusoe
+¿En qué obra aparece Guillermo de Baskerville?|El nombre de la rosa|Cumbres borrascosas|La metamorfosis|Moby Dick
+¿Cómo se llama la figura literaria que compara dos cosas usando «como»?|Símil|Ironía|Aliteración|Hipérbole
+¿Cómo se llama la figura literaria que exagera mucho?|Hipérbole|Ironía|Anáfora|Símil
+¿Cómo se llama la figura literaria que da cualidades humanas a cosas o animales?|Personificación|Ironía|Símil|Aliteración
+¿Cómo se llama la figura literaria que repite una palabra al principio de varios versos?|Anáfora|Oxímoron|Ironía|Hipérbole
+¿Cómo se llama la figura literaria que une dos palabras contradictorias, como «hielo abrasador»?|Oxímoron|Hipérbole|Aliteración|Onomatopeya
+¿Cómo se llama la figura literaria que imita un sonido con palabras, como «quiquiriquí»?|Onomatopeya|Símil|Personificación|Hipérbole
+¿Cómo se llama la figura literaria que repite sonidos parecidos, como «el ruido con que rueda»?|Aliteración|Onomatopeya|Oxímoron|Anáfora
+¿Cómo se llama la figura literaria que dice lo contrario de lo que se piensa?|Ironía|Símil|Aliteración|Personificación
+¿Qué es la palabra «rápidamente»?|Adverbio|Conjunción|Verbo|Preposición
+¿Qué es la palabra «correr»?|Verbo|Interjección|Pronombre|Conjunción
+¿Qué es la palabra «mesa»?|Sustantivo|Pronombre|Interjección|Adverbio
+¿Qué es la palabra «bonito»?|Adjetivo|Sustantivo|Interjección|Conjunción
+¿Qué es la palabra «desde»?|Preposición|Adverbio|Conjunción|Verbo
+¿Qué es la palabra «pero»?|Conjunción|Verbo|Adverbio|Interjección
+¿Qué es la palabra «nosotros»?|Pronombre|Conjunción|Adjetivo|Preposición
+¿Qué es la palabra «¡ay!»?|Interjección|Adverbio|Preposición|Verbo
+¿Qué significa la palabra «efímero»?|Que dura poco|Que dura siempre o mucho|Dejar las cosas para después|Breve y preciso
+¿Qué significa la palabra «perenne»?|Que dura siempre o mucho|Muy firme y extremado|Que desea algo con ansia|Morado o muy pálido
+¿Qué significa la palabra «locuaz»?|Que habla mucho|Callado y triste|Que tiene poco valor|Vanidad o presunción
+¿Qué significa la palabra «taciturno»?|Callado y triste|Breve y preciso|Dejar las cosas para después|Que desea algo con ansia
+¿Qué significa la palabra «ubicuo»?|Que está en todas partes|Sin daño|Callado y triste|Breve y preciso
+¿Qué significa la palabra «lívido», según su origen?|Morado o muy pálido|Breve y preciso|Muy firme y extremado|Que está en todas partes
+¿Qué significa la palabra «prolijo»?|Demasiado largo y detallado|Que no se puede explicar con palabras|Que dura poco|Breve y preciso
+¿Qué significa la palabra «acérrimo»?|Muy firme y extremado|Dejar las cosas para después|Vanidad o presunción|Morado o muy pálido
+¿Qué significa la palabra «inefable»?|Que no se puede explicar con palabras|Que está en todas partes|Que habla mucho|Que desea algo con ansia
+¿Qué significa la palabra «pusilánime»?|Que tiene poco valor|Morado o muy pálido|Que no se puede explicar con palabras|Que dura siempre o mucho
+¿Qué significa la palabra «sucinto»?|Breve y preciso|Que habla mucho|Demasiado largo y detallado|Sin daño
+¿Qué significa la palabra «ávido»?|Que desea algo con ansia|Que está en todas partes|Dejar las cosas para después|Que dura poco
+¿Qué significa la palabra «incólume»?|Sin daño|Que habla mucho|Morado o muy pálido|Dejar las cosas para después
+¿Qué significa la palabra «procrastinar»?|Dejar las cosas para después|Callado y triste|Que no se puede explicar con palabras|Demasiado largo y detallado
+¿Qué significa la palabra «ínfulas»?|Vanidad o presunción|Que dura poco|Dejar las cosas para después|Que dura siempre o mucho
+¿Qué se estudia o colecciona con la filatelia?|Sellos|Nombres de lugares|La escritura a mano|Banderas
+¿Qué se estudia o colecciona con la numismática?|Monedas|Sellos|Banderas|El origen de las palabras
+¿Qué se estudia o colecciona con la heráldica?|Escudos|Sellos|La escritura a mano|Monedas
+¿Qué se estudia o colecciona con la toponimia?|Nombres de lugares|Sellos|La escritura a mano|Banderas
+¿Qué se estudia o colecciona con la etimología?|El origen de las palabras|Nombres de lugares|Monedas|Banderas
+¿Qué se estudia o colecciona con la grafología?|La escritura a mano|Escudos|Nombres de lugares|El origen de las palabras
+¿Qué se estudia o colecciona con la vexilología?|Banderas|Monedas|Nombres de lugares|El origen de las palabras
+¿A qué estilo o movimiento pertenece la catedral de Notre Dame de París?|Gótico|Romanticismo|Cubismo|Neoclasicismo
+¿A qué estilo o movimiento pertenece el Pórtico de la Gloria?|Románico|Clásico griego|Impresionismo|Expresionismo
+¿A qué estilo o movimiento pertenece la fachada del Obradoiro?|Barroco|Cubismo|Impresionismo|Romanticismo
+¿A qué estilo o movimiento pertenece Claude Monet?|Impresionismo|Cubismo|Expresionismo|Neoclasicismo
+¿A qué estilo o movimiento pertenece Salvador Dalí?|Surrealismo|Impresionismo|Fauvismo|Expresionismo
+¿A qué estilo o movimiento pertenece Andy Warhol?|Pop art|Modernismo|Románico|Expresionismo
+¿A qué estilo o movimiento pertenece Antoni Gaudí?|Modernismo|Expresionismo|Clásico griego|Neoclasicismo
+¿A qué estilo o movimiento pertenece Georges Braque?|Cubismo|Románico|Romanticismo|Fauvismo
+¿A qué estilo o movimiento pertenece Edvard Munch?|Expresionismo|Cubismo|Surrealismo|Barroco
+¿A qué estilo o movimiento pertenece Jacques-Louis David?|Neoclasicismo|Clásico griego|Romanticismo|Puntillismo
+¿A qué estilo o movimiento pertenece el Partenón de Atenas?|Clásico griego|Modernismo|Cubismo|Románico
+¿A qué estilo o movimiento pertenece Eugène Delacroix?|Romanticismo|Gótico|Barroco|Pop art
+¿A qué estilo o movimiento pertenece Georges Seurat?|Puntillismo|Románico|Romanticismo|Gótico
+¿A qué estilo o movimiento pertenece Henri Matisse?|Fauvismo|Gótico|Barroco|Cubismo
+¿Cómo se llamaba el caballo de don Quijote?|Rocinante|Babieca|Bucéfalo|Rucio
+¿Cómo se llamaba la amada de don Quijote?|Dulcinea del Toboso|Teresa Panza|Aldonza de Montiel|Melibea
+¿Con qué confundió don Quijote unos molinos de viento?|Con gigantes|Con castillos|Con dragones|Con ejércitos
+¿En qué siglo se publicó la primera parte del Quijote?|XVII|XVI|XV|XVIII
+¿Cómo empieza el Quijote?|En un lugar de la Mancha|Érase una vez|Muchos años después|Con diez cañones por banda
+¿Quién escribió un falso segundo Quijote?|Avellaneda|Lope de Vega|Quevedo|Mateo Alemán
+¿Cuál es la primera novela picaresca española?|El Lazarillo de Tormes|El Buscón|Guzmán de Alfarache|Rinconete y Cortadillo
+¿Quién es el autor del Lazarillo de Tormes?|Se desconoce|Miguel de Cervantes|Lope de Vega|Fernando de Rojas
+¿A quién servía primero Lázaro de Tormes?|A un ciego|A un clérigo|A un escudero|A un buldero
+¿Cuál es el poema épico castellano más antiguo que se conserva casi entero?|Cantar de mio Cid|Poema de Fernán González|Cantar de Roldán|Los siete infantes de Lara
+¿Cómo se llama el héroe épico francés que murió en Roncesvalles?|Roldán|Sigfrido|Lanzarote|Amadís
+¿En qué idioma escribió Alfonso X las Cantigas de Santa María?|Gallego|Castellano|Latín|Catalán
+¿Qué dos poetas del Siglo de Oro se odiaban y se dedicaban versos?|Quevedo y Góngora|Lope y Garcilaso|Calderón y Tirso|Boscán y Manrique
+¿De qué parte del cuerpo se burlaba Quevedo en «Érase un hombre a una … pegado»?|La nariz|La oreja|La barriga|La barba
+¿Qué escritor era conocido como el Manco de Lepanto?|Miguel de Cervantes|Lope de Vega|Valle-Inclán|Francisco de Quevedo
+¿Qué escritor del Siglo de Oro era llamado el Fénix de los Ingenios?|Lope de Vega|Calderón de la Barca|Tirso de Molina|Luis de Góngora
+¿Qué escritor gallego perdió un brazo tras una discusión en un café?|Ramón María del Valle-Inclán|Camilo José Cela|Wenceslao Fernández Flórez|Castelao
+¿Qué género teatral creó Valle-Inclán?|El esperpento|El sainete|El auto sacramental|El vodevil
+¿A qué generación pertenecían Unamuno, Baroja y Azorín?|Generación del 98|Generación del 27|Generación del 14|Generación del 50
+¿A qué generación pertenecían Lorca, Alberti y Cernuda?|Generación del 27|Generación del 98|Generación del 14|Generación del 36
+¿En qué provincia nació Federico García Lorca?|Granada|Málaga|Sevilla|Córdoba
+¿En qué año fue asesinado Lorca?|1936|1939|1931|1945
+¿Cómo se llamaba el grupo de teatro ambulante de Lorca?|La Barraca|La Fura|La Cubana|Els Joglars
+¿Qué color falta en el verso de Lorca «… que te quiero …»?|Verde|Rojo|Azul|Negro
+¿Cómo se llamaba el burro de Juan Ramón Jiménez?|Platero|Rucio|Babieca|Baltasar
+¿En qué ciudad murió preso Miguel Hernández?|Alicante|Madrid|Orihuela|Valencia
+¿En qué ciudad francesa está enterrado Antonio Machado?|Colliure|Perpiñán|Toulouse|París
+¿Qué verso de Machado sigue a «Caminante, no hay camino»?|Se hace camino al andar|Vuelve la vista atrás|Golpe a golpe|Todo pasa y todo queda
+¿Quién escribió «Follas novas», en gallego?|Rosalía de Castro|Emilia Pardo Bazán|Concepción Arenal|Luísa Villalta
+¿Qué escritora gallega defendió la reforma de las cárceles y visitó la universidad vestida de hombre?|Concepción Arenal|Rosalía de Castro|Emilia Pardo Bazán|Sofía Casanova
+¿En qué ciudad se inspira la Vetusta de «La Regenta»?|Oviedo|León|Salamanca|Santiago de Compostela
+¿En qué ciudad transcurre «Fortunata y Jacinta»?|Madrid|Barcelona|Sevilla|Valencia
+¿En qué ciudad transcurre «La sombra del viento»?|Barcelona|Madrid|Valencia|Lisboa
+¿Qué escritor español ganó el Nobel de Literatura en 1989?|Camilo José Cela|Vicente Aleixandre|Miguel Delibes|Juan Ramón Jiménez
+¿Qué escritor español ganó el Nobel de Literatura en 1977?|Vicente Aleixandre|Camilo José Cela|Rafael Alberti|Jorge Guillén
+¿Qué escritor español ganó el Nobel de Literatura en 1956?|Juan Ramón Jiménez|Antonio Machado|Pío Baroja|Jacinto Benavente
+¿Quién fue el primer español en ganar el Nobel de Literatura?|José Echegaray|Jacinto Benavente|Benito Pérez Galdós|Miguel de Unamuno
+¿Qué poeta chilena ganó el Nobel de Literatura en 1945?|Gabriela Mistral|Violeta Parra|Isabel Allende|Alfonsina Storni
+¿Qué escritor peruano ganó el Nobel de Literatura en 2010?|Mario Vargas Llosa|César Vallejo|Alfredo Bryce Echenique|Julio Ramón Ribeyro
+¿Qué músico ganó el Nobel de Literatura en 2016?|Bob Dylan|Leonard Cohen|Bruce Springsteen|Paul McCartney
+¿De qué país era Gabriel García Márquez?|Colombia|México|Venezuela|Perú
+¿De qué país era Julio Cortázar, aunque nació en Bélgica?|Argentina|Uruguay|Chile|México
+¿De qué país era Pablo Neruda?|Chile|Argentina|Perú|Uruguay
+¿De qué país era Franz Kafka, según el mapa actual?|República Checa|Alemania|Austria|Polonia
+¿De qué país es Haruki Murakami?|Japón|China|Corea del Sur|Vietnam
+¿De qué país era José Saramago?|Portugal|Brasil|España|Angola
+¿Con qué premio se reconoce cada año a un autor en español en Alcalá de Henares?|Premio Cervantes|Premio Planeta|Premio Nadal|Premio Princesa de Asturias
+¿Qué personaje de Shakespeare dice «Ser o no ser»?|Hamlet|Macbeth|Otelo|Romeo
+¿En qué país transcurre «Hamlet»?|Dinamarca|Inglaterra|Escocia|Noruega
+¿En qué ciudad viven Romeo y Julieta?|Verona|Venecia|Roma|Florencia
+¿De qué dos familias eran Romeo y Julieta?|Montesco y Capuleto|Lancaster y York|Médici y Pazzi|Borgia y Orsini
+¿Qué obra de Shakespeare trata sobre los celos de un general moro?|Otelo|Hamlet|El rey Lear|Macbeth
+¿Qué obra de Shakespeare tiene a un prestamista llamado Shylock?|El mercader de Venecia|Otelo|Julio César|La tempestad
+¿Qué rey de Shakespeare reparte su reino entre sus hijas?|Lear|Macbeth|Ricardo III|Enrique V
+¿En qué fecha se celebra el Día del Libro por Cervantes y Shakespeare?|23 de abril|8 de marzo|1 de mayo|21 de marzo
+¿Cómo se llama el detective de Agatha Christie con bigote?|Hércules Poirot|Sherlock Holmes|Auguste Dupin|Maigret
+¿De qué nacionalidad es Hércules Poirot?|Belga|Francés|Suizo|Inglés
+¿Cómo se llama la anciana detective de Agatha Christie?|Miss Marple|Jessica Fletcher|Mrs. Hudson|Nancy Drew
+¿En qué calle vive Sherlock Holmes?|Baker Street|Fleet Street|Downing Street|Oxford Street
+¿Cómo se llama el compañero de Sherlock Holmes?|Watson|Moriarty|Lestrade|Mycroft
+¿Quién es el gran enemigo de Sherlock Holmes?|Moriarty|Watson|Lestrade|Poirot
+¿Cómo se llama el detective barcelonés de Vázquez Montalbán?|Pepe Carvalho|Pepe Rubianes|Plinio|Toni Romano
+¿Qué criatura crea el doctor Víctor Frankenstein?|Un monstruo sin nombre|Un hombre lobo|Un vampiro|Un robot
+¿De dónde es el conde Drácula?|Transilvania|Moldavia|Valaquia|Bohemia
+¿Cuántos años durmió la Bella Durmiente?|100|50|10|1000
+¿Quiénes recopilaron cuentos como Hansel y Gretel?|Los hermanos Grimm|Los hermanos Lumière|Los hermanos Machado|Los hermanos Marx
+¿Quién escribió la versión francesa de «Caperucita Roja» y «La Cenicienta»?|Charles Perrault|Hans Christian Andersen|Jean de La Fontaine|Los hermanos Grimm
+¿De qué está hecho Pinocho?|De madera|De trapo|De hojalata|De barro
+¿Qué le crece a Pinocho cuando miente?|La nariz|Las orejas|Los pies|El pelo
+¿A qué hora se rompe el hechizo de Cenicienta?|A medianoche|Al amanecer|A las once|Al mediodía
+¿De qué material es el zapato de Cenicienta?|Cristal|Oro|Seda|Madera
+¿Qué descubre el patito feo que es en realidad?|Un cisne|Un ganso|Una garza|Un pavo real
+¿Con qué se hace invisible Bilbo Bolsón?|Con un anillo|Con una capa|Con un casco|Con una poción
+¿Dónde estudia Harry Potter?|Hogwarts|Durmstrang|Beauxbatons|Narnia
+¿A qué casa de Hogwarts pertenece Harry Potter?|Gryffindor|Slytherin|Ravenclaw|Hufflepuff
+¿Cómo se llama la lechuza de Harry Potter?|Hedwig|Errol|Scabbers|Fawkes
+¿De qué planeta o asteroide viene el Principito?|B 612|C 612|B 216|A 113
+¿Qué animal pide al Principito que lo domestique?|Un zorro|Un cordero|Una serpiente|Un elefante
+¿Quiénes eran los tres mosqueteros?|Athos, Porthos y Aramis|Athos, D'Artagnan y Richelieu|Porthos, Planchet y Aramis|Aramis, Rochefort y Athos
+¿Cómo se llama el submarino del capitán Nemo?|Nautilus|Albatros|Hispaniola|Pequod
+¿Cómo se llama el barco del capitán Ahab?|Pequod|Nautilus|Hispaniola|Beagle
+¿A qué temperatura arde el papel según el título de Ray Bradbury?|451 grados Fahrenheit|100 grados Celsius|212 grados Fahrenheit|232 grados Fahrenheit
+¿En qué se convierte Gregorio Samsa?|En un insecto|En un perro|En un árbol|En una sombra
+¿Cómo se llama la forma poética japonesa de tres versos?|Haiku|Soneto|Tanka|Rima
+¿Cuántos versos tiene un soneto?|14|12|10|16
+¿Cuántas sílabas tiene un verso endecasílabo?|11|8|14|10
+¿Cuántas sílabas tiene un verso octosílabo?|8|7|10|12
+¿Cuántas sílabas tiene un verso alejandrino?|14|12|11|8
+¿Cómo se llama una estrofa de cuatro versos de arte menor con rima abrazada?|Redondilla|Terceto|Lira|Décima
+¿Cuáles son los tres grandes géneros literarios?|Lírica, narrativa y teatro|Novela, cuento y poesía|Comedia, tragedia y drama|Prosa, verso y ensayo
+¿Cómo se llama un relato breve con animales y moraleja?|Fábula|Epopeya|Sátira|Mito
+¿Qué griego es famoso por sus fábulas, como la de la cigarra y la hormiga?|Esopo|Homero|Sófocles|Hesíodo
+¿Qué fabulista español escribió «La zorra y las uvas» en verso?|Félix María de Samaniego|José Cadalso|Leandro Fernández de Moratín|Gaspar Melchor de Jovellanos
+¿Quién escribió la «Ilíada» y la «Odisea», según la tradición?|Homero|Virgilio|Hesíodo|Sófocles
+¿Quién escribió la «Eneida»?|Virgilio|Homero|Ovidio|Horacio
+¿Quién escribió «Edipo rey»?|Sófocles|Eurípides|Esquilo|Aristófanes
+¿Con quién se casó Edipo sin saberlo?|Con su madre|Con su hermana|Con su hija|Con su tía
+¿Cuál es la solución del enigma de la Esfinge, que anda a cuatro, dos y tres patas?|El ser humano|El perro|El tiempo|El mono
+¿Qué guerra cuenta la «Ilíada»?|La de Troya|La del Peloponeso|La de los Cien Años|La de las Galias
+¿A qué isla quería volver Ulises?|Ítaca|Creta|Rodas|Delos
+¿Cómo se llamaba la mujer de Ulises?|Penélope|Helena|Circe|Andrómaca
+¿Cómo se llamaba el cíclope al que cegó Ulises?|Polifemo|Argos|Tifón|Anteo
+¿Qué seres atraían a los marineros con su canto?|Sirenas|Arpías|Náyades|Gorgonas
+¿Con qué regalo entraron los griegos en Troya?|Un caballo de madera|Un toro de oro|Un barco|Una estatua de Zeus
+¿Cuál era el punto débil de Aquiles?|El talón|El codo|El cuello|El corazón
+¿Quién mató a Héctor?|Aquiles|Ulises|Paris|Áyax
+¿Por qué mujer empezó la guerra de Troya, según el mito?|Helena|Penélope|Casandra|Briseida
+¿Qué premio dio Paris a Afrodita?|Una manzana de oro|Una corona|Un collar|Un espejo
+¿Cuántos trabajos hizo Hércules?|12|10|7|9
+¿Qué monstruo tenía serpientes en el pelo?|Medusa|Esfinge|Quimera|Hidra
+¿Quién mató a Medusa?|Perseo|Teseo|Hércules|Jasón
+¿Quién mató al Minotauro?|Teseo|Perseo|Hércules|Jasón
+¿Qué dio Ariadna a Teseo para salir del laberinto?|Un hilo|Un mapa|Una antorcha|Una espada
+¿Qué animal era el Minotauro, además de hombre?|Toro|León|Caballo|Águila
+¿Qué ser tiene cuerpo de caballo y torso humano?|Centauro|Sátiro|Minotauro|Grifo
+¿Qué ser tiene cuerpo de león y cabeza de águila?|Grifo|Esfinge|Quimera|Centauro
+¿Qué ave renace de sus cenizas?|Fénix|Roc|Grifo|Pegaso
+¿Cómo se llama el caballo alado de la mitología griega?|Pegaso|Bucéfalo|Sleipnir|Janto
+¿Cómo se llama el perro de tres cabezas que guarda el inframundo?|Cerbero|Argos|Fenrir|Ortro
+¿Quién llevaba en su barca a los muertos?|Caronte|Hades|Hermes|Cerbero
+¿Qué robó Prometeo a los dioses?|El fuego|El vino|El rayo|El oro
+¿Qué abrió Pandora, soltando los males del mundo?|Una caja|Una puerta|Un libro|Un pozo
+¿Quién voló demasiado cerca del sol con alas de cera?|Ícaro|Dédalo|Faetón|Perseo
+¿Quién se enamoró de su propio reflejo?|Narciso|Adonis|Apolo|Ganimedes
+¿Qué rey convertía en oro todo lo que tocaba?|Midas|Creso|Minos|Príamo
+¿Quién sostenía el cielo sobre sus hombros?|Atlas|Prometeo|Hércules|Cronos
+¿Qué titán devoraba a sus hijos?|Cronos|Atlas|Prometeo|Océano
+¿Quién empujaba una piedra montaña arriba eternamente?|Sísifo|Tántalo|Ixión|Atlas
+¿Quién bajó al inframundo a por su mujer Eurídice?|Orfeo|Hércules|Ulises|Teseo
+¿Qué capitán buscaba el vellocino de oro?|Jasón|Ulises|Teseo|Eneas
+¿Cuántas musas había en la mitología griega?|9|7|12|3
+¿En qué monte vivían los dioses griegos?|Olimpo|Parnaso|Athos|Vesubio
+¿Quién es el dios nórdico del trueno?|Thor|Odín|Loki|Balder
+¿Quién es el padre de los dioses nórdicos?|Odín|Thor|Freyr|Tyr
+¿Cómo se llama el martillo de Thor?|Mjölnir|Gungnir|Excalibur|Gram
+¿Cómo se llama el paraíso de los guerreros vikingos?|Valhalla|Midgard|Avalon|Olimpo
+¿Cómo se llama el fin del mundo en la mitología nórdica?|Ragnarok|Valhalla|Yggdrasil|Apocalipsis
+¿Qué dios egipcio tenía cabeza de chacal?|Anubis|Horus|Ra|Tot
+¿Qué dios egipcio tenía cabeza de halcón y era hijo de Isis?|Horus|Anubis|Sobek|Seth
+¿Quién era el dios egipcio del sol?|Ra|Anubis|Osiris|Bastet
+¿Qué diosa egipcia tenía forma de gata?|Bastet|Isis|Hathor|Sejmet
+¿Cómo se llama la serpiente emplumada de los aztecas?|Quetzalcóatl|Huitzilopochtli|Tláloc|Kukulkán
+¿Cómo se llamaba la espada del rey Arturo?|Excalibur|Tizona|Durandarte|Andúril
+¿Cómo se llamaba el mago del rey Arturo?|Merlín|Gandalf|Morgana|Mordred
+¿Cómo se llamaba la mujer del rey Arturo?|Ginebra|Morgana|Isolda|Elaine
+¿Cómo se llamaban las dos espadas del Cid?|Tizona y Colada|Tizona y Excalibur|Colada y Durandarte|Joyosa y Colada
+¿De quién estaba enamorado Tristán?|Isolda|Ginebra|Julieta|Beatriz
+¿Quién guiaba a Dante por el infierno?|Virgilio|Homero|Beatriz|Ovidio
+¿Cómo se llamaba la amada de Dante?|Beatriz|Laura|Fiammetta|Lucrecia
+¿Con qué guionista creó Albert Uderzo a Astérix?|René Goscinny|Hergé|Franquin|Peyo
+¿Quién creó a Tintín?|Hergé|Goscinny|Peyo|Uderzo
+¿Cómo se llama el perro de Tintín?|Milú|Idéfix|Pluto|Rantanplán
+¿Quién creó a Mortadelo y Filemón?|Francisco Ibáñez|Escobar|Jan|Vázquez
+¿Quién creó a Zipi y Zape?|Escobar|Ibáñez|Jan|Peñarroya
+¿Quién creó a Superlópez?|Jan|Ibáñez|Escobar|Max
+¿Quién creó a Mafalda?|Quino|Forges|Maitena|Fontanarrosa
+¿Qué comida odia Mafalda?|La sopa|El pescado|Las lentejas|Las espinacas
+¿Cómo se llama el perro de Obélix?|Idéfix|Milú|Snoopy|Pulgoso
+¿Cómo se llama el dueño de Snoopy?|Charlie Brown|Linus|Woodstock|Calvin
+¿Qué comen los personajes de Astérix para tener fuerza?|Una poción mágica|Espinacas|Jabalí crudo|Miel
+¿Cómo se llama el tebeo japonés?|Manga|Anime|Origami|Kabuki
+¿Cómo se llama el teatro japonés con maquillaje llamativo?|Kabuki|Karaoke|Haiku|Ikebana
+¿Cómo se llama el arte japonés de doblar papel?|Origami|Ikebana|Manga|Bonsái
+¿Cómo se llama el arte japonés de los arreglos florales?|Ikebana|Origami|Haiku|Tatami
+¿Cómo se llama el arte de escribir con letra bonita?|Caligrafía|Tipografía|Ortografía|Taquigrafía
+¿Cómo se llama la pintura mural hecha sobre yeso húmedo?|Fresco|Temple|Óleo|Acuarela
+¿Cómo se llama la pintura con pigmentos y aceite?|Óleo|Acuarela|Temple|Pastel
+¿Cómo se llama la técnica de las piezas pequeñas de colores que forman un dibujo?|Mosaico|Collage|Fresco|Grabado
+¿Cómo se llama la técnica de pegar recortes y papeles?|Collage|Mosaico|Fresco|Grafiti
+¿Cómo se llama un cuadro de frutas, flores u objetos?|Bodegón|Paisaje|Retrato|Marina
+¿Cómo se llama el cuadro que hace un artista de sí mismo?|Autorretrato|Bodegón|Boceto|Marina
+¿Cómo se llama el efecto difuminado típico de Leonardo?|Sfumato|Claroscuro|Puntillismo|Trampantojo
+¿Cómo se llama la pintura que engaña al ojo y parece real?|Trampantojo|Bodegón|Caricatura|Collage
+¿Cómo se llama el contraste fuerte de luz y sombra típico de Caravaggio?|Claroscuro o tenebrismo|Sfumato|Fauvismo|Puntillismo
+¿Qué color se obtiene al mezclar pintura azul y amarilla?|Verde|Morado|Naranja|Marrón
+¿Qué color se obtiene al mezclar pintura roja y amarilla?|Naranja|Verde|Morado|Rosa
+¿Qué color se obtiene al mezclar pintura azul y roja?|Morado|Verde|Naranja|Marrón
+¿Qué se cortó Van Gogh?|Una oreja|Un dedo|La nariz|La barba
+¿De qué país era Van Gogh?|Países Bajos|Francia|Bélgica|Alemania
+¿De qué país era Frida Kahlo?|México|España|Cuba|Argentina
+¿Con qué pintor se casó Frida Kahlo?|Diego Rivera|David Alfaro Siqueiros|José Clemente Orozco|Salvador Dalí
+¿Cómo se llamaba la mujer y musa de Dalí?|Gala|Dora Maar|Olga|Jacqueline
+¿En qué localidad nació Dalí?|Figueres|Barcelona|Cadaqués|Girona
+¿En qué ciudad nació Picasso?|Málaga|Barcelona|A Coruña|Madrid
+¿En qué ciudad gallega vivió Picasso de niño?|A Coruña|Vigo|Lugo|Ourense
+¿En qué museo está el Guernica?|Reina Sofía|Prado|Thyssen|Guggenheim
+¿En qué museo está La Gioconda?|Louvre|Uffizi|Prado|Hermitage
+¿En qué museo están Las meninas?|Prado|Reina Sofía|Louvre|Thyssen
+¿Qué pintor tuvo una etapa azul y otra rosa?|Pablo Picasso|Juan Gris|Joan Miró|Salvador Dalí
+¿De dónde era en realidad El Greco?|Creta|Italia|Chipre|España
+¿En qué ciudad española vivió y murió El Greco?|Toledo|Madrid|Sevilla|Valladolid
+¿En qué ciudad nació Velázquez?|Sevilla|Madrid|Toledo|Granada
+¿En qué provincia nació Goya?|Zaragoza|Huesca|Teruel|Navarra
+¿Cómo se llaman los dos cuadros de Goya de una mujer tumbada?|La maja vestida y la maja desnuda|La Venus y la Magdalena|La dama blanca y la dama negra|La duquesa y la condesa
+¿Cómo se llaman las pinturas que hizo Goya en las paredes de su casa?|Pinturas negras|Los caprichos|Los desastres|Los disparates
+¿Qué perdió Goya por una enfermedad?|El oído|La vista|Una mano|El habla
+¿Con qué nombre firma el artista callejero anónimo de «Niña con globo»?|Banksy|Basquiat|Keith Haring|Invader
+¿A qué escultura griega del Louvre le faltan los brazos?|Venus de Milo|Victoria de Samotracia|Afrodita de Cnido|Diadúmeno
+¿A qué escultura griega del Louvre le falta la cabeza y tiene alas?|Victoria de Samotracia|Venus de Milo|Laocoonte|Apolo de Belvedere
+¿Cómo se llama la escultura de la Virgen con Cristo muerto de Miguel Ángel?|La Piedad|El Moisés|La Magdalena|La Asunción
+¿Cuáles son los tres órdenes griegos de columnas?|Dórico, jónico y corintio|Gótico, románico y barroco|Toscano, romano y jónico|Clásico, dórico y etrusco
+¿Qué orden griego tiene hojas de acanto en el capitel?|Corintio|Dórico|Jónico|Toscano
+¿Cómo se llaman las columnas con forma de mujer?|Cariátides|Atlantes|Pilastras|Gárgolas
+¿Cómo se llaman las figuras monstruosas que echan el agua en las catedrales?|Gárgolas|Cariátides|Ménsulas|Atlantes
+¿Cómo se llama el arco típico del gótico?|Apuntado u ojival|De medio punto|De herradura|Rebajado
+¿Cómo se llama el arco típico del arte árabe español?|De herradura|De medio punto|Ojival|Adintelado
+¿Cómo se llama la gran ventana circular de las catedrales góticas?|Rosetón|Vidriera|Ojiva|Tímpano
+¿Cómo se llama el patio con galerías de un monasterio?|Claustro|Atrio|Ábside|Nave
+¿Cuál es el edificio de Gaudí conocido como la Pedrera?|Casa Milà|Casa Batlló|Casa Vicens|Palacio Güell
+¿Qué catedral gallega guarda el botafumeiro?|Santiago de Compostela|Lugo|Ourense|Tui
+¿Qué catedral francesa se incendió en abril de 2019?|Notre Dame de París|Chartres|Reims|Amiens
+¿Cuántas vocales tiene el español?|5|6|7|4
+¿Cómo se llaman las palabras que significan lo mismo?|Sinónimos|Antónimos|Homónimos|Parónimos
+¿Cómo se llaman las palabras que significan lo contrario?|Antónimos|Sinónimos|Homófonos|Hipónimos
+¿Cómo se llaman las palabras con el acento en la última sílaba?|Agudas|Llanas|Esdrújulas|Átonas
+¿Cómo se llaman las palabras con el acento en la penúltima sílaba?|Llanas|Agudas|Esdrújulas|Sobresdrújulas
+¿Cómo se llaman las palabras con el acento en la antepenúltima sílaba?|Esdrújulas|Agudas|Llanas|Sobresdrújulas
+¿Cómo se llama la frase que se lee igual al derecho y al revés?|Palíndromo|Anagrama|Acrónimo|Trabalenguas
+¿Cómo se llama la palabra formada con las letras de otra en distinto orden?|Anagrama|Palíndromo|Sinónimo|Acróstico
+¿Cómo se llaman los dos puntos sobre la u de «pingüino»?|Diéresis|Tilde|Virgulilla|Apóstrofo
+¿Cómo se llama el signo sobre la ñ?|Virgulilla|Tilde|Diéresis|Cedilla
+¿Cuál es el plural de «régimen»?|Regímenes|Régimenes|Régimens|Regimenes
+¿Cuál es el participio irregular de «freír», además de «freído»?|Frito|Freso|Fritado|Freito
+¿Cuál es la primera persona del pasado de «andar»?|Anduve|Andé|Andaré|Anduvo
+¿Cuál es la primera persona del pasado de «caber»?|Cupe|Cabí|Cabré|Quepo
+¿Cuál es la primera persona del presente de «caber»?|Quepo|Cabo|Cupo|Quebo
+¿Cómo se llama el habitante de Huelva?|Onubense|Huelveño|Olontense|Huelvano
+¿Cómo se llama el habitante de Cádiz?|Gaditano|Cadicense|Cadizeño|Gadense
+¿Cómo se llama el habitante de Badajoz?|Pacense|Badajocense|Badajano|Bajadeño
+¿Cómo se llama el habitante de Jaén?|Jiennense|Jaenero|Jaenés|Jaenita
+¿Cómo se llama el habitante de Ciudad Real?|Ciudadrealeño|Realeño|Ciudadano real|Realense
+¿Cómo se llama el habitante de Salamanca?|Salmantino|Salamanqués|Salamancano|Salmaneño
+¿Cómo se llama el habitante de Huesca?|Oscense|Huesqueño|Huescano|Osqueño
+¿Cómo se llama el habitante de Tarragona, por el nombre romano?|Tarraconense|Tarraco|Tarragués|Tarraqueño
+¿Cómo se llama el habitante de Río de Janeiro?|Carioca|Paulista|Riojano|Bonaerense
+¿Cómo se llama el habitante de Buenos Aires?|Porteño|Carioca|Bonairense|Limeño
+¿Cómo se llama el habitante de Ávila?|Abulense|Avileño|Avilesino|Aviliano
+¿Quién publicó la primera gramática del castellano en 1492?|Antonio de Nebrija|Alfonso X|Miguel de Cervantes|Andrés Bello
+¿Qué monasterio riojano se asocia con las primeras palabras escritas en castellano?|San Millán de la Cogolla|Santo Domingo de Silos|Poblet|Yuste
+¿Cuál es el lema de la Real Academia Española?|Limpia, fija y da esplendor|Unidad en la diversidad|Plus ultra|Una, grande y libre
+¿Quién hizo un famoso diccionario de uso del español ella sola?|María Moliner|María Zambrano|Carmen Conde|Rosa Chacel
+¿Qué escritor inglés inventó la palabra «utopía»?|Tomás Moro|Francis Bacon|John Milton|Geoffrey Chaucer

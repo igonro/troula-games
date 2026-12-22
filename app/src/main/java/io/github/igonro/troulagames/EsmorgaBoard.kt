@@ -40,6 +40,7 @@ private const val EDGE = BOARD_SIZE / 4 + 1
 /** Las que no son de minijuego se distinguen por el fondo oscuro. */
 private val SpecialColor = Color(0xFF3B2A85)
 val Gold = Color(0xFFFFCB3D)
+val QuizColor = Color(0xFF7FE3C3)
 
 private val SideColors = TeamColors + listOf(
     Color(0xFFB59BFF), Color(0xFFFF94CB), Color(0xFFFFA95C), Color(0xFF5FD0D0), Color(0xFFC9A68A), Color(0xFFB9BFCC),
@@ -120,6 +121,7 @@ fun TileIcon(square: Square, size: Dp, modifier: Modifier = Modifier) {
         Tile.SURPRISE -> Text("?", modifier, Color.White, fontSize = font, fontWeight = FontWeight.Bold)
         Tile.DUEL -> Icon(painterResource(R.drawable.ic_duel), null, modifier.size(size), tint = Gold)
         Tile.GIFT -> Icon(painterResource(R.drawable.ic_gift), null, modifier.size(size), tint = Color(0xFFFF94CB))
+        Tile.QUIZ -> Icon(painterResource(R.drawable.game_preguntas), null, modifier.size(size), tint = QuizColor)
     }
 }
 

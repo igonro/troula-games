@@ -8,12 +8,13 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 
 **2–10 · Individual o por equipos · 1 o varios móviles.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
 
-- **Tablero.** Tiene 24 casillas en círculo. La mitad son minijuegos y el resto dan o quitan monedas, esconden sorpresas, regalan objetos o abren un duelo de reflejos.
+- **Tablero.** Tiene 24 casillas en círculo. La mitad son minijuegos y el resto dan o quitan monedas, esconden sorpresas, regalan objetos, abren un duelo de reflejos o hacen una pregunta.
 - **Turno.** Se tira un dado del 1 al 10. Antes se puede usar el objeto guardado: dado doble, dado trucado o guante de ladrón.
 - **Estrellas.** Siempre hay dos en el tablero y cuestan 10 monedas. Se compran al pasar por ellas y después cambian de sitio. Gana quien tenga más y las monedas desempatan.
+- **Pregunta de estrella.** Quien cae en la casilla responde en voz alta y sin opciones. Si acierta, se lleva una estrella gratis. Con un móvil por persona, los rivales ven la solución y deciden si vale.
 - **Minijuegos.** Son versiones de un minuto o poco más de los demás juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro.
   - Con un móvil: Palabras prohibidas, El impostor, Tres rondas (solo mímica), En la frente, Sintonía, La bomba, El falso artista, Pista única, Dibuja y adivina y ¿Qué prefieres?
-  - Con un móvil por persona: los mismos menos En la frente y Sintonía, y además Respuestas falsas, Mentalidad de rebaño y Categorías.
+  - Con un móvil por persona: los mismos menos En la frente y Sintonía, y además Respuestas falsas, Mentalidad de rebaño, Categorías, Preguntas y Gatillo rápido.
 - **Final.** La última ronda da el doble de monedas. Después se reparten hasta tres estrellas de premio, que se pueden desactivar.
 
 El dado del 1 al 10 y las dos estrellas salen de simular miles de partidas. Con un dado de 6 y una sola estrella, en una partida de 6 rondas más de la mitad de la gente se quedaba sin ninguna.
@@ -32,15 +33,17 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 | 6 | Sintonía | Wavelength | 1 | 9,4 |
 | 7 | La bomba | Pass the Bomb / Tapple | 1 | 9,2 |
 | 8 | El falso artista | A Fake Artist Goes to New York | 1 o varios | 9,1 |
-| 9 | Pista única | Just One | 1 o varios | 9,0 |
-| 10 | Respuestas falsas | Psych! | Varios | 9,0 |
-| 11 | Mentalidad de rebaño | Herd Mentality | Varios | 8,9 |
-| 12 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
-| 13 | Código secreto | Codenames | 1 o varios | 8,6 |
-| 14 | Categorías | Stop / Basta / Scattergories | Varios | 8,4 |
-| 15 | Caos cooperativo | Spaceteam | Varios | 8,4 |
-| 16 | Dibuja y adivina | Pictionary / Pinturillo | 1 o varios | 8,3 |
-| 17 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
+| 9 | Preguntas | Trivial / Kahoot! | 1 o varios | 9,1 |
+| 10 | Pista única | Just One | 1 o varios | 9,0 |
+| 11 | Respuestas falsas | Psych! | Varios | 9,0 |
+| 12 | Mentalidad de rebaño | Herd Mentality | Varios | 8,9 |
+| 13 | Gatillo rápido | Kahoot! / Jeopardy! | Varios | 8,8 |
+| 14 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
+| 15 | Código secreto | Codenames | 1 o varios | 8,6 |
+| 16 | Categorías | Stop / Basta / Scattergories | Varios | 8,4 |
+| 17 | Caos cooperativo | Spaceteam | Varios | 8,4 |
+| 18 | Dibuja y adivina | Pictionary / Pinturillo | 1 o varios | 8,3 |
+| 19 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
 
 ## S · Imprescindibles
 
@@ -98,23 +101,31 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 **4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía. Con un móvil por persona, cada uno dibuja en el suyo y el dibujo crece en todos.
 
-### 9. Pista única
+### 9. Preguntas
+
+**2–20.** Hay 4000 preguntas, 500 de cada una de sus ocho categorías. Con un móvil por persona sale la misma para todos con cuatro respuestas, y acertar da más puntos cuanto antes se haga. Cada móvil mide lo que se tarda desde que enseña las respuestas, así que la conexión no da ventaja a nadie. Con un solo móvil se responde por turnos, en voz alta y sin opciones.
+
+### 10. Pista única
 
 **3–10 · Cooperativo.** Una persona intenta adivinar una palabra. Las demás escriben en secreto una pista de una sola palabra. Se eliminan todas las copias de las pistas repetidas. Si para «castillo» dos personas escriben «rey», solo se muestran las pistas únicas, como «muralla» o «princesa».
 
-### 10. Respuestas falsas
+### 11. Respuestas falsas
 
 **3–16.** La aplicación plantea una pregunta curiosa. Cada participante inventa una respuesta creíble y la aplicación mezcla las propuestas con la verdadera. Se puntúa por acertar y por conseguir que otros voten la mentira propia.
 
-### 11. Mentalidad de rebaño
+### 12. Mentalidad de rebaño
 
 **4–20.** Cada persona responde en secreto a una pregunta abierta. Gana puntos quien coincida con la respuesta mayoritaria. Por ejemplo, ante «¿Qué comida pedirías a domicilio?», si cinco eligen pizza, tres hamburguesa y dos sushi, puntúan quienes eligieron pizza. También se puede jugar con un móvil y papel.
 
-### 12. La aldea
+### 13. Gatillo rápido
+
+**2–20.** Usa las mismas preguntas y respuestas que el juego Preguntas, pero solo puntúa la primera persona que acierte. Quien falla se queda fuera hasta la siguiente, así que correr demasiado también se paga.
+
+### 14. La aldea
 
 **5–20.** La aplicación reparte roles secretos y narra las fases de la partida por voz. Por la noche se usan habilidades y durante el día se debate y se vota. La modalidad clásica dura varias noches. La variante de una noche evita eliminaciones intermedias.
 
-### 13. Código secreto
+### 15. Código secreto
 
 **4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Con un móvil por persona, el tablero está en todos y solo las guías ven la clave. También se puede jugar con uno y consultar la clave en otro.
 
@@ -122,10 +133,10 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 | Juego | Jugadores | Cómo se juega | Principal dificultad |
 |---|---|---|---|
-| 14. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
-| 15. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
-| 16. Dibuja y adivina | 4 o más | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
-| 17. ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
+| 16. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
+| 17. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
+| 18. Dibuja y adivina | 4 o más | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
+| 19. ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
 
 ## Organización del catálogo
 

@@ -100,6 +100,9 @@ val WebStrings = mapOf(
     "esmorga_final" to R.string.esmorga_final,
     "esmorga_last_round" to R.string.esmorga_last_round,
     "esmorga_other_game" to R.string.esmorga_other_game,
+    "esmorga_quiz_none" to R.string.esmorga_quiz_none,
+    "esmorga_quiz_show" to R.string.esmorga_quiz_show,
+    "esmorga_quiz_star" to R.string.esmorga_quiz_star,
     "esmorga_reward" to R.string.esmorga_reward,
     "esmorga_roll" to R.string.esmorga_roll,
     "esmorga_star_price" to R.string.esmorga_star_price,
@@ -177,6 +180,23 @@ val WebStrings = mapOf(
     "pista_you_guess" to R.string.pista_you_guess,
     "play" to R.string.play,
     "prefieres_or" to R.string.prefieres_or,
+    "quiz_answered" to R.string.quiz_answered,
+    "quiz_judge" to R.string.quiz_judge,
+    "quiz_mate_answers" to R.string.quiz_mate_answers,
+    "quiz_missed" to R.string.quiz_missed,
+    "quiz_no_answer" to R.string.quiz_no_answer,
+    "quiz_number" to R.string.quiz_number,
+    "quiz_points" to R.string.quiz_points,
+    "quiz_race_nobody" to R.string.quiz_race_nobody,
+    "quiz_race_point" to R.string.quiz_race_point,
+    "quiz_race_time" to R.string.quiz_race_time,
+    "quiz_read" to R.string.quiz_read,
+    "quiz_right" to R.string.quiz_right,
+    "quiz_solution" to R.string.quiz_solution,
+    "quiz_time_up" to R.string.quiz_time_up,
+    "quiz_wrong" to R.string.quiz_wrong,
+    "quiz_you_answer" to R.string.quiz_you_answer,
+    "quiz_your_turn" to R.string.quiz_your_turn,
     "rebano_answer" to R.string.rebano_answer,
     "rebano_black_sheep" to R.string.rebano_black_sheep,
     "rebano_help" to R.string.rebano_help,
@@ -308,6 +328,9 @@ private fun partyData(resources: Resources): JSONObject {
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
         .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).toCss() }))
         .put("options", JSONArray(OptionColors.map { it.toCss() }))
+        .put("replies", JSONArray(AnswerColors.map { it.toCss() }))
+        .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("color", it.color.toCss()) }))
+        .put("quizColor", QuizColor.toCss())
 }
 
 /** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */

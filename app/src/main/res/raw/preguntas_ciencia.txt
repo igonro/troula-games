@@ -1,0 +1,500 @@
+¿Cuál es el símbolo químico del oro?|Au|O|Cu|Ag
+¿Cuál es el símbolo químico de la plata?|Ag|Al|Na|Mg
+¿Cuál es el símbolo químico del hierro?|Fe|Pb|Cu|Zn
+¿Cuál es el símbolo químico del cobre?|Cu|Zn|N|U
+¿Cuál es el símbolo químico del plomo?|Pb|K|Hg|U
+¿Cuál es el símbolo químico del mercurio?|Hg|C|Ca|Cl
+¿Cuál es el símbolo químico del sodio?|Na|P|Au|Fe
+¿Cuál es el símbolo químico del potasio?|K|C|Cl|N
+¿Cuál es el símbolo químico del estaño?|Sn|Fe|Ti|Au
+¿Cuál es el símbolo químico del oxígeno?|O|N|Cl|Al
+¿Cuál es el símbolo químico del carbono?|C|Sn|Cu|Na
+¿Cuál es el símbolo químico del calcio?|Ca|K|P|S
+¿Cuál es el símbolo químico del cloro?|Cl|Cu|Mg|C
+¿Cuál es el símbolo químico del helio?|He|Hg|Al|Fe
+¿Cuál es el símbolo químico del magnesio?|Mg|Hg|I|Sn
+¿Cuál es el símbolo químico del nitrógeno?|N|P|Mg|Ca
+¿Cuál es el símbolo químico del fósforo?|P|I|Zn|K
+¿Cuál es el símbolo químico del azufre?|S|Sn|Fe|Zn
+¿Cuál es el símbolo químico del yodo?|I|K|Hg|Al
+¿Cuál es el símbolo químico del zinc?|Zn|Hg|Fe|O
+¿Cuál es el símbolo químico del uranio?|U|Ag|Cu|C
+¿Cuál es el símbolo químico del aluminio?|Al|Hg|N|O
+¿Cuál es el símbolo químico del titanio?|Ti|Zn|Cl|Ag
+¿Cómo se llama la cría de la vaca?|Ternero|Cabrito|Ballenato|Cigoñino
+¿Cómo se llama la cría del caballo?|Potro|Ballenato|Cordero|Lechón
+¿Cómo se llama la cría de la oveja?|Cordero|Renacuajo|Cigoñino|Lobezno
+¿Cómo se llama la cría del cerdo?|Lechón|Jabato|Cervatillo|Renacuajo
+¿Cómo se llama la cría de la cabra?|Cabrito|Renacuajo|Cordero|Cigoñino
+¿Cómo se llama la cría del jabalí?|Jabato|Cabrito|Potro|Cervatillo
+¿Cómo se llama la cría del ciervo?|Cervatillo|Jabato|Lechón|Ballenato
+¿Cómo se llama la cría del lobo?|Lobezno|Cordero|Renacuajo|Potro
+¿Cómo se llama la cría de la rana?|Renacuajo|Jabato|Ternero|Lobezno
+¿Cómo se llama la cría del oso?|Osezno|Cervatillo|Ternero|Potro
+¿Cómo se llama la cría de la cigüeña?|Cigoñino|Potro|Ternero|Osezno
+¿Cómo se llama la cría de la ballena?|Ballenato|Cervatillo|Cigoñino|Cabrito
+¿Cómo se llama el sonido que hace el caballo?|Relincho|Arrullo|Aullido|Croar
+¿Cómo se llama el sonido que hace la oveja?|Balido|Rugido|Graznido|Relincho
+¿Cómo se llama el sonido que hace la vaca?|Mugido|Croar|Arrullo|Rugido
+¿Cómo se llama el sonido que hace el elefante?|Barrito|Aullido|Relincho|Graznido
+¿Cómo se llama el sonido que hace el lobo?|Aullido|Rebuzno|Barrito|Graznido
+¿Cómo se llama el sonido que hace la rana?|Croar|Barrito|Balido|Graznido
+¿Cómo se llama el sonido que hace el león?|Rugido|Croar|Rebuzno|Barrito
+¿Cómo se llama el sonido que hace el burro?|Rebuzno|Balido|Relincho|Arrullo
+¿Cómo se llama el sonido que hace el cuervo?|Graznido|Croar|Rebuzno|Mugido
+¿Cómo se llama el sonido que hace la paloma?|Arrullo|Cacareo|Barrito|Aullido
+¿Cómo se llama el sonido que hace la gallina?|Cacareo|Relincho|Rebuzno|Graznido
+¿Cómo se llama el sonido que hace el cerdo?|Gruñido|Rebuzno|Rugido|Mugido
+¿Qué estudia la ornitología?|Las aves|La sangre|Los peces|Las plantas
+¿Qué estudia la micología?|Los hongos|Los fósiles|Los huesos|El tiempo atmosférico
+¿Qué estudia la ictiología?|Los peces|Los fósiles|Los terremotos|Los huesos
+¿Qué estudia la sismología?|Los terremotos|Los hongos|Las plantas|Los reptiles y anfibios
+¿Qué estudia la botánica?|Las plantas|Los tejidos|El corazón|La sangre
+¿Qué estudia la paleontología?|Los fósiles|Las plantas|Los terremotos|El corazón
+¿Qué estudia la herpetología?|Los reptiles y anfibios|Los tumores|Los insectos|Los tejidos
+¿Qué estudia la histología?|Los tejidos|Los tumores|Los hongos|Las plantas
+¿Qué estudia la entomología?|Los insectos|El corazón|Las plantas|Los fósiles
+¿Qué estudia la espeleología?|Las cuevas|Los reptiles y anfibios|El tiempo atmosférico|Las aves
+¿Qué estudia la hematología?|La sangre|Los hongos|Los insectos|Las aves
+¿Qué estudia la osteología?|Los huesos|La sangre|Los fósiles|Los insectos
+¿Qué estudia la citología?|Las células|Los hongos|Las plantas|La sangre
+¿Qué estudia la oncología?|Los tumores|Los insectos|Los hongos|Los tejidos
+¿Qué estudia la meteorología?|El tiempo atmosférico|Los insectos|Las aves|Los fósiles
+¿Qué estudia la cardiología?|El corazón|Los insectos|Las aves|La sangre
+¿Qué mide un termómetro?|La temperatura|La corriente eléctrica|El tiempo|La altitud
+¿Qué mide un barómetro?|La presión atmosférica|La corriente eléctrica|Las revoluciones de un motor|La humedad
+¿Qué mide un anemómetro?|La velocidad del viento|Los terremotos|La tensión eléctrica|La temperatura
+¿Qué mide un sismógrafo?|Los terremotos|La distancia recorrida|La lluvia|La humedad
+¿Qué mide un higrómetro?|La humedad|Los terremotos|La corriente eléctrica|La altitud
+¿Qué mide un odómetro?|La distancia recorrida|La velocidad del viento|El tiempo|Las revoluciones de un motor
+¿Qué mide un altímetro?|La altitud|La presión atmosférica|La tensión eléctrica|La velocidad del viento
+¿Qué mide un voltímetro?|La tensión eléctrica|La altitud|La humedad|La velocidad del viento
+¿Qué mide un cronómetro?|El tiempo|Las revoluciones de un motor|La humedad|La corriente eléctrica
+¿Qué mide un pluviómetro?|La lluvia|La corriente eléctrica|La velocidad del viento|La distancia recorrida
+¿Qué mide un amperímetro?|La corriente eléctrica|El tiempo|La tensión eléctrica|La temperatura
+¿Qué mide un tacómetro?|Las revoluciones de un motor|La temperatura|La altitud|La distancia recorrida
+¿Qué grupo de animales es el delfín?|Mamífero|Insecto|Crustáceo|Pez
+¿Qué grupo de animales es el murciélago?|Mamífero|Insecto|Molusco|Pez
+¿Qué grupo de animales es la salamandra?|Anfibio|Reptil|Arácnido|Insecto
+¿Qué grupo de animales es el pingüino?|Ave|Molusco|Arácnido|Anfibio
+¿Qué grupo de animales es la tortuga?|Reptil|Ave|Insecto|Pez
+¿Qué grupo de animales es el tiburón?|Pez|Arácnido|Insecto|Ave
+¿Qué grupo de animales es la araña?|Arácnido|Crustáceo|Mamífero|Molusco
+¿Qué grupo de animales es la mariposa?|Insecto|Pez|Mamífero|Anfibio
+¿Qué grupo de animales es el pulpo?|Molusco|Ave|Crustáceo|Mamífero
+¿Qué grupo de animales es el cangrejo?|Crustáceo|Arácnido|Anfibio|Pez
+¿Qué vitamina abunda en las naranjas?|C|B12|K|A
+¿Qué vitamina produce la piel con el sol?|D|K|B12|A
+¿Qué vitamina abunda en la zanahoria y es buena para la vista?|A|B12|C|D
+¿Qué vitamina ayuda a coagular la sangre?|K|A|C|B12
+¿Qué vitamina suele faltar a los veganos si no toman suplementos?|B12|K|A|D
+¿Qué órgano o glándula bombea la sangre?|Corazón|Riñón|Estómago|Intestino delgado
+¿Qué órgano o glándula filtra la sangre y produce la orina?|Riñón|Hígado|Páncreas|Corazón
+¿Qué órgano o glándula produce la bilis?|Hígado|Diafragma|Corazón|Estómago
+¿Qué órgano o glándula produce la insulina?|Páncreas|Riñón|Corazón|Hígado
+¿Qué órgano o glándula absorbe la mayoría de los nutrientes?|Intestino delgado|Estómago|Vesícula biliar|Páncreas
+¿Qué órgano o glándula segrega ácido clorhídrico para digerir?|Estómago|Hígado|Vesícula biliar|Corazón
+¿Qué órgano o glándula almacena la bilis?|Vesícula biliar|Estómago|Páncreas|Intestino delgado
+¿Qué órgano o glándula controla la respiración empujando desde abajo?|Diafragma|Hígado|Estómago|Corazón
+¿En qué parte del cuerpo está el fémur?|Muslo|Pecho|Garganta|Tobillo
+¿En qué parte del cuerpo está la tibia?|Pierna|Muslo|Ojo|Pecho
+¿En qué parte del cuerpo está el húmero?|Brazo|Hombro|Muslo|Oído
+¿En qué parte del cuerpo está el radio, el hueso?|Antebrazo|Rodilla|Tobillo|Brazo
+¿En qué parte del cuerpo está la rótula?|Rodilla|Oído|Muñeca|Pecho
+¿En qué parte del cuerpo está la clavícula?|Hombro|Rodilla|Cabeza|Tobillo
+¿En qué parte del cuerpo está el esternón?|Pecho|Antebrazo|Ojo|Muslo
+¿En qué parte del cuerpo está el tímpano?|Oído|Hombro|Pecho|Muñeca
+¿En qué parte del cuerpo está la retina?|Ojo|Pierna|Pecho|Muslo
+¿En qué parte del cuerpo está el menisco?|Rodilla|Cabeza|Pierna|Muslo
+¿En qué parte del cuerpo está el escafoides más propenso a romperse al caer?|Muñeca|Ojo|Pecho|Brazo
+¿En qué parte del cuerpo está la mandíbula?|Cara|Ojo|Hombro|Brazo
+¿En qué parte del cuerpo está las amígdalas?|Garganta|Muñeca|Cabeza|Oído
+¿En qué parte del cuerpo está el cerebelo?|Cabeza|Pierna|Pecho|Oído
+¿En qué parte del cuerpo está el tendón de Aquiles?|Tobillo|Oído|Ojo|Antebrazo
+¿Qué inventó o descubrió Alexander Fleming?|La penicilina|Las leyes de la herencia|La tabla periódica|La vacuna de la viruela
+¿Qué inventó o descubrió Edward Jenner?|La vacuna de la viruela|El bacilo de la tuberculosis|La teoría de la relatividad|Los rayos X
+¿Qué inventó o descubrió Marie Curie junto a su marido?|El radio y el polonio|El bacilo de la tuberculosis|La ley de la gravitación|La teoría de la relatividad
+¿Qué inventó o descubrió Wilhelm Röntgen?|Los rayos X|El bacilo de la tuberculosis|Las neuronas como células independientes|La vacuna de la viruela
+¿Qué inventó o descubrió Isaac Newton?|La ley de la gravitación|El bacilo de la tuberculosis|El radio y el polonio|La síntesis del ARN
+¿Qué inventó o descubrió Charles Darwin?|La evolución por selección natural|La teoría de la relatividad|Las neuronas como células independientes|El empuje de los fluidos
+¿Qué inventó o descubrió Gregor Mendel?|Las leyes de la herencia|La vacuna de la viruela|El bacilo de la tuberculosis|El empuje de los fluidos
+¿Qué inventó o descubrió Robert Koch?|El bacilo de la tuberculosis|La ley de la gravitación|La tabla periódica|La evolución por selección natural
+¿Qué inventó o descubrió Dmitri Mendeléyev?|La tabla periódica|El bacilo de la tuberculosis|La penicilina|Las neuronas como células independientes
+¿Qué inventó o descubrió Albert Einstein?|La teoría de la relatividad|La penicilina|Las neuronas como células independientes|La síntesis del ARN
+¿Qué inventó o descubrió Severo Ochoa, premio Nobel en 1959?|La síntesis del ARN|El empuje de los fluidos|La penicilina|La deriva continental
+¿Qué inventó o descubrió Santiago Ramón y Cajal?|Las neuronas como células independientes|El empuje de los fluidos|La deriva continental|La vacuna de la viruela
+¿Qué inventó o descubrió Alfred Wegener?|La deriva continental|El bacilo de la tuberculosis|El empuje de los fluidos|La tabla periódica
+¿Qué inventó o descubrió Arquímedes, según la leyenda, en la bañera?|El empuje de los fluidos|La evolución por selección natural|El bacilo de la tuberculosis|La síntesis del ARN
+¿Cuál es el planeta más grande del sistema solar?|Júpiter|Saturno|Neptuno|Urano
+¿Cuál es el planeta más pequeño del sistema solar?|Mercurio|Marte|Venus|Plutón
+¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|Marte|Tierra
+¿Cuál es el planeta más caliente del sistema solar?|Venus|Mercurio|Marte|Júpiter
+¿Cuál es el planeta más alejado del Sol?|Neptuno|Urano|Plutón|Saturno
+¿Qué planeta se conoce como el planeta rojo?|Marte|Venus|Júpiter|Mercurio
+¿Qué planeta tiene los anillos más visibles?|Saturno|Júpiter|Urano|Neptuno
+¿Qué planeta gira casi tumbado sobre su eje?|Urano|Neptuno|Saturno|Marte
+¿Qué planeta se llama también lucero del alba?|Venus|Mercurio|Marte|Júpiter
+¿Qué cuerpo dejó de ser considerado planeta en 2006?|Plutón|Ceres|Eris|Neptuno
+¿Cuántos planetas tiene el sistema solar?|8|9|7|10
+¿De qué planeta son lunas Fobos y Deimos?|Marte|Júpiter|Saturno|Neptuno
+¿De qué planeta es luna Titán?|Saturno|Júpiter|Urano|Neptuno
+¿De qué planeta son lunas Ío, Europa, Ganímedes y Calisto?|Júpiter|Saturno|Urano|Marte
+¿Cuál es la luna más grande del sistema solar?|Ganímedes|Titán|La Luna|Europa
+¿En qué planeta está la Gran Mancha Roja?|Júpiter|Marte|Saturno|Venus
+¿En qué planeta está el monte Olimpo, el volcán más alto conocido?|Marte|Venus|Tierra|Mercurio
+¿Qué hay entre Marte y Júpiter?|El cinturón de asteroides|La nube de Oort|El cinturón de Kuiper|Un planeta enano llamado Eris
+¿Cómo se llama nuestra galaxia?|Vía Láctea|Andrómeda|Triángulo|Sombrero
+¿Cuál es la gran galaxia más cercana a la nuestra?|Andrómeda|Sombrero|Remolino|Centaurus A
+¿Cuál es la estrella más cercana a la Tierra?|El Sol|Próxima Centauri|Sirio|Alfa Centauri A
+¿Cuál es la estrella más brillante del cielo nocturno?|Sirio|Polar|Vega|Betelgeuse
+¿Qué estrella indica el norte?|La Estrella Polar|Sirio|Vega|Antares
+¿De qué constelación forma parte el Carro?|Osa Mayor|Orión|Casiopea|Cisne
+¿Qué constelación tiene forma de W?|Casiopea|Orión|Osa Menor|Leo
+¿Cuánto tarda la luz del Sol en llegar a la Tierra, más o menos?|8 minutos|8 segundos|1 hora|1 día
+¿Cuánto tarda la Luna en dar la vuelta a la Tierra, más o menos?|27 días|24 horas|365 días|14 días
+¿Cuánto tarda la Tierra en girar sobre sí misma?|24 horas|12 horas|365 días|28 días
+¿Cómo se llama el movimiento de la Tierra alrededor del Sol?|Traslación|Rotación|Precesión|Nutación
+¿Cómo se llama el movimiento de la Tierra sobre sí misma?|Rotación|Traslación|Precesión|Gravitación
+¿Qué causa las mareas principalmente?|La Luna|El viento|El Sol|La rotación terrestre
+¿Qué fase tiene la Luna cuando no se ve?|Luna nueva|Luna llena|Cuarto creciente|Cuarto menguante
+¿Qué ocurre cuando la Luna tapa el Sol?|Eclipse solar|Eclipse lunar|Solsticio|Equinoccio
+¿Cómo se llama el día más largo del año?|Solsticio de verano|Equinoccio de primavera|Solsticio de invierno|Canícula
+¿Cómo se llama el momento en que el día y la noche duran lo mismo?|Equinoccio|Solsticio|Eclipse|Perihelio
+¿Quién fue el primer ser humano en el espacio?|Yuri Gagarin|Neil Armstrong|Alan Shepard|Valentina Tereshkova
+¿Quién fue la primera mujer en el espacio?|Valentina Tereshkova|Sally Ride|Svetlana Savítskaya|Laika
+¿Quién fue la primera persona en pisar la Luna?|Neil Armstrong|Buzz Aldrin|Michael Collins|Yuri Gagarin
+¿Quién fue la segunda persona en pisar la Luna?|Buzz Aldrin|Michael Collins|Neil Armstrong|John Glenn
+¿Qué misión llevó al ser humano a la Luna por primera vez?|Apolo 11|Apolo 13|Géminis 8|Vostok 1
+¿Qué misión lunar tuvo que volver por un accidente en 1970?|Apolo 13|Apolo 11|Apolo 17|Challenger
+¿Cómo se llamaba la perra que viajó al espacio en 1957?|Laika|Belka|Strelka|Lassie
+¿Qué astronauta español fue ministro de Ciencia?|Pedro Duque|Miguel López-Alegría|Pablo Álvarez|Eduardo García Llama
+¿Cómo se llamó el primer satélite artificial?|Sputnik 1|Explorer 1|Vostok 1|Telstar
+¿Cómo se llama el telescopio espacial lanzado en 1990?|Hubble|James Webb|Kepler|Spitzer
+¿Cómo se llama el telescopio espacial lanzado en la Navidad de 2021?|James Webb|Hubble|Kepler|Chandra
+¿En qué isla canaria está el Gran Telescopio Canarias?|La Palma|Tenerife|Gran Canaria|El Hierro
+¿Cómo se llama el objeto cuya gravedad no deja escapar ni la luz?|Agujero negro|Púlsar|Enana blanca|Nebulosa
+¿Cómo se llama la explosión de una estrella muy grande al morir?|Supernova|Big Bang|Cuásar|Llamarada
+¿Cómo se llama la teoría sobre el origen del universo?|Big Bang|Big Crunch|Teoría de cuerdas|Relatividad
+¿Cuántos millones de años tiene la Tierra, aproximadamente?|4500|450|13 800|65
+¿Qué gas es el más abundante en la atmósfera?|Nitrógeno|Oxígeno|Dióxido de carbono|Argón
+¿Qué porcentaje del aire es oxígeno, aproximadamente?|21 %|78 %|50 %|10 %
+¿Qué gas necesitamos respirar para vivir?|Oxígeno|Nitrógeno|Hidrógeno|Helio
+¿Qué gas absorben las plantas para hacer la fotosíntesis?|Dióxido de carbono|Oxígeno|Nitrógeno|Metano
+¿Qué gas liberan las plantas en la fotosíntesis?|Oxígeno|Dióxido de carbono|Hidrógeno|Metano
+¿Qué gas hace que la voz suene aguda?|Helio|Neón|Oxígeno|Butano
+¿Qué elemento es el más abundante del universo?|Hidrógeno|Helio|Oxígeno|Carbono
+¿Qué elemento químico tiene número atómico 1?|Hidrógeno|Helio|Oxígeno|Litio
+¿Qué elemento químico tiene número atómico 6?|Carbono|Nitrógeno|Oxígeno|Boro
+¿Qué metal es líquido a temperatura ambiente?|Mercurio|Plomo|Estaño|Aluminio
+¿De qué elemento está hecho el diamante?|Carbono|Silicio|Cuarzo|Calcio
+¿Qué mineral es el más duro?|Diamante|Cuarzo|Topacio|Corindón
+¿Qué mineral es el más blando de la escala de Mohs?|Talco|Yeso|Calcita|Grafito
+¿De qué está hecha la mina de un lápiz?|Grafito|Plomo|Carbón vegetal|Plata
+¿Cuál es la fórmula del agua?|H₂O|CO₂|O₂|H₂O₂
+¿Cuál es la fórmula de la sal común?|NaCl|KCl|NaOH|HCl
+¿Cuál es la fórmula del dióxido de carbono?|CO₂|CO|C₂O|H₂CO
+¿Cómo se llama químicamente la sal de mesa?|Cloruro de sodio|Bicarbonato de sodio|Sulfato de cobre|Cloruro de potasio
+¿A cuántos grados hierve el agua al nivel del mar?|100 °C|90 °C|120 °C|80 °C
+¿A cuántos grados se congela el agua?|0 °C|4 °C|-10 °C|-4 °C
+¿A cuántos grados está el cero absoluto?|-273,15 °C|-100 °C|0 °C|-459 °C
+¿Cómo se llama el paso de sólido a gas sin pasar por líquido?|Sublimación|Evaporación|Fusión|Condensación
+¿Cómo se llama el paso de gas a líquido?|Condensación|Evaporación|Fusión|Solidificación
+¿Cómo se llama el paso de sólido a líquido?|Fusión|Sublimación|Condensación|Evaporación
+¿Qué pH tiene el agua pura?|7|0|14|5
+¿Qué tipo de sustancia tiene un pH menor que 7?|Ácido|Base|Neutro|Sal
+¿Qué partícula del átomo tiene carga negativa?|Electrón|Protón|Neutrón|Quark
+¿Qué partícula del átomo tiene carga positiva?|Protón|Electrón|Neutrón|Fotón
+¿Qué partícula del átomo no tiene carga?|Neutrón|Protón|Electrón|Positrón
+¿Cómo se llama la partícula de la luz?|Fotón|Electrón|Gluon|Neutrino
+¿Qué partícula se confirmó en el CERN en 2012?|Bosón de Higgs|Neutrino|Electrón|Taquión
+¿A qué velocidad viaja la luz, aproximadamente?|300 000 km/s|300 000 km/h|150 000 km/s|340 m/s
+¿A qué velocidad viaja el sonido en el aire, aproximadamente?|340 m/s|340 km/h|300 000 km/s|1000 m/s
+¿En qué medio no se propaga el sonido?|El vacío|El agua|El acero|El aire
+¿Cuál es la unidad de fuerza del sistema internacional?|Newton|Julio|Vatio|Pascal
+¿Cuál es la unidad de energía del sistema internacional?|Julio|Newton|Vatio|Voltio
+¿Cuál es la unidad de potencia del sistema internacional?|Vatio|Julio|Amperio|Newton
+¿Cuál es la unidad de presión del sistema internacional?|Pascal|Newton|Bar|Atmósfera
+¿Cuál es la unidad de resistencia eléctrica?|Ohmio|Voltio|Amperio|Vatio
+¿Cuál es la unidad de frecuencia?|Hercio|Decibelio|Lux|Tesla
+¿En qué unidad se mide la intensidad del sonido?|Decibelio|Hercio|Lux|Vatio
+¿Qué escala mide la magnitud de los terremotos?|Richter|Beaufort|Celsius|Mohs
+¿Qué escala mide la fuerza del viento por sus efectos?|Beaufort|Richter|Mohs|Scoville
+¿Qué escala mide lo que pica un pimiento?|Scoville|Richter|Beaufort|Mohs
+¿Cuál es la famosa ecuación de Einstein?|E = mc²|F = ma|a² + b² = c²|PV = nRT
+¿Qué fruta cayó de un árbol e inspiró a Newton, según la historia?|Manzana|Pera|Naranja|Higo
+¿Qué ley de Newton dice que a toda acción corresponde una reacción?|Tercera|Primera|Segunda|Cuarta
+¿Qué científico formuló el principio de incertidumbre?|Heisenberg|Bohr|Einstein|Planck
+¿Qué científico imaginó un gato vivo y muerto a la vez?|Schrödinger|Heisenberg|Dirac|Pauli
+¿Qué científico británico con ELA escribió «Historia del tiempo»?|Stephen Hawking|Roger Penrose|Carl Sagan|Richard Feynman
+¿Quién presentó la serie original «Cosmos»?|Carl Sagan|Stephen Hawking|Neil deGrasse Tyson|Félix Rodríguez de la Fuente
+¿Quién presentó «El hombre y la tierra»?|Félix Rodríguez de la Fuente|Jacques Cousteau|Miguel de la Quadra-Salcedo|David Attenborough
+¿Qué científico propuso que la Tierra gira alrededor del Sol en 1543?|Copérnico|Galileo|Kepler|Ptolomeo
+¿Qué astrónomo descubrió que las órbitas de los planetas son elipses?|Kepler|Copérnico|Newton|Hubble
+¿En qué barco viajó Darwin?|Beagle|Endeavour|Bounty|Victoria
+¿Qué aves estudió Darwin en las Galápagos?|Pinzones|Loros|Gaviotas|Pingüinos
+¿Qué plantas usó Mendel en sus experimentos?|Guisantes|Judías|Tomates|Trigo
+¿Cuántos premios Nobel ganó Marie Curie?|2|1|3|0
+¿En qué país nació Marie Curie?|Polonia|Francia|Rusia|Alemania
+¿Quiénes recibieron el Nobel por la estructura del ADN con Wilkins?|Watson y Crick|Pasteur y Koch|Banting y Best|Franklin y Pauling
+¿Qué científica obtuvo la imagen del ADN llamada Fotografía 51?|Rosalind Franklin|Marie Curie|Lise Meitner|Barbara McClintock
+¿Quién desarrolló la vacuna contra la rabia?|Louis Pasteur|Edward Jenner|Robert Koch|Alexander Fleming
+¿Quién desarrolló la primera vacuna eficaz contra la polio?|Jonas Salk|Louis Pasteur|Edward Jenner|Albert Schweitzer
+¿Qué primatóloga vivió entre chimpancés en Tanzania?|Jane Goodall|Dian Fossey|Biruté Galdikas|Margaret Mead
+¿Con qué animales trabajó Dian Fossey?|Gorilas|Chimpancés|Orangutanes|Elefantes
+¿Cómo se llamó la primera oveja clonada?|Dolly|Molly|Polly|Betty
+¿Qué forma tiene la molécula de ADN?|Doble hélice|Esfera|Cubo|Anillo
+¿Cuántos cromosomas tiene una célula humana normal?|46|23|48|44
+¿Qué cromosomas tiene normalmente un hombre?|XY|XX|YY|XO
+¿Qué bases forman el ADN, además de guanina, citosina y timina?|Adenina|Uracilo|Insulina|Lisina
+¿Qué parte de la célula contiene el ADN principal?|Núcleo|Membrana|Ribosoma|Vacuola
+¿Qué parte de la célula produce energía?|Mitocondria|Núcleo|Ribosoma|Lisosoma
+¿Qué sustancia da el color verde a las plantas?|Clorofila|Melanina|Caroteno|Hemoglobina
+¿Qué sustancia da color a la piel humana?|Melanina|Clorofila|Hemoglobina|Queratina
+¿Qué sustancia transporta el oxígeno en la sangre?|Hemoglobina|Insulina|Melanina|Colágeno
+¿De qué proteína están hechas las uñas y el pelo?|Queratina|Colágeno|Elastina|Caseína
+¿Cuántos huesos tiene un adulto?|206|300|180|250
+¿Cuál es el hueso más largo del cuerpo humano?|Fémur|Tibia|Húmero|Peroné
+¿Cuál es el hueso más pequeño del cuerpo humano?|Estribo|Martillo|Yunque|Falange
+¿Cuál es el órgano más grande del cuerpo humano?|Piel|Hígado|Cerebro|Pulmón
+¿Cuál es la arteria más grande del cuerpo humano?|Aorta|Carótida|Femoral|Pulmonar
+¿Cuántos dientes tiene un adulto con las muelas del juicio?|32|28|30|36
+¿Cuántos dientes de leche tiene un niño?|20|24|28|32
+¿Cuántas cámaras tiene el corazón humano?|4|2|3|6
+¿Cuántas vértebras cervicales tiene una persona?|7|5|12|9
+¿Cuántos pares de costillas tiene una persona?|12|10|14|11
+¿Cuántos pulmones tiene una persona?|2|1|3|4
+¿Qué pulmón es más grande?|El derecho|El izquierdo|Son iguales|Depende de la mano dominante
+¿Cuánta sangre tiene un adulto, más o menos?|5 litros|2 litros|10 litros|1 litro
+¿Cuál es el grupo sanguíneo donante universal?|0 negativo|AB positivo|A positivo|B negativo
+¿Cuál es el grupo sanguíneo receptor universal?|AB positivo|0 negativo|A negativo|B positivo
+¿Qué células de la sangre defienden de las infecciones?|Glóbulos blancos|Glóbulos rojos|Plaquetas|Neuronas
+¿Qué células de la sangre ayudan a coagular?|Plaquetas|Glóbulos blancos|Glóbulos rojos|Neuronas
+¿Cuál es la temperatura normal del cuerpo humano, más o menos?|36,5 °C|38 °C|35 °C|40 °C
+¿Cómo se llaman las células del cerebro que transmiten impulsos?|Neuronas|Glóbulos|Plaquetas|Miocitos
+¿Qué parte del ojo tiene color?|Iris|Pupila|Retina|Córnea
+¿Qué parte del ojo se agranda en la oscuridad?|Pupila|Iris|Córnea|Cristalino
+¿Qué defecto de la vista impide ver bien de lejos?|Miopía|Hipermetropía|Presbicia|Astigmatismo
+¿Cómo se llama la vista cansada?|Presbicia|Miopía|Astigmatismo|Estrabismo
+¿Cómo se llama no distinguir bien algunos colores?|Daltonismo|Miopía|Albinismo|Glaucoma
+¿Qué lente del ojo se opaca con las cataratas?|Cristalino|Córnea|Retina|Iris
+¿Cuál es el quinto sabor básico, además de dulce, salado, ácido y amargo?|Umami|Picante|Agrio|Metálico
+¿Cómo se llama la falta de olfato?|Anosmia|Ageusia|Afonía|Amnesia
+¿Cómo se llama la pérdida de memoria?|Amnesia|Afasia|Anosmia|Insomnio
+¿Cómo se llama la dificultad para dormir?|Insomnio|Narcolepsia|Apnea|Sonambulismo
+¿Qué enfermedad causa la falta de insulina?|Diabetes|Anemia|Gota|Escorbuto
+¿Qué enfermedad causa la falta de vitamina C?|Escorbuto|Raquitismo|Beriberi|Anemia
+¿Qué enfermedad causa la falta de hierro?|Anemia|Escorbuto|Diabetes|Gota
+¿Qué enfermedad transmite el mosquito Anopheles?|Malaria|Dengue|Rabia|Tifus
+¿Qué enfermedad fue la primera erradicada del mundo?|Viruela|Polio|Sarampión|Peste
+¿Contra qué tipo de microbios sirven los antibióticos?|Bacterias|Virus|Hongos|Priones
+¿Qué microbio causa la gripe?|Un virus|Una bacteria|Un hongo|Un parásito
+¿De qué árbol se obtenía el principio de la aspirina?|Sauce|Pino|Roble|Eucalipto
+¿Cómo se llama el médico que duerme al paciente en una operación?|Anestesista|Cirujano|Radiólogo|Internista
+¿Cuál es el animal más grande que ha existido, que se sepa?|Ballena azul|Elefante africano|Megalodón|Argentinosaurio
+¿Cuál es el animal terrestre más grande?|Elefante africano|Jirafa|Rinoceronte|Hipopótamo
+¿Cuál es el animal terrestre más rápido?|Guepardo|León|Gacela|Avestruz
+¿Cuál es el animal más alto?|Jirafa|Elefante|Avestruz|Camello
+¿Cuál es el ave más grande?|Avestruz|Cóndor|Emú|Albatros
+¿Cuál es el ave más pequeña?|Colibrí zunzuncito|Gorrión|Jilguero|Reyezuelo
+¿Cuál es el ave más rápida en picado?|Halcón peregrino|Águila real|Vencejo|Cóndor
+¿Cuál es el pez más grande?|Tiburón ballena|Tiburón blanco|Pez luna|Atún rojo
+¿Cuál es el felino más grande?|Tigre|León|Jaguar|Leopardo
+¿Cuál es el reptil vivo más grande?|Cocodrilo marino|Dragón de Komodo|Anaconda|Tortuga laúd
+¿Cuál es el primate más grande?|Gorila|Orangután|Chimpancé|Babuino
+¿Qué animal tiene las huellas dactilares muy parecidas a las humanas?|Koala|Perro|Mapache|Canguro
+¿Qué animal duerme colgado boca abajo?|Murciélago|Koala|Perezoso|Ardilla
+¿Qué mamífero puede volar de verdad?|Murciélago|Ardilla voladora|Petauro|Colugo
+¿Qué mamíferos ponen huevos, además del equidna?|Ornitorrinco|Canguro|Armadillo|Oso hormiguero
+¿Cuántos corazones tiene un pulpo?|3|1|2|8
+¿Cuántos brazos tiene un pulpo?|8|10|6|12
+¿Cuántos brazos tiene normalmente una estrella de mar?|5|6|8|4
+¿Cuántas patas tiene una araña?|8|6|10|12
+¿Cuántas patas tiene un insecto?|6|8|4|10
+¿Cuántas patas tiene un cangrejo, contando las pinzas?|10|8|6|12
+¿Cuántas jorobas tiene un dromedario?|1|2|3|0
+¿Cuántas jorobas tiene un camello bactriano?|2|1|3|0
+¿Cuántos estómagos o cavidades gástricas tiene una vaca?|4|1|2|3
+¿De qué color es la sangre de un pulpo?|Azul|Roja|Verde|Transparente
+¿De qué color es la piel de un oso polar bajo el pelo?|Negra|Blanca|Rosa|Gris
+¿De qué color es la lengua de la jirafa?|Morada oscura|Rosa claro|Amarilla|Verde
+¿Qué animal cambia de color y mueve los ojos por separado?|Camaleón|Iguana|Salamandra|Gecko
+¿Qué animal es famoso por construir presas?|Castor|Nutria|Marmota|Tejón
+¿Qué comen los koalas?|Hojas de eucalipto|Bambú|Fruta|Insectos
+¿Qué comen los pandas gigantes casi siempre?|Bambú|Eucalipto|Pescado|Miel
+¿Qué comen los osos hormigueros, además de termitas?|Hormigas|Miel|Gusanos|Raíces
+¿De qué continente son los canguros?|Oceanía|África|Asia|América
+¿De qué continente son los pandas?|Asia|África|Oceanía|América
+¿De qué continente son las llamas?|América|Asia|África|Oceanía
+¿En qué hemisferio viven casi todos los pingüinos?|Sur|Norte|En los dos por igual|Oriental
+¿De qué isla es originario el lémur?|Madagascar|Borneo|Tasmania|Nueva Guinea
+¿De qué país son los dragones de Komodo?|Indonesia|Australia|Filipinas|India
+¿Qué macho lleva los huevos en una bolsa hasta que nacen las crías?|Caballito de mar|Canguro|Pingüino|Rana
+¿Quién incuba el huevo del pingüino emperador durante el invierno?|El macho|La hembra|Los dos a la vez|Nadie
+¿Cómo se llama la abeja que pone los huevos?|Reina|Obrera|Zángano|Soldado
+¿Cómo se llama el macho de la abeja?|Zángano|Obrera|Reina|Abejorro
+¿Qué fabrican las abejas además de la miel?|Cera|Seda|Ámbar|Resina
+¿Qué insecto produce la seda?|Gusano de seda|Araña|Hormiga|Libélula
+¿En qué se convierte una oruga?|Mariposa|Escarabajo|Libélula|Abeja
+¿Cómo se llama la transformación de la oruga en mariposa?|Metamorfosis|Fotosíntesis|Mutación|Mitosis
+¿Qué insecto hembra se come a veces al macho al aparearse?|Mantis religiosa|Mariquita|Libélula|Grillo
+¿Qué insectos emiten luz por la noche?|Luciérnagas|Grillos|Polillas|Cigarras
+¿Cómo se llama la casa de las hormigas?|Hormiguero|Colmena|Termitero|Madriguera
+¿Cómo se llama el refugio excavado por los conejos?|Madriguera|Guarida|Nido|Cueva
+¿Cómo se llama un grupo de lobos?|Manada|Rebaño|Bandada|Piara
+¿Cómo se llama un grupo de cerdos?|Piara|Jauría|Rebaño|Recua
+¿Cómo se llama un grupo de perros de caza?|Jauría|Manada|Piara|Enjambre
+¿Cómo se llama un grupo de peces?|Banco|Bandada|Enjambre|Rebaño
+¿Cómo se llama un grupo de abejas?|Enjambre|Bandada|Banco|Nube
+¿Cómo se llama el animal que solo come plantas?|Herbívoro|Carnívoro|Omnívoro|Insectívoro
+¿Cómo se llama el animal que come de todo?|Omnívoro|Herbívoro|Carnívoro|Carroñero
+¿Cómo se llama el animal que tiene columna vertebral?|Vertebrado|Invertebrado|Molusco|Artrópodo
+¿Cómo se llama dormir durante todo el invierno?|Hibernar|Migrar|Mudar|Incubar
+¿Qué hacen las golondrinas en otoño?|Migrar|Hibernar|Poner huevos|Mudar a blanco
+¿Cómo se llaman los animales activos por la noche?|Nocturnos|Diurnos|Crepusculares|Anfibios
+¿Qué dinosaurio tenía tres cuernos?|Triceratops|Estegosaurio|Diplodocus|Velocirraptor
+¿Qué dinosaurio tenía placas en la espalda y púas en la cola?|Estegosaurio|Triceratops|Iguanodonte|Braquiosaurio
+¿Qué impacto se cree que acabó con los dinosaurios?|El de un asteroide|El de la Luna|El de un cometa de hielo gigante|El de un planeta
+¿Hace cuántos millones de años se extinguieron los dinosaurios no avianos?|66|6|230|500
+¿De qué grupo de dinosaurios proceden las aves?|Terópodos|Saurópodos|Ceratópsidos|Estegosaurios
+¿Qué elefante prehistórico tenía mucho pelo?|Mamut|Megaterio|Mastín|Smilodon
+¿Qué ave no voladora se extinguió en la isla Mauricio en el siglo XVII?|Dodo|Moa|Alca gigante|Kiwi
+¿Qué ave no voladora es el símbolo de Nueva Zelanda?|Kiwi|Emú|Dodo|Casuario
+¿Cuál es el árbol más alto del mundo?|Secuoya roja|Baobab|Eucalipto|Abeto
+¿De qué árbol son las bellotas?|Encina o roble|Castaño|Haya|Pino
+¿De qué árbol son las piñas con piñones?|Pino|Abeto rojo|Ciprés|Cedro
+¿De qué árbol son las aceitunas?|Olivo|Acebuche|Almendro|Laurel
+¿De qué árbol se saca el corcho?|Alcornoque|Encina|Pino|Haya
+¿De qué planta se saca la harina blanca normal?|Trigo|Maíz|Cebada|Arroz
+¿Cómo se llaman los árboles que pierden la hoja?|Caducifolios|Perennes|Coníferas|Epífitos
+¿Cómo se llama la parte de la flor que produce el polen?|Estambre|Pistilo|Sépalo|Pétalo
+¿Cómo se llama la planta carnívora con hojas en forma de trampa que se cierra?|Venus atrapamoscas|Drosera|Nepenthes|Sarracenia
+¿Qué planta del desierto guarda agua en su tallo?|Cactus|Helecho|Musgo|Nenúfar
+¿Qué fruto seco viene del castaño?|Castaña|Nuez|Avellana|Bellota
+¿Qué parte de la planta es la zanahoria?|Raíz|Tallo|Fruto|Hoja
+¿Qué parte de la planta es la patata?|Tallo subterráneo|Raíz|Fruto|Semilla
+¿Qué parte de la planta es el tomate?|Fruto|Raíz|Tallo|Hoja
+¿Qué son los champiñones?|Hongos|Plantas|Algas|Bacterias
+¿Qué seta roja con puntos blancos es venenosa?|Amanita muscaria|Níscalo|Boletus|Champiñón
+¿Cómo se llama la asociación de un hongo y un alga?|Liquen|Musgo|Helecho|Micelio
+¿Cómo se llama la capa de la atmósfera donde vivimos?|Troposfera|Estratosfera|Mesosfera|Ionosfera
+¿Qué capa protege de los rayos ultravioleta?|Capa de ozono|Troposfera|Magnetosfera|Corteza
+¿Cómo se llama la capa exterior de la Tierra?|Corteza|Manto|Núcleo|Astenosfera
+¿De qué metal es sobre todo el núcleo de la Tierra?|Hierro|Oro|Plomo|Cobre
+¿Cómo se llama la roca fundida dentro de la Tierra?|Magma|Lava|Basalto|Granito
+¿Cómo se llama la roca fundida cuando sale del volcán?|Lava|Magma|Ceniza|Obsidiana
+¿Qué tipo de roca es el granito?|Ígnea|Sedimentaria|Metamórfica|Caliza
+¿Qué roca volcánica flota en el agua?|Piedra pómez|Obsidiana|Basalto|Granito
+¿Qué roca metamórfica viene de la caliza?|Mármol|Pizarra|Granito|Cuarcita
+¿Cómo se llama el punto de la superficie sobre el origen de un terremoto?|Epicentro|Hipocentro|Falla|Réplica
+¿Qué ola gigante puede causar un terremoto submarino?|Tsunami|Marea viva|Resaca|Mar de fondo
+¿Cómo se llaman las columnas que cuelgan del techo de las cuevas?|Estalactitas|Estalagmitas|Geodas|Dolinas
+¿Cómo se llaman las columnas que crecen desde el suelo de las cuevas?|Estalagmitas|Estalactitas|Geodas|Simas
+¿Cómo se llama el supercontinente que existió hace 300 millones de años?|Pangea|Gondwana|Laurasia|Atlántida
+¿Qué nubes son altas y finas, como plumas?|Cirros|Cúmulos|Estratos|Nimbos
+¿Qué nubes causan las tormentas?|Cumulonimbos|Cirros|Estratos|Altocúmulos
+¿Cuántos colores tiene el arcoíris, según la tradición?|7|6|8|5
+¿Cuál es el primer color del arcoíris por la parte de fuera?|Rojo|Violeta|Azul|Amarillo
+¿Cuáles son los colores primarios de la luz?|Rojo, verde y azul|Rojo, amarillo y azul|Cian, magenta y amarillo|Blanco y negro
+¿Cómo se llaman las luces del cielo cerca del polo norte?|Auroras boreales|Auroras australes|Fuegos fatuos|Estrellas fugaces
+¿Qué fenómeno del Pacífico calienta el mar cada pocos años?|El Niño|La Niña|El Bora|El monzón
+¿Cómo se llaman los vientos con lluvias fuertes del sur de Asia?|Monzones|Alisios|Sirocos|Tramontanas
+¿En qué sentido giran los huracanes en el hemisferio norte?|Antihorario|Horario|Depende del mes|No giran
+¿Cómo se llaman los huracanes en el Pacífico oeste?|Tifones|Tornados|Monzones|Galernas
+¿Qué gas es el principal responsable del calentamiento global?|Dióxido de carbono|Oxígeno|Nitrógeno|Helio
+¿Qué gas emiten las vacas al digerir?|Metano|Oxígeno|Helio|Cloro
+¿Cómo se llama la energía que se obtiene del viento?|Eólica|Solar|Hidráulica|Geotérmica
+¿Cómo se llama la energía que se obtiene del calor interno de la Tierra?|Geotérmica|Eólica|Nuclear|Mareomotriz
+¿Qué material se separa por fisión en las centrales nucleares?|Uranio|Carbón|Hierro|Plata
+¿Qué proceso ocurre en el Sol para producir energía?|Fusión nuclear|Fisión nuclear|Combustión|Electrólisis
+¿Qué científico serbio destacó con la corriente alterna?|Nikola Tesla|Thomas Edison|Guglielmo Marconi|Alessandro Volta
+¿Con qué animal experimentó Galvani para estudiar la electricidad?|Ranas|Ratones|Palomas|Perros
+¿A qué familia o grupo pertenece el lobo?|Cánidos|Marsupiales|Primates|Équidos
+¿A qué familia o grupo pertenece el lince?|Félidos|Cánidos|Arácnidos|Roedores
+¿A qué familia o grupo pertenece el gorila?|Primates|Cánidos|Cetáceos|Roedores
+¿A qué familia o grupo pertenece el ratón?|Roedores|Primates|Dípteros|Cérvidos
+¿A qué familia o grupo pertenece el alacrán?|Arácnidos|Roedores|Équidos|Dípteros
+¿A qué familia o grupo pertenece la cebra?|Équidos|Cánidos|Arácnidos|Pinnípedos
+¿A qué familia o grupo pertenece el ciervo?|Cérvidos|Anuros|Marsupiales|Arácnidos
+¿A qué familia o grupo pertenece la foca?|Pinnípedos|Félidos|Marsupiales|Primates
+¿A qué familia o grupo pertenece la ballena?|Cetáceos|Arácnidos|Cánidos|Primates
+¿A qué familia o grupo pertenece el canguro?|Marsupiales|Coleópteros|Cánidos|Roedores
+¿A qué familia o grupo pertenece la mosca?|Dípteros|Cetáceos|Pinnípedos|Équidos
+¿A qué familia o grupo pertenece el escarabajo?|Coleópteros|Primates|Anuros|Dípteros
+¿A qué familia o grupo pertenece el sapo?|Anuros|Marsupiales|Cánidos|Cérvidos
+¿Cuál es el número atómico del oxígeno?|8|2|7|26
+¿Cuál es el número atómico del nitrógeno?|7|3|79|2
+¿Cuál es el número atómico del helio?|2|3|7|79
+¿Cuál es el número atómico del hierro?|26|3|2|79
+¿Cuál es el número atómico del oro?|79|2|3|26
+¿Cuál es el número atómico del litio?|3|26|7|8
+¿Cuántos días tarda más o menos en dar la vuelta al Sol Mercurio?|88|365|687|225
+¿Cuántos días tarda más o menos en dar la vuelta al Sol Venus?|225|88|365|687
+¿Cuántos días tarda más o menos en dar la vuelta al Sol la Tierra?|365|225|88|687
+¿Cuántos días tarda más o menos en dar la vuelta al Sol Marte?|687|365|88|225
+¿Cuál es el único satélite natural de la Tierra?|La Luna|Fobos|Titán|Sputnik
+¿Qué galaxia chocará con la nuestra dentro de miles de millones de años, según se cree?|Andrómeda|El Triángulo|El Sombrero|El Remolino
+¿Qué nave pasó junto a Plutón en 2015?|New Horizons|Voyager 2|Cassini|Juno
+¿Qué sonda es el objeto humano más lejano de la Tierra?|Voyager 1|Voyager 2|Pioneer 10|New Horizons
+¿Qué robot llegó a Marte en 2021?|Perseverance|Curiosity|Opportunity|Spirit
+¿Cómo se llama el transbordador que explotó al despegar en 1986?|Challenger|Columbia|Discovery|Atlantis
+¿Qué país puso una nave en la cara oculta de la Luna en 2019?|China|India|Rusia|Japón
+¿Cada cuántos años pasa cerca de la Tierra el cometa Halley?|76|50|100|12
+¿En qué año pasó por última vez el cometa Halley?|1986|1997|2001|1969
+¿Cómo se llama la roca del espacio que llega al suelo?|Meteorito|Meteoro|Cometa|Asteroide
+¿Cómo se llaman las estrellas fugaces de agosto?|Perseidas|Leónidas|Gemínidas|Cuadrántidas
+¿Con qué santo se relacionan las Perseidas?|San Lorenzo|San Juan|San Roque|San Bartolomé
+¿Qué hueso del cuerpo tiene forma de mariposa y está en la base del cráneo?|Esfenoides|Etmoides|Occipital|Maxilar
+¿Qué glándula del cuello regula el metabolismo?|Tiroides|Hipófisis|Páncreas|Timo
+¿Qué hormona se dispara con un susto?|Adrenalina|Insulina|Melatonina|Estrógeno
+¿Qué hormona regula el sueño?|Melatonina|Adrenalina|Insulina|Cortisol
+¿Qué músculo es el más grande del cuerpo humano?|Glúteo mayor|Bíceps|Cuádriceps|Dorsal ancho
+¿Qué músculo está en la parte de atrás de la pierna, bajo la rodilla?|Gemelo|Bíceps|Tríceps|Cuádriceps
+¿Cómo se llama el tubo por el que pasa el aire a los pulmones?|Tráquea|Esófago|Aorta|Faringe
+¿Cómo se llama el tubo que lleva la comida al estómago?|Esófago|Tráquea|Duodeno|Laringe
+¿Cuánto mide el intestino delgado de un adulto, más o menos?|6 metros|1 metro|15 metros|50 centímetros
+¿Cuántos meses dura un embarazo humano?|9|7|10|12
+¿Cuántos meses dura más o menos el embarazo de una elefanta?|22|9|12|15
+¿Cómo se llama el cambio brusco en el ADN?|Mutación|Mitosis|Meiosis|Clonación
+¿Cómo se llama la división de una célula en dos iguales?|Mitosis|Meiosis|Ósmosis|Fagocitosis
+¿Cómo se llama el paso de agua a través de una membrana?|Ósmosis|Mitosis|Fotosíntesis|Sublimación
+¿Cuál es la célula más grande del cuerpo humano?|Óvulo|Espermatozoide|Neurona|Glóbulo rojo
+¿Qué enfermedad de los huesos aumenta con la edad y los hace frágiles?|Osteoporosis|Artritis|Anemia|Escoliosis
+¿Qué trastorno desvía la columna hacia un lado?|Escoliosis|Lordosis|Artrosis|Hernia
+¿Cómo se llama la medicina que alivia el dolor?|Analgésico|Antibiótico|Diurético|Antihistamínico
+¿Cómo se llama la medicina contra la alergia?|Antihistamínico|Antibiótico|Analgésico|Laxante
+¿Qué prueba médica usa ultrasonidos para ver a un feto?|Ecografía|Radiografía|Resonancia|Escáner
+¿Qué prueba registra la actividad eléctrica del corazón?|Electrocardiograma|Electroencefalograma|Ecografía|Espirometría
+¿Qué cirujano hizo el primer trasplante de corazón en 1967?|Christiaan Barnard|Joseph Murray|Michael DeBakey|Josep Trueta
+¿Qué significan las siglas ADN?|Ácido desoxirribonucleico|Ácido dinucleico natural|Agente de datos nucleares|Análisis del núcleo
+¿Qué significan las siglas OMS?|Organización Mundial de la Salud|Oficina Médica Superior|Orden de Médicos y Sanitarios|Organismo del Medio Sostenible
+¿Qué médico griego da nombre al juramento de los médicos?|Hipócrates|Galeno|Esculapio|Avicena
+¿Cuál es el animal más venenoso del mar, con tentáculos transparentes?|Avispa de mar|Medusa común|Pulpo|Erizo
+¿Qué animal marino echa tinta para huir?|Calamar|Medusa|Langosta|Tiburón
+¿Qué pez se hincha cuando se siente en peligro?|Pez globo|Pez payaso|Pez espada|Pez luna
+¿Entre los tentáculos de qué animal vive el pez payaso?|Anémona|Medusa|Pulpo|Calamar
+¿Dónde nacen los salmones?|En ríos|En mar abierto|En lagos salados|En pantanos
+¿Dónde se reproducen las anguilas europeas?|En el mar de los Sargazos|En el mar del Norte|En el Miño|En el Mediterráneo
+¿Qué ballena tiene un colmillo largo como un cuerno?|Narval|Beluga|Cachalote|Orca
+¿A qué familia pertenece la orca?|Delfines|Tiburones|Focas|Ballenas con barbas
+¿Con qué respiran los peces?|Branquias|Pulmones|Tráqueas|Escamas
+¿Cómo se llaman las placas que cubren el cuerpo de los peces?|Escamas|Plumas|Élitros|Quillas
+¿Qué árbol africano tiene un tronco enorme que guarda agua?|Baobab|Acacia|Ceiba|Secuoya
+¿Qué árbol da hojas usadas en la bandera de la paz?|Olivo|Laurel|Roble|Encina
+¿De qué planta se saca la vainilla?|De una orquídea|De un cactus|De una palmera|De un helecho
+¿De qué árbol sale el sirope típico de Canadá?|Arce|Abedul|Abeto|Fresno
+¿Qué flor gira siguiendo al Sol cuando es joven?|Girasol|Amapola|Margarita|Lirio
+¿De qué flor se saca el opio?|Amapola|Tulipán|Lirio|Loto
+¿Qué animal parece un tronco y tiene hocico más ancho que el cocodrilo?|Caimán|Iguana|Varano|Tritón
+¿Qué serpiente es la más larga del mundo?|Pitón reticulada|Anaconda verde|Cobra real|Boa constrictor
+¿Qué serpiente es la más pesada del mundo?|Anaconda verde|Pitón reticulada|Cobra real|Mamba negra
+¿Qué serpiente hace sonar la cola?|Cascabel|Cobra|Víbora|Coral
+¿Qué felino americano tiene manchas y es el más grande del continente?|Jaguar|Puma|Ocelote|Lince
+¿Cómo se llama el hijo de un burro y una yegua?|Mulo|Cebroide|Poni|Potro
+¿Qué ave pone sus huevos en nidos ajenos?|Cuco|Mirlo|Golondrina|Búho
+¿Qué ave puede girar la cabeza unos 270 grados?|Búho|Águila|Paloma|Gallina
+¿Qué ave rosa se apoya en una pata?|Flamenco|Garza|Cigüeña|Ibis
+¿De qué viene el color rosa de los flamencos?|De lo que comen|Del sol|De la sal|De la edad
+¿Cómo se llama la ciencia que clasifica a los seres vivos?|Taxonomía|Topología|Ecología|Etología
+¿Quién creó el sistema de nombres científicos en latín?|Linneo|Darwin|Aristóteles|Mendel
+¿Cuál es el nombre científico del ser humano?|Homo sapiens|Homo erectus|Homo habilis|Pan troglodytes
+¿Cuál es el nombre científico del lobo?|Canis lupus|Vulpes vulpes|Felis catus|Lynx pardinus

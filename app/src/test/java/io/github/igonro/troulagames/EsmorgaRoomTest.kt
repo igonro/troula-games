@@ -161,7 +161,11 @@ class EsmorgaRoomTest {
     @Test
     fun boardAndMinigamesTakeTurns() {
         val start = startEsmorga(names, EsmorgaOptions(rounds = 5), RoomMinis.keys.toList(), Random(4))
-        val room = EsmorgaRoom(start, RoomMinis.keys.toList()) { RaceRoom(names, it.active) { "Carta" } }
+        val room = EsmorgaRoom(
+            start,
+            RoomMinis.keys.toList(),
+            createQuiz = { StarQuizRoom(names, it.active, it.side.members, Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No"))) },
+        ) { RaceRoom(names, it.active) { "Carta" } }
         fun state() = esmorgaFromJson(room.view(0).getJSONObject("state"))
         val guest = names.indices.first { it != 0 && it != start.active }
         room.send(guest, "roll")
@@ -172,7 +176,7 @@ class EsmorgaRoomTest {
         while (state().phase != Esmorga.Phase.END) {
             check(steps++ < 1000) { "No termina" }
             val game = state()
-            assertEquals(game.phase in setOf(Esmorga.Phase.MINI, Esmorga.Phase.DUEL), room.view(1).has("mini"))
+            assertEquals(game.phase in setOf(Esmorga.Phase.MINI, Esmorga.Phase.DUEL, Esmorga.Phase.QUIZ), room.view(1).has("mini"))
             when (game.phase) {
                 Esmorga.Phase.MINI -> room.wait(45)
                 Esmorga.Phase.DUEL -> {
@@ -181,6 +185,10 @@ class EsmorgaRoomTest {
                     room.send(0, "next")
                     val gains = state().gains
                     assertTrue("$gains", gains[game.rival] > 0 && gains[game.current] <= 0)
+                }
+                Esmorga.Phase.QUIZ -> {
+                    room.send(names.indices.first { it != game.active }, "hit", true)
+                    assertEquals(game.side.stars + 1, state().side.stars)
                 }
                 Esmorga.Phase.REWARD, Esmorga.Phase.BONUS -> {
                     // Las monedas las reparte el anfitrión, para que dé tiempo a verlas.

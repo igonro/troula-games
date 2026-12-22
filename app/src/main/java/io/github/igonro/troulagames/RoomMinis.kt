@@ -25,6 +25,8 @@ const val MINI_TICK_MS = 500L
 private const val TICKS_PER_SECOND = (1000 / MINI_TICK_MS).toInt()
 private const val BOARD_CATEGORIES = 3
 private const val BOARD_CATEGORIES_SECONDS = 60
+private const val BOARD_QUESTIONS = 3
+private const val BOARD_QUESTION_SECONDS = 15
 
 /** Los juegos que se pueden meter en el tablero cuando hay un móvil por persona. */
 val RoomMinis = mapOf(
@@ -33,9 +35,11 @@ val RoomMinis = mapOf(
     Game.RONDAS to Mini(R.string.mini_rondas),
     Game.BOMBA to Mini(R.string.mini_room_bomba),
     Game.ARTISTA to Mini(R.string.mini_artista, 4),
+    Game.PREGUNTAS to Mini(R.string.mini_preguntas),
     Game.PISTA to Mini(R.string.mini_pista, 3),
     Game.RESPUESTAS to Mini(R.string.mini_respuestas, 3),
     Game.REBANO to Mini(R.string.mini_rebano, 4),
+    Game.GATILLO to Mini(R.string.mini_gatillo),
     Game.CATEGORIAS to Mini(R.string.mini_categorias),
     Game.DIBUJA to Mini(R.string.mini_room_dibuja),
     Game.PREFIERES to Mini(R.string.mini_room_prefieres, 3),
@@ -54,6 +58,7 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
         Game.PREFIERES -> PrefieresRoom(names, active, decks.draw("dilemas", decks.cards(R.raw.dilemas)))
         Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, ImpostorOptions(), decks).copy(singleVote = true))
         Game.ARTISTA -> ArtistaRoom(dealArtista(names, ArtistaOptions(laps = 1), decks))
+        Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, BOARD_QUESTIONS, BOARD_QUESTION_SECONDS) { drawQuestion(decks) }
         Game.PISTA -> PistaRoom(names, 1, active) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
         Game.RESPUESTAS -> RespuestasRoom(names, 1) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
         Game.REBANO -> RebanoRoom(names, single = true) { decks.draw("rebano", decks.cards(R.raw.rebano)) }

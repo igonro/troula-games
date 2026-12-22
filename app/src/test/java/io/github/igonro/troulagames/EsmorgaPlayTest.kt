@@ -82,6 +82,11 @@ class EsmorgaPlayTest : PlayTest() {
                     shows("¡BUM!")
                     tap("Jugador 1")
                 }
+                has("Ver la pregunta") -> {
+                    tap("Ver la pregunta")
+                    tap("Ver la solución")
+                    tap("Ha acertado")
+                }
                 has("Elige a quién retas. Quien gane se queda hasta 5 monedas del otro.") -> {
                     rule.onAllNodes(hasText("Jugador", substring = true) and hasClickAction()).onFirst().performClick()
                     tap("Empezar")

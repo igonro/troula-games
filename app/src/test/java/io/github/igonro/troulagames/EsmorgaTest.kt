@@ -111,6 +111,16 @@ class EsmorgaTest {
     }
 
     @Test
+    fun rightAnswersGiveAStar() {
+        val quiz = board(Tile.QUIZ, ana, leo).walk(1).send("play")
+        assertEquals(Phase.QUIZ, quiz.phase)
+        assertEquals(listOf(1, 0), quiz.finishQuiz(hit = true).sides.map { it.stars })
+        val missed = quiz.finishQuiz(hit = false)
+        assertEquals(quiz.sides, missed.sides)
+        assertEquals(1, missed.send("next").turn)
+    }
+
+    @Test
     fun surprisesChangeTheGame() {
         val landed = board(Tile.SURPRISE, ana.copy(square = 4), leo.copy(square = 9, coins = 2))
         fun after(surprise: Surprise) = landed.surprised(surprise, random)
@@ -164,6 +174,7 @@ class EsmorgaTest {
             game = when (game.phase) {
                 Phase.MINI -> game.finishGame(List(players) { random.nextInt(-2, 6) })
                 Phase.DUEL -> game.finishDuel(random.nextBoolean())
+                Phase.QUIZ -> game.finishQuiz(random.nextBoolean())
                 else -> {
                     val action = JSONObject().put("arrived", true).put("play", true).put("rival", other).put("next", true).put("roll", true)
                     if (random.nextBoolean()) action.put("double", true).put("choose", 3).put("rob", other)
