@@ -440,6 +440,11 @@
 
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
+    <string name="dibuja_draws">Dibuja %1$s</string>
+    <string name="dibuja_change">Cambiar palabra</string>
+    <string name="dibuja_guess">¿Qué es?</string>
+    <string name="dibuja_guessed">¡%1$s ha acertado!</string>
+    <string name="send">Enviar</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>
     <string name="dibuja_see">Ver la palabra</string>
 

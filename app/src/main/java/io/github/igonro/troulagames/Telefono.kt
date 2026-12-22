@@ -31,7 +31,7 @@ fun strokesFromJson(json: JSONArray): List<PenStroke> = List(json.length()) { in
 }
 
 /** Comprueba un dibujo que llega de otro móvil. */
-private fun validStrokes(json: JSONArray?): Boolean {
+fun validStrokes(json: JSONArray?): Boolean {
     if (json == null || json.length() > MAX_STROKES) return false
     return (0 until json.length()).all { index ->
         val stroke = json.optJSONArray(index) ?: return false

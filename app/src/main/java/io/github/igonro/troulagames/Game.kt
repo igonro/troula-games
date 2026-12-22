@@ -47,7 +47,7 @@ enum class Game(
     CODIGO(R.string.codigo_name, R.string.codigo_tagline, R.array.codigo_steps, R.drawable.game_codigo, CORAL, ONE_OR_MORE, 4),
     CATEGORIAS(R.string.categorias_name, R.string.categorias_tagline, R.array.categorias_steps, R.drawable.game_categorias, MINT, SEVERAL, 2),
     CAOS(R.string.caos_name, R.string.caos_tagline, R.array.caos_steps, R.drawable.game_caos, VIOLET, SEVERAL, 2, 8),
-    DIBUJA(R.string.dibuja_name, R.string.dibuja_tagline, R.array.dibuja_steps, R.drawable.game_dibuja, PINK, ONE, 4),
+    DIBUJA(R.string.dibuja_name, R.string.dibuja_tagline, R.array.dibuja_steps, R.drawable.game_dibuja, PINK, ONE_OR_MORE, 4),
     PREFIERES(R.string.prefieres_name, R.string.prefieres_tagline, R.array.prefieres_steps, R.drawable.game_prefieres, YELLOW, ONE, 2),
     ;
 
@@ -55,5 +55,5 @@ enum class Game(
     val playsOnOnePhone get() = devices != SEVERAL
 
     /** Se puede jugar en una sala, con un móvil por persona. Las pantallas extra de Código secreto no se conectan. */
-    val playsInRoom get() = devices == SEVERAL || this == PISTA
+    val playsInRoom get() = devices == SEVERAL || this == PISTA || this == DIBUJA
 }

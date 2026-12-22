@@ -1,0 +1,213 @@
+package io.github.igonro.troulagames
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
+import org.json.JSONArray
+import org.json.JSONObject
+
+private const val SECONDS = 90
+private const val MAX_GUESS = 40
+private const val SHOWN_GUESSES = 6
+
+/** Puntos por acertar en primer lugar, en segundo... El resto se lleva los últimos. */
+private val GuessPoints = listOf(10, 8, 6, 5)
+
+/** La palabra con rayas en lugar de letras. */
+fun masked(word: String) = word.map { if (it.isLetterOrDigit()) '_' else it }.joinToString(" ")
+
+/** Dibuja y adivina con un móvil por persona: una dibuja en directo y las demás escriben qué creen que es. */
+class DibujaRoom(private val names: List<String>, private val rounds: Int, private val drawWord: () -> String) : RoomGame {
+    private enum class Phase { DRAW, RESULT, END }
+
+    private class Guess(val player: Int, val text: String, val hit: Boolean)
+
+    private var phase = Phase.DRAW
+    private var turn = 0
+    private var word = drawWord()
+    private var strokes = JSONArray()
+    private var guesses = emptyList<Guess>()
+    private val scores = IntArray(names.size)
+    private val drawer get() = turn % names.size
+    private val winners get() = guesses.filter { it.hit }.map { it.player }
+
+    override fun act(player: Int, action: JSONObject) {
+        val isHost = player == 0
+        when (phase) {
+            Phase.DRAW -> {
+                if (player == drawer) {
+                    action.optJSONArray("strokes")?.takeIf(::validStrokes)?.let { strokes = it }
+                    if (action.has("change") && strokes.length() == 0 && guesses.isEmpty()) word = drawWord()
+                } else {
+                    guess(player, action.optString("guess").trim().take(MAX_GUESS))
+                }
+                if (winners.size == names.size - 1 || (isHost && action.has("timeUp"))) finishTurn()
+            }
+            Phase.RESULT -> if (isHost && action.has("next")) nextTurn()
+            Phase.END -> Unit
+        }
+    }
+
+    private fun guess(player: Int, text: String) {
+        if (text.isEmpty() || player in winners) return
+        guesses = guesses + Guess(player, text, normalized(text) == normalized(word))
+    }
+
+    private fun finishTurn() {
+        val points = winners.indices.map { GuessPoints[it.coerceAtMost(GuessPoints.lastIndex)] }
+        winners.forEachIndexed { index, player -> scores[player] += points[index] }
+        // Quien dibuja se lleva la media, así que le interesa que acierten todos y cuanto antes.
+        scores[drawer] += points.sum() / (names.size - 1)
+        phase = Phase.RESULT
+    }
+
+    private fun nextTurn() {
+        if (++turn == rounds * names.size) {
+            phase = Phase.END
+            return
+        }
+        word = drawWord()
+        strokes = JSONArray()
+        guesses = emptyList()
+        phase = Phase.DRAW
+    }
+
+    override fun view(player: Int): JSONObject {
+        val view = JSONObject().put("phase", phase.name)
+        if (phase == Phase.END) return view.put("scores", scoresToJson(names, scores))
+        view.put("turn", turn).put("round", turn / names.size + 1).put("rounds", rounds).put("drawer", names[drawer])
+            .put("strokes", strokes)
+        if (phase == Phase.RESULT) {
+            return view.put("word", word).put("scores", scoresToJson(names, scores)).put("last", turn == rounds * names.size - 1)
+        }
+        val draws = player == drawer
+        val knows = draws || player in winners
+        return view.put("draws", draws).put("knows", knows).put("word", if (knows) word else masked(word)).put(
+            "guesses",
+            JSONArray(
+                guesses.takeLast(SHOWN_GUESSES).reversed().map {
+                    // El acierto no enseña la palabra a quien sigue pensando.
+                    JSONObject().put("name", names[it.player]).put("hit", it.hit).put("text", if (it.hit) "" else it.text)
+                },
+            ),
+        )
+    }
+}
+
+@Composable
+fun DibujaScreen(play: RoomPlay) {
+    val view = play.view
+    val phase = view.getString("phase")
+    val turn = view.optInt("turn")
+    val draws = view.optBoolean("draws")
+    val knows = view.optBoolean("knows")
+    // Quien dibuja usa sus propios trazos, para no esperar a que vuelvan del anfitrión.
+    var strokes by rememberSaveable(turn) { mutableStateOf(emptyList<PenStroke>()) }
+    var pen by rememberSaveable { mutableIntStateOf(0) }
+    fun update(value: List<PenStroke>) {
+        strokes = value
+        play.send(JSONObject().put("strokes", strokesToJson(value)))
+    }
+    PlayScreen(
+        Game.DIBUJA,
+        playing = phase != "END",
+        play.onLeave,
+        step = listOf(phase, turn),
+        actions = {
+            when {
+                phase == "END" -> RoomEndActions(play)
+                phase == "RESULT" -> HostNext(play, if (view.getBoolean("last")) R.string.see_result else R.string.next_turn)
+                !knows -> GuessField(turn) { play.send(JSONObject().put("guess", it)) }
+            }
+        },
+    ) {
+        if (phase == "END") {
+            RoomResult(view)
+            return@PlayScreen
+        }
+        val word = view.getString("word")
+        if (phase == "RESULT") {
+            Hint(stringResource(R.string.round_of, view.getInt("round"), view.getInt("rounds")))
+            WordCard(word, Game.DIBUJA.color)
+            RoomScores(view)
+            WatchedDrawing(view)
+            return@PlayScreen
+        }
+        // El tiempo va junto a la palabra para que en pantallas pequeñas quepan el dibujo y las respuestas.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                if (!draws) Hint(stringResource(R.string.dibuja_draws, view.getString("drawer")))
+                Headline(word)
+            }
+            Box(Modifier.width(88.dp)) {
+                Countdown(turn, SECONDS, play.party.effects) {
+                    // Con el del anfitrión basta para terminar a la vez en todos los móviles.
+                    if (play.isHost) play.send(JSONObject().put("timeUp", true))
+                }
+            }
+        }
+        if (draws) {
+            DrawingPad(strokes, pen = pen, onStroke = { update(strokes + it) })
+            PenPicker(pen) { pen = it }
+            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+                TextButton({ play.send(JSONObject().put("change", true)) }, enabled = strokes.isEmpty()) {
+                    Text(stringResource(R.string.dibuja_change))
+                }
+                TextButton({ update(strokes.dropLast(1)) }, enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
+            }
+        } else {
+            WatchedDrawing(view)
+        }
+        view.getJSONArray("guesses").objects().forEach {
+            val name = it.getString("name")
+            Hint(if (it.getBoolean("hit")) stringResource(R.string.dibuja_guessed, name) else "$name: ${it.getString("text")}")
+        }
+    }
+}
+
+@Composable
+private fun WatchedDrawing(view: JSONObject) = DrawingPad(remember(view) { strokesFromJson(view.getJSONArray("strokes")) })
+
+@Composable
+private fun GuessField(turn: Int, onGuess: (String) -> Unit) {
+    var text by rememberSaveable(turn) { mutableStateOf("") }
+    fun send() {
+        if (text.isNotBlank()) onGuess(text)
+        text = ""
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedTextField(
+            text,
+            { text = it.take(MAX_GUESS) },
+            Modifier.weight(1f),
+            label = { Text(stringResource(R.string.dibuja_guess)) },
+            keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
+            keyboardActions = KeyboardActions(onSend = { send() }),
+            singleLine = true,
+            shape = CardShape,
+        )
+        Button(::send, enabled = text.isNotBlank()) { Text(stringResource(R.string.send)) }
+    }
+}

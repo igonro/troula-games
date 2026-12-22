@@ -28,7 +28,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Juegos de sala en los que se elige cuántas rondas se juegan. */
-private val GamesWithRounds = setOf(Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS)
+private val GamesWithRounds = setOf(Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJA)
 
 /** Lo que necesita la pantalla de una partida de varios móviles. */
 class RoomPlay(
@@ -91,6 +91,7 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                 Game.RESPUESTAS -> RespuestasScreen(play)
                 Game.REBANO -> RebanoScreen(play)
                 Game.PISTA -> PistaScreen(play)
+                Game.DIBUJA -> DibujaScreen(play)
                 Game.CATEGORIAS -> CategoriasScreen(play)
                 Game.CAOS -> CaosScreen(play)
                 else -> error("${state.game} no se juega con varios móviles")
@@ -103,6 +104,7 @@ private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: 
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
+    Game.DIBUJA -> DibujaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
     Game.PISTA -> PistaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
     Game.CATEGORIAS -> CategoriasRoom(names, rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
@@ -112,7 +114,8 @@ private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: 
 @Composable
 private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Unit) = LeaveGuard(playing = true, onLeave) { askLeave ->
     var chosen by rememberSaveable { mutableStateOf<Game?>(null) }
-    var rounds by rememberSaveable { mutableIntStateOf(5) }
+    // En Dibuja y adivina, en cada ronda dibujan todas las personas.
+    var rounds by rememberSaveable(chosen) { mutableIntStateOf(if (chosen == Game.DIBUJA) 2 else 5) }
     DetailScreen(stringResource(R.string.lobby_title), askLeave) {
         Panel {
             Text(stringResource(R.string.lobby_players), style = MaterialTheme.typography.titleLarge)

@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 /** Lo que se puede dibujar a contrarreloj. */
-private val DrawingThemes = DrawableThemes + setOf("Profesiones", "Deportes y juegos", "Naturaleza y mundo", "Acciones")
+val DrawingThemes = DrawableThemes + setOf("Profesiones", "Deportes y juegos", "Naturaleza y mundo", "Acciones")
 
 @Composable
 fun DibujaGame(party: Party, onExit: () -> Unit) {
