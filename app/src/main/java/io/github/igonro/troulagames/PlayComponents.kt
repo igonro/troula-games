@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -209,8 +210,8 @@ fun Hint(text: String) {
 
 /** Carta con una palabra grande, que encoge si no cabe. */
 @Composable
-fun WordCard(word: String, color: Color, details: @Composable ColumnScope.() -> Unit = {}) {
-    Surface(Modifier.fillMaxWidth(), CardShape, color, Ink) {
+fun WordCard(word: String, color: Color, contentColor: Color = Ink, details: @Composable ColumnScope.() -> Unit = {}) {
+    Surface(Modifier.fillMaxWidth(), CardShape, color, contentColor) {
         Column(Modifier.padding(20.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
             Text(
                 word,
@@ -226,12 +227,18 @@ fun WordCard(word: String, color: Color, details: @Composable ColumnScope.() -> 
 }
 
 @Composable
-fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun SecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    textDecoration: TextDecoration? = null,
+) {
     // El color del texto se adapta al fondo, que a veces es el del juego.
     val colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current)
     val border = BorderStroke(1.dp, LocalContentColor.current.copy(alpha = if (enabled) 0.4f else 0.15f))
     OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape, colors, border = border) {
-        Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+        Text(text, textAlign = TextAlign.Center, textDecoration = textDecoration, style = MaterialTheme.typography.titleMedium)
     }
 }
 

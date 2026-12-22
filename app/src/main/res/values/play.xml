@@ -10,6 +10,8 @@
     <string name="finish">Terminar</string>
     <string name="start_turn">Empezar turno</string>
     <string name="next_turn">Siguiente turno</string>
+    <string name="next_round">Siguiente ronda</string>
+    <string name="miss">¡Casi!</string>
     <string name="see_result">Ver resultado</string>
     <string name="deck">Mazo</string>
     <string name="teams">Equipos</string>
@@ -240,4 +242,16 @@
         <item quantity="many">Los falsos artistas eran %1$s.</item>
         <item quantity="other">Los falsos artistas eran %1$s.</item>
     </plurals>
+
+    <!-- Pista única -->
+    <string name="pista_guesser">Adivina %1$s</string>
+    <string name="pista_ready">Que no mire la pantalla hasta que le toque. El resto se pasa el móvil y escribe una pista en secreto.</string>
+    <string name="pista_not_looking">%1$s no está mirando</string>
+    <string name="pista_clue">Pista de una palabra</string>
+    <string name="pista_one_word">Solo una palabra.</string>
+    <string name="pista_same_word">No puede contener la palabra secreta.</string>
+    <string name="pista_review">Revisad las pistas</string>
+    <string name="pista_review_help">Todos menos %1$s. Las repetidas ya están tachadas. Toca una pista para tacharla o recuperarla.</string>
+    <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
+    <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
 </resources>
