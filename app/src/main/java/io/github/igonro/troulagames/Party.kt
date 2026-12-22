@@ -1,13 +1,44 @@
 package io.github.igonro.troulagames
 
+import android.app.Application
 import android.content.Context
 import androidx.annotation.RawRes
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.edit
+import androidx.lifecycle.ViewModel
 
-/** Lo que comparten todas las partidas. */
-class Party(context: Context, val settings: Settings) {
-    val decks = Decks(context)
-    val effects = Effects(context, settings)
+/** Lo que comparten todas las partidas. Sobrevive a los cambios de configuración, como el tema o el idioma. */
+class Party(private val application: Application) : ViewModel() {
+    val settings = Settings(application)
+    val decks = Decks(application)
+    val effects = Effects(application, settings)
+
+    /** Sala de varios móviles en la que está este. */
+    var room by mutableStateOf<Room?>(null)
+        private set
+    private var announcement: RoomAnnouncement? = null
+
+    fun createRoom() {
+        leaveRoom()
+        room = HostRoom(settings.playerName.trim())
+        announcement = RoomAnnouncement(application, settings.playerName.trim())
+    }
+
+    fun joinRoom(address: String) {
+        leaveRoom()
+        room = GuestRoom(address, settings.playerName.trim(), settings.deviceId)
+    }
+
+    fun leaveRoom() {
+        announcement?.stop()
+        announcement = null
+        room?.close()
+        room = null
+    }
+
+    override fun onCleared() = leaveRoom()
 }
 
 /**

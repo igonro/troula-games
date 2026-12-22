@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
+import java.util.UUID
 
 enum class ThemeMode(@param:StringRes val label: Int) {
     SYSTEM(R.string.theme_system),
@@ -25,6 +26,10 @@ class Settings(context: Context) {
         private set
     var playerName by mutableStateOf(prefs.getString("player_name", null).orEmpty())
         private set
+
+    /** Identifica este móvil en una sala para que pueda volver si pierde la conexión. */
+    val deviceId: String = prefs.getString("device_id", null)
+        ?: UUID.randomUUID().toString().also { prefs.edit { putString("device_id", it) } }
 
     /** Cartas de «Palabras prohibidas» creadas por el usuario, una por línea. */
     var customCards by mutableStateOf(prefs.getString("custom_cards", null).orEmpty())

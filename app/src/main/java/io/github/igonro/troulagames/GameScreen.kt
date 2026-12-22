@@ -25,7 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -52,14 +51,11 @@ fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: ()
                 .widthIn(max = 600.dp)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            if (game.devices != Devices.ONE) {
-                TextButton(onConnect, Modifier.fillMaxWidth()) { Text(stringResource(R.string.connect_title)) }
+            when {
+                !game.playable -> BigButton(stringResource(R.string.game_coming_soon), onClick = {}, enabled = false)
+                game.playsInRoom -> BigButton(stringResource(R.string.connect_title), onConnect)
+                else -> BigButton(stringResource(R.string.play), onPlay)
             }
-            BigButton(
-                stringResource(if (game.playable) R.string.play else R.string.game_coming_soon),
-                onPlay,
-                enabled = game.playable,
-            )
         }
     }
 }

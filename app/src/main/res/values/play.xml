@@ -2,8 +2,8 @@
 <resources>
     <!-- Comunes a todas las partidas. -->
     <string name="play">Jugar</string>
-    <string name="leave_title">¿Salir de la partida?</string>
-    <string name="leave_text">Se perderá la partida en curso.</string>
+    <string name="leave_title">¿Seguro que quieres salir?</string>
+    <string name="leave_text">Perderás lo que haya en curso.</string>
     <string name="leave_confirm">Salir</string>
     <string name="leave_cancel">Seguir jugando</string>
     <string name="play_again">Otra partida</string>
@@ -380,6 +380,14 @@
     <string name="codigo_reveal">Descubrir</string>
     <string name="codigo_end_turn">Plantarse</string>
     <string name="codigo_winner">¡Gana el equipo %1$s!</string>
+
+    <!-- Teléfono escacharrado -->
+    <string name="telefono_step">Paso %1$d de %2$d</string>
+    <string name="telefono_write">Escribe algo para que lo dibujen</string>
+    <string name="telefono_phrase">Tu frase</string>
+    <string name="telefono_what">¿Qué ves en el dibujo?</string>
+    <string name="telefono_idea">Dame una idea</string>
+    <string name="telefono_chain">La frase de %1$s</string>
 
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>

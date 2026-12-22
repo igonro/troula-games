@@ -7,6 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -25,14 +26,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 
 class MainActivity : ComponentActivity() {
+    private val party: Party by viewModels { viewModelFactory { initializer { Party(application) } } }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // El estado de las partidas no sirve si la app se ha actualizado mientras tanto.
         super.onCreate(savedInstanceState?.takeIf { it.getInt(STATE_VERSION) == BuildConfig.VERSION_CODE })
         enableEdgeToEdge()
-        val settings = Settings(applicationContext)
-        val party = Party(applicationContext, settings)
+        val settings = party.settings
         setContent {
             val dark = when (settings.theme) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -61,7 +65,7 @@ private const val STATE_VERSION = "state_version"
 
 private const val HOME = "home"
 private const val CONNECT = "connect"
-private const val LOBBY = "lobby"
+private const val ROOM = "room"
 private const val JOIN = "join"
 private const val SETTINGS = "settings"
 private const val PLAY = "play:"
@@ -105,9 +109,20 @@ private fun TroulaApp(party: Party) {
                     onConnect = { open(CONNECT) },
                     onSettings = { open(SETTINGS) },
                 )
-                CONNECT -> ConnectScreen(settings, ::back, onCreate = { open(LOBBY) }, onJoin = { open(JOIN) })
-                LOBBY -> LobbyScreen(settings.playerName, ::back)
-                JOIN -> JoinScreen(::back)
+                CONNECT -> ConnectScreen(
+                    settings,
+                    ::back,
+                    onCreate = {
+                        party.createRoom()
+                        open(ROOM)
+                    },
+                    onJoin = { open(JOIN) },
+                )
+                JOIN -> JoinScreen(::back) { address ->
+                    party.joinRoom(address)
+                    open(ROOM)
+                }
+                ROOM -> RoomScreen(party, ::back)
                 SETTINGS -> SettingsScreen(settings, ::back)
                 else -> if (screen.startsWith(PLAY)) {
                     PlayGame(Game.valueOf(screen.removePrefix(PLAY)), party, ::back)

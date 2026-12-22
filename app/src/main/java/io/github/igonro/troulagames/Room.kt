@@ -1,0 +1,270 @@
+package io.github.igonro.troulagames
+
+import android.os.Handler
+import android.os.Looper
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import java.io.IOException
+import java.net.InetSocketAddress
+import java.net.ServerSocket
+import java.net.Socket
+import kotlin.concurrent.thread
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Siempre el mismo, para poder entrar escribiendo solo la dirección. */
+const val ROOM_PORT = 47_613
+const val MAX_ROOM_PLAYERS = 20
+private const val CONNECT_TIMEOUT_MS = 4_000
+private const val RETRY_MS = 1_500L
+
+data class RoomPlayer(val name: String, val online: Boolean)
+
+/** Lo que un móvil sabe de la sala. Sin [view], la partida en curso empezó antes de que entrara. */
+class RoomState(val players: List<RoomPlayer>, val you: Int, val game: Game?, val view: JSONObject?) {
+    constructor(json: JSONObject) : this(
+        json.getJSONArray("players").objects().map { RoomPlayer(it.getString("name"), it.getBoolean("online")) },
+        json.getInt("you"),
+        json.optString("game").takeIf(String::isNotEmpty)?.let(Game::valueOf),
+        json.optJSONObject("view"),
+    )
+}
+
+fun JSONArray.objects() = List(length()) { getJSONObject(it) }
+fun JSONArray.strings() = List(length()) { getString(it) }
+fun JSONArray.ints() = List(length()) { getInt(it) }
+
+/**
+ * Partida de varios móviles. Solo existe en el del anfitrión, que recibe las acciones y prepara lo que ve cada uno.
+ * Los jugadores se identifican por su posición y el anfitrión es el 0. Las acciones llegan de otros móviles, así
+ * que hay que ignorar las que no tengan sentido.
+ */
+interface RoomGame {
+    fun view(player: Int): JSONObject
+    fun act(player: Int, action: JSONObject)
+}
+
+/** Sala a la que está unido este móvil. Todo se usa desde el hilo principal. */
+abstract class Room {
+    enum class Status { CONNECTING, CONNECTED, RECONNECTING, UNREACHABLE, OTHER_VERSION, FULL, CLOSED }
+
+    var status by mutableStateOf(Status.CONNECTING)
+        protected set
+    var state by mutableStateOf<RoomState?>(null)
+        protected set
+
+    private val handler = Handler(Looper.getMainLooper())
+
+    protected fun onMain(delayMs: Long = 0, block: () -> Unit) {
+        handler.postDelayed(block, delayMs)
+    }
+
+    abstract fun act(action: JSONObject)
+    abstract fun close()
+}
+
+class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
+    private class Member(val id: String, var name: String, var connection: Connection?) {
+        var lastSent = ""
+    }
+
+    private val host = Member("", name, null)
+    private val members = mutableListOf(host)
+    private val waiting = mutableSetOf<Connection>()
+    private var game: Game? = null
+    private var engine: RoomGame? = null
+    private var seats = emptyList<Member>()
+    private val server = ServerSocket()
+    private var closed = false
+
+    init {
+        thread(name = "room-server") { accept() }
+        broadcast()
+    }
+
+    private fun accept() {
+        try {
+            server.reuseAddress = true
+            server.bind(InetSocketAddress(port))
+            onMain { if (!closed) status = Status.CONNECTED }
+            while (true) {
+                val connection = Connection(
+                    server.accept(),
+                    onMessage = { from, message -> onMain { receive(from, message) } },
+                    onClosed = { onMain { lost(it) } },
+                )
+                onMain { if (closed) connection.close() else waiting += connection }
+                connection.start()
+            }
+        } catch (_: IOException) {
+            onMain { if (!closed) status = Status.UNREACHABLE }
+        }
+    }
+
+    private fun receive(connection: Connection, message: JSONObject) {
+        if (closed) return
+        val member = members.find { it.connection === connection }
+        if (member != null) {
+            message.optJSONObject("act")?.let { act(member, it) }
+            return
+        }
+        waiting -= connection
+        val id = message.optString("id")
+        val known = members.find { it !== host && it.id == id }
+        val refusal = when {
+            message.optInt("version") != BuildConfig.VERSION_CODE || id.isEmpty() -> Status.OTHER_VERSION
+            known == null && members.size == MAX_ROOM_PLAYERS -> Status.FULL
+            else -> null
+        }
+        if (refusal != null) {
+            connection.send(JSONObject().put("refused", refusal.name))
+            connection.finish()
+            return
+        }
+        val name = message.optString("name").trim().take(MAX_NAME_LENGTH).ifEmpty { "?" }
+        if (known == null) {
+            members += Member(id, name, connection)
+        } else {
+            // Vuelve alguien que había perdido la conexión, y quizá la anterior aún no se ha dado por perdida.
+            val old = known.connection
+            known.connection = connection
+            known.name = name
+            known.lastSent = ""
+            old?.close()
+        }
+        broadcast()
+    }
+
+    private fun lost(connection: Connection) {
+        waiting -= connection
+        val member = members.find { it.connection === connection } ?: return
+        member.connection = null
+        if (member !in seats) members -= member
+        broadcast()
+    }
+
+    fun start(game: Game, create: (names: List<String>) -> RoomGame) {
+        seats = members.toList()
+        this.game = game
+        engine = create(seats.map { it.name })
+        broadcast()
+    }
+
+    fun endGame() {
+        game = null
+        engine = null
+        seats = emptyList()
+        members.removeAll { it !== host && it.connection == null }
+        broadcast()
+    }
+
+    override fun act(action: JSONObject) = act(host, action)
+
+    private fun act(member: Member, action: JSONObject) {
+        val seat = seats.indexOf(member)
+        if (seat < 0) return
+        engine?.act(seat, action)
+        broadcast()
+    }
+
+    /** Envía a cada móvil lo que tiene que ver, si ha cambiado. */
+    private fun broadcast() {
+        val players = JSONArray(members.map { JSONObject().put("name", it.name).put("online", it === host || it.connection != null) })
+        members.forEachIndexed { index, member ->
+            val message = JSONObject().put("players", players).put("you", index).put("game", game?.name.orEmpty())
+            val seat = seats.indexOf(member)
+            if (seat >= 0) message.put("view", engine?.view(seat))
+            val text = message.toString()
+            if (text == member.lastSent) return@forEachIndexed
+            member.lastSent = text
+            // El anfitrión pasa por el mismo formato que los demás para que no haya diferencias.
+            if (member === host) state = RoomState(JSONObject(text)) else member.connection?.send(text)
+        }
+    }
+
+    override fun close() {
+        if (closed) return
+        closed = true
+        status = Status.CLOSED
+        val bye = JSONObject().put("closed", true)
+        members.mapNotNull { it.connection }.forEach {
+            it.send(bye)
+            it.finish()
+        }
+        waiting.toList().forEach(Connection::close)
+        server.close()
+    }
+}
+
+class GuestRoom(
+    private val address: String,
+    private val name: String,
+    private val id: String,
+    private val port: Int = ROOM_PORT,
+) : Room() {
+    private var connection: Connection? = null
+    private var closed = false
+
+    init {
+        connect()
+    }
+
+    private fun connect() {
+        thread(name = "room-connect") {
+            try {
+                val socket = Socket()
+                socket.connect(InetSocketAddress(address, port), CONNECT_TIMEOUT_MS)
+                val new = Connection(
+                    socket,
+                    onMessage = { _, message -> onMain { receive(message) } },
+                    onClosed = { onMain { retry() } },
+                )
+                onMain { if (closed) new.close() else connection = new }
+                new.start()
+                new.send(JSONObject().put("version", BuildConfig.VERSION_CODE).put("id", id).put("name", name))
+            } catch (_: IOException) {
+                onMain { retry() }
+            }
+        }
+    }
+
+    private fun receive(message: JSONObject) {
+        if (closed) return
+        val refused = message.optString("refused")
+        when {
+            refused.isNotEmpty() -> stop(Status.valueOf(refused))
+            message.has("closed") -> stop(Status.CLOSED)
+            else -> {
+                state = RoomState(message)
+                status = Status.CONNECTED
+            }
+        }
+    }
+
+    /** Si ya había entrado, insiste hasta volver. Si no, avisa de que no se puede. */
+    private fun retry() {
+        if (closed) return
+        connection = null
+        if (state == null) {
+            stop(Status.UNREACHABLE)
+        } else {
+            status = Status.RECONNECTING
+            onMain(RETRY_MS) { if (!closed) connect() }
+        }
+    }
+
+    private fun stop(reason: Status) {
+        closed = true
+        status = reason
+        connection?.close()
+    }
+
+    override fun act(action: JSONObject) {
+        connection?.send(JSONObject().put("act", action))
+    }
+
+    override fun close() {
+        if (!closed) stop(Status.CLOSED)
+    }
+}

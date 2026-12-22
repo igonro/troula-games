@@ -1,0 +1,159 @@
+package io.github.igonro.troulagames
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import org.json.JSONObject
+
+/** Lo que necesita la pantalla de una partida de varios móviles. */
+class RoomPlay(
+    val party: Party,
+    val view: JSONObject,
+    val you: Int,
+    val isHost: Boolean,
+    val hostName: String,
+    val send: (JSONObject) -> Unit,
+    /** Termina la partida para todos. Solo puede hacerlo el anfitrión. */
+    val onEnd: () -> Unit,
+    val onLeave: () -> Unit,
+)
+
+@Composable
+fun RoomScreen(party: Party, onExit: () -> Unit) {
+    val room = party.room
+    val state = room?.state
+    val message = when (room?.status) {
+        null, Room.Status.CLOSED -> R.string.room_closed
+        Room.Status.UNREACHABLE -> if (room is HostRoom) R.string.room_failed else R.string.room_unreachable
+        Room.Status.OTHER_VERSION -> R.string.room_other_version
+        Room.Status.FULL -> R.string.room_full
+        else -> null
+    }
+    val leave = {
+        party.leaveRoom()
+        onExit()
+    }
+    when {
+        message != null -> DetailScreen(stringResource(R.string.lobby_title), leave) {
+            Hint(stringResource(message))
+            BigButton(stringResource(R.string.back), leave)
+        }
+        state == null || room.status == Room.Status.RECONNECTING -> LeaveGuard(playing = state != null, leave) { askLeave ->
+            DetailScreen(stringResource(R.string.lobby_title), askLeave) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator()
+                    Text(stringResource(if (state == null) R.string.room_connecting else R.string.room_reconnecting))
+                }
+            }
+        }
+        state.game == null -> Lobby(party, room, state, leave)
+        state.view == null -> LeaveGuard(playing = true, leave) { askLeave ->
+            DetailScreen(stringResource(R.string.lobby_title), askLeave) { Hint(stringResource(R.string.room_wait_game)) }
+        }
+        else -> {
+            val play = RoomPlay(
+                party,
+                state.view,
+                state.you,
+                isHost = room is HostRoom,
+                hostName = state.players.first().name,
+                send = room::act,
+                onEnd = { (room as? HostRoom)?.endGame() },
+                onLeave = leave,
+            )
+            when (state.game) {
+                Game.TELEFONO -> TelefonoScreen(play)
+                else -> error("${state.game} no se juega con varios móviles")
+            }
+        }
+    }
+}
+
+private fun createRoomGame(game: Game, names: List<String>): RoomGame = when (game) {
+    Game.TELEFONO -> TelefonoRoom(names)
+    else -> error("$game no se juega con varios móviles")
+}
+
+@Composable
+private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Unit) = LeaveGuard(playing = true, onLeave) { askLeave ->
+    var chosen by rememberSaveable { mutableStateOf<Game?>(null) }
+    DetailScreen(stringResource(R.string.lobby_title), askLeave) {
+        Panel {
+            Text(stringResource(R.string.lobby_players), style = MaterialTheme.typography.titleLarge)
+            state.players.forEachIndexed { index, player ->
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_phone), null)
+                    Text(player.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    if (index == 0) Text(stringResource(R.string.lobby_host), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (room is HostRoom && state.players.size == 1) {
+                Text(stringResource(R.string.lobby_waiting), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (room !is HostRoom) {
+            Hint(stringResource(R.string.lobby_guest, state.players.first().name))
+            return@DetailScreen
+        }
+        val addresses = remember(state.players.size) { localAddresses() }
+        Hint(
+            if (addresses.isEmpty()) {
+                stringResource(R.string.lobby_no_network)
+            } else {
+                stringResource(R.string.lobby_address, addresses.joinToString(" · "))
+            },
+        )
+        Panel {
+            Choice(stringResource(R.string.lobby_choose_game), Game.entries.filter { it.playable && it.playsInRoom }, chosen, { chosen = it }) {
+                it?.let { game -> stringResource(game.title) }.orEmpty()
+            }
+            val game = chosen ?: return@Panel
+            stringArrayResource(game.steps).forEach { Text(it) }
+            PlayersFact(game)
+        }
+        val game = chosen
+        BigButton(
+            stringResource(R.string.play),
+            { if (game != null) room.start(game) { names -> createRoomGame(game, names) } },
+            enabled = game != null && state.players.size in game.minPlayers..game.maxPlayers,
+        )
+    }
+}
+
+/** Ya se ha respondido y faltan otras personas. */
+@Composable
+fun Waiting(names: List<String>) {
+    Headline(stringResource(R.string.room_waiting))
+    Hint(names.joinToString(", "))
+}
+
+/** Permite al anfitrión seguir si alguien se ha ido o tarda demasiado. */
+@Composable
+fun ForceButton(play: RoomPlay) {
+    if (play.isHost) SecondaryButton(stringResource(R.string.room_force), { play.send(JSONObject().put("force", true)) })
+}
+
+@Composable
+fun RoomEndActions(play: RoomPlay) {
+    if (play.isHost) {
+        BigButton(stringResource(R.string.room_back), play.onEnd)
+    } else {
+        Hint(stringResource(R.string.host_continues, play.hostName))
+    }
+}

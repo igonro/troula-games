@@ -51,6 +51,9 @@ enum class Game(
     PREFIERES(R.string.prefieres_name, R.string.prefieres_tagline, R.array.prefieres_steps, R.drawable.game_prefieres, YELLOW, ONE, 2),
     ;
 
+    /** Juegos en los que cada persona usa su móvil, conectados en una sala. */
+    val playsInRoom get() = devices == SEVERAL
+
     /** Los demás todavía están en desarrollo. */
-    val playable get() = this in setOf(PALABRAS, IMPOSTOR, RONDAS, FRENTE, SINTONIA, BOMBA, ARTISTA, PISTA, ALDEA, CODIGO, DIBUJA, PREFIERES)
+    val playable get() = this in setOf(PALABRAS, IMPOSTOR, RONDAS, FRENTE, TELEFONO, SINTONIA, BOMBA, ARTISTA, PISTA, ALDEA, CODIGO, DIBUJA, PREFIERES)
 }

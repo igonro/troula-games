@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,11 +49,14 @@ class NavigationTest {
     @Test
     fun opensBothConnectionFlows() {
         tap("Conectar móviles")
+        rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
         tap("Crear sala")
         shows("En la sala")
+        shows("Uxía")
         back()
+        tap("Salir")
         tap("Unirse a una sala")
-        shows("No hay salas")
+        shows("Buscando salas…")
     }
 
     @Test
