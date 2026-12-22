@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="palabras_name">Palabras prohibidas</string>
+    <string name="palabras_tagline">Explícalo sin decir lo evidente.</string>
+    <string-array name="palabras_steps">
+        <item>Una persona explica palabras a su equipo a contrarreloj.</item>
+        <item>Un rival vigila que no diga ninguna palabra prohibida.</item>
+        <item>El móvil lleva la cuenta de aciertos, pases e infracciones.</item>
+    </string-array>
+    <string name="impostor_name">El impostor</string>
+    <string name="impostor_tagline">Alguien no sabe de qué habláis.</string>
+    <string-array name="impostor_steps">
+        <item>Cada persona consulta el móvil en privado para ver su palabra.</item>
+        <item>Todos dan una pista por turnos.</item>
+        <item>Debatid y votad a quien creáis que está fingiendo.</item>
+    </string-array>
+    <string name="rondas_name">Tres rondas</string>
+    <string name="rondas_tagline">Las mismas palabras, cada vez más difícil.</string>
+    <string-array name="rondas_steps">
+        <item>En la primera ronda se describe libremente.</item>
+        <item>En la segunda solo se permite una palabra.</item>
+        <item>En la tercera, solo mímica. El mazo es siempre el mismo.</item>
+    </string-array>
+    <string name="frente_name">En la frente</string>
+    <string name="frente_tagline">Tú eres quien no ve la palabra.</string>
+    <string-array name="frente_steps">
+        <item>Colócate el móvil en la frente con la pantalla hacia el grupo.</item>
+        <item>Los demás te dan pistas con descripciones, gestos o sonidos.</item>
+        <item>Inclínalo hacia abajo si aciertas o hacia arriba para pasar.</item>
+    </string-array>
+    <string name="telefono_name">Teléfono escacharrado</string>
+    <string name="telefono_tagline">De frase a dibujo, y de dibujo a desastre.</string>
+    <string-array name="telefono_steps">
+        <item>Todos escriben una frase a la vez.</item>
+        <item>Cada móvil recibe la frase de otra persona para dibujarla.</item>
+        <item>El siguiente solo ve el dibujo y escribe lo que interpreta.</item>
+        <item>Al final se revelan las cadenas completas.</item>
+    </string-array>
+    <string name="sintonia_name">Sintonía</string>
+    <string name="sintonia_tagline">¿Pensáis en la misma escala?</string>
+    <string-array name="sintonia_steps">
+        <item>Una persona ve una posición secreta en una escala y da una pista.</item>
+        <item>El grupo debate dónde situar el indicador.</item>
+        <item>Cuanto más cerca del objetivo, más puntos.</item>
+    </string-array>
+    <string name="bomba_name">La bomba</string>
+    <string name="bomba_tagline">Responde y pasa el móvil antes de que explote.</string>
+    <string-array name="bomba_steps">
+        <item>Da una respuesta válida y pasa el móvil.</item>
+        <item>No se pueden repetir respuestas.</item>
+        <item>Pierde quien lo tenga cuando se agote el tiempo, que nadie conoce.</item>
+    </string-array>
+    <string name="artista_name">El falso artista</string>
+    <string name="artista_tagline">Un trazo cada uno. Uno va a ciegas.</string>
+    <string-array name="artista_steps">
+        <item>Todos conocen el dibujo secreto salvo una persona.</item>
+        <item>Cada participante añade un solo trazo por turno.</item>
+        <item>Al final se vota quién fingía.</item>
+    </string-array>
+    <string name="pista_name">Pista única</string>
+    <string name="pista_tagline">Si coincidís, la pista desaparece.</string>
+    <string-array name="pista_steps">
+        <item>Una persona intenta adivinar una palabra.</item>
+        <item>Las demás escriben en secreto una pista de una sola palabra.</item>
+        <item>Las pistas repetidas se eliminan antes de enseñarlas.</item>
+    </string-array>
+    <string name="respuestas_name">Respuestas falsas</string>
+    <string name="respuestas_tagline">Miente bien y te votarán.</string>
+    <string-array name="respuestas_steps">
+        <item>La aplicación plantea una pregunta curiosa.</item>
+        <item>Cada participante inventa una respuesta creíble.</item>
+        <item>Puntúas si aciertas la verdadera y si otros votan tu mentira.</item>
+    </string-array>
+    <string name="rebano_name">Mentalidad de rebaño</string>
+    <string name="rebano_tagline">Gana quien piensa como los demás.</string>
+    <string-array name="rebano_steps">
+        <item>Cada persona responde en secreto a una pregunta abierta.</item>
+        <item>Se comparan todas las respuestas.</item>
+        <item>Puntúa quien coincida con la mayoría.</item>
+    </string-array>
+    <string name="espia_name">El espía</string>
+    <string name="espia_tagline">Pregunta sin delatar dónde estáis.</string>
+    <string-array name="espia_steps">
+        <item>Todos conocen una ubicación salvo el espía.</item>
+        <item>Haceos preguntas para descubrir quién no conoce el lugar.</item>
+        <item>El espía intenta adivinar dónde estáis antes de que lo pillen.</item>
+    </string-array>
+    <string name="aldea_name">La aldea</string>
+    <string name="aldea_tagline">De noche se ataca. De día se vota.</string>
+    <string-array name="aldea_steps">
+        <item>La aplicación reparte roles secretos y narra la partida.</item>
+        <item>Por la noche se usan las habilidades.</item>
+        <item>Durante el día se debate y se vota.</item>
+    </string-array>
+    <string name="codigo_name">Código secreto</string>
+    <string name="codigo_tagline">Una palabra para relacionarlas todas.</string>
+    <string-array name="codigo_steps">
+        <item>Dos equipos comparten un tablero de palabras.</item>
+        <item>Cada guía ve una clave privada y da una palabra y un número.</item>
+        <item>Encontrad las vuestras y evitad la que provoca la derrota.</item>
+    </string-array>
+    <string name="segundos_name">Cinco segundos</string>
+    <string name="segundos_tagline">Fácil, si tuvieras más tiempo.</string>
+    <string-array name="segundos_steps">
+        <item>Sale un reto breve, como «Di tres excusas para llegar tarde».</item>
+        <item>Responde antes de que suene el temporizador.</item>
+    </string-array>
+    <string name="categorias_name">Categorías</string>
+    <string name="categorias_tagline">Una letra y muchas casillas vacías.</string>
+    <string-array name="categorias_steps">
+        <item>Se sortea una letra.</item>
+        <item>Completa varias categorías a la vez con palabras que empiecen por ella.</item>
+    </string-array>
+    <string name="caos_name">Caos cooperativo</string>
+    <string name="caos_tagline">Todos gritan órdenes a la vez.</string>
+    <string-array name="caos_steps">
+        <item>Recibes órdenes que otra persona debe ejecutar en su pantalla.</item>
+        <item>Dilas en voz alta y atiende a las que te tocan.</item>
+        <item>Cumplidlas antes de que se agote el tiempo.</item>
+    </string-array>
+    <string name="dibuja_name">Dibuja y adivina</string>
+    <string name="dibuja_tagline">No hace falta dibujar bien.</string>
+    <string-array name="dibuja_steps">
+        <item>Una persona dibuja un concepto.</item>
+        <item>Su equipo intenta adivinarlo a contrarreloj.</item>
+    </string-array>
+    <string name="mimica_name">Mímica</string>
+    <string name="mimica_tagline">Ni una palabra.</string>
+    <string-array name="mimica_steps">
+        <item>Representa la palabra sin hablar.</item>
+        <item>Tu equipo intenta adivinarla.</item>
+    </string-array>
+    <string name="probable_name">¿Quién es más probable que…?</string>
+    <string name="probable_tagline">Señalad todos a la vez.</string>
+    <string-array name="probable_steps">
+        <item>Se plantea una situación.</item>
+        <item>Todos señalan a alguien a la vez o votan en secreto.</item>
+    </string-array>
+    <string name="prefieres_name">¿Qué prefieres?</string>
+    <string name="prefieres_tagline">Dos opciones y ninguna buena.</string>
+    <string-array name="prefieres_steps">
+        <item>Elige entre dos alternativas incómodas o absurdas.</item>
+        <item>Defiende tu elección.</item>
+    </string-array>
+    <string name="nunca_name">Yo nunca</string>
+    <string name="nunca_tagline">Lo que pasa en la mesa, se queda en la mesa.</string>
+    <string-array name="nunca_steps">
+        <item>La tarjeta plantea una experiencia.</item>
+        <item>Cada persona indica si la ha vivido.</item>
+    </string-array>
+    <string name="verdades_name">Dos verdades y una mentira</string>
+    <string name="verdades_tagline">Una de las tres es inventada.</string>
+    <string-array name="verdades_steps">
+        <item>Una persona cuenta tres cosas sobre sí misma.</item>
+        <item>El resto intenta descubrir cuál se ha inventado.</item>
+    </string-array>
+</resources>

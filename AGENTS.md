@@ -6,6 +6,13 @@
 - Todas las partidas deben funcionar sin internet, cuentas ni servidores externos. Si se usan varios dispositivos, conéctalos en local.
 - Incluye en la aplicación los mazos y recursos necesarios para jugar sin conexión.
 
+## Rendimiento y tamaño
+
+- La aplicación debe ser lo más ligera y rápida posible, y funcionar con fluidez incluso en móviles muy modestos o antiguos.
+- El APK publicado no puede superar 5 MB. La CI lo comprueba. Procura quedarte muy por debajo.
+- Antes de añadir una dependencia o un recurso pesado, comprueba cuánto aumenta el APK y busca una alternativa más ligera. Prefiere vectores a imágenes.
+- Evita trabajo pesado al arrancar, en el hilo principal y en cada fotograma.
+
 ## Trabajo en el repositorio
 
 - Aplica automáticamente Conventional Commits a cada mensaje de commit y escríbelo en inglés.
