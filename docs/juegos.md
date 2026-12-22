@@ -2,6 +2,8 @@
 
 Propuestas para una aplicación Android de juegos para fiestas, sobremesas y reuniones familiares. Todos los juegos deben funcionar sin internet, cuentas ni servidores externos. Cuando hagan falta varios móviles, se conectarán en local.
 
+Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los de retos y los de confesiones al estilo de «Yo nunca».
+
 ## Ranking general
 
 Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenido en cuenta diversión, rejugabilidad, facilidad para aprender y mezclar edades, popularidad, aprovechamiento del móvil y preparación necesaria. Las referencias sirven para identificar cada mecánica.
@@ -19,18 +21,12 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 | 9 | Pista única | Just One | 1 o varios | 9,0 |
 | 10 | Respuestas falsas | Psych! | Varios | 9,0 |
 | 11 | Mentalidad de rebaño | Herd Mentality | Varios | 8,9 |
-| 12 | El espía | Spyfall | 1 | 8,8 |
-| 13 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
-| 14 | Código secreto | Codenames | 1 o varios | 8,6 |
-| 15 | Cinco segundos | 5 Second Rule | 1 | 8,5 |
-| 16 | Categorías | Stop / Basta / Scattergories | Varios | 8,4 |
-| 17 | Caos cooperativo | Spaceteam | Varios | 8,4 |
-| 18 | Dibuja y adivina | Pictionary / Pinturillo | 1 o varios | 8,3 |
-| 19 | Mímica | Charadas | 1 | 8,2 |
-| 20 | ¿Quién es más probable que…? | Most Likely To | 1 | 8,0 |
-| 21 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
-| 22 | Yo nunca | Never Have I Ever | 1 | 7,5 |
-| 23 | Dos verdades y una mentira | Two Truths and a Lie | 1 | 7,3 |
+| 12 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
+| 13 | Código secreto | Codenames | 1 o varios | 8,6 |
+| 14 | Categorías | Stop / Basta / Scattergories | Varios | 8,4 |
+| 15 | Caos cooperativo | Spaceteam | Varios | 8,4 |
+| 16 | Dibuja y adivina | Pictionary / Pinturillo | 1 o varios | 8,3 |
+| 17 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
 
 ## S · Imprescindibles
 
@@ -51,6 +47,7 @@ Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones
 - **Clásico.** El impostor desconoce la palabra del grupo.
 - **Encubierto.** Recibe una palabra parecida, como «piscina» si el resto tiene «playa». Puede tardar en descubrir que es el impostor.
 - **Mixto.** Conviven ambos tipos de impostores.
+- **El espía.** Todos conocen una ubicación salvo el espía. Se hacen preguntas como «¿Qué ropa llevas aquí?» para descubrirlo sin revelar el lugar, y él intenta adivinar dónde están.
 
 ### 3. Tres rondas
 
@@ -98,37 +95,22 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 **4–20.** Cada persona responde en secreto a una pregunta abierta. Gana puntos quien coincida con la respuesta mayoritaria. Por ejemplo, ante «¿Qué comida pedirías a domicilio?», si cinco eligen pizza, tres hamburguesa y dos sushi, puntúan quienes eligieron pizza. También se puede jugar con un móvil y papel.
 
-### 12. El espía
-
-**3–12.** Todos conocen una ubicación salvo el espía. Los jugadores se hacen preguntas como «¿Qué ropa llevas aquí?» para descubrir quién desconoce el lugar sin revelarlo. El espía intenta adivinar dónde están antes de ser descubierto.
-
-### 13. La aldea
+### 12. La aldea
 
 **5–20.** La aplicación reparte roles secretos y narra las fases de la partida por voz. Por la noche se usan habilidades y durante el día se debate y se vota. La modalidad clásica dura varias noches. La variante de una noche evita eliminaciones intermedias.
 
-### 14. Código secreto
+### 13. Código secreto
 
 **4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Las pantallas adicionales facilitan consultar las claves en secreto.
-
-### 15. Cinco segundos
-
-**2 o más.** Hay que responder a un reto breve antes de que suene el temporizador. Por ejemplo, «Di tres excusas para llegar tarde» o «Di tres cosas que nunca llevarías a una boda».
 
 ## B · Complementos
 
 | Juego | Jugadores | Cómo se juega | Principal dificultad |
 |---|---|---|---|
-| 16. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
-| 17. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
-| 18. Dibuja y adivina | 4 o más | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Ver y dibujar en pantallas pequeñas. |
-| 19. Mímica | 4 o más | Representar palabras sin hablar para que el equipo las adivine. | Se solapa con la última fase de Tres rondas. |
-| 20. ¿Quién es más probable que…? | 3 o más | Se plantea una situación y todos señalan a alguien a la vez o votan en secreto. | Funciona mejor si el grupo se conoce. |
-
-## C · Extras para romper el hielo
-
-- **21. ¿Qué prefieres?** (2 o más) Elegir entre dos alternativas incómodas o absurdas y defender la elección.
-- **22. Yo nunca.** (3 o más) Cada persona indica si ha vivido la experiencia que plantea la tarjeta.
-- **23. Dos verdades y una mentira.** (3 o más) Una persona cuenta tres cosas sobre sí misma y el resto intenta descubrir cuál se ha inventado.
+| 14. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
+| 15. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
+| 16. Dibuja y adivina | 4 o más | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
+| 17. ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
 
 ## Organización del catálogo
 
@@ -144,8 +126,6 @@ Para simplificar el menú, algunas propuestas pueden presentarse como modalidade
 | Sintonía | Cooperativo o por equipos |
 | El falso artista | Uno o varios impostores |
 | La aldea | Clásica o una noche |
-| Rompehielos | Yo nunca, dilemas, votaciones y dos verdades |
-| Retos rápidos | Cinco segundos y mímica |
 | Juegos conectados | Acceso a los juegos con varios dispositivos |
 
 ## Estimaciones de desarrollo
@@ -154,7 +134,6 @@ Esfuerzo relativo estimado con componentes compartidos.
 
 | Juego | Esfuerzo | Móviles |
 |---|---|---|
-| Cinco segundos | Muy bajo | 1 |
 | El falso artista | Medio | 1 |
 | El impostor | Bajo | 1 |
 | En la frente | Bajo | 1 |

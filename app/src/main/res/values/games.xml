@@ -78,13 +78,6 @@
         <item>Se comparan todas las respuestas.</item>
         <item>Puntúa quien coincida con la mayoría.</item>
     </string-array>
-    <string name="espia_name">El espía</string>
-    <string name="espia_tagline">Pregunta sin delatar dónde estáis.</string>
-    <string-array name="espia_steps">
-        <item>Todos conocen una ubicación salvo el espía.</item>
-        <item>Haceos preguntas para descubrir quién no conoce el lugar.</item>
-        <item>El espía intenta adivinar dónde estáis antes de que lo pillen.</item>
-    </string-array>
     <string name="aldea_name">La aldea</string>
     <string name="aldea_tagline">De noche se ataca. De día se vota.</string>
     <string-array name="aldea_steps">
@@ -98,12 +91,6 @@
         <item>Dos equipos comparten un tablero de palabras.</item>
         <item>Cada guía ve una clave privada y da una palabra y un número.</item>
         <item>Encontrad las vuestras y evitad la que provoca la derrota.</item>
-    </string-array>
-    <string name="segundos_name">Cinco segundos</string>
-    <string name="segundos_tagline">Fácil, si tuvieras más tiempo.</string>
-    <string-array name="segundos_steps">
-        <item>Sale un reto breve, como «Di tres excusas para llegar tarde».</item>
-        <item>Responde antes de que suene el temporizador.</item>
     </string-array>
     <string name="categorias_name">Categorías</string>
     <string name="categorias_tagline">Una letra y muchas casillas vacías.</string>
@@ -124,34 +111,10 @@
         <item>Una persona dibuja un concepto.</item>
         <item>Su equipo intenta adivinarlo a contrarreloj.</item>
     </string-array>
-    <string name="mimica_name">Mímica</string>
-    <string name="mimica_tagline">Ni una palabra.</string>
-    <string-array name="mimica_steps">
-        <item>Representa la palabra sin hablar.</item>
-        <item>Tu equipo intenta adivinarla.</item>
-    </string-array>
-    <string name="probable_name">¿Quién es más probable que…?</string>
-    <string name="probable_tagline">Señalad todos a la vez.</string>
-    <string-array name="probable_steps">
-        <item>Se plantea una situación.</item>
-        <item>Todos señalan a alguien a la vez o votan en secreto.</item>
-    </string-array>
     <string name="prefieres_name">¿Qué prefieres?</string>
     <string name="prefieres_tagline">Dos opciones y ninguna buena.</string>
     <string-array name="prefieres_steps">
-        <item>Elige entre dos alternativas incómodas o absurdas.</item>
+        <item>Elige entre dos opciones absurdas o muy difíciles.</item>
         <item>Defiende tu elección.</item>
-    </string-array>
-    <string name="nunca_name">Yo nunca</string>
-    <string name="nunca_tagline">Lo que pasa en la mesa, se queda en la mesa.</string>
-    <string-array name="nunca_steps">
-        <item>La tarjeta plantea una experiencia.</item>
-        <item>Cada persona indica si la ha vivido.</item>
-    </string-array>
-    <string name="verdades_name">Dos verdades y una mentira</string>
-    <string name="verdades_tagline">Una de las tres es inventada.</string>
-    <string-array name="verdades_steps">
-        <item>Una persona cuenta tres cosas sobre sí misma.</item>
-        <item>El resto intenta descubrir cuál se ha inventado.</item>
     </string-array>
 </resources>
