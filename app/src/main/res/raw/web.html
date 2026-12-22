@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Troula Games</title>
+<style>
+@font-face { font-family: Lilita; src: url(/letra.ttf); }
+:root {
+  color-scheme: light dark;
+  --primary: #4B2FBF; --on-primary: #fff; --background: #F5F2FC; --text: #1B1240; --soft: #5B5478;
+  --panel: #fff; --strong-panel: #E4DEF5; --line: #D3CCE8; --error: #BA1A1A; --ink: #1B1240;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #BFA9FF; --on-primary: #1B1240; --background: #130E29; --text: #F1EDFF; --soft: #B6AED3;
+    --panel: #211A40; --strong-panel: #332A5C; --line: #3F3667; --error: #FFB4AB;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.45 system-ui, sans-serif; }
+#app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+header {
+  background: var(--game, var(--background)); color: var(--ink); display: flex; align-items: center;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px 20px; min-height: 56px;
+}
+header.plain { color: var(--text); }
+header h1 { flex: 1; margin: 0; }
+h1, h2, .big { font-family: Lilita, sans-serif; font-weight: normal; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: 22px; }
+h2 { font-size: 21px; }
+.big { font-size: 34px; text-align: center; }
+main, footer { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+main { flex: 1; }
+footer { position: sticky; bottom: 0; gap: 8px; background: var(--background); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+footer:empty { display: none; }
+p { margin: 0; overflow-wrap: anywhere; }
+.hint { color: var(--soft); text-align: center; }
+.soft { color: var(--soft); }
+.error { color: var(--error); }
+.accent { color: var(--primary); }
+.panel { background: var(--panel); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--game); color: var(--ink); border-radius: 20px; padding: 24px 16px; }
+.card.quiet { background: var(--strong-panel); color: var(--text); }
+.row { display: flex; align-items: center; gap: 12px; }
+.row > :first-child { flex: 1; }
+button {
+  font: 600 17px/1.3 system-ui, sans-serif; min-height: 56px; padding: 10px 16px; border-radius: 20px; width: 100%;
+  background: none; color: var(--text); border: 1px solid var(--soft); white-space: pre-line; overflow-wrap: anywhere;
+  touch-action: manipulation; cursor: pointer;
+}
+button.main { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+button.text { border: 0; color: var(--primary); min-height: 44px; }
+button.struck { text-decoration: line-through; }
+button.small { width: auto; min-height: 44px; }
+button.help { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 2px solid; color: inherit; font-size: 20px; }
+button.answer { background: var(--panel); border: 0; text-align: left; font-weight: normal; }
+button:disabled { opacity: .45; }
+button.answer:disabled { opacity: 1; color: var(--text); }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--soft); }
+input[type=text] {
+  font: 18px system-ui, sans-serif; width: 100%; min-height: 52px; padding: 10px 14px; border-radius: 16px;
+  border: 1.5px solid var(--line); background: var(--panel); color: var(--text);
+}
+input[type=text]:focus { outline: 2px solid var(--primary); }
+input.wrong { border-color: var(--error); }
+canvas { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 20px; }
+canvas.draws { touch-action: none; cursor: crosshair; }
+.pens { display: flex; justify-content: space-between; }
+.pens button { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 8px solid var(--background); }
+.pens button { box-shadow: inset 0 0 0 2px var(--line); }
+.pens button.chosen { border-width: 2px; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar div { height: 100%; background: var(--primary); }
+.bar .fuse { background: var(--error); animation: burn linear forwards; }
+@keyframes burn { from { width: 100%; } to { width: 0; } }
+.levels { display: flex; gap: 6px; }
+.levels button { min-height: 48px; padding: 0; }
+.time { font: 44px Lilita, sans-serif; text-align: center; min-width: 88px; }
+.dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
+.dialog footer { margin-top: 0; }
+ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Hace falta JavaScript para jugar.</noscript>
+<script>
+'use strict'
+// Textos y juegos de la aplicación, que rellena el móvil anfitrión.
+const { t, games, pens, ideas, limits, version } = /*DATA*/null
+
+// ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
+
+const h = (tag, props, ...children) =>
+  ({ tag, props: props || {}, children: children.flat(Infinity).filter(it => it != null && it !== false && it !== '') })
+
+function setProp(el, name, value) {
+  if (name === 'key' || name === 'after') return
+  if (name === 'class') el.className = value || ''
+  else if (name === 'value' || name === 'checked') { if (el[name] !== value) el[name] = value }
+  else if (name.startsWith('on')) el[name] = value || null
+  else if (value == null || value === false) el.removeAttribute(name)
+  else el.setAttribute(name, value === true ? '' : value)
+}
+
+function patch(parent, children) {
+  children.forEach((child, i) => {
+    let el = parent.childNodes[i]
+    if (typeof child !== 'object') {
+      const text = String(child)
+      if (el && el.nodeType === 3) { if (el.data !== text) el.data = text }
+      else place(parent, document.createTextNode(text), el)
+      return
+    }
+    if (!el || el.tag !== child.tag || el.key !== child.props.key) {
+      const created = document.createElement(child.tag)
+      created.tag = child.tag
+      created.key = child.props.key
+      created.props = {}
+      place(parent, created, el)
+      el = created
+    }
+    for (const name in el.props) if (!(name in child.props)) setProp(el, name, null)
+    for (const name in child.props) if (el.props[name] !== child.props[name] || name === 'value' || name === 'checked') setProp(el, name, child.props[name])
+    el.props = child.props
+    patch(el, child.children)
+    if (child.props.after) child.props.after(el)
+  })
+  while (parent.childNodes.length > children.length) parent.lastChild.remove()
+}
+
+const place = (parent, el, old) => old ? parent.replaceChild(el, old) : parent.appendChild(el)
+
+/** Rellena los huecos de los textos de Android, como %1$s. */
+const f = (text, ...args) => text.replace(/%(\d)\$[sd]/g, (_, n) => args[n - 1])
+const plural = (forms, n) => f(forms[n === 1 ? 0 : 1], n)
+
+const hint = text => h('p', { class: 'hint' }, text)
+const big = text => h('h2', { class: 'big' }, text)
+const title = text => h('h2', null, text)
+const panel = (...children) => h('div', { class: 'panel' }, children)
+const card = text => h('div', { class: 'card' }, big(text))
+const button = (text, onclick, props) => h('button', { onclick, ...props }, text)
+const mainButton = (text, onclick, disabled) => button(text, onclick, { class: 'main', disabled })
+const choice = (text, onclick, chosen) => button(text, onclick, { class: chosen ? 'main' : '' })
+const field = (label, value, maxlength, oninput, props) => h('label', null, label, h('input', {
+  type: 'text', value, maxlength, autocomplete: 'off', enterkeyhint: 'done',
+  oninput: e => { oninput(e.target.value); render() }, ...props,
+}))
+const bar = (value, max) => h('div', { class: 'bar' }, h('div', { style: `width:${100 * value / max}%` }))
+
+// ——— Conexión con el anfitrión ———
+
+const TIMEOUT = 12000
+let status = 'NAME'
+let room = null
+let socket = null
+let lastHeard = 0
+let retry = 0
+let reading = false
+const store = (area, key, value) => { try { area.setItem(key, value) } catch (_) { /* Navegación privada. */ } }
+const stored = (area, key) => { try { return area.getItem(key) } catch (_) { return null } }
+const id = stored(localStorage, 'id') || 'web-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), it => it.toString(36)).join('')
+store(localStorage, 'id', id)
+let playerName = stored(localStorage, 'name') || ''
+
+function connect() {
+  clearTimeout(retry)
+  if (socket) { socket.onclose = null; socket.close() }
+  const current = socket = new WebSocket(`ws://${location.host}/`)
+  lastHeard = Date.now()
+  current.onopen = () => current.send(JSON.stringify({ version, id, name: playerName }))
+  current.onmessage = e => {
+    if (current !== socket) return
+    lastHeard = Date.now()
+    if (e.data) receive(JSON.parse(e.data))
+  }
+  current.onclose = () => { if (current === socket) lost() }
+}
+
+function receive(message) {
+  if (message.refused === 'OTHER_VERSION') return location.reload()
+  if (message.refused) return stop(message.refused)
+  if (message.closed) return stop('CLOSED')
+  if (message.replaced) return stop('REPLACED')
+  if (!room || room.match !== message.match) boxes = loadBoxes(message.match)
+  room = message
+  status = 'CONNECTED'
+  store(sessionStorage, 'joined', '1')
+  render()
+}
+
+/** Si ya había entrado, insiste hasta volver. */
+function lost() {
+  socket = null
+  if (!room) return stop('UNREACHABLE')
+  status = 'RECONNECTING'
+  render()
+  retry = setTimeout(connect, 1500)
+}
+
+function stop(reason) {
+  clearTimeout(retry)
+  status = reason
+  room = null
+  if (socket) { socket.onclose = null; socket.close(); socket = null }
+  store(sessionStorage, 'joined', '')
+  render()
+}
+
+function join() {
+  playerName = playerName.trim()
+  if (!playerName) return
+  store(localStorage, 'name', playerName)
+  status = 'CONNECTING'
+  render()
+  connect()
+}
+
+const send = action => { if (socket && socket.readyState === 1) socket.send(JSON.stringify({ act: action })) }
+
+setInterval(() => {
+  if (!socket || socket.readyState !== 1) return
+  // Un mensaje vacío indica que este móvil sigue aquí.
+  if (Date.now() - lastHeard > TIMEOUT) lost()
+  else socket.send('')
+}, 3000)
+
+// Al bloquear la pantalla el navegador corta la conexión sin avisar.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && room && Date.now() - lastHeard > 4000) {
+    status = 'RECONNECTING'
+    render()
+    connect()
+  }
+})
+
+// ——— Lo que se escribe o dibuja en la partida, que se conserva aunque se recargue la página. ———
+
+let boxes = {}
+const loadBoxes = match => {
+  const saved = JSON.parse(stored(sessionStorage, 'boxes') || 'null')
+  return saved && saved.match === match ? saved.boxes : {}
+}
+const read = (key, initial) => key in boxes ? boxes[key] : initial
+const write = (key, value) => {
+  boxes[key] = value
+  store(sessionStorage, 'boxes', JSON.stringify({ match: room.match, boxes }))
+  render()
+}
+
+/** Segundos que quedan de una cuenta atrás. El anfitrión lleva la de verdad. */
+function countdown(key, seconds) {
+  const start = read('time' + key, 0) || Date.now()
+  boxes['time' + key] = start
+  const left = Math.max(0, seconds - Math.floor((Date.now() - start) / 1000))
+  ticking = true
+  return h('div', { class: left <= 5 ? 'time error' : 'time' }, left)
+}
+let ticking = false
+setInterval(() => { if (ticking) render() }, 250)
+
+// ——— Dibujos: trazos [color, x, y, x, y…] con puntos de 0 a 1000. ———
+
+function paint(canvas, strokes) {
+  const c = canvas.getContext('2d')
+  c.clearRect(0, 0, 800, 800)
+  c.lineWidth = 11.2
+  c.lineCap = c.lineJoin = 'round'
+  for (const [color, ...points] of strokes) {
+    c.strokeStyle = pens[color].color
+    c.beginPath()
+    c.moveTo(points[0] * 0.8, points[1] * 0.8)
+    for (let i = 2; i < points.length; i += 2) c.lineTo(points[i] * 0.8, points[i + 1] * 0.8)
+    c.stroke()
+  }
+}
+
+/** Lienzo. Con onStroke se puede dibujar con el color pen. */
+function pad(strokes, pen, onStroke) {
+  const props = {
+    width: 800, height: 800, key: onStroke ? 'draw' : 'watch', class: onStroke ? 'draws' : '', role: 'img', 'aria-label': t.drawing,
+    after: canvas => {
+      canvas.pen = pen
+      canvas.onStroke = onStroke
+      if (canvas.strokes !== strokes) { canvas.strokes = strokes; paint(canvas, canvas.current ? [...strokes, canvas.current] : strokes) }
+    },
+  }
+  if (onStroke) {
+    const point = e => {
+      const box = e.target.getBoundingClientRect()
+      const scale = (value, size) => Math.round(1000 * Math.min(1, Math.max(0, value / size)))
+      return [scale(e.clientX - box.left, box.width), scale(e.clientY - box.top, box.height)]
+    }
+    const finish = e => {
+      const canvas = e.target
+      const stroke = canvas.current
+      canvas.current = null
+      if (stroke) canvas.onStroke(stroke)
+    }
+    props.onpointerdown = e => {
+      if (e.target.current) return
+      e.preventDefault()
+      e.target.setPointerCapture(e.pointerId)
+      const [x, y] = point(e)
+      // Un segundo punto casi igual hace que un toque también pinte.
+      e.target.current = [e.target.pen, x, y, x + 1, y]
+      e.target.pointer = e.pointerId
+      paint(e.target, [...e.target.strokes, e.target.current])
+    }
+    props.onpointermove = e => {
+      const canvas = e.target
+      if (!canvas.current || canvas.pointer !== e.pointerId) return
+      const [x, y] = point(e)
+      const [lastX, lastY] = canvas.current.slice(-2)
+      if (Math.abs(x - lastX) + Math.abs(y - lastY) < 6) return
+      canvas.current.push(x, y)
+      paint(canvas, [...canvas.strokes, canvas.current])
+    }
+    props.onpointerup = props.onpointercancel = finish
+  }
+  return h('canvas', props)
+}
+
+const penPicker = () => h('div', { class: 'pens' }, pens.filter(it => it.name).map((it, i) => h('button', {
+  class: read('pen', 0) === i ? 'chosen' : '', style: `background:${it.color}`, 'aria-label': it.name, onclick: () => write('pen', i),
+})))
+
+const NO_STROKES = []
+
+// ——— Mismas reglas que normalized() en Words.kt, para avisar antes de enviar. ———
+
+const singular = word =>
+  word.length > 4 && word.endsWith('es') && !'aeiou'.includes(word[word.length - 3]) ? word.slice(0, -2)
+    : word.length > 3 && word.endsWith('s') ? word.slice(0, -1)
+      : word.length > 4 && word.endsWith('e') ? word.slice(0, -1) : word
+const normalized = text => text.toLowerCase().replace(/ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/\u0001/g, 'ñ').replace(/[^a-z0-9ñ]+/g, ' ').trim().replace(/^(el|la|los|las|un|una|unos|unas) (?=.)/, '')
+  .split(' ').map(singular).join(' ')
+
+function clueError(clue, word) {
+  const text = normalized(clue)
+  if (!text) return null
+  if (clue.trim().includes(' ')) return t.pista_one_word
+  return normalized(word).split(' ').some(it => it.length > 2 && text.includes(it)) ? t.pista_same_word : null
+}
+
+// ——— Partes que comparten los juegos ———
+
+const hostName = () => room.players[0].name
+const hostContinues = () => hint(f(t.host_continues, hostName()))
+const waiting = names => [big(t.room_waiting), hint(names.join(', '))]
+const roundOf = view => hint(f(t.round_of, view.round, view.rounds))
+const scores = view => panel([...view.scores].sort((a, b) => b.points - a.points)
+  .map(it => h('div', { class: 'row' }, h('span', null, it.name), h('strong', null, it.points))))
+function result(view) {
+  const best = Math.max(...view.scores.map(it => it.points))
+  const winners = view.scores.filter(it => it.points === best)
+  return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view)]
+}
+
+/** Cada juego recibe lo que ve este jugador y devuelve el contenido y los botones de abajo. */
+const screens = {
+  TELEFONO(view) {
+    const { step, steps } = view
+    if (step === steps) {
+      return {
+        step: 'end' + view.chain,
+        content: [big(f(t.telefono_chain, view.owner)), [...view.entries].reverse().map(it =>
+          panel(h('p', { class: 'soft' }, it.author), it.strokes ? pad(it.strokes) : title(it.text)))],
+        actions: hostContinues(),
+      }
+    }
+    if (view.done) return { content: waiting(view.waiting) }
+    const key = 'step' + step
+    if (step % 2 === 1) {
+      const strokes = read(key, NO_STROKES)
+      return {
+        step,
+        content: [
+          hint(f(t.telefono_step, step + 1, steps)), title(view.prompt.text),
+          pad(strokes, read('pen', 0), it => write(key, [...read(key, NO_STROKES), it])), penPicker(),
+          button(t.undo, () => write(key, strokes.slice(0, -1)), { class: 'text', disabled: !strokes.length }),
+        ],
+        actions: mainButton(t.done, () => send({ step, strokes }), !strokes.length),
+      }
+    }
+    const text = read(key, '')
+    return {
+      step,
+      content: [
+        hint(f(t.telefono_step, step + 1, steps)),
+        view.prompt ? pad(view.prompt.strokes) : big(t.telefono_write),
+        field(view.prompt ? t.telefono_what : t.telefono_phrase, text, 100, it => write(key, it)),
+        !view.prompt && button(t.telefono_idea, () => write(key, ideas[Math.floor(Math.random() * ideas.length)]), { class: 'text' }),
+      ],
+      actions: mainButton(t.done, () => send({ step, text }), !text.trim()),
+    }
+  },
+
+  RESPUESTAS(view) {
+    if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
+    const key = 'answer' + view.round
+    const answer = read(key, '')
+    const top = [roundOf(view), title(view.question)]
+    if (view.done) return { content: [top, waiting(view.waiting)] }
+    if (view.phase === 'WRITE') {
+      return {
+        content: [
+          top, field(t.respuestas_write, answer, 60, it => write(key, it)),
+          view.tooGood ? h('p', { class: 'error' }, t.respuestas_too_good) : hint(t.respuestas_write_help),
+        ],
+        actions: mainButton(t.done, () => send({ answer }), !answer.trim()),
+      }
+    }
+    if (view.phase === 'VOTE') {
+      return {
+        content: [top, hint(t.respuestas_vote), view.options.map((it, i) => button(it.text, () => send({ vote: i }), { disabled: it.mine }))],
+      }
+    }
+    // Primero las mentiras, para terminar con la verdad.
+    const options = [...view.options.filter(it => it.authors.length), ...view.options.filter(it => !it.authors.length)]
+    return {
+      content: [top, options.map(it => panel(
+        title(it.text),
+        it.authors.length ? h('p', { class: 'soft' }, f(t.respuestas_lie, it.authors.join(', '))) : h('p', { class: 'accent' }, t.respuestas_truth),
+        it.voters.length > 0 && h('p', null, f(t.respuestas_voters, it.voters.join(', '))),
+      )), scores(view)],
+      actions: hostContinues(),
+    }
+  },
+
+  REBANO(view) {
+    if (view.phase === 'END') return { content: [big(f(t.winner, view.winner)), scores(view)], actions: hostContinues() }
+    const key = 'answer' + view.round
+    const answer = read(key, '')
+    const top = [hint(f(t.round, view.round)), title(view.question)]
+    if (view.done) return { content: [top, waiting(view.waiting)] }
+    if (view.phase === 'WRITE') {
+      return {
+        content: [top, field(t.rebano_answer, answer, 40, it => write(key, it)), hint(f(t.rebano_help, limits.rebanoGoal))],
+        actions: mainButton(t.done, () => send({ answer }), !answer.trim()),
+      }
+    }
+    return {
+      content: [
+        top,
+        view.groups.map(it => h('div', { class: it.wins ? 'card' : 'panel' }, title(it.text), h('p', null, it.names.join(', ')))),
+        view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), scores(view)],
+      ],
+      actions: hostContinues(),
+    }
+  },
+
+  PISTA(view) {
+    const { phase, guesses, word } = view
+    if (phase === 'END') {
+      return { content: [big(plural(t.hits, view.hits)), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
+    }
+    if (phase === 'RESULT') {
+      return { content: [roundOf(view), big(view.lastHit ? t.hit : t.miss), card(word), hint(plural(t.hits, view.hits))], actions: hostContinues() }
+    }
+    const top = [roundOf(view), guesses ? big(t.pista_you_guess) : hint(f(t.pista_guesser, view.guesser))]
+    if (phase === 'WRITE') {
+      if (guesses || view.done) return { content: [top, waiting(view.waiting)] }
+      const clues = Array.from({ length: view.cluesEach }, (_, i) => read(`clue${view.round}-${i}`, ''))
+      const errors = clues.map(it => clueError(it, word))
+      return {
+        content: [top, card(word), clues.map((clue, i) => [
+          field(t.pista_clue, clue, 24, it => write(`clue${view.round}-${i}`, it), { class: errors[i] ? 'wrong' : '' }),
+          h('p', { class: 'error' }, errors[i] || ''),
+        ])],
+        actions: mainButton(t.done, () => send({ clues }), clues.some((it, i) => !it.trim() || errors[i])),
+      }
+    }
+    if (phase === 'REVIEW') {
+      if (guesses) return { content: [top, hint(t.pista_reviewing)] }
+      return {
+        content: [top, card(word), hint(f(t.pista_review_help, view.guesser)), view.clues.map((it, i) =>
+          button(it.text, () => send({ toggle: i }), { class: it.valid ? '' : 'struck' }))],
+        actions: mainButton(f(t.pista_show, view.guesser), () => send({ show: true })),
+      }
+    }
+    return {
+      content: [
+        top, !guesses && card(word), hint(view.clues.length ? t.pista_guess : t.pista_none),
+        view.clues.map(it => h('div', { class: 'card quiet' }, big(it.text))),
+      ],
+      actions: !guesses && [
+        button(t.impostor_guess_wrong, () => send({ hit: false })), mainButton(t.impostor_guess_right, () => send({ hit: true })),
+      ],
+    }
+  },
+
+  DIBUJA(view) {
+    if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
+    if (view.phase === 'RESULT') {
+      return { content: [roundOf(view), card(view.word), scores(view), pad(view.strokes)], actions: hostContinues() }
+    }
+    const key = 'strokes' + view.turn
+    const strokes = read(key, NO_STROKES)
+    const update = it => { send({ strokes: it }); write(key, it) }
+    const text = read('guess' + view.turn, '')
+    const guess = e => {
+      e.preventDefault()
+      const guess = read('guess' + view.turn, '')
+      if (guess.trim()) send({ guess })
+      write('guess' + view.turn, '')
+    }
+    return {
+      step: 'turn' + view.turn,
+      content: [
+        h('div', { class: 'row' }, h('div', null, !view.draws && hint(f(t.dibuja_draws, view.drawer)), big(view.word)), countdown(view.turn, limits.dibujaSeconds)),
+        view.draws ? [
+          pad(strokes, read('pen', 0), it => update([...read(key, NO_STROKES), it])), penPicker(),
+          h('div', { class: 'row' },
+            button(t.dibuja_change, () => send({ change: true }), { class: 'text', disabled: strokes.length > 0 }),
+            button(t.undo, () => update(strokes.slice(0, -1)), { class: 'text small', disabled: !strokes.length })),
+        ] : pad(view.strokes),
+        view.guesses.map(it => hint(it.hit ? f(t.dibuja_guessed, it.name) : `${it.name}: ${it.text}`)),
+      ],
+      actions: !view.knows && h('form', { class: 'row', onsubmit: guess },
+        h('input', {
+          type: 'text', value: text, maxlength: 40, autocomplete: 'off', enterkeyhint: 'send', placeholder: t.dibuja_guess,
+          'aria-label': t.dibuja_guess, oninput: e => write('guess' + view.turn, e.target.value),
+        }),
+        h('button', { class: 'main small' }, t.send)),
+    }
+  },
+
+  CATEGORIAS(view) {
+    if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
+    if (view.phase === 'RESULT') return { content: [big(f(t.round_of, view.round, view.rounds)), scores(view)], actions: hostContinues() }
+    if (view.phase === 'WRITE') {
+      const key = 'draft' + view.round
+      const draft = read(key, view.categories.map(() => ''))
+      const fits = it => normalized(it).startsWith(view.letter.toLowerCase())
+      return {
+        content: [
+          h('div', { class: 'row' }, big(view.letter), countdown(view.round, limits.categoriasSeconds)),
+          view.categories.map((category, i) => field(category, draft[i], 30, value => {
+            const next = draft.map((it, j) => j === i ? value : it)
+            send({ draft: next })
+            write(key, next)
+          }, { class: draft[i].trim() && !fits(draft[i]) ? 'wrong' : '', enterkeyhint: 'next' })),
+        ],
+        actions: mainButton(t.categorias_stop, () => send({ draft, stop: true }), !draft.every(fits)),
+      }
+    }
+    return {
+      step: view.category,
+      content: [
+        hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
+        big(view.category), hint(t.categorias_review),
+        view.answers.map((it, i) => h('button', { class: 'answer', disabled: it.mine || !it.text, onclick: () => send({ object: i }) },
+          h('div', { class: 'row' },
+            h('div', null, title(it.text || '—'), h('p', { class: 'soft' }, it.name),
+              it.objections > 0 && h('p', { class: 'error' }, plural(t.categorias_objections, it.objections))),
+            title(String(it.points))))),
+      ],
+      actions: hostContinues(),
+    }
+  },
+
+  CAOS(view) {
+    const hull = [h('p', null, t.caos_hull), bar(view.hull, 100)]
+    if (view.phase === 'READY') {
+      return { content: [big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
+    }
+    if (view.phase === 'END') {
+      return { content: [big(t.caos_end), hint(f(t.caos_reached, view.level)), hint(plural(t.caos_total, view.total))], actions: hostContinues() }
+    }
+    const { name, kind, value, id, ms } = view.order
+    const order = kind === 'BUTTON' ? f(t.caos_press, name) : kind === 'LEVEL' ? f(t.caos_set, name, value) : f(value ? t.caos_turn_on : t.caos_turn_off, name)
+    return {
+      content: [
+        h('div', { class: 'card', style: 'min-height:126px' }, h('h2', { class: 'big', style: 'font-size:28px' }, order)),
+        h('div', { class: 'bar' }, h('div', { class: 'fuse', key: id, style: `animation-duration:${ms}ms` })),
+        h('div', { class: 'row' }, h('div', null, hull), h('div', { style: 'flex:1' }, h('p', null, f(t.caos_level, view.level)), bar(view.done, view.goal))),
+        view.panel.map((it, i) => {
+          // «el tostador orbital» se rotula «Tostador orbital».
+          const label = it.name.slice(it.name.indexOf(' ') + 1).replace(/^./, c => c.toUpperCase())
+          const set = value => () => send({ control: i, value })
+          if (it.kind === 'LEVEL') {
+            return panel(h('strong', null, label), h('div', { class: 'levels' }, [0, 1, 2, 3].map(n => choice(n, set(n), n === it.value))))
+          }
+          return panel(h('div', { class: 'row' }, h('strong', null, label), it.kind === 'BUTTON'
+            ? button(t.caos_button, set(0), { class: 'main small', 'aria-label': label })
+            : button(it.value ? t.web_on : t.web_off, set(it.value ? 0 : 1), { class: it.value ? 'main small' : 'small', 'aria-label': label, 'aria-pressed': String(!!it.value) })))
+        }),
+      ],
+    }
+  },
+
+  ALDEA(view) {
+    const { phase, alive } = view
+    const role = it => t.aldea_roles[it]
+    const target = it => send({ target: it })
+    const targets = () => view.targets.map(it => choice(it.by && it.by.length ? `${it.name}\n← ${it.by.join(', ')}` : it.name, () => target(it.id), it.chosen))
+    const mates = () => view.wolves.length > 0 && hint(f(t.aldea_mates, view.wolves.join(', ')))
+    const shot = view.shot.map(it => hint(f(t.aldea_shot, it.name, role(it.role))))
+    if (phase === 'DEAL') {
+      if (view.done) return { content: waiting(view.waiting) }
+      return {
+        content: [hint(t.aldea_room_secret), card(role(view.role)), hint(t.aldea_role_help[view.role]), mates()],
+        actions: mainButton(t.done, () => send({ done: true })),
+      }
+    }
+    if (phase === 'NIGHT') {
+      const seen = view.seen
+      return {
+        step: 'night' + view.night + view.done,
+        content: [
+          big(f(t.aldea_night, view.night)), shot,
+          !alive ? hint(t.aldea_you_are_out) : view.done ? hint(t.aldea_sleeping)
+            : seen ? card(f(t.aldea_role_of, seen.name, seen.wolf ? role('WOLF') : t.aldea_not_wolf))
+              : [hint(t.aldea_room_night[view.role]), mates(), targets()],
+        ],
+        actions: seen && !view.done && mainButton(t.done, () => send({ done: true })),
+      }
+    }
+    if (phase === 'DAWN') {
+      return {
+        content: [
+          big(t.aldea_dawn), !view.fallen.length && hint(t.aldea_nobody_died),
+          view.fallen.map(it => [hint(f(t.aldea_died, it.name)), hint(f(t.aldea_was, role(it.role)))]),
+        ],
+        actions: hostContinues(),
+      }
+    }
+    if (phase === 'HUNTER') {
+      return { content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), view.shoots && targets()] }
+    }
+    if (phase === 'DAY') {
+      const key = 'role' + view.night
+      return {
+        content: [
+          big(t.aldea_day), shot, hint(t.aldea_debate),
+          alive ? [title(t.aldea_vote), targets(), button(read(key) ? role(view.role) : t.aldea_see_role, () => write(key, !read(key)), { class: 'text' })]
+            : hint(t.aldea_you_are_out),
+          hint(f(t.aldea_votes_missing, view.waiting.join(', '))),
+        ],
+        actions: alive && choice(t.aldea_nobody, () => target(-1), view.nobody),
+      }
+    }
+    if (phase === 'OUT') {
+      return {
+        content: [
+          !view.fallen.length && big(t.aldea_nobody_out),
+          view.fallen.map(it => [big(it.name), hint(f(t.aldea_was, role(it.role)))]),
+          panel(view.votes.map(it => h('p', null, f(t.aldea_role_of, it.name, it.voted || t.aldea_nobody)))),
+        ],
+        actions: hostContinues(),
+      }
+    }
+    return {
+      content: [
+        big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
+        panel(view.roles.map(it => h('p', null, f(t.aldea_role_of, it.name, role(it.role))))),
+      ],
+      actions: hostContinues(),
+    }
+  },
+}
+
+// ——— Pantallas de fuera de la partida ———
+
+/** Instrucciones. Lo que empieza por «# » es el título de un apartado. */
+function rules(game) {
+  const sections = [{ steps: [] }]
+  for (const step of game.steps) step.startsWith('#') ? sections.push({ title: step.slice(1).trim(), steps: [] }) : sections[sections.length - 1].steps.push(step)
+  return sections.map(it => [it.title && title(it.title), it.steps.length > 1 ? h('ol', null, it.steps.map(step => h('li', null, step))) : h('p', null, it.steps[0])])
+}
+
+function lobby() {
+  return {
+    content: [
+      panel(title(t.lobby_players), room.players.map((it, i) => h('div', { class: 'row' }, h('span', null, it.name), i === 0 && h('span', { class: 'soft' }, t.lobby_host)))),
+      hint(f(t.lobby_guest, hostName())),
+    ],
+    actions: button(t.web_leave, () => stop('NAME')),
+  }
+}
+
+function outside() {
+  const messages = { CLOSED: t.room_closed, FULL: t.room_full, UNREACHABLE: t.room_unreachable, REPLACED: t.web_replaced }
+  if (status === 'CONNECTING') return { content: hint(t.room_connecting) }
+  if (status === 'RECONNECTING') return { content: hint(t.room_reconnecting) }
+  return {
+    content: [
+      messages[status] && h('p', { class: 'error' }, messages[status]),
+      h('p', null, t.web_welcome),
+      h('form', { onsubmit: e => { e.preventDefault(); join() } },
+        field(t.connect_name, playerName, 20, it => { playerName = it }, { autocomplete: 'nickname', enterkeyhint: 'go' })),
+    ],
+    actions: mainButton(t.join_enter, join, !playerName.trim()),
+  }
+}
+
+let lastStep = ''
+function render() {
+  ticking = false
+  const inside = status === 'CONNECTED' && room
+  const game = inside && room.game && games[room.game]
+  const screen = !inside ? outside() : !game ? lobby() : room.view ? screens[room.game](room.view) : { content: hint(t.room_wait_game) }
+  const view = game && room.view || {}
+  document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
+  patch(document.getElementById('app'), [
+    h('header', { class: game ? '' : 'plain' }, h('h1', null, game ? game.title : 'Troula Games'),
+      game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
+    h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
+    h('footer', null, screen.actions || null),
+    game && reading && h('div', { class: 'dialog', key: 'rules' },
+      h('main', null, h('h2', { class: 'big' }, t.game_how_to_play), rules(game)),
+      h('footer', null, mainButton(t.close, () => { reading = false; render() }))),
+  ].filter(Boolean))
+  // Al cambiar de pantalla, el contenido vuelve arriba.
+  const step = document.querySelector('main').key
+  if (step !== lastStep) scrollTo(0, 0)
+  lastStep = step
+}
+
+render()
+// Al recargar la página se vuelve a la sala sin preguntar.
+if (stored(sessionStorage, 'joined') && playerName) join()
+</script>
+</body>
+</html>

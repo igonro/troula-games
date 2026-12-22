@@ -76,7 +76,12 @@ abstract class Room {
     abstract fun close()
 }
 
-class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
+class HostRoom(
+    name: String,
+    private val port: Int = ROOM_PORT,
+    /** Archivos para quien entra desde el navegador. */
+    private val webFile: (path: String) -> WebFile? = { null },
+) : Room() {
     private class Member(val id: String, var name: String, var connection: Connection?) {
         var lastSent = ""
     }
@@ -102,16 +107,37 @@ class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
             server.bind(InetSocketAddress(port))
             onMain { if (!closed) status = Status.CONNECTED }
             while (true) {
-                val connection = Connection(
-                    server.accept(),
-                    onMessage = { from, message -> onMain { receive(from, message) } },
-                    onClosed = { onMain { lost(it) } },
-                )
-                onMain { if (closed) connection.close() else waiting += connection }
-                connection.start()
+                val socket = server.accept()
+                thread(name = "room-greeter") { greet(socket) }
             }
         } catch (_: IOException) {
             onMain { if (!closed) status = Status.UNREACHABLE }
+        }
+    }
+
+    /** La aplicación y los navegadores entran por el mismo puerto. Los navegadores empiezan con «GET». */
+    private fun greet(socket: Socket) {
+        try {
+            socket.soTimeout = TIMEOUT_MS
+            val input = socket.getInputStream().buffered()
+            input.mark(1)
+            val isBrowser = input.read() == 'G'.code
+            input.reset()
+            if (isBrowser && !answerBrowser(input, socket.getOutputStream(), webFile)) {
+                socket.close()
+                return
+            }
+            val connection = Connection(
+                socket,
+                input,
+                if (isBrowser) WebFraming else AppFraming,
+                onMessage = { from, message -> onMain { receive(from, message) } },
+                onClosed = { onMain { lost(it) } },
+            )
+            onMain { if (closed) connection.close() else waiting += connection }
+            connection.start()
+        } catch (_: IOException) {
+            socket.close()
         }
     }
 
@@ -144,7 +170,9 @@ class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
             known.connection = connection
             known.name = name
             known.lastSent = ""
-            old?.close()
+            // Si era otra pestaña del navegador, que no vuelva a entrar y a echar a esta.
+            old?.send(JSONObject().put("replaced", true))
+            old?.finish()
         }
         broadcast()
     }
@@ -259,6 +287,7 @@ class GuestRoom(
         when {
             refused.isNotEmpty() -> stop(Status.valueOf(refused))
             message.has("closed") -> stop(Status.CLOSED)
+            message.has("replaced") -> Unit
             else -> {
                 state = RoomState(message)
                 status = Status.CONNECTED

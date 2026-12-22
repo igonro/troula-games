@@ -28,7 +28,7 @@
     <string name="connect_subtitle">Para jugar cada uno con el suyo</string>
     <string name="connect_name">Tu nombre</string>
     <string name="connect_name_needed">Escribe tu nombre para que los demás sepan quién eres.</string>
-    <string name="connect_wifi">Conectaos todos al mismo wifi. Si no hay, uno puede compartir su zona wifi. No hace falta internet.</string>
+    <string name="connect_wifi">Conectaos todos al mismo wifi. Si no hay, uno puede compartir su zona wifi. No hace falta internet. Quien no tenga la aplicación, por ejemplo con un iPhone, puede entrar desde el navegador cuando la sala esté creada.</string>
     <string name="connect_create">Crear sala</string>
     <string name="connect_join">Unirse a una sala</string>
     <string name="connect_denied">Sin el permiso de dispositivos cercanos no se pueden conectar los móviles. Puedes darlo en los ajustes de Android.</string>
@@ -38,7 +38,16 @@
     <string name="lobby_waiting">Aquí aparecerán los demás móviles cuando se unan.</string>
     <string name="lobby_choose_game">Elegir juego</string>
     <string name="lobby_guest">%1$s elegirá el juego.</string>
-    <string name="lobby_address">Si alguien no ve la sala, puede escribir esta dirección: %1$s</string>
+    <string name="lobby_address">Con la aplicación, la sala aparece sola. Si no aparece, se puede entrar con esta dirección: %1$s</string>
+    <string name="lobby_web">iPhone o sin la aplicación</string>
+    <string name="lobby_web_help">Conéctate al mismo wifi y escanea este código con la cámara, o escribe la dirección en el navegador.</string>
+    <string name="lobby_qr">Código QR para entrar en la sala</string>
+    <!-- Solo en el navegador. -->
+    <string name="web_welcome">Escribe tu nombre y entra. No hay que instalar nada, pero deja esta página abierta mientras jugáis.</string>
+    <string name="web_leave">Salir de la sala</string>
+    <string name="web_replaced">Has abierto la sala en otra pestaña.</string>
+    <string name="web_on">Encendido</string>
+    <string name="web_off">Apagado</string>
     <string name="lobby_no_network">Este móvil no está conectado a ningún wifi ni compartiendo su zona wifi.</string>
     <string name="join_title">Salas cercanas</string>
     <string name="join_empty">Buscando salas…</string>

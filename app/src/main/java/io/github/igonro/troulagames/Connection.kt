@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.IOException
+import java.io.InputStream
 import java.net.Socket
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -12,16 +13,15 @@ import kotlin.concurrent.thread
 import org.json.JSONException
 import org.json.JSONObject
 
-private const val MAX_MESSAGE_BYTES = 4 * 1024 * 1024
 private const val PING_SECONDS = 3L
-private const val TIMEOUT_MS = 12_000
+const val TIMEOUT_MS = 12_000
 
-/**
- * Intercambia mensajes JSON con otro móvil. Cada uno va precedido de su longitud, y uno vacío solo indica que la
- * conexión sigue viva. [onMessage] y [onClosed] se llaman desde otro hilo.
- */
+/** Intercambia mensajes JSON con otro móvil. [onMessage] y [onClosed] se llaman desde otro hilo. */
 class Connection(
     private val socket: Socket,
+    /** Lo que llega por [socket], por si ya se ha leído algo de ahí. */
+    private val input: InputStream = socket.getInputStream().buffered(),
+    private val framing: Framing = AppFraming,
     private val onMessage: (Connection, JSONObject) -> Unit,
     private val onClosed: (Connection) -> Unit,
 ) {
@@ -66,8 +66,7 @@ class Connection(
 
     private fun write(bytes: ByteArray) {
         try {
-            output.writeInt(bytes.size)
-            output.write(bytes)
+            framing.write(output, bytes)
             output.flush()
         } catch (_: IOException) {
             close()
@@ -78,14 +77,10 @@ class Connection(
         try {
             socket.tcpNoDelay = true
             socket.soTimeout = TIMEOUT_MS
-            val input = DataInputStream(socket.getInputStream().buffered())
+            val messages = DataInputStream(input)
             while (true) {
-                val size = input.readInt()
-                if (size !in 0..MAX_MESSAGE_BYTES) break
-                if (size == 0) continue
-                val bytes = ByteArray(size)
-                input.readFully(bytes)
-                onMessage(this, JSONObject(String(bytes)))
+                val message = framing.read(messages)
+                if (message.isNotEmpty()) onMessage(this, JSONObject(String(message)))
             }
         } catch (_: IOException) {
             // El otro móvil se ha ido o ha perdido la conexión.

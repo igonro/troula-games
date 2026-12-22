@@ -22,7 +22,7 @@ class Party(private val application: Application) : ViewModel() {
 
     fun createRoom() {
         leaveRoom()
-        room = HostRoom(settings.playerName.trim())
+        room = HostRoom(settings.playerName.trim(), webFile = { webFile(application, it) })
         announcement = RoomAnnouncement(application, settings.playerName.trim())
     }
 

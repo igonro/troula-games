@@ -28,7 +28,7 @@ import org.json.JSONObject
 
 private const val MAX_ANSWER = 30
 private const val CATEGORIES = 6
-private const val SECONDS = 120
+const val CATEGORIAS_SECONDS = 120
 private const val UNIQUE_POINTS = 10
 private const val REPEATED_POINTS = 5
 
@@ -174,7 +174,7 @@ fun CategoriasScreen(play: RoomPlay) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
                     Text("$letter", style = MaterialTheme.typography.displayLarge)
                     Column(Modifier.weight(1f)) {
-                        Countdown(round, SECONDS, play.party.effects) {
+                        Countdown(round, CATEGORIAS_SECONDS, play.party.effects) {
                             // Con el del anfitrión basta para terminar a la vez en todos los móviles.
                             if (play.isHost) play.send(JSONObject().put("timeUp", true))
                         }

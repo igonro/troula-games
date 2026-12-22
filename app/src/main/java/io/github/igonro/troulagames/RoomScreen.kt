@@ -1,9 +1,11 @@
 package io.github.igonro.troulagames
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
@@ -141,13 +144,7 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
             return@DetailScreen
         }
         val addresses = remember(state.players.size) { localAddresses() }
-        Hint(
-            if (addresses.isEmpty()) {
-                stringResource(R.string.lobby_no_network)
-            } else {
-                stringResource(R.string.lobby_address, addresses.joinToString(" · "))
-            },
-        )
+        if (addresses.isEmpty()) Hint(stringResource(R.string.lobby_no_network)) else Invitation(addresses)
         Panel {
             Choice(stringResource(R.string.lobby_choose_game), Game.entries.filter { it.playsInRoom }, chosen, { chosen = it }) {
                 it?.let { game -> stringResource(game.title) }.orEmpty()
@@ -164,6 +161,22 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
             enabled = game != null && state.players.size in game.minPlayers..game.maxPlayers,
         )
     }
+}
+
+/** Cómo entrar desde un iPhone o sin la aplicación, y a mano si la sala no aparece. */
+@Composable
+private fun Invitation(addresses: List<String>) = Panel {
+    val urls = addresses.map { "http://$it:$ROOM_PORT" }
+    Text(stringResource(R.string.lobby_web), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.lobby_web_help))
+    Box(Modifier.fillMaxWidth(), Alignment.Center) { QrCode(urls.first(), stringResource(R.string.lobby_qr)) }
+    urls.forEach {
+        SelectionContainer { Text(it, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium) }
+    }
+    Text(
+        stringResource(R.string.lobby_address, addresses.joinToString(" · ")),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable

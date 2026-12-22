@@ -1,6 +1,6 @@
 # Troula Games · Catálogo de juegos
 
-Propuestas para una aplicación Android de juegos para fiestas, sobremesas y reuniones familiares. Todos los juegos deben funcionar sin internet, cuentas ni servidores externos. Cuando hagan falta varios móviles, se conectarán en local.
+Propuestas para una aplicación Android de juegos para fiestas, sobremesas y reuniones familiares. Todos los juegos deben funcionar sin internet, cuentas ni servidores externos. Cuando hagan falta varios móviles, se conectarán en local. Solo necesita la aplicación el móvil que crea la sala. Los demás pueden entrar con ella o desde el navegador, también en un iPhone.
 
 Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los de retos y los de confesiones al estilo de «Yo nunca».
 

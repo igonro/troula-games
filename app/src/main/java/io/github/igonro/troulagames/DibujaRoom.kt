@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
-private const val SECONDS = 90
+const val DIBUJA_SECONDS = 90
 private const val MAX_GUESS = 40
 private const val SHOWN_GUESSES = 6
 
@@ -162,7 +162,7 @@ fun DibujaScreen(play: RoomPlay) {
                 Headline(word)
             }
             Box(Modifier.width(88.dp)) {
-                Countdown(turn, SECONDS, play.party.effects) {
+                Countdown(turn, DIBUJA_SECONDS, play.party.effects) {
                     // Con el del anfitrión basta para terminar a la vez en todos los móviles.
                     if (play.isHost) play.send(JSONObject().put("timeUp", true))
                 }

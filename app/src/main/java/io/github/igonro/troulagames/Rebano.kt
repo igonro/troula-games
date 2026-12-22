@@ -12,7 +12,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 private const val MAX_ANSWER = 40
-private const val GOAL = 8
+const val REBANO_GOAL = 8
 
 /** Puntúa quien coincide con la mayoría. La oveja negra impide ganar a quien se queda solo. */
 class RebanoRoom(private val names: List<String>, private val draw: () -> String) : RoomGame {
@@ -69,7 +69,7 @@ class RebanoRoom(private val names: List<String>, private val draw: () -> String
     private fun winner(): Int? {
         val best = scores.max()
         val leaders = names.indices.filter { scores[it] == best && it != blackSheep }
-        return leaders.singleOrNull()?.takeIf { best >= GOAL }
+        return leaders.singleOrNull()?.takeIf { best >= REBANO_GOAL }
     }
 
     private fun nextRound() {
@@ -148,7 +148,7 @@ fun RebanoScreen(play: RoomPlay) {
             done -> Waiting(view.getJSONArray("waiting").strings())
             phase == "WRITE" -> {
                 AnswerField(stringResource(R.string.rebano_answer), answer, MAX_ANSWER) { answer = it }
-                Hint(stringResource(R.string.rebano_help, GOAL))
+                Hint(stringResource(R.string.rebano_help, REBANO_GOAL))
             }
             else -> {
                 val canMerge = phase == "REVIEW" && play.isHost
