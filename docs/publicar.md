@@ -8,11 +8,12 @@ Android exige que todas las versiones estén firmadas con la misma clave. **Si p
 
 ```sh
 # Crea la clave. Te pedirá una contraseña nueva.
-keytool -genkeypair -keystore ~/troula-games.jks -alias troula \
+mkdir -p -m 700 ~/.local/share/troula-games
+keytool -genkeypair -keystore ~/.local/share/troula-games/troula-games.jks -alias troula \
   -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Troula Games"
 
 # Guarda la clave y la contraseña como secretos de GitHub Actions.
-base64 -w0 ~/troula-games.jks | gh secret set KEYSTORE_BASE64
+base64 -w0 ~/.local/share/troula-games/troula-games.jks | gh secret set KEYSTORE_BASE64
 gh secret set KEYSTORE_PASSWORD
 ```
 
