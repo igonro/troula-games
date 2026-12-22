@@ -12,6 +12,9 @@ on:
 permissions:
   contents: write
 
+# The signed APK must never depend on files cached by another run.
+cache-mode: none
+
 concurrency: release
 
 jobs:
@@ -26,7 +29,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle
       - name: Compute next version
         env:
           BUMP: ${{ inputs.bump }}

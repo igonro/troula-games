@@ -25,6 +25,7 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
       - name: Tests, lint and release build
         run: ./gradlew testDebugUnitTest lintRelease assembleRelease
       - name: Check APK size
