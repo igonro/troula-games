@@ -5,8 +5,7 @@ import org.junit.Test
 class PalabrasPlayTest : PlayTest() {
     @Test
     fun palabras() {
-        tap("Palabras prohibidas")
-        tap("Jugar")
+        open("Palabras prohibidas")
         repeat(2) { tapIcon("Reducir: Rondas") }
         tap("Jugar")
 
@@ -34,8 +33,7 @@ class PalabrasPlayTest : PlayTest() {
 
     @Test
     fun asksBeforeLeavingAndPausesTheTimer() {
-        tap("Palabras prohibidas")
-        tap("Jugar")
+        open("Palabras prohibidas")
         tap("Jugar")
         tap("Empezar turno")
         tapIcon("Volver")

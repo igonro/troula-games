@@ -177,4 +177,18 @@
     <string name="frente_buttons_help">Quien adivina no puede ver la pantalla. Otra persona sujeta el móvil y marca los aciertos.</string>
     <string name="frente_prepare">¡Móvil a la frente!</string>
     <string name="frente_prepare_buttons">¡Preparados!</string>
+
+    <!-- Sintonía -->
+    <string name="sintonia_ready">Una persona del equipo será la guía. Que coja el móvil y mire el objetivo sin enseñarlo.</string>
+    <string name="sintonia_see_target">Ver el objetivo</string>
+    <string name="sintonia_change">Cambiar de escala</string>
+    <string name="sintonia_clue">Piensa algo que encaje justo en la zona de color y dilo en voz alta. Después, oculta el objetivo y pasa el móvil.</string>
+    <string name="sintonia_guess">Debatid dónde encaja la pista y arrastrad la aguja. Quien dio la pista no puede hablar ni hacer gestos.</string>
+    <string name="sintonia_lock">Ahí se queda</string>
+    <string name="sintonia_bet">¿Hacia qué lado de la aguja está el objetivo? Si acertáis, os lleváis un punto.</string>
+    <string name="sintonia_left">Izquierda</string>
+    <string name="sintonia_right">Derecha</string>
+    <string name="sintonia_rival_point">%1$s se lleva un punto.</string>
+    <string name="sintonia_max">De %1$d posibles.</string>
+    <string name="sintonia_dial">Posición de la aguja</string>
 </resources>

@@ -1,0 +1,119 @@
+frío: caliente
+pésimo plan: planazo
+feo: bonito
+aburrido: divertido
+barato: caro
+inútil: útil
+fácil de hacer: difícil de hacer
+pequeño: enorme
+lento: rápido
+huele mal: huele bien
+sabe mal: sabe bien
+da risa: da miedo
+infravalorado: sobrevalorado
+antiguo: moderno
+raro: normal
+blando: duro
+silencioso: ruidoso
+ligero: pesado
+seguro: peligroso
+saludable: poco saludable
+de niños: de mayores
+mala película: gran película
+mal regalo: regalo perfecto
+de pobres: de ricos
+triste: alegre
+suave: áspero
+seco: mojado
+redondo: puntiagudo
+desconocido: famosísimo
+mal superpoder: gran superpoder
+innecesario: imprescindible
+poco elegante: elegantísimo
+fácil de escribir: difícil de escribir
+fácil de recordar: difícil de recordar
+fácil de encontrar: difícil de encontrar
+fácil de limpiar: difícil de limpiar
+fácil de imitar: difícil de imitar
+da vergüenza: da orgullo
+mala costumbre: buena costumbre
+mal invento: gran invento
+mala mascota: buena mascota
+animal tonto: animal inteligente
+animal feo: animal adorable
+de invierno: de verano
+de día: de noche
+de interior: de exterior
+de ciudad: de pueblo
+comida de diario: comida de fiesta
+desayuno: cena
+se come con las manos: se come con cubiertos
+ingrediente malo de pizza: ingrediente perfecto de pizza
+sin sabor: sabor intensísimo
+dulce: salado
+no pica: pica muchísimo
+se pudre enseguida: dura para siempre
+deporte tranquilo: deporte extremo
+deporte aburrido de ver: deporte emocionante de ver
+no es un deporte: claramente es un deporte
+juego de suerte: juego de habilidad
+trabajo fácil: trabajo durísimo
+trabajo aburrido: trabajo soñado
+mal pagado: muy bien pagado
+trabajo que desaparecerá: trabajo con futuro
+mal profesor: gran profesor
+villano: héroe
+personaje odioso: personaje entrañable
+mal compañero de piso: compañero de piso ideal
+mal compañero de viaje: compañero de viaje ideal
+mala persona: buenísima persona
+canción para dormir: canción para bailar
+canción mala: temazo
+música tranquila: música cañera
+mal nombre de perro: gran nombre de perro
+ropa cómoda: ropa incómoda
+pasado de moda: a la última
+mal disfraz: disfraz genial
+mal sitio para dormir: sitio perfecto para dormir
+mal sitio para una cita: sitio perfecto para una cita
+mal sitio para gritar: buen sitio para gritar
+mal destino de vacaciones: destino soñado
+poco turístico: demasiado turístico
+cerca: lejísimos
+bajo: altísimo
+estrecho: anchísimo
+flexible: rígido
+transparente: opaco
+mate: brillante
+natural: artificial
+hecho a mano: hecho a máquina
+simple: complicadísimo
+ordenado: caótico
+privado: público
+legal: ilegal
+pecado leve: pecado imperdonable
+mentira piadosa: mentira terrible
+excusa mala: excusa perfecta
+molesta poco: molesta muchísimo
+relajante: estresante
+romántico: nada romántico
+se hace a solas: se hace en grupo
+pérdida de tiempo: tiempo bien invertido
+lo haría gratis: ni por un millón
+problema pequeño: problema gravísimo
+mala suerte: buena suerte
+improbable: segurísimo
+ciencia: magia
+no existe: existe seguro
+arte: basura
+cultura general: dato rarísimo
+de cobardes: de valientes
+de vagos: de trabajadores
+práctico: decorativo
+una vez en la vida: todos los días
+dura un segundo: dura años
+gusta a los gatos: gusta a los perros
+lo dice una abuela: lo dice un adolescente
+sobra en una maleta: imprescindible en una maleta
+inútil en una isla desierta: vital en una isla desierta
+inútil contra zombis: arma perfecta contra zombis

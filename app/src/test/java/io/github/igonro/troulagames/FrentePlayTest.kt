@@ -25,8 +25,7 @@ class FrentePlayTest : PlayTest() {
 
     @Test
     fun marksCardsByTilting() {
-        tap("En la frente")
-        tap("Jugar")
+        open("En la frente")
         repeat(2) { tapIcon("Reducir: Rondas") }
         tap("Jugar")
         tap("Empezar turno")
@@ -48,8 +47,7 @@ class FrentePlayTest : PlayTest() {
 
     @Test
     fun marksCardsWithButtons() {
-        tap("En la frente")
-        tap("Jugar")
+        open("En la frente")
         scrollTo("Marcar inclinando el móvil").performClick()
         tap("Jugar")
         tap("Empezar turno")

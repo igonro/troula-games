@@ -1,6 +1,8 @@
 package io.github.igonro.troulagames
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -19,6 +22,13 @@ import org.robolectric.annotation.Config
 abstract class PlayTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
+
+    /** Abre la preparación de una partida desde la pantalla de inicio. */
+    fun open(game: String) {
+        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(game))
+        tap(game)
+        tap("Jugar")
+    }
 
     fun tap(text: String) = rule.onNodeWithText(text).performClick()
     fun scrollTo(text: String) = rule.onNodeWithText(text).performScrollTo()

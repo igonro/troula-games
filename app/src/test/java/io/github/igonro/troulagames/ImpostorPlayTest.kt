@@ -13,8 +13,7 @@ class ImpostorPlayTest : PlayTest() {
 
     @Test
     fun spyGuessesThePlace() {
-        tap("El impostor")
-        tap("Jugar")
+        open("El impostor")
         tap("El espía")
         tap("Escribir nombres")
         rule.onNodeWithText("Jugador 1").performTextInput("Uxía")
@@ -30,8 +29,7 @@ class ImpostorPlayTest : PlayTest() {
 
     @Test
     fun undercoverGameEndsAfterVoting() {
-        tap("El impostor")
-        tap("Jugar")
+        open("El impostor")
         tap("Encubierto")
         tapIcon("Reducir: Jugadores")
         tap("Jugar")
