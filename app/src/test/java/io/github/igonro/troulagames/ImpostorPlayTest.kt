@@ -19,12 +19,29 @@ class ImpostorPlayTest : PlayTest() {
         rule.onNodeWithText("Jugador 1").performTextInput("Uxía")
         tap("Jugar")
         deal("Uxía", "Jugador 2", "Jugador 3", "Jugador 4")
-        shows("Lugares posibles")
-        tap("Soy el espía y sé dónde estamos")
+        shows("Estáis en uno de estos lugares")
+        wait(61)
+        tap("El espía se arriesga a decir el lugar")
+        // La cuenta atrás se detiene y no se pierde.
+        wait(600)
+        tap("Seguir hablando")
+        shows("4:59")
+        tap("El espía se arriesga a decir el lugar")
         tap("Ha acertado")
-        shows("¡Gana el impostor!")
+        shows("¡Gana el espía!")
         tap("Otra partida")
         shows("Modalidad")
+    }
+
+    @Test
+    fun spyWinsIfNobodyAgreesInTime() {
+        open("El impostor")
+        tap("El espía")
+        tap("Jugar")
+        deal("Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4")
+        wait(361)
+        tap("No hay acuerdo: gana el espía")
+        shows("¡Gana el espía!")
     }
 
     @Test

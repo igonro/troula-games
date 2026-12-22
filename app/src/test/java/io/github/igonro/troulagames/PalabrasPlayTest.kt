@@ -1,5 +1,8 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.Test
 
 class PalabrasPlayTest : PlayTest() {
@@ -9,10 +12,12 @@ class PalabrasPlayTest : PlayTest() {
         repeat(2) { tapIcon("Reducir: Rondas") }
         tap("Jugar")
 
-        shows("Equipo amarillo")
+        shows("Equipo azul")
         tap("Empezar turno")
         tap("¡Acierto!")
         tap("¡Acierto!")
+        // El equipo también se ve durante el turno.
+        shows("Equipo azul")
         tap("Pasar (3)")
         shows("Pasar (2)")
         rule.activityRule.scenario.recreate()
@@ -21,14 +26,42 @@ class PalabrasPlayTest : PlayTest() {
         shows("2 puntos")
         tap("Siguiente turno")
 
-        shows("Equipo coral")
+        shows("Equipo rojo")
         tap("Empezar turno")
         tap("Infracción")
         wait(61)
         tap("Ver resultado")
-        shows("¡Gana Equipo amarillo!")
+        shows("¡Gana el equipo azul!")
         tap("Terminar")
         shows("Cómo se juega")
+    }
+
+    @Test
+    fun turnsCanLastAnyTimeBetweenFiveSecondsAndFiveMinutes() {
+        open("Palabras prohibidas")
+        tap("Otro")
+        val field = rule.onNodeWithText("Segundos por turno")
+        field.performTextReplacement("4")
+        rule.onNodeWithText("Jugar").assertIsNotEnabled()
+        field.performTextReplacement("301")
+        rule.onNodeWithText("Jugar").assertIsNotEnabled()
+        field.performTextReplacement("5")
+        tap("Jugar")
+        tap("Empezar turno")
+        tap("¡Acierto!")
+        wait(6)
+        shows("1 punto")
+    }
+
+    @Test
+    fun readingTheRulesPausesTheTimer() {
+        open("Palabras prohibidas")
+        tap("Jugar")
+        tap("Empezar turno")
+        tapIcon("Cómo se juega")
+        wait(120)
+        tap("Cerrar")
+        shows("Pasar (3)")
     }
 
     @Test

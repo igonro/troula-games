@@ -43,7 +43,21 @@ fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: ()
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             CompositionLocalProvider(LocalContentColor provides Ink) { Hero(game, onBack) }
-            Steps(game)
+            Column(
+                Modifier
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    stringResource(R.string.game_how_to_play),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                )
+                HowToPlay(game)
+            }
         }
         Column(
             Modifier
@@ -100,25 +114,38 @@ private fun Hero(game: Game, onBack: () -> Unit) {
     }
 }
 
+/** Un apartado de las instrucciones. El primero no tiene título. */
+class RulesSection(val title: String, val steps: List<String>)
+
+fun rulesSections(steps: List<String>): List<RulesSection> {
+    val sections = mutableListOf<RulesSection>()
+    var title = ""
+    var pending = mutableListOf<String>()
+    for (step in steps + "# ") {
+        if (step.startsWith("#")) {
+            sections += RulesSection(title, pending)
+            title = step.drop(1).trim()
+            pending = mutableListOf()
+        } else {
+            pending += step
+        }
+    }
+    return sections
+}
+
+/** Instrucciones del juego, con un apartado por modalidad. */
 @Composable
-private fun Steps(game: Game) {
-    Column(
-        Modifier
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .widthIn(max = 600.dp)
-            .fillMaxWidth()
-            .padding(20.dp),
-        Arrangement.spacedBy(16.dp),
-    ) {
-        Text(
-            stringResource(R.string.game_how_to_play),
-            Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge,
-        )
-        stringArrayResource(game.steps).forEachIndexed { index, step ->
+fun HowToPlay(game: Game) = Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    rulesSections(stringArrayResource(game.steps).toList()).forEach { section ->
+        if (section.title.isNotEmpty()) {
+            Text(section.title, Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        }
+        section.steps.forEachIndexed { index, step ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(28.dp).background(game.color, CircleShape), Alignment.Center) {
-                    Text("${index + 1}", color = Ink, style = MaterialTheme.typography.labelLarge)
+                if (section.steps.size > 1) {
+                    Box(Modifier.size(28.dp).background(game.color, CircleShape), Alignment.Center) {
+                        Text("${index + 1}", color = Ink, style = MaterialTheme.typography.labelLarge)
+                    }
                 }
                 Text(step, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyLarge)
             }

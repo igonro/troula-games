@@ -180,3 +180,204 @@ Drácula: Frankenstein
 Caperucita Roja: Blancanieves
 Mickey Mouse: Bugs Bunny
 París: Roma
+Londres: Nueva York
+Italia: Grecia
+China: Japón
+Egipto: México
+Shrek: Hulk
+Elsa: Cenicienta
+Pinocho: Peter Pan
+Tarzán: Mowgli
+Sherlock Holmes: James Bond
+Darth Vader: Voldemort
+Spiderman: Catwoman
+los Simpson: los Picapiedra
+Popeye: Obélix
+Aladdín: Simbad
+Robin Hood: el Zorro
+Messi: Cristiano Ronaldo
+Rafa Nadal: Carlos Alcaraz
+Picasso: Dalí
+Einstein: Newton
+Cleopatra: Julio César
+Barbie: Bratz
+WhatsApp: Telegram
+Instagram: TikTok
+YouTube: Netflix
+Coca-Cola: Fanta
+tequila: ron
+champán: sidra
+zumo: batido
+kiwi: aguacate
+piña: coco
+uvas: aceitunas
+almendra: cacahuete
+castaña: nuez
+calabaza: calabacín
+zanahoria: remolacha
+brócoli: coliflor
+lentejas: garbanzos
+salchicha: morcilla
+sushi: ceviche
+croqueta: empanadilla
+bocadillo: sándwich
+kebab: taco
+flan: natillas
+turrón: mazapán
+donut: cruasán
+tostada: tortita
+ketchup: mostaza
+aceite: vinagre
+canela: vainilla
+lasaña: canelones
+paella: risotto
+caracol: tortuga
+zorro: mapache
+loro: canario
+cisne: flamenco
+avestruz: pavo real
+canguro: koala
+foca: morsa
+hormiga: termita
+erizo: puercoespín
+jirafa: cebra
+hipopótamo: elefante marino
+unicornio: pegaso
+troll: ogro
+duende: gnomo
+gigante: cíclope
+momia: esqueleto
+ángel: Cupido
+demonio: gárgola
+adivina: hipnotizador
+fontanero: electricista
+albañil: carpintero
+juez: árbitro
+abogado: notario
+periodista: escritor
+fotógrafo: pintor
+taxista: conductor de autobús
+piloto: azafata
+granjero: jardinero
+cartero: repartidor
+panadero: pastelero
+peluquero: maquillador
+niñera: enfermera
+modelo: influencer
+soldado: caballero
+marinero: pescador
+barrendero: basurero
+vigilante: portero
+abuela: suegra
+primo: cuñado
+bebé: cachorro
+gemelos: siameses
+vecino: compañero de piso
+jefe: capitán
+novio: mejor amigo
+cohete: platillo volante
+patinete: monopatín
+tractor: excavadora
+ambulancia: camión de bomberos
+globo aerostático: paracaídas
+yate: crucero
+canoa: tabla de surf
+caravana: tienda de campaña
+trineo: carroza
+rotonda: cruce
+autopista: vía de tren
+aeropuerto: estación de tren
+isla: península
+cascada: fuente
+cueva: mina
+faro: torre
+piscina: jacuzzi
+granja: establo
+oasis: espejismo
+iceberg: glaciar
+terremoto: tsunami
+niebla: humo
+rayo: trueno
+arcoíris: aurora boreal
+estrella: satélite
+eclipse: noche
+primavera: otoño
+lunes: domingo
+vacaciones: puente festivo
+bautizo: comunión
+funeral: misa
+examen: entrevista de trabajo
+deberes: tareas de casa
+baloncesto: voleibol
+golf: billar
+bolos: petanca
+natación: buceo
+escalada: senderismo
+judo: sumo
+gimnasia: ballet
+yoga: pilates
+ping-pong: bádminton
+póker: bingo
+parchís: oca
+puzle: Lego
+escondite: pilla pilla
+sudoku: crucigrama
+batería: tambor
+flauta: trompeta
+micrófono: altavoz
+tatuaje: cicatriz
+bigote: barba
+peluca: tinte
+pintalabios: esmalte de uñas
+perfume: desodorante
+cepillo de dientes: hilo dental
+champú: gel
+toalla: albornoz
+peine: secador
+sábana: mantel
+alfombra: felpudo
+cortina: persiana
+armario: baúl
+estantería: vitrina
+cuna: carrito de bebé
+biberón: chupete
+enchufe: interruptor
+pila: cargador
+mando a distancia: ratón de ordenador
+auriculares: orejeras
+cámara: prismáticos
+lupa: microscopio
+termómetro: báscula
+brújula: mapa
+sartén: olla
+tostadora: plancha
+batidora: exprimidor
+abrelatas: sacacorchos
+servilleta: pañuelo
+plato: bandeja
+candado: cremallera
+cuerda: cadena
+clavo: tornillo
+pegamento: cinta adhesiva
+grapadora: perforadora
+sobre: paquete
+sello: pegatina
+moneda: medallón
+billete: cheque
+diamante: perla
+corona: tiara
+espada: sable láser
+escudo: armadura
+flecha: dardo
+bandera: pancarta
+trofeo: diploma
+marioneta: ventrílocuo
+peluche: almohadón
+yoyó: peonza
+cromo: carta coleccionable
+estornudo: tos
+hipo: eructo
+sueño: recuerdo
+pesadilla: película de miedo
+mentira: secreto
+chiste: adivinanza

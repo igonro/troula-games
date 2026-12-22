@@ -1,122 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- En las instrucciones, lo que empieza por «# » es el título de un apartado. -->
     <string name="palabras_name">Palabras prohibidas</string>
     <string name="palabras_tagline">Explícalo sin decir lo evidente.</string>
     <string-array name="palabras_steps">
-        <item>Una persona explica palabras a su equipo a contrarreloj.</item>
-        <item>Un rival vigila que no diga ninguna palabra prohibida.</item>
-        <item>El móvil lleva la cuenta de aciertos, pases e infracciones.</item>
+        <item>Haced dos equipos o más. En cada turno, una persona coge el móvil y su equipo tiene que adivinar.</item>
+        <item>Explica la palabra grande sin decirla. Tampoco puedes decir las prohibidas que salen debajo ni palabras de la misma familia: si pone «lluvia», no vale «llover».</item>
+        <item>Alguien de otro equipo mira la pantalla. Si dices algo prohibido, toca «Infracción».</item>
+        <item>Cada acierto suma un punto y cada infracción resta uno. Puedes pasar 3 veces por turno sin perder puntos.</item>
+        <item>Al acabar el tiempo podéis corregir el resultado de cualquier palabra. Después juega el siguiente equipo.</item>
+        <item>Gana el equipo con más puntos al terminar las rondas.</item>
+        <item># Clásico</item>
+        <item>Palabras de todos los días, con 5 prohibidas en cada carta. Para empezar, para mezclar edades o para jugar con niños.</item>
+        <item># Difícil</item>
+        <item>Ideas y conceptos como «burocracia» o «paradoja», con 8 prohibidas en cada carta.</item>
     </string-array>
     <string name="impostor_name">El impostor</string>
     <string name="impostor_tagline">Alguien no sabe de qué habláis.</string>
     <string-array name="impostor_steps">
-        <item>Cada persona consulta el móvil en privado para ver su palabra.</item>
-        <item>Todos dan una pista por turnos.</item>
-        <item>Debatid y votad a quien creáis que está fingiendo.</item>
+        <item>Todo el grupo comparte un secreto salvo una persona: el impostor. Hay que descubrirlo.</item>
+        <item>Pasaos el móvil. Cada persona mira su pantalla a solas, la oculta y se lo da a la siguiente.</item>
+        <item>Hablad por turnos. Lo que se dice depende de la modalidad.</item>
+        <item>Cuando sospechéis de alguien, votad señalando todos a la vez.</item>
+        <item># Clásico</item>
+        <item>El grupo ve una palabra, como «playa». El impostor no ve ninguna, solo el tema si dejáis esa opción activada.</item>
+        <item>Por turnos, cada persona dice en voz alta una sola palabra relacionada con la secreta. El impostor escucha a los demás y se inventa la suya para disimular.</item>
+        <item>No seáis demasiado evidentes: si alguien dice «arena», el impostor ya sabe qué es.</item>
+        <item>Dad una vuelta o las que queráis y votad. Si echáis a un inocente, la partida sigue sin esa persona.</item>
+        <item>Si pilláis al impostor, le queda una oportunidad: si adivina la palabra, gana. También gana si quedan tantos impostores como inocentes.</item>
+        <item># Encubierto</item>
+        <item>Se juega igual, pero el impostor recibe una palabra parecida. Si el grupo tiene «playa», puede que él tenga «piscina».</item>
+        <item>Nadie sabe si es el impostor, ni siquiera él. Fijaos en las palabras de los demás para averiguar si la vuestra es la distinta.</item>
+        <item>Si pilláis a todos los impostores, gana el grupo. Aquí no hay última oportunidad.</item>
+        <item># El espía</item>
+        <item>Todos ven el mismo lugar, como «hospital», menos el espía, que solo sabe que lo es.</item>
+        <item>Dejad el móvil en el centro. Enseña una lista de lugares posibles que puede mirar todo el mundo, también el espía.</item>
+        <item>Quien empieza le hace una pregunta a otra persona, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente pregunta a alguien distinto.</item>
+        <item>Las respuestas tienen que demostrar que sabes dónde estás sin darle pistas al espía. El espía contesta con vaguedades e intenta averiguar el lugar.</item>
+        <item>El espía puede parar la partida cuando quiera, reconocer que lo es y decir el lugar. Si acierta, gana. Si falla, pierde.</item>
+        <item>Le conviene arriesgarse antes de que le descubran: solo hay una votación. Si señaláis al espía, gana el grupo. Si señaláis a otra persona, gana el espía.</item>
+        <item>Cuando se acaba el tiempo hay que votar. Si no os ponéis de acuerdo, gana el espía.</item>
     </string-array>
     <string name="rondas_name">Tres rondas</string>
     <string name="rondas_tagline">Las mismas palabras, cada vez más difícil.</string>
     <string-array name="rondas_steps">
-        <item>En la primera ronda se describe libremente.</item>
-        <item>En la segunda solo se permite una palabra.</item>
-        <item>En la tercera, solo mímica. El mazo es siempre el mismo.</item>
+        <item>Haced dos equipos o más. En cada turno, una persona coge el móvil y su equipo adivina todas las palabras que pueda.</item>
+        <item>Se juega siempre con las mismas palabras, así que en cada ronda hay que recordar lo que salió antes.</item>
+        <item>Una ronda termina cuando se han acertado todas las palabras. Entonces vuelven a empezar con una regla más difícil.</item>
+        <item>Podéis pasar las veces que queráis: la palabra saldrá más tarde. Cada acierto suma un punto.</item>
+        <item># Primera ronda: descripción libre</item>
+        <item>Di lo que quieras menos la palabra o una parte de ella.</item>
+        <item># Segunda ronda: una sola palabra</item>
+        <item>Di una palabra y nada más. El equipo tiene un intento por carta.</item>
+        <item># Tercera ronda: mímica</item>
+        <item>Solo gestos, sin hablar ni hacer sonidos.</item>
+        <item># Cuarta ronda (opcional): sonido o postura</item>
+        <item>Haz un solo sonido o quédate en una sola postura, sin moverte.</item>
+        <item># Con vuestras palabras</item>
+        <item>En vez de las de la aplicación, podéis escribir las vuestras. Os pasáis el móvil antes de empezar y cada persona añade unas cuantas en secreto.</item>
     </string-array>
     <string name="frente_name">En la frente</string>
     <string name="frente_tagline">Tú eres quien no ve la palabra.</string>
     <string-array name="frente_steps">
-        <item>Colócate el móvil en la frente con la pantalla hacia el grupo.</item>
-        <item>Los demás te dan pistas con descripciones, gestos o sonidos.</item>
-        <item>Inclínalo hacia abajo si aciertas o hacia arriba para pasar.</item>
+        <item>Una persona se pone el móvil en la frente, con la pantalla hacia el grupo. Es la única que no ve la palabra.</item>
+        <item>Los demás le dan pistas y tiene que adivinar todas las que pueda antes de que acabe el tiempo.</item>
+        <item>Si acierta, inclina el móvil hacia el suelo. Para pasar, lo inclina hacia el techo. Después vuelve a la frente y sale otra palabra.</item>
+        <item>Al terminar, revisad la lista por si hay que corregir algo y pasad el móvil.</item>
+        <item>Con un solo equipo jugáis todos juntos para superaros. Con más, gana el que consiga más aciertos.</item>
+        <item># Libres</item>
+        <item>Podéis dar pistas de cualquier manera, sin decir la palabra ni una parte de ella.</item>
+        <item># Descripción</item>
+        <item>Solo se puede hablar. Nada de gestos.</item>
+        <item># Mímica</item>
+        <item>Solo gestos, sin hablar ni hacer ruidos.</item>
+        <item># Sonidos</item>
+        <item>Solo ruidos y tarareos, sin decir palabras.</item>
     </string-array>
     <string name="telefono_name">Teléfono escacharrado</string>
     <string name="telefono_tagline">De frase a dibujo, y de dibujo a desastre.</string>
     <string-array name="telefono_steps">
-        <item>Todos escriben una frase a la vez.</item>
-        <item>Cada móvil recibe la frase de otra persona para dibujarla.</item>
-        <item>El siguiente solo ve el dibujo y escribe lo que interpreta.</item>
-        <item>Al final se revelan las cadenas completas.</item>
+        <item>Cada persona juega con su móvil. Todos escriben a la vez una frase, cuanto más rara mejor.</item>
+        <item>Tu frase pasa a otra persona, que tiene que dibujarla.</item>
+        <item>El siguiente solo ve ese dibujo y escribe lo que cree que es. Y así, una vez dibujo y otra frase.</item>
+        <item>Cuando las frases han dado la vuelta, se enseña cómo ha ido cambiando cada una. No hay puntos: se juega para reírse.</item>
     </string-array>
     <string name="sintonia_name">Sintonía</string>
     <string name="sintonia_tagline">¿Pensáis en la misma escala?</string>
     <string-array name="sintonia_steps">
-        <item>Una persona ve una posición secreta en una escala y da una pista.</item>
-        <item>El grupo debate dónde situar el indicador.</item>
-        <item>Cuanto más cerca del objetivo, más puntos.</item>
+        <item>En cada turno, una persona es la guía. Mira la pantalla a solas y ve una escala entre dos extremos, como «frío» y «caliente», con un objetivo escondido en algún punto.</item>
+        <item>La guía dice en voz alta algo que encaje justo en ese punto. Si el objetivo está casi en «caliente», podría decir «una sopa».</item>
+        <item>Oculta el objetivo y pasa el móvil. Su equipo debate y mueve la aguja hasta donde cree que está. La guía no puede hablar ni hacer gestos.</item>
+        <item>Se descubre el objetivo: 4 puntos si la aguja está en el centro, 3 si está cerca y 2 si está un poco más lejos.</item>
+        <item># Todos juntos</item>
+        <item>Con un solo equipo sumáis puntos entre todos e intentáis superaros.</item>
+        <item># Por equipos</item>
+        <item>Antes de descubrir el objetivo, el equipo siguiente apuesta si está a la izquierda o a la derecha de la aguja. Si acierta, se lleva un punto.</item>
     </string-array>
     <string name="bomba_name">La bomba</string>
     <string name="bomba_tagline">Responde y pasa el móvil antes de que explote.</string>
     <string-array name="bomba_steps">
-        <item>Da una respuesta válida y pasa el móvil.</item>
-        <item>No se pueden repetir respuestas.</item>
-        <item>Pierde quien lo tenga cuando se agote el tiempo, que nadie conoce.</item>
+        <item>Sentaos en círculo. Quien tiene el móvil da una respuesta en voz alta y se lo pasa a la siguiente persona.</item>
+        <item>No se pueden repetir respuestas ni pasar el móvil sin contestar.</item>
+        <item>La bomba explota sin avisar. Quien tenga el móvil en ese momento pierde una vida.</item>
+        <item>Sin vidas, estás fuera. Gana la última persona que quede.</item>
+        <item># Categorías</item>
+        <item>Di algo que encaje en la categoría. Para «países de Europa» vale «Francia».</item>
+        <item># Sílabas</item>
+        <item>Di una palabra que contenga esas letras seguidas. Para «tra» valen «tractor» y «maestra».</item>
+        <item># Letras</item>
+        <item>Di algo de la categoría y toca la letra por la que empieza. Esa letra ya no la puede usar nadie más en la ronda.</item>
     </string-array>
     <string name="artista_name">El falso artista</string>
     <string name="artista_tagline">Un trazo cada uno. Uno va a ciegas.</string>
     <string-array name="artista_steps">
-        <item>Todos conocen el dibujo secreto salvo una persona.</item>
-        <item>Cada participante añade un solo trazo por turno.</item>
-        <item>Al final se vota quién fingía.</item>
+        <item>Pasaos el móvil. Cada persona mira a solas lo que hay que dibujar. Todas ven lo mismo menos el falso artista, que solo ve el tema.</item>
+        <item>El dibujo se hace entre todos. En tu turno añades un solo trazo, sin levantar el dedo, y pasas el móvil.</item>
+        <item>Dibuja algo que demuestre que sabes qué es, pero sin ponérselo fácil al falso artista. Él tiene que disimular.</item>
+        <item>Cuando todos han hecho sus trazos, señalad a la vez a quien creáis que fingía.</item>
+        <item>Si os equivocáis, gana el falso artista. Si le pilláis, aún puede ganar si adivina qué era el dibujo.</item>
     </string-array>
     <string name="pista_name">Pista única</string>
     <string name="pista_tagline">Si coincidís, la pista desaparece.</string>
     <string-array name="pista_steps">
-        <item>Una persona intenta adivinar una palabra.</item>
-        <item>Las demás escriben en secreto una pista de una sola palabra.</item>
-        <item>Las pistas repetidas se eliminan antes de enseñarlas.</item>
+        <item>Jugáis todos juntos. En cada ronda, una persona adivina y las demás la ayudan.</item>
+        <item>Quien adivina no mira. Las demás ven la palabra secreta y escriben una pista de una sola palabra, sin hablarlo entre ellas.</item>
+        <item>Las pistas repetidas se borran. Si para «castillo» dos personas ponen «rey», desaparecen las dos, así que conviene ser original.</item>
+        <item>Quien adivina ve las pistas que quedan y tiene un solo intento.</item>
+        <item>Con tres jugadores, cada persona escribe dos pistas.</item>
+        <item># Con un móvil</item>
+        <item>Os lo pasáis para que cada persona escriba su pista en secreto. Al final se enseña a quien adivina.</item>
+        <item># Con un móvil por persona</item>
+        <item>Todas las pistas se escriben a la vez y nadie tiene que esperar ni dejar de mirar.</item>
     </string-array>
     <string name="respuestas_name">Respuestas falsas</string>
     <string name="respuestas_tagline">Miente bien y te votarán.</string>
     <string-array name="respuestas_steps">
-        <item>La aplicación plantea una pregunta curiosa.</item>
-        <item>Cada participante inventa una respuesta creíble.</item>
-        <item>Puntúas si aciertas la verdadera y si otros votan tu mentira.</item>
+        <item>Sale una pregunta muy rara que tiene una respuesta verdadera.</item>
+        <item>Cada persona se inventa una respuesta falsa que parezca de verdad y la escribe en su móvil.</item>
+        <item>Aparecen todas mezcladas con la verdadera. Vota la que creas que es cierta.</item>
+        <item>Ganas 2 puntos si aciertas y 1 más por cada persona que se haya creído tu mentira.</item>
     </string-array>
     <string name="rebano_name">Mentalidad de rebaño</string>
     <string name="rebano_tagline">Gana quien piensa como los demás.</string>
     <string-array name="rebano_steps">
-        <item>Cada persona responde en secreto a una pregunta abierta.</item>
-        <item>Se comparan todas las respuestas.</item>
-        <item>Puntúa quien coincida con la mayoría.</item>
+        <item>Sale una pregunta abierta, como «¿qué pedirías a domicilio?», y todos responden en secreto.</item>
+        <item>No hay que decir lo que piensas, sino lo que crees que va a responder la mayoría.</item>
+        <item>Se enseñan las respuestas. Si dos significan lo mismo, el anfitrión puede juntarlas.</item>
+        <item>Quienes estén en el grupo más grande ganan un punto. Si hay empate entre grupos, nadie puntúa.</item>
+        <item>Si solo una persona se queda sola con su respuesta, se lleva la oveja negra. Mientras la tenga no puede ganar.</item>
+        <item>Gana quien llegue antes a 8 puntos en solitario y sin la oveja negra.</item>
     </string-array>
     <string name="aldea_name">La aldea</string>
     <string name="aldea_tagline">De noche se ataca. De día se vota.</string>
     <string-array name="aldea_steps">
-        <item>La aplicación reparte roles secretos y narra la partida.</item>
-        <item>Por la noche se usan las habilidades.</item>
-        <item>Durante el día se debate y se vota.</item>
+        <item>Sois los vecinos de una aldea y entre vosotros hay lobos. Los lobos se conocen, pero el resto no sabe quiénes son.</item>
+        <item>Cada persona mira su papel en secreto. No se puede enseñar, aunque sí se puede contar o mentir sobre él.</item>
+        <item># Clásica</item>
+        <item>De noche, todos cierran los ojos. El móvil va llamando a cada papel para que los abra y actúe en silencio.</item>
+        <item>Los lobos eligen a una víctima. La vidente descubre si alguien es un lobo. El médico protege a una persona.</item>
+        <item>De día se anuncia quién ha caído. Debatid y votad a quién echar. Quien sale de la partida ya no puede hablar.</item>
+        <item>Si cae el cazador, se lleva a alguien con él.</item>
+        <item>La aldea gana si echa a todos los lobos. Los lobos ganan cuando son tantos como el resto.</item>
+        <item># Una noche</item>
+        <item>Solo hay una noche, un debate de cinco minutos y una votación. Nadie queda eliminado antes de tiempo.</item>
+        <item>Se reparten tres papeles de más, que quedan en el centro. Puede que los lobos estén ahí.</item>
+        <item>Por la noche, el ladrón le cambia el papel a alguien y la alborotadora intercambia los de otras dos personas. Al despertar, puede que ya no seas lo que eras.</item>
+        <item>Si echáis a un lobo, gana la aldea. Si creéis que todos están en el centro, no echéis a nadie.</item>
+        <item>Esta modalidad se juega con un solo móvil.</item>
+        <item># Con un móvil por persona</item>
+        <item>Se juega a la clásica. Cada uno ve su papel y actúa desde su pantalla, así que no hay que cerrar los ojos.</item>
     </string-array>
     <string name="codigo_name">Código secreto</string>
     <string name="codigo_tagline">Una palabra para relacionarlas todas.</string>
     <string-array name="codigo_steps">
-        <item>Dos equipos comparten un tablero de palabras.</item>
-        <item>Cada guía ve una clave privada y da una palabra y un número.</item>
-        <item>Encontrad las vuestras y evitad la que provoca la derrota.</item>
+        <item>Haced dos equipos, azul y rojo. Cada uno elige una guía, que es la única que puede ver la clave: de qué equipo es cada palabra del tablero.</item>
+        <item>En su turno, la guía dice una sola palabra y un número. «Mar, 2» significa que hay dos palabras suyas que tienen que ver con el mar.</item>
+        <item>Su equipo toca las palabras de una en una. Puede intentar una más de las que dice el número o plantarse antes.</item>
+        <item>Si toca una palabra neutral o del rival, se acaba el turno. Si toca la trampa, pierde la partida.</item>
+        <item>Gana el equipo que descubra antes todas sus palabras.</item>
+        <item># Con un móvil</item>
+        <item>La guía mira la clave en este móvil, la oculta y se lo pasa a su equipo.</item>
+        <item># Con la clave en otro móvil</item>
+        <item>Las guías abren este juego en el suyo, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</item>
     </string-array>
     <string name="categorias_name">Categorías</string>
     <string name="categorias_tagline">Una letra y muchas casillas vacías.</string>
     <string-array name="categorias_steps">
-        <item>Se sortea una letra.</item>
-        <item>Completa varias categorías a la vez con palabras que empiecen por ella.</item>
-        <item>Quien termine primero grita «¡Basta!» y se revisan las respuestas entre todos.</item>
-        <item>Una respuesta única vale 10 puntos y una repetida, 5.</item>
+        <item>Sale una letra y seis categorías, como «animal» o «algo que hay en una cocina».</item>
+        <item>Escribe en tu móvil una respuesta para cada una que empiece por esa letra. Tienes dos minutos.</item>
+        <item>Cuando alguien las tenga todas puede tocar «¡Basta!» y se acaba la ronda para todo el grupo.</item>
+        <item>Se revisan entre todos. Toca una respuesta si crees que no vale: se anula si lo piensa la mayoría.</item>
+        <item>Una respuesta que no tenga nadie más vale 10 puntos. Si está repetida, vale 5.</item>
     </string-array>
     <string name="caos_name">Caos cooperativo</string>
     <string name="caos_tagline">Todos gritan órdenes a la vez.</string>
     <string-array name="caos_steps">
-        <item>Recibes órdenes que otra persona debe ejecutar en su pantalla.</item>
-        <item>Dilas en voz alta y atiende a las que te tocan.</item>
-        <item>Cumplidlas antes de que se agote el tiempo.</item>
+        <item>Vais todos en la misma nave. Cada móvil tiene unos mandos distintos con nombres absurdos.</item>
+        <item>En tu pantalla sale una orden, pero el mando casi siempre lo tiene otra persona. Dila en voz alta.</item>
+        <item>Escucha a los demás a la vez y usa tus mandos cuando oigas uno que sea tuyo.</item>
+        <item>Cada orden que no se cumple a tiempo daña la nave. Si se queda sin vida, se acaba la partida.</item>
+        <item>Al superar un nivel, la nave se repara un poco, los mandos cambian y hay menos tiempo.</item>
     </string-array>
     <string name="dibuja_name">Dibuja y adivina</string>
     <string name="dibuja_tagline">No hace falta dibujar bien.</string>
     <string-array name="dibuja_steps">
-        <item>Una persona dibuja un concepto.</item>
-        <item>Su equipo intenta adivinarlo a contrarreloj.</item>
+        <item>Una persona ve una palabra y la dibuja. Los demás intentan adivinarla antes de que acabe el tiempo.</item>
+        <item>Quien dibuja no puede hablar ni escribir letras o números.</item>
+        <item># Con un móvil</item>
+        <item>Haced dos equipos o más. Tu equipo adivina en voz alta mientras dibujas y salen todas las palabras que os dé tiempo. Cada una vale un punto.</item>
+        <item># Con un móvil por persona</item>
+        <item>Cada uno juega por su cuenta. Dibuja una persona en cada turno y las demás escriben lo que creen que es en su móvil.</item>
+        <item>Cuanto antes aciertes, más puntos ganas. Quien dibuja también puntúa si le entienden.</item>
     </string-array>
     <string name="prefieres_name">¿Qué prefieres?</string>
     <string name="prefieres_tagline">Dos opciones y ninguna buena.</string>
     <string-array name="prefieres_steps">
-        <item>Elige entre dos opciones absurdas o muy difíciles.</item>
-        <item>Defiende tu elección.</item>
+        <item>Salen dos opciones y hay que quedarse con una. No vale decir «ninguna».</item>
+        <item>Contad tres y levantad la mano. Tocad cada opción una vez por voto.</item>
+        <item>Que empiece a defenderse la minoría. Si convence a alguien, volved a votar.</item>
+        <item>No hay puntos ni ganadores: lo divertido es discutir.</item>
     </string-array>
 </resources>

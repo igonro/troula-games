@@ -96,6 +96,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
         playing = writing || (current != null && current.phase != Rondas.Phase.END),
         onExit,
         step = current?.phase,
+        team = current?.takeIf { it.phase == Rondas.Phase.PLAY || it.phase == Rondas.Phase.SUMMARY }?.team,
         actions = {
             when (current?.phase) {
                 null -> if (writing) {
@@ -107,7 +108,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                 } else {
                     BigButton(stringResource(R.string.play), {
                         if (ownWords) writing = true else start(party.decks.draw("temas", party.decks.themed(themes), cards).map(::cardTitle))
-                    })
+                    }, enabled = seconds in TurnSeconds)
                 }
                 Rondas.Phase.READY -> BigButton(stringResource(R.string.start_turn), { state = current.start() })
                 Rondas.Phase.PLAY -> {
@@ -147,7 +148,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                 }
             }
             Rondas.Phase.READY -> {
-                Headline(teamName(current.team))
+                NextTeam(current.team)
                 Panel {
                     Text(stringResource(R.string.round_of, current.round + 1, current.rounds))
                     Text(stringArrayResource(R.array.rondas_rules)[current.round])

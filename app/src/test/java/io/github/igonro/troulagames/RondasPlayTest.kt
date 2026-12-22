@@ -22,6 +22,6 @@ class RondasPlayTest : PlayTest() {
             shows("8 puntos")
             tap("Continuar")
         }
-        shows("¡Gana Equipo amarillo!")
+        shows("¡Gana el equipo azul!")
     }
 }

@@ -31,10 +31,6 @@ class Settings(context: Context) {
     val deviceId: String = prefs.getString("device_id", null)
         ?: UUID.randomUUID().toString().also { prefs.edit { putString("device_id", it) } }
 
-    /** Cartas de «Palabras prohibidas» creadas por el usuario, una por línea. */
-    var customCards by mutableStateOf(prefs.getString("custom_cards", null).orEmpty())
-        private set
-
     /** Nombres de quienes juegan con este móvil. Los que están en blanco no se han escrito. */
     var players by mutableStateOf(prefs.getString("players", null)?.split('\n') ?: List(4) { "" })
         private set
@@ -62,10 +58,5 @@ class Settings(context: Context) {
     fun changePlayers(value: List<String>) {
         players = value
         prefs.edit { putString("players", value.joinToString("\n")) }
-    }
-
-    fun changeCustomCards(value: String) {
-        customCards = value
-        prefs.edit { putString("custom_cards", value) }
     }
 }

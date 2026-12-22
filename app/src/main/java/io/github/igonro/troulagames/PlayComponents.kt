@@ -30,6 +30,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -54,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -62,6 +65,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -107,9 +111,29 @@ fun PlayScreen(
     onExit: () -> Unit,
     /** Fase de la partida. Al cambiar, el contenido vuelve arriba. */
     step: Any?,
+    /** Equipo al que le toca, que se ve debajo de la cabecera. */
+    team: Int? = null,
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) = LeaveGuard(playing, onExit) { leave ->
+    var reading by rememberSaveable { mutableStateOf(false) }
+    if (reading) RulesDialog(game) { reading = false }
+    // Leer las instrucciones también detiene el tiempo.
+    CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading)) {
+        PlayFrame(game, step, team, leave, onHelp = { reading = true }, actions, content)
+    }
+}
+
+@Composable
+private fun PlayFrame(
+    game: Game,
+    step: Any?,
+    team: Int?,
+    leave: () -> Unit,
+    onHelp: () -> Unit,
+    actions: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Surface(Modifier.fillMaxWidth(), color = game.color, contentColor = Ink) {
             Row(
@@ -121,11 +145,13 @@ fun PlayScreen(
                 BackButton(leave)
                 Text(
                     stringResource(game.title),
-                    Modifier.padding(start = 4.dp).semantics { heading() },
+                    Modifier.weight(1f).padding(start = 4.dp).semantics { heading() },
                     style = MaterialTheme.typography.titleLarge,
                 )
+                IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
             }
         }
+        if (team != null) TeamBar(team)
         Column(
             Modifier
                 .weight(1f)
@@ -146,6 +172,16 @@ fun PlayScreen(
             content = actions,
         )
     }
+}
+
+@Composable
+fun RulesDialog(game: Game, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.game_how_to_play)) },
+        text = { Box(Modifier.verticalScroll(rememberScrollState())) { HowToPlay(game) } },
+        confirmButton = { TextButton(onClose) { Text(stringResource(R.string.close)) } },
+    )
 }
 
 /** Segundos que quedan. Se reinicia al cambiar [key] y se detiene si la app pasa a segundo plano. */
@@ -170,7 +206,7 @@ fun rememberTimer(key: Any, seconds: Int, onEnd: () -> Unit): Int {
 
 /** Cuenta atrás visible, con avisos en los últimos segundos. */
 @Composable
-fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true, onEnd: () -> Unit) {
+fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true, inMinutes: Boolean = false, onEnd: () -> Unit) {
     val left = rememberTimer(key, seconds) {
         if (endSound) effects.timeUp()
         onEnd()
@@ -178,7 +214,7 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true
     LaunchedEffect(left) { if (left in 1..5) effects.tick() }
     val description = pluralStringResource(R.plurals.seconds_left, left, left)
     Text(
-        "$left",
+        if (inMinutes) "%d:%02d".format(left / 60, left % 60) else "$left",
         Modifier.fillMaxWidth().semantics { contentDescription = description },
         color = if (left <= 5) MaterialTheme.colorScheme.error else LocalContentColor.current,
         textAlign = TextAlign.Center,
@@ -281,19 +317,69 @@ fun <T> Choice(label: String, options: List<T>, selected: T, onSelect: (T) -> Un
     }
 }
 
+/** Segundos que puede durar un turno. */
+val TurnSeconds = 5..300
+private val UsualSeconds = listOf(30, 60, 90)
+
+/** Tiempo por turno, con los más habituales a mano. Mientras se escribe otro puede quedar fuera de [TurnSeconds]. */
 @Composable
 fun SecondsChoice(selected: Int, onSelect: (Int) -> Unit) {
-    Choice(stringResource(R.string.turn_time), listOf(30, 60, 90), selected, onSelect) {
-        stringResource(R.string.seconds, it)
+    var custom by rememberSaveable { mutableStateOf(selected !in UsualSeconds) }
+    val label = stringResource(R.string.turn_time)
+    Choice(label, UsualSeconds + null, selected.takeUnless { custom }, {
+        custom = it == null
+        if (it != null) onSelect(it)
+    }) {
+        if (it == null) stringResource(R.string.seconds_custom) else stringResource(R.string.seconds, it)
+    }
+    if (custom) {
+        OutlinedTextField(
+            if (selected == 0) "" else "$selected",
+            { value -> onSelect(value.filter(Char::isDigit).take(3).toIntOrNull() ?: 0) },
+            Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.seconds_label)) },
+            supportingText = { Text(stringResource(R.string.seconds_help, TurnSeconds.first, TurnSeconds.last)) },
+            isError = selected !in TurnSeconds,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+            singleLine = true,
+            shape = CardShape,
+        )
     }
 }
 
+val TeamBlue = Color(0xFF7AA5E6)
+val TeamRed = Color(0xFFE8857F)
+
 /** Los equipos se distinguen por su color, así no hay que escribir nombres. */
-private val TeamColors = listOf(Color(0xFFFFCB3D), Color(0xFFFF7D6E), Color(0xFF3FD3A5), Color(0xFF63BDFF))
+private val TeamColors = listOf(TeamBlue, TeamRed, Color(0xFF97D3A2), Color(0xFFF2D479))
 val TeamCounts = 2..TeamColors.size
 
 @Composable
+private fun TeamBar(team: Int) = TurnBar(teamName(team), TeamColors[team])
+
+/** De quién es el turno. */
+@Composable
+fun TurnBar(name: String, color: Color) {
+    Surface(Modifier.fillMaxWidth(), color = color, contentColor = Ink) {
+        Text(
+            name,
+            Modifier.padding(vertical = 6.dp),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+@Composable
 fun teamName(team: Int) = stringArrayResource(R.array.team_names)[team]
+
+/** Para usarlo en mitad de una frase, detrás de un artículo. */
+@Composable
+fun teamInText(team: Int) = teamName(team).replaceFirstChar(Char::lowercase)
+
+/** Anuncia de qué equipo es el siguiente turno. */
+@Composable
+fun NextTeam(team: Int) = WordCard(teamName(team), TeamColors[team])
 
 @Composable
 fun TeamScores(scores: List<Int>) {
@@ -306,7 +392,7 @@ fun TeamScores(scores: List<Int>) {
 fun TeamResult(scores: List<Int>) {
     val best = scores.max()
     val winner = scores.indexOf(best)
-    Headline(if (scores.count { it == best } > 1) stringResource(R.string.tie) else stringResource(R.string.winner, teamName(winner)))
+    Headline(if (scores.count { it == best } > 1) stringResource(R.string.tie) else stringResource(R.string.team_winner, teamInText(winner)))
     TeamScores(scores)
 }
 

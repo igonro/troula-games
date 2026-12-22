@@ -20,6 +20,9 @@
     <string name="round_of">Ronda %1$d de %2$d</string>
     <string name="turn_time">Tiempo por turno</string>
     <string name="seconds">%1$d s</string>
+    <string name="seconds_custom">Otro</string>
+    <string name="seconds_label">Segundos por turno</string>
+    <string name="seconds_help">Entre %1$d y %2$d.</string>
     <plurals name="seconds_left">
         <item quantity="one">Queda %1$d segundo</item>
         <item quantity="many">Quedan %1$d segundos</item>
@@ -28,12 +31,13 @@
     <string name="increase">Aumentar: %1$s</string>
     <string name="decrease">Reducir: %1$s</string>
     <string name="winner">¡Gana %1$s!</string>
+    <string name="team_winner">¡Gana el %1$s!</string>
     <string name="tie">¡Empate!</string>
     <string-array name="team_names">
-        <item>Equipo amarillo</item>
-        <item>Equipo coral</item>
-        <item>Equipo menta</item>
         <item>Equipo azul</item>
+        <item>Equipo rojo</item>
+        <item>Equipo verde</item>
+        <item>Equipo amarillo</item>
     </string-array>
     <plurals name="points">
         <item quantity="one">%1$d punto</item>
@@ -95,34 +99,38 @@
     <!-- Palabras prohibidas -->
     <string name="palabras_classic">Clásico</string>
     <string name="palabras_hard">Difícil</string>
-    <string name="palabras_custom">Mis cartas</string>
-    <string name="palabras_custom_label">Tus cartas</string>
-    <string name="palabras_custom_example">paraguas: lluvia, agua, mojarse</string>
-    <string name="palabras_custom_help">Una por línea. Escribe la palabra, dos puntos y las prohibidas separadas por comas. Se guardan en este móvil.</string>
+    <string name="palabras_classic_help">Palabras de todos los días, con 5 prohibidas en cada carta.</string>
+    <string name="palabras_hard_help">Ideas y conceptos más enrevesados, con 8 prohibidas en cada carta.</string>
     <string name="palabras_ready">Una persona del equipo coge el móvil y explica. Alguien de otro equipo mira la pantalla para vigilar.</string>
 
     <!-- El impostor -->
     <string name="impostors">Impostores</string>
     <string name="impostor_classic">Clásico</string>
-    <string name="impostor_classic_help">El impostor no recibe ninguna palabra.</string>
+    <string name="impostor_classic_help">El impostor no ve la palabra. Por turnos, cada persona dice una sola palabra relacionada con ella y él tiene que disimular.</string>
     <string name="impostor_undercover">Encubierto</string>
-    <string name="impostor_undercover_help">El impostor recibe una palabra parecida y no sabe que lo es.</string>
-    <string name="impostor_mixed">Mixto</string>
-    <string name="impostor_mixed_help">Hay impostores sin palabra y otros con una parecida.</string>
-    <string name="impostor_mixed_players">Hacen falta al menos 5 jugadores.</string>
+    <string name="impostor_undercover_help">El impostor ve una palabra parecida y no sabe que lo es. Por turnos, cada persona dice una sola palabra relacionada con la suya.</string>
     <string name="impostor_spy">El espía</string>
-    <string name="impostor_spy_help">Todos saben en qué lugar están salvo el espía.</string>
+    <string name="impostor_spy_help">Todos saben en qué lugar están menos el espía. Os hacéis preguntas para descubrirle mientras él intenta averiguar dónde estáis.</string>
+    <string name="impostor_spy_minutes">Minutos para hablar</string>
     <string name="impostor_show_hint">El impostor ve el tema</string>
     <string name="impostor_you">Eres el impostor</string>
     <string name="impostor_you_spy">Eres el espía</string>
     <string name="impostor_hint">Tema: %1$s</string>
     <string name="impostor_secret_innocent">Recuérdalo y no lo digas. Hay alguien que no lo sabe.</string>
     <string name="impostor_secret_blank">Disimula e intenta averiguar qué saben los demás.</string>
+    <string name="impostor_secret_place">Es el lugar en el que estáis. Recuérdalo y no lo digas: hay un espía que no lo sabe.</string>
+    <string name="impostor_secret_spy">Los demás saben en qué lugar estáis. Averígualo por sus respuestas y, cuando lo tengas claro, para la partida y dilo antes de que te descubran.</string>
     <string name="impostor_secret_undercover">Recuérdala y no la digas. Puede que no sea la misma que la de los demás.</string>
-    <string name="impostor_talk">Por turnos, decid una pista sobre vuestra palabra. No seáis demasiado evidentes. Cuando sospechéis de alguien, votad.</string>
-    <string name="impostor_spy_talk">Haceos preguntas sobre el lugar, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente.</string>
-    <string name="impostor_places">Lugares posibles</string>
-    <string name="impostor_spy_guess">Soy el espía y sé dónde estamos</string>
+    <string name="impostor_talk">Por turnos, decid en voz alta una sola palabra relacionada con la secreta. No seáis demasiado evidentes. Dad las vueltas que queráis y, cuando sospechéis de alguien, votad.</string>
+    <string name="impostor_spy_talk">Haz una pregunta a alguien, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente. Dejad el móvil a la vista de todos.</string>
+    <string name="impostor_places">Estáis en uno de estos lugares</string>
+    <string name="impostor_spy_guess">El espía se arriesga a decir el lugar</string>
+    <string name="impostor_spy_guess_title">¿Dónde estáis?</string>
+    <string name="impostor_spy_guess_hint">El espía reconoce que lo es y dice en voz alta un lugar. Si acierta, gana. Si falla, gana el grupo.</string>
+    <string name="impostor_spy_vote">Solo hay una votación. Contad tres, señalad todos a la vez y tocad a quien tenga más votos. Si es el espía, gana el grupo. Si no, gana el espía.</string>
+    <string name="impostor_spy_no_agreement">No hay acuerdo: gana el espía</string>
+    <string name="impostor_spy_wins">¡Gana el espía!</string>
+    <string name="impostor_spy_was">El espía era %1$s.</string>
     <string name="impostor_was_innocent">Era inocente.</string>
     <string name="impostor_was_undercover">¡Era un impostor! Tenía otra palabra.</string>
     <string name="impostor_was_blank">¡Le habéis pillado! No sabía nada.</string>
@@ -207,7 +215,7 @@
     <string name="sintonia_bet">¿Hacia qué lado de la aguja está el objetivo? Si acertáis, os lleváis un punto.</string>
     <string name="sintonia_left">Izquierda</string>
     <string name="sintonia_right">Derecha</string>
-    <string name="sintonia_rival_point">%1$s se lleva un punto.</string>
+    <string name="sintonia_rival_point">El %1$s se lleva un punto.</string>
     <string name="sintonia_max">De %1$d posibles.</string>
     <string name="sintonia_dial">Posición de la aguja</string>
 
@@ -374,7 +382,7 @@
     <string name="aldea_nobody_out">No sale nadie</string>
 
     <!-- Código secreto -->
-    <string name="codigo_coral">Coral</string>
+    <string name="codigo_red">Rojo</string>
     <string name="codigo_blue">Azul</string>
     <string name="codigo_neutral">Neutral</string>
     <string name="codigo_trap">Trampa</string>

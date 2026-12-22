@@ -101,6 +101,13 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
         playing = current != null && current.phase != Sintonia.Phase.END,
         onExit,
         step = current?.phase,
+        team = current?.takeIf { it.teams > 1 }?.run {
+            when (phase) {
+                Sintonia.Phase.CLUE, Sintonia.Phase.GUESS, Sintonia.Phase.REVEAL -> team
+                Sintonia.Phase.BET -> rival
+                else -> null
+            }
+        },
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.play), { state = Sintonia(rounds, List(teams) { 0 }) })
@@ -137,7 +144,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
                 Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
             }
             Sintonia.Phase.READY -> {
-                Headline(if (current.teams > 1) teamName(current.team) else stringResource(R.string.your_turn))
+                if (current.teams > 1) NextTeam(current.team) else Headline(stringResource(R.string.your_turn))
                 Hint(stringResource(R.string.round_of, current.round, current.rounds))
                 Hint(stringResource(R.string.sintonia_ready))
                 if (current.teams > 1) {
@@ -162,7 +169,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
             Sintonia.Phase.REVEAL -> {
                 Dial(current, showTarget = true)
                 Headline(pluralStringResource(R.plurals.points, current.points, current.points))
-                if (current.rivalPoints > 0) Hint(stringResource(R.string.sintonia_rival_point, teamName(current.rival)))
+                if (current.rivalPoints > 0) Hint(stringResource(R.string.sintonia_rival_point, teamInText(current.rival)))
             }
             Sintonia.Phase.END -> if (current.teams > 1) {
                 TeamResult(current.scores)

@@ -42,9 +42,10 @@ fun DibujaGame(party: Party, onExit: () -> Unit) {
         playing = current != null && current.phase != TeamTurns.Phase.END,
         onExit,
         step = current?.phase,
+        team = current?.takeIf { it.phase == TeamTurns.Phase.PLAY || it.phase == TeamTurns.Phase.SUMMARY }?.team,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) })
+                null -> BigButton(stringResource(R.string.play), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) }, enabled = seconds in TurnSeconds)
                 TeamTurns.Phase.READY -> BigButton(stringResource(R.string.start_turn), { state = current.start(draw()) })
                 TeamTurns.Phase.PLAY -> if (showingWord) {
                     BigButton(stringResource(R.string.dibuja_hide), { showingWord = false })
@@ -75,7 +76,7 @@ fun DibujaGame(party: Party, onExit: () -> Unit) {
                 SecondsChoice(seconds) { seconds = it }
             }
             TeamTurns.Phase.READY -> {
-                Headline(teamName(current.team))
+                NextTeam(current.team)
                 Hint(stringResource(R.string.round_of, current.round, current.rounds))
                 Hint(stringResource(R.string.dibuja_ready))
                 TeamScores(current.scores)

@@ -34,7 +34,7 @@ Los tamaños de grupo son orientativos para las adaptaciones de Troula Games.
 
 ### 1. Palabras prohibidas
 
-**4 o más · Equipos.** Una persona explica palabras a su equipo a contrarreloj. Un rival vigila que no diga ninguna palabra prohibida. El móvil permite marcar aciertos, pases e infracciones y lleva el marcador entre turnos.
+**4 o más · Equipos.** Una persona explica palabras a su equipo a contrarreloj. Un rival vigila que no diga ninguna palabra prohibida. Cada carta tiene 10, y en cada partida salen al azar 5 en el mazo clásico y 8 en el difícil. Las contrarias, como «pesimismo» para «optimismo», salen siempre. El móvil permite marcar aciertos, pases e infracciones y lleva el marcador entre turnos.
 
 > Para explicar **paraguas** hay que evitar lluvia, agua, mojarse, abrir y tormenta.
 
@@ -46,8 +46,7 @@ Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones
 
 - **Clásico.** El impostor desconoce la palabra del grupo.
 - **Encubierto.** Recibe una palabra parecida, como «piscina» si el resto tiene «playa». Puede tardar en descubrir que es el impostor.
-- **Mixto.** Conviven ambos tipos de impostores.
-- **El espía.** Todos conocen una ubicación salvo el espía. Se hacen preguntas como «¿Qué ropa llevas aquí?» para descubrirlo sin revelar el lugar, y él intenta adivinar dónde están.
+- **El espía.** Todos conocen una ubicación salvo el espía. Se hacen preguntas como «¿Qué ropa llevas aquí?» para descubrirlo sin revelar el lugar, y él intenta adivinar dónde están entre una lista que ven todos. Solo hay una votación, así que al espía le conviene arriesgarse antes de que le descubran.
 
 ### 3. Tres rondas
 
@@ -118,8 +117,8 @@ Para simplificar el menú, algunas propuestas pueden presentarse como modalidade
 
 | Entrada | Modalidades |
 |---|---|
-| Palabras prohibidas | Clásico, difícil y mazos personalizados |
-| El impostor | Clásico, encubierto, mixto y El espía |
+| Palabras prohibidas | Clásico y difícil |
+| El impostor | Clásico, encubierto y El espía |
 | Tres rondas | Clásico, cuarta ronda opcional y palabras personalizadas |
 | En la frente | Descripción, mímica y sonidos |
 | La bomba | Sílabas, categorías y letras |

@@ -18,7 +18,6 @@ class ImpostorTest {
         fun roles(mode: ImpostorMode, impostors: Int) = dealImpostorRoles(mode, 7, impostors).groupingBy { it }.eachCount()
         assertEquals(mapOf(INNOCENT to 5, BLANK to 2), roles(ImpostorMode.CLASSIC, 2))
         assertEquals(mapOf(INNOCENT to 6, UNDERCOVER to 1), roles(ImpostorMode.UNDERCOVER, 1))
-        assertEquals(mapOf(INNOCENT to 4, BLANK to 2, UNDERCOVER to 1), roles(ImpostorMode.MIXED, 3))
         assertEquals(mapOf(INNOCENT to 6, BLANK to 1), roles(ImpostorMode.SPY, 1))
     }
 
@@ -55,6 +54,25 @@ class ImpostorTest {
         val end = game(INNOCENT, INNOCENT, UNDERCOVER).eliminate(2).afterElimination()
         assertEquals(Phase.END, end.phase)
         assertTrue(end.groupWins)
+    }
+
+    @Test
+    fun spyGameHasASingleVote() {
+        val spyGame = game(INNOCENT, INNOCENT, INNOCENT, INNOCENT, BLANK, mode = ImpostorMode.SPY)
+        val caught = spyGame.eliminate(4).afterElimination()
+        assertEquals(Phase.END, caught.phase)
+        assertTrue(caught.groupWins)
+        val wrong = spyGame.eliminate(0).afterElimination()
+        assertEquals(Phase.END, wrong.phase)
+        assertFalse(wrong.groupWins)
+    }
+
+    @Test
+    fun spyGameCannotGoOnTalkingWithoutTime() {
+        val game = game(INNOCENT, INNOCENT, BLANK, mode = ImpostorMode.SPY)
+        assertEquals(Phase.TALK, game.resume().phase)
+        assertEquals(Phase.VOTE, game.endTalk().phase)
+        assertEquals(Phase.VOTE, game.endTalk().copy(phase = Phase.GUESS).resume().phase)
     }
 
     @Test

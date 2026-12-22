@@ -120,9 +120,10 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
         playing = current != null && current.phase != TeamTurns.Phase.END,
         onExit,
         step = current?.phase,
+        team = current?.takeIf { it.phase == TeamTurns.Phase.SUMMARY && it.scores.size > 1 }?.team,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) })
+                null -> BigButton(stringResource(R.string.play), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) }, enabled = seconds in TurnSeconds)
                 TeamTurns.Phase.SUMMARY -> BigButton(
                     stringResource(if (current.isLastTurn) R.string.see_result else R.string.next_turn),
                     { state = current.endTurn() },
@@ -161,7 +162,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                 Hint(stringResource(R.string.cooperative_end))
             }
             else -> {
-                Headline(if (current.scores.size > 1) teamName(current.team) else stringResource(R.string.your_turn))
+                if (current.scores.size > 1) NextTeam(current.team) else Headline(stringResource(R.string.your_turn))
                 Hint(stringResource(R.string.round_of, current.round, current.rounds))
                 Panel {
                     Text(stringResource(style.help))
@@ -190,7 +191,7 @@ private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onReady: () -> U
             Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         ) {
             Headline(stringResource(if (tilt) R.string.frente_prepare else R.string.frente_prepare_buttons))
-            Countdown("prepare$turn", SECONDS_TO_PREPARE, effects, endSound = false, onReady)
+            Countdown("prepare$turn", SECONDS_TO_PREPARE, effects, endSound = false, onEnd = onReady)
         }
     }
 }
@@ -236,6 +237,7 @@ private fun FrenteTurn(
     }
     Surface(Modifier.fillMaxSize(), color = color, contentColor = Ink) {
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+            if (game.scores.size > 1) Text(teamName(game.team), style = MaterialTheme.typography.titleMedium)
             Countdown(game.turn, game.seconds, effects, onEnd = onTimeUp)
             Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
                 val text = when (marked) {

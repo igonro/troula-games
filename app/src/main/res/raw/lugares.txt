@@ -52,3 +52,81 @@ Polo Norte
 rodaje de una película
 plató de televisión
 casa de la abuela
+panadería
+carnicería
+librería
+juguetería
+lavandería
+taller mecánico
+tienda de móviles
+ayuntamiento
+iglesia
+notaría
+universidad
+guardería
+comedor escolar
+residencia de mayores
+consulta del veterinario
+quirófano
+sala de espera
+spa
+balneario
+piragua
+globo aerostático
+teleférico
+autobús urbano
+taxi
+metro
+área de servicio
+peaje
+atasco en la autopista
+fábrica de chocolate
+mina
+faro
+isla desierta
+selva amazónica
+cueva
+volcán
+glaciar
+viñedo
+bodega
+acuario
+laboratorio
+observatorio astronómico
+base militar
+nave extraterrestre
+palacio real
+pirámide egipcia
+coliseo romano
+salvaje Oeste
+mansión de un vampiro
+escuela de magia
+taller de Papá Noel
+casino
+feria del pueblo
+festival de música
+bolera
+sala de escape
+partida de rol
+clase de yoga
+academia de baile
+combate de boxeo
+carrera de Fórmula 1
+Juegos Olímpicos
+campo de golf
+plaza de toros
+concurso de cocina
+concierto de rock
+ópera
+desfile de moda
+entrevista de trabajo
+funeral
+primera cita
+despedida de soltero
+mudanza
+sauna
+azotea
+ascensor averiado
+cocina de un restaurante
+puesto de helados
+churrería

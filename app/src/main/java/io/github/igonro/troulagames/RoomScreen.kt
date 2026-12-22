@@ -20,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -154,17 +153,24 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
                 it?.let { game -> stringResource(game.title) }.orEmpty()
             }
             val game = chosen ?: return@Panel
-            stringArrayResource(game.steps).forEach { Text(it) }
             PlayersFact(game)
             if (game in GamesWithRounds) Stepper(stringResource(R.string.rounds), rounds, 1..15) { rounds = it }
         }
         val game = chosen
+        if (game != null) RulesButton(game)
         BigButton(
             stringResource(R.string.play),
             { if (game != null) room.start(game) { names -> createRoomGame(game, names, rounds, party.decks) } },
             enabled = game != null && state.players.size in game.minPlayers..game.maxPlayers,
         )
     }
+}
+
+@Composable
+private fun RulesButton(game: Game) {
+    var reading by rememberSaveable { mutableStateOf(false) }
+    SecondaryButton(stringResource(R.string.game_how_to_play), { reading = true })
+    if (reading) RulesDialog(game) { reading = false }
 }
 
 /** Ya se ha respondido y faltan otras personas. */

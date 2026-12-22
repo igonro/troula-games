@@ -39,16 +39,27 @@ class DecksTest {
         val cards = sections.values.flatten()
         assertNoRepeats(cards)
         cards.forEach { card ->
-            val forbidden = cardDetails(card)
-            assertEquals(card, 5, forbidden.toSet().size)
-            assertTrue(card, cardTitle(card) !in forbidden)
+            val forbidden = cardDetails(card).map { it.removePrefix("!").lowercase() }
+            assertEquals(card, 10, forbidden.toSet().size)
+            assertTrue(card, cardTitle(card).lowercase() !in forbidden)
         }
+    }
+
+    @Test
+    fun picksForbiddenWordsAtRandomButAlwaysTheOpposites() {
+        val card = "optimismo: !pesimismo, !negativo, vaso, lleno, positivo, bien, esperanza, alegría, medio, futuro"
+        val picks = List(50) { cardDetails(pickForbidden(card, 5)) }
+        picks.forEach { assertEquals(5, it.toSet().size) }
+        assertTrue(picks.all { "Pesimismo" in it && "Negativo" in it })
+        assertEquals(10, picks.flatten().toSet().size)
+        assertEquals("Optimismo", cardTitle(pickForbidden(card, 8)))
     }
 
     @Test
     fun themesHaveNoRepeatedWords() {
         assertNoRepeats(decks.cards(R.raw.temas))
         assertNoRepeats(decks.cards(R.raw.lugares))
+        assertTrue(decks.cards(R.raw.lugares).size > 100)
         assertNoRepeats(decks.cards(R.raw.categorias))
         assertNoRepeats(decks.cards(R.raw.silabas))
         assertNoRepeats(decks.cards(R.raw.codigo))
