@@ -18,7 +18,7 @@ private const val EVERYONE_CLOSING_SECONDS = 9
 private const val DEBATE_SECONDS = 300
 
 @Composable
-private fun roleName(role: AldeaRole) = stringArrayResource(R.array.aldea_roles)[role.ordinal]
+fun roleName(role: AldeaRole) = stringArrayResource(R.array.aldea_roles)[role.ordinal]
 
 @Composable
 fun AldeaGame(party: Party, onExit: () -> Unit) {

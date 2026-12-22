@@ -143,6 +143,9 @@ data class Aldea(
     /** El cazador se lleva a alguien por delante al morir. */
     fun hunt(target: Int) = copy(alive = alive - target, fallen = listOf(target)).continueTo(hunterNext)
 
+    /** Si el cazador se ha ido de la partida y no puede elegir. */
+    fun skipHunt() = copy(fallen = emptyList()).continueTo(hunterNext)
+
     private fun afterDeaths(next: Phase) =
         if (fallen.any { roles[it] == AldeaRole.HUNTER }) copy(phase = Phase.HUNTER, hunterNext = next) else continueTo(next)
 

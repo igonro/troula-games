@@ -43,7 +43,7 @@ enum class Game(
     PISTA(R.string.pista_name, R.string.pista_tagline, R.array.pista_steps, R.drawable.game_pista, YELLOW, ONE_OR_MORE, 3, 10),
     RESPUESTAS(R.string.respuestas_name, R.string.respuestas_tagline, R.array.respuestas_steps, R.drawable.game_respuestas, SKY, SEVERAL, 3, 16),
     REBANO(R.string.rebano_name, R.string.rebano_tagline, R.array.rebano_steps, R.drawable.game_rebano, PINK, SEVERAL, 4, 20),
-    ALDEA(R.string.aldea_name, R.string.aldea_tagline, R.array.aldea_steps, R.drawable.game_aldea, VIOLET, ONE, 5, 20),
+    ALDEA(R.string.aldea_name, R.string.aldea_tagline, R.array.aldea_steps, R.drawable.game_aldea, VIOLET, ONE_OR_MORE, 5, 20),
     CODIGO(R.string.codigo_name, R.string.codigo_tagline, R.array.codigo_steps, R.drawable.game_codigo, CORAL, ONE_OR_MORE, 4),
     CATEGORIAS(R.string.categorias_name, R.string.categorias_tagline, R.array.categorias_steps, R.drawable.game_categorias, MINT, SEVERAL, 2),
     CAOS(R.string.caos_name, R.string.caos_tagline, R.array.caos_steps, R.drawable.game_caos, VIOLET, SEVERAL, 2, 8),
@@ -55,5 +55,5 @@ enum class Game(
     val playsOnOnePhone get() = devices != SEVERAL
 
     /** Se puede jugar en una sala, con un móvil por persona. Las pantallas extra de Código secreto no se conectan. */
-    val playsInRoom get() = devices == SEVERAL || this == PISTA || this == DIBUJA
+    val playsInRoom get() = devices == SEVERAL || this in setOf(PISTA, ALDEA, DIBUJA)
 }

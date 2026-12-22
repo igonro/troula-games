@@ -91,6 +91,7 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                 Game.RESPUESTAS -> RespuestasScreen(play)
                 Game.REBANO -> RebanoScreen(play)
                 Game.PISTA -> PistaScreen(play)
+                Game.ALDEA -> AldeaScreen(play)
                 Game.DIBUJA -> DibujaScreen(play)
                 Game.CATEGORIAS -> CategoriasScreen(play)
                 Game.CAOS -> CaosScreen(play)
@@ -105,6 +106,7 @@ private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: 
     Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
     Game.DIBUJA -> DibujaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+    Game.ALDEA -> AldeaRoom(names, roomRoles(names.size).shuffled())
     Game.PISTA -> PistaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
     Game.CATEGORIAS -> CategoriasRoom(names, rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }

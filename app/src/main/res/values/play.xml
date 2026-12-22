@@ -353,6 +353,25 @@
     <string name="aldea_nobody">A nadie</string>
     <string name="aldea_village_wins">¡Gana la aldea!</string>
     <string name="aldea_wolves_win">¡Ganan los lobos!</string>
+    <string name="aldea_room_secret">Que nadie vea tu pantalla.</string>
+    <string name="aldea_night">Noche %1$d</string>
+    <string-array name="aldea_room_night">
+        <item>Elegid todos los lobos a la misma víctima.</item>
+        <item>¿A quién quieres investigar?</item>
+        <item>¿A quién proteges esta noche?</item>
+        <item>Duermes. Toca a quien te parezca sospechoso para que nadie note que no tienes nada que hacer.</item>
+        <item></item>
+        <item></item>
+        <item>Duermes. Toca a quien te parezca sospechoso para que nadie note que no tienes nada que hacer.</item>
+    </string-array>
+    <string name="aldea_mates">Los demás lobos: %1$s</string>
+    <string name="aldea_sleeping">Duermes. Falta gente por terminar su noche.</string>
+    <string name="aldea_you_are_out">Estás fuera de la partida. Puedes mirar, pero no hables.</string>
+    <string name="aldea_room_shoot">Antes de caer te llevas a alguien. ¿A quién disparas?</string>
+    <string name="aldea_shot">El cazador se ha llevado a %1$s. Su papel era: %2$s.</string>
+    <string name="aldea_see_role">Ver mi papel</string>
+    <string name="aldea_votes_missing">Faltan por votar: %1$s</string>
+    <string name="aldea_nobody_out">No sale nadie</string>
 
     <!-- Código secreto -->
     <string name="codigo_coral">Coral</string>
