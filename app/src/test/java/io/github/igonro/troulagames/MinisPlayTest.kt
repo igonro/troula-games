@@ -9,7 +9,6 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import org.junit.Assert.assertEquals
@@ -24,7 +23,7 @@ class MinisPlayTest : PlayTest() {
     private fun play(game: Game, vararg names: String = arrayOf("Ana", "Leo", "Sol", "Uxía"), teams: Boolean = false) = rule.runOnUiThread {
         val party = Party(rule.activity.application)
         rule.activity.setContent {
-            TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, teams, onExit = {}) { coins = it }) }
+            TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, names.indices.map { if (teams) it % 2 else it }, onExit = {}) { coins = it }) }
         }
     }
 
@@ -45,13 +44,21 @@ class MinisPlayTest : PlayTest() {
     @Test
     fun explainsWords() {
         play(Game.PALABRAS)
-        tap("Ana")
-        tap("Pasar")
-        tap("Sol")
-        tap("Sol")
-        tap("Quitar el último (3)")
+        // Vigila una persona al azar, que no adivina.
+        val watcher = listOf("Ana", "Sol", "Uxía").single { rule.onAllNodesWithText("Vigila $it").fetchSemanticsNodes().isNotEmpty() }
+        val (first, second) = listOf("Ana", "Sol", "Uxía") - watcher
+        tap("Empezar")
+        rule.onNodeWithText(watcher).assertDoesNotExist()
+        tap(first)
+        tap("Pasar (3)")
+        tap(second)
+        tap(second)
+        tap("Deshacer")
+        tap("Infracción")
+        shows("2 aciertos · $watcher vigila: 2")
         wait(46)
-        assertCoins(1, 2, 1, 0)
+        rule.waitForIdle()
+        assertEquals(mapOf("Leo" to 2, watcher to 2, first to 1, second to 1), listOf("Ana", "Leo", "Sol", "Uxía").zip(coins!!).toMap())
     }
 
     @Test
@@ -85,26 +92,49 @@ class MinisPlayTest : PlayTest() {
     }
 
     @Test
-    fun guessesOnTheForehead() {
-        play(Game.FRENTE)
+    fun theTeamGivesCluesOnTheForehead() {
+        play(Game.FRENTE, teams = true)
         wait(5)
         repeat(2) { tap("¡Acierto!") }
         wait(46)
         shows("2 puntos")
         tap("Continuar")
-        assertCoins(1, 2, 1, 1)
+        assertCoins(0, 2, 0, 0)
+    }
+
+    @Test
+    fun cluesGoAroundOnTheForehead() {
+        play(Game.FRENTE)
+        wait(5)
+        shows("Pista de Sol")
+        tap("Pasar")
+        shows("Pista de Uxía")
+        wait(CLUE_SECONDS + 1)
+        shows("Pista de Ana")
+        tap("¡Acierto!")
+        shows("¿Con la pista de quién ha acertado?")
+        tap("Continuar")
+        assertCoins(3, 3, 0, 0)
+    }
+
+    @Test
+    fun wrongTiltsCanBeCorrected() {
+        play(Game.FRENTE, "Ana", "Leo", "Sol")
+        wait(5)
+        repeat(cluesFor(2)) { tap("Pasar") }
+        tap("Sol")
+        tap("Continuar")
+        assertCoins(0, 3, 3)
     }
 
     @Test
     fun guidesTheNeedle() {
-        play(Game.SINTONIA)
+        play(Game.SINTONIA, teams = true)
         tap("Ocultar")
-        shows("Decidid entre todos los demás y arrastrad la aguja. La guía no puede hablar ni hacer gestos.")
         tap("Ahí se queda")
         tap("Continuar")
         rule.waitForIdle()
-        val points = coins!![1]
-        assertCoins(points / 2, points, points / 2, points / 2)
+        assertCoins(0, coins!![1], 0, 0)
     }
 
     @Test
@@ -112,7 +142,9 @@ class MinisPlayTest : PlayTest() {
         play(Game.BOMBA)
         wait(46)
         tap("Sol")
-        assertCoins(2, 2, -2, 2)
+        wait(46)
+        tap("Ana")
+        assertCoins(0, 4, 0, 4)
     }
 
     /** Los dilemas salen al azar, así que se toca por su posición: la primera opción va antes del botón de cambiar. */
@@ -120,27 +152,17 @@ class MinisPlayTest : PlayTest() {
         rule.onAllNodes(hasClickAction() and !hasContentDescription("Volver") and !hasContentDescription("Cómo se juega")).onFirst().performClick()
 
     @Test
-    fun predictsTheMajority() {
+    fun guessesWhatSomeonePrefers() {
         play(Game.PREFIERES)
-        shows("Leo, toca lo que crees que va a elegir la mayoría.")
+        shows("Leo, toca la que prefieres de verdad.")
         tapFirstOption()
-        // Los demás votan sin saber qué ha dicho.
-        rule.onNodeWithText("Leo cree que ganará esta").assertDoesNotExist()
-        tap("Ver qué ha dicho Leo")
-        shows("Leo cree que ganará esta")
-        tap("Ha acertado")
-        assertCoins(0, 3, 0, 0)
-    }
-
-    @Test
-    fun predictsTheOtherPerson() {
-        play(Game.PREFIERES, "Ana", "Leo")
-        shows("Leo, toca lo que crees que va a elegir Ana.")
-        tapFirstOption()
-        shows("Ana, di en voz alta con cuál te quedas.")
-        tap("Ver qué ha dicho Leo")
-        tap("Ha fallado")
-        assertCoins(1, 0)
+        // Los demás responden sin saber qué ha elegido.
+        rule.onNodeWithText("Leo prefiere esta").assertDoesNotExist()
+        tap("Ver qué ha elegido Leo")
+        shows("Leo prefiere esta")
+        listOf("Ana", "Sol", "Uxía", "Sol").forEach(::tap)
+        tap("Continuar")
+        assertCoins(2, 3, 0, 2)
     }
 
     @Test
@@ -181,21 +203,5 @@ class MinisPlayTest : PlayTest() {
         tap("Ana")
         finish()
         assertTrue("$coins", coins == listOf(0, 3, 3, 3) || coins!!.sum() == 5)
-    }
-
-    @Test
-    fun writesClues() {
-        play(Game.PISTA)
-        tap("Leo no está mirando")
-        listOf("Sol", "Uxía", "Ana").forEachIndexed { index, name ->
-            tap("Soy $name")
-            rule.onNodeWithText("Pista de una palabra").performTextInput(listOf("xilófono", "zigzag", "kiwi")[index])
-            tap("Listo")
-        }
-        tap("Enseñar a Leo")
-        tap("Soy Leo")
-        tap("Ha acertado")
-        finish()
-        assertCoins(1, 3, 1, 1)
     }
 }

@@ -204,6 +204,8 @@ class QuizRoom(
     private val count: Int,
     private val seconds: Int,
     private val random: Random = Random,
+    /** Bando de cada persona. En una carrera, si alguien falla, su equipo ya no puede responder. */
+    private val sides: List<Int> = names.indices.toList(),
     private val draw: () -> Question,
 ) : RoomGame {
     private enum class Phase { ASK, RESULT, END }
@@ -251,9 +253,15 @@ class QuizRoom(
                 val choice = action.optInt("choice", -1)
                 // Una respuesta que llega tarde podría ser de la pregunta anterior.
                 if (choice in choices.indices && player !in answers && action.optInt("round") == round) {
-                    answers[player] = Answer(choice, action.optInt("ms").coerceIn(0, seconds * 1000))
-                    // Quizá otra persona ha acertado antes y su aviso está de camino.
-                    if (race && choices[choice] == question.answer) ticks = ticks.coerceAtMost(SETTLE_TICKS)
+                    val answer = Answer(choice, action.optInt("ms").coerceIn(0, seconds * 1000))
+                    answers[player] = answer
+                    if (race && choices[choice] == question.answer) {
+                        // Quizá otra persona ha acertado antes y su aviso está de camino.
+                        ticks = ticks.coerceAtMost(SETTLE_TICKS)
+                    } else if (race) {
+                        // Si no, un equipo podría repartirse las cuatro respuestas.
+                        names.indices.filter { sides[it] == sides[player] }.forEach { answers.putIfAbsent(it, answer) }
+                    }
                 }
                 if (answers.size == names.size || (isHost && action.has("force"))) finish()
             }

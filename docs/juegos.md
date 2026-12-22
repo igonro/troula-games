@@ -12,12 +12,18 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 - **Turno.** Se tira un dado del 1 al 10. Antes se puede usar el objeto guardado: dado doble, dado trucado o guante de ladrón.
 - **Estrellas.** Siempre hay dos en el tablero y cuestan 10 monedas. Se compran al pasar por ellas y después cambian de sitio. Gana quien tenga más y las monedas desempatan.
 - **Pregunta de estrella.** Quien cae en la casilla responde en voz alta y sin opciones. Si acierta, se lleva una estrella gratis. Con un móvil por persona, los rivales ven la solución y deciden si vale.
-- **Minijuegos.** Son versiones de un minuto o poco más de los demás juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro.
-  - Con un móvil: Palabras prohibidas, El impostor, Tres rondas (solo mímica), En la frente, Sintonía, La bomba, El falso artista, Pista única, Dibuja y adivina, Preguntas y ¿Qué prefieres?
-  - Con un móvil por persona: los mismos menos En la frente y Sintonía, y además Respuestas falsas, Mentalidad de rebaño, Categorías y Gatillo rápido.
-  - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba, Preguntas y ¿Qué prefieres?, y con dos móviles se añaden Categorías y Gatillo rápido. En los de explicar o dibujar hacen falta al menos tres personas.
-  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, El falso artista ni Pista única.
+- **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro al azar, una vez por casilla.
+  - **Incentivos.** Nadie debe salir ganando por hacerlo mal a propósito. Cuando alguien da pistas, cobra por cada acierto, y hay varias personas compitiendo por acertar. Frenar entre todos a quien va ganando sí forma parte del juego.
+  - Con un móvil: Palabras prohibidas, El impostor, Tres rondas (solo mímica), En la frente, La bomba, El falso artista, Dibuja y adivina, Preguntas y ¿Qué prefieres? Por equipos, también Sintonía.
+  - Con un móvil por persona: los mismos, Sintonía, Respuestas falsas, Mentalidad de rebaño, Categorías y Gatillo rápido.
+  - En Palabras prohibidas, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una moneda por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
+  - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
+  - En ¿Qué prefieres?, quien cae elige en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
+  - En Sintonía y en Dibuja con varios móviles, todos responden a la vez y quien cae gana hasta 4 monedas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
+  - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Preguntas, y con dos móviles se añaden Categorías y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
+  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, El falso artista, Mentalidad de rebaño ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Categorías, las protestas cuentan por equipos.
   - Si un equipo tiene más gente, en cada minijuego solo se suman los mejores resultados de tantas personas como haya en el equipo más pequeño.
+  - Pista única queda fuera del tablero, porque a quien escribe las pistas le conviene que no se acierte.
 - **Final.** La última ronda da el doble de monedas. Después se reparten hasta tres estrellas de premio, que se pueden desactivar.
 
 El dado del 1 al 10 y las dos estrellas salen de simular miles de partidas. Con un dado de 6 y una sola estrella, en una partida de 6 rondas más de la mitad de la gente se quedaba sin ninguna.

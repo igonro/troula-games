@@ -44,6 +44,8 @@ class CategoriasRoom(
     private val rounds: Int,
     private val size: Int = CATEGORIES,
     private val seconds: Int = SECONDS,
+    /** Bando de cada persona, porque las protestas cuentan por equipos. */
+    private val sides: List<Int> = names.indices.toList(),
     private val drawCategories: (Int) -> List<String>,
 ) : RoomGame {
     private enum class Phase { WRITE, REVIEW, RESULT, END }
@@ -90,10 +92,12 @@ class CategoriasRoom(
         }
     }
 
-    /** Se anula si protesta más de la mitad de los demás. Si solo juegan dos, tienen que estar de acuerdo. */
+    private val sideCount = sides.distinct().size
+
+    /** Se anula si protesta más de la mitad de los demás bandos. Si solo hay dos, tienen que estar de acuerdo. */
     private fun valid(player: Int): Boolean {
-        val against = objections[player].count { it != player }
-        val rejected = if (names.size == 2) objections[player].size == 2 else against * 2 > names.size - 1
+        val against = objections[player].map(sides::get).toSet()
+        val rejected = if (sideCount == 2) against.size == 2 else (against - sides[player]).size * 2 > sideCount - 1
         return startsWith(answers[player][category], letter) && !rejected
     }
 
@@ -129,7 +133,7 @@ class CategoriasRoom(
             Phase.REVIEW -> view
                 .put("letter", "$letter")
                 .put("category", categories[category])
-                .put("two", names.size == 2)
+                .put("two", sideCount == 2)
                 .put("stoppedBy", stoppedBy?.let(names::get).orEmpty())
                 .put(
                     "answers",
@@ -140,7 +144,7 @@ class CategoriasRoom(
                                 .put("text", answers[it][category])
                                 .put("points", points(it))
                                 .put("objections", objections[it].size)
-                                .put("canObject", it != player || names.size == 2)
+                                .put("canObject", sides[it] != sides[player] || sideCount == 2)
                         },
                     ),
                 )

@@ -35,6 +35,9 @@ private const val SHOWN_GUESSES = 6
 /** Puntos por acertar en primer lugar, en segundo... El resto se lleva los últimos. */
 private val GuessPoints = listOf(10, 8, 6, 5)
 
+/** Lo mismo en el Modo Esmorga, donde cada punto es una moneda. */
+private val BoardPoints = listOf(3, 2, 1)
+
 /** La palabra con rayas en lugar de letras. */
 fun masked(word: String) = word.map { if (it.isLetterOrDigit()) '_' else it }.joinToString(" ")
 
@@ -46,6 +49,9 @@ class DibujaRoom(
     private val turns: Int = rounds * names.size,
     /** Quien dibuja en el primer turno. */
     private val first: Int = 0,
+    private val onBoard: Boolean = false,
+    /** Si se juega por equipos, el de quien dibuja. Solo adivina ese, y basta con que acierte una persona. */
+    private val team: List<Int> = emptyList(),
     private val drawWord: () -> String,
 ) : RoomGame {
     private enum class Phase { DRAW, RESULT, END }
@@ -60,7 +66,8 @@ class DibujaRoom(
     private val scores = IntArray(names.size)
     private val drawer get() = (first + turn) % names.size
 
-    override val coins get() = if (phase == Phase.END) scores.map { it / 2 } else null
+    override val coins get() = if (phase == Phase.END) scores.toList() else null
+    private val guessers get() = team.ifEmpty { names.indices.toList() } - drawer
     private val winners get() = guesses.filter { it.hit }.map { it.player }
 
     override fun act(player: Int, action: JSONObject) {
@@ -70,10 +77,10 @@ class DibujaRoom(
                 if (player == drawer) {
                     action.optJSONArray("strokes")?.takeIf(::validStrokes)?.let { strokes = it }
                     if (action.has("change") && strokes.length() == 0 && guesses.isEmpty()) word = drawWord()
-                } else {
+                } else if (player in guessers) {
                     guess(player, action.optString("guess").trim().take(MAX_GUESS))
                 }
-                if (winners.size == names.size - 1 || (isHost && action.has("timeUp"))) finishTurn()
+                if (winners.size == (if (team.isEmpty()) guessers.size else 1) || (isHost && action.has("timeUp"))) finishTurn()
             }
             Phase.RESULT -> if (isHost && action.has("next")) nextTurn()
             Phase.END -> Unit
@@ -86,10 +93,16 @@ class DibujaRoom(
     }
 
     private fun finishTurn() {
-        val points = winners.indices.map { GuessPoints[it.coerceAtMost(GuessPoints.lastIndex)] }
-        winners.forEachIndexed { index, player -> scores[player] += points[index] }
-        // Quien dibuja se lleva la media, así que le interesa que acierten todos y cuanto antes.
-        scores[drawer] += points.sum() / (names.size - 1)
+        val scale = if (onBoard) BoardPoints else GuessPoints
+        val points = winners.indices.map { scale[it.coerceAtMost(scale.lastIndex)] }
+        // Por equipos cobra solo quien dibuja, porque las monedas son para todos.
+        if (team.isEmpty()) winners.forEachIndexed { index, player -> scores[player] += points[index] }
+        scores[drawer] += when {
+            team.isNotEmpty() -> if (winners.isEmpty()) 0 else SHARED_COINS
+            onBoard -> sharedCoins(winners.size, guessers.size)
+            // Se lleva la media, así que le interesa que acierten todos y cuanto antes.
+            else -> points.sum() / (names.size - 1)
+        }
         phase = Phase.RESULT
     }
 
@@ -113,7 +126,8 @@ class DibujaRoom(
             return view.put("word", word).put("scores", scoresToJson(names, scores)).put("last", turn == turns - 1)
         }
         val draws = player == drawer
-        val knows = draws || player in winners
+        // Por equipos, los rivales ven la palabra para vigilar.
+        val knows = player !in guessers || player in winners
         return view.put("draws", draws).put("knows", knows).put("word", if (knows) word else masked(word)).put(
             "guesses",
             JSONArray(

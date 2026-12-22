@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class EsmorgaTest {
     private val random = Random(7)
-    private val games = listOf(Game.BOMBA, Game.PISTA, Game.PREFIERES)
+    private val games = listOf(Game.BOMBA, Game.PALABRAS, Game.PREFIERES)
 
     private fun Esmorga.send(key: String, value: Any = true) = act(JSONObject().put(key, value), games, random)
 
@@ -94,8 +94,12 @@ class EsmorgaTest {
         val teams = board(Tile.GAME, Side(listOf(0, 2), item = Item.CHOOSE), Side(listOf(1, 3)))
         val landed = teams.walk(1)
         assertEquals(Game.BOMBA, landed.game)
-        assertEquals(Game.PISTA, landed.send("other").game)
-        val paid = landed.send("other").send("play").finishGame(listOf(3, 0, 1, 2))
+        val other = landed.send("other")
+        assertTrue(other.game in games - Game.BOMBA)
+        // Solo se puede cambiar una vez por casilla.
+        assertSame(other, other.send("other"))
+        assertEquals(listOf(0, 1, 0, 1), landed.sideOf)
+        val paid = other.send("play").finishGame(listOf(3, 0, 1, 2))
         assertEquals(listOf(4, 2), paid.gains)
         assertEquals(listOf(9, 7), paid.sides.map { it.coins })
         assertEquals(listOf(1, 0), paid.sides.map { it.wins })
@@ -195,14 +199,27 @@ class EsmorgaTest {
         assertEquals(options.rounds * game.sides.size, game.turn + 1)
     }
 
+    /** Hay juegos que solo funcionan por equipos y otros que solo todos contra todos. */
+    @Test
+    fun gamesDependOnTeams() {
+        val teams = EsmorgaOptions(teams = 2)
+        assertTrue(Game.SINTONIA in esmorgaGames(OnePhoneMinis, teams, 4) && Game.SINTONIA !in esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 4))
+        assertTrue(Game.SINTONIA in esmorgaGames(RoomMinis, EsmorgaOptions(), 4))
+        listOf(Game.REBANO, Game.PREFIERES, Game.IMPOSTOR).forEach {
+            assertTrue(it.name, it in esmorgaGames(RoomMinis, EsmorgaOptions(), 4) && it !in esmorgaGames(RoomMinis, teams, 4))
+        }
+    }
+
+    @Test
+    fun sharedCoinsDependOnTheShareOfPeople() {
+        assertEquals(listOf(0, 1, 2, 2, 4), listOf(0 to 5, 1 to 9, 1 to 2, 2 to 4, 9 to 9).map { (hits, guessers) -> sharedCoins(hits, guessers) })
+    }
+
     /** Siendo dos no sirven los que consisten en ayudar a otra persona, porque solo se ayudaría al rival. */
     @Test
     fun twoPeopleOnlyCompete() {
-        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.PREFIERES), esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 2))
-        assertEquals(
-            listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS, Game.PREFIERES),
-            esmorgaGames(RoomMinis, EsmorgaOptions(), 2),
-        )
+        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS), esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 2))
+        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS), esmorgaGames(RoomMinis, EsmorgaOptions(), 2))
         assertTrue(Game.PALABRAS in esmorgaGames(RoomMinis, EsmorgaOptions(), 3))
         assertEquals(1, startEsmorga(listOf("Ana", "Leo"), EsmorgaOptions(), listOf(Game.BOMBA)).onlyRival)
         assertNull(startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions(), listOf(Game.BOMBA)).onlyRival)

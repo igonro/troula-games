@@ -49,7 +49,7 @@ fun esmorgaGames(minis: Map<Game, Mini>, options: EsmorgaOptions, players: Int) 
 
 /** Los que se pueden jugar siendo [players], aunque se hayan quitado. */
 private fun availableMinis(minis: Map<Game, Mini>, options: EsmorgaOptions, players: Int) =
-    minis.filterValues { players >= it.minPlayers && (it.byTeams || esmorgaTeams(options, players) == 0) }.keys.toList()
+    minis.filterValues { players >= it.minPlayers && if (esmorgaTeams(options, players) > 0) it.byTeams else it.byPerson }.keys.toList()
 
 /** Equipos que se pueden hacer con [players] personas, o 0 si no se juega por equipos. */
 fun esmorgaTeams(options: EsmorgaOptions, players: Int) =
@@ -126,7 +126,7 @@ fun EsmorgaGame(party: Party, onExit: () -> Unit) {
         when (current.phase) {
             Phase.MINI -> MiniGame(
                 current.game!!,
-                MiniPlay(party, current.names, current.active, current.teams, onExit) { state = current.finishGame(it) },
+                MiniPlay(party, current.names, current.active, current.sideOf, onExit) { state = current.finishGame(it) },
             )
             Phase.DUEL -> ReflexDuel(listOf(current.active, current.rivalPlayer).map(current.names::get), party.effects, onExit) {
                 state = current.finishDuel(rivalWins = it == 1)

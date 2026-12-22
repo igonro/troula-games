@@ -22,58 +22,174 @@ class EsmorgaRoomTest {
     private fun RoomGame.wait(seconds: Int) = repeat(seconds * 2) { tick() }
     private fun RoomGame.phase() = view(0).getString("phase")
 
+    /** Marca lo que ha pasado con la carta que se ve. */
+    private fun RaceRoom.mark(player: Int, key: String, value: Any = true, card: Int = view(player).getInt("number")) =
+        act(player, JSONObject().put(key, value).put("card", card))
+
     @Test
-    fun explainingPaysTheGuesserToo() {
+    fun everyCardPaysSomeone() {
         var card = 0
-        val race = RaceRoom(names, 1) { "Carta ${card++}" }
-        assertEquals("Carta 0", race.view(1).getString("card"))
-        assertFalse(race.view(0).has("card"))
-        race.send(0, "hit", 0) // Solo marca quien explica.
-        race.send(1, "hit", 1)
-        race.send(1, "hit", 0)
-        race.send(1, "hit", 2)
-        race.send(1, "undo")
-        race.send(1, "hit", 3)
-        race.send(1, "pass")
-        assertEquals("Carta 4", race.view(1).getString("card"))
+        val race = RaceRoom(names, 1, watcher = 2) { "Carta ${card++}" }
+        // Quien vigila también ve la carta, pero no adivina.
+        assertEquals(listOf(false, true, true, false), names.indices.map { race.view(it).has("card") })
+        assertEquals("[0,3]", race.view(1).getJSONArray("guessers").toString())
+        race.mark(0, "hit", 0) // Solo marca quien explica.
+        race.mark(1, "hit", 1)
+        race.mark(1, "hit", 2)
+        race.mark(1, "hit", 0)
+        race.mark(1, "hit", 3)
+        race.mark(1, "undo")
+        race.mark(1, "hit", 3)
+        race.mark(0, "foul") // Solo avisa quien vigila.
+        race.mark(2, "foul")
+        race.mark(1, "hit", 0, card = 3) // Se ha tocado a la vez que el aviso.
+        repeat(5) { race.mark(1, "pass") }
+        assertEquals(0, race.view(1).getInt("passes"))
+        assertEquals("Carta 7", race.view(1).getString("card"))
         race.wait(44)
         assertNull(race.coins)
         race.wait(1)
-        assertEquals(listOf(1, 2, 0, 1), race.coins)
+        assertEquals(listOf(1, 2, 4, 1), race.coins)
     }
 
     @Test
     fun theBombGoesFromPhoneToPhone() {
-        val bomb = BombaRoom(names, 3, syllable = true, fuse = 5) { "POL" }
-        bomb.send(0, "pass")
-        assertTrue(bomb.view(3).getBoolean("holds"))
-        bomb.send(3, "pass")
-        bomb.send(0, "pass")
-        assertTrue(bomb.view(1).getBoolean("holds"))
-        bomb.wait(5)
-        assertEquals("BOOM", bomb.phase())
-        bomb.send(1, "pass")
-        assertNull(bomb.coins)
-        bomb.send(0, "next")
-        assertEquals(listOf(2, -2, 2, 2), bomb.coins)
+        fun bomb(sides: List<Int>) = BombaRoom(names, 3, syllable = true, fuses = listOf(5, 7), sides) { "POL" }.apply {
+            send(0, "pass")
+            assertTrue(view(3).getBoolean("holds"))
+            send(3, "pass")
+            send(0, "pass")
+            assertTrue(view(1).getBoolean("holds"))
+            wait(5)
+            assertEquals("BOOM", phase())
+            send(1, "pass")
+            // La segunda la empieza quien ha perdido la primera.
+            send(0, "next")
+            assertTrue(view(1).getBoolean("holds"))
+            send(1, "pass")
+            wait(7)
+            assertNull(coins)
+            send(0, "next")
+        }
+        assertEquals(listOf(4, 0, 0, 4), bomb(names.indices.toList()).coins)
+        assertEquals(listOf(0, 0, 0, 0), bomb(listOf(0, 1, 0, 1)).coins)
+        assertEquals(listOf(4, -4, -4, 4), bomb(listOf(0, 1, 1, 0)).coins)
     }
 
     @Test
-    fun predictingTheMajorityDoesNotCountOwnVote() {
+    fun beingKnownPaysMore() {
         fun play(vararg choices: Int) = PrefieresRoom(names, 0, "Volar: ser invisible").apply {
             choices.forEachIndexed { player, choice -> send(player, "choice", choice) }
             assertEquals("RESULT", phase())
             send(0, "next")
         }.coins
-        assertEquals(listOf(3, 0, 0, 0), play(1, 1, 1, 0))
-        assertEquals(listOf(0, 1, 1, 1), play(0, 1, 1, 0))
-        val tie = PrefieresRoom(names, 0, "Volar: ser invisible")
-        tie.send(0, "choice", 0)
-        tie.send(1, "choice", 0)
-        tie.send(2, "choice", 1)
-        assertEquals("[\"Uxía\"]", tie.view(0).getJSONArray("waiting").toString())
-        tie.send(0, "force")
-        assertFalse(tie.view(0).getBoolean("right"))
+        assertEquals(listOf(4, 2, 2, 2), play(1, 1, 1, 1))
+        assertEquals(listOf(1, 0, 0, 2), play(1, 0, 0, 1))
+        assertEquals(listOf(0, 0, 0, 0), play(1, 0, 0, 0))
+        val room = PrefieresRoom(names, 0, "Volar: ser invisible")
+        listOf(1, 2, 3).forEach { room.send(it, "choice", 0) }
+        assertEquals("[\"Ana\"]", room.view(1).getJSONArray("waiting").toString())
+        room.send(0, "force")
+        assertEquals(0, room.view(0).getInt("hits"))
+    }
+
+    @Test
+    fun cluesGoAroundUntilSomeoneHelps() {
+        assertEquals(listOf(4, 4, 6, 4, 5, 9), listOf(1, 2, 3, 4, 5, 9).map(::cluesFor))
+        fun room(teams: Boolean = false) = FrenteRoom(names, 1, if (teams) listOf(3) else listOf(2, 3, 0), teams, "Gato")
+        fun FrenteRoom.clue(player: Int, key: String, clue: Int = view(player).optInt("clue")) = act(player, JSONObject().put(key, true).put("clue", clue))
+        val room = room()
+        assertEquals(listOf(true, false, true, true), names.indices.map { room.view(it).has("word") })
+        room.clue(3, "hit")
+        room.clue(2, "miss")
+        room.clue(3, "hit", clue = 0)
+        assertEquals("Uxía", room.view(1).getString("giver"))
+        // Si nadie toca nada, le toca a la siguiente persona.
+        room.wait(CLUE_SECONDS)
+        assertEquals("Ana", room.view(1).getString("giver"))
+        room.clue(0, "hit")
+        assertTrue(room.view(1).has("word"))
+        room.send(0, "next")
+        assertEquals(listOf(3, 3, 0, 0), room.coins)
+
+        val missed = room()
+        missed.wait(CLUE_SECONDS * 6)
+        assertEquals("RESULT", missed.phase())
+        missed.send(0, "next")
+        assertEquals(listOf(0, 0, 0, 0), missed.coins)
+
+        val team = room(teams = true)
+        team.clue(3, "hit")
+        team.send(0, "next")
+        assertEquals(listOf(0, 4, 0, 0), team.coins)
+    }
+
+    @Test
+    fun everyoneSetsTheirOwnNeedle() {
+        val room = SintoniaRoom(names, 1, listOf(2, 3, 0), teams = false) { "Frío: calor" to 40 }
+        assertEquals(listOf(false, true, false, false), names.indices.map { room.view(it).has("target") })
+        room.send(2, "needle", 40)
+        room.wait(15)
+        assertEquals("GUESS", room.phase())
+        room.act(2, JSONObject().put("needle", 42).put("lock", true))
+        room.send(2, "needle", 90)
+        room.send(3, "needle", 52)
+        assertEquals("[\"Uxía\",\"Ana\"]", room.view(1).getJSONArray("waiting").toString())
+        // Al acabarse el tiempo vale la aguja de quien no la había fijado.
+        room.wait(30)
+        assertEquals("RESULT", room.phase())
+        room.send(0, "next")
+        assertEquals(listOf(0, 3, 3, 1), room.coins)
+
+        val team = SintoniaRoom(names, 1, listOf(3), teams = true) { "Frío: calor" to 40 }
+        team.send(1, "told")
+        team.act(0, JSONObject().put("needle", 40).put("lock", true))
+        team.act(3, JSONObject().put("needle", 47).put("lock", true))
+        team.send(0, "next")
+        assertEquals(listOf(0, 3, 0, 0), team.coins)
+    }
+
+    /** Lo que evita que dos compañeros se pongan de acuerdo en los juegos en los que cada persona responde. */
+    @Test
+    fun teamsCannotColludeInRoomGames() {
+        val sides = listOf(0, 1, 0, 1)
+        val drawing = DibujaRoom(names, 1, turns = 1, first = 1, onBoard = true, team = listOf(1, 3)) { "Casa" }
+        assertEquals("Casa", drawing.view(0).getString("word"))
+        drawing.send(0, "guess", "casa")
+        assertEquals("DRAW", drawing.phase())
+        drawing.send(3, "guess", "casa")
+        assertEquals("RESULT", drawing.phase())
+        drawing.send(0, "next")
+        assertEquals(listOf(0, 4, 0, 0), drawing.coins)
+
+        val race = QuizRoom(names, race = true, 1, 10, Random(1), sides) { Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No", "Ni", "Na")) }
+        val choices = race.view(0).getJSONArray("choices").strings()
+        fun answer(player: Int, text: String) = race.act(player, JSONObject().put("round", 1).put("ms", 100).put("choice", choices.indexOf(text)))
+        answer(0, "No")
+        answer(2, "Sí")
+        assertTrue(race.view(2).getBoolean("failed"))
+        answer(1, "Sí")
+        answer(3, "Sí")
+        repeat(2) { race.send(0, "next") }
+        assertEquals(listOf(0, 3, 0, 3), race.coins)
+
+        val categories = CategoriasRoom(names, 1, 1, 60, sides) { listOf("Cosa") }
+        val letter = categories.view(0).getString("letter")
+        categories.send(1, "draft", JSONArray(listOf("${letter}aaa")))
+        categories.send(0, "timeUp")
+        listOf(0, 2).forEach { categories.send(it, "object", 1) }
+        assertEquals(10, categories.view(0).getJSONArray("answers").getJSONObject(1).getInt("points"))
+        categories.send(3, "object", 1)
+        assertEquals(0, categories.view(0).getJSONArray("answers").getJSONObject(1).getInt("points"))
+
+        val lies = RespuestasRoom(names, 1, sides) { "¿Cuántos?: tres" }
+        listOf("Uno", "Dos", "Uno", "Cuatro").forEachIndexed { player, text -> lies.send(player, "answer", text) }
+        val options = lies.view(0).getJSONArray("options").objects().map { it.getString("text") }
+        listOf("Cuatro", "Cuatro", "Dos", "Uno").forEachIndexed { player, text -> lies.send(player, "vote", options.indexOf(text)) }
+        lies.send(1, "vote", options.indexOf("Cuatro"))
+        lies.send(0, "next")
+        // La mentira repetida cuenta una vez, y la que se cree alguien del mismo equipo, ninguna.
+        assertEquals(listOf(1, 1, 0, 1), lies.coins)
     }
 
     private fun duel() = DuelRoom(names, listOf(1, 3), Random(1)).apply {
@@ -101,21 +217,12 @@ class EsmorgaRoomTest {
     fun onlyTheTeamGuessesAndRivalsWatch() {
         val race = RaceRoom(names, 1, team = listOf(1, 3)) { "Carta" }
         assertEquals(listOf(true, true, true, false), names.indices.map { race.view(it).has("card") })
-        assertEquals(0, race.view(1).getJSONArray("names").length())
-        race.send(1, "hit", 0)
-        repeat(2) { race.send(1, "hit", 1) }
+        assertEquals(0, race.view(1).getJSONArray("guessers").length())
+        race.mark(1, "hit", 0)
+        repeat(2) { race.mark(1, "hit", 1) }
+        race.mark(0, "foul")
         race.wait(45)
         assertEquals(listOf(0, 2, 0, 0), race.coins)
-    }
-
-    @Test
-    fun withTwoPeopleTheMajorityIsTheOther() {
-        val room = PrefieresRoom(names.take(2), 1, "Volar: ser invisible")
-        assertEquals("Ana", room.view(1).getString("rival"))
-        room.send(1, "choice", 0)
-        room.send(0, "choice", 0)
-        room.send(0, "next")
-        assertEquals(listOf(0, 3), room.coins)
     }
 
     @Test
@@ -138,25 +245,17 @@ class EsmorgaRoomTest {
 
     @Test
     fun roomGamesPayCoins() {
-        val pista = PistaRoom(names, 1, 2) { "Gato" }
-        listOf(0, 1, 3).forEach { pista.send(it, "clues", JSONArray(listOf("pista$it"))) }
-        pista.send(0, "show")
-        pista.send(0, "hit", true)
-        assertNull(pista.coins)
-        pista.send(0, "next")
-        assertEquals(listOf(1, 1, 3, 1), pista.coins)
-
         val rebano = RebanoRoom(names, single = true) { "¿Qué?" }
         listOf("Pan", "pan", "Pan", "Queso").forEachIndexed { player, answer -> rebano.send(player, "answer", answer) }
         repeat(2) { rebano.send(0, "next") }
         assertEquals(listOf(3, 3, 3, -2), rebano.coins)
 
-        val dibuja = DibujaRoom(names, 1, turns = 1, first = 3) { "Casa" }
+        val dibuja = DibujaRoom(names, 1, turns = 1, first = 3, onBoard = true) { "Casa" }
         dibuja.send(0, "guess", "casa")
         dibuja.send(1, "guess", "casa")
         dibuja.send(0, "timeUp")
         dibuja.send(0, "next")
-        assertEquals(listOf(5, 4, 0, 3), dibuja.coins)
+        assertEquals(listOf(3, 2, 0, 3), dibuja.coins)
 
         val categorias = CategoriasRoom(names, 1, 3, 60) { count -> List(count) { "Cosa $it" } }
         val letter = categorias.view(0).getString("letter")
@@ -229,11 +328,10 @@ class EsmorgaRoomTest {
     @Test
     fun everyMinigameStarts() {
         val decks = Decks(RuntimeEnvironment.getApplication())
-        val start = startEsmorga(names, EsmorgaOptions(), RoomMinis.keys.toList())
-        RoomMinis.keys.forEach { game ->
+        listOf(0, 2).map { startEsmorga(names, EsmorgaOptions(teams = it), RoomMinis.keys.toList()) }.forEach { start -> RoomMinis.keys.forEach { game ->
             val mini = createRoomMini(start.copy(game = game), decks)
             names.indices.forEach { assertTrue(game.name, mini.view(it).getString("phase").isNotEmpty()) }
             assertNull(game.name, mini.coins)
-        }
+        } }
     }
 }

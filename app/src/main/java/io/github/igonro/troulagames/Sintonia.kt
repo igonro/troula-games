@@ -46,6 +46,11 @@ import kotlin.math.sin
 private val Zones = listOf(3 to 4, 8 to 3, 14 to 2)
 private val ZoneColors = listOf(Color(0xFFFF7D6E), Color(0xFFFFCB3D), Color(0xFF63BDFF))
 
+fun zonePoints(guess: Int, target: Int) = Zones.firstOrNull { (distance, _) -> abs(guess - target) <= distance }?.second ?: 0
+
+/** Distancia y color de cada zona, de dentro hacia fuera. */
+val SintoniaZones = Zones.zip(ZoneColors) { (distance, _), color -> distance to color }
+
 data class Sintonia(
     val rounds: Int,
     /** Un solo marcador si se juega en cooperativo. */
@@ -65,7 +70,7 @@ data class Sintonia(
     val rival get() = (turn + 1) % teams
     val round get() = turn / teams + 1
     val isLastTurn get() = turn == rounds * teams - 1
-    val points get() = Zones.firstOrNull { (distance, _) -> abs(guess - target) <= distance }?.second ?: 0
+    val points get() = zonePoints(guess, target)
     val rivalPoints get() = if (betRight != null && target != guess && betRight == target > guess) 1 else 0
 
     fun clue(scale: String, target: Int) = copy(phase = Phase.CLUE, scale = scale, target = target, guess = 50, betRight = null)
@@ -202,8 +207,7 @@ fun SintoniaMini(mini: MiniPlay) {
                     mini.party.playPoints(state.points)
                 })
                 else -> BigButton(stringResource(R.string.next), {
-                    // En equipos solo cobra el que juega. Si no, el resto también gana algo por ayudar.
-                    mini.finish { if (it == mini.active) state.points else if (mini.teams) 0 else state.points / 2 }
+                    mini.finish { if (it == mini.active) state.points else 0 }
                 })
             }
         },
@@ -216,7 +220,7 @@ fun SintoniaMini(mini: MiniPlay) {
         )
         when (state.phase) {
             Sintonia.Phase.CLUE -> Hint(stringResource(R.string.sintonia_clue))
-            Sintonia.Phase.GUESS -> Hint(stringResource(if (mini.teams) R.string.sintonia_guess else R.string.mini_sintonia_guess))
+            Sintonia.Phase.GUESS -> Hint(stringResource(R.string.sintonia_guess))
             else -> Headline(pluralStringResource(R.plurals.points, state.points, state.points))
         }
     }
@@ -226,7 +230,14 @@ private fun Party.playPoints(points: Int) = if (points > 0) effects.hit() else e
 
 /** Escala en semicírculo, de 0 a la izquierda a 100 a la derecha. Con [onMove] se puede arrastrar la aguja. */
 @Composable
-private fun Dial(game: Sintonia, showTarget: Boolean, needle: Boolean = true, onMove: ((Int) -> Unit)? = null) {
+fun Dial(
+    game: Sintonia,
+    showTarget: Boolean,
+    needle: Boolean = true,
+    /** Agujas de más, para enseñar las de todas las personas. */
+    others: List<Int> = emptyList(),
+    onMove: ((Int) -> Unit)? = null,
+) {
     val currentOnMove by rememberUpdatedState(onMove)
     val background = MaterialTheme.colorScheme.surfaceContainerHighest
     val needleColor = MaterialTheme.colorScheme.onBackground
@@ -266,8 +277,8 @@ private fun Dial(game: Sintonia, showTarget: Boolean, needle: Boolean = true, on
                     sector((game.target - zone.first).coerceAtLeast(0).toFloat(), (game.target + zone.first).coerceAtMost(100).toFloat(), color)
                 }
             }
-            if (needle) {
-                val angle = PI * (1 - game.guess / 100.0)
+            (if (needle) others + game.guess else others).forEach { value ->
+                val angle = PI * (1 - value / 100.0)
                 val center = Offset(size.width / 2, size.height)
                 val tip = center + Offset(cos(angle).toFloat(), -sin(angle).toFloat()) * (size.height * 0.94f)
                 drawLine(needleColor, center, tip, 6.dp.toPx(), StrokeCap.Round)

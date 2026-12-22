@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -23,6 +24,10 @@ import org.json.JSONObject
 /** Cada cuánto avanza el tiempo de los minijuegos, que lo lleva el anfitrión. */
 const val MINI_TICK_MS = 500L
 private const val TICKS_PER_SECOND = (1000 / MINI_TICK_MS).toInt()
+
+fun ticksIn(seconds: Int) = seconds * TICKS_PER_SECOND
+fun secondsIn(ticks: Int) = (ticks + 1) / TICKS_PER_SECOND
+
 private const val BOARD_CATEGORIES = 3
 private const val BOARD_CATEGORIES_SECONDS = 60
 private const val BOARD_QUESTION_SECONDS = 15
@@ -35,83 +40,109 @@ val RoomMinis = mapOf(
     Game.BOMBA to Mini(R.string.mini_room_bomba),
     Game.ARTISTA to Mini(R.string.mini_artista, 4, byTeams = false),
     Game.PREGUNTAS to Mini(R.string.mini_preguntas),
-    Game.PISTA to Mini(R.string.mini_pista, 3, byTeams = false),
-    Game.RESPUESTAS to Mini(R.string.mini_respuestas, 3),
-    Game.REBANO to Mini(R.string.mini_rebano, 4),
-    Game.GATILLO to Mini(R.string.mini_gatillo),
+    Game.FRENTE to Mini(R.string.mini_room_frente, 3, R.string.mini_team_room_frente),
+    Game.SINTONIA to Mini(R.string.mini_room_sintonia, 3, R.string.mini_team_room_sintonia),
+    Game.RESPUESTAS to Mini(R.string.mini_respuestas, 3, R.string.mini_team_respuestas),
+    Game.REBANO to Mini(R.string.mini_rebano, 4, byTeams = false),
+    Game.GATILLO to Mini(R.string.mini_gatillo, teamHelp = R.string.mini_team_gatillo),
     Game.CATEGORIAS to Mini(R.string.mini_categorias),
-    Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3),
-    Game.PREFIERES to Mini(R.string.mini_room_prefieres),
+    Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3, R.string.mini_team_room_dibuja),
+    Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
 )
 
 fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
     val names = esmorga.names
     val active = esmorga.active
     val team = esmorga.side.members
+    val teams = esmorga.teams
+    val sides = esmorga.sideOf
+    // Quienes van después de quien ha caído, en orden. Por equipos, solo los suyos.
+    val others = List(names.size - 1) { (active + 1 + it) % names.size }.filter { !teams || it in team }
     return when (val game = esmorga.game) {
-        Game.PALABRAS -> RaceRoom(names, active, team) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
+        Game.PALABRAS -> RaceRoom(names, active, team, watcher = if (teams) -1 else others.random()) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
         Game.RONDAS -> RaceRoom(names, active, team) { drawMime(decks) }
         Game.BOMBA -> {
             val syllable = Random.nextBoolean()
-            BombaRoom(names, active, syllable, (15..45).random()) { drawBomba(decks, syllable) }
+            BombaRoom(names, active, syllable, List(BOMBS) { BoardFuse.random() }, sides) { drawBomba(decks, syllable) }
         }
         Game.PREFIERES -> PrefieresRoom(names, active, decks.draw("dilemas", decks.cards(R.raw.dilemas)))
         Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, ImpostorOptions(), decks).copy(singleVote = true))
         Game.ARTISTA -> ArtistaRoom(dealArtista(names, ArtistaOptions(laps = 1), decks))
-        Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, BOARD_QUESTIONS, BOARD_QUESTION_SECONDS) { drawQuestion(decks) }
-        Game.PISTA -> PistaRoom(names, 1, active) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
-        Game.RESPUESTAS -> RespuestasRoom(names, 1) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
+        Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, BOARD_QUESTIONS, BOARD_QUESTION_SECONDS, sides = sides) { drawQuestion(decks) }
+        Game.FRENTE -> FrenteRoom(names, active, others, teams, cardTitle(decks.draw("temas", decks.themed(SimpleThemes))))
+        Game.SINTONIA -> SintoniaRoom(names, active, if (teams) others.take(1) else others, teams) { decks.draw("escalas", decks.cards(R.raw.escalas)) to (5..95).random() }
+        Game.RESPUESTAS -> RespuestasRoom(names, 1, sides) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
         Game.REBANO -> RebanoRoom(names, single = true) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
-        Game.CATEGORIAS -> CategoriasRoom(names, 1, BOARD_CATEGORIES, BOARD_CATEGORIES_SECONDS) { count ->
+        Game.CATEGORIAS -> CategoriasRoom(names, 1, BOARD_CATEGORIES, BOARD_CATEGORIES_SECONDS, sides) { count ->
             decks.draw("basta", decks.cards(R.raw.basta), count)
         }
-        Game.DIBUJA -> DibujaRoom(names, 1, turns = 1, active) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+        Game.DIBUJA -> DibujaRoom(names, 1, turns = 1, active, onBoard = true, team = if (teams) team else emptyList()) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
         else -> error("$game no está en el tablero")
     }
 }
 
 /**
  * Una persona explica o hace mímica. Va marcando quién acierta y cobran las dos. Por equipos solo adivina el suyo,
- * [team], y los rivales ven la carta para vigilar.
+ * [team], y los rivales ven la carta para vigilar. Si no, en Palabras prohibidas vigila [watcher], que no adivina.
  */
 class RaceRoom(
     private val names: List<String>,
     private val active: Int,
     private val team: List<Int> = listOf(active),
+    private val watcher: Int = -1,
     private val draw: () -> String,
 ) : RoomGame {
     private val byTeams = team.size > 1
+    private val watchers = if (byTeams) names.indices - team.toSet() else listOf(watcher)
+    private val guessers = if (byTeams) emptyList() else names.indices - active - watcher
     private var card = draw()
-    private var hits = emptyList<Int>()
-    private var ticks = MINI_SECONDS * TICKS_PER_SECOND
+
+    /** Cartas que han salido. Las acciones dicen a cuál se refieren, por si dos personas tocan a la vez. */
+    private var number = 0
+    private var log = emptyList<Int>()
+    private var ticks = ticksIn(MINI_SECONDS)
+    private val passes get() = if (watcher < 0) MAX_PASSES else MAX_PASSES - log.count { it == RACE_PASS }
 
     override val tickMs = MINI_TICK_MS
-    override val coins get() = if (ticks > 0) null else names.indices.map { if (it == active) hits.size else hits.count { hit -> hit == it } }
+    override val coins get() = if (ticks > 0) null else raceCoins(log, names.size, active, watcher)
 
     override fun tick() {
         ticks--
     }
 
+    private fun next() {
+        card = draw()
+        number++
+    }
+
     override fun act(player: Int, action: JSONObject) {
+        if (action.optInt("card", -1) != number) return
+        if (player in watchers && action.has("foul")) {
+            if (watcher >= 0) log = log + RACE_FOUL
+            next()
+        }
         if (player != active) return
         val guesser = action.optInt("hit", -1)
         when {
-            guesser in names.indices && (guesser == active) == byTeams -> {
-                hits = hits + guesser
-                card = draw()
+            guesser in guessers || (byTeams && guesser == active) -> {
+                log = log + guesser
+                next()
             }
-            action.has("undo") -> hits = hits.dropLast(1)
-            action.has("pass") -> card = draw()
+            action.has("undo") -> log = log.dropLast(1)
+            action.has("pass") && passes > 0 -> {
+                if (watcher >= 0) log = log + RACE_PASS
+                next()
+            }
         }
     }
 
     override fun view(player: Int): JSONObject = JSONObject().put("phase", "PLAY").put("name", names[active]).put("active", active)
-        .put("plays", player == active).put("left", (ticks + 1) / TICKS_PER_SECOND).put("hits", hits.size)
-        .put("last", if (byTeams) "" else hits.lastOrNull()?.let(names::get).orEmpty())
+        .put("plays", player == active).put("watches", player in watchers).put("left", secondsIn(ticks)).put("number", number)
+        .put("hits", log.count { it >= 0 }).put("watched", log.count { it < 0 }).put("watcher", names.getOrNull(watcher).orEmpty())
+        .put("last", if (byTeams) "" else log.lastOrNull { it >= 0 }?.let(names::get).orEmpty())
         .also {
-            if (player == active || (byTeams && player !in team)) it.put("card", card)
-            // Por equipos basta con un botón.
-            if (player == active) it.put("names", JSONArray(if (byTeams) emptyList() else names))
+            if (player == active || player in watchers) it.put("card", card)
+            if (player == active) it.put("names", JSONArray(names)).put("guessers", JSONArray(guessers)).put("passes", passes)
         }
 }
 
@@ -121,30 +152,39 @@ fun RaceScreen(game: Game, play: RoomPlay) {
     val effects = play.party.effects
     val plays = view.getBoolean("plays")
     val hits = view.getInt("hits")
-    fun send(key: String, value: Any = true) = play.send(JSONObject().put(key, value))
+    val watched = view.getInt("watched")
+    val watcher = view.getString("watcher")
+    val watches = view.getBoolean("watches")
+    fun send(key: String, value: Any = true) = play.send(JSONObject().put(key, value).put("card", view.getInt("number")))
     LaunchedEffect(hits) { if (hits > 0) effects.hit() }
+    LaunchedEffect(watched) { if (watched > 0) effects.foul() }
     PlayScreen(
         game,
         playing = true,
         play.onLeave,
         step = view.optString("card"),
         actions = {
+            if (watches) BigButton(stringResource(if (game == Game.PALABRAS) R.string.mini_foul_words else R.string.mini_foul_mime), { send("foul") })
             if (!plays) return@PlayScreen
-            val names = view.getJSONArray("names").strings()
-            if (names.isEmpty()) {
+            val guessers = view.getJSONArray("guessers").ints()
+            if (guessers.isEmpty()) {
                 BigButton(stringResource(R.string.mini_team_hit), { send("hit", view.getInt("active")) })
             } else {
                 Hint(stringResource(R.string.mini_who_guessed))
-                Names(names, view.getInt("active")) { send("hit", it) }
+                val names = view.getJSONArray("names").strings()
+                Names(names, names.indices - guessers.toSet()) { send("hit", it) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton({ send("undo") }, Modifier.weight(1f), enabled = hits > 0) { Text(stringResource(R.string.mini_undo_hit, hits)) }
-                TextButton({ send("pass") }, Modifier.weight(1f)) { Text(stringResource(R.string.pass)) }
+                val passes = view.getInt("passes")
+                TextButton({ send("undo") }, Modifier.weight(1f), enabled = hits + watched > 0) { Text(stringResource(R.string.undo)) }
+                TextButton({ send("pass") }, Modifier.weight(1f), enabled = passes > 0) {
+                    Text(if (watcher.isEmpty()) stringResource(R.string.pass) else stringResource(R.string.mini_pass_left, passes))
+                }
             }
         },
     ) {
         Clock(view.getInt("left"), effects)
-        val watches = !plays && view.has("card")
+        RaceScore(hits, watched, watcher)
         if (watches) Hint(stringResource(if (game == Game.PALABRAS) R.string.mini_watch_words else R.string.mini_watch_mime, view.getString("name")))
         when {
             !plays && !watches -> {
@@ -161,15 +201,22 @@ fun RaceScreen(game: Game, play: RoomPlay) {
     }
 }
 
-/** La bomba va de móvil en móvil y pierde quien la tenga cuando explota. */
-class BombaRoom(private val names: List<String>, first: Int, private val syllable: Boolean, fuse: Int, private val draw: () -> String) : RoomGame {
+/** La bomba va de móvil en móvil y pierde quien la tenga cuando explota. Hay tantas explosiones como [fuses]. */
+class BombaRoom(
+    private val names: List<String>,
+    first: Int,
+    private val syllable: Boolean,
+    private val fuses: List<Int>,
+    private val sides: List<Int> = names.indices.toList(),
+    private val draw: () -> String,
+) : RoomGame {
     private var prompt = draw()
     private var holder = first
-    private var ticks = fuse * TICKS_PER_SECOND
-    private var closed = false
+    private var losers = emptyList<Int>()
+    private var ticks = ticksIn(fuses.first())
 
     override val tickMs = MINI_TICK_MS
-    override val coins get() = if (closed) names.indices.map { if (it == holder) -BOMB_COINS else BOMB_COINS } else null
+    override val coins get() = if (losers.size == fuses.size) bombCoins(losers, sides) else null
 
     override fun tick() {
         if (ticks > 0) ticks--
@@ -177,7 +224,14 @@ class BombaRoom(private val names: List<String>, first: Int, private val syllabl
 
     override fun act(player: Int, action: JSONObject) {
         when {
-            ticks == 0 -> closed = player == 0 && action.has("next")
+            ticks == 0 -> if (player == 0 && action.has("next")) {
+                // Empieza la siguiente quien acaba de perder.
+                losers = losers + holder
+                fuses.getOrNull(losers.size)?.let {
+                    ticks = ticksIn(it)
+                    prompt = draw()
+                }
+            }
             player != holder -> Unit
             action.has("change") -> prompt = draw()
             action.has("pass") -> holder = (holder + 1) % names.size
@@ -232,7 +286,7 @@ fun BombaScreen(play: RoomPlay) {
     }
 }
 
-/** Quien ha caído en la casilla predice lo que votará la mayoría en secreto. */
+/** Quien ha caído elige en secreto y los demás intentan adivinarlo. */
 class PrefieresRoom(private val names: List<String>, private val active: Int, card: String) : RoomGame {
     private val options = listOf(cardTitle(card), card.substringAfter(':').trim())
     private val choices = mutableMapOf<Int, Int>()
@@ -240,14 +294,10 @@ class PrefieresRoom(private val names: List<String>, private val active: Int, ca
     private var closed = false
 
     private fun votes(option: Int) = choices.filter { (player, choice) -> player != active && choice == option }.keys.sorted()
-
-    /** La otra persona, si solo juegan dos. */
-    private val rival = names.filterIndexed { player, _ -> player != active }.singleOrNull()
-    private val right: Boolean
-        get() = choices[active]?.let { votes(it).size > votes(1 - it).size } == true
+    private val hits get() = choices[active]?.let(::votes).orEmpty()
 
     override val coins
-        get() = if (closed) names.indices.map { if (it == active) (if (right) GUESSER_COINS else 0) else if (right) 0 else 1 } else null
+        get() = if (closed) names.indices.map { if (it == active) sharedCoins(hits.size, names.size - 1) else if (it in hits) KNOWN_COINS else 0 } else null
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
@@ -261,10 +311,10 @@ class PrefieresRoom(private val names: List<String>, private val active: Int, ca
     }
 
     override fun view(player: Int): JSONObject {
-        val view = JSONObject().put("phase", if (shown) "RESULT" else "WRITE").put("options", JSONArray(options))
-            .put("name", names[active]).put("rival", rival.orEmpty()).put("predicts", player == active)
+        val view = JSONObject().put("phase", if (shown) "RESULT" else "WRITE").put("options", JSONArray(options)).put("name", names[active])
+            .put("chooses", player == active)
         if (!shown) return view.put("done", player in choices).put("waiting", JSONArray((names.indices - choices.keys).map(names::get)))
-        return view.put("bet", choices[active] ?: -1).put("right", right)
+        return view.put("answer", choices[active] ?: -1).put("yours", choices[player] ?: -1).put("hits", hits.size).put("guessers", names.size - 1)
             .put("voters", JSONArray(options.indices.map { option -> JSONArray(votes(option).map(names::get)) }))
     }
 }
@@ -287,17 +337,18 @@ fun PrefieresScreen(play: RoomPlay) {
             return@PlayScreen
         }
         when {
-            shown -> Headline(stringResource(if (view.getBoolean("right")) R.string.mini_prefieres_right else R.string.mini_prefieres_wrong))
-            view.getBoolean("predicts") -> Hint(prefieresBet(name, view.getString("rival").ifEmpty { null }))
-            else -> Hint(stringResource(R.string.mini_prefieres_secret))
+            shown -> Headline(stringResource(R.string.mini_prefieres_hits, view.getInt("hits"), view.getInt("guessers")))
+            view.getBoolean("chooses") -> Hint(stringResource(R.string.mini_prefieres_choose, name))
+            else -> Headline(stringResource(R.string.mini_prefieres_guess, name))
         }
         view.getJSONArray("options").strings().forEachIndexed { option, text ->
             if (option == 1) Hint(stringResource(R.string.prefieres_or))
-            val mark = if (!shown || view.getInt("bet") != option) Mark.NONE else if (view.getBoolean("right")) Mark.RIGHT else Mark.WRONG
+            val mark = if (!shown) Mark.NONE else if (view.getInt("answer") == option) Mark.RIGHT else if (view.getInt("yours") == option) Mark.WRONG else Mark.NONE
             PrefieresOption(text, mark, enabled = !shown, onClick = { play.send(JSONObject().put("choice", option)) }) {
                 if (!shown) return@PrefieresOption
-                if (view.getInt("bet") == option) Text(stringResource(R.string.mini_prefieres_says, name))
-                Text(view.getJSONArray("voters").getJSONArray(option).strings().joinToString(", ").ifEmpty { "—" })
+                if (view.getInt("answer") == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
+                val voters = view.getJSONArray("voters").getJSONArray(option).strings()
+                if (voters.isNotEmpty()) Text(stringResource(R.string.mini_prefieres_voters, voters.joinToString(", ")))
             }
         }
     }
@@ -329,7 +380,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
         ticks--
         if (phase == Phase.WAIT && ticks == 0) {
             phase = Phase.GO
-            ticks = MAX_GO_SECONDS * TICKS_PER_SECOND
+            ticks = ticksIn(MAX_GO_SECONDS)
         } else if (ticks <= 0 && times.isNotEmpty()) {
             phase = Phase.END
         }
@@ -342,7 +393,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
                 if (player in duelists && action.has("done")) ready += player
                 if (ready.size == duelists.size || (isHost && action.has("force"))) {
                     phase = Phase.WAIT
-                    ticks = random.nextInt(2 * TICKS_PER_SECOND, 6 * TICKS_PER_SECOND)
+                    ticks = random.nextInt(ticksIn(2), ticksIn(6))
                 }
             }
             Phase.WAIT, Phase.GO -> if (player in duelists && player !in times && action.has("touch")) {

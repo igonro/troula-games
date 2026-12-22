@@ -102,20 +102,19 @@
     <string name="bonus_coins">Más monedas</string>
 
     <!-- Minijuegos: qué se hace y cuánto se gana. -->
-    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Adivina todo el mundo. Cada acierto os da 1 moneda a ti y a quien lo adivine. Si dices una prohibida, pasa a la siguiente.</string>
+    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Cada acierto da 1 moneda a ti y otra a quien lo adivine. Una persona al azar vigila en vez de adivinar y gana 1 moneda si dices una prohibida o pasas. Solo puedes pasar 3 veces.</string>
     <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad una sola vez. Si le pilláis y no adivina la palabra, 3 monedas para cada uno. Si no, 5 para él.</string>
     <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Cada acierto os da 1 moneda a ti y a quien lo adivine.</string>
-    <string name="mini_frente">Ponte el móvil en la frente y adivina lo que pone con las pistas de los demás. Tienes 45 segundos y ganas 1 moneda por acierto. Los demás ganan la mitad.</string>
-    <string name="mini_sintonia">Ves un punto secreto en una escala y das una pista para que los demás lo encuentren. Ganas hasta 4 monedas según lo cerca que se queden. Los demás ganan la mitad.</string>
-    <string name="mini_bomba">Responded por turnos y pasad el móvil. A quien le explote pierde 2 monedas y los demás ganan 2.</string>
+    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan una pista cada uno, de una sola palabra, y respondes después de cada pista. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 3 monedas.</string>
+    <string name="mini_bomba">Responded por turnos y pasad el móvil. Explota dos veces. Cada vez, a quien le explote pierde 2 monedas y los demás ganan 2.</string>
     <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si le pilláis y no lo adivina, 3 monedas para cada uno. Si no, 5 para él.</string>
-    <string name="mini_pista">Los demás escriben una pista de una palabra y las repetidas se borran. Si adivinas la palabra, ganas 3 monedas y los demás, 1.</string>
     <string name="mini_dibuja">Dibuja durante 60 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 monedas a ti y a quien lo adivine.</string>
-    <string name="mini_prefieres">Predice en secreto qué va a elegir la mayoría entre dos opciones, o la otra persona si sois dos. Si aciertas, ganas 3 monedas. Si no, los demás ganan 1.</string>
+    <string name="mini_prefieres">Elige en secreto la opción que prefieres. Los demás intentan adivinarla y ganan 2 monedas si aciertan. Tú ganas hasta 4, según cuánta gente te conozca.</string>
     <!-- Lo mismo, pero con un móvil por persona. -->
-    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. A quien le explote pierde 2 monedas y los demás ganan 2.</string>
-    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. Ganan entre 5 y 2 monedas según quién acierte antes, y cuantas más ganen, más te llevas.</string>
-    <string name="mini_room_prefieres">Predice qué va a elegir la mayoría entre dos opciones, o la otra persona si sois dos. Los demás votan en secreto. Si aciertas, ganas 3 monedas. Si no, los demás ganan 1.</string>
+    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Explota dos veces. Cada vez, a quien le explote pierde 2 monedas y los demás ganan 2.</string>
+    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. Ganan 3 monedas por acertar en primer lugar, 2 en segundo y 1 después. Tú ganas hasta 4, según cuánta gente acierte.</string>
+    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan una pista cada uno, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 monedas.</string>
+    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Los demás ponen su aguja a la vez y ganan de 1 a 3 monedas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
     <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
     <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 monedas, y las repetidas, 1.</string>
@@ -128,6 +127,11 @@
     <string name="mini_team_frente">Ponte el móvil en la frente y adivina lo que pone con las pistas de tu equipo. Tienes 45 segundos y cada acierto os da 1 moneda.</string>
     <string name="mini_team_sintonia">Ves un punto secreto en una escala y das una pista para que tu equipo lo encuentre. Ganáis hasta 4 monedas según lo cerca que se quede.</string>
     <string name="mini_team_dibuja">Dibuja para tu equipo durante 60 segundos sin hablar, sin letras y sin números. Cada acierto os da 2 monedas.</string>
+    <string name="mini_team_room_dibuja">Dibuja para tu equipo sin letras ni números. Solo adivina tu equipo y los rivales vigilan. Si alguien acierta, ganáis 4 monedas.</string>
+    <string name="mini_team_room_frente">Todo el mundo ve una palabra menos tú. Tu equipo te da pistas por turnos, de una sola palabra, y respondes después de cada una. Si aciertas, ganáis 4 monedas.</string>
+    <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Una persona de tu equipo pone la aguja con la ayuda del resto. Ganáis hasta 4 monedas según lo cerca que se quede.</string>
+    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. La primera persona que acierte cada una gana 3 monedas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
+    <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
     <string name="mini_team_hit">¡Ha acertado mi equipo!</string>
     <string name="mini_watch_words">Explica %1$s. Vigila que no diga ninguna de las prohibidas.</string>
     <string name="mini_watch_mime">Mímica de %1$s. Vigila que no hable ni haga sonidos.</string>
@@ -139,20 +143,34 @@
     <string name="mini_bomba_pass">Pasar la bomba</string>
     <string name="mini_bomba_syllables">Hay que decir una palabra que contenga esas letras seguidas.</string>
     <string name="mini_bomba_categories">Hay que decir algo que encaje en la categoría.</string>
-    <string name="mini_prefieres_secret">Elige la que prefieras. Tu voto es secreto hasta el final.</string>
+    <string name="mini_prefieres_guess">¿Qué va a elegir %1$s?</string>
     <string name="mini_who_guessed">¿Quién lo ha adivinado?</string>
-    <string name="mini_undo_hit">Quitar el último (%1$d)</string>
+    <string name="mini_watcher_score">%1$s vigila: %2$d</string>
+    <string name="mini_watcher">Vigila %1$s</string>
+    <string name="mini_watcher_help">%1$s, ponte al lado de %2$s para ver las palabras prohibidas. Si dice alguna, avisa en el momento. No adivines ni distraigas.</string>
+    <string name="mini_pass_left">Pasar (%1$d)</string>
+    <string name="mini_foul_words">¡Ha dicho una prohibida!</string>
+    <string name="mini_foul_mime">¡Ha hablado!</string>
     <string name="mini_mime">Sin hablar ni hacer sonidos.</string>
-    <string name="mini_sintonia_guess">Decidid entre todos los demás y arrastrad la aguja. La guía no puede hablar ni hacer gestos.</string>
-    <string name="mini_prefieres_bet">%1$s, toca lo que crees que va a elegir %2$s.</string>
-    <string name="mini_prefieres_vote">Los demás, contad tres y levantad la mano por una opción. En caso de empate, no acierta.</string>
-    <string name="mini_prefieres_majority">la mayoría</string>
+    <string name="mini_prefieres_choose">%1$s, toca la que prefieres de verdad.</string>
+    <string name="mini_prefieres_vote">Los demás, pensad qué ha elegido %1$s. Contad tres y levantad un dedo si es la primera opción o dos si es la segunda.</string>
     <string name="mini_prefieres_hide">Que no lo vea nadie más.</string>
-    <string name="mini_prefieres_answer">%1$s, di en voz alta con cuál te quedas.</string>
-    <string name="mini_prefieres_show">Ver qué ha dicho %1$s</string>
-    <string name="mini_prefieres_says">%1$s cree que ganará esta</string>
-    <string name="mini_prefieres_right">Ha acertado</string>
-    <string name="mini_prefieres_wrong">Ha fallado</string>
+    <string name="mini_prefieres_show">Ver qué ha elegido %1$s</string>
+    <string name="mini_prefieres_says">%1$s prefiere esta</string>
+    <string name="mini_prefieres_hits">Han acertado %1$d de %2$d</string>
+    <string name="mini_prefieres_voters">Votos: %1$s</string>
+    <string name="mini_prefieres_who">Tocad los nombres de quienes han acertado.</string>
+    <string name="frente_giver">Pista de %1$s</string>
+    <string name="frente_give">Da una pista a %1$s con una sola palabra</string>
+    <string name="frente_answer">Responde en voz alta una sola cosa después de cada pista.</string>
+    <string name="frente_miss">No ha acertado</string>
+    <string name="frente_hit">¡Acierto con la pista de %1$s!</string>
+    <string name="frente_who">¿Con la pista de quién ha acertado?</string>
+    <string name="frente_nobody">No ha acertado</string>
+    <string name="sintonia_tell">Di en voz alta algo que encaje justo en la zona de color.</string>
+    <string name="sintonia_told">Ya la he dicho</string>
+    <string name="sintonia_wait_clue">%1$s está pensando una pista.</string>
+    <string name="sintonia_place">Arrastra la aguja hasta donde encaje la pista de %1$s.</string>
 
     <!-- Duelo de reflejos. -->
     <string name="duel_versus">%1$s contra %2$s</string>

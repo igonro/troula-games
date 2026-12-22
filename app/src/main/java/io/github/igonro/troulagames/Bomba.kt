@@ -163,12 +163,13 @@ fun BombaMini(mini: MiniPlay) {
     val syllable by rememberSaveable { mutableStateOf(listOf(true, false).random()) }
 
     var prompt by rememberSaveable { mutableStateOf(drawBomba(decks, syllable)) }
-    val fuse by rememberSaveable { mutableIntStateOf((15..45).random()) }
+    var losers by rememberSaveable { mutableStateOf(emptyList<Int>()) }
+    val fuse = rememberSaveable(losers.size) { BoardFuse.random() }
     var boom by rememberSaveable { mutableStateOf(false) }
     MiniScreen(
         Game.BOMBA,
         mini,
-        step = boom,
+        step = boom to losers.size,
         actions = {
             if (!boom) {
                 SecondaryButton(stringResource(if (syllable) R.string.bomba_change_syllable else R.string.bomba_change), { prompt = drawBomba(decks, syllable) })
@@ -178,10 +179,20 @@ fun BombaMini(mini: MiniPlay) {
         if (boom) {
             Headline(stringResource(R.string.bomba_boom))
             Hint(stringResource(R.string.bomba_who))
-            mini.names.forEachIndexed { loser, name -> SecondaryButton(name, { mini.finish { if (it == loser) -BOMB_COINS else BOMB_COINS } }) }
+            mini.names.forEachIndexed { loser, name ->
+                SecondaryButton(name, {
+                    losers = losers + loser
+                    if (losers.size == BOMBS) {
+                        mini.finish(bombCoins(losers, mini.sides)::get)
+                    } else {
+                        prompt = drawBomba(decks, syllable)
+                        boom = false
+                    }
+                })
+            }
             return@MiniScreen
         }
-        val left = rememberTimer("bomb", fuse) {
+        val left = rememberTimer("bomb${losers.size}", fuse) {
             effects.boom()
             boom = true
         }

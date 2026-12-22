@@ -74,10 +74,9 @@ data class Pista(
     fun next() = if (isLastRound) copy(phase = Phase.END) else copy(phase = Phase.READY, round = round + 1)
 }
 
-/** Con [start] se juega una sola ronda, que termina en [onEnd]. */
 @Composable
-fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((Pista) -> Unit)? = null) {
-    var state by rememberSaveable { mutableStateOf(start) }
+fun PistaGame(party: Party, onExit: () -> Unit) {
+    var state by rememberSaveable { mutableStateOf<Pista?>(null) }
     var rounds by rememberSaveable { mutableIntStateOf(8) }
     var text by rememberSaveable { mutableStateOf("") }
     val names = playerNames(party.settings, PistaPlayers)
@@ -85,7 +84,7 @@ fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((P
     val current = state
     PlayScreen(
         Game.PISTA,
-        playing = onEnd != null || (current != null && current.phase != Pista.Phase.END),
+        playing = current != null && current.phase != Pista.Phase.END,
         onExit,
         // Cada persona empieza a escribir desde arriba.
         step = current?.let { it.phase to it.clues.size },
@@ -120,14 +119,10 @@ fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((P
                 } else {
                     BigButton(stringResource(R.string.i_am, current.names[current.guesser]), { state = current.copy(revealed = true) })
                 }
-                Pista.Phase.RESULT -> if (onEnd == null) {
-                    BigButton(
-                        stringResource(if (current.isLastRound) R.string.see_result else R.string.next_round),
-                        { state = current.next() },
-                    )
-                } else {
-                    BigButton(stringResource(R.string.next), { onEnd(current) })
-                }
+                Pista.Phase.RESULT -> BigButton(
+                    stringResource(if (current.isLastRound) R.string.see_result else R.string.next_round),
+                    { state = current.next() },
+                )
                 Pista.Phase.END -> EndActions({ state = null }, onExit)
             }
         },
@@ -138,7 +133,7 @@ fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((P
                 Panel { Stepper(stringResource(R.string.rounds), rounds, 1..15) { rounds = it } }
             }
             Pista.Phase.READY -> {
-                if (onEnd == null) Hint(stringResource(R.string.round_of, current.round + 1, current.rounds))
+                Hint(stringResource(R.string.round_of, current.round + 1, current.rounds))
                 Headline(stringResource(R.string.pista_guesser, current.names[current.guesser]))
                 Hint(stringResource(R.string.pista_ready))
             }

@@ -470,7 +470,7 @@
     <string name="categorias_stopped">%1$s ha dicho «¡Basta!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
     <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría.</string>
-    <string name="categorias_review_two">Si una respuesta no vale, tocadla los dos para anularla.</string>
+    <string name="categorias_review_two">Si una respuesta no vale, tocadla las dos partes para anularla.</string>
     <plurals name="categorias_objections">
         <item quantity="one">%1$d protesta</item>
         <item quantity="many">%1$d protestas</item>

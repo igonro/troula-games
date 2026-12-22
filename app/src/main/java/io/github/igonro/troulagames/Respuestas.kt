@@ -19,7 +19,13 @@ private const val MAX_ANSWER = 60
 private const val TRUTH_POINTS = 2
 
 /** Mezcla la respuesta verdadera con las inventadas. Puntúa quien la encuentra y quien engaña a otros. */
-class RespuestasRoom(private val names: List<String>, private val rounds: Int, private val draw: () -> String) : RoomGame {
+class RespuestasRoom(
+    private val names: List<String>,
+    private val rounds: Int,
+    /** Bando de cada persona. No se cobra por engañar a alguien del propio equipo. */
+    private val sides: List<Int> = names.indices.toList(),
+    private val draw: () -> String,
+) : RoomGame {
     private enum class Phase { WRITE, VOTE, RESULT, END }
 
     private class Option(val text: String, val authors: List<Int>)
@@ -82,7 +88,8 @@ class RespuestasRoom(private val names: List<String>, private val rounds: Int, p
         votes.forEach { (player, option) ->
             val authors = options[option].authors
             if (authors.isEmpty()) scores[player] += TRUTH_POINTS
-            authors.forEach { scores[it]++ }
+            // Si dos del mismo equipo han escrito lo mismo, solo cuenta una vez.
+            authors.filter { sides[it] != sides[player] }.distinctBy(sides::get).forEach { scores[it]++ }
         }
         phase = Phase.RESULT
     }

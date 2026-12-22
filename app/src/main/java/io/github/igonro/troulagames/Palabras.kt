@@ -22,7 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 
-private const val MAX_PASSES = 3
+const val MAX_PASSES = 3
 
 enum class PalabrasDeck(@param:StringRes val label: Int, @param:StringRes val help: Int, val section: String, val forbidden: Int) {
     CLASSIC(R.string.palabras_classic, R.string.palabras_classic_help, "Clásico", 5),

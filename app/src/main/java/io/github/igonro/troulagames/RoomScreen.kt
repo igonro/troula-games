@@ -169,7 +169,8 @@ fun RoomGameScreen(game: Game, play: RoomPlay) = when (game) {
     Game.PALABRAS, Game.RONDAS -> RaceScreen(game, play)
     Game.BOMBA -> BombaScreen(play)
     Game.PREFIERES -> PrefieresScreen(play)
-    Game.FRENTE, Game.SINTONIA -> error("$game no se juega con varios móviles")
+    Game.FRENTE -> FrenteRoomScreen(play)
+    Game.SINTONIA -> SintoniaRoomScreen(play)
 }
 
 fun canPlay(options: RoomOptions, state: RoomState?): Boolean {

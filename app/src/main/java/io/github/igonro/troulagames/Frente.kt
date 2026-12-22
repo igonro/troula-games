@@ -99,7 +99,10 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                 Prepare(current.turn, party.effects, tilt) { preparing = false }
             } else {
                 FrenteTurn(
-                    current,
+                    current.card,
+                    current.turn,
+                    current.seconds,
+                    if (current.scores.size > 1) teamName(current.team) else "",
                     party.effects,
                     sensors,
                     accelerometer.takeIf { tilt },
@@ -172,7 +175,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
     }
 }
 
-/** Un solo turno de En la frente para el Modo Esmorga. */
+/** Un solo turno de En la frente para el Modo Esmorga por equipos. */
 @Composable
 fun FrenteMini(mini: MiniPlay) {
     val effects = mini.party.effects
@@ -189,7 +192,7 @@ fun FrenteMini(mini: MiniPlay) {
             if (preparing) {
                 Prepare(0, effects, accelerometer != null) { preparing = false }
             } else {
-                FrenteTurn(state, effects, sensors, accelerometer, onOutcome = {
+                FrenteTurn(state.card, 0, state.seconds, "", effects, sensors, accelerometer, onOutcome = {
                     if (it == Outcome.HIT) effects.hit() else effects.pass()
                     state = state.resolve(it, draw())
                 }, onTimeUp = { state = state.timeUp() })
@@ -202,13 +205,77 @@ fun FrenteMini(mini: MiniPlay) {
         mini,
         step = state.phase,
         actions = { BigButton(stringResource(R.string.next), {
-            // Todos contra todos, los demás ganan la mitad por dar buenas pistas.
-            mini.finish { if (it == mini.active) state.turnPoints else if (mini.teams) 0 else state.turnPoints / 2 }
+            mini.finish { if (it == mini.active) state.turnPoints else 0 }
         }) },
     ) {
         Headline(pluralStringResource(R.plurals.points, state.turnPoints, state.turnPoints))
         Hint(stringResource(R.string.summary_hint))
         PlayedCards(state.played) { state = state.correct(it, listOf(Outcome.HIT, Outcome.PASS)) }
+    }
+}
+
+/** Lo que tarda como mucho cada persona en dar su pista y en recibir la respuesta. */
+const val CLUE_SECONDS = 20
+private const val MIN_CLUES = 4
+
+/** Pistas que se dan de una palabra: las mismas cada persona, y al menos cuatro en total. */
+fun cluesFor(givers: Int) = (MIN_CLUES + givers - 1) / givers * givers
+
+/**
+ * En la frente todos contra todos: una sola palabra y una pista por turnos. Cobran quien adivina y quien ha dado la
+ * última pista, así que quien da una mala a propósito solo consigue que cobre la siguiente persona.
+ */
+@Composable
+fun FrenteTurnsMini(mini: MiniPlay) {
+    val effects = mini.party.effects
+    val sensors = rememberSensors()
+    val accelerometer = remember { sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) }
+    val word = rememberSaveable { cardTitle(mini.party.decks.draw("temas", mini.party.decks.themed(SimpleThemes))) }
+    val givers = List(mini.names.size - 1) { (mini.active + 1 + it) % mini.names.size }
+    var preparing by rememberSaveable { mutableStateOf(true) }
+    var clue by rememberSaveable { mutableIntStateOf(0) }
+    var done by rememberSaveable { mutableStateOf(false) }
+    /** Quien ha dado la pista buena, o -1. */
+    var winner by rememberSaveable { mutableIntStateOf(-1) }
+
+    fun missed() {
+        if (++clue == cluesFor(givers.size)) done = true
+    }
+    if (!done) {
+        val giver = givers[clue % givers.size]
+        LeaveGuard(playing = true, mini.onExit) {
+            Landscape()
+            if (preparing) {
+                Prepare(0, effects, accelerometer != null) { preparing = false }
+            } else {
+                FrenteTurn(word, clue, CLUE_SECONDS, stringResource(R.string.frente_giver, mini.names[giver]), effects, sensors, accelerometer, onOutcome = {
+                    if (it == Outcome.HIT) {
+                        effects.hit()
+                        winner = giver
+                        done = true
+                    } else {
+                        effects.pass()
+                        missed()
+                    }
+                }, onTimeUp = ::missed)
+            }
+        }
+        return
+    }
+    MiniScreen(
+        Game.FRENTE,
+        mini,
+        step = done,
+        actions = { BigButton(stringResource(R.string.next), { mini.finish { if (winner >= 0 && (it == winner || it == mini.active)) CLUE_COINS else 0 } }) },
+    ) {
+        WordCard(word, Game.FRENTE.color)
+        // Se puede corregir, por si el móvil se ha inclinado sin querer.
+        Hint(stringResource(R.string.frente_who))
+        (givers.sorted() + -1).forEach { player ->
+            OptionCard(if (player == winner) Mark.CHOSEN else Mark.NONE, enabled = true, { winner = player }) {
+                Text(if (player < 0) stringResource(R.string.frente_nobody) else mini.names[player], style = MaterialTheme.typography.titleLarge)
+            }
+        }
     }
 }
 
@@ -242,7 +309,11 @@ private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onReady: () -> U
 
 @Composable
 private fun FrenteTurn(
-    game: TeamTurns,
+    card: String,
+    timerKey: Any,
+    seconds: Int,
+    /** Lo que sale encima de la palabra: el equipo que juega o quién da la pista. */
+    title: String,
     effects: Effects,
     sensors: SensorManager,
     accelerometer: Sensor?,
@@ -281,11 +352,11 @@ private fun FrenteTurn(
     }
     Surface(Modifier.fillMaxSize(), color = color, contentColor = Ink) {
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
-            if (game.scores.size > 1) Text(teamName(game.team), style = MaterialTheme.typography.titleMedium)
-            Countdown(game.turn, game.seconds, effects, onEnd = onTimeUp)
+            if (title.isNotEmpty()) Text(title, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+            Countdown(timerKey, seconds, effects, onEnd = onTimeUp)
             Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
                 val text = when (marked) {
-                    null -> game.card
+                    null -> card
                     Outcome.HIT -> stringResource(R.string.hit)
                     else -> stringResource(R.string.pass)
                 }
