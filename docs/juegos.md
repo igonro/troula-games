@@ -6,12 +6,14 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 
 ## La esmorga
 
-**2–10 · Individual o por equipos · 1 móvil.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
+**2–10 · Individual o por equipos · 1 o varios móviles.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
 
 - **Tablero.** Tiene 24 casillas en círculo. La mitad son minijuegos y el resto dan o quitan monedas, esconden sorpresas, regalan objetos o abren un duelo de reflejos.
 - **Turno.** Se tira un dado del 1 al 10. Antes se puede usar el objeto guardado: dado doble, dado trucado o guante de ladrón.
 - **Estrellas.** Siempre hay dos en el tablero y cuestan 10 monedas. Se compran al pasar por ellas y después cambian de sitio. Gana quien tenga más y las monedas desempatan.
-- **Minijuegos.** Son versiones de un minuto o poco más de diez juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro.
+- **Minijuegos.** Son versiones de un minuto o poco más de los demás juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro.
+  - Con un móvil: Palabras prohibidas, El impostor, Tres rondas (solo mímica), En la frente, Sintonía, La bomba, El falso artista, Pista única, Dibuja y adivina y ¿Qué prefieres?
+  - Con un móvil por persona: los mismos menos En la frente y Sintonía, y además Respuestas falsas, Mentalidad de rebaño y Categorías.
 - **Final.** La última ronda da el doble de monedas. Después se reparten hasta tres estrellas de premio, que se pueden desactivar.
 
 El dado del 1 al 10 y las dos estrellas salen de simular miles de partidas. Con un dado de 6 y una sola estrella, en una partida de 6 rondas más de la mitad de la gente se quedaba sin ninguna.

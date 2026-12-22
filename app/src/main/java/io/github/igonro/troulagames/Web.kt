@@ -3,12 +3,15 @@ package io.github.igonro.troulagames
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
+import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import org.json.JSONArray
 import org.json.JSONObject
+import org.xmlpull.v1.XmlPullParser
 
+private const val ANDROID = "http://schemas.android.com/apk/res/android"
 private const val DATA_MARK = "/*DATA*/null"
 
 /** Textos que usa la página, con el mismo nombre que en la aplicación. */
@@ -42,6 +45,10 @@ val WebStrings = mapOf(
     "artista_secret" to R.string.artista_secret,
     "artista_secret_fake" to R.string.artista_secret_fake,
     "artista_you" to R.string.artista_you,
+    "back" to R.string.back,
+    "bomba_boom" to R.string.bomba_boom,
+    "bomba_change" to R.string.bomba_change,
+    "bomba_change_syllable" to R.string.bomba_change_syllable,
     "caos_button" to R.string.caos_button,
     "caos_end" to R.string.caos_end,
     "caos_hull" to R.string.caos_hull,
@@ -82,6 +89,23 @@ val WebStrings = mapOf(
     "dibuja_guessed" to R.string.dibuja_guessed,
     "done" to R.string.done,
     "drawing" to R.string.drawing,
+    "duel_early" to R.string.duel_early,
+    "duel_now" to R.string.duel_now,
+    "duel_room_help" to R.string.duel_room_help,
+    "duel_time" to R.string.duel_time,
+    "duel_versus" to R.string.duel_versus,
+    "duel_wait" to R.string.duel_wait,
+    "duel_watch" to R.string.duel_watch,
+    "esmorga_bonus_star" to R.string.esmorga_bonus_star,
+    "esmorga_final" to R.string.esmorga_final,
+    "esmorga_last_round" to R.string.esmorga_last_round,
+    "esmorga_other_game" to R.string.esmorga_other_game,
+    "esmorga_reward" to R.string.esmorga_reward,
+    "esmorga_roll" to R.string.esmorga_roll,
+    "esmorga_star_price" to R.string.esmorga_star_price,
+    "esmorga_tie" to R.string.esmorga_tie,
+    "esmorga_turn" to R.string.esmorga_turn,
+    "esmorga_waiting" to R.string.esmorga_waiting,
     "game_how_to_play" to R.string.game_how_to_play,
     "hide" to R.string.hide,
     "hit" to R.string.hit,
@@ -113,12 +137,34 @@ val WebStrings = mapOf(
     "impostor_was_undercover" to R.string.impostor_was_undercover,
     "impostor_you" to R.string.impostor_you,
     "impostor_you_spy" to R.string.impostor_you_spy,
+    "item_choose_number" to R.string.item_choose_number,
+    "item_choose_victim" to R.string.item_choose_victim,
+    "item_later" to R.string.item_later,
+    "item_use" to R.string.item_use,
     "join_enter" to R.string.join_enter,
     "keep_talking" to R.string.keep_talking,
     "lobby_guest" to R.string.lobby_guest,
     "lobby_host" to R.string.lobby_host,
     "lobby_players" to R.string.lobby_players,
+    "mini_bomba_categories" to R.string.mini_bomba_categories,
+    "mini_bomba_had" to R.string.mini_bomba_had,
+    "mini_bomba_has" to R.string.mini_bomba_has,
+    "mini_bomba_pass" to R.string.mini_bomba_pass,
+    "mini_bomba_syllables" to R.string.mini_bomba_syllables,
+    "mini_bomba_yours" to R.string.mini_bomba_yours,
+    "mini_explains" to R.string.mini_explains,
+    "mini_mime" to R.string.mini_mime,
+    "mini_mimes" to R.string.mini_mimes,
+    "mini_prefieres_bet" to R.string.mini_prefieres_bet,
+    "mini_prefieres_right" to R.string.mini_prefieres_right,
+    "mini_prefieres_says" to R.string.mini_prefieres_says,
+    "mini_prefieres_secret" to R.string.mini_prefieres_secret,
+    "mini_prefieres_wrong" to R.string.mini_prefieres_wrong,
+    "mini_undo_hit" to R.string.mini_undo_hit,
+    "mini_who_guessed" to R.string.mini_who_guessed,
     "miss" to R.string.miss,
+    "next" to R.string.next,
+    "pass" to R.string.pass,
     "pista_clue" to R.string.pista_clue,
     "pista_guess" to R.string.pista_guess,
     "pista_guesser" to R.string.pista_guesser,
@@ -129,9 +175,12 @@ val WebStrings = mapOf(
     "pista_same_word" to R.string.pista_same_word,
     "pista_show" to R.string.pista_show,
     "pista_you_guess" to R.string.pista_you_guess,
+    "play" to R.string.play,
+    "prefieres_or" to R.string.prefieres_or,
     "rebano_answer" to R.string.rebano_answer,
     "rebano_black_sheep" to R.string.rebano_black_sheep,
     "rebano_help" to R.string.rebano_help,
+    "rebano_help_once" to R.string.rebano_help_once,
     "respuestas_lie" to R.string.respuestas_lie,
     "respuestas_too_good" to R.string.respuestas_too_good,
     "respuestas_truth" to R.string.respuestas_truth,
@@ -179,6 +228,7 @@ val WebPlurals = mapOf(
     "caos_total" to R.plurals.caos_total,
     "categorias_objections" to R.plurals.categorias_objections,
     "codigo_guesses" to R.plurals.codigo_guesses,
+    "esmorga_star_bought" to R.plurals.esmorga_star_bought,
     "hits" to R.plurals.hits,
     "impostor_impostors_win" to R.plurals.impostor_impostors_win,
     "impostor_were" to R.plurals.impostor_were,
@@ -212,7 +262,10 @@ private fun webData(resources: Resources): JSONObject {
     WebPlurals.forEach { (name, id) -> texts.put(name, JSONArray(listOf(1, 2).map { resources.getQuantityString(id, it) })) }
     WebRoleTexts.forEach { (name, id) -> texts.put(name, JSONObject(AldeaRole.entries.map { it.name }.zip(resources.getStringArray(id)).toMap())) }
     val games = JSONObject()
-    Game.entries.filter { it.playsInRoom }.forEach {
+    val icons = JSONObject().put("STAR", vectorIcon(resources, R.drawable.ic_star)).put("COIN", vectorIcon(resources, R.drawable.ic_coin))
+        .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
+    Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
+        icons.put(it.name, vectorIcon(resources, it.icon))
         games.put(
             it.name,
             JSONObject().put("title", resources.getString(it.title)).put("color", it.color.toCss())
@@ -230,13 +283,44 @@ private fun webData(resources: Resources): JSONObject {
         .put("t", texts)
         .put("games", games)
         .put("pens", JSONArray(pens))
+        .put("icons", icons)
+        .put("party", partyData(resources))
         .put("codes", codes)
         .put("ideas", JSONArray(resources.openRawResource(R.raw.frases).bufferedReader().useLines { parseDeck(it) }.values.flatten().map(::cardTitle)))
         .put(
             "limits",
-            JSONObject().put("dibujaSeconds", DIBUJA_SECONDS).put("categoriasSeconds", CATEGORIAS_SECONDS).put("rebanoGoal", REBANO_GOAL)
-                .put("clueNumbers", ClueNumbers.last),
+            JSONObject().put("dibujaSeconds", DIBUJA_SECONDS)
+                .put("clueNumbers", ClueNumbers.last)
+                .put("starPrice", STAR_PRICE).put("tileCoins", TILE_COINS).put("duelCoins", DUEL_COINS),
         )
+}
+
+/** Textos y colores de La esmorga. */
+private fun partyData(resources: Resources): JSONObject {
+    fun texts(title: Int, help: Int) = JSONObject().put("title", resources.getString(title)).put("help", resources.getString(help))
+    val bonusIcons = mapOf(Bonus.WINS to Game.ESMORGA.name, Bonus.UNLUCKY to Game.BOMBA.name, Bonus.COINS to "COIN")
+    return JSONObject()
+        .put("tiles", JSONObject(Tile.entries.associate { it.name to texts(it.title, it.help) }))
+        .put("items", JSONObject(Item.entries.associate { it.name to texts(it.title, it.help) }))
+        .put("surprises", JSONObject(Surprise.entries.associate { it.name to resources.getString(it.text) }))
+        .put("bonuses", JSONObject(Bonus.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("icon", bonusIcons[it]) }))
+        .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to resources.getString(mini.help) }))
+        .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
+        .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).toCss() }))
+        .put("options", JSONArray(OptionColors.map { it.toCss() }))
+}
+
+/** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */
+@SuppressLint("ResourceType") // Se lee el propio archivo del vector.
+private fun vectorIcon(resources: Resources, @DrawableRes id: Int): JSONObject = resources.getXml(id).use { xml ->
+    var size = 0f
+    val path = StringBuilder()
+    while (xml.next() != XmlPullParser.END_DOCUMENT) {
+        if (xml.eventType != XmlPullParser.START_TAG) continue
+        xml.getAttributeValue(ANDROID, "viewportWidth")?.let { size = it.toFloat() }
+        xml.getAttributeValue(ANDROID, "pathData")?.let(path::append)
+    }
+    JSONObject().put("size", size.toInt()).put("path", path)
 }
 
 private fun Color.toCss() = "#%06X".format(toArgb() and 0xFFFFFF)

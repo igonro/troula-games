@@ -95,7 +95,9 @@ data class Esmorga(
     val dice: List<Int> = emptyList(),
     /** Estrellas compradas al pasar en este turno. */
     val bought: Int = 0,
-    /** Juego de la casilla en la que se ha caído. */
+    /** Casilla en la que se ha caído. Una sorpresa puede mover la ficha después, así que no vale mirar dónde está. */
+    val tile: Tile? = null,
+    /** Juego de esa casilla. */
     val game: Game? = null,
     val surprise: Surprise? = null,
     val rival: Int = -1,
@@ -119,6 +121,9 @@ data class Esmorga(
     val rivalPlayer get() = memberOf(rival)
     private val factor get() = if (isLastRound) 2 else 1
     val tileCoins get() = TILE_COINS * factor
+
+    /** Si hay más de un juego en el tablero y se puede pedir otro. */
+    val canChange get() = board.mapNotNull { it.game }.distinct().size > 1
 
     /** Bando o bandos que van ganando: primero cuentan las estrellas y después las monedas. */
     val leaders: List<Int>
@@ -148,7 +153,7 @@ data class Esmorga(
     fun act(action: JSONObject, games: List<Game>, random: Random = Random): Esmorga = when (phase) {
         Phase.TURN -> prepare(action, random)
         Phase.MOVE -> if (action.has("arrived")) move(random).land(random) else this
-        Phase.LAND -> when (board[side.square].tile) {
+        Phase.LAND -> when (tile) {
             Tile.GAME -> when {
                 action.has("play") -> copy(phase = Phase.MINI, played = played + 1)
                 action.has("other") && games.size > 1 -> copy(game = games[(games.indexOf(game) + 1) % games.size])
@@ -197,7 +202,7 @@ data class Esmorga(
 
     private fun land(random: Random): Esmorga {
         val square = board[side.square]
-        val landed = copy(phase = Phase.LAND, game = square.game, surprise = null, rival = -1, gains = emptyList())
+        val landed = copy(phase = Phase.LAND, tile = square.tile, game = square.game, surprise = null, rival = -1, gains = emptyList())
         return when (square.tile) {
             Tile.COINS -> landed.change(current) { earn(tileCoins) }
             Tile.LOSE -> landed.change(current) { earn(-tileCoins).copy(badLuck = badLuck + 1) }
@@ -292,7 +297,7 @@ fun startEsmorga(names: List<String>, options: EsmorgaOptions, games: List<Game>
 
 fun Esmorga.toJson(): JSONObject = JSONObject()
     .put("names", JSONArray(names)).put("rounds", rounds).put("bonus", bonus).put("stars", JSONArray(stars)).put("turn", turn).put("phase", phase.name)
-    .put("dice", JSONArray(dice)).put("bought", bought).put("game", game?.name.orEmpty()).put("surprise", surprise?.name.orEmpty())
+    .put("dice", JSONArray(dice)).put("bought", bought).put("tile", tile?.name.orEmpty()).put("game", game?.name.orEmpty()).put("surprise", surprise?.name.orEmpty())
     .put("rival", rival).put("gains", JSONArray(gains)).put("played", played).put("bonuses", JSONArray(bonuses.map { it.name }))
     .put("board", JSONArray(board.map { it.game?.name ?: it.tile.name }))
     .put(
@@ -326,6 +331,7 @@ fun esmorgaFromJson(json: JSONObject) = Esmorga(
     Esmorga.Phase.valueOf(json.getString("phase")),
     json.getJSONArray("dice").ints(),
     json.getInt("bought"),
+    named<Tile>(json.getString("tile")),
     named<Game>(json.getString("game")),
     named<Surprise>(json.getString("surprise")),
     json.getInt("rival"),

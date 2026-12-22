@@ -1,0 +1,97 @@
+package io.github.igonro.troulagames
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import io.github.igonro.troulagames.Esmorga.Phase
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** La esmorga con un móvil por persona. Los minijuegos son las partidas de varios móviles de cada juego. */
+class EsmorgaRoom(private var game: Esmorga, private val games: List<Game>, private val createMini: (Esmorga) -> RoomGame) : RoomGame {
+    private var mini: RoomGame? = null
+
+    override val tickMs = MINI_TICK_MS
+
+    override fun tick() {
+        // Los que no llevan el tiempo en el anfitrión no hacen nada.
+        mini?.tick()
+        finishMini()
+    }
+
+    override fun act(player: Int, action: JSONObject) {
+        val current = mini
+        if (current != null) {
+            current.act(player, action)
+            finishMini()
+            return
+        }
+        val isHost = player == 0
+        // El anfitrión puede jugar por quien haya perdido la conexión. Las monedas las reparte solo él.
+        if (!isHost && (player != game.active || game.phase == Phase.REWARD || game.phase == Phase.BONUS)) return
+        game = game.act(action, games)
+        mini = when (game.phase) {
+            Phase.MINI -> createMini(game)
+            Phase.DUEL -> DuelRoom(game.names, listOf(game.active, game.rivalPlayer))
+            else -> null
+        }
+    }
+
+    private fun finishMini() {
+        val coins = mini?.coins ?: return
+        game = if (game.phase == Phase.DUEL) game.finishDuel(rivalWins = coins[game.rivalPlayer] > 0) else game.finishGame(coins)
+        mini = null
+    }
+
+    override fun view(player: Int): JSONObject {
+        val winners = when (game.phase) {
+            Phase.BONUS -> game.winnersOf(game.bonuses.first())
+            Phase.END -> game.leaders
+            else -> emptyList()
+        }
+        val view = JSONObject().put("acts", player == game.active).put("name", game.names[game.active]).put("state", game.toJson())
+            .put("tileCoins", game.tileCoins).put("canChange", game.canChange).put("winners", JSONArray(winners))
+        mini?.let { view.put("mini", it.view(player)) }
+        return view
+    }
+}
+
+@Composable
+fun EsmorgaRoomScreen(play: RoomPlay) {
+    val game = remember(play.view) { esmorgaFromJson(play.view.getJSONObject("state")) }
+    val mini = play.view.optJSONObject("mini")
+    if (mini != null) {
+        // Cada minijuego empieza de cero aunque sea el mismo que el anterior.
+        key(game.played) {
+            val inner = play.copy(view = mini, onBoard = true)
+            if (game.phase == Phase.DUEL) DuelScreen(inner) else RoomGameScreen(game.game!!, inner)
+        }
+        return
+    }
+    val name = game.names[game.active]
+    // Se renueva en cada turno para no jugar por otra persona sin querer.
+    var standsIn by rememberSaveable(game.turn) { mutableStateOf(false) }
+    val hostOnly = game.phase == Phase.REWARD || game.phase == Phase.BONUS
+    val canAct = if (hostOnly) play.isHost else play.view.getBoolean("acts") || standsIn
+    EsmorgaScreen(
+        play.party,
+        game,
+        RoomMinis,
+        play.send,
+        play.onLeave,
+        endActions = { RoomEndActions(play) },
+        waiting = if (canAct) {
+            null
+        } else {
+            {
+                Hint(stringResource(if (hostOnly) R.string.host_continues else R.string.esmorga_waiting, if (hostOnly) play.hostName else name))
+                if (play.isHost && !hostOnly) SecondaryButton(stringResource(R.string.esmorga_stand_in, name), { standsIn = true })
+            }
+        },
+    )
+}

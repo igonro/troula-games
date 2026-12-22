@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-private val OptionColors = listOf(Color(0xFFFFCB3D), Color(0xFF63BDFF))
+val OptionColors = listOf(Color(0xFFFFCB3D), Color(0xFF63BDFF))
 
 @Composable
 fun PrefieresGame(party: Party, onExit: () -> Unit) {

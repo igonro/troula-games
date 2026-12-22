@@ -87,6 +87,26 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .levels { display: flex; gap: 6px; }
 .levels button { min-height: 48px; padding: 0; }
 .time { font: 44px Lilita, sans-serif; text-align: center; min-width: 88px; }
+.track { position: relative; display: grid; grid-template: repeat(7, 1fr) / repeat(7, 1fr); aspect-ratio: 1; }
+.tile { margin: 2px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; color: var(--ink); min-width: 0; font: bold min(20px, 5vw) system-ui, sans-serif; }
+.tile.star { box-shadow: 0 0 0 3px #FFCB3D; }
+.tile .mark { position: absolute; top: -3px; right: -3px; background: #FFCB3D; border-radius: 50%; display: flex; }
+.center-area { grid-area: 2 / 2 / 7 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 6px; overflow: hidden; }
+.center-area .big { font-size: 27px; }
+.piece { position: absolute; transition: left .25s, top .25s; }
+.token { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); font: bold 13px system-ui, sans-serif; flex: none; }
+.dice { display: flex; gap: 12px; }
+.die { width: 80px; height: 80px; border-radius: 16px; background: #fff; border: 3px solid var(--ink); color: var(--ink); font: 44px/74px Lilita, sans-serif; }
+.score { display: flex; align-items: center; gap: 10px; }
+.score > .who { flex: 1; min-width: 0; }
+.score small { display: block; color: var(--soft); }
+.score .count { display: flex; align-items: center; gap: 4px; font: 20px Lilita, sans-serif; }
+.keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.keys button { min-height: 48px; padding: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+button.duel { flex: 1; min-height: 60vh; border: 0; background: #E8857F; color: var(--ink); font: 38px Lilita, sans-serif; touch-action: none; }
+button.duel.go { background: #3FD3A5; }
+.word { font: 21px/1.3 Lilita, sans-serif; text-align: center; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
 .dialog footer { margin-top: 0; }
 ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
@@ -98,7 +118,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 <script>
 'use strict'
 // Textos y juegos de la aplicación, que rellena el móvil anfitrión.
-const { t, games, codes, pens, ideas, limits, version } = /*DATA*/null
+const { t, games, codes, pens, ideas, limits, version, icons, party } = /*DATA*/null
 
 // ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
 
@@ -124,7 +144,7 @@ function patch(parent, children) {
       return
     }
     if (!el || el.tag !== child.tag || el.key !== child.props.key) {
-      const created = document.createElement(child.tag)
+      const created = child.tag === 'svg' || child.tag === 'path' ? document.createElementNS('http://www.w3.org/2000/svg', child.tag) : document.createElement(child.tag)
       created.tag = child.tag
       created.key = child.props.key
       created.props = {}
@@ -159,6 +179,7 @@ const field = (label, value, maxlength, oninput, props) => h('label', null, labe
   type: 'text', value, maxlength, autocomplete: 'off', enterkeyhint: 'done',
   oninput: e => { oninput(e.target.value); render() }, ...props,
 }))
+const icon = (name, size) => h('svg', { viewBox: `0 0 ${icons[name].size} ${icons[name].size}`, width: size, height: size, fill: 'currentColor', 'aria-hidden': 'true' }, h('path', { d: icons[name].path }))
 const bar = (value, max) => h('div', { class: 'bar' }, h('div', { style: `width:${100 * value / max}%` }))
 
 // ——— Conexión con el anfitrión ———
@@ -250,24 +271,27 @@ document.addEventListener('visibilitychange', () => {
 // ——— Lo que se escribe o dibuja en la partida, que se conserva aunque se recargue la página. ———
 
 let boxes = {}
+/** Va delante de cada clave para que un minijuego de La esmorga no vea lo que se escribió en otro. */
+let scope = ''
 const loadBoxes = match => {
   const saved = JSON.parse(stored(sessionStorage, 'boxes') || 'null')
   return saved && saved.match === match ? saved.boxes : {}
 }
-const read = (key, initial) => key in boxes ? boxes[key] : initial
+const read = (key, initial) => scope + key in boxes ? boxes[scope + key] : initial
 const write = (key, value) => {
-  boxes[key] = value
+  boxes[scope + key] = value
   store(sessionStorage, 'boxes', JSON.stringify({ match: room.match, boxes }))
   render()
 }
 
 /** Segundos que quedan de una cuenta atrás. El anfitrión lleva la de verdad. */
-function countdown(key, seconds) {
+const seconds = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, left)
+function countdown(key, total) {
   const start = read('time' + key, 0) || Date.now()
-  boxes['time' + key] = start
-  const left = Math.max(0, seconds - Math.floor((Date.now() - start) / 1000))
+  boxes[scope + 'time' + key] = start
+  const left = Math.max(0, total - Math.floor((Date.now() - start) / 1000))
   ticking = true
-  return h('div', { class: left <= 5 ? 'time error' : 'time' }, left)
+  return seconds(left)
 }
 let ticking = false
 setInterval(() => { if (ticking) render() }, 250)
@@ -362,7 +386,7 @@ function clueError(clue, word) {
 const hostName = () => room.players[0].name
 const hostContinues = () => hint(f(t.host_continues, hostName()))
 const waiting = names => [big(t.room_waiting), hint(names.join(', '))]
-const roundOf = view => hint(f(t.round_of, view.round, view.rounds))
+const roundOf = view => view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
 const scores = view => panel([...view.scores].sort((a, b) => b.points - a.points)
   .map(it => h('div', { class: 'row' }, h('span', null, it.name), h('strong', null, it.points))))
 function result(view) {
@@ -396,8 +420,246 @@ const legend = () => h('div', { class: 'board' }, Object.values(codes).map(it =>
   h('button', { disabled: true, style: `font-size:13px;background:${it.color};color:${it.text}` }, it.label)))
 const team = (code, ...children) => h('div', { class: 'team', style: `background:${code.color};color:${code.text}` }, children)
 
+// ——— La esmorga: el tablero y los minijuegos que solo existen dentro de ella ———
+
+const SPECIAL = '#3B2A85'
+const FACE_MS = 640
+const WALK_MS = 260
+const teamNames = game => game.sides.some(it => it.members.length > 1)
+const sideName = (game, side) => teamNames(game) ? party.teams[side] : game.names[game.sides[side].members[0]]
+const cellOf = square => {
+  const along = square % 6
+  return [[along, 0], [6, along], [6 - along, 6], [0, 6 - along]][Math.floor(square / 6)]
+}
+
+function token(game, side, size) {
+  const name = game.names[game.sides[side].members[0]]
+  const initial = /\d$/.test(name) ? name.slice(-1) : name[0].toUpperCase()
+  return h('div', { class: 'token', style: `width:${size}px;height:${size}px;background:${party.sides[side]}` }, !teamNames(game) && initial)
+}
+
+function tile(square, index, game) {
+  const [column, row] = cellOf(index)
+  const paint = games[square] ? games[square].color : SPECIAL
+  const content = games[square] ? icon(square, '58%') : {
+    COINS: h('span', { style: 'color:#FFCB3D' }, '+' + limits.tileCoins), LOSE: h('span', { style: 'color:#E8857F' }, '−' + limits.tileCoins),
+    SURPRISE: h('span', { style: 'color:#fff' }, '?'), DUEL: h('span', { style: 'color:#FFCB3D;display:flex' }, icon('DUEL', 24)),
+    GIFT: h('span', { style: 'color:#FF94CB;display:flex' }, icon('GIFT', 24)),
+  }[square]
+  const star = game.stars.includes(index)
+  return h('div', { class: star ? 'tile star' : 'tile', style: `grid-area:${row + 1}/${column + 1};background:${paint}` },
+    content, star && h('span', { class: 'mark' }, icon('STAR', 20)))
+}
+
+function track(game, walked, center) {
+  const current = game.turn % game.sides.length
+  const pieces = game.sides.map((side, i) => {
+    const [column, row] = cellOf((side.square + (i === current ? walked : 0)) % game.board.length)
+    // Las fichas que coinciden se reparten por la casilla.
+    const place = game.sides.slice(0, i).filter(it => it.square === side.square).length
+    const left = (column + 0.04 + 0.23 * (place % 3)) / 7
+    const bottom = (row + 0.96 - 0.24 * Math.floor(place / 3)) / 7
+    return h('div', { class: 'piece', style: `left:${100 * left}%;top:calc(${100 * bottom}% - ${i === current ? 28 : 22}px);z-index:${i === current ? 1 : 0}` }, token(game, i, i === current ? 28 : 22))
+  })
+  return h('div', { class: 'track' }, game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
+}
+
+const standings = (game, order, gains) => panel((order || game.sides.map((_, i) => i)).map(i => {
+  const side = game.sides[i]
+  const details = [teamNames(game) && side.members.map(it => game.names[it]).join(', '), side.item && party.items[side.item].title].filter(Boolean)
+  return h('div', { class: 'score' }, token(game, i, 28), h('div', { class: 'who' }, h('strong', null, sideName(game, i)), h('small', null, details.join(' · '))),
+    gains && h('span', { class: gains[i] < 0 ? 'count error' : 'count accent' }, gains[i] < 0 ? '−' + -gains[i] : '+' + gains[i]),
+    h('span', { class: 'count' }, icon('STAR', 20), side.stars), h('span', { class: 'count' }, icon('COIN', 18), side.coins))
+}))
+
+const rivals = (game, onSelect) => h('div', { class: 'two' }, game.sides.map((_, i) => i).filter(i => i !== game.turn % game.sides.length)
+  .map(i => button(sideName(game, i), () => onSelect(i))))
+
+/** Primero giran los dados y después avanza la ficha casilla a casilla. */
+let rollStart = 0
+let arrived = false
+function rolling(game, acts) {
+  if (!rollStart) { rollStart = Date.now(); arrived = false }
+  ticking = true
+  const elapsed = Date.now() - rollStart
+  const total = game.dice.reduce((a, b) => a + b)
+  const steps = Math.floor((elapsed - FACE_MS) / WALK_MS) - 1
+  if (acts && !arrived && steps > total) { arrived = true; send({ arrived }) }
+  return {
+    faces: elapsed < FACE_MS ? game.dice.map(() => 1 + Math.floor(Math.random() * 10)) : game.dice,
+    walked: Math.min(total, Math.max(0, steps)),
+  }
+}
+
+function turnActions(game) {
+  const item = game.sides[game.turn % game.sides.length].item
+  const key = 'using' + game.turn + item
+  if (!item || !read(key)) {
+    return [
+      item && button(f(t.item_use, party.items[item].title), () => item === 'DOUBLE' ? send({ double: true }) : write(key, true)),
+      mainButton(t.esmorga_roll, () => send({ roll: true })),
+    ]
+  }
+  return [
+    hint(item === 'ROB' ? t.item_choose_victim : t.item_choose_number),
+    item === 'ROB' ? rivals(game, rob => send({ rob }))
+      : h('div', { class: 'keys' }, Array.from({ length: 10 }, (_, i) => button(i + 1, () => send({ choose: i + 1 })))),
+    button(t.back, () => write(key, false), { class: 'text' }),
+  ]
+}
+
+function landing(game, view) {
+  const side = game.sides[game.turn % game.sides.length]
+  const { tile } = game
+  const isGame = tile === 'GAME'
+  const texts = isGame ? null : party.tiles[tile]
+  const help = isGame ? party.minis[game.game] : {
+    COINS: () => f(texts.help, view.tileCoins), LOSE: () => f(texts.help, view.tileCoins), DUEL: () => f(texts.help, limits.duelCoins),
+    SURPRISE: () => f(party.surprises[game.surprise], game.rival >= 0 ? sideName(game, game.rival) : ''),
+    GIFT: () => `${party.items[side.item].title}. ${party.items[side.item].help}`,
+  }[tile]()
+  return {
+    center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice[game.dice.length - 1]), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
+    content: [
+      game.bought > 0 && h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(plural(t.esmorga_star_bought, game.bought)), icon('STAR', 48)),
+      panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
+    ],
+    actions: isGame ? h('div', { class: 'pair' }, view.canChange && button(t.esmorga_other_game, () => send({ other: true })), mainButton(t.play, () => send({ play: true })))
+      : tile === 'DUEL' ? rivals(game, rival => send({ rival })) : mainButton(t.next, () => send({ next: true })),
+  }
+}
+
+/** Una persona explica o hace mímica y marca quién acierta. */
+function race(view, content, text) {
+  if (!view.plays) return { content: [seconds(view.left), big(f(text, view.name)), view.last && hint(f(t.dibuja_guessed, view.last))] }
+  return {
+    content: [seconds(view.left), content],
+    actions: [
+      hint(t.mini_who_guessed),
+      h('div', { class: 'two' }, view.names.map((name, hit) => hit !== view.active && mainButton(name, () => send({ hit })))),
+      h('div', { class: 'pair' }, button(f(t.mini_undo_hit, view.hits), () => send({ undo: true }), { class: 'text', disabled: !view.hits }),
+        button(t.pass, () => send({ pass: true }), { class: 'text' })),
+    ],
+  }
+}
+
+/** Cuándo se puso verde en esta pantalla. */
+let greenAt = 0
+function duel(view) {
+  const { phase, names, plays, done } = view
+  const go = phase === 'GO'
+  greenAt = go ? greenAt || performance.now() : 0
+  const versus = f(t.duel_versus, ...names)
+  if (plays && !done && (go || phase === 'WAIT')) {
+    return {
+      content: h('button', {
+        class: go ? 'duel go' : 'duel', 'aria-label': versus,
+        onpointerdown: () => send({ touch: greenAt ? Math.round(performance.now() - greenAt) : -1 }),
+      }, go ? t.duel_now : t.duel_wait),
+    }
+  }
+  if (phase !== 'END') {
+    return {
+      content: [big(versus), hint(plays ? t.duel_room_help : t.duel_watch), phase === 'READY' && (done || !plays) && waiting(view.waiting)],
+      actions: phase === 'READY' && plays && !done && mainButton(t.done, () => send({ done: true })),
+    }
+  }
+  return {
+    content: [
+      big(f(t.winner, view.winner)), view.early && hint(f(t.duel_early, view.early)),
+      names.map((name, i) => view.times[i] >= 0 && hint(f(t.duel_time, name, view.times[i]))),
+    ],
+    actions: hostContinues(),
+  }
+}
+
 /** Cada juego recibe lo que ve este jugador y devuelve el contenido y los botones de abajo. */
 const screens = {
+  ESMORGA(view) {
+    const game = view.state
+    if (view.mini) {
+      scope = `mini${game.played}-`
+      const isDuel = game.phase === 'DUEL'
+      const screen = isDuel ? duel(view.mini) : screens[game.game](view.mini)
+      return { ...screen, game: isDuel ? 'ESMORGA' : game.game, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
+    }
+    const { phase } = game
+    const step = [phase, game.turn, game.bonuses.length].join()
+    const winners = view.winners.map(it => sideName(game, it)).join(', ')
+    if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, null, game.gains)], actions: hostContinues() }
+    if (phase === 'BONUS') {
+      const bonus = party.bonuses[game.bonuses[0]]
+      return {
+        step,
+        content: [
+          hint(t.esmorga_final), h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(bonus.title), icon(bonus.icon, 72)),
+          big(f(t.esmorga_bonus_star, winners)), standings(game),
+        ],
+        actions: hostContinues(),
+      }
+    }
+    if (phase === 'END') {
+      const order = game.sides.map((_, i) => i).sort((a, b) => game.sides[b].stars - game.sides[a].stars || game.sides[b].coins - game.sides[a].coins)
+      return { step, content: [big(f(view.winners.length > 1 ? t.esmorga_tie : t.winner, winners)), standings(game, order)], actions: hostContinues() }
+    }
+    if (phase === 'MOVE') {
+      const roll = rolling(game, view.acts)
+      return { step: game.turn, content: [track(game, roll.walked, h('div', { class: 'dice' }, roll.faces.map(it => h('div', { class: 'die' }, it)))), standings(game)] }
+    }
+    const current = game.turn % game.sides.length
+    const round = Math.floor(game.turn / game.sides.length) + 1
+    const land = phase === 'LAND' && landing(game, view)
+    return {
+      step: game.turn,
+      content: [
+        track(game, 0, land ? land.center : [
+          hint(round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), token(game, current, 48), hint(t.esmorga_turn), big(view.name),
+        ]),
+        land ? land.content : hint(f(t.esmorga_star_price, limits.starPrice)), standings(game),
+      ],
+      actions: !view.acts ? hint(f(t.esmorga_waiting, view.name)) : land ? land.actions : turnActions(game),
+    }
+  },
+
+  PALABRAS(view) {
+    const [word, details] = (view.card || '').split(':')
+    return race(view, h('div', { class: 'card' }, big(word), h('hr'), h('div', { class: 'two' },
+      (details || '').split(',').map(it => h('div', { class: 'word' }, it.trim().replace(/^./, c => c.toUpperCase()))))), t.mini_explains)
+  },
+
+  RONDAS(view) {
+    return race(view, [card(view.card), hint(t.mini_mime)], t.mini_mimes)
+  },
+
+  BOMBA(view) {
+    if (view.phase === 'BOOM') return { content: [big(t.bomba_boom), hint(f(t.mini_bomba_had, view.name))], actions: hostContinues() }
+    return {
+      step: view.holds,
+      content: [
+        big(view.holds ? t.mini_bomba_yours : f(t.mini_bomba_has, view.name)),
+        h('div', { class: 'card center' }, big(view.prompt), view.holds && icon('BOMBA', 96)),
+        hint(view.syllable ? t.mini_bomba_syllables : t.mini_bomba_categories),
+      ],
+      actions: view.holds && [
+        button(view.syllable ? t.bomba_change_syllable : t.bomba_change, () => send({ change: true })), mainButton(t.mini_bomba_pass, () => send({ pass: true })),
+      ],
+    }
+  },
+
+  PREFIERES(view) {
+    const shown = view.phase === 'RESULT'
+    if (view.done) return { content: waiting(view.waiting) }
+    const option = (text, i) => h('button', { style: `background:${party.options[i]};color:var(--ink);border:0;opacity:1;padding:20px`, disabled: shown, onclick: () => send({ choice: i }) },
+      big(text), shown && view.bet === i && h('p', null, f(t.mini_prefieres_says, view.name)), shown && h('p', null, view.voters[i].join(', ') || '—'))
+    return {
+      content: [
+        shown ? big(view.right ? t.mini_prefieres_right : t.mini_prefieres_wrong) : hint(view.predicts ? f(t.mini_prefieres_bet, view.name) : t.mini_prefieres_secret),
+        option(view.options[0], 0), hint(t.prefieres_or), option(view.options[1], 1),
+      ],
+      actions: shown && hostContinues(),
+    }
+  },
+
   TELEFONO(view) {
     const { step, steps } = view
     if (step === steps) {
@@ -471,11 +733,12 @@ const screens = {
     if (view.phase === 'END') return { content: [big(f(t.winner, view.winner)), scores(view)], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
-    const top = [hint(f(t.round, view.round)), title(view.question)]
+    // Sin meta es una sola pregunta de La esmorga.
+    const top = [view.goal > 0 && hint(f(t.round, view.round)), title(view.question)]
     if (view.done) return { content: [top, waiting(view.waiting)] }
     if (view.phase === 'WRITE') {
       return {
-        content: [top, field(t.rebano_answer, answer, 40, it => write(key, it)), hint(f(t.rebano_help, limits.rebanoGoal))],
+        content: [top, field(t.rebano_answer, answer, 40, it => write(key, it)), hint(view.goal > 0 ? f(t.rebano_help, view.goal) : t.rebano_help_once)],
         actions: mainButton(t.done, () => send({ answer }), !answer.trim()),
       }
     }
@@ -565,14 +828,14 @@ const screens = {
 
   CATEGORIAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
-    if (view.phase === 'RESULT') return { content: [big(f(t.round_of, view.round, view.rounds)), scores(view)], actions: hostContinues() }
+    if (view.phase === 'RESULT') return { content: [view.rounds > 1 && big(f(t.round_of, view.round, view.rounds)), scores(view)], actions: hostContinues() }
     if (view.phase === 'WRITE') {
       const key = 'draft' + view.round
       const draft = read(key, view.categories.map(() => ''))
       const fits = it => normalized(it).startsWith(view.letter.toLowerCase())
       return {
         content: [
-          h('div', { class: 'row' }, big(view.letter), countdown(view.round, limits.categoriasSeconds)),
+          h('div', { class: 'row' }, big(view.letter), countdown(view.round, view.seconds)),
           view.categories.map((category, i) => field(category, draft[i], 30, value => {
             const next = draft.map((it, j) => j === i ? value : it)
             send({ draft: next })
@@ -862,9 +1125,13 @@ function outside() {
 let lastStep = ''
 function render() {
   ticking = false
+  scope = ''
   const inside = status === 'CONNECTED' && room
-  const game = inside && room.game && games[room.game]
-  const screen = !inside ? outside() : !game ? lobby() : room.view ? screens[room.game](room.view) : { content: hint(t.room_wait_game) }
+  const playing = inside && room.game && room.view
+  if (!playing || !room.view.state || room.view.state.phase !== 'MOVE') rollStart = 0
+  const screen = !inside ? outside() : !room.game ? lobby() : playing ? screens[room.game](room.view) : { content: hint(t.room_wait_game) }
+  // En La esmorga, la cabecera y las instrucciones son las del minijuego.
+  const game = inside && room.game && games[screen.game || room.game]
   const view = game && room.view || {}
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
   patch(document.getElementById('app'), [

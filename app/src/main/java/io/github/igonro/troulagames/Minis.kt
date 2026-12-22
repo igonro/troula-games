@@ -40,7 +40,7 @@ const val BOMB_COINS = 2
 const val GROUP_COINS = 3
 const val IMPOSTOR_COINS = 5
 private const val DRAW_COINS = 2
-private const val GUESSER_COINS = 3
+const val GUESSER_COINS = 3
 private val ReadyMs = 2_000L..6_000L
 
 /** Minijuego de La esmorga en un solo móvil. */
@@ -133,7 +133,7 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
 
     fun draw() = when (game) {
         Game.PALABRAS -> drawPalabras(decks, PalabrasDeck.CLASSIC)
-        Game.RONDAS -> cardTitle(decks.draw("temas", decks.themed(MimeThemes)))
+        Game.RONDAS -> drawMime(decks)
         else -> cardTitle(decks.draw("temas", decks.themed(DrawingThemes)))
     }
 
@@ -194,12 +194,14 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
     }
 }
 
+fun drawMime(decks: Decks) = cardTitle(decks.draw("temas", decks.themed(MimeThemes)))
+
 /** Lo que se puede contar con gestos. */
 private val MimeThemes = setOf("Animales", "Objetos", "Profesiones", "Deportes y juegos", "Transporte", "Acciones")
 
 /** Botones con el resto de personas, dos por fila. */
 @Composable
-private fun Names(names: List<String>, except: Int, onClick: (Int) -> Unit) {
+fun Names(names: List<String>, except: Int, onClick: (Int) -> Unit) {
     names.indices.filter { it != except }.chunked(2).forEach { pair ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             pair.forEach { BigButton(names[it], { onClick(it) }, Modifier.weight(1f)) }
@@ -285,11 +287,11 @@ fun ReflexDuel(names: List<String>, effects: Effects, onExit: () -> Unit, onWinn
     }
 }
 
-private val WaitColor = Color(0xFFE8857F)
-private val GoColor = Color(0xFF3FD3A5)
+val WaitColor = Color(0xFFE8857F)
+val GoColor = Color(0xFF3FD3A5)
 
 @Composable
-private fun DuelHalf(name: String, green: Boolean, modifier: Modifier, onTouch: () -> Unit) {
+fun DuelHalf(name: String, green: Boolean, modifier: Modifier, onTouch: () -> Unit) {
     val text = stringResource(if (green) R.string.duel_now else R.string.duel_wait)
     Surface(
         modifier

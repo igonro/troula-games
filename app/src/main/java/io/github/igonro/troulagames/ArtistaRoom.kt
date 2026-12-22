@@ -19,6 +19,9 @@ import org.json.JSONObject
 class ArtistaRoom(private var game: Artista) : RoomGame {
     private val names = game.names
     private val ready = mutableSetOf<Int>()
+    private var closed = false
+
+    override val coins get() = if (closed) names.indices.map { hiddenCoins(it in game.fakes, !game.fakesWin) } else null
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
@@ -38,7 +41,7 @@ class ArtistaRoom(private var game: Artista) : RoomGame {
                 if (isHost && target in names.indices) game = game.accuse(target)
             }
             Phase.GUESS -> if (player != game.accused && action.has("hit")) game = game.guess(action.optBoolean("hit"))
-            Phase.END -> Unit
+            Phase.END -> closed = isHost && action.has("next")
         }
     }
 
@@ -79,7 +82,7 @@ fun ArtistaScreen(play: RoomPlay) {
     }
     PlayScreen(
         Game.ARTISTA,
-        playing = phase != Phase.END,
+        playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, done),
         actions = {

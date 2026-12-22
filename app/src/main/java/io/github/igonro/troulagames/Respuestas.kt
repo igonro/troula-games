@@ -28,6 +28,8 @@ class RespuestasRoom(private val names: List<String>, private val rounds: Int, p
     private var options = emptyList<Option>()
     private val scores = IntArray(names.size)
 
+    override val coins get() = if (phase == Phase.END) scores.toList() else null
+
     /** Quienes han escrito sin querer la respuesta verdadera y tienen que inventar otra. */
     private val tooGood = mutableSetOf<Int>()
 
@@ -150,7 +152,8 @@ fun RespuestasScreen(play: RoomPlay) {
             RoomResult(view)
             return@PlayScreen
         }
-        Hint(stringResource(R.string.round_of, round, view.getInt("rounds")))
+        val rounds = view.getInt("rounds")
+        if (rounds > 1) Hint(stringResource(R.string.round_of, round, rounds))
         Text(view.getString("question"), style = MaterialTheme.typography.headlineMedium)
         when {
             done -> Waiting(view.getJSONArray("waiting").strings())

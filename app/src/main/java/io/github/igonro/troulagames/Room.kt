@@ -55,6 +55,9 @@ interface RoomGame {
     /** Cada cuánto hay que llamar a [tick], si el juego avanza sin que nadie toque nada. */
     val tickMs: Long get() = 0
     fun tick() = Unit
+
+    /** Monedas que gana cada persona cuando se juega dentro de La esmorga, o null si aún no ha terminado. */
+    val coins: List<Int>? get() = null
 }
 
 /** Sala a la que está unido este móvil. Todo se usa desde el hilo principal. */

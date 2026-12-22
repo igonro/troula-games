@@ -123,6 +123,18 @@ class EsmorgaTest {
         assertEquals(0, after(Surprise.AGAIN).copy(phase = Phase.LAND).send("next").turn)
     }
 
+    /** Si la sorpresa lleva la ficha a un minijuego, no se juega ni se pierde el turno. */
+    @Test
+    fun surprisesThatMoveThePieceEndTheTurn() = listOf(Surprise.SWAP, Surprise.TAXI).forEach { surprise ->
+        val mixed = board(Tile.GAME, ana, leo.copy(square = 9)).let { it.copy(board = it.board.mapIndexed { i, square -> if (i == 1) Square(Tile.SURPRISE) else square }) }
+        // Al caer ya sale una sorpresa al azar, así que se devuelven las fichas a su sitio antes de probar la otra.
+        val landed = mixed.walk(1).let { it.copy(stars = mixed.stars, sides = listOf(it.sides[0].copy(square = 1), it.sides[1].copy(square = 9))) }
+        val moved = landed.surprised(surprise, random)
+        assertEquals(Tile.GAME, moved.board[moved.side.square].tile)
+        assertSame(moved, moved.send("play"))
+        assertEquals(1, moved.copy(surprise = surprise).send("next").turn)
+    }
+
     @Test
     fun finalStarsCanChangeTheWinner() {
         val last = board(Tile.COINS, ana.copy(stars = 1), leo.copy(coins = 30, wins = 1), rounds = 1, bonus = true)
@@ -144,6 +156,10 @@ class EsmorgaTest {
             assertEquals(game, esmorgaFromJson(JSONObject(game.toJson().toString())))
             assertTrue(game.sides.all { it.coins >= 0 && it.square in 0 until BOARD_SIZE })
             assertEquals(2, game.stars.toSet().size)
+            if (game.phase == Phase.LAND) {
+                assertEquals(game.tile == Tile.GAME, game.game != null)
+                assertEquals(game.tile == Tile.SURPRISE, game.surprise != null)
+            }
             val other = (game.sides.indices - game.current).random(random)
             game = when (game.phase) {
                 Phase.MINI -> game.finishGame(List(players) { random.nextInt(-2, 6) })

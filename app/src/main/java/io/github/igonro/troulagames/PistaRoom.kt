@@ -10,7 +10,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Pista única con un móvil por persona: todas las pistas se escriben a la vez. */
-class PistaRoom(private val names: List<String>, private val rounds: Int, private val draw: () -> String) : RoomGame {
+class PistaRoom(
+    private val names: List<String>,
+    private val rounds: Int,
+    /** Quien adivina en la primera ronda. */
+    private val first: Int = 0,
+    private val draw: () -> String,
+) : RoomGame {
     private enum class Phase { WRITE, REVIEW, GUESS, RESULT, END }
 
     private var phase = Phase.WRITE
@@ -19,7 +25,9 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
     private var clues = emptyList<Clue>()
     private var hits = 0
     private var lastHit = false
-    private val guesser get() = round % names.size
+    private val guesser get() = (first + round) % names.size
+
+    override val coins get() = if (phase == Phase.END) names.indices.map { clueCoins(it == first, lastHit) } else null
 
     /** Con tres jugadores, cada persona da dos pistas para que no se queden en nada. */
     private val cluesEach = if (names.size == 3) 2 else 1
@@ -133,7 +141,7 @@ fun PistaScreen(play: RoomPlay) {
             PistaTotal(view.getInt("hits"), rounds)
             return@PlayScreen
         }
-        Hint(stringResource(R.string.round_of, round, rounds))
+        if (rounds > 1) Hint(stringResource(R.string.round_of, round, rounds))
         if (guesses && phase != "RESULT") {
             Headline(stringResource(R.string.pista_you_guess))
         } else if (phase != "RESULT") {

@@ -33,7 +33,7 @@ enum class Game(
     val maxPlayers: Int = Int.MAX_VALUE,
 ) {
     /** Junta los demás en un tablero, así que va antes del ranking. */
-    ESMORGA(R.string.esmorga_name, R.string.esmorga_tagline, R.array.esmorga_steps, R.drawable.game_esmorga, YELLOW, ONE, 2, 10),
+    ESMORGA(R.string.esmorga_name, R.string.esmorga_tagline, R.array.esmorga_steps, R.drawable.game_esmorga, YELLOW, ONE_OR_MORE, 2, 10),
     PALABRAS(R.string.palabras_name, R.string.palabras_tagline, R.array.palabras_steps, R.drawable.game_palabras, YELLOW, ONE, 4),
     IMPOSTOR(R.string.impostor_name, R.string.impostor_tagline, R.array.impostor_steps, R.drawable.game_impostor, CORAL, ONE_OR_MORE, 3, 20),
     RONDAS(R.string.rondas_name, R.string.rondas_tagline, R.array.rondas_steps, R.drawable.game_rondas, MINT, ONE, 4),

@@ -40,7 +40,7 @@ class WebTest {
     }
 
     @Test
-    fun thePageCanPlayEveryRoomGame() = Game.entries.filter { it.playsInRoom }.forEach {
+    fun thePageCanPlayEveryRoomGame() = (Game.entries.filter { it.playsInRoom } + RoomMinis.keys).forEach {
         assertTrue(it.name, Regex("^ {2}${it.name}\\(view\\)", RegexOption.MULTILINE).containsMatchIn(page))
     }
 

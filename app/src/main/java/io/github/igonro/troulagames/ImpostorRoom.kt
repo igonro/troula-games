@@ -28,6 +28,9 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
 
     /** Lugar que ha dicho el espía. */
     private var said = ""
+    private var closed = false
+
+    override val coins get() = if (closed) names.indices.map { hiddenCoins(game.roles[it] != ImpostorRole.INNOCENT, game.groupWins) } else null
 
     override val tickMs = if (game.mode == ImpostorMode.SPY) 1000L else 0L
 
@@ -62,7 +65,7 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
             Phase.OUT -> if (isHost && action.has("next")) game = game.afterElimination()
             // Juzga cualquiera menos quien se la juega. Si solo pudieran quienes saben la palabra, se notaría quién no.
             Phase.GUESS -> if (player != game.out.last() && action.has("hit")) game = game.guess(action.optBoolean("hit"))
-            Phase.END -> Unit
+            Phase.END -> closed = isHost && action.has("next")
         }
     }
 
@@ -101,7 +104,7 @@ fun ImpostorScreen(play: RoomPlay) {
     fun send(key: String, value: Any = true) = play.send(JSONObject().put(key, value))
     PlayScreen(
         Game.IMPOSTOR,
-        playing = phase != Phase.END,
+        playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, done, guessing),
         actions = {

@@ -134,7 +134,7 @@ fun EsmorgaGame(party: Party, onExit: () -> Unit) {
     }
 }
 
-/** El tablero entre minijuegos. */
+/** El tablero entre minijuegos. Con [waiting], juega otra persona y eso es lo que se ve en lugar de los botones. */
 @Composable
 fun EsmorgaScreen(
     party: Party,
@@ -142,15 +142,15 @@ fun EsmorgaScreen(
     minis: Map<Game, Mini>,
     onAction: (JSONObject) -> Unit,
     onExit: () -> Unit,
+    waiting: (@Composable ColumnScope.() -> Unit)? = null,
     endActions: @Composable ColumnScope.() -> Unit,
 ) {
     fun send(key: String, value: Any = true) = onAction(JSONObject().put(key, value))
-    val tile = game.board[game.side.square]
     val roll = rememberRoll(game, party.effects) { send("arrived") }
     LaunchedEffect(game.phase, game.turn) {
         when {
-            game.phase == Phase.LAND && (game.bought > 0 || tile.tile in setOf(Tile.COINS, Tile.GIFT)) -> party.effects.hit()
-            game.phase == Phase.LAND && tile.tile == Tile.LOSE -> party.effects.foul()
+            game.phase == Phase.LAND && (game.bought > 0 || game.tile in setOf(Tile.COINS, Tile.GIFT)) -> party.effects.hit()
+            game.phase == Phase.LAND && game.tile == Tile.LOSE -> party.effects.foul()
             game.phase == Phase.BONUS || game.phase == Phase.END -> party.effects.hit()
         }
     }
@@ -161,11 +161,14 @@ fun EsmorgaScreen(
         step = listOf(game.phase, game.turn, game.bonuses.size),
         actions = {
             when (game.phase) {
-                Phase.TURN -> TurnActions(game, ::send)
-                Phase.LAND -> LandActions(game, tile.tile, minis.size > 1, ::send)
-                Phase.REWARD, Phase.BONUS -> BigButton(stringResource(R.string.next), { send("next") })
                 Phase.END -> endActions()
                 Phase.MOVE, Phase.MINI, Phase.DUEL -> Unit
+                else -> when {
+                    waiting != null -> waiting()
+                    game.phase == Phase.TURN -> TurnActions(game, ::send)
+                    game.phase == Phase.LAND -> LandActions(game, ::send)
+                    else -> BigButton(stringResource(R.string.next), { send("next") })
+                }
             }
         },
     ) {
@@ -190,10 +193,10 @@ fun EsmorgaScreen(
                         Phase.MOVE -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             roll.faces.forEach { Die(it, if (roll.faces.size > 1) 72.dp else 96.dp) }
                         }
-                        else -> LandTitle(game, tile)
+                        else -> LandTitle(game)
                     }
                 }
-                if (game.phase == Phase.LAND) LandHelp(game, tile, minis)
+                if (game.phase == Phase.LAND) LandHelp(game, minis)
                 if (game.phase == Phase.TURN) Hint(stringResource(R.string.esmorga_star_price, STAR_PRICE))
                 Standings(game)
             }
@@ -241,18 +244,17 @@ private fun CenterText(text: String) =
     Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
 
 @Composable
-private fun LandTitle(game: Esmorga, square: Square) {
-    // El juego puede no ser el que está dibujado, si se ha pedido otro.
-    val shown = if (square.tile == Tile.GAME) square.copy(game = game.game) else square
+private fun LandTitle(game: Esmorga) {
+    val shown = game.game
     Box(Modifier.size(88.dp), Alignment.Center) {
-        if (shown.game != null) {
-            Icon(painterResource(shown.game.icon), null, Modifier.size(80.dp))
+        if (shown != null) {
+            Icon(painterResource(shown.icon), null, Modifier.size(80.dp))
         } else {
             Die(game.dice.last(), 72.dp)
         }
     }
     Text(
-        stringResource(shown.game?.title ?: square.tile.title),
+        stringResource(shown?.title ?: game.tile!!.title),
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.headlineMedium,
     )
@@ -261,29 +263,30 @@ private fun LandTitle(game: Esmorga, square: Square) {
 
 /** Qué pasa en la casilla. */
 @Composable
-private fun LandHelp(game: Esmorga, square: Square, minis: Map<Game, Mini>) {
+private fun LandHelp(game: Esmorga, minis: Map<Game, Mini>) {
     if (game.bought > 0) {
         WordCard(pluralStringResource(R.plurals.esmorga_star_bought, game.bought, game.bought), Gold) { Icon(painterResource(R.drawable.ic_star), null, Modifier.size(48.dp)) }
     }
     val item = game.side.item
     Panel {
-        val text = when (square.tile) {
+        val tile = game.tile!!
+        val text = when (tile) {
             Tile.GAME -> stringResource(minis.getValue(game.game!!).help)
-            Tile.COINS, Tile.LOSE -> stringResource(square.tile.help, game.tileCoins)
-            Tile.DUEL -> stringResource(square.tile.help, DUEL_COINS)
+            Tile.COINS, Tile.LOSE -> stringResource(tile.help, game.tileCoins)
+            Tile.DUEL -> stringResource(tile.help, DUEL_COINS)
             Tile.SURPRISE -> stringResource(game.surprise!!.text, if (game.rival >= 0) game.sideName(game.rival) else "")
             Tile.GIFT -> stringResource(item!!.title) + ". " + stringResource(item.help)
         }
         Text(text, style = MaterialTheme.typography.titleMedium)
-        if (square.tile == Tile.GIFT) Text(stringResource(R.string.item_later), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (tile == Tile.GIFT) Text(stringResource(R.string.item_later), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
 @Composable
-private fun LandActions(game: Esmorga, tile: Tile, canChange: Boolean, send: (String, Any) -> Unit) {
-    when (tile) {
+private fun LandActions(game: Esmorga, send: (String, Any) -> Unit) {
+    when (game.tile) {
         Tile.GAME -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (canChange) SecondaryButton(stringResource(R.string.esmorga_other_game), { send("other", true) }, Modifier.weight(1f))
+            if (game.canChange) SecondaryButton(stringResource(R.string.esmorga_other_game), { send("other", true) }, Modifier.weight(1f))
             BigButton(stringResource(R.string.play), { send("play", true) }, Modifier.weight(1f))
         }
         Tile.DUEL -> Rivals(game) { send("rival", it) }

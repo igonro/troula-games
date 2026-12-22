@@ -12,10 +12,19 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 private const val MAX_ANSWER = 40
-const val REBANO_GOAL = 8
+private const val REBANO_GOAL = 8
+
+/** Monedas en La esmorga por acertar con la mayoría y las que pierde quien responde lo más raro. */
+private const val HERD_COINS = 3
+private const val SHEEP_COINS = 2
 
 /** Puntúa quien coincide con la mayoría. La oveja negra impide ganar a quien se queda solo. */
-class RebanoRoom(private val names: List<String>, private val draw: () -> String) : RoomGame {
+class RebanoRoom(
+    private val names: List<String>,
+    /** Una sola pregunta, en lugar de seguir hasta que alguien llegue a la meta. */
+    private val single: Boolean = false,
+    private val draw: () -> String,
+) : RoomGame {
     private enum class Phase { WRITE, REVIEW, RESULT, END }
 
     private var phase = Phase.WRITE
@@ -27,6 +36,9 @@ class RebanoRoom(private val names: List<String>, private val draw: () -> String
     private var groups = emptyList<List<Int>>()
     private val scores = IntArray(names.size)
     private var blackSheep: Int? = null
+
+    override val coins
+        get() = if (phase == Phase.END) names.indices.map { if (it == blackSheep) -SHEEP_COINS else scores[it] * HERD_COINS } else null
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
@@ -73,7 +85,7 @@ class RebanoRoom(private val names: List<String>, private val draw: () -> String
     }
 
     private fun nextRound() {
-        if (winner() != null) {
+        if (single || winner() != null) {
             phase = Phase.END
             return
         }
@@ -85,6 +97,7 @@ class RebanoRoom(private val names: List<String>, private val draw: () -> String
 
     override fun view(player: Int): JSONObject {
         val view = JSONObject().put("phase", phase.name).put("round", round).put("question", question)
+            .put("goal", if (single) 0 else REBANO_GOAL)
         if (phase == Phase.WRITE) {
             return view
                 .put("done", player in answers)
@@ -127,7 +140,7 @@ fun RebanoScreen(play: RoomPlay) {
             when {
                 phase == "END" -> RoomEndActions(play)
                 phase == "REVIEW" -> HostNext(play, R.string.rebano_count)
-                phase == "RESULT" -> HostNext(play, if (view.getString("winner").isEmpty()) R.string.next_round else R.string.see_result)
+                phase == "RESULT" -> HostNext(play, if (!play.onBoard && view.getString("winner").isEmpty()) R.string.next_round else R.string.see_result)
                 done -> ForceButton(play)
                 else -> BigButton(
                     stringResource(R.string.done),
@@ -142,13 +155,14 @@ fun RebanoScreen(play: RoomPlay) {
             RoomScores(view)
             return@PlayScreen
         }
-        Hint(stringResource(R.string.round, round))
+        if (!play.onBoard) Hint(stringResource(R.string.round, round))
         Text(view.getString("question"), style = MaterialTheme.typography.headlineMedium)
         when {
             done -> Waiting(view.getJSONArray("waiting").strings())
             phase == "WRITE" -> {
                 AnswerField(stringResource(R.string.rebano_answer), answer, MAX_ANSWER) { answer = it }
-                Hint(stringResource(R.string.rebano_help, REBANO_GOAL))
+                val goal = view.getInt("goal")
+                Hint(if (goal > 0) stringResource(R.string.rebano_help, goal) else stringResource(R.string.rebano_help_once))
             }
             else -> {
                 val canMerge = phase == "REVIEW" && play.isHost

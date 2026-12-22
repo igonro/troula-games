@@ -28,7 +28,7 @@ import org.json.JSONObject
 
 private const val MAX_ANSWER = 30
 private const val CATEGORIES = 6
-const val CATEGORIAS_SECONDS = 120
+private const val SECONDS = 120
 private const val UNIQUE_POINTS = 10
 private const val REPEATED_POINTS = 5
 
@@ -42,6 +42,8 @@ fun startsWith(answer: String, letter: Char) = normalized(answer).startsWith(let
 class CategoriasRoom(
     private val names: List<String>,
     private val rounds: Int,
+    private val size: Int = CATEGORIES,
+    private val seconds: Int = SECONDS,
     private val drawCategories: (Int) -> List<String>,
 ) : RoomGame {
     private enum class Phase { WRITE, REVIEW, RESULT, END }
@@ -49,7 +51,7 @@ class CategoriasRoom(
     private val letters = LETTERS.toList().shuffled()
     private var phase = Phase.WRITE
     private var round = 0
-    private var categories = drawCategories(CATEGORIES)
+    private var categories = drawCategories(size)
     private val letter get() = letters[round % letters.size]
 
     /** Lo que lleva escrito cada persona, que llega según escribe para no perder nada al terminar. */
@@ -61,14 +63,16 @@ class CategoriasRoom(
     private var objections = List(names.size) { mutableSetOf<Int>() }
     private val scores = IntArray(names.size)
 
-    private fun blankAnswers() = List(names.size) { MutableList(CATEGORIES) { "" } }
+    override val coins get() = if (phase == Phase.END) scores.map { it / REPEATED_POINTS } else null
+
+    private fun blankAnswers() = List(names.size) { MutableList(size) { "" } }
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (phase) {
             Phase.WRITE -> {
                 action.optJSONArray("draft")?.let { draft ->
-                    repeat(CATEGORIES) { answers[player][it] = draft.optString(it).trim().take(MAX_ANSWER) }
+                    repeat(size) { answers[player][it] = draft.optString(it).trim().take(MAX_ANSWER) }
                 }
                 val complete = answers[player].all { startsWith(it, letter) }
                 if ((action.has("stop") && complete) || (isHost && action.has("timeUp"))) {
@@ -103,7 +107,7 @@ class CategoriasRoom(
         val points = names.indices.map(::points)
         points.forEachIndexed { player, it -> scores[player] += it }
         objections.forEach { it.clear() }
-        if (category < CATEGORIES - 1) category++ else phase = Phase.RESULT
+        if (category < size - 1) category++ else phase = Phase.RESULT
     }
 
     private fun nextRound() {
@@ -111,7 +115,7 @@ class CategoriasRoom(
             phase = Phase.END
             return
         }
-        categories = drawCategories(CATEGORIES)
+        categories = drawCategories(size)
         answers = blankAnswers()
         stoppedBy = null
         phase = Phase.WRITE
@@ -120,7 +124,7 @@ class CategoriasRoom(
     override fun view(player: Int): JSONObject {
         val view = JSONObject().put("phase", phase.name).put("round", (round + 1).coerceAtMost(rounds)).put("rounds", rounds)
         when (phase) {
-            Phase.WRITE -> view.put("letter", "$letter").put("categories", JSONArray(categories))
+            Phase.WRITE -> view.put("letter", "$letter").put("categories", JSONArray(categories)).put("seconds", seconds)
             Phase.REVIEW -> view
                 .put("letter", "$letter")
                 .put("category", categories[category])
@@ -150,7 +154,7 @@ fun CategoriasScreen(play: RoomPlay) {
     val phase = view.getString("phase")
     val round = view.getInt("round")
     val letter = view.optString("letter").firstOrNull() ?: ' '
-    var answers by rememberSaveable(round) { mutableStateOf(List(CATEGORIES) { "" }) }
+    var answers by rememberSaveable(round) { mutableStateOf(List(view.optJSONArray("categories")?.length() ?: 0) { "" }) }
     PlayScreen(
         Game.CATEGORIAS,
         playing = phase != "END",
@@ -174,7 +178,7 @@ fun CategoriasScreen(play: RoomPlay) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
                     Text("$letter", style = MaterialTheme.typography.displayLarge)
                     Column(Modifier.weight(1f)) {
-                        Countdown(round, CATEGORIAS_SECONDS, play.party.effects) {
+                        Countdown(round, view.getInt("seconds"), play.party.effects) {
                             // Con el del anfitrión basta para terminar a la vez en todos los móviles.
                             if (play.isHost) play.send(JSONObject().put("timeUp", true))
                         }
@@ -214,7 +218,8 @@ fun CategoriasScreen(play: RoomPlay) {
                 }
             }
             "RESULT" -> {
-                Headline(stringResource(R.string.round_of, round, view.getInt("rounds")))
+                val rounds = view.getInt("rounds")
+                if (rounds > 1) Headline(stringResource(R.string.round_of, round, rounds))
                 RoomScores(view)
             }
             else -> RoomResult(view)

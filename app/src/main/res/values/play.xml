@@ -453,6 +453,7 @@
 
     <!-- Mentalidad de rebaño -->
     <string name="rebano_answer">Tu respuesta</string>
+    <string name="rebano_help_once">Piensa qué responderá la mayoría.</string>
     <string name="rebano_help">Piensa qué responderá la mayoría. Gana quien llegue antes a %1$d puntos.</string>
     <string name="rebano_merge">¿Hay respuestas que significan lo mismo? Toca una y luego la otra para juntarlas.</string>
     <string name="rebano_count">Contar puntos</string>

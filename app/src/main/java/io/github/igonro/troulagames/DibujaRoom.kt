@@ -39,7 +39,15 @@ private val GuessPoints = listOf(10, 8, 6, 5)
 fun masked(word: String) = word.map { if (it.isLetterOrDigit()) '_' else it }.joinToString(" ")
 
 /** Dibuja y adivina con un móvil por persona: una dibuja en directo y las demás escriben qué creen que es. */
-class DibujaRoom(private val names: List<String>, private val rounds: Int, private val drawWord: () -> String) : RoomGame {
+class DibujaRoom(
+    private val names: List<String>,
+    private val rounds: Int,
+    /** Turnos en total. Normalmente dibujan todas las personas en cada ronda. */
+    private val turns: Int = rounds * names.size,
+    /** Quien dibuja en el primer turno. */
+    private val first: Int = 0,
+    private val drawWord: () -> String,
+) : RoomGame {
     private enum class Phase { DRAW, RESULT, END }
 
     private class Guess(val player: Int, val text: String, val hit: Boolean)
@@ -50,7 +58,9 @@ class DibujaRoom(private val names: List<String>, private val rounds: Int, priva
     private var strokes = JSONArray()
     private var guesses = emptyList<Guess>()
     private val scores = IntArray(names.size)
-    private val drawer get() = turn % names.size
+    private val drawer get() = (first + turn) % names.size
+
+    override val coins get() = if (phase == Phase.END) scores.map { it / 2 } else null
     private val winners get() = guesses.filter { it.hit }.map { it.player }
 
     override fun act(player: Int, action: JSONObject) {
@@ -84,7 +94,7 @@ class DibujaRoom(private val names: List<String>, private val rounds: Int, priva
     }
 
     private fun nextTurn() {
-        if (++turn == rounds * names.size) {
+        if (++turn == turns) {
             phase = Phase.END
             return
         }
@@ -100,7 +110,7 @@ class DibujaRoom(private val names: List<String>, private val rounds: Int, priva
         view.put("turn", turn).put("round", turn / names.size + 1).put("rounds", rounds).put("drawer", names[drawer])
             .put("strokes", strokes)
         if (phase == Phase.RESULT) {
-            return view.put("word", word).put("scores", scoresToJson(names, scores)).put("last", turn == rounds * names.size - 1)
+            return view.put("word", word).put("scores", scoresToJson(names, scores)).put("last", turn == turns - 1)
         }
         val draws = player == drawer
         val knows = draws || player in winners
@@ -149,7 +159,8 @@ fun DibujaScreen(play: RoomPlay) {
         }
         val word = view.getString("word")
         if (phase == "RESULT") {
-            Hint(stringResource(R.string.round_of, view.getInt("round"), view.getInt("rounds")))
+            val rounds = view.getInt("rounds")
+            if (rounds > 1) Hint(stringResource(R.string.round_of, view.getInt("round"), rounds))
             WordCard(word, Game.DIBUJA.color)
             RoomScores(view)
             WatchedDrawing(view)

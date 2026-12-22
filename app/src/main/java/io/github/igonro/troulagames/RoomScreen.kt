@@ -39,13 +39,14 @@ data class RoomOptions(
     val rounds: Int = 5,
     val impostor: ImpostorOptions = ImpostorOptions(),
     val artista: ArtistaOptions = ArtistaOptions(),
+    val esmorga: EsmorgaOptions = EsmorgaOptions(),
 ) {
     // En Dibuja y adivina, en cada ronda dibujan todas las personas.
     fun choose(game: Game) = copy(game = game, rounds = if (game == Game.DIBUJA) 2 else 5)
 }
 
 /** Lo que necesita la pantalla de una partida de varios móviles. */
-class RoomPlay(
+data class RoomPlay(
     val party: Party,
     val view: JSONObject,
     val you: Int,
@@ -57,6 +58,8 @@ class RoomPlay(
     /** Empieza otra igual con quienes sigan en la sala. Solo puede hacerlo el anfitrión. */
     val onAgain: () -> Unit,
     val onLeave: () -> Unit,
+    /** Si es un minijuego de La esmorga. Al terminar se vuelve al tablero. */
+    val onBoard: Boolean = false,
 )
 
 @Composable
@@ -106,33 +109,42 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                     (room as? HostRoom)?.run {
                         endGame()
                         // Si ya no hay gente suficiente, se queda en la sala.
-                        if (canPlay(party.roomOptions.game, room.state)) play(party)
+                        if (canPlay(party.roomOptions, room.state)) play(party)
                     }
                 },
                 onLeave = leave,
             )
-            saved.SaveableStateProvider(state.match) {
-                when (state.game) {
-                    Game.TELEFONO -> TelefonoScreen(play)
-                    Game.RESPUESTAS -> RespuestasScreen(play)
-                    Game.REBANO -> RebanoScreen(play)
-                    Game.PISTA -> PistaScreen(play)
-                    Game.ALDEA -> AldeaScreen(play)
-                    Game.DIBUJA -> DibujaScreen(play)
-                    Game.CATEGORIAS -> CategoriasScreen(play)
-                    Game.CAOS -> CaosScreen(play)
-                    Game.IMPOSTOR -> ImpostorScreen(play)
-                    Game.ARTISTA -> ArtistaScreen(play)
-                    Game.CODIGO -> CodigoScreen(play)
-                    else -> error("${state.game} no se juega con varios móviles")
-                }
-            }
+            saved.SaveableStateProvider(state.match) { RoomGameScreen(state.game, play) }
         }
     }
 }
 
-private fun canPlay(game: Game?, state: RoomState?) =
-    game != null && state != null && state.players.size in game.minPlayers..game.maxPlayers
+@Composable
+fun RoomGameScreen(game: Game, play: RoomPlay) = when (game) {
+    Game.ESMORGA -> EsmorgaRoomScreen(play)
+    Game.TELEFONO -> TelefonoScreen(play)
+    Game.RESPUESTAS -> RespuestasScreen(play)
+    Game.REBANO -> RebanoScreen(play)
+    Game.PISTA -> PistaScreen(play)
+    Game.ALDEA -> AldeaScreen(play)
+    Game.DIBUJA -> DibujaScreen(play)
+    Game.CATEGORIAS -> CategoriasScreen(play)
+    Game.CAOS -> CaosScreen(play)
+    Game.IMPOSTOR -> ImpostorScreen(play)
+    Game.ARTISTA -> ArtistaScreen(play)
+    Game.CODIGO -> CodigoScreen(play)
+    // Estos solo se juegan con varios móviles dentro de La esmorga.
+    Game.PALABRAS, Game.RONDAS -> RaceScreen(game, play)
+    Game.BOMBA -> BombaScreen(play)
+    Game.PREFIERES -> PrefieresScreen(play)
+    Game.FRENTE, Game.SINTONIA -> error("$game no se juega con varios móviles")
+}
+
+private fun canPlay(options: RoomOptions, state: RoomState?): Boolean {
+    val game = options.game ?: return false
+    val players = state?.players?.size ?: return false
+    return players in game.minPlayers..game.maxPlayers && (game != Game.ESMORGA || esmorgaGames(RoomMinis, options.esmorga, players).isNotEmpty())
+}
 
 private fun HostRoom.play(party: Party) {
     val options = party.roomOptions
@@ -141,6 +153,11 @@ private fun HostRoom.play(party: Party) {
 }
 
 private fun createRoomGame(game: Game, names: List<String>, options: RoomOptions, decks: Decks): RoomGame = when (game) {
+    Game.ESMORGA -> {
+        val games = esmorgaGames(RoomMinis, options.esmorga, names.size)
+        val start = startEsmorga(names, options.esmorga.copy(teams = esmorgaTeams(options.esmorga, names.size)), games)
+        EsmorgaRoom(start, games) { createRoomMini(it, decks) }
+    }
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, options.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
@@ -191,11 +208,12 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
         }
         when (game) {
             Game.IMPOSTOR -> ImpostorSetup(options.impostor, state.players.size) { party.roomOptions = options.copy(impostor = it) }
+            Game.ESMORGA -> EsmorgaSetup(options.esmorga, state.players.map { it.name }, RoomMinis) { party.roomOptions = options.copy(esmorga = it) }
             Game.ARTISTA -> ArtistaSetup(options.artista, state.players.size) { party.roomOptions = options.copy(artista = it) }
             else -> Unit
         }
         if (game != null) RulesButton(game)
-        BigButton(stringResource(R.string.play), { room.play(party) }, enabled = canPlay(game, state))
+        BigButton(stringResource(R.string.play), { room.play(party) }, enabled = canPlay(options, state))
     }
 }
 
@@ -237,7 +255,9 @@ fun ForceButton(play: RoomPlay) {
 
 @Composable
 fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
-    if (play.isHost) {
+    if (play.onBoard) {
+        HostNext(play)
+    } else if (play.isHost) {
         BigButton(stringResource(R.string.play_again), onAgain)
         SecondaryButton(stringResource(R.string.room_back), play.onEnd)
     } else {

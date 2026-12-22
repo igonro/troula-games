@@ -184,8 +184,19 @@ class NavigationTest {
     }
 
     @Test
+    fun playsEsmorgaWithOnePhoneEach() = host("La esmorga", "Leo") { guests ->
+        val guest = guests.single()
+        fun phase() = guest.state?.view?.getJSONObject("state")?.getString("phase")
+        // Empieza cualquiera. Si le toca a Leo, el anfitrión puede jugar por él.
+        if (guest.state?.view?.getBoolean("acts") == true) tapButton("Jugar por Leo")
+        tapButton("Tirar el dado")
+        until { phase() == "MOVE" }
+        until { phase() == "LAND" }
+    }
+
+    @Test
     fun keepsWhatWasWrittenAfterLosingTheConnection() {
-        val view = """{"phase":"WRITE","round":1,"rounds":1,"letter":"A","categories":["Animal","Color","País","Verbo","Marca","Fruta"]}"""
+        val view = """{"phase":"WRITE","round":1,"rounds":1,"seconds":60,"letter":"A","categories":["Animal","Color","País","Verbo","Marca","Fruta"]}"""
         val state = """{"players":[{"name":"Ana","online":true},{"name":"Uxía","online":true}],"you":1,"match":1,"game":"CATEGORIAS","view":$view}"""
         ServerSocket(ROOM_PORT).use { server ->
             fun welcome() = server.accept().also {

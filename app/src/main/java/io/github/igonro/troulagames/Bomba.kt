@@ -152,6 +152,9 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
     }
 }
 
+fun drawBomba(decks: Decks, syllable: Boolean) =
+    if (syllable) decks.draw("silabas", decks.cards(R.raw.silabas)).uppercase() else cardTitle(decks.draw("categorias", decks.cards(R.raw.categorias)))
+
 /** Una sola bomba para La esmorga: quien la tenga al explotar pierde monedas. */
 @Composable
 fun BombaMini(mini: MiniPlay) {
@@ -159,9 +162,7 @@ fun BombaMini(mini: MiniPlay) {
     val decks = mini.party.decks
     val syllable by rememberSaveable { mutableStateOf(listOf(true, false).random()) }
 
-    fun prompt() = if (syllable) decks.draw("silabas", decks.cards(R.raw.silabas)).uppercase() else cardTitle(decks.draw("categorias", decks.cards(R.raw.categorias)))
-
-    var prompt by rememberSaveable { mutableStateOf(prompt()) }
+    var prompt by rememberSaveable { mutableStateOf(drawBomba(decks, syllable)) }
     val fuse by rememberSaveable { mutableIntStateOf((15..45).random()) }
     var boom by rememberSaveable { mutableStateOf(false) }
     MiniScreen(
@@ -170,7 +171,7 @@ fun BombaMini(mini: MiniPlay) {
         step = boom,
         actions = {
             if (!boom) {
-                SecondaryButton(stringResource(if (syllable) R.string.bomba_change_syllable else R.string.bomba_change), { prompt = prompt() })
+                SecondaryButton(stringResource(if (syllable) R.string.bomba_change_syllable else R.string.bomba_change), { prompt = drawBomba(decks, syllable) })
             }
         },
     ) {

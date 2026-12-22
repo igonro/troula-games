@@ -13,6 +13,8 @@
         <item>La interrogación es una sorpresa. Puede ser buena o mala.</item>
         <item>El rayo es un duelo de reflejos contra quien elijas. El que gana se queda hasta 5 monedas del otro.</item>
         <item>El regalo da un objeto que puedes usar antes de tirar: un dado doble, un dado en el que eliges el número o un guante para robar monedas.</item>
+        <item># Con un móvil por persona</item>
+        <item>Cada persona juega desde el suyo. Algunos minijuegos cambian, porque hay juegos que solo funcionan así.</item>
         <item># Por equipos</item>
         <item>Cada equipo comparte ficha, monedas y estrellas, y en cada ronda tira una persona distinta.</item>
         <item># Premios finales</item>
@@ -61,6 +63,9 @@
     <string name="esmorga_bonus_star">Una estrella más para %1$s</string>
     <string name="esmorga_tie">Empatan %1$s</string>
 
+    <string name="esmorga_waiting">Le toca jugar a %1$s</string>
+    <string name="esmorga_stand_in">Jugar por %1$s</string>
+
     <!-- Objetos. -->
     <string name="item_double">Dado doble</string>
     <string name="item_double_help">Tiras dos dados a la vez.</string>
@@ -98,6 +103,22 @@
     <string name="mini_pista">Los demás escriben una pista de una palabra y las repetidas se borran. Si adivinas la palabra, ganas 3 monedas y los demás, 1.</string>
     <string name="mini_dibuja">Dibuja durante 60 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 monedas a ti y a quien lo adivine.</string>
     <string name="mini_prefieres">Predice qué elegirá la mayoría entre dos opciones. Si aciertas, ganas 3 monedas. Si no, los demás ganan 1.</string>
+    <!-- Lo mismo, pero con un móvil por persona. -->
+    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. A quien le explote pierde 2 monedas y los demás ganan 2.</string>
+    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. Ganan entre 5 y 2 monedas según quién acierte antes, y cuantas más ganen, más te llevas.</string>
+    <string name="mini_room_prefieres">Predice cuál de las dos opciones elegirá la mayoría. Los demás votan en secreto. Si aciertas, ganas 3 monedas. Si no, los demás ganan 1.</string>
+    <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
+    <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
+    <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 monedas, y las repetidas, 1.</string>
+    <string name="mini_explains">%1$s explica. ¡Adivina en voz alta!</string>
+    <string name="mini_mimes">%1$s hace mímica. ¡Adivina en voz alta!</string>
+    <string name="mini_bomba_yours">¡Tienes la bomba!</string>
+    <string name="mini_bomba_has">La tiene %1$s</string>
+    <string name="mini_bomba_had">La tenía %1$s.</string>
+    <string name="mini_bomba_pass">Pasar la bomba</string>
+    <string name="mini_bomba_syllables">Hay que decir una palabra que contenga esas letras seguidas.</string>
+    <string name="mini_bomba_categories">Hay que decir algo que encaje en la categoría.</string>
+    <string name="mini_prefieres_secret">Elige la que prefieras. Tu voto es secreto hasta el final.</string>
     <string name="mini_who_guessed">¿Quién lo ha adivinado?</string>
     <string name="mini_undo_hit">Quitar el último (%1$d)</string>
     <string name="mini_mime">Sin hablar ni hacer sonidos.</string>
@@ -111,6 +132,9 @@
     <!-- Duelo de reflejos. -->
     <string name="duel_versus">%1$s contra %2$s</string>
     <string name="duel_help">Dejad el móvil entre los dos, con una mitad de la pantalla para cada uno. Tocad vuestra mitad en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
+    <string name="duel_room_help">Tocad la pantalla de vuestro móvil en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
+    <string name="duel_watch">A ver quién tiene mejores reflejos.</string>
+    <string name="duel_time">%1$s: %2$d milésimas</string>
     <string name="duel_start">Empezar</string>
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>

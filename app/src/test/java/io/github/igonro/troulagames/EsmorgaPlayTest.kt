@@ -1,5 +1,9 @@
 package io.github.igonro.troulagames
 
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -27,6 +31,28 @@ class EsmorgaPlayTest : PlayTest() {
             scrollTo(it).performClick()
         }
         rule.onNodeWithText("Jugar").assertIsNotEnabled()
+    }
+
+    /** Todas las casillas y sorpresas, también las que mueven la ficha a otra casilla. */
+    @Test
+    fun explainsEverythingThatCanHappen() {
+        val games = OnePhoneMinis.keys.toList()
+        val start = startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions(), games)
+        val landed = Tile.entries.filter { it != Tile.SURPRISE }.map { tile ->
+            val game = if (tile == Tile.GAME) Game.BOMBA else null
+            start.copy(phase = Esmorga.Phase.LAND, dice = listOf(3), tile = tile, game = game, sides = start.sides.map { it.copy(item = Item.ROB) })
+        } + start.copy(phase = Esmorga.Phase.LAND, dice = listOf(3), tile = Tile.SURPRISE).let { game ->
+            Surprise.entries.flatMap { surprise -> (0 until BOARD_SIZE / 4).map { step -> game.copy(sides = game.sides.map { it.copy(square = step) }).surprised(surprise) } }
+        }
+        var shown by mutableStateOf(landed.first())
+        rule.runOnUiThread {
+            val party = Party(rule.activity.application)
+            rule.activity.setContent { TroulaTheme(dark = false) { EsmorgaScreen(party, shown, OnePhoneMinis, onAction = {}, onExit = {}) {} } }
+        }
+        landed.forEach {
+            shown = it
+            shows(rule.activity.getString(it.game?.title ?: it.tile!!.title))
+        }
     }
 
     /** Partida entera con un solo juego. Los dados son al azar, así que en cada paso se hace lo que pida la pantalla. */
