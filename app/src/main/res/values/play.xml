@@ -73,6 +73,9 @@
         <item quantity="many">%1$d aciertos</item>
         <item quantity="other">%1$d aciertos</item>
     </plurals>
+    <string name="drawing">Dibujo</string>
+    <string name="undo">Deshacer</string>
+    <string name="done">Listo</string>
 
     <!-- Palabras prohibidas -->
     <string name="palabras_classic">Clásico</string>
@@ -217,5 +220,24 @@
         <item quantity="one">%1$d vida</item>
         <item quantity="many">%1$d vidas</item>
         <item quantity="other">%1$d vidas</item>
+    </plurals>
+
+    <!-- El falso artista -->
+    <string name="artista_fakes">Falsos artistas</string>
+    <string name="artista_laps">Trazos por persona</string>
+    <string name="artista_you">Eres el falso artista</string>
+    <string name="artista_secret">Dibujadlo entre todos. Hay alguien que no sabe qué es: no se lo pongas fácil.</string>
+    <string name="artista_secret_fake">Solo sabes el tema. Disimula al dibujar e intenta averiguar qué es.</string>
+    <string name="artista_draw">Dibuja un solo trazo sin levantar el dedo y pasa el móvil.</string>
+    <string name="artista_caught">¡Habéis pillado a %1$s!</string>
+    <plurals name="artista_fakes_win">
+        <item quantity="one">¡Gana el falso artista!</item>
+        <item quantity="many">¡Ganan los falsos artistas!</item>
+        <item quantity="other">¡Ganan los falsos artistas!</item>
+    </plurals>
+    <plurals name="artista_were">
+        <item quantity="one">El falso artista era %1$s.</item>
+        <item quantity="many">Los falsos artistas eran %1$s.</item>
+        <item quantity="other">Los falsos artistas eran %1$s.</item>
     </plurals>
 </resources>

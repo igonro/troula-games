@@ -95,6 +95,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
         Game.RONDAS,
         playing = writing || (current != null && current.phase != Rondas.Phase.END),
         onExit,
+        step = current?.phase,
         actions = {
             when (current?.phase) {
                 null -> if (writing) {

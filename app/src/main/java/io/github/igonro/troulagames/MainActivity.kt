@@ -128,6 +128,7 @@ private fun PlayGame(game: Game, party: Party, onExit: () -> Unit) {
         Game.FRENTE -> FrenteGame(party, onExit)
         Game.SINTONIA -> SintoniaGame(party, onExit)
         Game.BOMBA -> BombaGame(party, onExit)
+        Game.ARTISTA -> ArtistaGame(party, onExit)
         else -> error("$game todavía no se puede jugar")
     }
 }

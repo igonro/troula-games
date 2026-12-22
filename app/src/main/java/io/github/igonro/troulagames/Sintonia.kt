@@ -100,6 +100,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
         Game.SINTONIA,
         playing = current != null && current.phase != Sintonia.Phase.END,
         onExit,
+        step = current?.phase,
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.play), { state = Sintonia(rounds, List(teams) { 0 }) })

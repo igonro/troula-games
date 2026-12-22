@@ -130,6 +130,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit) {
         Game.IMPOSTOR,
         playing = current != null && current.phase != Impostor.Phase.END,
         onExit,
+        step = current?.phase,
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.play), { state = deal() }, enabled = !impostorRange.isEmpty())

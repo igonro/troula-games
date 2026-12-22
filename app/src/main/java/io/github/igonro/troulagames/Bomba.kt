@@ -87,6 +87,7 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
         Game.BOMBA,
         playing = current != null && current.phase != Bomba.Phase.END,
         onExit,
+        step = current?.phase,
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.play), { state = Bomba(mode, names, List(names.size) { lives }) })

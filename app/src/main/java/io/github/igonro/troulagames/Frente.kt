@@ -119,6 +119,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
         Game.FRENTE,
         playing = current != null && current.phase != TeamTurns.Phase.END,
         onExit,
+        step = current?.phase,
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.play), { state = TeamTurns(seconds, rounds, List(teams) { 0 }) })

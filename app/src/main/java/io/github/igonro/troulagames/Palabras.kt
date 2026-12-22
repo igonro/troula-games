@@ -48,6 +48,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
         Game.PALABRAS,
         playing = current != null && current.phase != TeamTurns.Phase.END,
         onExit,
+        step = current?.phase,
         actions = {
             when (current?.phase) {
                 null -> BigButton(
