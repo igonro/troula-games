@@ -91,6 +91,7 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                 Game.RESPUESTAS -> RespuestasScreen(play)
                 Game.REBANO -> RebanoScreen(play)
                 Game.CATEGORIAS -> CategoriasScreen(play)
+                Game.CAOS -> CaosScreen(play)
                 else -> error("${state.game} no se juega con varios móviles")
             }
         }
@@ -102,6 +103,7 @@ private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: 
     Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
     Game.CATEGORIAS -> CategoriasRoom(names, rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
+    Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
     else -> error("$game no se juega con varios móviles")
 }
 
@@ -136,7 +138,7 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
             },
         )
         Panel {
-            Choice(stringResource(R.string.lobby_choose_game), Game.entries.filter { it.playable && it.playsInRoom }, chosen, { chosen = it }) {
+            Choice(stringResource(R.string.lobby_choose_game), Game.entries.filter { it.playsInRoom }, chosen, { chosen = it }) {
                 it?.let { game -> stringResource(game.title) }.orEmpty()
             }
             val game = chosen ?: return@Panel

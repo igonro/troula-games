@@ -43,6 +43,10 @@ fun JSONArray.ints() = List(length()) { getInt(it) }
 interface RoomGame {
     fun view(player: Int): JSONObject
     fun act(player: Int, action: JSONObject)
+
+    /** Cada cuánto hay que llamar a [tick], si el juego avanza sin que nadie toque nada. */
+    val tickMs: Long get() = 0
+    fun tick() = Unit
 }
 
 /** Sala a la que está unido este móvil. Todo se usa desde el hilo principal. */
@@ -147,8 +151,17 @@ class HostRoom(name: String, private val port: Int = ROOM_PORT) : Room() {
     fun start(game: Game, create: (names: List<String>) -> RoomGame) {
         seats = members.toList()
         this.game = game
-        engine = create(seats.map { it.name })
+        val started = create(seats.map { it.name })
+        engine = started
         broadcast()
+        if (started.tickMs > 0) scheduleTick(started)
+    }
+
+    private fun scheduleTick(current: RoomGame): Unit = onMain(current.tickMs) {
+        if (closed || engine !== current) return@onMain
+        current.tick()
+        broadcast()
+        scheduleTick(current)
     }
 
     fun endGame() {

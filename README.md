@@ -1,10 +1,8 @@
 # Troula Games
 
-Colección de juegos de fiesta para Android pensada para jugar con amigos y familia sin internet. Se podrá compartir un móvil o conectar varios en una red local.
+Colección de juegos de fiesta para Android pensada para jugar con amigos y familia sin internet. Se puede compartir un móvil o conectar varios en una red local.
 
-> En desarrollo. Los juegos se van publicando de uno en uno.
->
-> **Ya se puede jugar a:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Teléfono escacharrado, Sintonía, La bomba, El falso artista, Pista única, Respuestas falsas, Mentalidad de rebaño, La aldea, Código secreto, Categorías, Dibuja y adivina y ¿Qué prefieres?
+**Juegos:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Teléfono escacharrado, Sintonía, La bomba, El falso artista, Pista única, Respuestas falsas, Mentalidad de rebaño, La aldea, Código secreto, Categorías, Caos cooperativo, Dibuja y adivina y ¿Qué prefieres?
 
 ## Instalar
 

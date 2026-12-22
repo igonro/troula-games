@@ -51,10 +51,10 @@ fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: ()
                 .widthIn(max = 600.dp)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            when {
-                !game.playable -> BigButton(stringResource(R.string.game_coming_soon), onClick = {}, enabled = false)
-                game.playsInRoom -> BigButton(stringResource(R.string.connect_title), onConnect)
-                else -> BigButton(stringResource(R.string.play), onPlay)
+            if (game.playsInRoom) {
+                BigButton(stringResource(R.string.connect_title), onConnect)
+            } else {
+                BigButton(stringResource(R.string.play), onPlay)
             }
         }
     }

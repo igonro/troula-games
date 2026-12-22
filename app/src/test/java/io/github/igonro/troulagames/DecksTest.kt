@@ -55,6 +55,9 @@ class DecksTest {
         assertNoRepeats(decks.cards(R.raw.frases))
         assertNoRepeats(decks.cards(R.raw.rebano))
         assertNoRepeats(decks.cards(R.raw.basta))
+        assertNoRepeats(decks.cards(R.raw.mandos))
+        // Ocho personas con seis mandos distintos cada una.
+        assertTrue(decks.cards(R.raw.mandos).size >= 48)
     }
 
     @Test
