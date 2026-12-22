@@ -4,7 +4,7 @@ Colección de juegos de fiesta para Android pensada para jugar con amigos y fami
 
 > En desarrollo. Los juegos se van publicando de uno en uno y todavía no hay conexión entre móviles.
 >
-> **Ya se puede jugar a:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Sintonía, La bomba, El falso artista, Pista única, La aldea, Dibuja y adivina y ¿Qué prefieres?
+> **Ya se puede jugar a:** Palabras prohibidas, El impostor, Tres rondas, En la frente, Sintonía, La bomba, El falso artista, Pista única, La aldea, Código secreto, Dibuja y adivina y ¿Qué prefieres?
 
 ## Instalar
 

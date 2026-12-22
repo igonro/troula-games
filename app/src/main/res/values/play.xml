@@ -351,6 +351,36 @@
     <string name="aldea_village_wins">¡Gana la aldea!</string>
     <string name="aldea_wolves_win">¡Ganan los lobos!</string>
 
+    <!-- Código secreto -->
+    <string name="codigo_coral">Coral</string>
+    <string name="codigo_blue">Azul</string>
+    <string name="codigo_neutral">Neutral</string>
+    <string name="codigo_trap">Trampa</string>
+    <string name="codigo_setup">Haced dos equipos y elegid una guía en cada uno. Las guías ven la clave y dan pistas para que su equipo encuentre todas sus palabras. Quien toque la trampa pierde.</string>
+    <string name="codigo_elsewhere">Ver la clave en otro móvil</string>
+    <string name="codigo_elsewhere_help">Las guías abren este juego en su móvil, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</string>
+    <string name="codigo_view_key">Ver una clave</string>
+    <string name="codigo_view_key_help">Escribe el código que aparece en el móvil de la partida. No enseñes la clave a tu equipo.</string>
+    <string name="codigo_close_key">Cerrar la clave</string>
+    <string name="codigo_code">Código de la partida</string>
+    <string name="codigo_code_is">Código: %1$d</string>
+    <string name="codigo_starts">Empieza el equipo %1$s.</string>
+    <string name="codigo_pass">Pasad el móvil a la guía. Los demás no podéis mirar la clave.</string>
+    <string name="codigo_pass_elsewhere">La guía piensa una pista mirando la clave en su móvil.</string>
+    <string name="codigo_i_am_guide">Soy la guía</string>
+    <string name="codigo_clue">Di en voz alta una sola palabra y cuántas del tablero tienen que ver con ella.</string>
+    <string name="codigo_number">Número de la pista</string>
+    <string name="codigo_guess">Ocultar y adivinar</string>
+    <string name="codigo_left">Quedan %1$d</string>
+    <plurals name="codigo_guesses">
+        <item quantity="one">Os queda %1$d intento. Elegid una palabra.</item>
+        <item quantity="many">Os quedan %1$d intentos. Elegid una palabra.</item>
+        <item quantity="other">Os quedan %1$d intentos. Elegid una palabra.</item>
+    </plurals>
+    <string name="codigo_reveal">Descubrir</string>
+    <string name="codigo_end_turn">Plantarse</string>
+    <string name="codigo_winner">¡Gana el equipo %1$s!</string>
+
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>

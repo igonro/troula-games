@@ -51,6 +51,7 @@ class DecksTest {
         assertNoRepeats(decks.cards(R.raw.lugares))
         assertNoRepeats(decks.cards(R.raw.categorias))
         assertNoRepeats(decks.cards(R.raw.silabas))
+        assertNoRepeats(decks.cards(R.raw.codigo))
     }
 
     @Test
