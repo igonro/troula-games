@@ -144,9 +144,9 @@ fun PlayScreen(
     }
 }
 
-/** Cuenta atrás que se reinicia al cambiar [key] y se detiene si la app pasa a segundo plano. */
+/** Segundos que quedan. Se reinicia al cambiar [key] y se detiene si la app pasa a segundo plano. */
 @Composable
-fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true, onEnd: () -> Unit) {
+fun rememberTimer(key: Any, seconds: Int, onEnd: () -> Unit): Int {
     var left by rememberSaveable(key) { mutableIntStateOf(seconds) }
     val paused = LocalPaused.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -157,12 +157,21 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true
             while (left > 0) {
                 delay(1000)
                 left--
-                if (left in 1..5) effects.tick()
             }
-            if (endSound) effects.timeUp()
             currentOnEnd()
         }
     }
+    return left
+}
+
+/** Cuenta atrás visible, con avisos en los últimos segundos. */
+@Composable
+fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true, onEnd: () -> Unit) {
+    val left = rememberTimer(key, seconds) {
+        if (endSound) effects.timeUp()
+        onEnd()
+    }
+    LaunchedEffect(left) { if (left in 1..5) effects.tick() }
     val description = pluralStringResource(R.plurals.seconds_left, left, left)
     Text(
         "$left",

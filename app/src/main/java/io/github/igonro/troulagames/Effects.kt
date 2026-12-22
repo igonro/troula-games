@@ -25,6 +25,8 @@ class Effects(context: Context, private val settings: Settings) {
     fun tick() = play(0, 880 to 40)
     fun timeUp() = play(500, 520 to 160, 390 to 160, 260 to 380)
 
+    fun boom() = play(900, 90 to 120, 60 to 200, 45 to 500)
+
     private fun play(vibrationMs: Long, vararg notes: Pair<Int, Int>) {
         if (settings.vibration && vibrationMs > 0) vibrate(vibrationMs)
         if (settings.sound) player.execute { playNotes(notes) }

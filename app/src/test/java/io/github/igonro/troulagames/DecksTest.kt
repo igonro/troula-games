@@ -49,6 +49,8 @@ class DecksTest {
     fun themesHaveNoRepeatedWords() {
         assertNoRepeats(decks.cards(R.raw.temas))
         assertNoRepeats(decks.cards(R.raw.lugares))
+        assertNoRepeats(decks.cards(R.raw.categorias))
+        assertNoRepeats(decks.cards(R.raw.silabas))
     }
 
     @Test

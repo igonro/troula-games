@@ -14,6 +14,7 @@
     <string name="deck">Mazo</string>
     <string name="teams">Equipos</string>
     <string name="rounds">Rondas</string>
+    <string name="round">Ronda %1$d</string>
     <string name="round_of">Ronda %1$d de %2$d</string>
     <string name="turn_time">Tiempo por turno</string>
     <string name="seconds">%1$d s</string>
@@ -191,4 +192,30 @@
     <string name="sintonia_rival_point">%1$s se lleva un punto.</string>
     <string name="sintonia_max">De %1$d posibles.</string>
     <string name="sintonia_dial">Posición de la aguja</string>
+
+    <!-- La bomba -->
+    <string name="bomba_categories">Categorías</string>
+    <string name="bomba_categories_help">Di algo que encaje en la categoría y pasa el móvil.</string>
+    <string name="bomba_syllables">Sílabas</string>
+    <string name="bomba_syllables_help">Di una palabra que contenga esas letras seguidas y pasa el móvil.</string>
+    <string name="bomba_letters">Letras</string>
+    <string name="bomba_letters_help">Di algo de la categoría, toca su inicial y pasa el móvil. Cada letra se usa una sola vez.</string>
+    <string name="bomba_fuse">Mecha</string>
+    <string name="bomba_short">Corta</string>
+    <string name="bomba_normal">Normal</string>
+    <string name="bomba_long">Larga</string>
+    <string name="bomba_lives">Vidas</string>
+    <string name="bomba_ready">Sentaos en círculo. Empieza quien tenga el móvil. No vale repetir respuestas ni pasar el móvil sin responder.</string>
+    <string name="bomba_light">Encender la mecha</string>
+    <string name="bomba_play">Responde y pasa el móvil.</string>
+    <string name="bomba_change">Cambiar de categoría</string>
+    <string name="bomba_change_syllable">Cambiar de sílaba</string>
+    <string name="bomba_boom">¡BUM!</string>
+    <string name="bomba_who">¿Quién tenía el móvil?</string>
+    <string name="bomba_out">Fuera</string>
+    <plurals name="bomba_lives_left">
+        <item quantity="one">%1$d vida</item>
+        <item quantity="many">%1$d vidas</item>
+        <item quantity="other">%1$d vidas</item>
+    </plurals>
 </resources>
