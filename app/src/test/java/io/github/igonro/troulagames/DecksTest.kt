@@ -59,4 +59,11 @@ class DecksTest {
         assertNoRepeats(pairs)
         pairs.forEach { assertTrue(it, cardDetails(it).size == 1 && cardDetails(it).first() != cardTitle(it)) }
     }
+
+    @Test
+    fun everyDilemmaHasTwoOptions() {
+        val cards = decks.cards(R.raw.dilemas)
+        assertNoRepeats(cards)
+        cards.forEach { assertEquals(it, 2, it.split(':').filter(String::isNotBlank).size) }
+    }
 }

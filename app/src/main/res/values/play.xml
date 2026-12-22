@@ -70,6 +70,11 @@
     <string name="your_turn">Vuestro turno</string>
     <string name="cooperative">Con un solo equipo jugáis todos juntos.</string>
     <string name="cooperative_end">Entre todos. ¿Podéis superarlo?</string>
+    <plurals name="votes">
+        <item quantity="one">%1$d voto</item>
+        <item quantity="many">%1$d votos</item>
+        <item quantity="other">%1$d votos</item>
+    </plurals>
     <plurals name="hits">
         <item quantity="one">%1$d acierto</item>
         <item quantity="many">%1$d aciertos</item>
@@ -254,4 +259,12 @@
     <string name="pista_review_help">Todos menos %1$s. Las repetidas ya están tachadas. Toca una pista para tacharla o recuperarla.</string>
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
     <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
+
+    <!-- ¿Qué prefieres? -->
+    <string name="prefieres_or">o</string>
+    <string name="prefieres_help">Contad tres y levantad la mano. Tocad una opción por cada voto.</string>
+    <string name="prefieres_minority">Que empiece a defenderse la minoría.</string>
+    <string name="prefieres_tie">¡Empate! Convenced a alguien del otro bando.</string>
+    <string name="prefieres_reset">Votar otra vez</string>
+    <string name="prefieres_next">Siguiente dilema</string>
 </resources>
