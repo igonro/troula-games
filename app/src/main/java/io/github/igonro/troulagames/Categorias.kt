@@ -90,10 +90,11 @@ class CategoriasRoom(
         }
     }
 
-    /** Se anula si protesta más de la mitad de los demás. */
+    /** Se anula si protesta más de la mitad de los demás. Si solo juegan dos, tienen que estar de acuerdo. */
     private fun valid(player: Int): Boolean {
         val against = objections[player].count { it != player }
-        return startsWith(answers[player][category], letter) && against * 2 <= names.size - 1
+        val rejected = if (names.size == 2) objections[player].size == 2 else against * 2 > names.size - 1
+        return startsWith(answers[player][category], letter) && !rejected
     }
 
     private fun points(player: Int): Int {
@@ -128,6 +129,7 @@ class CategoriasRoom(
             Phase.REVIEW -> view
                 .put("letter", "$letter")
                 .put("category", categories[category])
+                .put("two", names.size == 2)
                 .put("stoppedBy", stoppedBy?.let(names::get).orEmpty())
                 .put(
                     "answers",
@@ -138,7 +140,7 @@ class CategoriasRoom(
                                 .put("text", answers[it][category])
                                 .put("points", points(it))
                                 .put("objections", objections[it].size)
-                                .put("mine", it == player)
+                                .put("canObject", it != player || names.size == 2)
                         },
                     ),
                 )
@@ -212,7 +214,7 @@ fun CategoriasScreen(play: RoomPlay) {
                     },
                 )
                 Headline(view.getString("category"))
-                Hint(stringResource(R.string.categorias_review))
+                Hint(stringResource(if (view.getBoolean("two")) R.string.categorias_review_two else R.string.categorias_review))
                 view.getJSONArray("answers").objects().forEachIndexed { index, answer ->
                     ReviewedAnswer(answer) { play.send(JSONObject().put("object", index)) }
                 }
@@ -235,7 +237,7 @@ private fun ReviewedAnswer(answer: JSONObject, onObject: () -> Unit) {
     Surface(
         onObject,
         Modifier.fillMaxWidth(),
-        enabled = text.isNotEmpty() && !answer.getBoolean("mine"),
+        enabled = text.isNotEmpty() && answer.getBoolean("canObject"),
         shape = CardShape,
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {

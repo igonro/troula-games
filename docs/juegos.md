@@ -138,7 +138,7 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 |---|---|---|---|
 | 16. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
 | 17. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
-| 18. Dibuja y adivina | 4 o más | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
+| 18. Dibuja y adivina | 3 o más (4 con un solo móvil) | Dibujar un concepto para que lo adivinen a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
 | 19. ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
 
 ## Organización del catálogo

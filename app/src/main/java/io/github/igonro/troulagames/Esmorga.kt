@@ -225,7 +225,7 @@ data class Esmorga(
         return when (surprise) {
             Surprise.STAR_MOVES -> base.moveStars(stars, random)
             Surprise.RAIN -> base.copy(sides = sides.map { it.earn(TILE_COINS) })
-            Surprise.TAX -> base.pay(others.maxBy { sides[it].coins }, current, TILE_COINS)
+            Surprise.TAX -> others.maxBy { sides[it].coins }.let { base.copy(rival = it).pay(it, current, TILE_COINS) }
             Surprise.SWAP -> {
                 val other = others.random(random)
                 base.copy(rival = other).change(current) { copy(square = sides[other].square) }.change(other) { copy(square = side.square) }

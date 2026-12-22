@@ -292,6 +292,7 @@
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
     <string name="pista_you_guess">Te toca adivinar</string>
     <string name="pista_reviewing">Los demás están revisando las pistas.</string>
+    <string name="pista_which">Cada persona da dos pistas. Esta es la %1$d.ª</string>
     <string name="pista_show">Enseñar a %1$s</string>
     <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
 
@@ -378,6 +379,7 @@
     <string name="aldea_village_wins">¡Gana la aldea!</string>
     <string name="aldea_wolves_win">¡Ganan los lobos!</string>
     <string name="aldea_night">Noche %1$d</string>
+    <string name="aldea_wolf_alone">Elige a tu víctima.</string>
     <string-array name="aldea_room_night">
         <item>Elegid todos los lobos a la misma víctima.</item>
         <item>¿A quién quieres investigar?</item>
@@ -468,6 +470,7 @@
     <string name="categorias_stopped">%1$s ha dicho «¡Basta!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
     <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría.</string>
+    <string name="categorias_review_two">Si una respuesta no vale, tocadla los dos para anularla.</string>
     <plurals name="categorias_objections">
         <item quantity="one">%1$d protesta</item>
         <item quantity="many">%1$d protestas</item>

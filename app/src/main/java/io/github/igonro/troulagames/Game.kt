@@ -40,7 +40,7 @@ enum class Game(
     FRENTE(R.string.frente_name, R.string.frente_tagline, R.array.frente_steps, R.drawable.game_frente, SKY, ONE, 2),
     TELEFONO(R.string.telefono_name, R.string.telefono_tagline, R.array.telefono_steps, R.drawable.game_telefono, VIOLET, SEVERAL, 4, 16),
     SINTONIA(R.string.sintonia_name, R.string.sintonia_tagline, R.array.sintonia_steps, R.drawable.game_sintonia, PINK, ONE, 2),
-    BOMBA(R.string.bomba_name, R.string.bomba_tagline, R.array.bomba_steps, R.drawable.game_bomba, CORAL, ONE, 2),
+    BOMBA(R.string.bomba_name, R.string.bomba_tagline, R.array.bomba_steps, R.drawable.game_bomba, CORAL, ONE, 2, 20),
     ARTISTA(R.string.artista_name, R.string.artista_tagline, R.array.artista_steps, R.drawable.game_artista, MINT, ONE_OR_MORE, 4, 12),
     PREGUNTAS(R.string.preguntas_name, R.string.preguntas_tagline, R.array.preguntas_steps, R.drawable.game_preguntas, VIOLET, ONE_OR_MORE, 2, 20),
     PISTA(R.string.pista_name, R.string.pista_tagline, R.array.pista_steps, R.drawable.game_pista, YELLOW, ONE_OR_MORE, 3, 10),
@@ -49,9 +49,10 @@ enum class Game(
     GATILLO(R.string.gatillo_name, R.string.gatillo_tagline, R.array.gatillo_steps, R.drawable.game_gatillo, YELLOW, SEVERAL, 2, 20),
     ALDEA(R.string.aldea_name, R.string.aldea_tagline, R.array.aldea_steps, R.drawable.game_aldea, VIOLET, ONE_OR_MORE, 5, 20),
     CODIGO(R.string.codigo_name, R.string.codigo_tagline, R.array.codigo_steps, R.drawable.game_codigo, CORAL, ONE_OR_MORE, 4),
-    CATEGORIAS(R.string.categorias_name, R.string.categorias_tagline, R.array.categorias_steps, R.drawable.game_categorias, MINT, SEVERAL, 2),
+    CATEGORIAS(R.string.categorias_name, R.string.categorias_tagline, R.array.categorias_steps, R.drawable.game_categorias, MINT, SEVERAL, 2, 20),
     CAOS(R.string.caos_name, R.string.caos_tagline, R.array.caos_steps, R.drawable.game_caos, VIOLET, SEVERAL, 2, 8),
-    DIBUJA(R.string.dibuja_name, R.string.dibuja_tagline, R.array.dibuja_steps, R.drawable.game_dibuja, PINK, ONE_OR_MORE, 4),
+    /** Con un solo móvil es por equipos y hacen falta cuatro. La preparación ya lo avisa. */
+    DIBUJA(R.string.dibuja_name, R.string.dibuja_tagline, R.array.dibuja_steps, R.drawable.game_dibuja, PINK, ONE_OR_MORE, 3),
     PREFIERES(R.string.prefieres_name, R.string.prefieres_tagline, R.array.prefieres_steps, R.drawable.game_prefieres, YELLOW, ONE, 2),
     ;
 

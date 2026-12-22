@@ -50,11 +50,11 @@ data class Pista(
 
     val guesser get() = round % names.size
 
-    /** Con tres jugadores, cada persona da dos pistas para que no se queden en nada. */
+    /** Con tres jugadores, cada persona da dos pistas seguidas, para que no se queden en nada. */
     val writers: List<Int>
         get() {
             val others = List(names.size - 1) { (guesser + 1 + it) % names.size }
-            return if (names.size == 3) others + others else others
+            return if (names.size == 3) others.flatMap { listOf(it, it) } else others
         }
     val writer get() = writers[clues.size]
     val isLastRound get() = round == rounds - 1
@@ -64,7 +64,7 @@ data class Pista(
     fun write(text: String): Pista {
         val all = clues + Clue(writer, text.trim())
         val done = all.size == writers.size
-        return copy(clues = if (done) discardRepeated(all) else all, phase = if (done) Phase.REVIEW else Phase.WRITE, revealed = false)
+        return copy(clues = if (done) discardRepeated(all) else all, phase = if (done) Phase.REVIEW else Phase.WRITE, revealed = !done && writers[all.size] == writer)
     }
 
     fun toggle(index: Int) = copy(clues = clues.mapIndexed { i, it -> if (i == index) it.copy(valid = !it.valid) else it })
@@ -104,7 +104,10 @@ fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((P
                 } else {
                     BigButton(stringResource(R.string.i_am, current.names[current.writer]), { state = current.copy(revealed = true) })
                 }
-                Pista.Phase.REVIEW -> BigButton(stringResource(R.string.hide), { state = current.copy(phase = Pista.Phase.GUESS) })
+                Pista.Phase.REVIEW -> BigButton(
+                    stringResource(R.string.pista_show, current.names[current.guesser]),
+                    { state = current.copy(phase = Pista.Phase.GUESS) },
+                )
                 Pista.Phase.GUESS -> if (current.revealed) {
                     SecondaryButton(stringResource(R.string.impostor_guess_wrong), {
                         party.effects.foul()
@@ -141,6 +144,7 @@ fun PistaGame(party: Party, onExit: () -> Unit, start: Pista? = null, onEnd: ((P
             }
             Pista.Phase.WRITE -> if (current.revealed) {
                 WordCard(current.word, Game.PISTA.color)
+                if (current.names.size == 3) Hint(stringResource(R.string.pista_which, current.clues.size % 2 + 1))
                 ClueField(text, current.word) { text = it }
             } else {
                 PassPhone(current.names[current.writer])

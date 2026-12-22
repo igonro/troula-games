@@ -90,7 +90,7 @@
     <!-- Sorpresas. -->
     <string name="surprise_star">¡Las estrellas se han ido a otras casillas!</string>
     <string name="surprise_rain">¡Lluvia de monedas! Todo el mundo gana 3.</string>
-    <string name="surprise_tax">Quien más monedas tiene de los demás te da 3.</string>
+    <string name="surprise_tax">%1$s, que tiene más monedas, te da 3.</string>
     <string name="surprise_swap">Cambias de sitio con %1$s.</string>
     <string name="surprise_again">¡Tiras otra vez!</string>
     <string name="surprise_treat">Invitas tú: das 1 moneda a cada uno.</string>
@@ -119,7 +119,7 @@
     <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
     <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 monedas, y las repetidas, 1.</string>
-    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes acertéis, más puntos. Los tres primeros ganan 5, 3 y 1 monedas.</string>
+    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. El primer puesto gana 5 monedas, el segundo 3 y el tercero 1.</string>
     <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. La primera persona que acierte cada una gana 3 monedas.</string>
     <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 monedas.</string>
     <!-- Por equipos. -->

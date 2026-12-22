@@ -17,7 +17,7 @@ class PistaPlayTest : PlayTest() {
             tap("Listo")
         }
         shows("Revisad las pistas")
-        tap("Ocultar")
+        tap("Enseñar a Jugador 1")
         tap("Soy Jugador 1")
         shows("zigzag")
         rule.onNodeWithText("xilófono").assertDoesNotExist()

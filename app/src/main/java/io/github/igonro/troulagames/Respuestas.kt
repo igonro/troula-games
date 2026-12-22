@@ -49,7 +49,7 @@ class RespuestasRoom(private val names: List<String>, private val rounds: Int, p
             Phase.VOTE -> {
                 val option = options.getOrNull(action.optInt("vote", -1))
                 if (option != null && player !in votes && player !in option.authors) votes[player] = options.indexOf(option)
-                if (force || votes.size == names.size) finishRound()
+                if (force || names.indices.none(::mustVote)) finishRound()
             }
             Phase.RESULT -> if (player == 0 && action.has("next")) nextRound()
             Phase.END -> Unit
@@ -67,11 +67,15 @@ class RespuestasRoom(private val names: List<String>, private val rounds: Int, p
         }
     }
 
+    /** Si aún tiene que votar. No vota quien solo podría elegir la verdadera, porque las demás son suyas. */
+    private fun mustVote(player: Int) = player !in votes && options.count { player !in it.authors } > 1
+
     private fun startVote() {
         val invented = answers.entries.groupBy({ normalized(it.value) }, { it.key })
             .map { (_, authors) -> Option(answers.getValue(authors.first()), authors) }
         options = (invented + Option(truth, emptyList())).shuffled()
         phase = Phase.VOTE
+        if (names.indices.none(::mustVote)) finishRound()
     }
 
     private fun finishRound() {
@@ -103,8 +107,8 @@ class RespuestasRoom(private val names: List<String>, private val rounds: Int, p
                 .put("tooGood", player in tooGood)
                 .put("waiting", JSONArray(names.filterIndexed { i, _ -> i !in answers }))
             Phase.VOTE -> view
-                .put("done", player in votes)
-                .put("waiting", JSONArray(names.filterIndexed { i, _ -> i !in votes }))
+                .put("done", !mustVote(player))
+                .put("waiting", JSONArray(names.filterIndexed { i, _ -> mustVote(i) }))
                 .put("options", JSONArray(options.map { JSONObject().put("text", it.text).put("mine", player in it.authors) }))
             Phase.RESULT -> view.put(
                 "options",

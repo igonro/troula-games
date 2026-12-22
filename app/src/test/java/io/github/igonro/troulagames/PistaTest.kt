@@ -33,7 +33,7 @@ class PistaTest {
         val game = Pista(listOf("A", "B", "C", "D"), rounds = 2, round = 1)
         assertEquals(1, game.guesser)
         assertEquals(listOf(2, 3, 0), game.writers)
-        assertEquals(listOf(1, 2, 1, 2), Pista(listOf("A", "B", "C"), rounds = 1).writers)
+        assertEquals(listOf(1, 1, 2, 2), Pista(listOf("A", "B", "C"), rounds = 1).writers)
     }
 
     @Test
@@ -46,5 +46,15 @@ class PistaTest {
         val end = second.result(false).next()
         assertEquals(Pista.Phase.END, end.phase)
         assertEquals(1, end.hits)
+    }
+
+    @Test
+    fun withThreePeopleEachOneWritesBothCluesInARow() {
+        var game = Pista(listOf("A", "B", "C"), rounds = 1).start("sol").copy(revealed = true)
+        game = game.write("luz")
+        // Sigue la misma persona, así que no hay que pasar el móvil.
+        assertEquals(1 to true, game.writer to game.revealed)
+        game = game.write("día")
+        assertEquals(2 to false, game.writer to game.revealed)
     }
 }

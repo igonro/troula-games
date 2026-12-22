@@ -65,6 +65,19 @@ class CategoriasTest {
     }
 
     @Test
+    fun twoPeopleHaveToAgreeToRejectAnAnswer() {
+        val pair = CategoriasRoom(listOf("A", "B"), rounds = 1) { count -> List(count) { "Categoría $it" } }
+        pair.act(1, JSONObject().put("draft", JSONArray(listOf(pair.view(0).getString("letter") + "xyz"))))
+        pair.act(0, JSONObject().put("timeUp", true))
+        val objection = JSONObject().put("object", 1)
+        fun points() = pair.view(0).getJSONArray("answers").getJSONObject(1).getInt("points")
+        pair.act(0, objection)
+        assertEquals(10, points())
+        pair.act(1, objection)
+        assertEquals(0, points())
+    }
+
+    @Test
     fun addsThePointsOfEveryCategory() {
         draft(3, "aa", "bb", "cc", "dd", "ee", "ff", stop = true)
         repeat(6) { next() }

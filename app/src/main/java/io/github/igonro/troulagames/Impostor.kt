@@ -163,7 +163,7 @@ fun ImpostorSetup(options: ImpostorOptions, players: Int, onChange: (ImpostorOpt
         } else {
             // En una sala puede que aún no haya entrado nadie más.
             val range = 1..maxImpostors(players).coerceAtLeast(1)
-            Stepper(stringResource(R.string.impostors), options.impostors.coerceIn(range), range) { onChange(options.copy(impostors = it)) }
+            if (range.last > 1) Stepper(stringResource(R.string.impostors), options.impostors.coerceIn(range), range) { onChange(options.copy(impostors = it)) }
         }
         if (mode == ImpostorMode.CLASSIC) {
             Toggle(stringResource(R.string.impostor_show_hint), options.showHint) { onChange(options.copy(showHint = it)) }

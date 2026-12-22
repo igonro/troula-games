@@ -143,7 +143,7 @@ class AldeaRoom(private val names: List<String>, roles: List<AldeaRole>) : RoomG
                 view.put("shoots", shoots)
                 if (shoots) view.put("targets", JSONArray(game.alive.sorted().map(::target)))
             }
-            Phase.DAY -> view.put("targets", targetsToJson(player)).put("nobody", choices[player] == NOBODY)
+            Phase.DAY -> view.put("targets", targetsToJson(player)).put("nobody", choices[player] == NOBODY).put("voted", player in choices)
                 .put("waiting", namesOf(game.alive - choices.keys))
             Phase.OUT -> view.put("fallen", JSONArray(game.fallen.map(::reveal))).put(
                 "votes",
@@ -197,7 +197,8 @@ fun AldeaScreen(play: RoomPlay) {
                 Phase.HUNTER -> if (!view.getBoolean("shoots")) ForceButton(play)
                 Phase.DAY -> {
                     if (alive) VoteButton(stringResource(R.string.aldea_nobody), view.getBoolean("nobody")) { send("target", NOBODY) }
-                    ForceButton(play)
+                    // No aparece hasta votar, para que no se corte el debate sin querer.
+                    if (!alive || view.getBoolean("voted")) ForceButton(play)
                 }
                 Phase.DAWN, Phase.OUT -> HostNext(play)
                 Phase.VOTE -> Unit
@@ -226,7 +227,8 @@ fun AldeaScreen(play: RoomPlay) {
                         WordCard(stringResource(R.string.aldea_role_of, seen.getString("name"), result), Game.ALDEA.color)
                     }
                     else -> {
-                        Hint(stringArrayResource(R.array.aldea_room_night)[role.ordinal])
+                        val alone = role == AldeaRole.WOLF && view.getJSONArray("wolves").length() == 0
+                        Hint(if (alone) stringResource(R.string.aldea_wolf_alone) else stringArrayResource(R.array.aldea_room_night)[role.ordinal])
                         Mates(view)
                         Targets(view) { send("target", it) }
                     }

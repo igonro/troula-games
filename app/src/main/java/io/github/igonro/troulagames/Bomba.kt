@@ -25,7 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.io.Serializable
 
-private val BombaPlayers = Game.BOMBA.minPlayers..20
+private val BombaPlayers = Game.BOMBA.minPlayers..Game.BOMBA.maxPlayers
 
 /** Sin las letras por las que empiezan pocas palabras. */
 private const val LETTERS = "ABCDEFGILMNOPRSTV"

@@ -112,7 +112,11 @@ fun RoomScreen(
         state.game == null && inMatch -> Unit
         state.game == null && room is HostRoom -> HostLobby(state, chosen, onBack, onClose = leave)
         state.game == null -> LeaveGuard(playing = true, leave) { askLeave ->
-            DetailScreen(stringResource(R.string.lobby_title), askLeave) {
+            DetailScreen(
+                stringResource(R.string.lobby_title),
+                askLeave,
+                actions = { SecondaryButton(stringResource(R.string.web_leave), leave) },
+            ) {
                 Players(state)
                 Hint(stringResource(R.string.lobby_guest, state.players.first().name))
             }
@@ -327,7 +331,9 @@ fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
 @Composable
 fun HostNext(play: RoomPlay, label: Int = R.string.next) {
     if (play.isHost) {
-        BigButton(stringResource(label), { play.send(JSONObject().put("next", true)) })
+        // En el tablero no hay pantalla final: se vuelve directamente a él.
+        val shown = if (play.onBoard && label == R.string.see_result) R.string.next else label
+        BigButton(stringResource(shown), { play.send(JSONObject().put("next", true)) })
     } else {
         Hint(stringResource(R.string.host_continues, play.hostName))
     }

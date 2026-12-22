@@ -836,7 +836,7 @@ const screens = {
     return {
       content: [
         top,
-        view.groups.map(it => h('div', { class: it.wins ? 'card' : 'panel' }, title(it.text), h('p', null, it.names.join(', ')))),
+        view.groups.map(it => option(it.wins ? 'right' : '', {}, title(it.text), h('p', null, it.names.join(', ')))),
         view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), scores(view)],
       ],
       actions: hostContinues(),
@@ -940,8 +940,8 @@ const screens = {
       step: view.category,
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
-        big(view.category), hint(t.categorias_review),
-        view.answers.map((it, i) => h('button', { class: 'answer', disabled: it.mine || !it.text, onclick: () => send({ object: i }) },
+        big(view.category), hint(view.two ? t.categorias_review_two : t.categorias_review),
+        view.answers.map((it, i) => h('button', { class: 'answer', disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
           h('div', { class: 'row' },
             h('div', null, title(it.text || '—'), h('p', { class: 'soft' }, it.name),
               it.objections > 0 && h('p', { class: 'error' }, plural(t.categorias_objections, it.objections))),
@@ -1130,7 +1130,7 @@ const screens = {
           big(f(t.aldea_night, view.night)), shot,
           !alive ? hint(t.aldea_you_are_out) : view.done ? hint(t.aldea_sleeping)
             : seen ? card(f(t.aldea_role_of, seen.name, seen.wolf ? role('WOLF') : t.aldea_not_wolf))
-              : [hint(t.aldea_room_night[view.role]), mates(), targets()],
+              : [hint(view.role === 'WOLF' && !view.wolves.length ? t.aldea_wolf_alone : t.aldea_room_night[view.role]), mates(), targets()],
         ],
         actions: seen && !view.done && mainButton(t.done, () => send({ done: true })),
       }

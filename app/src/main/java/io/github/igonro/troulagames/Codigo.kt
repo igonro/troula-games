@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -129,7 +130,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
                         typedCode = ""
                     })
                 } else {
-                    SecondaryButton(stringResource(R.string.codigo_view_key), { viewingKey = true })
+                    TextButton({ viewingKey = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.codigo_view_key)) }
                     BigButton(stringResource(R.string.start_match), ::start)
                 }
                 Codigo.Phase.PASS -> BigButton(stringResource(R.string.codigo_i_am_guide), {

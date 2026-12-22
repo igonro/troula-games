@@ -192,7 +192,7 @@ class MinisPlayTest : PlayTest() {
             rule.onNodeWithText("Pista de una palabra").performTextInput(listOf("xilófono", "zigzag", "kiwi")[index])
             tap("Listo")
         }
-        tap("Ocultar")
+        tap("Enseñar a Leo")
         tap("Soy Leo")
         tap("Ha acertado")
         finish()

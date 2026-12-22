@@ -51,6 +51,23 @@ class RespuestasTest {
     }
 
     @Test
+    fun nobodyGetsTheTruthForFree() {
+        // Solo quedaría la verdadera para elegir, así que no se vota.
+        repeat(3) { write(it, "Cinco") }
+        assertEquals("RESULT", game.view(0).getString("phase"))
+        assertEquals(listOf(0, 0, 0), points())
+        game.act(0, JSONObject().put("next", true))
+        write(0, "Cinco")
+        write(1, "Cinco")
+        game.act(0, JSONObject().put("force", true))
+        assertTrue(game.view(0).getBoolean("done"))
+        assertEquals("[\"C\"]", game.view(0).getJSONArray("waiting").toString())
+        vote(2, "Cinco")
+        assertEquals("RESULT", game.view(0).getString("phase"))
+        assertEquals(listOf(1, 1, 0), points())
+    }
+
+    @Test
     fun endsAfterTheAgreedRounds() {
         repeat(2) { round ->
             assertEquals(round + 1, game.view(1).getInt("round"))

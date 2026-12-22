@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -7,7 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -168,18 +172,14 @@ fun RebanoScreen(play: RoomPlay) {
                 val canMerge = phase == "REVIEW" && play.isHost
                 if (canMerge) Hint(stringResource(R.string.rebano_merge))
                 view.getJSONArray("groups").objects().forEachIndexed { index, group ->
-                    val label = "${group.getString("text")}\n${group.getJSONArray("names").strings().joinToString(", ")}"
-                    when {
-                        group.getBoolean("wins") || merging == index -> BigButton(label, { merging = null })
-                        else -> SecondaryButton(label, {
-                            val first = merging
-                            if (canMerge && first == null) {
-                                merging = index
-                            } else if (canMerge) {
-                                play.send(JSONObject().put("merge", JSONArray(listOf(first, index))))
-                                merging = null
-                            }
-                        })
+                    val mark = if (group.getBoolean("wins")) Mark.RIGHT else if (merging == index) Mark.CHOSEN else Mark.NONE
+                    OptionCard(mark, enabled = canMerge, {
+                        val first = merging
+                        merging = if (first == null) index else null
+                        if (first != null && first != index) play.send(JSONObject().put("merge", JSONArray(listOf(first, index))))
+                    }, Modifier.padding(12.dp)) {
+                        Text(group.getString("text"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+                        Text(group.getJSONArray("names").strings().joinToString(", "), textAlign = TextAlign.Center)
                     }
                 }
                 if (phase == "RESULT") {

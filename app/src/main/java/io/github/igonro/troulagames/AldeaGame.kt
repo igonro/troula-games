@@ -76,7 +76,7 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (!oneNight) {
-                        Stepper(stringResource(R.string.aldea_wolves), wolves, wolvesRange) { chosenWolves = it }
+                        if (wolvesRange.last > 1) Stepper(stringResource(R.string.aldea_wolves), wolves, wolvesRange) { chosenWolves = it }
                         Toggle(stringResource(R.string.aldea_doctor), doctor) { doctor = it }
                         Toggle(stringResource(R.string.aldea_hunter), hunter) { hunter = it }
                     }
