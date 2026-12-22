@@ -125,6 +125,7 @@ private fun PlayGame(game: Game, party: Party, onExit: () -> Unit) {
         Game.PALABRAS -> PalabrasGame(party, onExit)
         Game.IMPOSTOR -> ImpostorGame(party, onExit)
         Game.RONDAS -> RondasGame(party, onExit)
+        Game.FRENTE -> FrenteGame(party, onExit)
         else -> error("$game todavía no se puede jugar")
     }
 }

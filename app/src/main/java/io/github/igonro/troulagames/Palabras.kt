@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import java.io.Serializable
 
 private const val MAX_PASSES = 3
 
@@ -29,43 +28,9 @@ enum class PalabrasDeck(@param:StringRes val label: Int, val section: String) {
     CUSTOM(R.string.palabras_custom, ""),
 }
 
-data class Palabras(
-    val deck: PalabrasDeck,
-    val seconds: Int,
-    val rounds: Int,
-    val scores: List<Int>,
-    val turn: Int = 0,
-    val phase: Phase = Phase.READY,
-    val card: String = "",
-    val played: List<Played> = emptyList(),
-) : Serializable {
-    enum class Phase { READY, PLAY, SUMMARY, END }
-
-    val team get() = turn % scores.size
-    val round get() = turn / scores.size + 1
-    val isLastTurn get() = turn == rounds * scores.size - 1
-    val passesLeft get() = MAX_PASSES - played.count { it.outcome == Outcome.PASS }
-    val turnPoints get() = played.sumOf { it.outcome.points }
-
-    fun start(card: String) = copy(phase = Phase.PLAY, card = card, played = emptyList())
-
-    fun resolve(outcome: Outcome, nextCard: String) = copy(card = nextCard, played = played + Played(card, outcome))
-
-    /** La carta que queda a medias entra en el resumen por si se acertó en el último segundo. */
-    fun timeUp() = copy(phase = Phase.SUMMARY, played = played + Played(card, Outcome.PASS))
-
-    fun correct(index: Int) = copy(played = played.change(index, Outcome.entries))
-
-    fun endTurn() = copy(
-        scores = scores.mapIndexed { i, score -> if (i == team) score + turnPoints else score },
-        turn = if (isLastTurn) turn else turn + 1,
-        phase = if (isLastTurn) Phase.END else Phase.READY,
-    )
-}
-
 @Composable
 fun PalabrasGame(party: Party, onExit: () -> Unit) {
-    var state by rememberSaveable { mutableStateOf<Palabras?>(null) }
+    var state by rememberSaveable { mutableStateOf<TeamTurns?>(null) }
     var deck by rememberSaveable { mutableStateOf(PalabrasDeck.CLASSIC) }
     var teams by rememberSaveable { mutableIntStateOf(2) }
     var rounds by rememberSaveable { mutableIntStateOf(3) }
@@ -76,35 +41,35 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
         else -> party.decks.sections(R.raw.palabras).getValue(deck.section)
     }
 
-    fun draw(deck: PalabrasDeck) = party.decks.draw("palabras", cards(deck))
+    fun draw() = party.decks.draw("palabras", cards(deck))
 
     val current = state
     PlayScreen(
         Game.PALABRAS,
-        playing = current != null && current.phase != Palabras.Phase.END,
+        playing = current != null && current.phase != TeamTurns.Phase.END,
         onExit,
         actions = {
             when (current?.phase) {
                 null -> BigButton(
                     stringResource(R.string.play),
-                    { state = Palabras(deck, seconds, rounds, List(teams) { 0 }) },
+                    { state = TeamTurns(seconds, rounds, List(teams) { 0 }) },
                     enabled = deck != PalabrasDeck.CUSTOM || cards(deck).isNotEmpty(),
                 )
-                Palabras.Phase.READY ->
-                    BigButton(stringResource(R.string.start_turn), { state = current.start(draw(current.deck)) })
-                Palabras.Phase.PLAY -> PlayActions(current.passesLeft) { outcome ->
+                TeamTurns.Phase.READY ->
+                    BigButton(stringResource(R.string.start_turn), { state = current.start(draw()) })
+                TeamTurns.Phase.PLAY -> PlayActions(MAX_PASSES - current.played.count { it.outcome == Outcome.PASS }) { outcome ->
                     when (outcome) {
                         Outcome.HIT -> party.effects.hit()
                         Outcome.PASS -> party.effects.pass()
                         Outcome.FOUL -> party.effects.foul()
                     }
-                    state = current.resolve(outcome, draw(current.deck))
+                    state = current.resolve(outcome, draw())
                 }
-                Palabras.Phase.SUMMARY -> BigButton(
+                TeamTurns.Phase.SUMMARY -> BigButton(
                     stringResource(if (current.isLastTurn) R.string.see_result else R.string.next_turn),
                     { state = current.endTurn() },
                 )
-                Palabras.Phase.END -> EndActions({ state = null }, onExit)
+                TeamTurns.Phase.END -> EndActions({ state = null }, onExit)
             }
         },
     ) {
@@ -132,13 +97,13 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                     SecondsChoice(seconds) { seconds = it }
                 }
             }
-            Palabras.Phase.READY -> {
+            TeamTurns.Phase.READY -> {
                 Headline(teamName(current.team))
                 Hint(stringResource(R.string.round_of, current.round, current.rounds))
                 Hint(stringResource(R.string.palabras_ready))
                 TeamScores(current.scores)
             }
-            Palabras.Phase.PLAY -> {
+            TeamTurns.Phase.PLAY -> {
                 Countdown(current.turn, current.seconds, party.effects) { state = state?.timeUp() }
                 WordCard(cardTitle(current.card), Game.PALABRAS.color) {
                     val forbidden = cardDetails(current.card)
@@ -146,12 +111,12 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                     forbidden.forEach { Text(it, style = MaterialTheme.typography.titleLarge) }
                 }
             }
-            Palabras.Phase.SUMMARY -> {
+            TeamTurns.Phase.SUMMARY -> {
                 Headline(pluralStringResource(R.plurals.points, current.turnPoints, current.turnPoints))
                 Hint(stringResource(R.string.summary_hint))
-                PlayedCards(current.played) { state = current.correct(it) }
+                PlayedCards(current.played) { state = current.correct(it, Outcome.entries) }
             }
-            Palabras.Phase.END -> TeamResult(current.scores)
+            TeamTurns.Phase.END -> TeamResult(current.scores)
         }
     }
 }

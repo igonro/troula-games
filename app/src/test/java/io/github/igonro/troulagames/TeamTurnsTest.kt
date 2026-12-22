@@ -3,8 +3,8 @@ package io.github.igonro.troulagames
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class PalabrasTest {
-    private val game = Palabras(PalabrasDeck.CLASSIC, seconds = 60, rounds = 2, scores = listOf(0, 0))
+class TeamTurnsTest {
+    private val game = TeamTurns(seconds = 60, rounds = 2, scores = listOf(0, 0))
 
     @Test
     fun addsThePointsOfTheTurnToItsTeam() {
@@ -19,24 +19,17 @@ class PalabrasTest {
     fun countsTheLastCardWhenCorrected() {
         val summary = game.start("a").timeUp()
         assertEquals(listOf(Played("a", Outcome.PASS)), summary.played)
-        val corrected = summary.correct(0)
+        val corrected = summary.correct(0, Outcome.entries)
         assertEquals(Outcome.FOUL, corrected.played[0].outcome)
-        assertEquals(1, corrected.correct(0).turnPoints)
-    }
-
-    @Test
-    fun limitsPassesPerTurn() {
-        val turn = game.start("a").resolve(Outcome.PASS, "b").resolve(Outcome.PASS, "c")
-        assertEquals(1, turn.passesLeft)
-        assertEquals(3, turn.timeUp().endTurn().start("d").passesLeft)
+        assertEquals(1, corrected.correct(0, Outcome.entries).turnPoints)
     }
 
     @Test
     fun endsWhenAllTeamsHavePlayedTheirRounds() {
         var state = game
         repeat(3) { state = state.start("a").timeUp().endTurn() }
-        assertEquals(Palabras.Phase.READY, state.phase)
+        assertEquals(TeamTurns.Phase.READY, state.phase)
         assertEquals(2, state.round)
-        assertEquals(Palabras.Phase.END, state.start("a").timeUp().endTurn().phase)
+        assertEquals(TeamTurns.Phase.END, state.start("a").timeUp().endTurn().phase)
     }
 }

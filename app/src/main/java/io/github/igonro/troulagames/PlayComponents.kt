@@ -2,6 +2,7 @@ package io.github.igonro.troulagames
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,8 +27,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -68,17 +71,11 @@ import java.io.Serializable
 import kotlinx.coroutines.delay
 
 /** Los temporizadores se detienen mientras se pregunta si salir de la partida. */
-private val LocalPaused = compositionLocalOf { false }
+val LocalPaused = compositionLocalOf { false }
 
-/** Marco de las partidas. Mantiene la pantalla encendida y, con [playing], pide confirmación antes de salir. */
+/** Mantiene la pantalla encendida y, con [playing], pide confirmación antes de salir. [content] recibe cómo salir. */
 @Composable
-fun PlayScreen(
-    game: Game,
-    playing: Boolean,
-    onExit: () -> Unit,
-    actions: @Composable ColumnScope.() -> Unit,
-    content: @Composable ColumnScope.() -> Unit,
-) {
+fun LeaveGuard(playing: Boolean, onExit: () -> Unit, content: @Composable (leave: () -> Unit) -> Unit) {
     var leaving by rememberSaveable { mutableStateOf(false) }
     val view = LocalView.current
     DisposableEffect(view) {
@@ -86,46 +83,9 @@ fun PlayScreen(
         onDispose { view.keepScreenOn = false }
     }
     BackHandler(playing) { leaving = true }
-
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Surface(Modifier.fillMaxWidth(), color = game.color, contentColor = Ink) {
-            Row(
-                Modifier
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
-                    .padding(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                BackButton({ if (playing) leaving = true else onExit() })
-                Text(
-                    stringResource(game.title),
-                    Modifier.padding(start = 4.dp).semantics { heading() },
-                    style = MaterialTheme.typography.titleLarge,
-                )
-            }
-        }
-        CompositionLocalProvider(LocalPaused provides leaving) {
-            Column(
-                Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                    .widthIn(max = 600.dp)
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                Arrangement.spacedBy(16.dp),
-                content = content,
-            )
-        }
-        Column(
-            Modifier
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                .widthIn(max = 600.dp)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            Arrangement.spacedBy(8.dp),
-            content = actions,
-        )
+    CompositionLocalProvider(LocalPaused provides leaving) {
+        content { if (playing) leaving = true else onExit() }
     }
-
     if (leaving) {
         AlertDialog(
             onDismissRequest = { leaving = false },
@@ -137,9 +97,56 @@ fun PlayScreen(
     }
 }
 
+/** Marco de las partidas: cabecera del juego, contenido que se desplaza y botones siempre a la vista. */
+@Composable
+fun PlayScreen(
+    game: Game,
+    playing: Boolean,
+    onExit: () -> Unit,
+    actions: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) = LeaveGuard(playing, onExit) { leave ->
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Surface(Modifier.fillMaxWidth(), color = game.color, contentColor = Ink) {
+            Row(
+                Modifier
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
+                    .padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BackButton(leave)
+                Text(
+                    stringResource(game.title),
+                    Modifier.padding(start = 4.dp).semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            }
+        }
+        Column(
+            Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                .widthIn(max = 600.dp)
+                .fillMaxWidth()
+                .padding(16.dp),
+            Arrangement.spacedBy(16.dp),
+            content = content,
+        )
+        Column(
+            Modifier
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                .widthIn(max = 600.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            Arrangement.spacedBy(8.dp),
+            content = actions,
+        )
+    }
+}
+
 /** Cuenta atrás que se reinicia al cambiar [key] y se detiene si la app pasa a segundo plano. */
 @Composable
-fun Countdown(key: Any, seconds: Int, effects: Effects, onEnd: () -> Unit) {
+fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true, onEnd: () -> Unit) {
     var left by rememberSaveable(key) { mutableIntStateOf(seconds) }
     val paused = LocalPaused.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -152,7 +159,7 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, onEnd: () -> Unit) {
                 left--
                 if (left in 1..5) effects.tick()
             }
-            effects.timeUp()
+            if (endSound) effects.timeUp()
             currentOnEnd()
         }
     }
@@ -160,7 +167,7 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, onEnd: () -> Unit) {
     Text(
         "$left",
         Modifier.fillMaxWidth().semantics { contentDescription = description },
-        color = if (left <= 5) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground,
+        color = if (left <= 5) MaterialTheme.colorScheme.error else LocalContentColor.current,
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.displaySmall.copy(fontSize = 48.sp, lineHeight = 52.sp),
     )
@@ -208,7 +215,10 @@ fun WordCard(word: String, color: Color, details: @Composable ColumnScope.() -> 
 
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape) {
+    // El color del texto se adapta al fondo, que a veces es el del juego.
+    val colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current)
+    val border = BorderStroke(1.dp, LocalContentColor.current.copy(alpha = if (enabled) 0.4f else 0.15f))
+    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape, colors, border = border) {
         Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
     }
 }

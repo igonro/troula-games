@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -20,6 +21,7 @@ abstract class PlayTest {
     val rule = createAndroidComposeRule<MainActivity>()
 
     fun tap(text: String) = rule.onNodeWithText(text).performClick()
+    fun scrollTo(text: String) = rule.onNodeWithText(text).performScrollTo()
     fun tapIcon(description: String) = rule.onNodeWithContentDescription(description).performClick()
     fun shows(text: String) = rule.onAllNodesWithText(text).onFirst().assertIsDisplayed()
     fun wait(seconds: Int) = rule.mainClock.advanceTimeBy(seconds * 1000L)

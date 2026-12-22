@@ -64,6 +64,15 @@
     <string name="cards">Cartas</string>
     <string name="themes">Temas</string>
 
+    <string name="your_turn">Vuestro turno</string>
+    <string name="cooperative">Con un solo equipo jugáis todos juntos.</string>
+    <string name="cooperative_end">Entre todos. ¿Podéis superarlo?</string>
+    <plurals name="hits">
+        <item quantity="one">%1$d acierto</item>
+        <item quantity="many">%1$d aciertos</item>
+        <item quantity="other">%1$d aciertos</item>
+    </plurals>
+
     <!-- Palabras prohibidas -->
     <string name="palabras_classic">Clásico</string>
     <string name="palabras_hard">Difícil</string>
@@ -152,4 +161,20 @@
         <item>Solo mímica: sin hablar ni hacer sonidos.</item>
         <item>Un sonido o una postura: elige uno y no te muevas más.</item>
     </string-array>
+
+    <!-- En la frente -->
+    <string name="frente_style">Pistas</string>
+    <string name="frente_any">Libres</string>
+    <string name="frente_any_help">El grupo da pistas como quiera, sin decir la palabra ni parte de ella.</string>
+    <string name="frente_describe">Descripción</string>
+    <string name="frente_describe_help">El grupo describe la palabra sin decirla y sin hacer gestos.</string>
+    <string name="frente_mime">Mímica</string>
+    <string name="frente_mime_help">El grupo solo puede hacer gestos, sin hablar.</string>
+    <string name="frente_sounds">Sonidos</string>
+    <string name="frente_sounds_help">El grupo solo puede hacer sonidos, sin decir palabras.</string>
+    <string name="frente_tilt">Marcar inclinando el móvil</string>
+    <string name="frente_tilt_help">Quien adivina se pone el móvil en la frente. Al acertar, lo inclina hacia el suelo. Para pasar, hacia el techo. Después, vuelve a la frente.</string>
+    <string name="frente_buttons_help">Quien adivina no puede ver la pantalla. Otra persona sujeta el móvil y marca los aciertos.</string>
+    <string name="frente_prepare">¡Móvil a la frente!</string>
+    <string name="frente_prepare_buttons">¡Preparados!</string>
 </resources>
