@@ -6,14 +6,14 @@
 ¿En qué año se aprobó la primera Constitución española, la Pepa?|1812|1805|1571|1492
 ¿En qué año murió Carlos II, el último Austria español?|1700|1492|1755|1812
 ¿En qué año cayó Granada, último reino musulmán de la península?|1492|1755|1588|1453
-¿En qué año se hundió la Armada Invencible?|1588|1789|1805|1492
+¿En qué año fracasó la Armada enviada por Felipe II contra Inglaterra?|1588|1789|1805|1492
 ¿En qué año fue la batalla de Lepanto?|1571|1789|1492|1815
-¿En qué año publicó Lutero sus 95 tesis?|1517|1492|1700|1571
+¿En qué año redactó Lutero sus 95 tesis?|1517|1492|1700|1571
 ¿En qué año se produjo el gran terremoto de Lisboa?|1755|1492|1812|1517
 ¿En qué año fue la batalla de Trafalgar?|1805|1588|1571|1812
 ¿En qué año empezó la Primera Guerra Mundial?|1914|1936|1912|1898
 ¿En qué año terminó la Primera Guerra Mundial?|1918|1945|1917|1909
-¿En qué año empezó la Segunda Guerra Mundial?|1939|1923|1912|1914
+¿En qué año empezó la Segunda Guerra Mundial en Europa?|1939|1923|1912|1914
 ¿En qué año terminó la Segunda Guerra Mundial?|1945|1939|1936|1933
 ¿En qué año empezó la guerra civil española?|1936|1914|1918|1945
 ¿En qué año se proclamó la Segunda República española?|1931|1912|1945|1914
@@ -50,7 +50,7 @@
 ¿En qué año murió Diana de Gales?|1997|2020|2001|1989
 ¿En qué año murió la reina Isabel II del Reino Unido?|2022|2020|1981|2014
 ¿En qué año se firmó el Tratado de Maastricht?|1992|2020|1991|1978
-¿En qué siglo empezó la Reconquista tras la batalla de Covadonga?|VIII|XVII|I a. C.|XVIII
+¿En qué siglo fue la batalla de Covadonga?|VIII|XVII|XII|XV
 ¿En qué siglo cayó el Imperio romano de Occidente?|V|XIII|I a. C.|XI
 ¿En qué siglo nació Cervantes?|XVI|V|XI|XIII
 ¿En qué siglo vivió el Cid?|XI|V|I a. C.|XV
@@ -59,7 +59,7 @@
 ¿En qué siglo empezó la Revolución Industrial?|XVIII|XIX|XVII|XI
 ¿En qué siglo fue la batalla de las Navas de Tolosa?|XIII|V|XIV|XIX
 ¿En qué siglo se construyó la Torre Eiffel?|XIX|XIV|XVI|XVII
-¿En qué siglo vivió Julio César?|I a. C.|XVIII|XVI|XV
+¿En qué siglo nació Julio César?|I a. C.|XVIII|XVI|XV
 ¿En qué siglo fue la guerra de los Treinta Años?|XVII|VIII|V|XVI
 ¿En qué siglo llegaron las tropas de Tariq a la península ibérica?|VIII|XVI|XIII|XIX
 ¿De qué país fue presidente, primer ministro o canciller Charles de Gaulle?|Francia|Argentina|Chile|Reino Unido
@@ -112,7 +112,7 @@
 ¿Quién fue el primer emperador romano?|Augusto|Nerón|Constantino|Adriano
 ¿Quién fue el emperador que incendió Roma según la leyenda?|Nerón|Trajano|Constantino|Marco Aurelio
 ¿Quién fue el emperador que hizo construir un gran muro en Britania?|Adriano|Calígula|Nerón|Augusto
-¿Quién fue el emperador romano que legalizó el cristianismo?|Constantino|Augusto|Nerón|Adriano
+¿Qué emperadores acordaron el Edicto de Milán, que concedió libertad de culto a los cristianos en 313?|Constantino y Licinio|Augusto y Nerón|Diocleciano y Galerio|Trajano y Adriano
 ¿Quién fue el emperador que quiso nombrar cónsul a su caballo, según se cuenta?|Calígula|Augusto|Trajano|Adriano
 ¿Quién fue el emperador filósofo, autor de las Meditaciones?|Marco Aurelio|Augusto|Nerón|Calígula
 ¿Quién fue el emperador nacido en Itálica que conquistó la Dacia?|Trajano|Marco Aurelio|Calígula|Adriano
@@ -126,7 +126,7 @@
 ¿Qué rey o reina de España fue destronada por la Revolución de 1868?|Isabel II|Carlos III|Carlos I|Felipe II
 ¿Qué rey o reina de España sucedió a Juan Carlos I?|Felipe VI|Isabel II|Felipe II|Carlos III
 ¿Qué presidente de Estados Unidos fue el primero?|George Washington|Thomas Jefferson|John F. Kennedy|Richard Nixon
-¿Qué presidente de Estados Unidos abolió la esclavitud?|Abraham Lincoln|Jimmy Carter|Barack Obama|Ronald Reagan
+¿Qué presidente de Estados Unidos emitió la Proclamación de Emancipación?|Abraham Lincoln|Jimmy Carter|Barack Obama|Ronald Reagan
 ¿Qué presidente de Estados Unidos dimitió por el caso Watergate?|Richard Nixon|John F. Kennedy|Thomas Jefferson|George Washington
 ¿Qué presidente de Estados Unidos fue asesinado en Dallas?|John F. Kennedy|Barack Obama|Ronald Reagan|Jimmy Carter
 ¿Qué presidente de Estados Unidos fue el primer presidente negro?|Barack Obama|John F. Kennedy|George Washington|Thomas Jefferson
@@ -182,7 +182,7 @@
 ¿Qué pueblo germánico formó un reino en Galicia en el siglo V?|Suevos|Visigodos|Francos|Vándalos
 ¿Qué rey visigodo se convirtió al catolicismo?|Recaredo|Leovigildo|Rodrigo|Wamba
 ¿Quién fue el último rey visigodo?|Rodrigo|Witiza|Recaredo|Pelayo
-¿Quién ganó la batalla de Covadonga?|Pelayo|Alfonso II|El Cid|Fernando III
+¿Quién venció en la batalla de Covadonga, según la tradición?|Pelayo|Alfonso II|El Cid|Fernando III
 ¿Cómo llamaban los musulmanes a sus territorios en la península?|Al-Ándalus|Magreb|Sefarad|Medina
 ¿Qué ciudad fue la capital del Califato de los omeyas en la península?|Córdoba|Granada|Sevilla|Toledo
 ¿Quién se proclamó califa de Córdoba en 929?|Abderramán III|Almanzor|Boabdil|Alhakén II
@@ -219,7 +219,7 @@
 ¿Qué hermano de Napoleón fue rey de España?|José Bonaparte|Luis Bonaparte|Jerónimo Bonaparte|Luciano Bonaparte
 ¿Qué apodo pusieron los españoles a José Bonaparte?|Pepe Botella|El Tuerto|El Corso|Pepe Corona
 ¿En qué ciudad se aprobó la Constitución de 1812?|Cádiz|Madrid|Sevilla|Bayona
-¿En qué batalla de 1808 perdió Napoleón por primera vez en España?|Bailén|Vitoria|Arapiles|Ocaña
+¿Qué batalla de 1808 supuso la primera gran derrota del ejército napoleónico en la guerra de Independencia española?|Bailén|Vitoria|Arapiles|Ocaña
 ¿Qué heroína defendió Zaragoza de los franceses?|Agustina de Aragón|Mariana Pineda|María Pita|Manuela Malasaña
 ¿Qué heroína defendió A Coruña de los ingleses en 1589?|María Pita|Agustina de Aragón|Mariana Pineda|Inés de Ben
 ¿Qué pirata inglés atacó A Coruña en 1589?|Francis Drake|Henry Morgan|Barbanegra|Walter Raleigh
@@ -247,7 +247,7 @@
 ¿En qué ciudad nació Franco?|Ferrol|A Coruña|Melilla|Zaragoza
 ¿Qué presidente del Gobierno franquista murió en un atentado de ETA en 1973?|Luis Carrero Blanco|Carlos Arias Navarro|Manuel Fraga|Laureano López Rodó
 ¿Quién anunció en televisión la muerte de Franco?|Carlos Arias Navarro|Adolfo Suárez|Manuel Fraga|Torcuato Fernández-Miranda
-¿Quién fue el primer presidente del Gobierno elegido tras la dictadura?|Adolfo Suárez|Leopoldo Calvo-Sotelo|Felipe González|Manuel Fraga
+¿Quién encabezó el Gobierno de la UCD, ganadora de las primeras elecciones democráticas de la Transición en 1977?|Adolfo Suárez|Leopoldo Calvo-Sotelo|Felipe González|Manuel Fraga
 ¿Quién sucedió a Adolfo Suárez como presidente del Gobierno?|Leopoldo Calvo-Sotelo|Felipe González|José María Aznar|Manuel Fraga
 ¿Qué presidente del Gobierno español estuvo más años seguidos en el cargo en democracia?|Felipe González|José María Aznar|Adolfo Suárez|Mariano Rajoy
 ¿Quién era presidente del Gobierno español cuando entró en vigor el euro en billetes?|José María Aznar|Felipe González|José Luis Rodríguez Zapatero|Mariano Rajoy
@@ -281,27 +281,27 @@
 ¿Cómo se llaman los rollos en los que escribían los egipcios?|Papiros|Pergaminos|Códices|Tablillas
 ¿Dónde enterraban a muchos faraones del Imperio Nuevo?|Valle de los Reyes|Guiza|Saqqara|Abu Simbel
 ¿Qué ciudad griega era famosa por sus soldados?|Esparta|Atenas|Corinto|Tebas
-¿En qué batalla resistieron Leónidas y sus 300 espartanos?|Termópilas|Maratón|Salamina|Platea
-¿De qué batalla viene el nombre de la carrera de 42 kilómetros?|Maratón|Termópilas|Salamina|Queronea
+¿En qué batalla resistieron Leónidas y un contingente espartano junto a otros griegos?|Termópilas|Maratón|Salamina|Platea
+¿Qué batalla de la Antigua Grecia dio nombre a la carrera de maratón?|Maratón|Termópilas|Salamina|Queronea
 ¿Qué guerra enfrentó a Atenas y Esparta?|Guerra del Peloponeso|Guerras médicas|Guerra de Troya|Guerras púnicas
 ¿Quién fue maestro de Alejandro Magno?|Aristóteles|Platón|Sócrates|Diógenes
 ¿De qué reino era Alejandro Magno?|Macedonia|Esparta|Persia|Tracia
 ¿Qué filósofo murió por beber cicuta?|Sócrates|Platón|Séneca|Epicuro
 ¿En qué ciudad griega nació la democracia?|Atenas|Esparta|Tebas|Olimpia
-¿Quién descubrió las ruinas de Troya?|Heinrich Schliemann|Howard Carter|Arthur Evans|Hiram Bingham
+¿Quién excavó las ruinas de Troya en el siglo XIX?|Heinrich Schliemann|Howard Carter|Arthur Evans|Hiram Bingham
 ¿Quién dio a conocer Machu Picchu al mundo en 1911?|Hiram Bingham|Howard Carter|Heinrich Schliemann|Alexander von Humboldt
 ¿Cuál de las siete maravillas del mundo antiguo sigue en pie?|La Gran Pirámide de Guiza|El Coloso de Rodas|El Faro de Alejandría|Los Jardines de Babilonia
 ¿En qué isla griega estaba el Coloso?|Rodas|Creta|Delos|Samos
 ¿En qué ciudad estaba la biblioteca más famosa de la Antigüedad?|Alejandría|Atenas|Pérgamo|Roma
-¿Qué ruta comercial unía China con Europa?|Ruta de la Seda|Ruta de las Especias|Ruta del Ámbar|Ruta de la Plata
-¿Qué construyeron los chinos para protegerse de los pueblos del norte?|La Gran Muralla|El Gran Canal|La Ciudad Prohibida|Los guerreros de terracota
+¿Cómo se conoce la red de rutas comerciales que conectaba China con Europa?|Ruta de la Seda|Ruta de las Especias|Ruta del Ámbar|Ruta de la Plata
+¿Qué sistema de fortificaciones se construyó y amplió durante siglos en China para defender la frontera norte?|La Gran Muralla|El Gran Canal|La Ciudad Prohibida|Los guerreros de terracota
 ¿Qué emperador chino tenía un ejército de terracota en su tumba?|Qin Shi Huang|Kublai Kan|Puyi|Wu Di
 ¿Quién fue el último emperador de China?|Puyi|Qin Shi Huang|Cixi|Kangxi
 ¿Quién fundó el Imperio mongol?|Gengis Kan|Kublai Kan|Tamerlán|Atila
 ¿De qué pueblo era rey Atila?|Hunos|Vándalos|Mongoles|Godos
 ¿A qué nieto de Gengis Kan visitó Marco Polo?|Kublai Kan|Ogodei|Batú|Tamerlán
 ¿Quién fue coronado emperador en Roma el día de Navidad del año 800?|Carlomagno|Otón I|Clodoveo|Pipino el Breve
-¿En qué batalla frenó Carlos Martel a los musulmanes en 732?|Poitiers|Roncesvalles|Hastings|Covadonga
+¿En qué batalla de 732 vencieron las fuerzas francas de Carlos Martel a un ejército omeya?|Poitiers|Roncesvalles|Hastings|Covadonga
 ¿Quién venció en la batalla de Hastings en 1066?|Guillermo el Conquistador|Harold II|Ricardo Corazón de León|Canuto el Grande
 ¿Qué guerreros nórdicos saquearon el monasterio de Lindisfarne?|Vikingos|Hunos|Sajones|Normandos
 ¿Qué vikingo llegó a América hacia el año 1000?|Leif Erikson|Erik el Rojo|Ragnar Lodbrok|Harald Hardrada
@@ -321,7 +321,7 @@
 ¿Qué reina británica dio nombre a una época del siglo XIX?|Victoria|Isabel I|Ana|María II
 ¿Quién intentó volar el Parlamento inglés en 1605?|Guy Fawkes|Oliver Cromwell|Jack el Destripador|Robin Hood
 ¿Quién gobernó Inglaterra como Lord Protector tras decapitar a Carlos I?|Oliver Cromwell|Guy Fawkes|Tomás Moro|Guillermo de Orange
-¿Qué enfermedad causó la peste negra?|Peste bubónica|Viruela|Cólera|Tifus
+¿Qué bacteria causó la peste negra?|Yersinia pestis|Bacillus anthracis|Vibrio cholerae|Rickettsia prowazekii
 ¿Qué familia gobernó Florencia en el Renacimiento?|Médici|Borgia|Sforza|Este
 ¿De qué familia de origen valenciano era el papa Alejandro VI?|Borgia|Médici|Farnesio|Della Rovere
 ¿Quién escribió «El príncipe», tratado político del siglo XVI?|Maquiavelo|Dante|Erasmo|Tomás Moro
@@ -335,7 +335,7 @@
 ¿Quién era la reina de Francia ejecutada en la Revolución?|María Antonieta|Josefina|Catalina de Médici|Ana de Austria
 ¿Qué prisión tomaron los parisinos el 14 de julio de 1789?|La Bastilla|La Conciergerie|Las Tullerías|El Temple
 ¿Cuál era el lema de la Revolución francesa?|Libertad, igualdad, fraternidad|Dios, patria, rey|Paz, pan y tierra|Todo por la patria
-¿Qué líder jacobino dirigió el Terror?|Robespierre|Danton|Marat|Lafayette
+¿Qué líder jacobino se asocia especialmente con el Reinado del Terror?|Robespierre|Danton|Marat|Lafayette
 ¿Qué revolucionario fue asesinado en su bañera?|Marat|Danton|Robespierre|Saint-Just
 ¿Quién mató a Marat?|Charlotte Corday|Olympe de Gouges|Madame Roland|María Antonieta
 ¿En qué isla nació Napoleón?|Córcega|Cerdeña|Elba|Sicilia
@@ -350,7 +350,7 @@
 ¿Quién fue el último zar de Rusia?|Nicolás II|Alejandro III|Pedro el Grande|Alejandro II
 ¿Qué monje influyó en la familia del último zar?|Rasputín|Tolstói|Kérenski|Gapón
 ¿Quién lideró a los bolcheviques en 1917?|Lenin|Stalin|Trotski|Kérenski
-¿Quién sucedió a Lenin al frente de la Unión Soviética?|Stalin|Trotski|Jruschov|Brézhnev
+¿Quién consolidó el poder en la URSS tras la muerte de Lenin?|Stalin|Trotski|Jruschov|Brézhnev
 ¿En qué país fue asesinado Trotski?|México|Francia|España|Turquía
 ¿Qué español mató a Trotski?|Ramón Mercader|Mateo Morral|Andreu Nin|José Calvo Sotelo
 ¿Quién era el líder de la URSS durante la crisis de los misiles?|Nikita Jruschov|Iósif Stalin|Leonid Brézhnev|Mijaíl Gorbachov
@@ -362,11 +362,11 @@
 ¿A qué país compró Estados Unidos Alaska?|Rusia|Canadá|Reino Unido|Francia
 ¿A qué país compró Estados Unidos la Luisiana en 1803?|Francia|España|Reino Unido|México
 ¿Quién mató a Abraham Lincoln?|John Wilkes Booth|Lee Harvey Oswald|Jesse James|James Earl Ray
-¿A quién acusaron de matar a Kennedy?|Lee Harvey Oswald|Jack Ruby|John Wilkes Booth|Sirhan Sirhan
+¿A quién señaló la Comisión Warren como autor del asesinato de Kennedy?|Lee Harvey Oswald|Jack Ruby|John Wilkes Booth|Sirhan Sirhan
 ¿Qué bandos lucharon en la guerra de Secesión estadounidense?|Norte y sur|Este y oeste|Indios y colonos|Ingleses y franceses
 ¿Qué general mandaba las tropas del sur en la guerra de Secesión?|Robert E. Lee|Ulysses S. Grant|George Custer|William Sherman
 ¿Qué general estadounidense murió en Little Bighorn?|Custer|Grant|Lee|Sherman
-¿Qué jefe sioux venció junto a Caballo Loco en Little Bighorn?|Toro Sentado|Gerónimo|Cochise|Nube Roja
+¿Qué jefe sioux estaba en el campamento atacado en Little Bighorn, aunque no participó en el combate?|Toro Sentado|Gerónimo|Cochise|Nube Roja
 ¿De qué pueblo era el jefe Gerónimo?|Apache|Sioux|Comanche|Cheroqui
 ¿Quién fue el líder del movimiento por los derechos civiles que dijo «Tengo un sueño»?|Martin Luther King|Malcolm X|Jesse Jackson|Muhammad Ali
 ¿En qué ciudad mataron a Martin Luther King?|Memphis|Dallas|Atlanta|Nueva York
@@ -374,7 +374,7 @@
 ¿En qué escándalo se espió la sede del Partido Demócrata en 1972?|Watergate|Irán-Contra|Whitewater|Dreyfus
 ¿Qué ley prohibió el alcohol en Estados Unidos en los años veinte?|Ley seca|Ley marcial|Ley sálica|Ley de fugas
 ¿Qué gánster de Chicago fue encarcelado por no pagar impuestos?|Al Capone|Lucky Luciano|John Dillinger|Bugsy Siegel
-¿Quién es conocido como el Libertador en Sudamérica?|Simón Bolívar|José de San Martín|Bernardo O'Higgins|Antonio José de Sucre
+¿Qué líder nacido en Caracas es conocido como el Libertador?|Simón Bolívar|José de San Martín|Bernardo O'Higgins|Antonio José de Sucre
 ¿Qué general argentino cruzó los Andes para liberar Chile?|José de San Martín|Simón Bolívar|Manuel Belgrano|Juan Manuel de Rosas
 ¿Qué cura dio el Grito de Dolores en México?|Miguel Hidalgo|José María Morelos|Bartolomé de las Casas|Junípero Serra
 ¿Qué revolucionario mexicano era llamado el Caudillo del Sur?|Emiliano Zapata|Pancho Villa|Porfirio Díaz|Venustiano Carranza
@@ -388,10 +388,10 @@
 ¿Qué mote tenía Margaret Thatcher?|La Dama de Hierro|La Dama de las Camelias|La Reina de Hielo|La Leona
 ¿Qué asesinato desencadenó la Primera Guerra Mundial?|El del archiduque Francisco Fernando|El del zar Nicolás II|El de Jean Jaurès|El del káiser Guillermo II
 ¿En qué ciudad mataron al archiduque Francisco Fernando?|Sarajevo|Viena|Belgrado|Budapest
-¿Qué tratado puso fin a la Primera Guerra Mundial con Alemania?|Versalles|Utrecht|París|Trianón
+¿Qué tratado de paz firmó Alemania con los Aliados en 1919 tras la Primera Guerra Mundial?|Versalles|Utrecht|París|Trianón
 ¿Cómo se llamaban las líneas excavadas donde luchaban los soldados en la Gran Guerra?|Trincheras|Casamatas|Baterías|Fortines
 ¿Quién fue el piloto alemán apodado el Barón Rojo?|Manfred von Richthofen|Hermann Göring|Ernst Udet|Oswald Boelcke
-¿Qué espía holandesa fue fusilada en Francia en 1917?|Mata Hari|Edith Cavell|Christine Keeler|Virginia Hall
+¿Qué bailarina neerlandesa fue condenada y fusilada por espionaje en Francia en 1917?|Mata Hari|Edith Cavell|Christine Keeler|Virginia Hall
 ¿Qué transatlántico hundió un submarino alemán en 1915?|Lusitania|Titanic|Britannic|Andrea Doria
 ¿Qué organización antecedió a la ONU?|Sociedad de Naciones|Santa Alianza|OTAN|Triple Entente
 ¿Con la invasión de qué país empezó la Segunda Guerra Mundial?|Polonia|Francia|Austria|Checoslovaquia
@@ -401,7 +401,7 @@
 ¿Cómo se llamaba el avión que lanzó la bomba de Hiroshima?|Enola Gay|Memphis Belle|Spirit of St. Louis|Bockscar
 ¿En qué región francesa desembarcaron los aliados el Día D?|Normandía|Bretaña|Provenza|Alsacia
 ¿En qué mes y año fue el desembarco de Normandía?|Junio de 1944|Mayo de 1945|Agosto de 1943|Septiembre de 1944
-¿Qué general mandó el desembarco de Normandía?|Dwight Eisenhower|George Patton|Bernard Montgomery|Douglas MacArthur
+¿Qué general fue el comandante supremo aliado de la operación del desembarco de Normandía?|Dwight Eisenhower|George Patton|Bernard Montgomery|Douglas MacArthur
 ¿Qué general alemán era conocido como el Zorro del Desierto?|Erwin Rommel|Friedrich Paulus|Heinz Guderian|Hermann Göring
 ¿En qué ciudad soviética sufrió Alemania su gran derrota en 1943?|Stalingrado|Leningrado|Moscú|Kiev
 ¿Cómo se llamaba el plan alemán para invadir la Unión Soviética?|Operación Barbarroja|Operación León Marino|Operación Overlord|Operación Valquiria
@@ -416,26 +416,26 @@
 ¿Quién era el emperador de Japón en la Segunda Guerra Mundial?|Hirohito|Akihito|Meiji|Naruhito
 ¿Qué matemático ayudó a descifrar la máquina Enigma?|Alan Turing|John von Neumann|Bertrand Russell|Kurt Gödel
 ¿Qué general dirigió la Francia Libre desde Londres?|Charles de Gaulle|Philippe Pétain|Ferdinand Foch|Joseph Joffre
-¿Quién dirigió la Francia de Vichy?|Philippe Pétain|Charles de Gaulle|Pierre Laval|Georges Clemenceau
+¿Quién fue el jefe de Estado de la Francia de Vichy?|Philippe Pétain|Charles de Gaulle|Pierre Laval|Georges Clemenceau
 ¿Qué espía español engañó a los nazis sobre el desembarco de Normandía?|Garbo|Cicerón|Zigzag|Triciclo
 ¿Qué plan estadounidense ayudó a reconstruir Europa?|Plan Marshall|Plan Dawes|Plan Schuman|Plan Monroe
 ¿Cómo se llamó la tensión entre Estados Unidos y la URSS?|Guerra Fría|Guerra Sucia|Guerra Relámpago|Paz Armada
-¿Qué nombre dio Churchill a la división de Europa tras la guerra?|Telón de acero|Muro de hierro|Cortina de humo|Línea roja
+¿Con qué expresión describió Churchill la división de Europa en su discurso de 1946?|Telón de acero|Muro de hierro|Cortina de humo|Línea roja
 ¿Qué alianza militar dirigía la URSS?|Pacto de Varsovia|OTAN|COMECON|Entente
 ¿En qué país asiático hubo una guerra entre 1950 y 1953?|Corea|Vietnam|Laos|Birmania
 ¿Qué país europeo dominaba Vietnam antes de 1954?|Francia|Reino Unido|Países Bajos|Portugal
 ¿De qué país fue colonia la India?|Reino Unido|Francia|Portugal|Países Bajos
 ¿Qué líder indio defendió la resistencia no violenta?|Mahatma Gandhi|Jawaharlal Nehru|Rabindranath Tagore|Subhas Chandra Bose
 ¿Contra qué impuesto marchó Gandhi en 1930?|El de la sal|El del té|El del algodón|El de la seda
-¿De qué país fue colonia el Congo que explotó Leopoldo II?|Bélgica|Francia|Alemania|Portugal
+¿De qué país era el rey Leopoldo II, soberano personal del Estado Libre del Congo antes de su anexión en 1908?|Bélgica|Francia|Alemania|Portugal
 ¿De qué país fue colonia Angola?|Portugal|España|Francia|Bélgica
 ¿De qué país fue colonia Indonesia?|Países Bajos|Reino Unido|Francia|Portugal
-¿Qué país africano fue colonia española hasta 1968?|Guinea Ecuatorial|Marruecos|Mauritania|Senegal
+¿Qué país africano obtuvo la independencia de España en 1968?|Guinea Ecuatorial|Marruecos|Mauritania|Senegal
 ¿Cómo se llamaba el régimen racista de Sudáfrica?|Apartheid|Segregación|Pogromo|Intifada
 ¿Qué líder chino proclamó la República Popular en 1949?|Mao Zedong|Chiang Kai-shek|Deng Xiaoping|Sun Yat-sen
 ¿En qué plaza de Pekín fueron las protestas de 1989?|Tiananmén|Plaza Roja|Tahrir|Taksim
 ¿Cómo se llamó la gran marcha de los comunistas chinos en 1934?|Larga Marcha|Gran Salto|Marcha Verde|Marcha de la Sal
-¿Qué movimiento hizo Marruecos para ocupar el Sáhara Occidental en 1975?|Marcha Verde|Larga Marcha|Marcha Roja|Primavera Árabe
+¿Cómo se llamó la movilización organizada por Marruecos hacia el Sáhara español en noviembre de 1975?|Marcha Verde|Larga Marcha|Marcha Roja|Primavera Árabe
 ¿En qué país empezó la Primavera Árabe?|Túnez|Egipto|Libia|Siria
 ¿Qué país se partió en dos repúblicas en 1993 de forma pacífica?|Checoslovaquia|Yugoslavia|Unión Soviética|Austria-Hungría
 ¿Quién gobernó Yugoslavia desde el final de la Segunda Guerra Mundial hasta 1980?|Tito|Milošević|Karadžić|Hoxha
@@ -461,10 +461,10 @@
 ¿Cómo se llamaban los guerreros japoneses al servicio de un señor?|Samuráis|Ninjas|Sogunes|Mandarines
 ¿Cómo se llamaba el jefe militar que gobernaba Japón?|Sogún|Emperador|Daimio|Sultán
 ¿En qué país surgió la Revolución Industrial?|Reino Unido|Alemania|Francia|Estados Unidos
-¿Qué máquina de James Watt impulsó la Revolución Industrial?|Máquina de vapor|Telar mecánico|Locomotora|Dinamo
+¿Qué tipo de máquina perfeccionó James Watt y contribuyó a impulsar la Revolución Industrial?|Máquina de vapor|Telar mecánico|Locomotora|Dinamo
 ¿Entre qué dos ciudades circuló la primera línea de tren de la España peninsular?|Barcelona y Mataró|Madrid y Aranjuez|Sevilla y Cádiz|Bilbao y Santander
 ¿Cómo se llamaban las mujeres que luchaban por el derecho al voto?|Sufragistas|Amazonas|Sans-culottes|Luditas
-¿Cuál fue el primer país en aprobar el voto femenino, en 1893?|Nueva Zelanda|Reino Unido|Estados Unidos|Suecia
+¿Cuál fue el primer país autónomo en conceder a las mujeres el voto en elecciones parlamentarias, en 1893?|Nueva Zelanda|Reino Unido|Estados Unidos|Suecia
 ¿Quién escribió «El capital»?|Karl Marx|Friedrich Engels|Adam Smith|Lenin
 ¿Junto a quién escribió Marx el Manifiesto comunista?|Friedrich Engels|Mijaíl Bakunin|Lenin|Rosa Luxemburgo
 ¿Qué fecha se celebra el Día de los Trabajadores?|1 de mayo|8 de marzo|14 de abril|12 de octubre
@@ -486,7 +486,7 @@
 ¿Qué cardenal gobernó Francia con Luis XIII?|Richelieu|Mazarino|Cisneros|Wolsey
 ¿Qué ministro ilustrado hizo un famoso catastro de Castilla?|Ensenada|Floridablanca|Campomanes|Olavide
 ¿Cuál es la universidad más antigua de España que sigue funcionando?|Salamanca|Valladolid|Alcalá|Santiago de Compostela
-¿Cuál es la universidad más antigua de Europa?|Bolonia|Oxford|París|Salamanca
+¿Qué universidad europea suele considerarse la más antigua?|Bolonia|Oxford|París|Salamanca
 ¿Qué epidemia mató a millones de personas entre 1918 y 1920?|La gripe española|El cólera|La viruela|El tifus
 ¿Qué dirigible se incendió en Nueva Jersey en 1937?|Hindenburg|Graf Zeppelin|Italia|Norge
 ¿Quién hizo el primer vuelo transatlántico en solitario sin escalas?|Charles Lindbergh|Amelia Earhart|Louis Blériot|Orville Wright

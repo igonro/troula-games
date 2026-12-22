@@ -38,7 +38,7 @@
 ¿Cómo se escribe en números romanos el 600?|DC|XCIX|MMXXIV|IV
 ¿Quién fundó Microsoft con Paul Allen?|Bill Gates|Linus Torvalds|Richard Stallman|Larry Page
 ¿Quién fundó Apple con Steve Wozniak?|Steve Jobs|Elon Musk|Jeff Bezos|Tim Cook
-¿Quién fundó Facebook?|Mark Zuckerberg|Larry Page|Sam Altman|Pável Dúrov
+¿Quién fue uno de los cofundadores de Facebook?|Mark Zuckerberg|Larry Page|Sam Altman|Pável Dúrov
 ¿Quién fundó Amazon?|Jeff Bezos|Steve Jobs|Tim Berners-Lee|Linus Torvalds
 ¿Quién fundó Google con Serguéi Brin?|Larry Page|Steve Jobs|Jeff Bezos|Elon Musk
 ¿Quién creó el núcleo de Linux?|Linus Torvalds|Pável Dúrov|Sam Altman|Mark Zuckerberg
@@ -55,21 +55,21 @@
 ¿Quién inventó la pila eléctrica?|Alessandro Volta|Benjamin Franklin|Leonardo Torres Quevedo|Samuel Colt
 ¿Quién inventó el autogiro?|Juan de la Cierva|Samuel Colt|Rudolf Diesel|Isaac Peral
 ¿Quién inventó un submarino eléctrico español en 1888?|Isaac Peral|Juan de la Cierva|Samuel Colt|Alejandro Finisterre
-¿Quién inventó el código de puntos y rayas del telégrafo?|Samuel Morse|Juan de la Cierva|Richard Gatling|Leonardo Torres Quevedo
+¿Quién desarrolló el código Morse para el telégrafo junto con Alfred Vail?|Samuel Morse|Juan de la Cierva|Richard Gatling|Leonardo Torres Quevedo
 ¿Quién inventó el sistema de lectura con puntos en relieve?|Louis Braille|Samuel Morse|Benjamin Franklin|Rudolf Diesel
 ¿Quién inventó el cine junto con su hermano Auguste?|Louis Lumière|Samuel Morse|Rudolf Diesel|Alejandro Finisterre
-¿Quién inventó el futbolín, según la versión española más conocida?|Alejandro Finisterre|Samuel Morse|Josephine Cochrane|Alessandro Volta
+¿Qué inventor gallego patentó en 1937 una versión del futbolín?|Alejandro Finisterre|Samuel Morse|Josephine Cochrane|Alessandro Volta
 ¿Quién inventó el teleférico de las cataratas del Niágara y un jugador de ajedrez automático?|Leonardo Torres Quevedo|Samuel Morse|Rudolf Diesel|Benjamin Franklin
 ¿Quién inventó el dirigible rígido?|Ferdinand von Zeppelin|Samuel Morse|Leonardo Torres Quevedo|Juan de la Cierva
 ¿Quién inventó el motor de los camiones que usa gasóleo?|Rudolf Diesel|Thomas Edison|Blaise Pascal|Louis Lumière
-¿Quién inventó la ametralladora más famosa del siglo XIX en Estados Unidos?|Richard Gatling|Louis Lumière|Alejandro Finisterre|Thomas Edison
+¿Qué inventor estadounidense patentó en 1862 una ametralladora de manivela con varios cañones?|Richard Gatling|Louis Lumière|Alejandro Finisterre|Thomas Edison
 ¿Quién inventó el primer lavavajillas de éxito?|Josephine Cochrane|Thomas Edison|Isaac Peral|Rudolf Diesel
-¿Quién inventó el revólver más popular?|Samuel Colt|Ferdinand von Zeppelin|Alessandro Volta|Blaise Pascal
+¿Qué inventor estadounidense patentó en 1836 un revólver fabricado en Paterson?|Samuel Colt|Ferdinand von Zeppelin|Alessandro Volta|Blaise Pascal
 ¿Quién inventó la calculadora mecánica llamada pascalina?|Blaise Pascal|Johannes Gutenberg|Samuel Colt|Alessandro Volta
 ¿Qué empresa creó el iPhone?|Apple|Samsung|Intel|Motorola
 ¿Qué empresa creó Windows?|Microsoft|Nvidia|Adobe|Google
 ¿Qué empresa creó la PlayStation?|Sony|Amazon|HP|OpenAI
-¿Qué empresa creó Android tal como lo conocemos?|Google|Samsung|OpenAI|Adobe
+¿Qué empresa lideró la alianza que originó Android?|Google|Samsung|OpenAI|Adobe
 ¿Qué empresa creó el Walkman?|Sony|Adobe|Motorola|Intel
 ¿Qué empresa creó los procesadores Pentium?|Intel|HP|Sony|Google
 ¿Qué empresa creó la consola Xbox?|Microsoft|Nvidia|Epic Games|Amazon
@@ -78,7 +78,7 @@
 ¿Qué empresa creó las tarjetas gráficas GeForce?|Nvidia|Adobe|OpenAI|Apple
 ¿Qué empresa creó los móviles Galaxy?|Samsung|Amazon|Google|Adobe
 ¿Qué empresa creó ChatGPT?|OpenAI|Epic Games|Nvidia|Apple
-¿Qué empresa creó el primer teléfono móvil portátil, en 1973?|Motorola|Samsung|Amazon|Sony
+¿Qué empresa hizo en 1973 la primera llamada desde un teléfono móvil de mano?|Motorola|Samsung|Amazon|Sony
 ¿Qué empresa creó el asistente Alexa?|Amazon|Intel|Samsung|Google
 ¿Qué empresa creó el asistente Siri?|Apple|Epic Games|Sony|HP
 ¿Qué empresa creó el videojuego Fortnite?|Epic Games|Sony|HP|Intel
@@ -139,7 +139,7 @@
 Si los catetos de un triángulo rectángulo miden 3 y 4, ¿cuánto mide la hipotenusa?|5|6|7|12
 Si los catetos de un triángulo rectángulo miden 6 y 8, ¿cuánto mide la hipotenusa?|10|12|14|9
 ¿Cómo se llama un triángulo con los tres lados iguales?|Equilátero|Isósceles|Escaleno|Rectángulo
-¿Cómo se llama un triángulo con dos lados iguales?|Isósceles|Equilátero|Escaleno|Obtusángulo
+¿Cómo se llama un triángulo con exactamente dos lados iguales?|Isósceles|Equilátero|Escaleno|Obtusángulo
 ¿Cómo se llama un triángulo con los tres lados distintos?|Escaleno|Isósceles|Equilátero|Rectángulo
 ¿Cómo se llama un ángulo de menos de 90 grados?|Agudo|Obtuso|Recto|Llano
 ¿Cómo se llama un ángulo de más de 90 grados y menos de 180?|Obtuso|Agudo|Recto|Llano
@@ -184,7 +184,7 @@ Si los catetos de un triángulo rectángulo miden 6 y 8, ¿cuánto mide la hipot
 ¿Qué número sigue en la serie 1, 4, 9, 16?|25|20|24|36
 ¿Qué número sigue en la serie 3, 6, 12, 24?|48|36|30|27
 ¿Qué número sigue en la serie 100, 90, 81, 73?|66|64|65|72
-¿Cuántas docenas hay en una gruesa?|12|10|6|24
+¿Qué número sigue en la serie 100, 90, 81, 73 si las restas disminuyen de uno en uno?|66|64|65|72
 ¿Cuántos huevos son tres docenas y media?|42|36|40|38
 ¿Cuántos ceros tiene un millón?|6|5|7|9
 ¿Cuántos ceros tiene un billón en español?|12|9|10|6
@@ -201,12 +201,12 @@ Si los catetos de un triángulo rectángulo miden 6 y 8, ¿cuánto mide la hipot
 ¿Cuántos días tiene septiembre?|30|31|28|29
 ¿Cuántas semanas completas tiene un año?|52|50|48|54
 ¿Cuántos años tiene un milenio?|1000|100|10 000|500
-¿Qué probabilidad hay de sacar cara al lanzar una moneda?|1 de 2|1 de 3|1 de 4|Depende de la anterior
-¿Qué probabilidad hay de sacar un 6 con un dado?|1 de 6|1 de 2|6 de 10|1 de 12
+¿Qué probabilidad hay de sacar cara al lanzar una moneda equilibrada?|1 de 2|1 de 3|1 de 4|Depende de la anterior
+¿Qué probabilidad hay de sacar un 6 con un dado equilibrado de seis caras?|1 de 6|1 de 2|6 de 10|1 de 12
 ¿Qué suma es la más probable al tirar dos dados?|7|6|8|12
 ¿Cuánto suman las caras opuestas de un dado normal?|7|6|8|9
 ¿Cuántos puntos hay en total en las seis caras de un dado?|21|18|24|20
-¿De cuántas formas se pueden ordenar tres libros en una estantería?|6|3|9|12
+¿De cuántas formas se pueden ordenar tres libros distintos en una estantería?|6|3|9|12
 Si cinco personas se dan la mano entre todas, ¿cuántos apretones hay?|10|20|5|25
 Si una camiseta de 40 euros tiene un 25 % de descuento, ¿cuánto cuesta?|30 €|35 €|25 €|32 €
 Si un coche va a 90 km/h, ¿cuántos kilómetros hace en 20 minutos?|30|18|45|27
@@ -254,7 +254,7 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Cuántos kilos tiene una tonelada?|1000|100|10 000|500
 ¿Cuántos kilos pesa un litro de agua?|1|10|0,5|2
 ¿Cuántos bits tiene un byte?|8|4|16|10
-¿Cuántos bytes tiene un kilobyte en el uso informático tradicional?|1024|1000|512|2048
+¿Cuántos bytes tiene un kibibyte (KiB)?|1024|1000|512|2048
 ¿Qué dos cifras usa el sistema binario?|0 y 1|1 y 2|0 y 9|1 y 10
 ¿Cuánto es el número binario 10 en decimal?|2|10|1|3
 ¿Cuánto es el número binario 101 en decimal?|5|3|101|6
@@ -264,11 +264,11 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Quién es considerada la primera programadora de la historia?|Ada Lovelace|Grace Hopper|Hedy Lamarr|Margaret Hamilton
 ¿Quién diseñó la máquina analítica en el siglo XIX?|Charles Babbage|Alan Turing|Ada Lovelace|George Boole
 ¿De qué poeta era hija Ada Lovelace?|Lord Byron|Percy Shelley|John Keats|William Blake
-¿Qué actriz de Hollywood patentó una tecnología precursora del wifi?|Hedy Lamarr|Greta Garbo|Rita Hayworth|Marlene Dietrich
+¿Qué actriz patentó junto con George Antheil un sistema de salto de frecuencia en 1942?|Hedy Lamarr|Greta Garbo|Rita Hayworth|Marlene Dietrich
 ¿Qué ingeniera dirigió el software de navegación de las misiones Apolo?|Margaret Hamilton|Grace Hopper|Katherine Johnson|Ada Lovelace
 ¿Cómo se llama la prueba para ver si una máquina se hace pasar por humana?|Test de Turing|Test de Voigt|Prueba de Babbage|Test de Rorschach
 ¿Cómo se llamaba la máquina de cifrado alemana de la Segunda Guerra Mundial?|Enigma|Colossus|Púrpura|Ultra
-¿Cómo se llamaba la red militar que dio origen a internet?|ARPANET|Telnet|Ethernet|Minitel
+¿Cómo se llamaba la red experimental de ARPA que fue antecesora de internet?|ARPANET|Telnet|Ethernet|Minitel
 ¿En qué año se propuso la World Wide Web?|1989|1969|1975|1999
 ¿En qué centro europeo trabajaba el creador de la web?|CERN|ESA|MIT|NASA
 ¿Qué símbolo separa el usuario del dominio en un correo electrónico?|@|#|&|/
@@ -311,23 +311,23 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿En qué valle de California están muchas empresas tecnológicas?|Silicon Valley|Valle de la Muerte|Napa|San Fernando
 ¿De qué elemento son la mayoría de los chips?|Silicio|Oro|Carbono|Hierro
 ¿Qué componente sustituyó a las válvulas de vacío en 1947?|El transistor|El condensador|El diodo láser|La resistencia
-¿Qué ley predijo que los transistores de un chip se doblarían cada dos años?|Ley de Moore|Ley de Murphy|Ley de Ohm|Ley de Metcalfe
+¿Qué ley describe la tendencia a duplicar aproximadamente cada dos años el número de transistores de un chip?|Ley de Moore|Ley de Murphy|Ley de Ohm|Ley de Metcalfe
 ¿Qué ley dice que si algo puede salir mal, saldrá mal?|Ley de Murphy|Ley de Moore|Ley de Godwin|Ley de Parkinson
 ¿Qué lenguaje de programación se llama como una serpiente?|Python|Cobra|Boa|Java
 ¿De dónde viene realmente el nombre del lenguaje Python?|De los Monty Python|De la serpiente|De un río|De su inventor
 ¿Qué lenguaje da vida a las páginas web en el navegador?|JavaScript|COBOL|Fortran|Pascal
 ¿Qué lenguaje se usa para dar estilo a las páginas web?|CSS|SQL|C++|PHP
 ¿Qué lenguaje se usa para consultar bases de datos?|SQL|CSS|HTML|Swift
-¿Qué lenguaje impulsa Google para programar aplicaciones de Android desde 2019?|Kotlin|Swift|Ruby|Perl
+¿Qué lenguaje recomendó Google para desarrollar aplicaciones Android en 2019?|Kotlin|Swift|Ruby|Perl
 ¿Qué lenguaje de Apple sirve para programar aplicaciones de iPhone?|Swift|Kotlin|Java|C#
 ¿Qué dos palabras imprime tradicionalmente el primer programa de quien aprende?|Hola, mundo|Buenos días|Yo robot|Uno, dos
 ¿Cómo se llama guardar y compartir código en la plataforma del gato pulpo?|GitHub|Dropbox|Figma|Trello
 ¿Qué buscador es el más usado del mundo?|Google|Bing|Yahoo|DuckDuckGo
 ¿Qué red social tenía un pájaro azul como logotipo?|Twitter|Facebook|Instagram|LinkedIn
-¿Cómo se llama ahora la red social Twitter?|X|Threads|Bluesky|Meta
-¿Cómo se llama la empresa dueña de Facebook desde 2021?|Meta|Alphabet|X Corp|ByteDance
-¿Cómo se llama la empresa matriz de Google?|Alphabet|Meta|Amazon|Oracle
-¿Qué empresa china es dueña de TikTok?|ByteDance|Tencent|Alibaba|Xiaomi
+¿Qué nombre recibió la red social Twitter en 2023?|X|Threads|Bluesky|Meta
+¿Qué nombre adoptó en 2021 la empresa matriz de Facebook?|Meta|Alphabet|X Corp|ByteDance
+¿Qué empresa se convirtió en la matriz de Google en 2015?|Alphabet|Meta|Amazon|Oracle
+¿Qué empresa lanzó internacionalmente TikTok en 2017?|ByteDance|Tencent|Alibaba|Xiaomi
 ¿Qué aplicación de mensajes tiene un logotipo verde con un teléfono?|WhatsApp|Telegram|Signal|Messenger
 ¿De qué color es el fondo del botón de reproducir en el logotipo de YouTube?|Rojo|Azul|Verde|Negro
 ¿Qué servicio de música es de origen sueco?|Spotify|Deezer|Tidal|Apple Music
@@ -341,22 +341,22 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Cómo se llama el sistema de los bancos españoles para enviar dinero con el móvil?|Bizum|PayPal|Revolut|Venmo
 ¿Qué tecnología inalámbrica debe su nombre a un rey vikingo?|Bluetooth|Wifi|NFC|Zigbee
 ¿De qué color tenía un diente, según la leyenda, el rey que da nombre a Bluetooth?|Azul|Negro|De oro|Verde
-¿Qué satélites europeos hacen la competencia al GPS?|Galileo|GLONASS|Beidou|Copérnico
+¿Cómo se llama el sistema europeo de navegación por satélite?|Galileo|GLONASS|Beidou|Copérnico
 ¿Qué generación de telefonía móvil llegó hacia 2020?|5G|3G|4G|2G
-¿Qué tarjeta identifica tu línea en un móvil?|SIM|SD|VGA|RAM
+¿Qué tarjeta contiene la identidad del abonado en una red móvil?|SIM|SD|VGA|RAM
 ¿Qué inventó Alexander Graham Bell, según la versión más conocida?|El teléfono|La radio|La televisión|El telégrafo
-¿Qué italiano es reconocido como inventor del teléfono por el Congreso de Estados Unidos?|Antonio Meucci|Guglielmo Marconi|Alessandro Volta|Enrico Fermi
+¿A qué inventor italiano reconoció en 2002 la Cámara de Representantes de EE. UU. por su trabajo en el teléfono?|Antonio Meucci|Guglielmo Marconi|Alessandro Volta|Enrico Fermi
 ¿Qué italiano recibió el Nobel por la telegrafía sin hilos?|Guglielmo Marconi|Antonio Meucci|Alessandro Volta|Luigi Galvani
-¿Qué escocés hizo las primeras demostraciones de televisión?|John Logie Baird|Graham Bell|James Watt|Alexander Fleming
+¿Qué inventor escocés realizó las primeras demostraciones públicas de televisión mecánica?|John Logie Baird|Graham Bell|James Watt|Alexander Fleming
 ¿Qué hermanos hicieron el primer vuelo con motor reconocido?|Wright|Montgolfier|Lumière|Grimm
 ¿Qué hermanos inventaron el globo aerostático?|Montgolfier|Wright|Lumière|Michelin
 ¿En qué año volaron por primera vez los hermanos Wright?|1903|1889|1914|1927
 ¿Cuál fue el avión comercial supersónico más famoso?|Concorde|Boeing 747|Airbus A380|Spitfire
-¿Cuál es el avión de pasajeros más grande?|Airbus A380|Boeing 737|Concorde|Boeing 787
+¿Cuál es el avión de pasajeros con más capacidad?|Airbus A380|Boeing 737|Concorde|Boeing 787
 ¿Qué parte del avión le da sustentación?|Las alas|La cola|Los motores|El fuselaje
 ¿Qué aeronave despega en vertical gracias a sus hélices?|Helicóptero|Avioneta|Planeador|Globo
 ¿Qué energía mueve un coche eléctrico?|La de una batería|La gasolina|El vapor|El gas natural
-¿Qué combustible usan las bujías para arrancar el motor?|Gasolina|Gasóleo|Hidrógeno|Carbón
+¿Qué encienden las bujías para que funcione un motor de gasolina?|La mezcla de aire y gasolina|La mezcla de aire y gasóleo|La mezcla de aire y gas natural|La mezcla de aire y vapor
 ¿Qué aparato convierte la luz del sol en electricidad?|Panel fotovoltaico|Alternador|Transformador|Turbina
 ¿Qué aparato convierte el movimiento en electricidad en una bici antigua?|Dinamo|Batería|Fusible|Enchufe
 ¿Qué aparato cambia el voltaje de la corriente alterna?|Transformador|Fusible|Enchufe|Interruptor
@@ -365,7 +365,7 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Qué se mide en kilovatios hora en la factura de la luz?|Energía|Potencia|Tensión|Intensidad
 ¿Qué tipo de corriente dan las pilas?|Continua|Alterna|Trifásica|Estática
 ¿Qué metal es el más usado en los cables eléctricos?|Cobre|Hierro|Plomo|Oro
-¿Qué metal llevan las baterías de los móviles?|Litio|Plomo|Mercurio|Uranio
+¿Qué elemento da nombre a las baterías recargables más comunes de los móviles?|Litio|Plomo|Mercurio|Uranio
 ¿De qué metales es el bronce?|Cobre y estaño|Cobre y zinc|Hierro y carbono|Oro y plata
 ¿De qué metales es el latón?|Cobre y zinc|Cobre y estaño|Hierro y carbono|Aluminio y plomo
 ¿Con qué se mezcla el hierro para hacer acero?|Carbono|Cobre|Plata|Azufre
@@ -384,7 +384,7 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿De qué país era Manuel Jalón, inventor de la fregona moderna?|España|Portugal|Argentina|Italia
 ¿Qué dos cosas junta el invento español del Chupa Chups?|Un caramelo y un palo|Un chicle y un cromo|Chocolate y pan|Un helado y una galleta
 ¿Qué artista diseñó el logotipo de Chupa Chups?|Salvador Dalí|Pablo Picasso|Joan Miró|Javier Mariscal
-¿Cuál es el edificio más alto del mundo desde 2010?|Burj Khalifa|Torre de Shanghái|Empire State|Torre CN
+¿Qué edificio pasó a ser el más alto del mundo en 2010?|Burj Khalifa|Torre de Shanghái|Empire State|Torre CN
 ¿Cuánto mide la Torre Eiffel, más o menos?|330 metros|200 metros|500 metros|150 metros
 ¿Qué túnel une Francia e Inglaterra por debajo del mar?|Eurotúnel|San Gotardo|Seikan|Mont Blanc
 ¿Qué puente rojo es el símbolo de San Francisco?|Golden Gate|Puente de Brooklyn|Tower Bridge|Bay Bridge
@@ -404,7 +404,7 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Cómo se llama el código de barras cuadrado que se lee con el móvil?|Código QR|Código ASCII|Código fuente|Código postal
 ¿Qué agencia espacial es la de Estados Unidos?|NASA|ESA|Roscosmos|JAXA
 ¿Qué agencia espacial es la europea?|ESA|NASA|CNSA|ISRO
-¿Cómo se llaman los cohetes reutilizables de SpaceX más usados?|Falcon 9|Saturno V|Ariane 5|Soyuz
+¿Qué cohete orbital de SpaceX logró aterrizar su primera etapa en diciembre de 2015?|Falcon 9|Saturno V|Ariane 5|Soyuz
 ¿Qué cohete llevó a los astronautas a la Luna?|Saturno V|Falcon 9|Soyuz|Atlas V
 ¿Cómo se llama la gran estación que orbita la Tierra con astronautas de varios países?|Estación Espacial Internacional|Mir|Skylab|Tiangong
 ¿Qué juego de bloques creó el sueco Markus Persson?|Minecraft|Tetris|Roblox|Terraria
@@ -476,8 +476,8 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Cuál es la raíz cúbica de 27?|3|9|6|4
 ¿Cuánto es dos docenas menos 7?|17|15|19|18
 ¿Cuál es el primer número de tres cifras divisible entre 9?|108|109|117|102
-¿Cómo se llama una cantidad que tiende a crecer sin fin y se representa con un ocho tumbado?|Infinito|Cero|Pi|Gúgol
-¿Cómo se llama el signo que parece una casita con un número dentro para hacer raíces?|Radical|Integral|Sumatorio|Paréntesis
+¿Qué concepto matemático se representa con un ocho tumbado?|Infinito|Cero|Pi|Gúgol
+¿Cómo se llama el signo matemático que indica una raíz?|Radical|Integral|Sumatorio|Paréntesis
 ¿Cómo se llama una igualdad con una o más incógnitas?|Ecuación|Función|Fracción|Potencia
 ¿Qué letra se usa casi siempre para la incógnita de una ecuación?|x|a|m|z
 ¿Cómo se llama un cuadrilátero con solo dos lados paralelos?|Trapecio|Rombo|Rectángulo|Trapezoide
@@ -485,16 +485,16 @@ Un granjero tiene 17 ovejas y se mueren todas menos 9. ¿Cuántas le quedan?|9|8
 ¿Qué matemático suizo da nombre al número e, 2,718…?|Euler|Gauss|Bernoulli|Cantor
 ¿Qué matemático indio, casi autodidacta, inspiró «El hombre que conocía el infinito»?|Ramanujan|Bose|Raman|Chandrasekhar
 ¿Cuál es el premio más famoso de matemáticas para menores de 40 años?|Medalla Fields|Premio Nobel|Premio Turing|Premio Pulitzer
-¿Cómo se llama el premio más importante de la informática?|Premio Turing|Medalla Fields|Premio Nobel|Premio Gates
-¿Qué científica fue la primera mujer en ganar la Medalla Fields?|Maryam Mirzajani|Emmy Noether|Sofia Kovalévskaya|Katherine Johnson
+¿Cómo se llama el galardón de la ACM considerado su máximo premio en informática?|Premio Turing|Medalla Fields|Premio Nobel|Premio Gates
+¿Qué científica fue la primera mujer en ganar la Medalla Fields?|Maryam Mirzakhani|Emmy Noether|Sofia Kovalévskaya|Katherine Johnson
 ¿En qué país se construyó el telescopio y observatorio del Roque de los Muchachos?|España|Chile|México|Italia
-¿Qué ingeniero español hizo volar sin motor el primer autogiro en Getafe?|Juan de la Cierva|Leonardo Torres Quevedo|Isaac Peral|Emilio Herrera
+¿Qué ingeniero español hizo volar el autogiro C.4 en Getafe en 1923?|Juan de la Cierva|Leonardo Torres Quevedo|Isaac Peral|Emilio Herrera
 ¿Qué submarinista catalán construyó el Ictíneo?|Narcís Monturiol|Isaac Peral|Cosme García|Juan de la Cierva
 ¿Qué máquina de coser es una marca histórica estadounidense?|Singer|Alfa|Olivetti|Remington
 ¿Qué marca italiana fue famosa por sus máquinas de escribir?|Olivetti|Singer|Fiat|Vespa
 ¿Qué marca japonesa popularizó las calculadoras y los relojes digitales G-Shock?|Casio|Seiko|Citizen|Sharp
 ¿Qué coche popular español se fabricó desde 1957 en Barcelona?|Seat 600|Seat Ibiza|Renault 5|Citroën 2CV
 ¿Qué coche se conoce como el Escarabajo?|Volkswagen Tipo 1|Fiat 500|Mini|Citroën 2CV
-¿Qué coche fue el primero fabricado en cadena de montaje móvil a gran escala?|Ford T|Volkswagen Escarabajo|Seat 600|Rolls-Royce Phantom
+¿Qué modelo de automóvil se produjo en masa usando la cadena de montaje móvil de Ford introducida en 1913?|Ford T|Volkswagen Escarabajo|Seat 600|Rolls-Royce Phantom
 ¿Qué empresario popularizó la cadena de montaje de coches?|Henry Ford|Karl Benz|Enzo Ferrari|Ferdinand Porsche
 ¿Quién patentó en 1886 el que se considera el primer automóvil de gasolina?|Karl Benz|Henry Ford|Rudolf Diesel|Louis Renault

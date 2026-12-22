@@ -201,7 +201,7 @@
 ¿A qué grupo pertenecía David Gilmour?|Pink Floyd|Mecano|El Último de la Fila|The Police
 ¿A qué grupo pertenecía Amaia Montero?|La Oreja de Van Gogh|Pink Floyd|Queen|The Beatles
 ¿A qué grupo pertenecía Robe Iniesta?|Extremoduro|El Último de la Fila|Héroes del Silencio|ABBA
-¿A qué grupo pertenecía Agnetha y Frida?|ABBA|Mecano|Nirvana|The Doors
+¿A qué grupo pertenecían Agnetha y Frida?|ABBA|Mecano|Nirvana|The Doors
 ¿A qué grupo pertenecía Yosi, el rockero de Ourense?|Los Suaves|The Doors|The Police|Siniestro Total
 ¿A qué grupo pertenecía Manolo García?|El Último de la Fila|La Oreja de Van Gogh|Radiohead|Mecano
 ¿A qué grupo pertenecía Robert Plant?|Led Zeppelin|ABBA|Siniestro Total|Pink Floyd
@@ -364,7 +364,7 @@
 ¿De qué color es Yoda?|Verde|Azul|Gris|Marrón
 ¿Cómo se llama la nave de Han Solo?|Halcón Milenario|Enterprise|Nostromo|Estrella de la Muerte
 ¿Cómo se llama el copiloto peludo de Han Solo?|Chewbacca|Jabba|Ewok|Lando
-¿Cómo se llama la nave de «Star Trek»?|Enterprise|Halcón Milenario|Discovery One|Nostromo
+¿Cómo se llama la nave de la tripulación de Kirk en la serie clásica «Star Trek»?|Enterprise|Halcón Milenario|Discovery One|Nostromo
 ¿De qué color es la pastilla que elige Neo en «Matrix»?|Roja|Azul|Verde|Blanca
 ¿Qué coche es la máquina del tiempo de «Regreso al futuro»?|DeLorean|Cadillac|Ferrari|Mustang
 ¿A qué velocidad viaja en el tiempo el coche de «Regreso al futuro», en millas por hora?|88|100|66|120
@@ -389,10 +389,10 @@
 ¿De qué color se vuelve Hulk?|Verde|Rojo|Azul|Gris
 ¿Cómo se llama el hotel de «Psicosis»?|Motel Bates|Hotel Overlook|Hotel California|Gran Budapest
 ¿Cómo se llama el hotel de «El resplandor»?|Overlook|Bates|Budapest|Continental
-¿Qué frase dice Terminator al irse?|Volveré|Sayonara|Hasta nunca|Nos vemos en el infierno
-¿Qué dice el niño de «El sexto sentido»?|En ocasiones veo muertos|Ya están aquí|Tengo miedo|Nadie me cree
+¿Qué frase pronuncia Terminator antes de entrar con un coche en la comisaría, en «The Terminator» (1984)?|Volveré|Sayonara|Hasta nunca|Nos vemos en el infierno
+¿Qué frase famosa dice Cole, el niño de «El sexto sentido»?|En ocasiones veo muertos|Ya están aquí|Tengo miedo|Nadie me cree
 ¿Con qué se compara la vida en «Forrest Gump»?|Con una caja de bombones|Con un maratón|Con una pluma|Con un río
-¿Qué barco cinematográfico choca con un iceberg?|El Titanic|El Poseidón|El Orca|La Perla Negra
+¿Qué barco choca con un iceberg en la película de James Cameron de 1997?|El Titanic|El Poseidón|El Orca|La Perla Negra
 ¿Cómo se llama el barco de Jack Sparrow?|La Perla Negra|El Holandés Errante|La Venganza de la Reina Ana|El Interceptor
 ¿Qué animal asesino aterroriza la isla de Amity?|Un tiburón|Una orca|Un cocodrilo|Una piraña
 ¿De qué se extrae el ADN de los dinosaurios en «Parque Jurásico»?|De un mosquito en ámbar|De un hueso|De un huevo|De un diente
@@ -407,7 +407,7 @@
 ¿Qué cantante y actriz protagoniza «El mago de Oz»?|Judy Garland|Shirley Temple|Ginger Rogers|Doris Day
 ¿De qué color es el camino que lleva hasta el mago de Oz?|Amarillo|Rojo|Verde|Azul
 ¿Qué le falta al hombre de hojalata de «El mago de Oz»?|Un corazón|Un cerebro|Valor|Un hogar
-¿En qué país se rodaron muchos «spaghetti western», en el desierto de Tabernas?|España|Italia|México|Marruecos
+¿En qué país está el desierto de Tabernas, escenario de muchos wésterns a la italiana?|España|Italia|México|Marruecos
 ¿Qué italiano dirigió «Por un puñado de dólares»?|Sergio Leone|Federico Fellini|Sergio Corbucci|Dario Argento
 ¿Qué película musical transcurre en una isla griega con canciones de ABBA?|Mamma Mia!|Grease|Hair|La La Land
 ¿Qué película musical tiene a los T-Birds y las Pink Ladies?|Grease|West Side Story|Dirty Dancing|Fama
@@ -445,8 +445,8 @@
 ¿De qué país era Bob Marley?|Jamaica|Barbados|Cuba|Haití
 ¿De qué país es Björk?|Islandia|Noruega|Finlandia|Suecia
 ¿De qué país es Bad Bunny?|Puerto Rico|República Dominicana|Colombia|Cuba
-¿De qué país es Celine Dion?|Canadá|Francia|Bélgica|Suiza
-¿De qué país es el tango, con Carlos Gardel?|Argentina|Cuba|México|Brasil
+¿De qué país es Céline Dion?|Canadá|Francia|Bélgica|Suiza
+¿Qué país comparte con Argentina la tradición del tango reconocida por la UNESCO?|Uruguay|Cuba|México|Brasil
 ¿De qué país es la samba?|Brasil|Portugal|Cuba|Argentina
 ¿De qué país es el fado?|Portugal|España|Brasil|Italia
 ¿De qué país es el reggae?|Jamaica|Cuba|Puerto Rico|Haití
@@ -470,7 +470,7 @@
 ¿Qué festival de música se celebra en Benicàssim?|FIB|Sónar|Viña Rock|Primavera Sound
 ¿Qué festival de música electrónica se celebra en Barcelona?|Sónar|FIB|BBK Live|Mad Cool
 ¿Qué festival heavy gallego se celebra en Viveiro?|Resurrection Fest|O Son do Camiño|PortAmérica|Festival de Ortigueira
-¿En qué localidad gallega se celebra el festival de música celta más famoso?|Ortigueira|Viveiro|Cans|Cambre
+¿En qué localidad gallega se celebra el Festival Internacional do Mundo Celta?|Ortigueira|Viveiro|Cans|Cambre
 ¿Qué gaitero de Vigo publicó «A irmandade das estrelas»?|Carlos Núñez|Xosé Manuel Budiño|Hevia|Susana Seivane
 ¿Qué gaitero asturiano triunfó con «Busindre Reel»?|Hevia|Carlos Núñez|Budiño|Víctor Manuel
 ¿Cuántas cuerdas tiene una guitarra española?|6|5|7|4
@@ -494,7 +494,7 @@
 ¿En qué ciudad nació Mozart?|Salzburgo|Viena|Praga|Bonn
 ¿Cuántas sinfonías numeradas compuso Beethoven?|9|5|12|41
 ¿Cómo se llama la persona que dirige una orquesta con una batuta?|Director|Concertino|Solista|Barítono
-¿En qué teatro de Milán se representa ópera?|La Scala|La Fenice|El Liceo|San Carlo
+¿Cómo se llama el teatro de ópera de Milán inaugurado en 1778?|La Scala|La Fenice|El Liceo|San Carlo
 ¿Cómo se llama el teatro de la ópera de Barcelona?|Liceu|Teatro Real|Palau|Campoamor
 ¿En qué ciudad se celebra el Concierto de Año Nuevo más famoso?|Viena|Berlín|Salzburgo|París
 ¿Qué música se toca al final del Concierto de Año Nuevo con palmas del público?|La Marcha Radetzky|El Danubio azul|El Bolero|El Aleluya

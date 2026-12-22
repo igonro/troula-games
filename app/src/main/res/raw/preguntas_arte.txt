@@ -12,7 +12,7 @@
 ¿Quién pintó el retrato ecuestre de Carlos V en Mühlberg?|Tiziano|Rafael|Caravaggio|Giuseppe Arcimboldo
 ¿Quién pintó La vocación de san Mateo?|Caravaggio|Miguel Ángel|Tiziano|Giuseppe Arcimboldo
 ¿Quién pintó rostros hechos con frutas y verduras?|Giuseppe Arcimboldo|Caravaggio|Sandro Botticelli|Artemisia Gentileschi
-¿Quién pintó Judit decapitando a Holofernes, siendo una de las pocas pintoras del siglo XVII?|Artemisia Gentileschi|Giuseppe Arcimboldo|Caravaggio|Rafael
+¿Qué pintora del siglo XVII pintó «Judit decapitando a Holofernes»?|Artemisia Gentileschi|Giuseppe Arcimboldo|Caravaggio|Rafael
 ¿Quién pintó La noche estrellada?|Vincent van Gogh|Eugène Delacroix|Frida Kahlo|Caspar David Friedrich
 ¿Quién pintó El grito?|Edvard Munch|Alberto Durero|Rembrandt|Johannes Vermeer
 ¿Quién pintó El beso, con mucho dorado?|Gustav Klimt|Piet Mondrian|René Magritte|Caspar David Friedrich
@@ -32,7 +32,7 @@
 ¿Quién pintó una liebre famosa y un autorretrato con abrigo de pieles?|Alberto Durero|Edward Hopper|Johannes Vermeer|Paul Gauguin
 ¿Quién pintó El caminante sobre el mar de nubes?|Caspar David Friedrich|Paul Gauguin|Edgar Degas|El Bosco
 ¿Quién pintó cuadros salpicados de pintura en el suelo?|Jackson Pollock|Rembrandt|Eugène Delacroix|Edward Hopper
-¿Quién esculpió el David de Florencia, el más famoso?|Miguel Ángel|Maestro Mateo|Louise Bourgeois|Auguste Rodin
+¿Quién esculpió el David expuesto en la Galería de la Academia de Florencia?|Miguel Ángel|Maestro Mateo|Louise Bourgeois|Auguste Rodin
 ¿Quién esculpió El pensador?|Auguste Rodin|Miguel Ángel|Maestro Mateo|Gian Lorenzo Bernini
 ¿Quién esculpió El éxtasis de santa Teresa?|Gian Lorenzo Bernini|Louise Bourgeois|Maestro Mateo|Eduardo Chillida
 ¿Quién esculpió El peine del viento, en San Sebastián?|Eduardo Chillida|Auguste Rodin|Miguel Ángel|Louise Bourgeois
@@ -88,7 +88,7 @@
 ¿Quién escribió Manolito Gafotas?|Elvira Lindo|Antonio Machado|Federico García Lorca|Castelao
 ¿Quién escribió Sempre en Galiza?|Castelao|Federico García Lorca|Miguel de Unamuno|Miguel Hernández
 ¿Quién escribió A esmorga?|Eduardo Blanco Amor|Miguel de Unamuno|Ramón María del Valle-Inclán|Federico García Lorca
-Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Blanco Amor|Miguel Hernández
+¿Quién escribió «¿Qué me quieres, amor?»?|Manuel Rivas|Carmen Laforet|Eduardo Blanco Amor|Miguel Hernández
 ¿Quién escribió Cien años de soledad?|Gabriel García Márquez|José Hernández|Juan Rulfo|Mario Vargas Llosa
 ¿Quién escribió La ciudad y los perros?|Mario Vargas Llosa|Laura Esquivel|Julio Cortázar|Juan Rulfo
 ¿Quién escribió Rayuela?|Julio Cortázar|José Hernández|Isabel Allende|Pablo Neruda
@@ -164,18 +164,18 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿Cómo se llama el equivalente romano de Hermes?|Mercurio|Neptuno|Cupido|Marte
 ¿Cómo se llama el equivalente romano de Hera?|Juno|Marte|Venus|Júpiter
 ¿Cómo se llama el equivalente romano de Eros?|Cupido|Minerva|Júpiter|Juno
-¿Qué dios o diosa de la mitología griega era el rey del Olimpo?|Zeus|Ares|Hermes|Apolo
-¿Qué dios o diosa de la mitología griega era el del mar?|Poseidón|Hermes|Hades|Artemisa
-¿Qué dios o diosa de la mitología griega era el del inframundo?|Hades|Apolo|Artemisa|Hermes
-¿Qué dios o diosa de la mitología griega era la de la sabiduría?|Atenea|Hermes|Zeus|Hades
-¿Qué dios o diosa de la mitología griega era la del amor?|Afrodita|Dioniso|Poseidón|Hermes
-¿Qué dios o diosa de la mitología griega era el del vino?|Dioniso|Deméter|Hermes|Poseidón
-¿Qué dios o diosa de la mitología griega era el mensajero?|Hermes|Afrodita|Hefesto|Artemisa
-¿Qué dios o diosa de la mitología griega era el de la guerra?|Ares|Deméter|Artemisa|Dioniso
-¿Qué dios o diosa de la mitología griega era la de la caza?|Artemisa|Poseidón|Hades|Dioniso
-¿Qué dios o diosa de la mitología griega era el herrero?|Hefesto|Artemisa|Poseidón|Atenea
-¿Qué dios o diosa de la mitología griega era la de la agricultura?|Deméter|Hades|Atenea|Zeus
-¿Qué dios o diosa de la mitología griega era el de la música y el sol?|Apolo|Hefesto|Dioniso|Ares
+¿Quién era el rey del Olimpo en la mitología griega?|Zeus|Ares|Hermes|Apolo
+¿Qué dios griego gobernaba el mar?|Poseidón|Hermes|Hades|Artemisa
+¿Qué dios griego gobernaba el inframundo?|Hades|Apolo|Artemisa|Hermes
+¿Qué diosa griega se asociaba con la sabiduría?|Atenea|Hermes|Zeus|Hades
+¿Qué diosa griega se asociaba con el amor?|Afrodita|Dioniso|Poseidón|Hermes
+¿Qué dios griego se asociaba con el vino?|Dioniso|Deméter|Hermes|Poseidón
+¿Qué dios griego era el mensajero de los dioses?|Hermes|Afrodita|Hefesto|Artemisa
+¿Qué dios griego se asociaba con la guerra?|Ares|Deméter|Artemisa|Dioniso
+¿Qué diosa griega se asociaba con la caza?|Artemisa|Poseidón|Hades|Dioniso
+¿Qué dios griego era el herrero de los dioses?|Hefesto|Artemisa|Poseidón|Atenea
+¿Qué diosa griega se asociaba con la agricultura?|Deméter|Hades|Atenea|Zeus
+¿Qué dios griego se asociaba con la música y, en algunas tradiciones, con el sol?|Apolo|Hefesto|Dioniso|Ares
 ¿En qué obra aparece Sancho Panza?|Don Quijote de la Mancha|Libro de buen amor|Luces de bohemia|Rayuela
 ¿En qué obra aparece la Trotaconventos?|Libro de buen amor|La vida es sueño|Don Quijote de la Mancha|La Regenta
 ¿En qué obra aparece Max Estrella?|Luces de bohemia|Don Juan Tenorio|Los santos inocentes|Don Quijote de la Mancha
@@ -240,7 +240,7 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿Qué se estudia o colecciona con la heráldica?|Escudos|Sellos|La escritura a mano|Monedas
 ¿Qué se estudia o colecciona con la toponimia?|Nombres de lugares|Sellos|La escritura a mano|Banderas
 ¿Qué se estudia o colecciona con la etimología?|El origen de las palabras|Nombres de lugares|Monedas|Banderas
-¿Qué se estudia o colecciona con la grafología?|La escritura a mano|Escudos|Nombres de lugares|El origen de las palabras
+¿Qué estudia la grafología?|La escritura a mano|Escudos|Nombres de lugares|El origen de las palabras
 ¿Qué se estudia o colecciona con la vexilología?|Banderas|Monedas|Nombres de lugares|El origen de las palabras
 ¿A qué estilo o movimiento pertenece la catedral de Notre Dame de París?|Gótico|Romanticismo|Cubismo|Neoclasicismo
 ¿A qué estilo o movimiento pertenece el Pórtico de la Gloria?|Románico|Clásico griego|Impresionismo|Expresionismo
@@ -267,7 +267,7 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿A quién servía primero Lázaro de Tormes?|A un ciego|A un clérigo|A un escudero|A un buldero
 ¿Cuál es el poema épico castellano más antiguo que se conserva casi entero?|Cantar de mio Cid|Poema de Fernán González|Cantar de Roldán|Los siete infantes de Lara
 ¿Cómo se llama el héroe épico francés que murió en Roncesvalles?|Roldán|Sigfrido|Lanzarote|Amadís
-¿En qué idioma escribió Alfonso X las Cantigas de Santa María?|Gallego|Castellano|Latín|Catalán
+¿En qué lengua están escritas las Cantigas de Santa María de Alfonso X?|Gallego-portugués|Castellano|Latín|Catalán
 ¿Qué dos poetas del Siglo de Oro se odiaban y se dedicaban versos?|Quevedo y Góngora|Lope y Garcilaso|Calderón y Tirso|Boscán y Manrique
 ¿De qué parte del cuerpo se burlaba Quevedo en «Érase un hombre a una … pegado»?|La nariz|La oreja|La barriga|La barba
 ¿Qué escritor era conocido como el Manco de Lepanto?|Miguel de Cervantes|Lope de Vega|Valle-Inclán|Francisco de Quevedo
@@ -285,7 +285,7 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿En qué ciudad francesa está enterrado Antonio Machado?|Colliure|Perpiñán|Toulouse|París
 ¿Qué verso de Machado sigue a «Caminante, no hay camino»?|Se hace camino al andar|Vuelve la vista atrás|Golpe a golpe|Todo pasa y todo queda
 ¿Quién escribió «Follas novas», en gallego?|Rosalía de Castro|Emilia Pardo Bazán|Concepción Arenal|Luísa Villalta
-¿Qué escritora gallega defendió la reforma de las cárceles y visitó la universidad vestida de hombre?|Concepción Arenal|Rosalía de Castro|Emilia Pardo Bazán|Sofía Casanova
+¿Qué escritora gallega fue nombrada visitadora de cárceles de mujeres en 1863?|Concepción Arenal|Rosalía de Castro|Emilia Pardo Bazán|Sofía Casanova
 ¿En qué ciudad se inspira la Vetusta de «La Regenta»?|Oviedo|León|Salamanca|Santiago de Compostela
 ¿En qué ciudad transcurre «Fortunata y Jacinta»?|Madrid|Barcelona|Sevilla|Valencia
 ¿En qué ciudad transcurre «La sombra del viento»?|Barcelona|Madrid|Valencia|Lisboa
@@ -310,7 +310,7 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿Qué obra de Shakespeare trata sobre los celos de un general moro?|Otelo|Hamlet|El rey Lear|Macbeth
 ¿Qué obra de Shakespeare tiene a un prestamista llamado Shylock?|El mercader de Venecia|Otelo|Julio César|La tempestad
 ¿Qué rey de Shakespeare reparte su reino entre sus hijas?|Lear|Macbeth|Ricardo III|Enrique V
-¿En qué fecha se celebra el Día del Libro por Cervantes y Shakespeare?|23 de abril|8 de marzo|1 de mayo|21 de marzo
+¿En qué fecha se celebra el Día Mundial del Libro y del Derecho de Autor de la UNESCO?|23 de abril|8 de marzo|1 de mayo|21 de marzo
 ¿Cómo se llama el detective de Agatha Christie con bigote?|Hércules Poirot|Sherlock Holmes|Auguste Dupin|Maigret
 ¿De qué nacionalidad es Hércules Poirot?|Belga|Francés|Suizo|Inglés
 ¿Cómo se llama la anciana detective de Agatha Christie?|Miss Marple|Jessica Fletcher|Mrs. Hudson|Nancy Drew
@@ -479,9 +479,9 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿Cómo se llama el signo sobre la ñ?|Virgulilla|Tilde|Diéresis|Cedilla
 ¿Cuál es el plural de «régimen»?|Regímenes|Régimenes|Régimens|Regimenes
 ¿Cuál es el participio irregular de «freír», además de «freído»?|Frito|Freso|Fritado|Freito
-¿Cuál es la primera persona del pasado de «andar»?|Anduve|Andé|Andaré|Anduvo
-¿Cuál es la primera persona del pasado de «caber»?|Cupe|Cabí|Cabré|Quepo
-¿Cuál es la primera persona del presente de «caber»?|Quepo|Cabo|Cupo|Quebo
+¿Cuál es la primera persona singular del pretérito perfecto simple de «andar»?|Anduve|Andé|Andaré|Anduvo
+¿Cuál es la primera persona singular del pretérito perfecto simple de «caber»?|Cupe|Cabí|Cabré|Quepo
+¿Cuál es la primera persona singular del presente de indicativo de «caber»?|Quepo|Cabo|Cupo|Quebo
 ¿Cómo se llama el habitante de Huelva?|Onubense|Huelveño|Olontense|Huelvano
 ¿Cómo se llama el habitante de Cádiz?|Gaditano|Cadicense|Cadizeño|Gadense
 ¿Cómo se llama el habitante de Badajoz?|Pacense|Badajocense|Badajano|Bajadeño
@@ -491,7 +491,7 @@ Quién escribió ¿Qué me quieres, amor?|Manuel Rivas|Carmen Laforet|Eduardo Bl
 ¿Cómo se llama el habitante de Huesca?|Oscense|Huesqueño|Huescano|Osqueño
 ¿Cómo se llama el habitante de Tarragona, por el nombre romano?|Tarraconense|Tarraco|Tarragués|Tarraqueño
 ¿Cómo se llama el habitante de Río de Janeiro?|Carioca|Paulista|Riojano|Bonaerense
-¿Cómo se llama el habitante de Buenos Aires?|Porteño|Carioca|Bonairense|Limeño
+¿Cómo se llama el habitante de la ciudad de Buenos Aires (Argentina)?|Porteño|Carioca|Bonairense|Limeño
 ¿Cómo se llama el habitante de Ávila?|Abulense|Avileño|Avilesino|Aviliano
 ¿Quién publicó la primera gramática del castellano en 1492?|Antonio de Nebrija|Alfonso X|Miguel de Cervantes|Andrés Bello
 ¿Qué monasterio riojano se asocia con las primeras palabras escritas en castellano?|San Millán de la Cogolla|Santo Domingo de Silos|Poblet|Yuste

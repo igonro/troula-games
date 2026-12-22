@@ -29,28 +29,28 @@
 ¿De qué país viene el sushi?|Japón|España|Portugal|Marruecos
 ¿De qué país viene el goulash?|Hungría|Tailandia|Perú|Reino Unido
 ¿De qué país viene la feijoada?|Brasil|Estados Unidos|Hungría|Italia
-¿De qué país viene el kimchi?|Corea del Sur|Vietnam|Japón|Reino Unido
+¿Qué alimento coreano de verduras fermentadas suele acompañar las comidas?|Kimchi|Sushi|Chucrut|Ceviche
 ¿De qué país viene la musaka?|Grecia|Marruecos|España|Estados Unidos
 ¿De qué país viene el ceviche?|Perú|Japón|Vietnam|Tailandia
 ¿De qué país viene la fondue de queso?|Suiza|Japón|Ucrania|Tailandia
 ¿De qué país viene el pho, una sopa de fideos?|Vietnam|Ucrania|Hungría|Japón
 ¿De qué país viene el pad thai?|Tailandia|Ucrania|Brasil|Marruecos
-¿De qué país viene la hamburguesa con patatas como comida rápida?|Estados Unidos|Hungría|Vietnam|Perú
+¿En qué país se popularizó la hamburguesa como comida rápida?|Estados Unidos|Hungría|Vietnam|Perú
 ¿De qué país viene el borsch, la sopa de remolacha?|Ucrania|Corea del Sur|Grecia|Brasil
-¿De qué país viene el cuscús, junto con sus vecinos del Magreb?|Marruecos|Italia|Suiza|Reino Unido
+¿Qué plato de sémola comparten varios países del Magreb?|Cuscús|Tajín|Pastela|Harira
 ¿De qué país viene la francesinha?|Portugal|Brasil|Hungría|Grecia
-¿De qué país viene el haggis?|Reino Unido|Italia|Perú|España
+¿De qué nación constituyente del Reino Unido es típico el haggis?|Escocia|Gales|Inglaterra|Irlanda del Norte
 ¿De qué comunidad autónoma es típico el salmorejo?|Andalucía|Asturias|Región de Murcia|Castilla-La Mancha
-¿De qué comunidad autónoma es típico la fabada?|Asturias|Canarias|Castilla-La Mancha|Comunidad Valenciana
+¿De qué comunidad autónoma es típica la fabada?|Asturias|Canarias|Castilla-La Mancha|Comunidad Valenciana
 ¿De qué comunidad autónoma es típico el pulpo á feira?|Galicia|Islas Baleares|Canarias|País Vasco
 ¿De qué comunidad autónoma es típico el marmitako?|País Vasco|Asturias|Comunidad Valenciana|Galicia
 ¿De qué comunidad autónoma es típico el pan con tomate?|Cataluña|Comunidad Valenciana|País Vasco|Islas Baleares
 ¿De qué comunidad autónoma es típico el cocido montañés?|Cantabria|Andalucía|Comunidad Valenciana|Región de Murcia
-¿De qué comunidad autónoma es típico las papas arrugadas con mojo?|Canarias|Cataluña|Galicia|Castilla-La Mancha
-¿De qué comunidad autónoma es típico la ensaimada?|Islas Baleares|Cataluña|Región de Murcia|Castilla-La Mancha
+¿De qué comunidad autónoma son típicas las papas arrugadas con mojo?|Canarias|Cataluña|Galicia|Castilla-La Mancha
+¿De qué comunidad autónoma es típica la ensaimada?|Islas Baleares|Cataluña|Región de Murcia|Castilla-La Mancha
 ¿De qué comunidad autónoma es típico el pisto manchego?|Castilla-La Mancha|Asturias|Cataluña|Andalucía
-¿De qué comunidad autónoma es típico las migas y la torta del Casar?|Extremadura|Comunidad Valenciana|Islas Baleares|Galicia
-¿De qué comunidad autónoma es típico la horchata de chufa?|Comunidad Valenciana|Región de Murcia|Cantabria|Canarias
+¿De qué comunidad autónoma son tradicionales las migas y la torta del Casar?|Extremadura|Comunidad Valenciana|Islas Baleares|Galicia
+¿De qué comunidad autónoma es típica la horchata de chufa?|Comunidad Valenciana|Región de Murcia|Cantabria|Canarias
 ¿De qué comunidad autónoma es típico el paparajote?|Región de Murcia|Islas Baleares|Cataluña|Extremadura
 ¿Con qué se hace principalmente el tofu?|Soja|Repollo|Berenjena|Aguacate
 ¿Con qué se hace principalmente el guacamole?|Aguacate|Garbanzos|Tomate|Berenjena
@@ -70,9 +70,9 @@
 ¿Qué idioma se habla en Egipto?|Árabe|Francés|Sueco|Portugués
 ¿Qué idioma se habla en Irán?|Persa|Portugués|Inglés|Árabe
 ¿Qué idioma se habla en Israel, además de árabe?|Hebreo|Español|Portugués|Catalán
-¿Qué idioma se habla en Jamaica?|Inglés|Portugués|Francés|Catalán
+¿Cuál es la lengua oficial de Jamaica?|Inglés|Portugués|Francés|Catalán
 ¿Qué idioma se habla en Senegal, como lengua oficial?|Francés|Húngaro|Alemán|Español
-¿Qué idioma se habla en Cataluña, además de castellano?|Catalán|Hebreo|Sueco|Árabe
+¿Qué lengua propia de Cataluña también se habla en las Islas Baleares?|Catalán|Hebreo|Sueco|Árabe
 ¿Qué idioma se habla en Argentina?|Español|Húngaro|Árabe|Portugués
 ¿Qué idioma se habla en Hungría?|Húngaro|Árabe|Francés|Alemán
 ¿Qué idioma se habla en Suecia?|Sueco|Inglés|Árabe|Hebreo
@@ -113,7 +113,7 @@
 ¿Cuántos diputados tiene el Congreso de España?|350|300|400|265
 ¿Cuántos años dura como máximo una legislatura en España?|4|5|6|3
 ¿A qué edad se puede votar en España?|18|16|21|17
-¿Cuántos países forman la Unión Europea desde la salida del Reino Unido?|27|28|25|30
+¿Cuántos países formaban la Unión Europea tras la salida del Reino Unido en 2020?|27|28|25|30
 ¿En qué ciudad tiene su sede la Comisión Europea?|Bruselas|Estrasburgo|Luxemburgo|Fráncfort
 ¿En qué ciudad francesa se reúne el pleno del Parlamento Europeo?|Estrasburgo|París|Lyon|Lille
 ¿En qué ciudad está el Banco Central Europeo?|Fráncfort|Bruselas|Luxemburgo|Berlín
@@ -146,7 +146,7 @@
 ¿Qué significan las siglas ITV?|Inspección técnica de vehículos|Impuesto de tráfico y vías|Información del transporte viario|Instituto técnico del volante
 ¿Qué significan las siglas ERTE?|Expediente de regulación temporal de empleo|Estatuto del régimen de trabajo eventual|Ente regulador del trabajo estatal|Examen de reincorporación al trabajo
 ¿Qué significan las siglas RAE?|Real Academia Española|Registro Administrativo Estatal|Red de Archivos de España|Real Asociación de Escritores
-¿Cuál es el tipo general del IVA en España desde 2012?|21 %|18 %|16 %|10 %
+¿A qué porcentaje pasó en septiembre de 2012 el tipo general del IVA en España?|21 %|18 %|16 %|10 %
 ¿Cómo se llama la subida general y sostenida de los precios?|Inflación|Deflación|Recesión|Devaluación
 ¿Cómo se llama la bajada general de los precios?|Deflación|Inflación|Estanflación|Recesión
 ¿Cómo se llama el préstamo que se pide para comprar una casa?|Hipoteca|Fianza|Aval|Leasing
@@ -205,11 +205,11 @@
 ¿Qué estatuto regula las relaciones laborales en España?|Estatuto de los Trabajadores|Código Civil|Código Penal|Estatuto de Autonomía
 ¿Cuántos miembros forman el Tribunal Constitucional español?|12|9|15|20
 ¿Cuántos ciudadanos forman un jurado popular en España, sin suplentes?|9|12|7|6
-¿Cuántos jurados suele haber en un juicio penal en Estados Unidos?|12|9|10|6
+¿Cuántos miembros suele tener un jurado penal federal en Estados Unidos?|12|9|10|6
 ¿Cómo se llama el defensor de los ciudadanos ante la administración en España?|Defensor del Pueblo|Fiscal general|Abogado del Estado|Procurador
 ¿Quién acusa en nombre del Estado en un juicio?|El fiscal|El juez|El procurador|El notario
 ¿Quién da fe de escrituras y testamentos?|El notario|El juez|El gestor|El fiscal
-¿Cómo se llama matar a otra persona sin alevosía ni ensañamiento?|Homicidio|Asesinato|Parricidio|Lesiones
+¿Qué delito comete quien mata a otra persona con alevosía?|Asesinato|Homicidio|Lesiones|Coacciones
 ¿Cómo se llama el perdón de una pena concreto que concede el Gobierno?|Indulto|Amnistía|Fianza|Absolución
 ¿Cómo se llama el dinero que se deja para salir de prisión antes del juicio?|Fianza|Multa|Indemnización|Costas
 ¿Qué derecho protege a los detenidos ilegalmente y obliga a llevarlos ante el juez?|Habeas corpus|In dubio pro reo|Dura lex|De facto
@@ -266,13 +266,13 @@
 ¿Cuántos pecados capitales hay?|7|10|5|12
 ¿Qué santo es el patrón de España?|Santiago|San Isidro|San Jorge|San Fermín
 ¿Qué santo es el patrón de Irlanda?|San Patricio|San Jorge|San Andrés|San David
-¿Qué santo es el patrón de los animales?|San Antón|San Isidro|San Roque|San Blas
+¿Qué santo se asocia tradicionalmente con la bendición de animales en España?|San Antón|San Isidro|San Roque|San Blas
 ¿Qué santo es el patrón de los enamorados?|San Valentín|San Antonio|San José|San Juan
 ¿Qué santo mató al dragón según la leyenda?|San Jorge|San Miguel|San Patricio|San Cristóbal
 ¿Qué santa es la patrona de los músicos?|Santa Cecilia|Santa Bárbara|Santa Lucía|Santa Teresa
 ¿Qué santa es la patrona de los mineros y artilleros?|Santa Bárbara|Santa Cecilia|Santa Lucía|Santa Rita
 ¿En qué ciudad termina el Camino de Santiago más famoso?|Santiago de Compostela|Finisterre|León|Oviedo
-¿Qué objeto es el símbolo de los peregrinos a Santiago?|La concha de vieira|La cruz|El bastón|La paloma
+¿Qué molusco da nombre a la concha que identifica a los peregrinos jacobeos?|Vieira|Almeja|Mejillón|Ostra
 ¿Cómo se llama el certificado que recibe el peregrino en Santiago?|Compostela|Credencial|Indulgencia|Bula
 ¿Cómo se llama la reunión de cardenales para elegir papa?|Cónclave|Concilio|Sínodo|Consistorio
 ¿De qué color es el humo cuando hay nuevo papa?|Blanco|Negro|Gris|Amarillo
@@ -283,7 +283,7 @@
 ¿Qué regalaron los Reyes Magos a Jesús?|Oro, incienso y mirra|Oro, plata y bronce|Pan, vino y aceite|Oro, miel e incienso
 ¿Qué día se gastan inocentadas en España?|28 de diciembre|1 de abril|31 de octubre|5 de enero
 ¿Qué día se gastan bromas en Francia y Reino Unido?|1 de abril|28 de diciembre|31 de octubre|14 de febrero
-¿Qué se comen los españoles en Nochevieja a medianoche?|12 uvas|12 lentejas|Un trozo de roscón|Turrón
+¿Qué se come tradicionalmente en España en Nochevieja a medianoche?|12 uvas|12 lentejas|Un trozo de roscón|Turrón
 ¿Qué legumbre se come en Italia en Nochevieja para tener dinero?|Lentejas|Garbanzos|Alubias|Guisantes
 ¿En qué plaza se retransmiten las campanadas más famosas de España?|Puerta del Sol|Plaza Mayor|Plaza de Cibeles|Plaza de Cataluña
 ¿Qué día se celebra la noche de San Juan?|23 de junio|21 de junio|29 de junio|15 de agosto
@@ -296,7 +296,7 @@
 ¿En qué ciudad italiana son famosas las máscaras de carnaval?|Venecia|Roma|Nápoles|Milán
 ¿Qué festival indio llena las calles de polvos de colores?|Holi|Diwali|Vesak|Pongal
 ¿Qué festival hindú es la fiesta de las luces?|Diwali|Holi|Navratri|Onam
-¿Qué flor es el símbolo nacional de Japón junto al crisantemo?|Flor de cerezo|Rosa|Tulipán|Loto
+¿Qué flor es un símbolo cultural de Japón junto al crisantemo?|Flor de cerezo|Rosa|Tulipán|Loto
 ¿Qué flor es el símbolo de los Países Bajos?|Tulipán|Rosa|Margarita|Clavel
 ¿Qué planta es el símbolo de Escocia?|Cardo|Trébol|Rosa|Narciso
 ¿Qué planta es el símbolo de Irlanda?|Trébol|Cardo|Hiedra|Brezo
@@ -306,8 +306,8 @@
 ¿De qué leche es el queso roquefort?|Oveja|Vaca|Cabra|Búfala
 ¿De qué comunidad es el queso de tetilla?|Galicia|Asturias|Cantabria|Extremadura
 ¿De qué comunidad es el queso Cabrales?|Asturias|Cantabria|Galicia|País Vasco
-¿De qué comunidad es el queso Idiazábal?|País Vasco|Asturias|Aragón|La Rioja
-¿Cuál es la especia más cara del mundo?|Azafrán|Vainilla|Cardamomo|Canela
+¿De qué comunidades autónomas es originario el queso Idiazábal?|País Vasco y Navarra|Asturias y Cantabria|Aragón y Cataluña|La Rioja y Castilla-La Mancha
+¿Qué especia se obtiene de los estigmas secos de la flor Crocus sativus?|Azafrán|Vainilla|Cardamomo|Canela
 ¿Qué especia da el color amarillo al curri?|Cúrcuma|Azafrán|Comino|Mostaza
 ¿Qué cereal lleva la polenta?|Maíz|Trigo|Arroz|Avena
 ¿Qué cereal se usa para hacer la mayoría de las cervezas?|Cebada|Maíz|Avena|Arroz
@@ -340,7 +340,7 @@
 ¿Quién fundó Inditex?|Amancio Ortega|Isidoro Álvarez|Juan Roig|Isak Andic
 ¿En qué municipio gallego tiene su sede Inditex?|Arteixo|Santiago de Compostela|Vigo|Lugo
 ¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Aracnofobia
-¿Cómo se llama el miedo a los espacios abiertos o las multitudes?|Agorafobia|Claustrofobia|Xenofobia|Hidrofobia
+¿Cómo se llama el miedo a lugares o situaciones de los que sería difícil escapar?|Agorafobia|Claustrofobia|Xenofobia|Hidrofobia
 ¿Cómo se llama el miedo a las alturas?|Acrofobia|Agorafobia|Aerofobia|Claustrofobia
 ¿Cómo se llama el miedo a las arañas?|Aracnofobia|Entomofobia|Ofidiofobia|Cinofobia
 ¿Cómo se llama el rechazo a los extranjeros?|Xenofobia|Misoginia|Homofobia|Aporofobia
@@ -358,8 +358,8 @@
 ¿De qué país es Greta Thunberg?|Suecia|Noruega|Dinamarca|Finlandia
 ¿En qué ciudad india trabajó la madre Teresa?|Calcuta|Bombay|Nueva Delhi|Madrás
 ¿Qué guatemalteca ganó el Nobel de la Paz en 1992?|Rigoberta Menchú|Berta Cáceres|Violeta Chamorro|Gabriela Mistral
-¿Quién fue el primer presidente negro de Sudáfrica?|Nelson Mandela|Desmond Tutu|Thabo Mbeki|Steve Biko
-¿Quién fue la primera mujer que gobernó el Reino Unido?|Margaret Thatcher|Theresa May|Isabel II|Liz Truss
+¿Quién fue el primer presidente de Sudáfrica elegido en unas elecciones democráticas multirraciales?|Nelson Mandela|Desmond Tutu|Thabo Mbeki|Steve Biko
+¿Quién fue la primera mujer primera ministra del Reino Unido?|Margaret Thatcher|Theresa May|Isabel II|Liz Truss
 ¿Quién fue la primera mujer canciller de Alemania?|Angela Merkel|Ursula von der Leyen|Annalena Baerbock|Petra Kelly
 ¿Quién fue la primera mujer que presidió la Comisión Europea?|Ursula von der Leyen|Angela Merkel|Christine Lagarde|Roberta Metsola
 ¿Quién fue la primera mujer que presidió el Banco Central Europeo?|Christine Lagarde|Ursula von der Leyen|Nadia Calviño|Janet Yellen
@@ -466,7 +466,7 @@
 ¿Cómo se llama la votación para decidir directamente sobre un asunto?|Referéndum|Moción|Primarias|Enmienda
 ¿Cómo se llama la votación del Congreso para cambiar de presidente proponiendo a otro?|Moción de censura|Cuestión de confianza|Voto de investidura|Enmienda a la totalidad
 ¿Qué presidente llegó a la Moncloa en 2018 por una moción de censura?|Pedro Sánchez|Mariano Rajoy|José Luis Rodríguez Zapatero|José María Aznar
-¿Con qué sistema se reparten los escaños en España?|Ley D'Hondt|Sistema mayoritario|Voto alternativo|Sorteo
+¿Qué método proporcional se utiliza para asignar escaños al Congreso en España?|Método D'Hondt|Sistema mayoritario|Voto alternativo|Sorteo
 ¿Cada cuántos años son las elecciones europeas?|5|4|6|3
 ¿Cada cuántos años son las elecciones municipales en España?|4|5|6|3
 ¿Qué documento recoge los gastos e ingresos previstos del Estado cada año?|Los presupuestos|El censo|El catastro|La cuenta corriente
@@ -485,7 +485,7 @@
 ¿Cómo se llama el marido de tu hija?|Yerno|Cuñado|Nuera|Suegro
 ¿Cómo se llama la mujer de tu hijo?|Nuera|Cuñada|Yerno|Suegra
 ¿Qué prenda tradicional usan los escoceses?|Kilt|Poncho|Kimono|Sari
-¿Qué prenda tradicional usan las mujeres en la India?|Sari|Kimono|Kilt|Hanbok
+¿Cómo se llama el paño largo que muchas mujeres de la India llevan drapeado sobre el cuerpo?|Sari|Kimono|Kilt|Hanbok
 ¿Cómo se llama el vestido tradicional japonés?|Kimono|Sari|Hanbok|Qipao
 ¿Qué instrumento anuncia tradicionalmente las verbenas gallegas?|Gaita|Guitarra|Castañuelas|Acordeón
 ¿Cómo se llama el carnaval en Galicia?|Entroido|Magosto|Samaín|Maios

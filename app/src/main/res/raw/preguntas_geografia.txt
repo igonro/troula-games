@@ -60,28 +60,28 @@
 ¿Cuál es la capital de la India?|Nueva Delhi|Bangkok|Tokio|Nom Pen
 ¿Cuál es la capital de Nepal?|Katmandú|Nueva Delhi|Hanói|Kuala Lumpur
 ¿Cuál es la capital de Bangladés?|Daca|Pionyang|Katmandú|Kuala Lumpur
-¿Cuál es la capital de Taiwán?|Taipéi|Daca|Pionyang|Nueva Delhi
+¿En qué ciudad tiene su sede el Gobierno de Taiwán?|Taipéi|Daca|Pionyang|Nueva Delhi
 ¿Cuál es la capital de Marruecos?|Rabat|Trípoli|Antananarivo|Maputo
 ¿Cuál es la capital de Argelia?|Argel|Acra|Bamako|Harare
-¿Cuál es la capital de Túnez?|Túnez capital|Kampala|Jartum|Kigali
-¿Cuál es la capital de Egipto?|El Cairo|Antananarivo|Kampala|Túnez capital
+¿Cuál es la capital de Túnez?|Túnez|Kampala|Jartum|Kigali
+¿Cuál es la capital de Egipto?|El Cairo|Antananarivo|Kampala|Túnez
 ¿Cuál es la capital de Libia?|Trípoli|Antananarivo|Mogadiscio|Kigali
 ¿Cuál es la capital de Senegal?|Dakar|Acra|Adís Abeba|Luanda
 ¿Cuál es la capital de Nigeria?|Abuya|Praia|Kampala|Harare
-¿Cuál es la capital de Ghana?|Acra|Bamako|Trípoli|Túnez capital
+¿Cuál es la capital de Ghana?|Acra|Bamako|Trípoli|Túnez
 ¿Cuál es la capital de Kenia?|Nairobi|Jartum|Rabat|Malabo
 ¿Cuál es la capital de Etiopía?|Adís Abeba|Mogadiscio|Kampala|Kigali
 ¿Cuál es la capital de Tanzania?|Dodoma|Kigali|Antananarivo|Harare
 ¿Cuál es la capital de Angola?|Luanda|Kampala|Adís Abeba|Acra
-¿Cuál es la capital de Mozambique?|Maputo|Túnez capital|Luanda|Dakar
-¿Cuál es la capital de Mali?|Bamako|Dodoma|Praia|Túnez capital
+¿Cuál es la capital de Mozambique?|Maputo|Túnez|Luanda|Dakar
+¿Cuál es la capital de Mali?|Bamako|Dodoma|Praia|Túnez
 ¿Cuál es la capital de Madagascar?|Antananarivo|Kigali|Bamako|Dakar
 ¿Cuál es la capital de Somalia?|Mogadiscio|Kampala|Nairobi|Abuya
 ¿Cuál es la capital de Sudán?|Jartum|Kigali|Nairobi|Luanda
 ¿Cuál es la capital de Uganda?|Kampala|Maputo|Jartum|Harare
 ¿Cuál es la capital de Ruanda?|Kigali|Dodoma|Luanda|Rabat
 ¿Cuál es la capital de Zimbabue?|Harare|Adís Abeba|El Cairo|Malabo
-¿Cuál es la capital de Guinea Ecuatorial?|Malabo|Rabat|Antananarivo|Luanda
+¿Qué ciudad fue declarada capital de Guinea Ecuatorial por decreto en enero de 2026?|Ciudad de la Paz|Malabo|Rabat|Luanda
 ¿Cuál es la capital de Cabo Verde?|Praia|Adís Abeba|Acra|Maputo
 ¿Cuál es la capital de Namibia?|Windhoek|El Cairo|Maputo|Trípoli
 ¿Cuál es la capital de Argentina?|Buenos Aires|Asunción|Managua|Tegucigalpa
@@ -210,9 +210,9 @@
 ¿En qué país está la ciudad de Ciudad del Este?|Paraguay|Australia|República Dominicana|Brasil
 ¿En qué país está la ciudad de Vancouver?|Canadá|Brasil|Perú|Argentina
 ¿En qué país está la ciudad de Brisbane?|Australia|Paraguay|Canadá|Colombia
-¿Cuál es el país más grande del mundo?|Rusia|Canadá|China|Estados Unidos
+¿Cuál es el país más grande del mundo por superficie?|Rusia|Canadá|China|Estados Unidos
 ¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Liechtenstein
-¿Cuál es el segundo país más grande del mundo?|Canadá|China|Estados Unidos|Brasil
+¿Cuál es el segundo país más extenso del mundo por superficie total?|Canadá|China|Estados Unidos|Brasil
 ¿Cuál es el continente más grande?|Asia|África|América|Europa
 ¿Cuál es el continente más pequeño?|Oceanía|Europa|Antártida|África
 ¿Cuál es el océano más grande?|Pacífico|Atlántico|Índico|Ártico
@@ -225,7 +225,7 @@
 ¿Cuál es la montaña más alta de la península ibérica?|Mulhacén|Aneto|Teide|Torre de Cerredo
 ¿Cuál es la montaña más alta de los Pirineos?|Aneto|Monte Perdido|Posets|Mulhacén
 ¿Cuál es la montaña más alta de los Alpes?|Mont Blanc|Cervino|Eiger|Monte Rosa
-¿Cuál es la montaña más alta de Norteamérica?|Denali|Monte Logan|Pico de Orizaba|Monte Whitney
+¿Cuál es la montaña más alta de Norteamérica?|Monte McKinley (Denali)|Monte Logan|Pico de Orizaba|Monte Whitney
 ¿Cuál es la montaña más alta de Japón?|Monte Fuji|Monte Aso|Monte Kita|Sakurajima
 ¿Cuál es la montaña más alta de Grecia?|Monte Olimpo|Monte Athos|Monte Parnaso|Monte Ida
 ¿Cuál es el río más largo de Europa?|Volga|Danubio|Rin|Dniéper
@@ -290,7 +290,7 @@
 ¿Cuántas provincias tiene Galicia?|4|3|5|6
 ¿Cuántas provincias tiene Aragón?|3|2|4|5
 ¿Cuántas provincias tiene Castilla y León?|9|8|10|7
-¿Cuál es la provincia más grande de España?|Badajoz|Cáceres|Ciudad Real|Zaragoza
+¿Cuál es la provincia más grande de España por superficie?|Badajoz|Cáceres|Ciudad Real|Zaragoza
 ¿Cuál es la provincia más pequeña de España?|Guipúzcoa|Vizcaya|Álava|Pontevedra
 ¿Cuál es la comunidad autónoma más extensa?|Castilla y León|Andalucía|Castilla-La Mancha|Aragón
 ¿Cuál es la comunidad autónoma más poblada?|Andalucía|Cataluña|Comunidad de Madrid|Comunidad Valenciana
@@ -300,9 +300,9 @@
 ¿Cuál es la capital de Castilla-La Mancha?|Toledo|Albacete|Ciudad Real|Guadalajara
 ¿En qué ciudad tiene su sede la Junta de Castilla y León?|Valladolid|León|Burgos|Salamanca
 ¿En qué ciudad está la Alhambra?|Granada|Córdoba|Sevilla|Málaga
-¿En qué ciudad está la Mezquita más famosa de España?|Córdoba|Granada|Toledo|Jaén
+¿En qué ciudad se encuentra la Gran Mezquita que fue convertida en catedral en el siglo XIII?|Córdoba|Granada|Toledo|Jaén
 ¿En qué ciudad está la Giralda?|Sevilla|Córdoba|Cádiz|Huelva
-¿En qué ciudad está el acueducto romano más famoso de España?|Segovia|Ávila|Zamora|Toledo
+¿En qué ciudad está el acueducto romano que cruza la plaza del Azoguejo?|Segovia|Ávila|Zamora|Toledo
 ¿En qué ciudad está la Torre de Hércules?|A Coruña|Vigo|Cádiz|Gijón
 ¿En qué ciudad está la Sagrada Familia?|Barcelona|Tarragona|Girona|Lleida
 ¿En qué ciudad está la basílica del Pilar?|Zaragoza|Huesca|Teruel|Pamplona
@@ -357,7 +357,7 @@
 ¿Entre qué dos países está el lago Titicaca?|Perú y Bolivia|Chile y Argentina|Ecuador y Perú|Bolivia y Paraguay
 ¿Cuál es el lago natural más grande de España?|Lago de Sanabria|Lago de Banyoles|Lagos de Covadonga|Laguna Negra
 ¿Cuál es el lago más grande de Italia?|Garda|Como|Mayor|Trasimeno
-¿En qué país está el lago Ness?|Reino Unido|Irlanda|Noruega|Islandia
+¿En cuál de las cuatro naciones constituyentes del Reino Unido está el lago Ness?|Escocia|Gales|Inglaterra|Irlanda del Norte
 ¿En qué lago está Ginebra?|Lago Lemán|Lago de Constanza|Lago de Lucerna|Lago Mayor
 ¿Cuál de los Grandes Lagos está por completo dentro de Estados Unidos?|Míchigan|Superior|Erie|Ontario
 ¿Entre qué países está el mar Muerto, además de Palestina?|Israel y Jordania|Egipto y Sudán|Líbano y Siria|Irak e Irán
@@ -382,7 +382,7 @@
 ¿Cuáles son los dos únicos países de Sudamérica sin mar?|Bolivia y Paraguay|Uruguay y Paraguay|Bolivia y Perú|Ecuador y Paraguay
 ¿Con qué dos países de Sudamérica no limita Brasil?|Chile y Ecuador|Perú y Chile|Uruguay y Ecuador|Bolivia y Chile
 ¿Qué país limita al norte con Estados Unidos?|Canadá|México|Rusia|Groenlandia
-¿Qué dos países ocupan la península ibérica junto con Andorra y Gibraltar?|España y Portugal|España y Francia|Francia y Portugal|España y Marruecos
+¿Qué dos países ocupan la mayor parte de la península ibérica?|España y Portugal|España y Francia|Francia y Portugal|España y Marruecos
 ¿Qué península ocupan Noruega y Suecia?|Escandinava|Balcánica|Itálica|De Jutlandia
 ¿Qué península mexicana incluye Cancún?|Yucatán|Baja California|Florida|Nicoya
 ¿En qué península está Seúl?|Corea|Indochina|Kamchatka|Malaca
@@ -393,7 +393,7 @@
 ¿Cómo se llama el trópico del hemisferio norte?|Trópico de Cáncer|Trópico de Capricornio|Trópico de Aries|Trópico de Leo
 ¿Cómo se llama el trópico del hemisferio sur?|Trópico de Capricornio|Trópico de Cáncer|Trópico de Escorpio|Trópico de Acuario
 ¿Qué país sudamericano debe su nombre a la línea que divide el planeta?|Ecuador|Colombia|Bolivia|Paraguay
-¿Cuál es el estado más grande de Estados Unidos?|Alaska|Texas|California|Montana
+¿Cuál es el estado más grande de Estados Unidos por superficie?|Alaska|Texas|California|Montana
 ¿Cuál es el estado más pequeño de Estados Unidos?|Rhode Island|Delaware|Connecticut|Hawái
 ¿Cuántos estados tiene Estados Unidos?|50|51|48|52
 ¿En qué estado está Los Ángeles?|California|Nevada|Arizona|Florida
@@ -414,7 +414,7 @@
 ¿En qué bahía está la isla de Alcatraz?|San Francisco|Nueva York|Hudson|Chesapeake
 ¿En qué ciudad está la Torre Eiffel?|París|Lyon|Burdeos|Niza
 ¿En qué ciudad está el Coliseo?|Roma|Atenas|Nápoles|Verona
-¿En qué ciudad está la Acrópolis más famosa?|Atenas|Esparta|Corinto|Roma
+¿En qué ciudad está la Acrópolis que alberga el Partenón?|Atenas|Esparta|Corinto|Roma
 ¿En qué ciudad está la Puerta de Brandeburgo?|Berlín|Múnich|Viena|Hamburgo
 ¿En qué ciudad está Santa Sofía?|Estambul|Ankara|Atenas|Sofía
 ¿En qué ciudad está la Sirenita?|Copenhague|Oslo|Estocolmo|Helsinki
@@ -449,14 +449,14 @@
 ¿En qué país está Laponia, además de en Noruega, Suecia y Rusia?|Finlandia|Islandia|Dinamarca|Estonia
 ¿En qué país está el salar de Uyuni?|Bolivia|Chile|Perú|Argentina
 ¿En qué país está el glaciar Perito Moreno?|Argentina|Chile|Perú|Bolivia
-¿En qué país está el Serengueti?|Tanzania|Kenia|Sudáfrica|Botsuana
+¿En qué país está el Parque Nacional del Serengueti?|Tanzania|Kenia|Sudáfrica|Botsuana
 ¿En qué país está la Gran Barrera de Coral?|Australia|Filipinas|Indonesia|Nueva Zelanda
-¿En qué país está el monte Uluru?|Australia|Nueva Zelanda|Sudáfrica|Namibia
+¿En qué país está el monolito de Uluru?|Australia|Nueva Zelanda|Sudáfrica|Namibia
 ¿En qué país está el monte Rushmore?|Estados Unidos|Canadá|México|Australia
-¿Cómo se llamaba antes Estambul, justo antes de su nombre actual?|Constantinopla|Alejandría|Antioquía|Troya
+¿Qué nombre recibió Estambul durante el Imperio bizantino?|Constantinopla|Alejandría|Antioquía|Troya
 ¿Cómo se llamaba Sri Lanka hasta 1972?|Ceilán|Siam|Birmania|Formosa
 ¿Cómo se llamaba antes Tailandia?|Siam|Ceilán|Birmania|Persia
-¿Cómo se llamaba antes Irán?|Persia|Mesopotamia|Babilonia|Siam
+¿Qué nombre se usó internacionalmente para Irán hasta 1935?|Persia|Mesopotamia|Babilonia|Siam
 ¿Qué país se conoce también como Birmania?|Myanmar|Bangladés|Laos|Camboya
 ¿Qué nombre tiene desde 2018 el país africano antes llamado Suazilandia?|Esuatini|Lesoto|Botsuana|Burundi
 ¿Qué país se llamaba antes Zaire?|República Democrática del Congo|Zambia|Angola|Zimbabue

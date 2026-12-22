@@ -153,39 +153,39 @@
 ¿Cuántos jugadores tiene en el campo un equipo de fútbol sala?|5|7|9|2
 ¿Cuántos jugadores tiene en el campo un equipo de balonmano?|7|2|15|6
 ¿Cuántos jugadores tiene en el campo un equipo de voleibol?|6|11|7|15
-¿Cuántos jugadores tiene en el campo un equipo de rugby a quince, contando todos?|15|5|9|11
+¿Cuántos jugadores por equipo hay en el campo en un partido de rugby union?|15|5|9|11
 ¿Cuántos jugadores tiene en el campo un equipo de waterpolo?|7|2|6|11
 ¿Cuántos jugadores tiene en el campo un equipo de hockey hierba?|11|5|15|9
 ¿Cuántos jugadores tiene en el campo un equipo de béisbol en defensa?|9|6|11|7
 ¿Cuántos jugadores tiene en el campo un equipo de vóley playa?|2|15|6|9
-¿En qué deporte se usa un green y varios palos?|Golf|Pelota vasca|Yudo|Atletismo
-¿En qué deporte se usa un tatami y un cinturón de colores?|Yudo|Escalada|Bádminton|Gimnasia artística
+¿Qué deporte se practica en un green y se juega con varios palos?|Golf|Pelota vasca|Yudo|Atletismo
+¿En qué deporte un ippon por proyección o inmovilización puede poner fin al combate?|Yudo|Escalada|Bádminton|Gimnasia artística
 ¿En qué deporte se usa un puck o disco?|Hockey sobre hielo|Pelota vasca|Voleibol|Atletismo
 ¿En qué deporte se usa un florete?|Esgrima|Polo|Rugby|Pelota vasca
 ¿En qué deporte se usa un volante con plumas?|Bádminton|Yudo|Voleibol|Polo
-¿En qué deporte se usa una red a 2,43 metros de altura?|Voleibol|Golf|Polo|Esgrima
-¿En qué deporte se usa un balón ovalado y una melé?|Rugby|Hockey sobre hielo|Esgrima|Gimnasia rítmica
+¿En qué deporte masculino se usa una red a 2,43 metros de altura?|Voleibol|Golf|Polo|Esgrima
+¿En qué deporte se juega con un balón ovalado y se forman melés?|Rugby|Hockey sobre hielo|Esgrima|Gimnasia rítmica
 ¿En qué deporte se usa una canasta a 3,05 metros?|Baloncesto|Hockey sobre hielo|Curling|Voleibol
 ¿En qué deporte se usa una pértiga?|Atletismo|Polo|Bádminton|Gimnasia artística
-¿En qué deporte se usa piedras de granito que se deslizan y cepillos?|Curling|Rugby|Bádminton|Yudo
-¿En qué deporte se usa una pala y paredes de cristal?|Pádel|Voleibol|Yudo|Atletismo
-¿En qué deporte se usa magnesio y presas en una pared?|Escalada|Rugby|Pádel|Bádminton
-¿En qué deporte se usa una cesta punta y un frontón?|Pelota vasca|Baloncesto|Yudo|Pádel
-¿En qué deporte se usa caballos y mazos?|Polo|Esgrima|Gimnasia artística|Pelota vasca
-¿En qué deporte se usa un potro con arcos y unas anillas?|Gimnasia artística|Golf|Pelota vasca|Esgrima
-¿En qué deporte se usa una cinta, mazas y un aro?|Gimnasia rítmica|Atletismo|Golf|Hockey sobre hielo
-¿De qué deporte es el término «home run»?|Béisbol|Automovilismo|Bolos|Fútbol americano
+¿En qué deporte se usan piedras de granito que se deslizan y cepillos?|Curling|Rugby|Bádminton|Yudo
+¿En qué deporte se juega con una pala en una pista con paredes de cristal?|Pádel|Voleibol|Yudo|Atletismo
+¿En qué deporte se usan presas en una pared y magnesio para mejorar el agarre?|Escalada|Rugby|Pádel|Bádminton
+¿En qué deporte se juega a cesta punta en un frontón?|Pelota vasca|Baloncesto|Yudo|Pádel
+¿En qué deporte se juega a caballo con mazos?|Polo|Esgrima|Gimnasia artística|Pelota vasca
+¿En qué deporte hay pruebas de caballo con arcos y anillas?|Gimnasia artística|Golf|Pelota vasca|Esgrima
+¿En qué deporte se compite con cinta, mazas y aro?|Gimnasia rítmica|Atletismo|Golf|Hockey sobre hielo
+¿Qué deporte organiza las Grandes Ligas de Estados Unidos (MLB)?|Béisbol|Automovilismo|Bolos|Fútbol americano
 ¿De qué deporte es el término «birdie»?|Golf|Ajedrez|Baloncesto|Tenis
-¿De qué deporte es el término «ippon»?|Yudo|Automovilismo|Fútbol americano|Béisbol
+¿En qué deporte se aplican sanciones llamadas «shido»?|Yudo|Automovilismo|Fútbol americano|Béisbol
 ¿De qué deporte es el término «touchdown»?|Fútbol americano|Automovilismo|Ciclismo|Golf
-¿De qué deporte es el término «set» y «ace»?|Tenis|Baloncesto|Ajedrez|Bolos
+¿En qué deporte se puntúa cada juego con 15, 30 y 40?|Tenis|Baloncesto|Ajedrez|Bolos
 ¿De qué deporte es el término «jaque»?|Ajedrez|Automovilismo|Béisbol|Ciclismo
 ¿De qué deporte es el término «triple doble»?|Baloncesto|Esgrima|Automovilismo|Béisbol
 ¿De qué deporte es el término «pole position»?|Automovilismo|Bolos|Golf|Ciclismo
 ¿De qué deporte es el término «maillot amarillo»?|Ciclismo|Automovilismo|Tenis|Baloncesto
 ¿De qué deporte es el término «touché»?|Esgrima|Boxeo|Yudo|Ajedrez
 ¿De qué deporte es el término «pleno» al tirar diez de golpe?|Bolos|Béisbol|Yudo|Baloncesto
-¿De qué deporte es el término «KO»?|Boxeo|Ciclismo|Yudo|Ajedrez
+¿En qué deporte se enfrentan dos púgiles con guantes en un cuadrilátero?|Boxeo|Ciclismo|Yudo|Ajedrez
 ¿Con qué país se relaciona el origen del yudo?|Japón|Brasil|Corea|China
 ¿Con qué país se relaciona el origen del taekwondo?|Corea|China|Japón|Brasil
 ¿Con qué país se relaciona el origen de la capoeira?|Brasil|China|Tailandia|Corea
@@ -196,19 +196,19 @@
 ¿De qué videojuego o saga es Link?|The Legend of Zelda|Final Fantasy|Pokémon|Monkey Island
 ¿De qué videojuego o saga es Pikachu?|Pokémon|The Last of Us|Sonic the Hedgehog|Super Mario
 ¿De qué videojuego o saga es Lara Croft?|Tomb Raider|Sonic the Hedgehog|Minecraft|The Last of Us
-¿De qué videojuego o saga es Ryu y Ken?|Street Fighter|Assassin's Creed|The Last of Us|Minecraft
-¿De qué videojuego o saga es Sub-Zero y Scorpion?|Mortal Kombat|Pokémon|Sonic the Hedgehog|Metal Gear
+¿De qué videojuego o saga son Ryu y Ken?|Street Fighter|Assassin's Creed|The Last of Us|Minecraft
+¿De qué videojuego o saga son Sub-Zero y Scorpion?|Mortal Kombat|Pokémon|Sonic the Hedgehog|Metal Gear
 ¿De qué videojuego o saga es Kratos?|God of War|Animal Crossing|Tomb Raider|Sonic the Hedgehog
 ¿De qué videojuego o saga es Sonic?|Sonic the Hedgehog|Grand Theft Auto|Halo|The Legend of Zelda
 ¿De qué videojuego o saga es el Creeper, que explota?|Minecraft|Uncharted|Street Fighter|Final Fantasy
 ¿De qué videojuego o saga es Geralt de Rivia?|The Witcher|The Legend of Zelda|Sonic the Hedgehog|Super Mario
 ¿De qué videojuego o saga es Ezio Auditore?|Assassin's Creed|Halo|Street Fighter|Uncharted
-¿De qué videojuego o saga es Blinky, Pinky, Inky y Clyde?|Pac-Man|Assassin's Creed|Monkey Island|The Witcher
+¿De qué videojuego o saga son Blinky, Pinky, Inky y Clyde?|Pac-Man|Assassin's Creed|Monkey Island|The Witcher
 ¿De qué videojuego o saga es Nathan Drake?|Uncharted|Minecraft|The Witcher|God of War
 ¿De qué videojuego o saga es Master Chief?|Halo|Monkey Island|The Last of Us|Sonic the Hedgehog
 ¿De qué videojuego o saga es Solid Snake?|Metal Gear|Grand Theft Auto|Assassin's Creed|Super Mario
-¿De qué videojuego o saga es Ellie y Joel?|The Last of Us|Minecraft|Grand Theft Auto|Monkey Island
-¿De qué videojuego o saga es Cloud y Sefirot?|Final Fantasy|God of War|Mortal Kombat|Pac-Man
+¿De qué videojuego o saga son Ellie y Joel?|The Last of Us|Minecraft|Grand Theft Auto|Monkey Island
+¿De qué videojuego o saga son Cloud y Sefirot?|Final Fantasy|God of War|Mortal Kombat|Pac-Man
 ¿De qué videojuego o saga es Tom Nook?|Animal Crossing|Monkey Island|God of War|The Last of Us
 ¿De qué videojuego o saga es Guybrush Threepwood?|Monkey Island|Grand Theft Auto|The Legend of Zelda|Tomb Raider
 ¿De qué videojuego o saga es CJ en San Andreas?|Grand Theft Auto|Mortal Kombat|Pac-Man|The Witcher
@@ -240,18 +240,18 @@
 ¿En qué ciudad fueron los primeros Juegos Olímpicos modernos?|Atenas|París|Olimpia|Londres
 ¿En qué año fueron los primeros Juegos Olímpicos modernos?|1896|1900|1886|1912
 ¿Qué país desfila primero siempre en los Juegos Olímpicos?|Grecia|El anfitrión|Francia|Italia
-¿Dónde se enciende la llama olímpica?|Olimpia|Atenas|Lausana|Roma
+¿Dónde se enciende la llama olímpica antes de su relevo hasta la ciudad anfitriona?|Olimpia|Atenas|Lausana|Roma
 ¿Qué español presidió el Comité Olímpico Internacional?|Juan Antonio Samaranch|Alfredo Goyeneche|Alejandro Blanco|Carlos Ferrer Salat
 ¿Cada cuántos años se celebran los Juegos Olímpicos de verano?|4|2|3|5
 ¿Cómo se llaman los Juegos para deportistas con discapacidad?|Paralímpicos|Deaflympics|Special Games|Universiada
 ¿Quién es el deportista con más medallas olímpicas?|Michael Phelps|Usain Bolt|Carl Lewis|Simone Biles
 ¿Cuántos oros olímpicos ganó Michael Phelps?|23|18|28|9
-¿Qué atleta negro ganó cuatro oros en Berlín 1936 ante Hitler?|Jesse Owens|Carl Lewis|Bob Beamon|Tommie Smith
+¿Qué atleta estadounidense ganó cuatro oros en atletismo en los Juegos de Berlín de 1936?|Jesse Owens|Carl Lewis|Bob Beamon|Tommie Smith
 ¿Qué saltador batió el récord de longitud en México 68 por más de medio metro?|Bob Beamon|Mike Powell|Carl Lewis|Jesse Owens
 ¿Qué gimnasta rumana logró el primer 10 olímpico?|Nadia Comaneci|Olga Korbut|Simona Amânar|Larisa Latýnina
 ¿En qué Juegos logró Nadia Comaneci el primer 10?|Montreal 1976|Múnich 1972|Moscú 1980|México 1968
 ¿De qué país es Usain Bolt?|Jamaica|Estados Unidos|Barbados|Bahamas
-¿En cuánto tiempo tiene Usain Bolt el récord de los 100 metros?|9,58 s|9,69 s|9,79 s|9,48 s
+¿Qué tiempo logró Usain Bolt en los 100 metros del Mundial de Berlín de 2009?|9,58 s|9,69 s|9,79 s|9,48 s
 ¿Cuántos kilómetros tiene un maratón, redondeando?|42|40|45|50
 ¿Cuántos metros tiene una vuelta a una pista de atletismo por la calle 1?|400|300|500|200
 ¿Cuántas pruebas tiene el decatlón?|10|7|12|5
@@ -276,7 +276,7 @@
 ¿En qué ciudad se juega Wimbledon?|Londres|París|Dublín|Edimburgo
 ¿En qué ciudad se juega el Abierto de Australia?|Melbourne|Sídney|Brisbane|Perth
 ¿En qué ciudad se juega el Abierto de Estados Unidos de tenis?|Nueva York|Los Ángeles|Miami|Chicago
-¿De qué color hay que vestir en Wimbledon?|Blanco|Verde|Azul|Morado
+¿De qué color debe ser casi por completo la vestimenta de los jugadores en Wimbledon?|Blanco|Verde|Azul|Morado
 ¿Qué fruta se come con nata en Wimbledon?|Fresas|Cerezas|Frambuesas|Melocotón
 ¿Qué puntuación va después de 30 en un juego de tenis?|40|45|50|35
 ¿Cómo se llama el empate a 40 en tenis?|Deuce o iguales|Break|Tie-break|Let
@@ -291,12 +291,12 @@
 ¿De qué color es la chaqueta que gana el campeón del Masters de Augusta?|Verde|Amarilla|Roja|Azul
 ¿Cuántos Tours de Francia ganó Miguel Induráin?|5|4|6|7
 ¿De qué comunidad es Miguel Induráin?|Navarra|País Vasco|La Rioja|Aragón
-¿De qué color es el maillot del líder del Tour de Francia?|Amarillo|Rosa|Rojo|Verde
-¿De qué color es el maillot del líder del Giro de Italia?|Rosa|Amarillo|Azul|Rojo
-¿De qué color es el maillot del líder de la Vuelta a España desde 2010?|Rojo|Amarillo|Oro|Rosa
+¿De qué color es el maillot del líder de la clasificación general del Tour de Francia?|Amarillo|Rosa|Rojo|Verde
+¿De qué color es el maillot del líder de la clasificación general del Giro de Italia?|Rosa|Amarillo|Azul|Rojo
+¿De qué color es el maillot del líder de la clasificación general de la Vuelta a España desde 2010?|Rojo|Amarillo|Oro|Rosa
 ¿Cómo es el maillot del mejor escalador del Tour?|Blanco con lunares rojos|Verde|Blanco entero|A rayas azules
 ¿En qué ciudad termina casi siempre el Tour de Francia?|París|Niza|Lyon|Marsella
-¿Qué ciclista perdió siete Tours por dopaje?|Lance Armstrong|Jan Ullrich|Marco Pantani|Alberto Contador
+¿A qué ciclista le anularon sus siete victorias en el Tour de Francia por dopaje?|Lance Armstrong|Jan Ullrich|Marco Pantani|Alberto Contador
 ¿Qué ciclista español ganó el Tour en 2007 y 2009?|Alberto Contador|Carlos Sastre|Óscar Pereiro|Alejandro Valverde
 ¿Qué ciclista gallego ganó el Tour de 2006 tras la descalificación de Landis?|Óscar Pereiro|Álvaro Pino|Ezequiel Mosquera|Carlos Sastre
 ¿Qué ciclista de Segovia ganó el Tour de 1988?|Perico Delgado|Miguel Induráin|Luis Ocaña|Federico Martín Bahamontes
@@ -307,7 +307,7 @@
 ¿Con qué equipo ganó Fernando Alonso sus Mundiales?|Renault|Ferrari|McLaren|Aston Martin
 ¿De qué ciudad es Fernando Alonso?|Oviedo|Gijón|Avilés|León
 ¿De qué color son los coches de Ferrari en Fórmula 1?|Rojos|Plateados|Verdes|Naranjas
-¿Quiénes comparten el récord de siete Mundiales de Fórmula 1?|Schumacher y Hamilton|Senna y Prost|Hamilton y Verstappen|Schumacher y Fangio
+¿Qué dos pilotos habían ganado siete Mundiales de Fórmula 1 cada uno al terminar la temporada 2024?|Schumacher y Hamilton|Senna y Prost|Hamilton y Verstappen|Schumacher y Fangio
 ¿De qué país era Ayrton Senna?|Brasil|Argentina|Portugal|Italia
 ¿En qué circuito murió Ayrton Senna?|Imola|Monza|Mónaco|Interlagos
 ¿En qué ciudad está el circuito de la Fórmula 1 que pasa junto a un casino y un puerto de yates?|Montecarlo|Singapur|Bakú|Miami
@@ -365,7 +365,7 @@
 ¿Con qué equipo ganó Pau Gasol sus anillos?|Los Angeles Lakers|Memphis Grizzlies|Chicago Bulls|San Antonio Spurs
 ¿Cuántos anillos de la NBA ganó Pau Gasol?|2|1|3|5
 ¿Con qué equipo ganó Kobe Bryant sus anillos?|Los Angeles Lakers|Chicago Bulls|Boston Celtics|Golden State Warriors
-¿Qué jugador batió en 2023 el récord de puntos de la NBA?|LeBron James|Stephen Curry|Kevin Durant|Kobe Bryant
+¿Qué jugador superó a Kareem Abdul-Jabbar como máximo anotador de temporada regular de la NBA en 2023?|LeBron James|Stephen Curry|Kevin Durant|Kobe Bryant
 ¿En qué año ganó España por primera vez el Mundial de baloncesto?|2006|2010|2019|2002
 ¿De qué ciudad son los Celtics de la NBA?|Boston|Chicago|Nueva York|Filadelfia
 ¿De qué ciudad son los Knicks?|Nueva York|Boston|Chicago|Detroit
@@ -393,7 +393,7 @@
 ¿Cuánto mide de largo una piscina olímpica?|50 metros|25 metros|100 metros|33 metros
 ¿Cuántas calles suele usar una final olímpica de natación?|8|6|10|4
 ¿Qué famosa regata enfrenta a Oxford y a Cambridge?|The Boat Race|La Copa América|La Fastnet|La Whitbread
-¿Cómo se llama en gallego y asturiano la barca de remo de las regatas del Cantábrico?|Trainera|Dorna|Gamela|Trirreme
+¿Cómo se llama la embarcación de remo propia de las regatas de la costa cantábrica?|Trainera|Dorna|Gamela|Trirreme
 ¿En qué playa se celebra la famosa regata de traineras de San Sebastián?|La Concha|Ondarreta|Zurriola|Sardinero
 ¿Cuántos remeros lleva una trainera, sin contar al patrón?|13|8|10|12
 ¿Cuántas piezas tiene cada jugador al empezar una partida de ajedrez?|16|12|18|8
@@ -451,7 +451,7 @@
 ¿Qué hay que gritar en el UNO cuando te queda una carta?|¡Uno!|¡Última!|¡Órdago!|¡Bingo!
 ¿Cuántas cartas se reparten a cada jugador al empezar en el UNO?|7|5|8|10
 ¿Cuántas cifras tiene cada fila de un sudoku normal?|9|6|10|12
-¿Cuántas caras tiene un cubo de Rubik?|6|8|4|9
+¿En qué año inventó Ernő Rubik su conocido cubo?|1974|1954|1984|1994
 ¿Cuántos colores tiene un cubo de Rubik clásico?|6|5|7|9
 ¿De qué país era Ernő Rubik?|Hungría|Polonia|Rumanía|Checoslovaquia
 ¿Cuántos cuadraditos de colores tiene cada cara de un cubo de Rubik normal?|9|6|12|16
@@ -482,19 +482,19 @@
 ¿De qué color es Sonic?|Azul|Rojo|Amarillo|Verde
 ¿De qué color es Pac-Man?|Amarillo|Azul|Rojo|Naranja
 ¿De qué es Pikachu su tipo Pokémon?|Eléctrico|Fuego|Agua|Planta
-¿Cómo se llama el entrenador protagonista del anime de Pokémon?|Ash|Brock|Red|Misty
+¿Qué entrenador protagonizó las primeras temporadas del anime de Pokémon?|Ash|Brock|Red|Misty
 ¿Con qué se capturan los Pokémon?|Con una Poké Ball|Con una red|Con una trampa|Con una caja
 ¿Cuántos Pokémon había en la primera generación?|151|100|250|75
 ¿Cuáles son los tres Pokémon iniciales de la primera generación?|Bulbasaur, Charmander y Squirtle|Pikachu, Eevee y Mew|Chikorita, Cyndaquil y Totodile|Charizard, Blastoise y Venusaur
 ¿Qué juego de móvil hizo salir a la calle a buscar criaturas en 2016?|Pokémon GO|Candy Crush|Angry Birds|Clash Royale
 ¿Qué juego de móvil consiste en lanzar pájaros contra cerdos?|Angry Birds|Flappy Bird|Candy Crush|Plants vs. Zombies
-¿Cuántos jugadores empiezan una partida normal de Fortnite?|100|50|60|150
+¿Cuál es el máximo de jugadores admitidos en una partida estándar de Battle Royale de Fortnite?|100|50|60|150
 ¿Qué juego de naves arcade japonés de 1978 tenía marcianitos que bajaban?|Space Invaders|Asteroids|Galaga|Pong
 ¿Qué videojuego de 1972 simulaba el tenis de mesa?|Pong|Tetris|Breakout|Tennis for One
-¿Qué deporte juegan los coches en Rocket League?|Fútbol|Baloncesto|Hockey|Rugby
+¿Qué deporte imita el modo principal de Rocket League?|Fútbol|Baloncesto|Hockey|Rugby
 ¿Cuál es la consola más vendida de la historia?|PlayStation 2|Nintendo DS|Wii|Game Boy
-¿Qué consola de Nintendo se jugaba moviendo el mando en el aire?|Wii|GameCube|Switch|Nintendo 64
+¿Qué consola lanzó Nintendo en 2006 con un mando que detecta movimientos?|Wii|GameCube|Switch|Nintendo 64
 ¿Qué videojuego muy popular en 2020 consiste en descubrir al impostor en una nave?|Among Us|Fall Guys|Roblox|Gang Beasts
 ¿Cómo se llamaba el videojuego español de 1987 inspirado en «El nombre de la rosa»?|La abadía del crimen|El monasterio|La biblioteca|El códice
 ¿En qué país se inventó el pádel?|México|España|Argentina|Brasil
-¿Cuántos jugadores juegan un partido normal de pádel?|4|2|6|3
+¿Cuántas personas participan en un partido estándar de pádel por parejas?|4|2|6|3

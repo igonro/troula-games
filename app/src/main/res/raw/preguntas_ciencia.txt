@@ -87,7 +87,7 @@
 ¿Qué vitamina produce la piel con el sol?|D|K|B12|A
 ¿Qué vitamina abunda en la zanahoria y es buena para la vista?|A|B12|C|D
 ¿Qué vitamina ayuda a coagular la sangre?|K|A|C|B12
-¿Qué vitamina suele faltar a los veganos si no toman suplementos?|B12|K|A|D
+¿Qué vitamina necesitan obtener los veganos de alimentos fortificados o suplementos?|B12|K|A|C
 ¿Qué órgano o glándula bombea la sangre?|Corazón|Riñón|Estómago|Intestino delgado
 ¿Qué órgano o glándula filtra la sangre y produce la orina?|Riñón|Hígado|Páncreas|Corazón
 ¿Qué órgano o glándula produce la bilis?|Hígado|Diafragma|Corazón|Estómago
@@ -95,11 +95,11 @@
 ¿Qué órgano o glándula absorbe la mayoría de los nutrientes?|Intestino delgado|Estómago|Vesícula biliar|Páncreas
 ¿Qué órgano o glándula segrega ácido clorhídrico para digerir?|Estómago|Hígado|Vesícula biliar|Corazón
 ¿Qué órgano o glándula almacena la bilis?|Vesícula biliar|Estómago|Páncreas|Intestino delgado
-¿Qué órgano o glándula controla la respiración empujando desde abajo?|Diafragma|Hígado|Estómago|Corazón
+¿Qué músculo principal de la respiración se contrae y desciende al inhalar?|Diafragma|Hígado|Estómago|Corazón
 ¿En qué parte del cuerpo está el fémur?|Muslo|Pecho|Garganta|Tobillo
 ¿En qué parte del cuerpo está la tibia?|Pierna|Muslo|Ojo|Pecho
 ¿En qué parte del cuerpo está el húmero?|Brazo|Hombro|Muslo|Oído
-¿En qué parte del cuerpo está el radio, el hueso?|Antebrazo|Rodilla|Tobillo|Brazo
+¿En qué parte del cuerpo está el radio, el hueso?|Antebrazo|Rodilla|Tobillo|Abdomen
 ¿En qué parte del cuerpo está la rótula?|Rodilla|Oído|Muñeca|Pecho
 ¿En qué parte del cuerpo está la clavícula?|Hombro|Rodilla|Cabeza|Tobillo
 ¿En qué parte del cuerpo está el esternón?|Pecho|Antebrazo|Ojo|Muslo
@@ -108,7 +108,7 @@
 ¿En qué parte del cuerpo está el menisco?|Rodilla|Cabeza|Pierna|Muslo
 ¿En qué parte del cuerpo está el escafoides más propenso a romperse al caer?|Muñeca|Ojo|Pecho|Brazo
 ¿En qué parte del cuerpo está la mandíbula?|Cara|Ojo|Hombro|Brazo
-¿En qué parte del cuerpo está las amígdalas?|Garganta|Muñeca|Cabeza|Oído
+¿En qué parte del cuerpo están las amígdalas?|Garganta|Muñeca|Abdomen|Oído
 ¿En qué parte del cuerpo está el cerebelo?|Cabeza|Pierna|Pecho|Oído
 ¿En qué parte del cuerpo está el tendón de Aquiles?|Tobillo|Oído|Ojo|Antebrazo
 ¿Qué inventó o descubrió Alexander Fleming?|La penicilina|Las leyes de la herencia|La tabla periódica|La vacuna de la viruela
@@ -147,7 +147,7 @@
 ¿Cuál es la gran galaxia más cercana a la nuestra?|Andrómeda|Sombrero|Remolino|Centaurus A
 ¿Cuál es la estrella más cercana a la Tierra?|El Sol|Próxima Centauri|Sirio|Alfa Centauri A
 ¿Cuál es la estrella más brillante del cielo nocturno?|Sirio|Polar|Vega|Betelgeuse
-¿Qué estrella indica el norte?|La Estrella Polar|Sirio|Vega|Antares
+¿Qué estrella indica aproximadamente el norte en el hemisferio norte?|La Estrella Polar|Sirio|Vega|Antares
 ¿De qué constelación forma parte el Carro?|Osa Mayor|Orión|Casiopea|Cisne
 ¿Qué constelación tiene forma de W?|Casiopea|Orión|Osa Menor|Leo
 ¿Cuánto tarda la luz del Sol en llegar a la Tierra, más o menos?|8 minutos|8 segundos|1 hora|1 día
@@ -158,7 +158,7 @@
 ¿Qué causa las mareas principalmente?|La Luna|El viento|El Sol|La rotación terrestre
 ¿Qué fase tiene la Luna cuando no se ve?|Luna nueva|Luna llena|Cuarto creciente|Cuarto menguante
 ¿Qué ocurre cuando la Luna tapa el Sol?|Eclipse solar|Eclipse lunar|Solsticio|Equinoccio
-¿Cómo se llama el día más largo del año?|Solsticio de verano|Equinoccio de primavera|Solsticio de invierno|Canícula
+¿Cómo se llama el día más largo del año en el hemisferio norte?|Solsticio de verano|Equinoccio de primavera|Solsticio de invierno|Canícula
 ¿Cómo se llama el momento en que el día y la noche duran lo mismo?|Equinoccio|Solsticio|Eclipse|Perihelio
 ¿Quién fue el primer ser humano en el espacio?|Yuri Gagarin|Neil Armstrong|Alan Shepard|Valentina Tereshkova
 ¿Quién fue la primera mujer en el espacio?|Valentina Tereshkova|Sally Ride|Svetlana Savítskaya|Laika
@@ -200,7 +200,7 @@
 ¿Cómo se llama el paso de sólido a gas sin pasar por líquido?|Sublimación|Evaporación|Fusión|Condensación
 ¿Cómo se llama el paso de gas a líquido?|Condensación|Evaporación|Fusión|Solidificación
 ¿Cómo se llama el paso de sólido a líquido?|Fusión|Sublimación|Condensación|Evaporación
-¿Qué pH tiene el agua pura?|7|0|14|5
+¿Qué pH tiene el agua pura a 25 °C?|7|0|14|5
 ¿Qué tipo de sustancia tiene un pH menor que 7?|Ácido|Base|Neutro|Sal
 ¿Qué partícula del átomo tiene carga negativa?|Electrón|Protón|Neutrón|Quark
 ¿Qué partícula del átomo tiene carga positiva?|Protón|Electrón|Neutrón|Fotón
@@ -217,7 +217,7 @@
 ¿Cuál es la unidad de resistencia eléctrica?|Ohmio|Voltio|Amperio|Vatio
 ¿Cuál es la unidad de frecuencia?|Hercio|Decibelio|Lux|Tesla
 ¿En qué unidad se mide la intensidad del sonido?|Decibelio|Hercio|Lux|Vatio
-¿Qué escala mide la magnitud de los terremotos?|Richter|Beaufort|Celsius|Mohs
+¿Cuál es la escala más conocida para la magnitud de los terremotos?|Richter|Beaufort|Celsius|Mohs
 ¿Qué escala mide la fuerza del viento por sus efectos?|Beaufort|Richter|Mohs|Scoville
 ¿Qué escala mide lo que pica un pimiento?|Scoville|Richter|Beaufort|Mohs
 ¿Cuál es la famosa ecuación de Einstein?|E = mc²|F = ma|a² + b² = c²|PV = nRT
@@ -235,7 +235,7 @@
 ¿Qué plantas usó Mendel en sus experimentos?|Guisantes|Judías|Tomates|Trigo
 ¿Cuántos premios Nobel ganó Marie Curie?|2|1|3|0
 ¿En qué país nació Marie Curie?|Polonia|Francia|Rusia|Alemania
-¿Quiénes recibieron el Nobel por la estructura del ADN con Wilkins?|Watson y Crick|Pasteur y Koch|Banting y Best|Franklin y Pauling
+¿Qué científicos recibieron con Maurice Wilkins el Nobel de Medicina de 1962 por la estructura de los ácidos nucleicos?|Watson y Crick|Pasteur y Koch|Banting y Best|Franklin y Pauling
 ¿Qué científica obtuvo la imagen del ADN llamada Fotografía 51?|Rosalind Franklin|Marie Curie|Lise Meitner|Barbara McClintock
 ¿Quién desarrolló la vacuna contra la rabia?|Louis Pasteur|Edward Jenner|Robert Koch|Alexander Fleming
 ¿Quién desarrolló la primera vacuna eficaz contra la polio?|Jonas Salk|Louis Pasteur|Edward Jenner|Albert Schweitzer
@@ -265,8 +265,8 @@
 ¿Cuántos pulmones tiene una persona?|2|1|3|4
 ¿Qué pulmón es más grande?|El derecho|El izquierdo|Son iguales|Depende de la mano dominante
 ¿Cuánta sangre tiene un adulto, más o menos?|5 litros|2 litros|10 litros|1 litro
-¿Cuál es el grupo sanguíneo donante universal?|0 negativo|AB positivo|A positivo|B negativo
-¿Cuál es el grupo sanguíneo receptor universal?|AB positivo|0 negativo|A negativo|B positivo
+¿Qué grupo sanguíneo se considera donante universal de glóbulos rojos?|0 negativo|AB positivo|A positivo|B negativo
+¿Qué grupo sanguíneo se considera receptor universal de glóbulos rojos?|AB positivo|0 negativo|A negativo|B positivo
 ¿Qué células de la sangre defienden de las infecciones?|Glóbulos blancos|Glóbulos rojos|Plaquetas|Neuronas
 ¿Qué células de la sangre ayudan a coagular?|Plaquetas|Glóbulos blancos|Glóbulos rojos|Neuronas
 ¿Cuál es la temperatura normal del cuerpo humano, más o menos?|36,5 °C|38 °C|35 °C|40 °C
@@ -285,7 +285,7 @@
 ¿Qué enfermedad causa la falta de vitamina C?|Escorbuto|Raquitismo|Beriberi|Anemia
 ¿Qué enfermedad causa la falta de hierro?|Anemia|Escorbuto|Diabetes|Gota
 ¿Qué enfermedad transmite el mosquito Anopheles?|Malaria|Dengue|Rabia|Tifus
-¿Qué enfermedad fue la primera erradicada del mundo?|Viruela|Polio|Sarampión|Peste
+¿Qué enfermedad humana fue la primera erradicada del mundo?|Viruela|Polio|Sarampión|Peste
 ¿Contra qué tipo de microbios sirven los antibióticos?|Bacterias|Virus|Hongos|Priones
 ¿Qué microbio causa la gripe?|Un virus|Una bacteria|Un hongo|Un parásito
 ¿De qué árbol se obtenía el principio de la aspirina?|Sauce|Pino|Roble|Eucalipto
@@ -313,7 +313,7 @@
 ¿Cuántas patas tiene un cangrejo, contando las pinzas?|10|8|6|12
 ¿Cuántas jorobas tiene un dromedario?|1|2|3|0
 ¿Cuántas jorobas tiene un camello bactriano?|2|1|3|0
-¿Cuántos estómagos o cavidades gástricas tiene una vaca?|4|1|2|3
+¿Cuántos compartimentos tiene el estómago de una vaca?|4|1|2|3
 ¿De qué color es la sangre de un pulpo?|Azul|Roja|Verde|Transparente
 ¿De qué color es la piel de un oso polar bajo el pelo?|Negra|Blanca|Rosa|Gris
 ¿De qué color es la lengua de la jirafa?|Morada oscura|Rosa claro|Amarilla|Verde
@@ -332,7 +332,7 @@
 ¿Quién incuba el huevo del pingüino emperador durante el invierno?|El macho|La hembra|Los dos a la vez|Nadie
 ¿Cómo se llama la abeja que pone los huevos?|Reina|Obrera|Zángano|Soldado
 ¿Cómo se llama el macho de la abeja?|Zángano|Obrera|Reina|Abejorro
-¿Qué fabrican las abejas además de la miel?|Cera|Seda|Ámbar|Resina
+¿Qué material producen las abejas para construir el panal?|Cera|Seda|Ámbar|Resina
 ¿Qué insecto produce la seda?|Gusano de seda|Araña|Hormiga|Libélula
 ¿En qué se convierte una oruga?|Mariposa|Escarabajo|Libélula|Abeja
 ¿Cómo se llama la transformación de la oruga en mariposa?|Metamorfosis|Fotosíntesis|Mutación|Mitosis
@@ -359,10 +359,10 @@
 ¿Qué elefante prehistórico tenía mucho pelo?|Mamut|Megaterio|Mastín|Smilodon
 ¿Qué ave no voladora se extinguió en la isla Mauricio en el siglo XVII?|Dodo|Moa|Alca gigante|Kiwi
 ¿Qué ave no voladora es el símbolo de Nueva Zelanda?|Kiwi|Emú|Dodo|Casuario
-¿Cuál es el árbol más alto del mundo?|Secuoya roja|Baobab|Eucalipto|Abeto
+¿A qué especie pertenecen los árboles más altos del mundo?|Secuoya roja|Baobab|Eucalipto|Abeto
 ¿De qué árbol son las bellotas?|Encina o roble|Castaño|Haya|Pino
 ¿De qué árbol son las piñas con piñones?|Pino|Abeto rojo|Ciprés|Cedro
-¿De qué árbol son las aceitunas?|Olivo|Acebuche|Almendro|Laurel
+¿De qué árbol son las aceitunas?|Olivo|Abedul|Almendro|Laurel
 ¿De qué árbol se saca el corcho?|Alcornoque|Encina|Pino|Haya
 ¿De qué planta se saca la harina blanca normal?|Trigo|Maíz|Cebada|Arroz
 ¿Cómo se llaman los árboles que pierden la hoja?|Caducifolios|Perennes|Coníferas|Epífitos
@@ -404,7 +404,7 @@
 ¿Qué gas emiten las vacas al digerir?|Metano|Oxígeno|Helio|Cloro
 ¿Cómo se llama la energía que se obtiene del viento?|Eólica|Solar|Hidráulica|Geotérmica
 ¿Cómo se llama la energía que se obtiene del calor interno de la Tierra?|Geotérmica|Eólica|Nuclear|Mareomotriz
-¿Qué material se separa por fisión en las centrales nucleares?|Uranio|Carbón|Hierro|Plata
+¿Qué elemento se usa como combustible en muchas centrales nucleares de fisión?|Uranio|Carbón|Hierro|Plata
 ¿Qué proceso ocurre en el Sol para producir energía?|Fusión nuclear|Fisión nuclear|Combustión|Electrólisis
 ¿Qué científico serbio destacó con la corriente alterna?|Nikola Tesla|Thomas Edison|Guglielmo Marconi|Alessandro Volta
 ¿Con qué animal experimentó Galvani para estudiar la electricidad?|Ranas|Ratones|Palomas|Perros
@@ -432,7 +432,7 @@
 ¿Cuántos días tarda más o menos en dar la vuelta al Sol la Tierra?|365|225|88|687
 ¿Cuántos días tarda más o menos en dar la vuelta al Sol Marte?|687|365|88|225
 ¿Cuál es el único satélite natural de la Tierra?|La Luna|Fobos|Titán|Sputnik
-¿Qué galaxia chocará con la nuestra dentro de miles de millones de años, según se cree?|Andrómeda|El Triángulo|El Sombrero|El Remolino
+¿Qué galaxia podría colisionar con la Vía Láctea en los próximos miles de millones de años?|Andrómeda|El Triángulo|El Sombrero|El Remolino
 ¿Qué nave pasó junto a Plutón en 2015?|New Horizons|Voyager 2|Cassini|Juno
 ¿Qué sonda es el objeto humano más lejano de la Tierra?|Voyager 1|Voyager 2|Pioneer 10|New Horizons
 ¿Qué robot llegó a Marte en 2021?|Perseverance|Curiosity|Opportunity|Spirit
@@ -468,7 +468,7 @@
 ¿Qué significan las siglas ADN?|Ácido desoxirribonucleico|Ácido dinucleico natural|Agente de datos nucleares|Análisis del núcleo
 ¿Qué significan las siglas OMS?|Organización Mundial de la Salud|Oficina Médica Superior|Orden de Médicos y Sanitarios|Organismo del Medio Sostenible
 ¿Qué médico griego da nombre al juramento de los médicos?|Hipócrates|Galeno|Esculapio|Avicena
-¿Cuál es el animal más venenoso del mar, con tentáculos transparentes?|Avispa de mar|Medusa común|Pulpo|Erizo
+¿Qué nombre recibe una cubomedusa indopacífica cuya picadura puede resultar letal?|Avispa de mar|Medusa común|Pulpo|Erizo
 ¿Qué animal marino echa tinta para huir?|Calamar|Medusa|Langosta|Tiburón
 ¿Qué pez se hincha cuando se siente en peligro?|Pez globo|Pez payaso|Pez espada|Pez luna
 ¿Entre los tentáculos de qué animal vive el pez payaso?|Anémona|Medusa|Pulpo|Calamar
@@ -477,24 +477,24 @@
 ¿Qué ballena tiene un colmillo largo como un cuerno?|Narval|Beluga|Cachalote|Orca
 ¿A qué familia pertenece la orca?|Delfines|Tiburones|Focas|Ballenas con barbas
 ¿Con qué respiran los peces?|Branquias|Pulmones|Tráqueas|Escamas
-¿Cómo se llaman las placas que cubren el cuerpo de los peces?|Escamas|Plumas|Élitros|Quillas
+¿Qué estructuras cubren el cuerpo de muchos peces?|Escamas|Plumas|Élitros|Quillas
 ¿Qué árbol africano tiene un tronco enorme que guarda agua?|Baobab|Acacia|Ceiba|Secuoya
 ¿Qué árbol da hojas usadas en la bandera de la paz?|Olivo|Laurel|Roble|Encina
 ¿De qué planta se saca la vainilla?|De una orquídea|De un cactus|De una palmera|De un helecho
 ¿De qué árbol sale el sirope típico de Canadá?|Arce|Abedul|Abeto|Fresno
 ¿Qué flor gira siguiendo al Sol cuando es joven?|Girasol|Amapola|Margarita|Lirio
-¿De qué flor se saca el opio?|Amapola|Tulipán|Lirio|Loto
+¿De qué planta se obtiene el opio?|Adormidera|Tulipán|Lirio|Loto
 ¿Qué animal parece un tronco y tiene hocico más ancho que el cocodrilo?|Caimán|Iguana|Varano|Tritón
 ¿Qué serpiente es la más larga del mundo?|Pitón reticulada|Anaconda verde|Cobra real|Boa constrictor
 ¿Qué serpiente es la más pesada del mundo?|Anaconda verde|Pitón reticulada|Cobra real|Mamba negra
 ¿Qué serpiente hace sonar la cola?|Cascabel|Cobra|Víbora|Coral
 ¿Qué felino americano tiene manchas y es el más grande del continente?|Jaguar|Puma|Ocelote|Lince
 ¿Cómo se llama el hijo de un burro y una yegua?|Mulo|Cebroide|Poni|Potro
-¿Qué ave pone sus huevos en nidos ajenos?|Cuco|Mirlo|Golondrina|Búho
+¿Qué ave europea, conocida por su canto repetitivo, pone a menudo sus huevos en nidos ajenos?|Cuco|Mirlo|Golondrina|Búho
 ¿Qué ave puede girar la cabeza unos 270 grados?|Búho|Águila|Paloma|Gallina
 ¿Qué ave rosa se apoya en una pata?|Flamenco|Garza|Cigüeña|Ibis
 ¿De qué viene el color rosa de los flamencos?|De lo que comen|Del sol|De la sal|De la edad
 ¿Cómo se llama la ciencia que clasifica a los seres vivos?|Taxonomía|Topología|Ecología|Etología
-¿Quién creó el sistema de nombres científicos en latín?|Linneo|Darwin|Aristóteles|Mendel
+¿Quién popularizó el sistema binomial de nombres científicos, con género y especie?|Linneo|Darwin|Aristóteles|Mendel
 ¿Cuál es el nombre científico del ser humano?|Homo sapiens|Homo erectus|Homo habilis|Pan troglodytes
 ¿Cuál es el nombre científico del lobo?|Canis lupus|Vulpes vulpes|Felis catus|Lynx pardinus
