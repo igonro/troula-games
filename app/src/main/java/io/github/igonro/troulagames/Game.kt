@@ -49,4 +49,8 @@ enum class Game(
     CAOS(R.string.caos_name, R.string.caos_tagline, R.array.caos_steps, R.drawable.game_caos, VIOLET, SEVERAL, 2, 8),
     DIBUJA(R.string.dibuja_name, R.string.dibuja_tagline, R.array.dibuja_steps, R.drawable.game_dibuja, PINK, ONE_OR_MORE, 4),
     PREFIERES(R.string.prefieres_name, R.string.prefieres_tagline, R.array.prefieres_steps, R.drawable.game_prefieres, YELLOW, ONE, 2),
+    ;
+
+    /** Los demás todavía están en desarrollo. */
+    val playable get() = this == PALABRAS
 }

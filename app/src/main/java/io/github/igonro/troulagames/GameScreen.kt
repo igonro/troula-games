@@ -40,7 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun GameScreen(game: Game, onBack: () -> Unit, onConnect: () -> Unit) {
+fun GameScreen(game: Game, onBack: () -> Unit, onPlay: () -> Unit, onConnect: () -> Unit) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             CompositionLocalProvider(LocalContentColor provides Ink) { Hero(game, onBack) }
@@ -55,7 +55,11 @@ fun GameScreen(game: Game, onBack: () -> Unit, onConnect: () -> Unit) {
             if (game.devices != Devices.ONE) {
                 TextButton(onConnect, Modifier.fillMaxWidth()) { Text(stringResource(R.string.connect_title)) }
             }
-            BigButton(stringResource(R.string.game_coming_soon), onClick = {}, enabled = false)
+            BigButton(
+                stringResource(if (game.playable) R.string.play else R.string.game_coming_soon),
+                onPlay,
+                enabled = game.playable,
+            )
         }
     }
 }

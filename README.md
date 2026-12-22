@@ -2,7 +2,9 @@
 
 Colección de juegos de fiesta para Android pensada para jugar con amigos y familia sin internet. Se podrá compartir un móvil o conectar varios en una red local.
 
-> En desarrollo. La aplicación ya tiene la interfaz común, pero todavía no hay juegos jugables ni conexión entre móviles.
+> En desarrollo. Los juegos se van publicando de uno en uno y todavía no hay conexión entre móviles.
+>
+> **Ya se puede jugar a:** Palabras prohibidas.
 
 ## Instalar
 

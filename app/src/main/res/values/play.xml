@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Comunes a todas las partidas. -->
+    <string name="play">Jugar</string>
+    <string name="leave_title">¿Salir de la partida?</string>
+    <string name="leave_text">Se perderá la partida en curso.</string>
+    <string name="leave_confirm">Salir</string>
+    <string name="leave_cancel">Seguir jugando</string>
+    <string name="play_again">Otra partida</string>
+    <string name="finish">Terminar</string>
+    <string name="start_turn">Empezar turno</string>
+    <string name="next_turn">Siguiente turno</string>
+    <string name="see_result">Ver resultado</string>
+    <string name="deck">Mazo</string>
+    <string name="teams">Equipos</string>
+    <string name="rounds">Rondas</string>
+    <string name="round_of">Ronda %1$d de %2$d</string>
+    <string name="turn_time">Tiempo por turno</string>
+    <string name="seconds">%1$d s</string>
+    <plurals name="seconds_left">
+        <item quantity="one">Queda %1$d segundo</item>
+        <item quantity="many">Quedan %1$d segundos</item>
+        <item quantity="other">Quedan %1$d segundos</item>
+    </plurals>
+    <string name="increase">Aumentar: %1$s</string>
+    <string name="decrease">Reducir: %1$s</string>
+    <string name="winner">¡Gana %1$s!</string>
+    <string name="tie">¡Empate!</string>
+    <string-array name="team_names">
+        <item>Equipo amarillo</item>
+        <item>Equipo coral</item>
+        <item>Equipo menta</item>
+        <item>Equipo azul</item>
+    </string-array>
+    <plurals name="points">
+        <item quantity="one">%1$d punto</item>
+        <item quantity="many">%1$d puntos</item>
+        <item quantity="other">%1$d puntos</item>
+    </plurals>
+    <string name="hit">¡Acierto!</string>
+    <string name="foul">Infracción</string>
+    <string name="pass_left">Pasar (%1$d)</string>
+    <string name="outcome_hit">Acierto</string>
+    <string name="outcome_pass">Sin acertar</string>
+    <string name="outcome_foul">Infracción</string>
+    <string name="summary_hint">Toca una palabra si hay que corregir su resultado.</string>
+
+    <!-- Palabras prohibidas -->
+    <string name="palabras_classic">Clásico</string>
+    <string name="palabras_hard">Difícil</string>
+    <string name="palabras_custom">Mis cartas</string>
+    <string name="palabras_custom_label">Tus cartas</string>
+    <string name="palabras_custom_example">paraguas: lluvia, agua, mojarse</string>
+    <string name="palabras_custom_help">Una por línea. Escribe la palabra, dos puntos y las prohibidas separadas por comas. Se guardan en este móvil.</string>
+    <string name="palabras_ready">Una persona del equipo coge el móvil y explica. Alguien de otro equipo mira la pantalla para vigilar.</string>
+</resources>

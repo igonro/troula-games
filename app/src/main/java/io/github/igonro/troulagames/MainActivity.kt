@@ -28,9 +28,11 @@ import androidx.compose.ui.Modifier
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        // El estado de las partidas no sirve si la app se ha actualizado mientras tanto.
+        super.onCreate(savedInstanceState?.takeIf { it.getInt(STATE_VERSION) == BuildConfig.VERSION_CODE })
         enableEdgeToEdge()
         val settings = Settings(applicationContext)
+        val party = Party(applicationContext, settings)
         setContent {
             val dark = when (settings.theme) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -43,22 +45,31 @@ class MainActivity : ComponentActivity() {
             }
             TroulaTheme(dark) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    TroulaApp(settings)
+                    TroulaApp(party)
                 }
             }
         }
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_VERSION, BuildConfig.VERSION_CODE)
+    }
 }
+
+private const val STATE_VERSION = "state_version"
 
 private const val HOME = "home"
 private const val CONNECT = "connect"
 private const val LOBBY = "lobby"
 private const val JOIN = "join"
 private const val SETTINGS = "settings"
+private const val PLAY = "play:"
 
-/** La pila son nombres de pantalla. Cualquier otro valor es el nombre de un [Game]. */
+/** La pila son nombres de pantalla. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida. */
 @Composable
-private fun TroulaApp(settings: Settings) {
+private fun TroulaApp(party: Party) {
+    val settings = party.settings
     var stack by rememberSaveable { mutableStateOf(listOf(HOME)) }
     var goingBack by remember { mutableStateOf(false) }
     val savedScreens = rememberSaveableStateHolder()
@@ -98,8 +109,20 @@ private fun TroulaApp(settings: Settings) {
                 LOBBY -> LobbyScreen(settings.playerName, ::back)
                 JOIN -> JoinScreen(::back)
                 SETTINGS -> SettingsScreen(settings, ::back)
-                else -> GameScreen(Game.valueOf(screen), ::back, onConnect = { open(CONNECT) })
+                else -> if (screen.startsWith(PLAY)) {
+                    PlayGame(Game.valueOf(screen.removePrefix(PLAY)), party, ::back)
+                } else {
+                    GameScreen(Game.valueOf(screen), ::back, onPlay = { open(PLAY + screen) }, onConnect = { open(CONNECT) })
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun PlayGame(game: Game, party: Party, onExit: () -> Unit) {
+    when (game) {
+        Game.PALABRAS -> PalabrasGame(party, onExit)
+        else -> error("$game todavía no se puede jugar")
     }
 }

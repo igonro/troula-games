@@ -1,0 +1,41 @@
+package io.github.igonro.troulagames
+
+import android.content.Context
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class DecksTest {
+    private val context: Context = RuntimeEnvironment.getApplication()
+    private val decks = Decks(context)
+
+    private fun assertNoRepeats(cards: List<String>) =
+        assertEquals(emptyMap<String, Int>(), cards.groupingBy { cardTitle(it) }.eachCount().filterValues { it > 1 })
+
+    @Test
+    fun drawsEveryCardBeforeRepeatingEvenAfterRestarting() {
+        val cards = List(10) { "carta $it: detalle" }
+        val drawn = List(5) { decks.draw("test", cards) } + List(5) { Decks(context).draw("test", cards) }
+        assertEquals(cards.toSet(), drawn.toSet())
+        assertTrue(decks.draw("test", cards) in cards)
+    }
+
+    @Test
+    fun palabrasCardsAreComplete() {
+        val sections = decks.sections(R.raw.palabras)
+        assertEquals(setOf("Clásico", "Difícil"), sections.keys)
+        val cards = sections.values.flatten()
+        assertNoRepeats(cards)
+        cards.forEach { card ->
+            val forbidden = cardDetails(card)
+            assertEquals(card, 5, forbidden.toSet().size)
+            assertTrue(card, cardTitle(card) !in forbidden)
+        }
+    }
+}

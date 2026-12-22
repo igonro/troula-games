@@ -26,6 +26,10 @@ class Settings(context: Context) {
     var playerName by mutableStateOf(prefs.getString("player_name", null).orEmpty())
         private set
 
+    /** Cartas de «Palabras prohibidas» creadas por el usuario, una por línea. */
+    var customCards by mutableStateOf(prefs.getString("custom_cards", null).orEmpty())
+        private set
+
     fun changeTheme(value: ThemeMode) {
         theme = value
         prefs.edit { putInt("theme", value.ordinal) }
@@ -44,5 +48,10 @@ class Settings(context: Context) {
     fun changePlayerName(value: String) {
         playerName = value
         prefs.edit { putString("player_name", value) }
+    }
+
+    fun changeCustomCards(value: String) {
+        customCards = value
+        prefs.edit { putString("custom_cards", value) }
     }
 }
