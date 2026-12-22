@@ -127,7 +127,12 @@ private fun TroulaApp(party: Party) {
                 else -> if (screen.startsWith(PLAY)) {
                     PlayGame(Game.valueOf(screen.removePrefix(PLAY)), party, ::back)
                 } else {
-                    GameScreen(Game.valueOf(screen), ::back, onPlay = { open(PLAY + screen) }, onConnect = { open(CONNECT) })
+                    val game = Game.valueOf(screen)
+                    GameScreen(game, ::back, onPlay = { open(PLAY + screen) }, onConnect = {
+                        // La sala se abrirá con este juego ya elegido.
+                        party.roomOptions = party.roomOptions.choose(game)
+                        open(CONNECT)
+                    })
                 }
             }
         }

@@ -11,13 +11,13 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 | Puesto | Juego | Referencia | Móviles | Nota |
 |---:|---|---|:---:|---:|
 | 1 | Palabras prohibidas | Tabú | 1 | 9,8 |
-| 2 | El impostor | Undercover | 1 | 9,8 |
+| 2 | El impostor | Undercover | 1 o varios | 9,8 |
 | 3 | Tres rondas | Time’s Up! / Monikers / El papelito | 1 | 9,7 |
 | 4 | En la frente | Heads Up! | 1 | 9,5 |
 | 5 | Teléfono escacharrado | Gartic Phone / Telestrations | Varios | 9,5 |
 | 6 | Sintonía | Wavelength | 1 | 9,4 |
 | 7 | La bomba | Pass the Bomb / Tapple | 1 | 9,2 |
-| 8 | El falso artista | A Fake Artist Goes to New York | 1 | 9,1 |
+| 8 | El falso artista | A Fake Artist Goes to New York | 1 o varios | 9,1 |
 | 9 | Pista única | Just One | 1 o varios | 9,0 |
 | 10 | Respuestas falsas | Psych! | Varios | 9,0 |
 | 11 | Mentalidad de rebaño | Herd Mentality | Varios | 8,9 |
@@ -47,6 +47,8 @@ Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones
 - **Clásico.** El impostor desconoce la palabra del grupo.
 - **Encubierto.** Recibe una palabra parecida, como «piscina» si el resto tiene «playa». Puede tardar en descubrir que es el impostor.
 - **El espía.** Todos conocen una ubicación salvo el espía. Se hacen preguntas como «¿Qué ropa llevas aquí?» para descubrirlo sin revelar el lugar, y él intenta adivinar dónde están entre una lista que ven todos. Solo hay una votación, así que al espía le conviene arriesgarse antes de que le descubran.
+
+Con un móvil por persona, cada uno recibe su carta a la vez y puede volver a mirarla. Se sigue hablando y votando en persona.
 
 ### 3. Tres rondas
 
@@ -80,7 +82,7 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 ### 8. El falso artista
 
-**4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía.
+**4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía. Con un móvil por persona, cada uno dibuja en el suyo y el dibujo crece en todos.
 
 ### 9. Pista única
 
@@ -100,7 +102,7 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 ### 13. Código secreto
 
-**4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Las pantallas adicionales facilitan consultar las claves en secreto.
+**4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Con un móvil por persona, el tablero está en todos y solo las guías ven la clave. También se puede jugar con uno y consultar la clave en otro.
 
 ## B · Complementos
 

@@ -46,6 +46,9 @@ enum class CodeColor(val color: Color, val contentColor: Color, @param:StringRes
     TRAP(Color(0xFF1B1240), Color.White, R.string.codigo_trap),
     ;
 
+    /** Para usarlo en mitad de una frase. */
+    val nameInText @Composable get() = stringResource(label).lowercase()
+
     val rival get() = if (this == RED) BLUE else RED
 }
 
@@ -98,6 +101,8 @@ data class Codigo(
     fun endTurn() = copy(team = team.rival, phase = Phase.PASS, selected = null, guessesLeft = 0)
 }
 
+fun codeWords(decks: Decks) = decks.draw("codigo", decks.cards(R.raw.codigo), BOARD).map(::cardTitle)
+
 @Composable
 fun CodigoGame(party: Party, onExit: () -> Unit) {
     var state by rememberSaveable { mutableStateOf<Codigo?>(null) }
@@ -107,8 +112,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
     var number by rememberSaveable { mutableIntStateOf(1) }
 
     fun start() {
-        val words = party.decks.draw("codigo", party.decks.cards(R.raw.codigo), BOARD).map(::cardTitle)
-        state = Codigo((1000..9999).random(), words, keyElsewhere)
+        state = Codigo((1000..9999).random(), codeWords(party.decks), keyElsewhere)
     }
 
     val current = state
@@ -159,9 +163,9 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
                 )
                 if (typedCode.length == CODE_LENGTH) {
                     val key = codeKey(typedCode.toInt())
-                    Board(List(BOARD) { "" }) { key.colors[it] }
-                    Hint(stringResource(R.string.codigo_starts, stringResource(key.starts.label).lowercase()))
-                    Legend()
+                    CodeBoard(List(BOARD) { "" }) { key.colors[it] }
+                    Hint(stringResource(R.string.codigo_starts, key.starts.nameInText))
+                    CodeLegend()
                 }
             } else {
                 Panel {
@@ -173,49 +177,52 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
                 }
             }
             Codigo.Phase.PASS -> {
-                Turn(current)
+                CodeTurn(current.team, current.left(current.team))
+                if (current.keyElsewhere) Hint(stringResource(R.string.codigo_code_is, current.code))
                 Hint(stringResource(if (current.keyElsewhere) R.string.codigo_pass_elsewhere else R.string.codigo_pass))
-                Board(current.words) { current.key.colors[it].takeIf { _ -> it in current.open } }
+                CodeBoard(current.words) { current.key.colors[it].takeIf { _ -> it in current.open } }
             }
             Codigo.Phase.CLUE -> {
-                Turn(current)
+                CodeTurn(current.team, current.left(current.team))
+                if (current.keyElsewhere) Hint(stringResource(R.string.codigo_code_is, current.code))
                 if (!current.keyElsewhere) {
-                    Board(current.words, current.open) { current.key.colors[it] }
-                    Legend()
+                    CodeBoard(current.words, current.open) { current.key.colors[it] }
+                    CodeLegend()
                 }
-                Panel { Stepper(stringResource(R.string.codigo_number), number, 1..8) { number = it } }
+                Panel { Stepper(stringResource(R.string.codigo_number), number, ClueNumbers) { number = it } }
                 Hint(stringResource(R.string.codigo_clue))
             }
             Codigo.Phase.GUESS -> {
-                Turn(current)
+                CodeTurn(current.team, current.left(current.team))
+                if (current.keyElsewhere) Hint(stringResource(R.string.codigo_code_is, current.code))
                 Hint(pluralStringResource(R.plurals.codigo_guesses, current.guessesLeft, current.guessesLeft))
-                Board(current.words, selected = current.selected, onSelect = { state = current.select(it) }) {
+                CodeBoard(current.words, selected = current.selected, onSelect = { state = current.select(it) }) {
                     current.key.colors[it].takeIf { _ -> it in current.open }
                 }
             }
             Codigo.Phase.END -> {
-                Headline(stringResource(R.string.codigo_winner, stringResource(current.winner!!.label).lowercase()))
-                Board(current.words, current.open) { current.key.colors[it] }
-                Legend()
+                Headline(stringResource(R.string.codigo_winner, current.winner!!.nameInText))
+                CodeBoard(current.words, current.open) { current.key.colors[it] }
+                CodeLegend()
             }
         }
     }
 }
 
+/** De qué equipo es el turno y cuántas palabras le quedan. */
 @Composable
-private fun Turn(game: Codigo) {
-    Surface(Modifier.fillMaxWidth(), CardShape, game.team.color, game.team.contentColor) {
+fun CodeTurn(team: CodeColor, left: Int) {
+    Surface(Modifier.fillMaxWidth(), CardShape, team.color, team.contentColor) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(game.team.label), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-            Text(stringResource(R.string.codigo_left, game.left(game.team)), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(team.label), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.codigo_left, left), style = MaterialTheme.typography.titleMedium)
         }
     }
-    if (game.keyElsewhere) Hint(stringResource(R.string.codigo_code_is, game.code))
 }
 
 /** Tablero de palabras. [colorOf] devuelve null si el color de la palabra todavía es secreto. */
 @Composable
-private fun Board(
+fun CodeBoard(
     words: List<String>,
     /** Palabras ya descubiertas, que se atenúan cuando se ve la clave completa. */
     faded: Set<Int> = emptySet(),
@@ -269,7 +276,7 @@ private fun WordTile(word: String, color: CodeColor?, faded: Boolean, selected: 
 }
 
 @Composable
-private fun Legend() {
+fun CodeLegend() {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         CodeColor.entries.forEach {
             WordTile(stringResource(it.label), it, faded = false, selected = false, onClick = null, Modifier.weight(1f))

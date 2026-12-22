@@ -11,9 +11,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,6 +33,17 @@ import org.json.JSONObject
 /** Juegos de sala en los que se elige cuántas rondas se juegan. */
 private val GamesWithRounds = setOf(Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJA)
 
+/** Juego elegido en la sala y cómo se juega. Se conserva para la siguiente partida. */
+data class RoomOptions(
+    val game: Game? = null,
+    val rounds: Int = 5,
+    val impostor: ImpostorOptions = ImpostorOptions(),
+    val artista: ArtistaOptions = ArtistaOptions(),
+) {
+    // En Dibuja y adivina, en cada ronda dibujan todas las personas.
+    fun choose(game: Game) = copy(game = game, rounds = if (game == Game.DIBUJA) 2 else 5)
+}
+
 /** Lo que necesita la pantalla de una partida de varios móviles. */
 class RoomPlay(
     val party: Party,
@@ -43,6 +54,8 @@ class RoomPlay(
     val send: (JSONObject) -> Unit,
     /** Termina la partida para todos. Solo puede hacerlo el anfitrión. */
     val onEnd: () -> Unit,
+    /** Empieza otra igual con quienes sigan en la sala. Solo puede hacerlo el anfitrión. */
+    val onAgain: () -> Unit,
     val onLeave: () -> Unit,
 )
 
@@ -89,6 +102,13 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                 hostName = state.players.first().name,
                 send = room::act,
                 onEnd = { (room as? HostRoom)?.endGame() },
+                onAgain = {
+                    (room as? HostRoom)?.run {
+                        endGame()
+                        // Si ya no hay gente suficiente, se queda en la sala.
+                        if (canPlay(party.roomOptions.game, room.state)) play(party)
+                    }
+                },
                 onLeave = leave,
             )
             saved.SaveableStateProvider(state.match) {
@@ -101,6 +121,9 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
                     Game.DIBUJA -> DibujaScreen(play)
                     Game.CATEGORIAS -> CategoriasScreen(play)
                     Game.CAOS -> CaosScreen(play)
+                    Game.IMPOSTOR -> ImpostorScreen(play)
+                    Game.ARTISTA -> ArtistaScreen(play)
+                    Game.CODIGO -> CodigoScreen(play)
                     else -> error("${state.game} no se juega con varios móviles")
                 }
             }
@@ -108,23 +131,34 @@ fun RoomScreen(party: Party, onExit: () -> Unit) {
     }
 }
 
-private fun createRoomGame(game: Game, names: List<String>, rounds: Int, decks: Decks): RoomGame = when (game) {
+private fun canPlay(game: Game?, state: RoomState?) =
+    game != null && state != null && state.players.size in game.minPlayers..game.maxPlayers
+
+private fun HostRoom.play(party: Party) {
+    val options = party.roomOptions
+    val game = options.game ?: return
+    start(game) { names -> createRoomGame(game, names, options, party.decks) }
+}
+
+private fun createRoomGame(game: Game, names: List<String>, options: RoomOptions, decks: Decks): RoomGame = when (game) {
     Game.TELEFONO -> TelefonoRoom(names)
-    Game.RESPUESTAS -> RespuestasRoom(names, rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
+    Game.RESPUESTAS -> RespuestasRoom(names, options.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
     Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
-    Game.DIBUJA -> DibujaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+    Game.DIBUJA -> DibujaRoom(names, options.rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
     Game.ALDEA -> AldeaRoom(names, roomRoles(names.size).shuffled())
-    Game.PISTA -> PistaRoom(names, rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
-    Game.CATEGORIAS -> CategoriasRoom(names, rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
+    Game.PISTA -> PistaRoom(names, options.rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
+    Game.CATEGORIAS -> CategoriasRoom(names, options.rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
+    Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, options.impostor, decks))
+    Game.ARTISTA -> ArtistaRoom(dealArtista(names, options.artista, decks))
+    Game.CODIGO -> CodigoRoom(names) { codeWords(decks) }
     else -> error("$game no se juega con varios móviles")
 }
 
 @Composable
 private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Unit) = LeaveGuard(playing = true, onLeave) { askLeave ->
-    var chosen by rememberSaveable { mutableStateOf<Game?>(null) }
-    // En Dibuja y adivina, en cada ronda dibujan todas las personas.
-    var rounds by rememberSaveable(chosen) { mutableIntStateOf(if (chosen == Game.DIBUJA) 2 else 5) }
+    val options = party.roomOptions
+    val game = options.game
     DetailScreen(stringResource(R.string.lobby_title), askLeave) {
         Panel {
             Text(stringResource(R.string.lobby_players), style = MaterialTheme.typography.titleLarge)
@@ -146,20 +180,22 @@ private fun Lobby(party: Party, room: Room, state: RoomState, onLeave: () -> Uni
         val addresses = remember(state.players.size) { localAddresses() }
         if (addresses.isEmpty()) Hint(stringResource(R.string.lobby_no_network)) else Invitation(addresses)
         Panel {
-            Choice(stringResource(R.string.lobby_choose_game), Game.entries.filter { it.playsInRoom }, chosen, { chosen = it }) {
+            Choice(stringResource(R.string.lobby_choose_game), Game.entries.filter { it.playsInRoom }, game, { party.roomOptions = options.choose(it!!) }) {
                 it?.let { game -> stringResource(game.title) }.orEmpty()
             }
-            val game = chosen ?: return@Panel
+            if (game == null) return@Panel
             PlayersFact(game)
-            if (game in GamesWithRounds) Stepper(stringResource(R.string.rounds), rounds, 1..15) { rounds = it }
+            if (game in GamesWithRounds) {
+                Stepper(stringResource(R.string.rounds), options.rounds, 1..15) { party.roomOptions = options.copy(rounds = it) }
+            }
         }
-        val game = chosen
+        when (game) {
+            Game.IMPOSTOR -> ImpostorSetup(options.impostor, state.players.size) { party.roomOptions = options.copy(impostor = it) }
+            Game.ARTISTA -> ArtistaSetup(options.artista, state.players.size) { party.roomOptions = options.copy(artista = it) }
+            else -> Unit
+        }
         if (game != null) RulesButton(game)
-        BigButton(
-            stringResource(R.string.play),
-            { if (game != null) room.start(game) { names -> createRoomGame(game, names, rounds, party.decks) } },
-            enabled = game != null && state.players.size in game.minPlayers..game.maxPlayers,
-        )
+        BigButton(stringResource(R.string.play), { room.play(party) }, enabled = canPlay(game, state))
     }
 }
 
@@ -200,9 +236,10 @@ fun ForceButton(play: RoomPlay) {
 }
 
 @Composable
-fun RoomEndActions(play: RoomPlay) {
+fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
     if (play.isHost) {
-        BigButton(stringResource(R.string.room_back), play.onEnd)
+        BigButton(stringResource(R.string.play_again), onAgain)
+        SecondaryButton(stringResource(R.string.room_back), play.onEnd)
     } else {
         Hint(stringResource(R.string.host_continues, play.hostName))
     }
@@ -216,6 +253,19 @@ fun HostNext(play: RoomPlay, label: Int = R.string.next) {
     } else {
         Hint(stringResource(R.string.host_continues, play.hostName))
     }
+}
+
+/** Se vota en persona y el anfitrión marca el resultado. */
+@Composable
+fun RoomVoteHint(play: RoomPlay) =
+    Hint(if (play.isHost) stringResource(R.string.vote_hint) else stringResource(R.string.room_vote_hint, play.hostName))
+
+/** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
+@Composable
+fun Peek(secret: @Composable () -> Unit) {
+    var shown by remember { mutableStateOf(false) }
+    TextButton({ shown = !shown }, Modifier.fillMaxWidth()) { Text(stringResource(if (shown) R.string.hide else R.string.room_peek)) }
+    if (shown) secret()
 }
 
 @Composable

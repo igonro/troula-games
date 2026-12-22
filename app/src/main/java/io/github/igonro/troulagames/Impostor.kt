@@ -8,7 +8,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -42,6 +41,14 @@ fun dealImpostorRoles(mode: ImpostorMode, players: Int, impostors: Int, random: 
     return List(players) { if (it in chosen) role else ImpostorRole.INNOCENT }
 }
 
+data class ImpostorOptions(
+    val mode: ImpostorMode = ImpostorMode.CLASSIC,
+    val impostors: Int = 1,
+    /** El impostor ve el tema de la palabra. */
+    val showHint: Boolean = true,
+    val minutes: Int = 6,
+) : Serializable
+
 data class Impostor(
     val mode: ImpostorMode,
     val names: List<String>,
@@ -65,6 +72,17 @@ data class Impostor(
     enum class Phase { DEAL, TALK, VOTE, OUT, GUESS, END }
 
     val alive get() = names.indices - out.toSet()
+    val impostors get() = names.filterIndexed { player, _ -> roles[player] != ImpostorRole.INNOCENT }
+
+    /** Si quien empezaba está eliminado, empieza la siguiente persona. */
+    val nextToTalk get() = names.indices.map { (starter + it) % names.size }.first { it in alive }
+
+    /** Lo que ve cada persona, o nada si no conoce la palabra. */
+    fun secretOf(player: Int) = when (roles[player]) {
+        ImpostorRole.INNOCENT -> word
+        ImpostorRole.UNDERCOVER -> decoy
+        ImpostorRole.BLANK -> ""
+    }
 
     fun hideAndPass() = copy(
         revealed = false,
@@ -106,40 +124,55 @@ data class Impostor(
     }
 }
 
+fun dealImpostor(names: List<String>, options: ImpostorOptions, decks: Decks): Impostor {
+    val mode = options.mode
+    val impostors = if (mode == ImpostorMode.SPY) 1 else options.impostors.coerceAtMost(maxImpostors(names.size))
+    val roles = dealImpostorRoles(mode, names.size, impostors)
+    val starter = names.indices.random()
+    return when (mode) {
+        ImpostorMode.CLASSIC -> {
+            val card = decks.draw("temas", decks.cards(R.raw.temas))
+            val theme = decks.sections(R.raw.temas).entries.first { (_, words) -> words.any { cardTitle(it) == cardTitle(card) } }.key
+            Impostor(mode, names, roles, cardTitle(card), "", if (options.showHint) theme else "", starter)
+        }
+        ImpostorMode.SPY -> {
+            val all = decks.cards(R.raw.lugares)
+            val place = decks.draw("lugares", all)
+            val places = ((all - place).shuffled().take(SHOWN_PLACES - 1) + place).map(::cardTitle).sorted()
+            Impostor(mode, names, roles, cardTitle(place), "", "", starter, places = places, seconds = options.minutes * 60)
+        }
+        ImpostorMode.UNDERCOVER -> {
+            val card = decks.draw("parejas", decks.cards(R.raw.parejas))
+            val (word, decoy) = listOf(cardTitle(card), cardDetails(card).first()).shuffled()
+            Impostor(mode, names, roles, word, decoy, "", starter)
+        }
+    }
+}
+
+@Composable
+fun ImpostorSetup(options: ImpostorOptions, players: Int, onChange: (ImpostorOptions) -> Unit) {
+    val mode = options.mode
+    Panel {
+        Choice(stringResource(R.string.mode), ImpostorMode.entries, mode, { onChange(options.copy(mode = it)) }) { stringResource(it.label) }
+        Text(stringResource(mode.help), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (mode == ImpostorMode.SPY) {
+            Stepper(stringResource(R.string.impostor_spy_minutes), options.minutes, 3..15) { onChange(options.copy(minutes = it)) }
+        } else {
+            // En una sala puede que aún no haya entrado nadie más.
+            val range = 1..maxImpostors(players).coerceAtLeast(1)
+            Stepper(stringResource(R.string.impostors), options.impostors.coerceIn(range), range) { onChange(options.copy(impostors = it)) }
+        }
+        if (mode == ImpostorMode.CLASSIC) {
+            Toggle(stringResource(R.string.impostor_show_hint), options.showHint) { onChange(options.copy(showHint = it)) }
+        }
+    }
+}
+
 @Composable
 fun ImpostorGame(party: Party, onExit: () -> Unit) {
     var state by rememberSaveable { mutableStateOf<Impostor?>(null) }
-    var mode by rememberSaveable { mutableStateOf(ImpostorMode.CLASSIC) }
-    var chosenImpostors by rememberSaveable { mutableIntStateOf(1) }
-    var showHint by rememberSaveable { mutableStateOf(true) }
-    var minutes by rememberSaveable { mutableIntStateOf(6) }
+    var options by rememberSaveable { mutableStateOf(ImpostorOptions()) }
     val names = playerNames(party.settings, ImpostorPlayers)
-    val impostorRange = 1..maxImpostors(names.size)
-    val impostors = if (mode == ImpostorMode.SPY) 1 else chosenImpostors.coerceIn(impostorRange)
-
-    fun deal(): Impostor {
-        val roles = dealImpostorRoles(mode, names.size, impostors)
-        val starter = names.indices.random()
-        return when (mode) {
-            ImpostorMode.CLASSIC -> {
-                val themes = party.decks.sections(R.raw.temas)
-                val card = party.decks.draw("temas", party.decks.cards(R.raw.temas))
-                val theme = themes.entries.first { (_, words) -> words.any { cardTitle(it) == cardTitle(card) } }.key
-                Impostor(mode, names, roles, cardTitle(card), "", if (showHint) theme else "", starter)
-            }
-            ImpostorMode.SPY -> {
-                val all = party.decks.cards(R.raw.lugares)
-                val place = party.decks.draw("lugares", all)
-                val places = ((all - place).shuffled().take(SHOWN_PLACES - 1) + place).map(::cardTitle).sorted()
-                Impostor(mode, names, roles, cardTitle(place), "", "", starter, places = places, seconds = minutes * 60)
-            }
-            else -> {
-                val card = party.decks.draw("parejas", party.decks.cards(R.raw.parejas))
-                val (word, decoy) = listOf(cardTitle(card), cardDetails(card).first()).shuffled()
-                Impostor(mode, names, roles, word, decoy, "", starter)
-            }
-        }
-    }
 
     val current = state
     PlayScreen(
@@ -149,7 +182,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit) {
         step = current?.phase,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = deal() })
+                null -> BigButton(stringResource(R.string.play), { state = dealImpostor(names, options, party.decks) })
                 Impostor.Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {
@@ -190,25 +223,21 @@ fun ImpostorGame(party: Party, onExit: () -> Unit) {
         }
         when (current?.phase) {
             null -> {
-                Panel {
-                    Choice(stringResource(R.string.mode), ImpostorMode.entries, mode, { mode = it }) { stringResource(it.label) }
-                    Text(stringResource(mode.help), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (mode == ImpostorMode.SPY) {
-                        Stepper(stringResource(R.string.impostor_spy_minutes), minutes, 3..15) { minutes = it }
-                    } else {
-                        Stepper(stringResource(R.string.impostors), impostors, impostorRange) { chosenImpostors = it }
-                    }
-                    if (mode == ImpostorMode.CLASSIC) {
-                        Toggle(stringResource(R.string.impostor_show_hint), showHint) { showHint = it }
-                    }
-                }
+                ImpostorSetup(options, names.size) { options = it }
                 PlayersPanel(party.settings, ImpostorPlayers)
             }
-            Impostor.Phase.DEAL -> if (current.revealed) SecretWord(current) else PassPhone(current.names[current.player])
+            Impostor.Phase.DEAL -> if (current.revealed) {
+                ImpostorSecret(current.mode, current.secretOf(current.player), current.hint)
+            } else {
+                PassPhone(current.names[current.player])
+            }
             Impostor.Phase.TALK -> {
-                Headline(stringResource(R.string.starts, current.names[current.starter.nextAlive(current)]))
+                Headline(stringResource(R.string.starts, current.names[current.nextToTalk]))
                 Hint(stringResource(if (current.mode == ImpostorMode.SPY) R.string.impostor_spy_talk else R.string.impostor_talk))
-                if (current.mode == ImpostorMode.SPY) Places(current)
+                if (current.mode == ImpostorMode.SPY) {
+                    Hint(stringResource(R.string.impostor_spy_phone))
+                    ImpostorPlaces(current.places)
+                }
             }
             Impostor.Phase.VOTE -> {
                 Headline(stringResource(R.string.vote_title))
@@ -219,50 +248,38 @@ fun ImpostorGame(party: Party, onExit: () -> Unit) {
             }
             Impostor.Phase.OUT -> {
                 val player = current.out.last()
-                Headline(current.names[player])
-                Hint(
-                    stringResource(
-                        when (current.roles[player]) {
-                            ImpostorRole.INNOCENT -> R.string.impostor_was_innocent
-                            ImpostorRole.UNDERCOVER -> R.string.impostor_was_undercover
-                            ImpostorRole.BLANK -> R.string.impostor_was_blank
-                        },
-                    ),
-                )
+                ImpostorOut(current.names[player], current.roles[player])
             }
             Impostor.Phase.GUESS -> {
                 val spy = current.mode == ImpostorMode.SPY
                 Headline(stringResource(if (spy) R.string.impostor_spy_guess_title else R.string.impostor_guess_title))
                 Hint(stringResource(if (spy) R.string.impostor_spy_guess_hint else R.string.impostor_guess_hint))
-                if (spy) Places(current)
+                if (spy) ImpostorPlaces(current.places)
             }
-            Impostor.Phase.END -> ImpostorResult(current)
+            Impostor.Phase.END -> ImpostorResult(current.mode, current.groupWins, current.word, current.decoy, current.impostors)
         }
     }
 }
 
-/** Si quien empezaba está eliminado, empieza la siguiente persona. */
-private fun Int.nextAlive(game: Impostor) = (this until this + game.names.size).map { it % game.names.size }.first { it in game.alive }
-
+/** Lo que ve una persona al empezar. Sin [word], es quien no la conoce. */
 @Composable
-private fun SecretWord(game: Impostor) {
-    val color = Game.IMPOSTOR.color
-    val isImpostor = game.roles[game.player] != ImpostorRole.INNOCENT
-    when (game.roles[game.player]) {
-        ImpostorRole.INNOCENT -> WordCard(game.word, color)
-        ImpostorRole.UNDERCOVER -> WordCard(game.decoy, color)
-        ImpostorRole.BLANK -> WordCard(
-            stringResource(if (game.mode == ImpostorMode.SPY) R.string.impostor_you_spy else R.string.impostor_you),
-            color,
-        ) {
-            if (game.hint.isNotEmpty()) Text(stringResource(R.string.impostor_hint, game.hint), textAlign = TextAlign.Center)
-        }
+fun ImpostorSecret(mode: ImpostorMode, word: String, theme: String) {
+    val isBlank = word.isEmpty()
+    WordCard(
+        when {
+            !isBlank -> word
+            mode == ImpostorMode.SPY -> stringResource(R.string.impostor_you_spy)
+            else -> stringResource(R.string.impostor_you)
+        },
+        Game.IMPOSTOR.color,
+    ) {
+        if (isBlank && theme.isNotEmpty()) Text(stringResource(R.string.impostor_hint, theme), textAlign = TextAlign.Center)
     }
     Hint(
         stringResource(
-            when (game.mode) {
-                ImpostorMode.CLASSIC -> if (isImpostor) R.string.impostor_secret_blank else R.string.impostor_secret_innocent
-                ImpostorMode.SPY -> if (isImpostor) R.string.impostor_secret_spy else R.string.impostor_secret_place
+            when (mode) {
+                ImpostorMode.CLASSIC -> if (isBlank) R.string.impostor_secret_blank else R.string.impostor_secret_innocent
+                ImpostorMode.SPY -> if (isBlank) R.string.impostor_secret_spy else R.string.impostor_secret_place
                 ImpostorMode.UNDERCOVER -> R.string.impostor_secret_undercover
             },
         ),
@@ -270,30 +287,42 @@ private fun SecretWord(game: Impostor) {
 }
 
 @Composable
-private fun Places(game: Impostor) {
+fun ImpostorPlaces(places: List<String>) {
     Panel {
         Text(stringResource(R.string.impostor_places), style = MaterialTheme.typography.titleLarge)
-        Text(game.places.joinToString(" · "), style = MaterialTheme.typography.bodyLarge)
+        Text(places.joinToString(" · "), style = MaterialTheme.typography.bodyLarge)
     }
 }
 
+/** Quién era la persona a la que se ha votado. */
 @Composable
-private fun ImpostorResult(game: Impostor) {
-    val impostors = game.names.filterIndexed { player, _ -> game.roles[player] != ImpostorRole.INNOCENT }
+fun ImpostorOut(name: String, role: ImpostorRole) {
+    Headline(name)
+    Hint(
+        stringResource(
+            when (role) {
+                ImpostorRole.INNOCENT -> R.string.impostor_was_innocent
+                ImpostorRole.UNDERCOVER -> R.string.impostor_was_undercover
+                ImpostorRole.BLANK -> R.string.impostor_was_blank
+            },
+        ),
+    )
+}
+
+@Composable
+fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, word: String, decoy: String, impostors: List<String>) {
     Headline(
         when {
-            game.groupWins -> stringResource(R.string.impostor_group_wins)
-            game.mode == ImpostorMode.SPY -> stringResource(R.string.impostor_spy_wins)
+            groupWins -> stringResource(R.string.impostor_group_wins)
+            mode == ImpostorMode.SPY -> stringResource(R.string.impostor_spy_wins)
             else -> pluralStringResource(R.plurals.impostor_impostors_win, impostors.size)
         },
     )
-    WordCard(game.word, Game.IMPOSTOR.color)
+    WordCard(word, Game.IMPOSTOR.color)
     Panel {
-        if (game.decoy.isNotEmpty()) {
-            Text(stringResource(R.string.impostor_decoy, game.decoy), style = MaterialTheme.typography.bodyLarge)
-        }
+        if (decoy.isNotEmpty()) Text(stringResource(R.string.impostor_decoy, decoy), style = MaterialTheme.typography.bodyLarge)
         Text(
-            if (game.mode == ImpostorMode.SPY) {
+            if (mode == ImpostorMode.SPY) {
                 stringResource(R.string.impostor_spy_was, impostors.single())
             } else {
                 pluralStringResource(R.plurals.impostor_were, impostors.size, impostors.joinToString(", "))

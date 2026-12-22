@@ -19,8 +19,7 @@
     <string name="impostor_tagline">Alguien no sabe de qué habláis.</string>
     <string-array name="impostor_steps">
         <item>Todo el grupo comparte un secreto salvo una persona: el impostor. Hay que descubrirlo.</item>
-        <item>Pasaos el móvil. Cada persona mira su pantalla a solas, la oculta y se lo da a la siguiente.</item>
-        <item>Hablad por turnos. Lo que se dice depende de la modalidad.</item>
+        <item>Cada persona ve su carta a solas. Después, hablad por turnos. Lo que se dice depende de la modalidad.</item>
         <item>Cuando sospechéis de alguien, votad señalando todos a la vez.</item>
         <item># Clásico</item>
         <item>El grupo ve una palabra, como «playa». El impostor no ve ninguna, solo el tema si dejáis esa opción activada.</item>
@@ -34,12 +33,18 @@
         <item>Si pilláis a todos los impostores, gana el grupo. Aquí no hay última oportunidad.</item>
         <item># El espía</item>
         <item>Todos ven el mismo lugar, como «hospital», menos el espía, que solo sabe que lo es.</item>
-        <item>Dejad el móvil en el centro. Enseña una lista de lugares posibles que puede mirar todo el mundo, también el espía.</item>
+        <item>Hay una lista de lugares posibles que puede mirar todo el mundo, también el espía.</item>
         <item>Quien empieza le hace una pregunta a otra persona, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente pregunta a alguien distinto.</item>
         <item>Las respuestas tienen que demostrar que sabes dónde estás sin darle pistas al espía. El espía contesta con vaguedades e intenta averiguar el lugar.</item>
         <item>El espía puede parar la partida cuando quiera, reconocer que lo es y decir el lugar. Si acierta, gana. Si falla, pierde.</item>
         <item>Le conviene arriesgarse antes de que le descubran: solo hay una votación. Si señaláis al espía, gana el grupo. Si señaláis a otra persona, gana el espía.</item>
         <item>Cuando se acaba el tiempo hay que votar. Si no os ponéis de acuerdo, gana el espía.</item>
+        <item># Con un móvil</item>
+        <item>Os lo pasáis para que cada persona mire su carta y la oculte. En El espía, dejadlo después en el centro para que todos vean la lista de lugares.</item>
+        <item># Con un móvil por persona</item>
+        <item>Cada uno recibe su carta en su pantalla y puede volver a mirarla cuando quiera.</item>
+        <item>Se habla y se vota en persona, igual que con uno. El anfitrión marca a quien haya señalado la mayoría.</item>
+        <item>El espía dice el lugar desde su móvil: abre su carta y toca «Decir el lugar».</item>
     </string-array>
     <string name="rondas_name">Tres rondas</string>
     <string name="rondas_tagline">Las mismas palabras, cada vez más difícil.</string>
@@ -113,11 +118,15 @@
     <string name="artista_name">El falso artista</string>
     <string name="artista_tagline">Un trazo cada uno. Uno va a ciegas.</string>
     <string-array name="artista_steps">
-        <item>Pasaos el móvil. Cada persona mira a solas lo que hay que dibujar. Todas ven lo mismo menos el falso artista, que solo ve el tema.</item>
-        <item>El dibujo se hace entre todos. En tu turno añades un solo trazo, sin levantar el dedo, y pasas el móvil.</item>
+        <item>Cada persona mira a solas lo que hay que dibujar. Todas ven lo mismo menos el falso artista, que solo ve el tema.</item>
+        <item>El dibujo se hace entre todos. En tu turno añades un solo trazo, sin levantar el dedo.</item>
         <item>Dibuja algo que demuestre que sabes qué es, pero sin ponérselo fácil al falso artista. Él tiene que disimular.</item>
         <item>Cuando todos han hecho sus trazos, señalad a la vez a quien creáis que fingía.</item>
         <item>Si os equivocáis, gana el falso artista. Si le pilláis, aún puede ganar si adivina qué era el dibujo.</item>
+        <item># Con un móvil</item>
+        <item>Os lo pasáis para mirar el secreto y, después, para dibujar.</item>
+        <item># Con un móvil por persona</item>
+        <item>Cada uno dibuja en el suyo y los demás ven crecer el dibujo en directo. Votáis en persona y el anfitrión marca a quien haya señalado la mayoría.</item>
     </string-array>
     <string name="pista_name">Pista única</string>
     <string name="pista_tagline">Si coincidís, la pista desaparece.</string>
@@ -182,6 +191,9 @@
         <item>La guía mira la clave en este móvil, la oculta y se lo pasa a su equipo.</item>
         <item># Con la clave en otro móvil</item>
         <item>Las guías abren este juego en el suyo, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</item>
+        <item># Con un móvil por persona</item>
+        <item>Elegís equipo y guía en la sala. El tablero está en todas las pantallas y solo las guías ven la clave en la suya.</item>
+        <item>La guía da la pista en voz alta y marca el número. Cualquiera de su equipo puede tocar las palabras.</item>
     </string-array>
     <string name="categorias_name">Categorías</string>
     <string name="categorias_tagline">Una letra y muchas casillas vacías.</string>

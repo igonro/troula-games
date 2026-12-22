@@ -3,18 +3,27 @@ package io.github.igonro.troulagames
 import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeRight
 import java.io.DataOutputStream
 import java.net.ServerSocket
 import java.net.Socket
 import java.time.Duration
 import kotlin.concurrent.thread
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,7 +53,7 @@ class NavigationTest {
     @Test
     fun filtersGamesByDevices() {
         tap("Varios")
-        rule.onNodeWithText("El impostor").assertDoesNotExist()
+        rule.onNodeWithText("Palabras prohibidas").assertDoesNotExist()
         shows("Teléfono escacharrado")
     }
 
@@ -85,6 +94,93 @@ class NavigationTest {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
             rule.mainClock.advanceTimeBy(50)
         }
+    }
+
+    /** Crea una sala desde la ficha de [game] y mete en ella a otras personas. */
+    private fun host(game: String, vararg names: String, play: (List<GuestRoom>) -> Unit) {
+        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(game))
+        tap(game)
+        tap("Conectar móviles")
+        rule.onNodeWithText("Tu nombre").performTextInput("Ana")
+        tap("Crear sala")
+        until { rule.onAllNodesWithText("En la sala").fetchSemanticsNodes().isNotEmpty() }
+        val guests = mutableListOf<GuestRoom>()
+        try {
+            // De uno en uno, para que el orden sea siempre el mismo.
+            names.forEach {
+                guests += GuestRoom("127.0.0.1", it, it)
+                until { guests.last().state != null }
+            }
+            // El juego ya está elegido.
+            rule.onNodeWithText("Jugar").performScrollTo().performClick()
+            until { guests.all { it.state?.view != null } }
+            play(guests)
+        } finally {
+            guests.forEach(GuestRoom::close)
+        }
+    }
+
+    private fun GuestRoom.send(key: String, value: Any = true) = act(JSONObject().put(key, value))
+    private fun GuestRoom.phase() = state?.view?.getString("phase")
+
+    /** Pulsa cuando lo que han hecho los demás ya ha llegado. */
+    private fun tapWhenShown(text: String) {
+        until { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(text).performScrollTo().performClick()
+    }
+
+    private fun tapButton(text: String) {
+        until { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        tap(text)
+    }
+
+    @Test
+    fun playsImpostorWithOnePhoneEach() = host("El impostor", "Leo", "Uxía") { guests ->
+        guests.forEach { it.send("done") }
+        tapButton("Listo")
+        tapButton("Ver mi carta")
+        tapButton("Ocultar")
+        tapButton("Votar")
+        tapWhenShown("Leo")
+        until { guests[0].phase() == "OUT" }
+        assertEquals("Leo", guests[1].state?.view?.getString("name"))
+        tapButton("Continuar")
+        until { guests[0].phase() != "OUT" }
+        // Si era el impostor, los demás dicen si ha adivinado la palabra.
+        if (guests[0].phase() == "GUESS") tapButton("Ha fallado")
+        tapButton("Otra partida")
+        until { guests[0].phase() == "DEAL" }
+    }
+
+    @Test
+    fun drawsWithOnePhoneEach() = host("El falso artista", "Leo", "Sol", "Uxía") { guests ->
+        guests.forEach { it.send("done") }
+        tapButton("Listo")
+        until { rule.onAllNodesWithContentDescription("Dibujo").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithContentDescription("Dibujo").performTouchInput { swipeRight() }
+        until { guests[0].state?.view?.getJSONArray("draft")?.length() == 1 }
+        tapButton("Listo")
+        tapButton("Saltar el turno de Leo")
+        until { guests[1].state?.view?.getBoolean("draws") == true }
+        assertEquals(1, guests[1].state?.view?.getJSONArray("strokes")?.length())
+    }
+
+    @Test
+    fun playsCodigoWithOnePhoneEach() = host("Código secreto", "Leo", "Sol", "Uxía") { guests ->
+        tapWhenShown("Ir al equipo rojo")
+        until { guests[1].state?.view?.getBoolean("isGuide") == true }
+        tapWhenShown("Ir al equipo azul")
+        tapWhenShown("Quiero ser la guía")
+        tapButton("Jugar")
+        until { guests[0].phase() == "PASS" }
+        // Si empieza el otro equipo, el anfitrión puede pasar su turno.
+        if (guests[0].state?.view?.getString("team") == "RED") tapButton("Pasar el turno del equipo rojo")
+        tapButton("Ya he dado la pista")
+        until { guests[1].phase() == "GUESS" }
+        guests[1].send("select", 0)
+        until { guests[1].state?.view?.getInt("selected") == 0 }
+        guests[1].send("reveal", 0)
+        until { guests[0].state?.view?.getJSONArray("open")?.length() == 1 }
     }
 
     @Test

@@ -23,7 +23,7 @@ class RulesTest {
 
     @Test
     fun modesHaveTheirOwnSection() {
-        assertEquals(listOf("", "Clásico", "Encubierto", "El espía"), rules(Game.IMPOSTOR).map { it.title })
+        assertEquals(listOf("", "Clásico", "Encubierto", "El espía", "Con un móvil", "Con un móvil por persona"), rules(Game.IMPOSTOR).map { it.title })
         assertEquals(listOf("", "Clásico", "Difícil"), rules(Game.PALABRAS).map { it.title })
     }
 }

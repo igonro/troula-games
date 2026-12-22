@@ -11,7 +11,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -27,6 +26,11 @@ private val ArtistaPlayers = Game.ARTISTA.minPlayers..Game.ARTISTA.maxPlayers
 /** Temas que se pueden dibujar entre varios. */
 val DrawableThemes = setOf("Animales", "Comida", "Objetos", "Lugares", "Transporte")
 
+data class ArtistaOptions(val fakes: Int = 1, val laps: Int = 2) : Serializable
+
+/** Con más de un tercio de falsos sería imposible saber qué se está dibujando. */
+private fun maxFakes(players: Int) = (players / 3).coerceAtLeast(1)
+
 data class Artista(
     val names: List<String>,
     val fakes: Set<Int>,
@@ -36,6 +40,8 @@ data class Artista(
     val laps: Int,
     val phase: Phase = Phase.DEAL,
     val player: Int = 0,
+    /** Turnos de dibujo que ya han pasado. */
+    val turn: Int = 0,
     val revealed: Boolean = false,
     val strokes: List<PenStroke> = emptyList(),
     /** Trazo del turno actual, que todavía se puede repetir. */
@@ -45,17 +51,25 @@ data class Artista(
 ) : Serializable {
     enum class Phase { DEAL, DRAW, VOTE, GUESS, END }
 
+    val fakeNames get() = fakes.sorted().map(names::get)
+
+    /** Lo que hay que dibujar, o nada para los falsos artistas. */
+    fun secretOf(player: Int) = if (player in fakes) "" else word
+
     fun hideAndPass() = if (player == names.lastIndex) {
         copy(revealed = false, player = 0, phase = Phase.DRAW)
     } else {
         copy(revealed = false, player = player + 1)
     }
 
-    fun confirmStroke(): Artista {
-        val drawn = strokes + listOfNotNull(draft)
-        val done = drawn.size == names.size * laps
-        return copy(strokes = drawn, draft = null, player = (player + 1) % names.size, phase = if (done) Phase.VOTE else Phase.DRAW)
-    }
+    /** Pasa a la siguiente persona con el trazo del turno, si lo hay. */
+    fun confirmStroke() = copy(
+        strokes = strokes + listOfNotNull(draft),
+        draft = null,
+        player = (player + 1) % names.size,
+        turn = turn + 1,
+        phase = if (turn + 1 == names.size * laps) Phase.VOTE else Phase.DRAW,
+    )
 
     /** Si se acusa a un inocente ganan los falsos. Si no, aún pueden salvarse adivinando el dibujo. */
     fun accuse(player: Int) =
@@ -64,21 +78,27 @@ data class Artista(
     fun guess(right: Boolean) = copy(phase = Phase.END, fakesWin = right)
 }
 
+fun dealArtista(names: List<String>, options: ArtistaOptions, decks: Decks): Artista {
+    val word = decks.draw("temas", decks.themed(DrawableThemes))
+    val theme = decks.sections(R.raw.temas).entries.first { word in it.value }.key
+    val fakes = names.indices.shuffled().take(options.fakes.coerceAtMost(maxFakes(names.size)))
+    return Artista(names, fakes.toSet(), theme, cardTitle(word), options.laps)
+}
+
+@Composable
+fun ArtistaSetup(options: ArtistaOptions, players: Int, onChange: (ArtistaOptions) -> Unit) = Panel {
+    val range = 1..maxFakes(players)
+    if (range.last > 1) {
+        Stepper(stringResource(R.string.artista_fakes), options.fakes.coerceIn(range), range) { onChange(options.copy(fakes = it)) }
+    }
+    Stepper(stringResource(R.string.artista_laps), options.laps, 1..4) { onChange(options.copy(laps = it)) }
+}
+
 @Composable
 fun ArtistaGame(party: Party, onExit: () -> Unit) {
     var state by rememberSaveable { mutableStateOf<Artista?>(null) }
-    var laps by rememberSaveable { mutableIntStateOf(2) }
-    var chosenFakes by rememberSaveable { mutableIntStateOf(1) }
+    var options by rememberSaveable { mutableStateOf(ArtistaOptions()) }
     val names = playerNames(party.settings, ArtistaPlayers)
-    // Con más de un tercio de falsos sería imposible saber qué se está dibujando.
-    val fakesRange = 1..(names.size / 3)
-    val fakes = chosenFakes.coerceIn(fakesRange)
-
-    fun deal(): Artista {
-        val word = party.decks.draw("temas", party.decks.themed(DrawableThemes))
-        val theme = party.decks.sections(R.raw.temas).entries.first { word in it.value }.key
-        return Artista(names, names.indices.shuffled().take(fakes).toSet(), theme, cardTitle(word), laps)
-    }
 
     val current = state
     PlayScreen(
@@ -88,7 +108,7 @@ fun ArtistaGame(party: Party, onExit: () -> Unit) {
         step = current?.phase,
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.play), { state = deal() })
+                null -> BigButton(stringResource(R.string.play), { state = dealArtista(names, options, party.decks) })
                 Artista.Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {
@@ -120,29 +140,15 @@ fun ArtistaGame(party: Party, onExit: () -> Unit) {
         when (current?.phase) {
             null -> {
                 PlayersPanel(party.settings, ArtistaPlayers)
-                Panel {
-                    if (fakesRange.last > 1) Stepper(stringResource(R.string.artista_fakes), fakes, fakesRange) { chosenFakes = it }
-                    Stepper(stringResource(R.string.artista_laps), laps, 1..4) { laps = it }
-                }
+                ArtistaSetup(options, names.size) { options = it }
             }
-            Artista.Phase.DEAL -> when {
-                !current.revealed -> PassPhone(current.names[current.player])
-                current.player in current.fakes -> {
-                    WordCard(stringResource(R.string.artista_you), Game.ARTISTA.color) {
-                        Text(stringResource(R.string.impostor_hint, current.theme))
-                    }
-                    Hint(stringResource(R.string.artista_secret_fake))
-                }
-                else -> {
-                    WordCard(current.word, Game.ARTISTA.color) { Text(stringResource(R.string.impostor_hint, current.theme)) }
-                    Hint(stringResource(R.string.artista_secret))
-                }
+            Artista.Phase.DEAL -> if (current.revealed) {
+                ArtistaSecret(current.secretOf(current.player), current.theme)
+            } else {
+                PassPhone(current.names[current.player])
             }
             Artista.Phase.DRAW -> {
-                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-                    Box(Modifier.size(24.dp).background(PenColors[current.player], CircleShape))
-                    Text(current.names[current.player], style = MaterialTheme.typography.headlineMedium)
-                }
+                ArtistaTurn(current.player, current.names[current.player])
                 DrawingPad(
                     current.strokes + listOfNotNull(current.draft),
                     pen = current.player,
@@ -164,18 +170,36 @@ fun ArtistaGame(party: Party, onExit: () -> Unit) {
                 DrawingPad(current.strokes)
             }
             Artista.Phase.END -> {
-                val fakeNames = current.fakes.sorted().map { current.names[it] }
-                Headline(
-                    if (current.fakesWin) {
-                        pluralStringResource(R.plurals.artista_fakes_win, fakeNames.size)
-                    } else {
-                        stringResource(R.string.impostor_group_wins)
-                    },
-                )
-                WordCard(current.word, Game.ARTISTA.color)
-                Hint(pluralStringResource(R.plurals.artista_were, fakeNames.size, fakeNames.joinToString(", ")))
+                ArtistaResult(current.fakesWin, current.word, current.fakeNames)
                 DrawingPad(current.strokes)
             }
         }
     }
+}
+
+/** Lo que ve una persona al empezar. Sin [word], es quien finge. */
+@Composable
+fun ArtistaSecret(word: String, theme: String) {
+    WordCard(word.ifEmpty { stringResource(R.string.artista_you) }, Game.ARTISTA.color) {
+        Text(stringResource(R.string.impostor_hint, theme))
+    }
+    Hint(stringResource(if (word.isEmpty()) R.string.artista_secret_fake else R.string.artista_secret))
+}
+
+/** A quién le toca, con el color de sus trazos. */
+@Composable
+fun ArtistaTurn(player: Int, name: String) {
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+        Box(Modifier.size(24.dp).background(PenColors[player], CircleShape))
+        Text(name, style = MaterialTheme.typography.headlineMedium)
+    }
+}
+
+@Composable
+fun ArtistaResult(fakesWin: Boolean, word: String, fakes: List<String>) {
+    Headline(
+        if (fakesWin) pluralStringResource(R.plurals.artista_fakes_win, fakes.size) else stringResource(R.string.impostor_group_wins),
+    )
+    WordCard(word, Game.ARTISTA.color)
+    Hint(pluralStringResource(R.plurals.artista_were, fakes.size, fakes.joinToString(", ")))
 }

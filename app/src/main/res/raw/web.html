@@ -40,6 +40,10 @@ p { margin: 0; overflow-wrap: anywhere; }
 .soft { color: var(--soft); }
 .error { color: var(--error); }
 .accent { color: var(--primary); }
+.center { text-align: center; }
+.pair { display: flex; gap: 8px; }
+.turn { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); }
 .panel { background: var(--panel); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--game); color: var(--ink); border-radius: 20px; padding: 24px 16px; }
 .card.quiet { background: var(--strong-panel); color: var(--text); }
@@ -75,6 +79,11 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .bar div { height: 100%; background: var(--primary); }
 .bar .fuse { background: var(--error); animation: burn linear forwards; }
 @keyframes burn { from { width: 100%; } to { width: 0; } }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.board button { min-height: 52px; padding: 2px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); white-space: nowrap; overflow: hidden; }
+.board button:disabled { opacity: 1; }
+.board button.chosen { outline: 3px solid var(--primary); }
+.team { border-radius: 20px; padding: 12px 16px; }
 .levels { display: flex; gap: 6px; }
 .levels button { min-height: 48px; padding: 0; }
 .time { font: 44px Lilita, sans-serif; text-align: center; min-width: 88px; }
@@ -89,7 +98,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 <script>
 'use strict'
 // Textos y juegos de la aplicación, que rellena el móvil anfitrión.
-const { t, games, pens, ideas, limits, version } = /*DATA*/null
+const { t, games, codes, pens, ideas, limits, version } = /*DATA*/null
 
 // ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
 
@@ -136,6 +145,7 @@ const place = (parent, el, old) => old ? parent.replaceChild(el, old) : parent.a
 /** Rellena los huecos de los textos de Android, como %1$s. */
 const f = (text, ...args) => text.replace(/%(\d)\$[sd]/g, (_, n) => args[n - 1])
 const plural = (forms, n) => f(forms[n === 1 ? 0 : 1], n)
+const list = (forms, names) => f(forms[names.length === 1 ? 0 : 1], names.join(', '))
 
 const hint = text => h('p', { class: 'hint' }, text)
 const big = text => h('h2', { class: 'big' }, text)
@@ -361,6 +371,31 @@ function result(view) {
   return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view)]
 }
 
+/** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
+const peek = (key, secret) => [button(read(key) ? t.hide : t.room_peek, () => write(key, !read(key)), { class: 'text' }), read(key) && secret]
+const judge = view => !view.caught && [
+  button(t.impostor_guess_wrong, () => send({ hit: false })), mainButton(t.impostor_guess_right, () => send({ hit: true })),
+]
+const clock = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`)
+const secretCard = (text, theme) => h('div', { class: 'card' }, big(text), theme && h('p', { class: 'center' }, f(t.impostor_hint, theme)))
+
+function board(view, faded, onSelect) {
+  return h('div', { class: 'board' }, view.words.map((word, i) => {
+    const code = codes[view.colors[i]]
+    // Las que ya se han descubierto se atenúan cuando se ve la clave completa.
+    const paint = code && (faded && view.open.includes(i) ? `;background:${code.color}59` : `;background:${code.color};color:${code.text}`)
+    return h('button', {
+      class: view.selected === i ? 'chosen' : '', disabled: !onSelect || !!code,
+      // La letra se ajusta para que quepan las palabras largas.
+      style: `font-size:min(16px,${(32 / word.length).toFixed(1)}vw)` + (paint || ''),
+      'aria-label': code ? `${word}, ${code.label}` : word, onclick: onSelect && (() => onSelect(i)),
+    }, word)
+  }))
+}
+const legend = () => h('div', { class: 'board' }, Object.values(codes).map(it =>
+  h('button', { disabled: true, style: `font-size:13px;background:${it.color};color:${it.text}` }, it.label)))
+const team = (code, ...children) => h('div', { class: 'team', style: `background:${code.color};color:${code.text}` }, children)
+
 /** Cada juego recibe lo que ve este jugador y devuelve el contenido y los botones de abajo. */
 const screens = {
   TELEFONO(view) {
@@ -488,9 +523,7 @@ const screens = {
         top, !guesses && card(word), hint(view.clues.length ? t.pista_guess : t.pista_none),
         view.clues.map(it => h('div', { class: 'card quiet' }, big(it.text))),
       ],
-      actions: !guesses && [
-        button(t.impostor_guess_wrong, () => send({ hit: false })), mainButton(t.impostor_guess_right, () => send({ hit: true })),
-      ],
+      actions: judge({ caught: guesses }),
     }
   },
 
@@ -594,6 +627,133 @@ const screens = {
     }
   },
 
+  IMPOSTOR(view) {
+    const { phase, word } = view
+    const spy = view.mode === 'SPY'
+    const secret = () => [
+      secretCard(word || (spy ? t.impostor_you_spy : t.impostor_you), view.theme),
+      hint(view.mode === 'UNDERCOVER' ? t.impostor_secret_undercover
+        : spy ? (word ? t.impostor_secret_place : t.impostor_secret_spy) : word ? t.impostor_secret_innocent : t.impostor_secret_blank),
+    ]
+    if (phase === 'DEAL') {
+      if (view.done) return { content: waiting(view.waiting) }
+      return { content: [hint(t.room_secret), secret()], actions: mainButton(t.done, () => send({ done: true })) }
+    }
+    if (phase === 'TALK') {
+      if (read('guessing')) {
+        const place = read('place', -1)
+        return {
+          step: 'guessing',
+          content: [clock(view.left), big(t.impostor_spy_guess_title), hint(t.impostor_spy_choose),
+            view.places.map((it, i) => choice(it, () => write('place', i), i === place))],
+          actions: [button(t.keep_talking, () => write('guessing', false), { class: 'text' }),
+            mainButton(t.impostor_spy_say, () => send({ place }), place < 0)],
+        }
+      }
+      return {
+        content: [
+          spy && clock(view.left), big(f(t.starts, view.starts)), hint(spy ? t.impostor_spy_talk : t.impostor_talk),
+          view.alive ? peek('peek', [secret(), spy && !word && button(t.impostor_spy_say, () => write('guessing', true))]) : hint(t.aldea_you_are_out),
+          spy && panel(title(t.impostor_places), h('p', null, view.places.join(' · '))),
+        ],
+        actions: hint(f(t.room_host_starts_vote, hostName())),
+      }
+    }
+    if (phase === 'VOTE') {
+      return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), spy && hint(t.impostor_spy_one_vote)] }
+    }
+    if (phase === 'OUT') {
+      const roles = { INNOCENT: t.impostor_was_innocent, UNDERCOVER: t.impostor_was_undercover, BLANK: t.impostor_was_blank }
+      return { content: [big(view.name), hint(roles[view.role])], actions: hostContinues() }
+    }
+    if (phase === 'GUESS') return { content: [big(t.impostor_guess_title), big(view.name), hint(t.impostor_guess_hint)], actions: judge(view) }
+    const { impostors } = view
+    return {
+      content: [
+        big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)),
+        card(view.answer),
+        panel(view.decoy && h('p', null, f(t.impostor_decoy, view.decoy)),
+          h('p', null, spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors))),
+        view.said && hint(f(t.impostor_spy_said, view.said)),
+      ],
+      actions: hostContinues(),
+    }
+  },
+
+  ARTISTA(view) {
+    const { phase, word, strokes } = view
+    const secret = () => [secretCard(word || t.artista_you, view.theme), hint(word ? t.artista_secret : t.artista_secret_fake)]
+    if (phase === 'DEAL') {
+      if (view.done) return { content: waiting(view.waiting) }
+      return { content: [hint(t.room_secret), secret()], actions: mainButton(t.done, () => send({ done: true })) }
+    }
+    if (phase === 'DRAW') {
+      const key = 'draft' + view.turn
+      const draft = view.draws ? read(key, NO_STROKES) : view.draft
+      const change = it => { send({ draft: it }); write(key, it) }
+      return {
+        content: [
+          h('div', { class: 'turn' }, h('span', { class: 'dot', style: `background:${pens[view.player].color}` }), big(view.name)),
+          pad([...strokes, ...draft], view.player, view.draws && !draft.length ? it => change([it]) : null),
+          view.draws && hint(t.artista_room_draw), peek('peek', secret()),
+        ],
+        actions: view.draws && h('div', { class: 'pair' },
+          button(t.undo, () => change(NO_STROKES), { disabled: !draft.length }), mainButton(t.done, () => send({ done: draft }), !draft.length)),
+      }
+    }
+    if (phase === 'VOTE') return { content: [big(t.vote_title), pad(strokes), hint(f(t.room_vote_hint, hostName()))] }
+    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes)], actions: judge(view) }
+    return {
+      content: [
+        big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins), card(view.answer),
+        hint(list(t.artista_were, view.fakes)), pad(strokes),
+      ],
+      actions: hostContinues(),
+    }
+  },
+
+  CODIGO(view) {
+    const { phase, isGuide } = view
+    const inText = it => codes[it].label.toLowerCase()
+    if (phase === 'TEAMS') {
+      const rival = view.yourTeam === 'RED' ? 'BLUE' : 'RED'
+      return {
+        content: [
+          big(t.codigo_teams), hint(t.codigo_teams_help),
+          view.teams.map(it => team(codes[it.team], title(codes[it.team].label),
+            it.guide && h('p', null, h('strong', null, f(t.codigo_is_guide, it.guide))), it.names.map(name => h('p', null, name)))),
+          button(f(t.codigo_switch, inText(rival)), () => send({ team: rival })),
+          button(t.codigo_be_guide, () => send({ guide: true }), { disabled: isGuide }),
+        ],
+        actions: hostContinues(),
+      }
+    }
+    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), board(view, true), legend()], actions: hostContinues() }
+    const plays = view.team === view.yourTeam
+    const clues = phase === 'PASS' && plays && isGuide
+    const guesses = phase === 'GUESS' && plays && !isGuide
+    const key = 'number' + view.team + view.left
+    const number = read(key, 1)
+    return {
+      step: view.team,
+      content: [
+        team(codes[view.team], h('div', { class: 'row' }, title(codes[view.team].label), h('span', null, f(t.codigo_left, view.left)))),
+        hint(clues ? t.codigo_clue : guesses ? plural(t.codigo_guesses, view.guessesLeft)
+          : phase === 'GUESS' ? f(t.codigo_guessing, inText(view.team)) : f(t.codigo_thinking, view.guide)),
+        board(view, isGuide, guesses && (i => send({ select: i }))),
+        isGuide && legend(),
+        hint(f(isGuide ? t.codigo_you_guide : t.codigo_you, inText(view.yourTeam))),
+      ],
+      // El número va abajo para que la guía vea a la vez el tablero entero.
+      actions: clues ? [
+        hint(t.codigo_number),
+        h('div', { class: 'levels' }, Array.from({ length: limits.clueNumbers }, (_, i) => choice(i + 1, () => write(key, i + 1), number === i + 1))),
+        mainButton(t.codigo_give_clue, () => send({ clue: number })),
+      ] : guesses && h('div', { class: 'pair' },
+        button(t.codigo_end_turn, () => send({ stop: true })), mainButton(t.codigo_reveal, () => send({ reveal: view.selected }), view.selected < 0)),
+    }
+  },
+
   ALDEA(view) {
     const { phase, alive } = view
     const role = it => t.aldea_roles[it]
@@ -604,7 +764,7 @@ const screens = {
     if (phase === 'DEAL') {
       if (view.done) return { content: waiting(view.waiting) }
       return {
-        content: [hint(t.aldea_room_secret), card(role(view.role)), hint(t.aldea_role_help[view.role]), mates()],
+        content: [hint(t.room_secret), card(role(view.role)), hint(t.aldea_role_help[view.role]), mates()],
         actions: mainButton(t.done, () => send({ done: true })),
       }
     }

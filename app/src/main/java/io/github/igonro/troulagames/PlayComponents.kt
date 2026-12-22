@@ -211,6 +211,12 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true
         if (endSound) effects.timeUp()
         onEnd()
     }
+    Clock(left, effects, inMinutes)
+}
+
+/** Segundos que quedan, con avisos en los últimos. */
+@Composable
+fun Clock(left: Int, effects: Effects, inMinutes: Boolean = false) {
     LaunchedEffect(left) { if (left in 1..5) effects.tick() }
     val description = pluralStringResource(R.plurals.seconds_left, left, left)
     Text(

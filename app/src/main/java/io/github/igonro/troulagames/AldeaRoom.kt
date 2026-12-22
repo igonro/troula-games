@@ -209,7 +209,7 @@ fun AldeaScreen(play: RoomPlay) {
             Phase.DEAL -> if (done) {
                 Waiting(view.getJSONArray("waiting").strings())
             } else {
-                Hint(stringResource(R.string.aldea_room_secret))
+                Hint(stringResource(R.string.room_secret))
                 WordCard(roleName(role), Game.ALDEA.color)
                 Hint(stringArrayResource(R.array.aldea_role_help)[role.ordinal])
                 Mates(view)
@@ -309,7 +309,7 @@ private fun Targets(view: JSONObject, onChoose: (Int) -> Unit) = view.getJSONArr
 }
 
 @Composable
-private fun VoteButton(text: String, chosen: Boolean, onClick: () -> Unit) =
+fun VoteButton(text: String, chosen: Boolean, onClick: () -> Unit) =
     if (chosen) BigButton(text, onClick) else SecondaryButton(text, onClick)
 
 /** Recuerda el papel propio solo cuando se pide, porque de día las pantallas están a la vista. */

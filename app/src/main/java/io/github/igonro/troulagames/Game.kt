@@ -33,13 +33,13 @@ enum class Game(
     val maxPlayers: Int = Int.MAX_VALUE,
 ) {
     PALABRAS(R.string.palabras_name, R.string.palabras_tagline, R.array.palabras_steps, R.drawable.game_palabras, YELLOW, ONE, 4),
-    IMPOSTOR(R.string.impostor_name, R.string.impostor_tagline, R.array.impostor_steps, R.drawable.game_impostor, CORAL, ONE, 3, 20),
+    IMPOSTOR(R.string.impostor_name, R.string.impostor_tagline, R.array.impostor_steps, R.drawable.game_impostor, CORAL, ONE_OR_MORE, 3, 20),
     RONDAS(R.string.rondas_name, R.string.rondas_tagline, R.array.rondas_steps, R.drawable.game_rondas, MINT, ONE, 4),
     FRENTE(R.string.frente_name, R.string.frente_tagline, R.array.frente_steps, R.drawable.game_frente, SKY, ONE, 2),
     TELEFONO(R.string.telefono_name, R.string.telefono_tagline, R.array.telefono_steps, R.drawable.game_telefono, VIOLET, SEVERAL, 4, 16),
     SINTONIA(R.string.sintonia_name, R.string.sintonia_tagline, R.array.sintonia_steps, R.drawable.game_sintonia, PINK, ONE, 2),
     BOMBA(R.string.bomba_name, R.string.bomba_tagline, R.array.bomba_steps, R.drawable.game_bomba, CORAL, ONE, 2),
-    ARTISTA(R.string.artista_name, R.string.artista_tagline, R.array.artista_steps, R.drawable.game_artista, MINT, ONE, 4, 12),
+    ARTISTA(R.string.artista_name, R.string.artista_tagline, R.array.artista_steps, R.drawable.game_artista, MINT, ONE_OR_MORE, 4, 12),
     PISTA(R.string.pista_name, R.string.pista_tagline, R.array.pista_steps, R.drawable.game_pista, YELLOW, ONE_OR_MORE, 3, 10),
     RESPUESTAS(R.string.respuestas_name, R.string.respuestas_tagline, R.array.respuestas_steps, R.drawable.game_respuestas, SKY, SEVERAL, 3, 16),
     REBANO(R.string.rebano_name, R.string.rebano_tagline, R.array.rebano_steps, R.drawable.game_rebano, PINK, SEVERAL, 4, 20),
@@ -54,6 +54,6 @@ enum class Game(
     /** Se puede jugar pasando un solo móvil. */
     val playsOnOnePhone get() = devices != SEVERAL
 
-    /** Se puede jugar en una sala, con un móvil por persona. Las pantallas extra de Código secreto no se conectan. */
-    val playsInRoom get() = devices == SEVERAL || this in setOf(PISTA, ALDEA, DIBUJA)
+    /** Se puede jugar en una sala, con un móvil por persona. */
+    val playsInRoom get() = devices != ONE
 }

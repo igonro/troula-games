@@ -18,6 +18,7 @@ class Party(private val application: Application) : ViewModel() {
     /** Sala de varios móviles en la que está este. */
     var room by mutableStateOf<Room?>(null)
         private set
+    var roomOptions by mutableStateOf(RoomOptions())
     private var announcement: RoomAnnouncement? = null
 
     fun createRoom() {
