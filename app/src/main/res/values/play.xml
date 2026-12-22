@@ -405,6 +405,17 @@
     <string name="rebano_count">Contar puntos</string>
     <string name="rebano_black_sheep">🐑 %1$s es la oveja negra. No puede ganar hasta que otra persona se quede sola con su respuesta.</string>
 
+    <!-- Categorías -->
+    <string name="categorias_stop">¡Basta!</string>
+    <string name="categorias_stopped">%1$s ha dicho «¡Basta!» · Letra %2$s</string>
+    <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
+    <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría.</string>
+    <plurals name="categorias_objections">
+        <item quantity="one">%1$d protesta</item>
+        <item quantity="many">%1$d protestas</item>
+        <item quantity="other">%1$d protestas</item>
+    </plurals>
+
     <!-- Dibuja y adivina -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>

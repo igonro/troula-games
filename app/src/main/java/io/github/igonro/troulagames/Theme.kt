@@ -48,6 +48,7 @@ private val Lilita = FontFamily(Font(R.font.lilita_one))
 
 private val TroulaTypography = Typography().run {
     copy(
+        displayLarge = displayLarge.copy(fontFamily = Lilita),
         displaySmall = displaySmall.copy(fontFamily = Lilita),
         headlineMedium = headlineMedium.copy(fontFamily = Lilita),
         titleLarge = titleLarge.copy(fontFamily = Lilita),

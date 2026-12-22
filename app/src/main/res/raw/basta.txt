@@ -1,0 +1,30 @@
+Nombre de persona
+Animal
+Comida o bebida
+Ciudad o pueblo
+País
+Profesión
+Objeto de casa
+Prenda de ropa
+Parte del cuerpo
+Color
+Deporte o juego
+Película o serie
+Personaje de ficción
+Famoso o famosa
+Cantante o grupo
+Marca
+Fruta o verdura
+Algo que hay en el colegio
+Algo que se lleva de viaje
+Algo que da miedo
+Algo que hay en la calle
+Algo que se regala
+Medio de transporte
+Instrumento musical
+Planta o flor
+Algo que huele mal
+Verbo
+Adjetivo
+Juguete
+Algo que hay en una nevera

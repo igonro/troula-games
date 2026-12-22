@@ -97,6 +97,8 @@
     <string-array name="categorias_steps">
         <item>Se sortea una letra.</item>
         <item>Completa varias categorías a la vez con palabras que empiecen por ella.</item>
+        <item>Quien termine primero grita «¡Basta!» y se revisan las respuestas entre todos.</item>
+        <item>Una respuesta única vale 10 puntos y una repetida, 5.</item>
     </string-array>
     <string name="caos_name">Caos cooperativo</string>
     <string name="caos_tagline">Todos gritan órdenes a la vez.</string>
