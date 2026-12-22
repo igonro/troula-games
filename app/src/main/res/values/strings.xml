@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Troula Games</string>
+    <string name="back">Volver</string>
+
+    <string name="home_title">¿A qué jugamos?</string>
+    <string name="filter_devices">Filtrar por móviles</string>
+    <string name="filter_players">Filtrar por número de jugadores</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_one">Uno</string>
+    <string name="filter_several">Varios</string>
+
+    <string name="players_range">%1$d–%2$d</string>
+    <string name="players_or_more">%1$d o más</string>
+    <string name="players_description">%1$s jugadores</string>
+    <string name="devices_one">1 móvil</string>
+    <string name="devices_one_or_more">1 o varios móviles</string>
+    <string name="devices_several">Varios móviles</string>
+    <!-- En las tarjetas, junto al icono de un móvil. -->
+    <string name="devices_one_short">1</string>
+    <string name="devices_one_or_more_short">1 o varios</string>
+    <string name="devices_several_short">Varios</string>
+
+    <string name="game_how_to_play">Cómo se juega</string>
+    <string name="game_coming_soon">Próximamente</string>
+
+    <string name="connect_title">Conectar móviles</string>
+    <string name="connect_subtitle">Para jugar cada uno con el suyo</string>
+    <string name="connect_preview">Vista previa. Los móviles todavía no se conectan entre sí.</string>
+    <string name="connect_name">Tu nombre</string>
+    <string name="connect_name_default">Yo</string>
+    <string name="connect_wifi">Conectaos todos al mismo wifi. Si no hay, uno puede compartir su zona wifi. No hace falta internet.</string>
+    <string name="connect_create">Crear sala</string>
+    <string name="connect_join">Unirse a una sala</string>
+    <string name="lobby_title">Tu sala</string>
+    <string name="lobby_players">En la sala</string>
+    <string name="lobby_host">Anfitrión</string>
+    <string name="lobby_waiting">Aquí aparecerán los demás móviles cuando se unan.</string>
+    <string name="lobby_choose_game">Elegir juego</string>
+    <string name="join_title">Salas cercanas</string>
+    <string name="join_empty">No hay salas</string>
+    <string name="join_empty_hint">Pide a alguien que cree una sala y comprueba que estáis en el mismo wifi.</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="settings_games">En las partidas</string>
+    <string name="settings_sound">Sonido</string>
+    <string name="settings_vibration">Vibración</string>
+    <string name="settings_version">Versión %1$s</string>
+</resources>

@@ -116,19 +116,19 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 ## B · Complementos
 
-| Juego | Cómo se juega | Principal dificultad |
-|---|---|---|
-| 16. Categorías | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
-| 17. Caos cooperativo | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
-| 18. Dibuja y adivina | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Ver y dibujar en pantallas pequeñas. |
-| 19. Mímica | Representar palabras sin hablar para que el equipo las adivine. | Se solapa con la última fase de Tres rondas. |
-| 20. ¿Quién es más probable que…? | Se plantea una situación y todos señalan a alguien a la vez o votan en secreto. | Funciona mejor si el grupo se conoce. |
+| Juego | Jugadores | Cómo se juega | Principal dificultad |
+|---|---|---|---|
+| 16. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
+| 17. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
+| 18. Dibuja y adivina | 4 o más | Dibujar un concepto para que el equipo lo adivine a contrarreloj. | Ver y dibujar en pantallas pequeñas. |
+| 19. Mímica | 4 o más | Representar palabras sin hablar para que el equipo las adivine. | Se solapa con la última fase de Tres rondas. |
+| 20. ¿Quién es más probable que…? | 3 o más | Se plantea una situación y todos señalan a alguien a la vez o votan en secreto. | Funciona mejor si el grupo se conoce. |
 
 ## C · Extras para romper el hielo
 
-- **21. ¿Qué prefieres?** Elegir entre dos alternativas incómodas o absurdas y defender la elección.
-- **22. Yo nunca.** Cada persona indica si ha vivido la experiencia que plantea la tarjeta.
-- **23. Dos verdades y una mentira.** Una persona cuenta tres cosas sobre sí misma y el resto intenta descubrir cuál se ha inventado.
+- **21. ¿Qué prefieres?** (2 o más) Elegir entre dos alternativas incómodas o absurdas y defender la elección.
+- **22. Yo nunca.** (3 o más) Cada persona indica si ha vivido la experiencia que plantea la tarjeta.
+- **23. Dos verdades y una mentira.** (3 o más) Una persona cuenta tres cosas sobre sí misma y el resto intenta descubrir cuál se ha inventado.
 
 ## Organización del catálogo
 
