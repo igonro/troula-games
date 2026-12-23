@@ -1,0 +1,255 @@
+# Novedades
+
+## [Sin publicar]
+
+### ✨ Nuevo
+
+- En Ajustes puedes abrir Novedades para ver qué ha cambiado en cada versión, incluso sin conexión.
+
+## [0.31.0] - 2026-12-23
+
+### ✨ Nuevo
+
+- Ya podéis jugar desde casas distintas. Comparte el enlace de la sala y los demás podrán entrar desde la aplicación o el navegador.
+- La sala sigue abierta si sales un momento a otra aplicación, por ejemplo para enviar la invitación.
+
+### 🐛 Correcciones
+
+- En el navegador, el teclado ya no tapa los botones al escribir.
+- En móviles antiguos, la aplicación ya recuerda tu nombre al entrar en una sala.
+
+## [0.30.1] - 2026-12-23
+
+### 🚀 Mejoras
+
+- En Arriba España, cuando completes todas las casillas, toca «¡Arriba España!» para cerrar la ronda para todos.
+
+## [0.30.0] - 2026-12-23
+
+### 🚀 Mejoras
+
+- El Modo Esmorga estrena un fondo de confeti y un dado más fácil de leer.
+- Si buscáis Palabras prohibidas, Tres rondas o El falso artista, ahora se llaman Censurados, De más a menos y Trazo sospechoso.
+- Respuestas falsas pasa a llamarse Menuda trola, Mentalidad de rebaño se convierte en Oveja negra y Código secreto en En clave.
+- También cambian de nombre Categorías (Arriba España), Dibuja y adivina (Garabato) y Preguntas (Sabelotodo).
+
+## [0.29.0] - 2026-12-23
+
+### ✨ Nuevo
+
+- Cuando haya una versión nueva, verás un aviso en el catálogo y podrás actualizar sin salir de Troula Games.
+- En Ajustes puedes buscar actualizaciones cuando quieras o desactivar la búsqueda automática.
+
+## [0.28.0] - 2026-12-22
+
+### 🚀 Mejoras
+
+- En el tablero, ayudar a otro jugador a acertar también puede darte monedas. Por equipos, solo adivina y puntúa el equipo que tiene el turno.
+- Si no os apetece el minijuego que os ha tocado, podéis cambiarlo una vez por otro al azar.
+- En las casillas de ¿Qué prefieres? toca adivinar qué ha elegido alguien en secreto. En las de La bomba, ¡cuidado con la segunda explosión!
+
+## [0.27.2] - 2026-12-22
+
+### 🐛 Correcciones
+
+- Corregimos respuestas equivocadas y datos que se habían quedado antiguos. También aclaramos preguntas que costaba entender sin leer las opciones.
+
+## [0.27.1] - 2026-12-22
+
+### 🚀 Mejoras
+
+- Si sois tres, ya podéis jugar a Dibuja y adivina con un móvil por persona. En Pista única podéis escribir vuestras dos pistas seguidas.
+- Si jugáis dos a Categorías, tenéis que estar de acuerdo para descartar una respuesta.
+
+### 🐛 Correcciones
+
+- En Respuestas falsas, dos mentiras iguales ya no delatan la respuesta correcta.
+
+## [0.27.0] - 2026-12-22
+
+### 🚀 Mejoras
+
+- Podéis volver al catálogo y elegir otro juego sin cerrar la sala. Veréis primero los juegos que encajan con el número de personas que hayáis entrado.
+- El Modo Esmorga adapta los minijuegos al grupo y equilibra las partidas entre equipos de distinto tamaño.
+- Ahora es más fácil distinguir los aciertos de los fallos gracias a las marcas de verificación y las cruces.
+
+## [0.26.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llegan 4000 preguntas de ocho categorías y dos formas de jugar. En Preguntas, cuanto antes aciertes, más puntos ganas. En Gatillo rápido solo puntúa el primero que acierte.
+- La esmorga pasa a llamarse Modo Esmorga. En las casillas de pregunta puedes ganar una estrella gratis si aciertas sin opciones de respuesta.
+
+## [0.25.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Ya podéis jugar a La esmorga con un móvil por persona, también desde el navegador.
+
+### 🐛 Correcciones
+
+- La partida ya no se cierra cuando una sorpresa te manda a otra casilla.
+
+## [0.24.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llega La esmorga, un tablero que reúne versiones cortas de diez juegos. Tirad el dado, ganad monedas y comprad estrellas.
+- Podéis elegir los juegos del tablero y competir por equipos o todos contra todos.
+
+## [0.23.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Ya podéis jugar a El impostor, Código secreto y El falso artista sin pasaros el móvil. Cada uno ve en su pantalla lo que le toca.
+
+### 🚀 Mejoras
+
+- Si creas una sala desde un juego, ya lo tendrás seleccionado. Al terminar podéis echar la revancha directamente.
+
+## [0.22.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- ¿Alguien tiene un iPhone o prefiere no instalar la aplicación? Conectad los móviles a la misma wifi y escanead el código QR de la sala para jugar desde el navegador.
+
+## [0.21.0] - 2026-12-22
+
+### 🚀 Mejoras
+
+- Palabras prohibidas crece hasta las 1050 palabras. Las pistas prohibidas cambian de una partida a otra.
+- Podéis consultar las reglas en plena partida, ajustar los turnos entre 5 segundos y 5 minutos y ver siempre a qué equipo le toca.
+- En el modo Espía de El impostor tenéis una lista más corta de lugares, tiempo limitado y una sola votación.
+
+## [0.20.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En La aldea, cada jugador puede consultar su papel y actuar de noche desde su propio móvil.
+
+### 🐛 Correcciones
+
+- Si se corta la conexión, al volver a la sala recuperas el dibujo o la respuesta que aún no habías enviado.
+
+## [0.19.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Pista única y Dibuja y adivina ya podéis usar un móvil por persona. Se acabó esperar a que os pasen el móvil para escribir.
+
+## [0.18.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Caos cooperativo pilotáis una nave entre todos. Cada móvil tiene mandos distintos. ¡Grita las órdenes que te salgan y escucha las de los demás para evitar el desastre!
+
+## [0.17.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llega Categorías. Os toca una letra y hay que encontrar una palabra que empiece por ella para cada categoría. ¿Quién completará la lista antes?
+
+## [0.16.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Mentalidad de rebaño gana quien piensa como los demás. Intenta adivinar qué responderá la mayoría del grupo.
+
+## [0.15.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Respuestas falsas, inventa una mentira que parezca cierta. Ganas puntos si los demás se la creen y si tú descubres la verdad.
+
+## [0.14.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Ya podéis crear una sala y jugar con un móvil por persona. Basta con estar en la misma red wifi, incluso sin internet.
+- Estrenamos las salas con Teléfono escacharrado. Escribe una frase, deja que otro la dibuje y que el siguiente describa el dibujo. Al final veréis en qué ha acabado la frase original.
+
+## [0.13.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Código secreto, da una pista de una sola palabra para que tu equipo encuentre varias cartas relacionadas. ¡Si toca la trampa, pierde!
+
+## [0.12.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llega La aldea. De noche atacan los lobos y de día votáis a quién expulsar. Una voz guía la partida para que todos podáis jugar.
+
+## [0.11.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Dibuja y adivina, usa el dedo para dibujar en la pantalla y consigue que tu equipo adivine la palabra antes de que se acabe el tiempo.
+
+## [0.10.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llega ¿Qué prefieres? Elegid entre dos opciones difíciles y descubrid en qué dilemas se divide el grupo.
+
+## [0.9.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Pista única, trabajáis juntos para que alguien adivine una palabra. Elegid bien las pistas, porque las repetidas desaparecen.
+
+## [0.8.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En El falso artista, cada persona añade un trazo al dibujo. Solo una desconoce qué estáis dibujando. ¿Podréis descubrirla?
+
+## [0.7.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En La bomba, responde en voz alta y pasa el móvil. Quien lo tenga cuando explote pierde una vida.
+
+## [0.6.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llega Sintonía. Si la pista es «sopa», ¿dónde pondrías la aguja entre frío y caliente? Intentad acertar el punto que solo ha visto vuestro guía.
+
+## [0.5.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En la frente se juega con el móvil mirando hacia los demás. Adivina la palabra con sus pistas e inclina el móvil para marcar un acierto o pasar.
+
+## [0.4.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- En Tres rondas se repiten las mismas palabras, pero cada vez cuesta más dar pistas. Primero puedes describirlas, luego solo puedes decir una palabra y al final toca hacer mímica.
+
+## [0.3.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Llega El impostor. Pasad el móvil para ver vuestra carta en secreto y descubrid quién disimula mientras los demás habláis de la misma palabra.
+- La aplicación recuerda vuestros nombres para la próxima partida.
+
+## [0.2.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Ya podéis jugar a Palabras prohibidas, el primer juego de Troula Games. Haz que tu equipo adivine la palabra sin decir las que aparecen debajo.
+- El móvil lleva la cuenta del tiempo, los turnos y los puntos.
+
+## [0.1.1] - 2026-12-22
+
+### 🐛 Correcciones
+
+- El icono estrena fondo negro y las cartas ya no se recortan en los móviles con iconos redondos.
+
+## [0.1.0] - 2026-12-22
+
+### ✨ Nuevo
+
+- Primera vista del catálogo de Troula Games. Ya podéis consultar las fichas y filtrar los juegos por número de personas y de móviles.

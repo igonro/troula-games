@@ -44,18 +44,23 @@ fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
+@Composable
+fun DetailHeader(title: String, onBack: () -> Unit) {
+    Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        BackButton(onBack)
+        Text(
+            title,
+            Modifier.padding(start = 4.dp).semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium,
+        )
+    }
+}
+
 /** Pantalla con título, botón de volver y contenido que se desplaza si no cabe. Los botones de [actions] están siempre a la vista. */
 @Composable
 fun DetailScreen(title: String, onBack: () -> Unit, actions: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-        Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            BackButton(onBack)
-            Text(
-                title,
-                Modifier.padding(start = 4.dp).semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
-            )
-        }
+        DetailHeader(title, onBack)
         Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), Alignment.TopCenter) {
             Column(
                 Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(16.dp),

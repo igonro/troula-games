@@ -44,6 +44,14 @@ class Settings(context: Context) {
     var players by mutableStateOf(prefs.getString("players", null)?.split('\n') ?: List(4) { "" })
         private set
 
+    var unreadNews by mutableStateOf(prefs.getString("news_read", null) != BuildConfig.LATEST_NEWS)
+        private set
+
+    fun markNewsRead() {
+        unreadNews = false
+        prefs.edit { putString("news_read", BuildConfig.LATEST_NEWS) }
+    }
+
     fun changeTheme(value: ThemeMode) {
         theme = value
         prefs.edit { putInt("theme", value.ordinal) }

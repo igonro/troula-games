@@ -10,6 +10,27 @@ require(minor < 100 && patch < 100) { "minor y patch deben ser menores que 100: 
 
 val releaseKeystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 
+// El historial del APK empieza en la primera versión publicada.
+val changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
+val latest = Regex("""(?m)^## \[(\d+\.\d+\.\d+)] - """).find(changelog)!!
+val published = changelog.substring(latest.range.first)
+
+abstract class WriteChangelog : DefaultTask() {
+    @get:Input abstract val history: Property<String>
+    @get:OutputDirectory abstract val directory: DirectoryProperty
+
+    @TaskAction fun write() {
+        directory.file("changelog.md").get().asFile.writeText(history.get())
+    }
+}
+
+androidComponents.onVariants { variant ->
+    val task = tasks.register<WriteChangelog>("write${variant.name.replaceFirstChar { it.uppercase() }}Changelog") {
+        history.set(published)
+    }
+    variant.sources.assets!!.addGeneratedSourceDirectory(task, WriteChangelog::directory)
+}
+
 android {
     namespace = "io.github.igonro.troulagames"
     compileSdk {
@@ -22,6 +43,7 @@ android {
         targetSdk = 37
         versionCode = major * 10_000 + minor * 100 + patch
         versionName = appVersion
+        buildConfigField("String", "LATEST_NEWS", "\"${latest.groupValues[1]}\"")
     }
 
     androidResources {

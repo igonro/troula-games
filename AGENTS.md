@@ -13,6 +13,12 @@
 - Antes de añadir una dependencia o un recurso pesado, comprueba cuánto aumenta el APK y busca una alternativa más ligera. Prefiere vectores a imágenes.
 - Evita trabajo pesado al arrancar, en el hilo principal y en cada fotograma.
 
+## Novedades
+
+- Al implementar cambios y antes de subirlos, revisa [CHANGELOG.md](CHANGELOG.md). Añade o actualiza las entradas de `## [Sin publicar]` en el mismo commit que el cambio.
+- Escribe en español para quien juega. Cuenta qué puede hacer ahora o qué problema se ha resuelto, con frases breves, sin tecnicismos y agrupando cambios relacionados. Usa títulos `### ✨ Nuevo`, `### 🚀 Mejoras` o `### 🐛 Correcciones` y una línea por novedad que empiece por `- `.
+- Procura que cada versión con cambios visibles tenga al menos una novedad. No hace falta enumerarlo todo. Si solo cambian la documentación o detalles internos, o se publica por error sin cambios para quien juega, deja la sección vacía si no había novedades pendientes. La publicación añade la versión y la fecha automáticamente y omite las versiones sin novedades.
+
 ## Trabajo en el repositorio
 
 - Cuando se pida subir cambios, haz commit y push directamente a `main`, sin ramas ni pull requests, salvo que se indique lo contrario.

@@ -39,7 +39,7 @@ import kotlinx.coroutines.withContext
 private const val ONLINE_HELP = "https://github.com/igonro/troula-games/blob/main/docs/online.md"
 
 @Composable
-fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBack: () -> Unit) {
+fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBack: () -> Unit, onNews: () -> Unit) {
     DetailScreen(stringResource(R.string.settings_title), onBack) {
         Panel {
             Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleLarge)
@@ -66,11 +66,24 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
         }
         UpdateSettings(updater, roomOpen)
         AdvancedSettings(settings)
-        Text(
-            stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodySmall,
-        )
+        Panel {
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onNews),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.news), style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                if (settings.unreadNews) {
+                    Text(stringResource(R.string.news_unread), color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
     }
 }
 

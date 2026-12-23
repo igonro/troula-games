@@ -19,6 +19,8 @@ gh secret set KEYSTORE_PASSWORD
 
 ## Publicar
 
+Revisa la sección «Sin publicar» de [CHANGELOG.md](../CHANGELOG.md). El workflow le asigna la versión y la fecha antes de compilar. Tras pasar las pruebas y generar el APK, guarda el historial en `main` y publica esas mismas novedades en GitHub Releases. Si no hay novedades, deja la sección vacía. La versión se publica sin añadir una entrada al historial ni mostrar otro aviso de novedades en la aplicación.
+
 En GitHub, abre **Actions → Release → Run workflow** y elige qué parte de la versión aumenta. También puedes hacerlo desde la terminal:
 
 ```sh

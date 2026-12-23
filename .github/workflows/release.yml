@@ -42,6 +42,8 @@ jobs:
           esac
           echo "Releasing $version (previous: ${last:-none})"
           echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Prepare release notes
+        run: python3 .github/prepare-changelog.py "$VERSION" "$RUNNER_TEMP/notes.md"
       - name: Prepare signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -62,5 +64,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if ! git diff --quiet -- CHANGELOG.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(release): $VERSION" -- CHANGELOG.md
+            git push origin "HEAD:$GITHUB_REF"
+          fi
           gh release create "v$VERSION" "troula-games-$VERSION.apk" \
-            --target "$GITHUB_SHA" --title "Troula Games $VERSION" --generate-notes
+            --target "$(git rev-parse HEAD)" --title "Troula Games $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

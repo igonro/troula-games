@@ -85,6 +85,7 @@ private const val ROOM = "room"
 private const val MATCH = "match"
 private const val JOIN = "join"
 private const val SETTINGS = "settings"
+private const val NEWS = "news"
 private const val PLAY = "play:"
 private const val SETUP = "setup:"
 
@@ -207,7 +208,8 @@ private fun TroulaApp(party: Party) {
                     ::back,
                     ::home,
                 )
-                SETTINGS -> SettingsScreen(settings, party.updater, roomOpen = party.room != null, ::back)
+                SETTINGS -> SettingsScreen(settings, party.updater, roomOpen = party.room != null, ::back) { open(NEWS) }
+                NEWS -> NewsScreen(settings, ::back)
                 else -> {
                     val game = Game.valueOf(screen.substringAfter(':'))
                     when {

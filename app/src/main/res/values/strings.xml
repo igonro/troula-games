@@ -141,6 +141,9 @@
     <string name="update_failed">Comprueba que tienes internet y espacio libre, y vuelve a intentarlo.</string>
     <string name="update_retry">Reintentar</string>
     <string name="settings_version">Versión %1$s</string>
+    <string name="news">Novedades</string>
+    <string name="news_unread">Sin leer</string>
+    <string name="news_current">Versión %1$s · Actual</string>
     <string name="advanced_title">Avanzado</string>
     <string name="advanced_show">Mostrar</string>
     <string name="advanced_help">No hace falta tocar nada para jugar por internet. Aquí puedes poner tu propio servidor, que solo se usa en las salas que crees tú. A los demás les llega en la invitación.</string>
