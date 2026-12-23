@@ -135,7 +135,7 @@ addEventListener('message', e => {
   } else if (message.close) leave()
   else if (message.store) {
     const [name, key, value] = message.store
-    if (!Object.hasOwn(STORAGE, name) || !STORAGE[name].includes(key)) return
+    if (!Object.keys(STORAGE).includes(name) || !STORAGE[name].includes(key)) return
     try { area(name).setItem(key, value) } catch (_) { /* No cabe o no se permite. */ }
   } else if (message.reload) location.reload()
   else if (message.app) {
