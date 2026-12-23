@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -35,7 +37,9 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -47,6 +51,7 @@ val GamesWithSetup = GamesWithRounds + setOf(Game.ESMORGA, Game.IMPOSTOR, Game.A
 
 /** Lo que se espera a que haya internet antes de proponer jugar sin él. */
 private const val ONLINE_WAIT_MS = 6_000L
+private const val ADDRESSES_REFRESH_MS = 3_000L
 
 /** Último juego de la sala y cómo se juega. Se conserva para la siguiente partida. */
 data class RoomOptions(
@@ -108,9 +113,10 @@ fun RoomScreen(
     }
     when {
         message != null -> DetailScreen(stringResource(R.string.lobby_title), leave) {
-            Hint(stringResource(message))
-            val invitation = party.joined
-            if (room?.status == Room.Status.OTHER_VERSION && invitation != null) {
+            BackHandler(onBack = leave)
+            val invitation = party.joined.takeIf { room?.status == Room.Status.OTHER_VERSION }
+            Hint(stringResource(if (invitation == null) message else R.string.room_other_version_online))
+            if (invitation != null) {
                 // En el navegador se usa la versión del anfitrión, así que siempre se puede entrar.
                 BigButton(stringResource(R.string.room_open_browser), { context.openBrowser(invitation.link()) })
                 SecondaryButton(stringResource(R.string.back), leave)
@@ -119,6 +125,7 @@ fun RoomScreen(
             }
         }
         state == null || room.status == Room.Status.RECONNECTING -> LeaveGuard(playing = state != null, leave) { askLeave ->
+            BackHandler(enabled = state == null, onBack = leave)
             DetailScreen(stringResource(R.string.lobby_title), askLeave) {
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator()
@@ -247,7 +254,14 @@ private fun HostLobby(state: RoomState, online: OnlineRoom?, chosen: Game?, onBa
     val next = if (chosen == null) stringResource(R.string.lobby_choose_game) else stringResource(R.string.lobby_continue, stringResource(chosen.title))
     DetailScreen(stringResource(R.string.lobby_title), onBack, actions = { BigButton(next, onBack) }) {
         Players(state)
-        InvitePanel(online, remember(state.players.size) { localAddresses() })
+        // Puede cambiar de red mientras espera a los demás.
+        val addresses by produceState(remember { localAddresses() }) {
+            while (true) {
+                delay(ADDRESSES_REFRESH_MS)
+                value = withContext(Dispatchers.IO) { localAddresses() }
+            }
+        }
+        InvitePanel(online, addresses)
         TextButton({ closing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lobby_close)) }
     }
     if (closing) {

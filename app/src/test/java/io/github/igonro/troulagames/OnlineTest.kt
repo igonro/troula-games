@@ -1,8 +1,10 @@
 package io.github.igonro.troulagames
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -40,6 +42,15 @@ class OnlineTest {
     }
 
     @Test
+    fun longMessagesAreReadAtOnce() {
+        val start = System.nanoTime()
+        assertNull(parseInvitation("a".repeat(200_000)))
+        assertNull(parseInvitation("troula://sala/".repeat(20_000)))
+        assertEquals(Invitation(code), parseInvitation("a/".repeat(100_000) + " " + Invitation(code).link()))
+        assertTrue(System.nanoTime() - start < 2_000_000_000)
+    }
+
+    @Test
     fun theRoomCodeLastsOneNight() {
         val settings = Settings(RuntimeEnvironment.getApplication())
         val first = settings.roomCode(now = 1_000_000)
@@ -51,5 +62,8 @@ class OnlineTest {
     fun cleansTypedAddresses() {
         assertEquals("troula.eva.workers.dev", cleanAddress(" https://troula.eva.workers.dev/ "))
         assertEquals("mqtt.example.com/mqtt", cleanAddress("wss://mqtt.example.com/mqtt"))
+        assertEquals("a.example.com", cleanAddress("Http://a.example.com"))
+        listOf("troula.eva.workers.dev", "mqtt.example.com:8884/mqtt", DEFAULT_PAGE).forEach { assertTrue(it, isAddress(it)) }
+        listOf("", "localhost", "a b.com", "http://a.com", "a.com/#sala", "a.com/?x=1").forEach { assertFalse(it, isAddress(it)) }
     }
 }

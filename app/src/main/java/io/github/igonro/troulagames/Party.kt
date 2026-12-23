@@ -43,7 +43,7 @@ class Party(private val application: Application) : ViewModel() {
         leaveRoom()
         val host = HostRoom(settings.playerName.trim(), webFile = { webFile(application, it) })
         room = host
-        announcement = RoomAnnouncement(application, settings.playerName.trim())
+        if (canUseLocalNetwork(application)) announcement = RoomAnnouncement(application, settings.playerName.trim())
         val invitation = Invitation(settings.roomCode(), settings.mailbox.ifEmpty { pageMailbox(settings.webPage) })
         online = OnlineRoom(application, host, invitation, settings.webPage) { onlinePage(application) }
         RoomService.start(application)

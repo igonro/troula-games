@@ -35,14 +35,22 @@ class RoomService : Service() {
             .setOngoing(true)
             .build()
         val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
+        try {
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
+        } catch (_: IllegalStateException) {
+            // Justo se ha salido de la aplicación.
+            stopSelf()
+        }
         return START_NOT_STICKY
     }
 
     companion object {
-        /** Se llama con la aplicación en pantalla, así que Android siempre lo permite. */
         fun start(context: Context) {
-            context.startService(Intent(context, RoomService::class.java))
+            try {
+                context.startService(Intent(context, RoomService::class.java))
+            } catch (_: IllegalStateException) {
+                // Justo se ha salido de la aplicación. La sala funciona, pero solo mientras esté en pantalla.
+            }
         }
 
         fun stop(context: Context) {

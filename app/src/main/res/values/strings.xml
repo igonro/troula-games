@@ -47,13 +47,13 @@
     <string name="connect_subtitle">Para jugar cada uno con el suyo</string>
     <string name="connect_name">Tu nombre</string>
     <string name="connect_name_needed">Escribe tu nombre para que los demás sepan quién eres.</string>
-    <string name="connect_help">Uno crea la sala e invita a los demás, que pueden estar en la misma habitación o en la otra punta del mundo. Sin internet también se puede jugar si estáis todos en el mismo wifi.</string>
+    <string name="connect_help">Uno crea la sala y los demás entran con un enlace o un código QR. Sin internet, conectaos todos al mismo wifi.</string>
     <string name="connect_create">Crear sala</string>
     <string name="connect_join">Unirse a una sala</string>
     <string name="connect_invited">Te han invitado a jugar</string>
     <string name="connect_accept">Entrar en la sala</string>
     <string name="connect_leaves">Saldrás de la sala en la que estás ahora.</string>
-    <string name="connect_denied">Sin el permiso de dispositivos cercanos no se pueden buscar salas en este wifi. Puedes darlo en los ajustes de Android o entrar con el enlace de invitación.</string>
+    <string name="join_denied">Sin el permiso de dispositivos cercanos no se pueden buscar salas en este wifi. Puedes darlo en los ajustes de Android o entrar con el enlace de invitación.</string>
     <string name="lobby_title">Sala</string>
     <string name="lobby_players">En la sala</string>
     <string name="lobby_host">Anfitrión</string>
@@ -67,13 +67,13 @@
     <string name="lobby_close_text">Los demás dejarán de estar conectados.</string>
     <string name="lobby_invite">Invita a los demás</string>
     <string name="lobby_preparing">Preparando la invitación…</string>
-    <string name="lobby_link_help">Que escaneen este código con la cámara o abran el enlace. Da igual dónde estén y qué móvil tengan, y no hay que instalar nada.</string>
+    <string name="lobby_link_help">Se entra escaneando este código o abriendo el enlace. No hace falta instalar nada.</string>
     <string name="lobby_send_link">Enviar enlace</string>
     <string name="lobby_message">¡Vente a jugar a Troula Games! Entra en mi sala desde aquí, sin instalar nada: %1$s</string>
     <string name="lobby_call">¿No estáis juntos? Haced también una llamada de grupo para hablar y reíros.</string>
     <string name="lobby_someone_offline">¿Alguien no tiene internet?</string>
-    <string name="lobby_offline">Ahora mismo no hay internet, así que solo pueden entrar quienes estén en el mismo wifi. Vale la zona wifi de un móvil.</string>
-    <string name="lobby_page_failed">Tu página web no responde y se usa la normal. Puedes revisarla en «Ajustes», «Avanzado».</string>
+    <string name="lobby_offline">No hemos podido conectar por internet. Podéis jugar si estáis en el mismo wifi o compartís la zona wifi de un móvil.</string>
+    <string name="lobby_page_failed">Tu página web no responde y se usa la normal. Puedes revisarla en Ajustes → Avanzado.</string>
     <string name="lobby_app">Con la aplicación: «Conectar móviles» y «Unirse a una sala».</string>
     <string name="lobby_web">Sin la aplicación: escanea este código con la cámara, o escribe la dirección en el navegador.</string>
     <string name="lobby_qr">Código QR para entrar en la sala</string>
@@ -81,7 +81,7 @@
     <string name="web_welcome">Escribe tu nombre y entra. No hay que instalar nada, pero deja esta página abierta mientras jugáis.</string>
     <string name="web_leave">Salir de la sala</string>
     <string name="web_replaced">Has abierto la sala en otra pestaña.</string>
-    <string name="web_open_app">Tengo la aplicación</string>
+    <string name="web_open_app">Abrir en la aplicación</string>
     <string name="web_on">Encendido</string>
     <string name="web_off">Apagado</string>
     <string name="lobby_no_network">Este móvil no tiene conexión. Conéctalo a internet para invitar a cualquiera, o a un wifi para jugar con quienes tengas cerca. También vale compartir la zona wifi de un móvil.</string>
@@ -94,7 +94,7 @@
     <string name="join_enter">Entrar</string>
     <string name="room_connecting">Entrando en la sala…</string>
     <string name="room_reconnecting">Se ha perdido la conexión. Volviendo a entrar…</string>
-    <string name="room_waiting_host">Si tarda, puede que el anfitrión no tenga internet o haya cerrado la aplicación. En cuanto vuelva, entrarás solo.</string>
+    <string name="room_waiting_host">Esperando al anfitrión… Entrarás automáticamente cuando vuelva a abrir la sala.</string>
     <string name="room_notification_channel">Sala abierta</string>
     <string name="room_notification">Tu sala está abierta</string>
     <string name="room_notification_text">Toca para volver a Troula Games.</string>
@@ -102,6 +102,7 @@
     <string name="room_failed">No se ha podido crear la sala. Cierra la aplicación por completo e inténtalo otra vez.</string>
     <string name="room_unreachable">No se ha podido entrar en la sala. Comprueba que estáis en el mismo wifi y que la sala sigue abierta.</string>
     <string name="room_other_version">Los móviles tienen versiones distintas de la aplicación. Actualizadla en todos.</string>
+    <string name="room_other_version_online">Tenéis versiones distintas. Puedes jugar ahora desde el navegador o actualizar la aplicación.</string>
     <string name="room_open_browser">Entrar desde el navegador</string>
     <string name="room_full">La sala está llena.</string>
     <string name="room_wait_game">Hay una partida en curso. Entrarás en la siguiente.</string>
@@ -151,5 +152,7 @@
     <string name="advanced_reset">Restablecer</string>
     <string name="advanced_checking">Comprobando…</string>
     <string name="advanced_ok">Funciona. Se usará en la próxima sala que crees.</string>
+    <string name="advanced_invalid">La dirección no es válida. Escríbela como «juegos.example.com».</string>
+    <string name="advanced_saved">Guardado. Se usará en la próxima sala que crees.</string>
     <string name="advanced_failed">No responde. Revisa la dirección y que tengas internet. Mientras tanto, se podrá jugar con los servidores normales.</string>
 </resources>

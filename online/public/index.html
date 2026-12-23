@@ -73,19 +73,29 @@ let frame = null
 let hiddenAt = 0
 let lock = null
 
+/** Lo único que el juego puede guardar en este navegador. */
+const STORAGE = { localStorage: ['id', 'name'], sessionStorage: ['joined', 'boxes'] }
 const area = name => { try { return window[name] } catch (_) { return null } }
 const saved = {}
-for (const [name, keys] of [['localStorage', ['id', 'name']], ['sessionStorage', ['joined', 'boxes']]]) {
+for (const [name, keys] of Object.entries(STORAGE)) {
   for (const key of keys) if (area(name)) saved[key] = area(name).getItem(key)
 }
 
-function connect() {
+function leave() {
   if (link) link.end()
+  link = null
+  waiting = false
+  if (lock) lock.release()
+  lock = null
+}
+
+function connect() {
+  leave()
   const mine = link = Troula({ code, mailbox, emit: (type, _, text) => { if (link === mine) receive(type, text) } })
 }
 
 function receive(type, text) {
-  if (type === 'closed') waiting = false
+  if (type === 'closed') leave()
   if (type === 'ready') reachable = !!text
   else if (frame) tell(type, text)
   else if (type === 'open') link.send('', '{"page":true}')
@@ -116,14 +126,16 @@ addEventListener('message', e => {
   if (!frame || e.source !== frame.contentWindow) return
   const message = e.data
   if (message.connect) {
-    keepAwake()
     if (waiting) tell('open')
     else connect()
     waiting = false
-  } else if (message.send) link.send('', message.send)
-  else if (message.close) link.close('')
-  else if (message.store && area(message.store[0])) {
+    keepAwake()
+  } else if (message.send) {
+    if (link) link.send('', message.send)
+  } else if (message.close) leave()
+  else if (message.store) {
     const [name, key, value] = message.store
+    if (!Object.hasOwn(STORAGE, name) || !STORAGE[name].includes(key)) return
     try { area(name).setItem(key, value) } catch (_) { /* No cabe o no se permite. */ }
   } else if (message.reload) location.reload()
   else if (message.app) {
@@ -144,13 +156,11 @@ async function keepAwake() {
 // Al salir a otra aplicación, el móvil suele cortar la conexión sin avisar.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') hiddenAt = Date.now()
-  else if (frame) {
-    keepAwake()
+  else if (frame && link) {
     if (Date.now() - hiddenAt > 3000 && link.silence > 5000) {
-      link.end()
-      link = null
+      leave()
       tell('closed')
-    }
+    } else if (!waiting) keepAwake()
   }
 })
 
@@ -167,7 +177,7 @@ if (code) {
     if (frame) return
     get('text').textContent = reachable
       ? 'La sala no responde. Pide al anfitrión que abra Troula Games. En cuanto vuelva, entrarás solo.'
-      : 'No hay conexión. Comprueba que tienes internet.'
+      : 'No se puede conectar. Comprueba que tienes internet.'
     setTimeout(explain, 1000)
   }, PATIENCE)
 } else if (location.hash.length > 1) {

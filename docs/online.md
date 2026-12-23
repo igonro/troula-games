@@ -18,6 +18,8 @@ Quien entra desde el navegador abre una página publicada en GitHub Pages que so
 
 **Voz:** estos juegos se hablan, así que a distancia hace falta también una llamada de grupo: El impostor, Trazo sospechoso, Pista única, La aldea, En clave, Caos cooperativo y Modo Esmorga. A los demás se puede jugar en silencio, aunque es más divertido con ella.
 
+**En segundo plano:** el anfitrión puede salir un momento de la aplicación, por ejemplo a la llamada, y la sala sigue abierta. Mientras tanto, Android muestra una notificación. Desde Android 13 solo se ve si se permiten las notificaciones de la aplicación, pero la sala sigue abierta igualmente.
+
 ## Montar tu propio servidor
 
 Todo lo anterior depende de servicios gratuitos de otros. Si algún día fallan, o si prefieres no usarlos, puedes montar tu propio servidor sin programar. Hace falta una cuenta gratuita de [Cloudflare](https://dash.cloudflare.com/sign-up) y otra de GitHub.

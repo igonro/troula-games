@@ -75,7 +75,9 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
 }
 
 private enum class Check(@param:StringRes val text: Int?) {
-    NONE(null), RUNNING(R.string.advanced_checking), OK(R.string.advanced_ok), FAILED(R.string.advanced_failed)
+    NONE(null), RUNNING(R.string.advanced_checking), OK(R.string.advanced_ok), FAILED(R.string.advanced_failed),
+    INVALID(R.string.advanced_invalid),
+    SAVED(R.string.advanced_saved)
 }
 
 /** Servidores propios para jugar por internet. Casi nadie los necesita, así que están escondidos. */
@@ -91,12 +93,22 @@ private fun AdvancedSettings(settings: Settings) = Panel {
     fun save(newPage: String, newMailbox: String) {
         page = cleanAddress(newPage)
         mailbox = cleanAddress(newMailbox)
+        if (!(setOf(page, mailbox) - "").all(::isAddress)) {
+            check = Check.INVALID
+            return
+        }
         settings.changeServers(page, mailbox)
         // Un buzón con ruta no es el de Troula Games, y no tiene ninguna página que comprobar.
         val addresses = setOf(page, mailbox.takeIf { '/' !in it }.orEmpty()) - ""
-        check = if (addresses.isEmpty()) Check.NONE else Check.RUNNING
+        check = when {
+            addresses.isNotEmpty() -> Check.RUNNING
+            mailbox.isNotEmpty() -> Check.SAVED
+            else -> Check.NONE
+        }
         if (check == Check.RUNNING) scope.launch {
-            check = if (withContext(Dispatchers.IO) { addresses.all(::isTroulaPage) }) Check.OK else Check.FAILED
+            val works = withContext(Dispatchers.IO) { addresses.all(::isTroulaPage) }
+            // Puede haber cambiado algo mientras tanto.
+            if (check == Check.RUNNING) check = if (works) Check.OK else Check.FAILED
         }
     }
 
@@ -110,9 +122,15 @@ private fun AdvancedSettings(settings: Settings) = Panel {
     if (!open) return@Panel
     Text(stringResource(R.string.advanced_help))
     TextButton({ uris.openUri(ONLINE_HELP) }) { Text(stringResource(R.string.advanced_instructions)) }
-    AddressField(stringResource(R.string.advanced_page), page) { page = it }
-    AddressField(stringResource(R.string.advanced_mailbox), mailbox) { mailbox = it }
-    check.text?.let { Text(stringResource(it), color = if (check == Check.FAILED) MaterialTheme.colorScheme.error else Color.Unspecified) }
+    AddressField(stringResource(R.string.advanced_page), page) {
+        page = it
+        check = Check.NONE
+    }
+    AddressField(stringResource(R.string.advanced_mailbox), mailbox) {
+        mailbox = it
+        check = Check.NONE
+    }
+    check.text?.let { Text(stringResource(it), color = if (check == Check.FAILED || check == Check.INVALID) MaterialTheme.colorScheme.error else Color.Unspecified) }
     BigButton(stringResource(R.string.advanced_save), { save(page, mailbox) }, enabled = check != Check.RUNNING)
     SecondaryButton(stringResource(R.string.advanced_reset), { save("", "") }, enabled = check != Check.RUNNING)
 }

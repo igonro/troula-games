@@ -13,7 +13,7 @@ const Troula = (() => {
   const PING = 4000
   const RESEND = 2000
   /** Silencio con el que se deja de confiar en la conexión directa y con el que se da por perdido al otro. */
-  const DIRECT_SILENCE = 9000
+  const DIRECT_SILENCE = 7000
   const LOST = 15000
   const MAILBOX_PING = 20000
   const MAILBOX_SILENCE = 45000
@@ -84,7 +84,7 @@ const Troula = (() => {
       this.close()
       this.retryAt = Date.now() + this.wait
       this.wait = Math.min(this.wait * 2, MAX_RETRY)
-      this.onReady()
+      this.onReady(false)
     }
 
     close() {
@@ -114,11 +114,12 @@ const Troula = (() => {
     /** Un mensaje del buzón puede traer varios paquetes, o solo un trozo. */
     read(bytes) {
       this.heard = Date.now()
-      this.pending = concat(this.pending, bytes)
+      this.pending = this.pending.length ? concat(this.pending, bytes) : bytes
       while (this.socket) {
         let at = 1
         let size = 0
         do {
+          if (at > 4) return this.drop()
           if (at >= this.pending.length) return
           size += (this.pending[at] & 127) * 128 ** (at - 1)
         } while (this.pending[at++] & 128)
@@ -131,7 +132,7 @@ const Troula = (() => {
         else if (type === 9) {
           this.ready = true
           this.wait = 1000
-          this.onReady()
+          this.onReady(true)
         } else if (type === 3) this.onMessage(body.slice(2 + (body[0] << 8 | body[1])), this)
       }
     }
@@ -225,7 +226,8 @@ const Troula = (() => {
       this.pump()
       if (now - this.pinged >= PING) {
         this.pinged = now
-        this.transmit({}, false)
+        // Si el otro lleva callado un rato, puede que falle el camino elegido, así que se prueban todos.
+        this.transmit({}, now - this.heard > DIRECT_SILENCE)
       }
       if (this.guest && this.open && !this.closing && !this.direct && now >= this.offerAt) {
         this.offerAt = now + this.offerWait
@@ -247,8 +249,9 @@ const Troula = (() => {
       this.connection = this.channel = null
     }
 
-    useChannel(channel) {
-      channel.onopen = () => {
+    useChannel(connection, channel) {
+      const opened = () => {
+        if (connection !== this.connection) return
         this.channel = channel
         this.directHeard = Date.now()
         // Si se corta, se vuelve a proponer enseguida.
@@ -256,13 +259,16 @@ const Troula = (() => {
         this.offerWait = DIRECT_RETRY
         this.transmit({}, false)
       }
-      channel.onmessage = e => this.receive(JSON.parse(e.data))
+      channel.onopen = opened
+      channel.onmessage = e => { if (connection === this.connection) this.receive(JSON.parse(e.data)) }
+      // En algunos navegadores ya llega abierto.
+      if (channel.readyState === 'open') opened()
     }
 
     async offer() {
       if (typeof RTCPeerConnection === 'undefined') return
       const connection = this.newConnection()
-      this.useChannel(connection.createDataChannel('troula'))
+      this.useChannel(connection, connection.createDataChannel('troula'))
       await connection.setLocalDescription(await connection.createOffer())
       await this.describe(connection)
     }
@@ -270,7 +276,7 @@ const Troula = (() => {
     async negotiate(description) {
       if (this.guest) return this.connection && this.connection.setRemoteDescription(description)
       const connection = this.newConnection()
-      connection.ondatachannel = e => this.useChannel(e.channel)
+      connection.ondatachannel = e => this.useChannel(connection, e.channel)
       await connection.setRemoteDescription(description)
       await connection.setLocalDescription(await connection.createAnswer())
       await this.describe(connection)
@@ -320,9 +326,10 @@ const Troula = (() => {
     const cipher = (iv, to) => ({ name: 'AES-GCM', iv, additionalData: encoder.encode(to) })
 
     async function publish(to, text, preferred) {
+      const chosen = preferred && preferred.ready ? [preferred] : usable()
+      if (!chosen.length) return
       const iv = crypto.getRandomValues(new Uint8Array(12))
       const bytes = concat(iv, new Uint8Array(await crypto.subtle.encrypt(cipher(iv, to), key, encoder.encode(text))))
-      const chosen = preferred && preferred.ready ? [preferred] : usable()
       chosen.forEach(it => it.publish(to, bytes))
     }
 
@@ -374,13 +381,14 @@ const Troula = (() => {
       connected().forEach(([, peer]) => peer.tick(now))
     }
 
-    const start = Promise.all([sha('tema ' + code), sha('clave ' + code)]).then(async ([name, secret]) => {
+    Promise.all([sha('tema ' + code), sha('clave ' + code)]).then(async ([name, secret]) => {
       key = await crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['encrypt', 'decrypt'])
       if (ended) return
       topic = 'troula/' + Array.from(name.slice(0, 16), it => it.toString(16).padStart(2, '0')).join('') + '/'
       const own = mailbox ? [mailbox.includes('/') ? mailbox : `${mailbox}/${topic}`] : []
-      mailboxes = own.concat(MAILBOXES).map(it => new Mailbox(it, hosting ? topic : topic + me, read, () => {
+      mailboxes = own.concat(MAILBOXES).map(it => new Mailbox(it, hosting ? topic : topic + me, read, up => {
         changed()
+        if (!up) return
         // Al conectar un buzón, sale enseguida lo que estaba esperando.
         connected().forEach(([, peer]) => {
           peer.queue.forEach(it => { it.at = 0 })
@@ -393,7 +401,6 @@ const Troula = (() => {
     const timer = setInterval(tick, 1000)
 
     return {
-      started: start,
       send(id, text) {
         const peer = peers.get(id)
         if (peer) peer.send(text)
@@ -407,16 +414,18 @@ const Troula = (() => {
         const peer = peers.get('')
         return peer ? Date.now() - peer.heard : 0
       },
-      get direct() { return connected().filter(([, peer]) => peer.direct).length },
       /** Se despide de todos y lo deja todo cerrado. */
       end() {
-        connected().forEach(([, peer]) => peer.close())
-        setTimeout(() => {
+        const finish = () => {
           ended = true
           clearInterval(timer)
           connected().forEach(([, peer]) => peer.dropConnection())
           mailboxes.forEach(it => it.close())
-        }, 3000)
+        }
+        const others = connected().filter(([, peer]) => peer.open)
+        others.forEach(([, peer]) => peer.close())
+        if (others.length) setTimeout(finish, 3000)
+        else finish()
       },
     }
   }

@@ -10,6 +10,7 @@ import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
 import kotlin.concurrent.thread
+import kotlin.random.Random
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -92,7 +93,9 @@ class HostRoom(
     private val host = Member("", name, null)
     private val members = mutableListOf(host)
     private val waiting = mutableSetOf<Link>()
-    private var match = 0
+
+    /** Empieza al azar para que los invitados no confundan una partida con la de otra sala que tuvo el mismo código. */
+    private var match = Random.nextInt(1 shl 30)
     private var game: Game? = null
     private var engine: RoomGame? = null
     private var seats = emptyList<Member>()

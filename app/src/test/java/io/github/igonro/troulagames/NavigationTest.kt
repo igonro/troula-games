@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import androidx.core.net.toUri
@@ -45,6 +46,7 @@ class NavigationTest {
     private fun tap(text: String) = rule.onNodeWithText(text).performClick()
     private fun scrollTo(text: String) = rule.onNodeWithText(text).performScrollTo()
     private fun back() = rule.onNodeWithContentDescription("Volver").performClick()
+    private fun systemBack() = rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
     private fun shows(text: String) = rule.onNodeWithText(text).assertIsDisplayed()
 
     @Test
@@ -97,11 +99,32 @@ class NavigationTest {
     }
 
     @Test
+    fun goingBackRejectsTheInvitationAndLeavesTheRoom() {
+        val link = Intent(Intent.ACTION_VIEW, "troula://sala/abcdefghijklmnopqrst12".toUri())
+        rule.activityRule.scenario.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, link) }
+        shows("Te han invitado a jugar")
+        systemBack()
+        tap("Conectar móviles")
+        rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
+        shows("Crear sala")
+        systemBack()
+        // Con el nombre ya puesto, el enlace entra directamente.
+        rule.activityRule.scenario.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, link) }
+        shows("Entrando en la sala…")
+        systemBack()
+        tap("Conectar móviles")
+        shows("Crear sala")
+    }
+
+    @Test
     fun ownServersAreHiddenInSettings() {
         rule.onNodeWithContentDescription("Ajustes").performClick()
         rule.onNodeWithText("Página web").assertDoesNotExist()
         scrollTo("Avanzado").performClick()
-        scrollTo("Página web").performTextInput("https://example.com/troula/")
+        scrollTo("Página web").performTextInput("mi servidor")
+        scrollTo("Guardar y comprobar").performClick()
+        scrollTo("La dirección no es válida. Escríbela como «juegos.example.com».")
+        scrollTo("Página web").performTextReplacement("https://example.com/troula/")
         scrollTo("Restablecer").performClick()
         rule.onNodeWithText("https://example.com/troula/").assertDoesNotExist()
     }
@@ -239,7 +262,7 @@ class NavigationTest {
             tap("Conectar móviles")
             rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
             tap("Unirse a una sala")
-            rule.onNodeWithText("Enlace o dirección").performTextInput("127.0.0.1")
+            rule.onNodeWithText("Enlace o dirección").performTextInput("http://127.0.0.1:$ROOM_PORT")
             rule.onNodeWithText("Entrar").performScrollTo().performClick()
             val first = welcome()
             until { rule.onAllNodesWithText("Animal").fetchSemanticsNodes().isNotEmpty() }

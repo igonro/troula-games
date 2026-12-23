@@ -1,8 +1,6 @@
 package io.github.igonro.troulagames
 
 import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -42,20 +40,15 @@ fun ConnectScreen(
     onAccept: () -> Unit,
 ) {
     val context = LocalContext.current
-    var denied by rememberSaveable { mutableStateOf(false) }
     var creating by rememberSaveable { mutableStateOf(false) }
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        denied = !granted
-        // Sin el permiso, a la sala se puede entrar por internet.
-        if (creating) onCreate() else if (granted) onJoin()
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        // Sin el permiso también se puede jugar por internet.
+        if (creating) onCreate() else onJoin()
     }
 
     fun connect(create: Boolean) {
-        // Desde Android 17 hay que pedir permiso para usar la red local.
-        val allowed = Build.VERSION.SDK_INT < 37 ||
-            context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED
         when {
-            !allowed -> {
+            !canUseLocalNetwork(context) -> {
                 creating = create
                 permission.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
             }
@@ -83,25 +76,26 @@ fun ConnectScreen(
             SecondaryButton(stringResource(R.string.connect_join), { connect(create = false) }, enabled = hasName)
         }
         if (!hasName) Hint(stringResource(R.string.connect_name_needed))
-        if (denied) Text(stringResource(R.string.connect_denied), color = MaterialTheme.colorScheme.error)
     }
 }
 
 @Composable
 fun JoinScreen(onBack: () -> Unit, onInvitation: (Invitation) -> Unit, onRoom: (address: String) -> Unit) {
     val context = LocalContext.current
-    val search = remember { RoomSearch(context) }
-    DisposableEffect(search) { onDispose { search.stop() } }
+    val search = remember { if (canUseLocalNetwork(context)) RoomSearch(context) else null }
+    DisposableEffect(search) { onDispose { search?.stop() } }
     var address by rememberSaveable { mutableStateOf("") }
 
     DetailScreen(stringResource(R.string.join_title), onBack) {
-        if (search.rooms.isEmpty()) {
+        if (search == null) {
+            Text(stringResource(R.string.join_denied))
+        } else if (search.rooms.isEmpty()) {
             Panel {
                 Text(stringResource(R.string.join_empty), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.join_empty_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        search.rooms.forEach { room -> BigButton(stringResource(R.string.join_room, room.name), { onRoom(room.address) }) }
+        search?.rooms?.forEach { room -> BigButton(stringResource(R.string.join_room, room.name), { onRoom(room.address) }) }
         Panel {
             Text(stringResource(R.string.join_manual), color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(
@@ -115,10 +109,11 @@ fun JoinScreen(onBack: () -> Unit, onInvitation: (Invitation) -> Unit, onRoom: (
             )
             // Se puede pegar el mensaje entero en el que ha llegado el enlace.
             val invitation = remember(address) { parseInvitation(address) }
+            val local = cleanAddress(address).removeSuffix(":$ROOM_PORT")
             SecondaryButton(
                 stringResource(R.string.join_enter),
-                { if (invitation != null) onInvitation(invitation) else onRoom(address.trim()) },
-                enabled = invitation != null || validAddress(address.trim()),
+                { if (invitation != null) onInvitation(invitation) else onRoom(local) },
+                enabled = invitation != null || validAddress(local),
             )
         }
     }

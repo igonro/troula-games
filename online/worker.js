@@ -6,6 +6,7 @@ import { DurableObject } from 'cloudflare:workers'
 
 const MAX_MESSAGE = 128 * 1024
 const MAX_CONNECTIONS = 64
+const decoder = new TextDecoder()
 
 export class Room extends DurableObject {
   fetch() {
@@ -21,25 +22,34 @@ export class Room extends DurableObject {
     const bytes = new Uint8Array(data)
     let at = 1
     while (bytes[at++] & 128);
-    const text = from => new TextDecoder().decode(bytes.subarray(from + 2, from + 2 + (bytes[from] << 8 | bytes[from + 1])))
+    const text = from => decoder.decode(bytes.subarray(from + 2, from + 2 + (bytes[from] << 8 | bytes[from + 1])))
     switch (bytes[0] >> 4) {
       case 1: // Conectar.
         return socket.send(new Uint8Array([0x20, 2, 0, 0]))
       case 8: // Recibir los mensajes de un tema.
         socket.serializeAttachment(text(at + 2))
         return socket.send(new Uint8Array([0x90, 3, bytes[at], bytes[at + 1], 0]))
-      case 3: // Publicar.
-        for (const other of this.ctx.getWebSockets()) if (other.deserializeAttachment() === text(at)) other.send(data)
+      case 3: { // Publicar.
+        const topic = text(at)
+        for (const other of this.ctx.getWebSockets()) {
+          if (other.deserializeAttachment() !== topic) continue
+          try { other.send(data) } catch (_) { /* Se acaba de ir. Los demás lo reciben igual. */ }
+        }
         return
+      }
       case 12: // Sigo aquí.
         return socket.send(new Uint8Array([0xD0, 0]))
     }
+  }
+
+  webSocketClose(socket) {
+    socket.close()
   }
 }
 
 export default {
   fetch(request, env) {
-    if (request.headers.get('Upgrade') !== 'websocket') return new Response(null, { status: 404 })
+    if ((request.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response(null, { status: 404 })
     return env.ROOM.get(env.ROOM.idFromName(new URL(request.url).pathname)).fetch(request)
   },
 }

@@ -6,8 +6,8 @@ const Troula = require('../public/js/online.js')
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-/** Buzones de mentira. [loss] es la parte de mensajes que se pierde y [down], las direcciones que no funcionan. */
-const net = { sockets: new Set(), loss: 0, down: [], published: 0 }
+/** Buzones de mentira. [long] cuenta los mensajes largos publicados, [loss] es la parte de mensajes que se pierde, [down], las direcciones que no funcionan y [mute], las que se los tragan. */
+const net = { sockets: new Set(), loss: 0, down: [], mute: [], long: 0 }
 
 globalThis.WebSocket = class {
   constructor(url) {
@@ -33,7 +33,8 @@ globalThis.WebSocket = class {
       this.answer([0, 1, 0])
     }
     if (type !== 3) return
-    net.published++
+    if (bytes.length > 5000) net.long++
+    if (net.mute.some(it => this.url.includes(it))) return
     for (const socket of net.sockets) {
       if (socket.url !== this.url || socket.topic !== text(at) || Math.random() < net.loss) continue
       socket.answer(bytes, Math.random() * 20)
@@ -68,7 +69,7 @@ async function until(condition, seconds = 8) {
 }
 
 async function pair(t, options) {
-  Object.assign(net, { loss: 0, down: [], published: 0 }, options)
+  Object.assign(net, { loss: 0, down: [], mute: [], long: 0 }, options)
   const host = open({ hosting: true })
   await until(() => host.has('ready'))
   const guest = open({})
@@ -132,4 +133,24 @@ test('avisa cuando se queda sin buzones y vuelve solo', async t => {
   host.send(host.peer(), 'sigo aquí')
   net.down = []
   await until(() => guest.texts().includes('sigo aquí'), 12)
+})
+
+test('sigue si el buzón que usaba deja de entregar mensajes sin avisar', async t => {
+  // Al principio solo funciona uno, así que es el que usan los dos.
+  const { host, guest } = await pair(t, { mute: ['emqx', 'mosquitto'] })
+  net.mute = ['hivemq']
+  await sleep(17000)
+  assert.ok(!guest.has('closed') && !host.has('closed'))
+  guest.send('', 'aquí sigo')
+  await until(() => host.texts().includes('aquí sigo'))
+})
+
+test('un buzón caído no hace repetir lo que ya ha salido por otro', async t => {
+  const { host } = await pair(t, { down: ['emqx'] })
+  net.mute = ['hivemq', 'mosquitto']
+  net.long = 0
+  host.send(host.peer(), 'x'.repeat(5000))
+  // El caído falla en este rato, antes de que toque repetir.
+  await sleep(1800)
+  assert.strictEqual(net.long, 1)
 })

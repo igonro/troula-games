@@ -108,6 +108,8 @@ private fun TroulaApp(party: Party) {
 
     fun back() {
         if (stack.size == 1) return
+        // Al volver sin entrar, se rechaza la invitación.
+        if (stack.last() == CONNECT) party.invited = null
         goingBack = true
         savedScreens.removeState(stack.last())
         stack = stack.dropLast(1)
@@ -186,10 +188,7 @@ private fun TroulaApp(party: Party) {
                     settings,
                     invited != null,
                     inRoom = party.room != null,
-                    onBack = {
-                        party.invited = null
-                        back()
-                    },
+                    ::back,
                     onCreate = {
                         party.createRoom()
                         replace(ROOM)

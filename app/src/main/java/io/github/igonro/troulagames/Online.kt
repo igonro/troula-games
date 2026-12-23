@@ -28,6 +28,9 @@ private const val PAGE_TIMEOUT_MS = 6_000
 /** Lo que tarda online.js en despedirse de los demás, con algo de margen. */
 private const val GOODBYE_MS = 4_000L
 
+/** Si el navegador no se puede abrir ahora, no tiene sentido insistir más a menudo. */
+private const val WEB_RETRY_MS = 10_000L
+
 /** Deja que la pantalla de la sala aparezca antes de abrir el navegador, que en un móvil antiguo tarda. */
 private const val START_DELAY_MS = 400L
 
@@ -40,11 +43,13 @@ data class Invitation(val code: String, val mailbox: String = "") {
     }
 }
 
-private val InvitationLink = Regex("""(?:\w+://)?([\w.:-]+)[\w./-]*[#/]([A-Za-z0-9]{$CODE_LENGTH})(?:/([\w.:/-]*\w))?(?![\w-])""")
+private val InvitationCode = Regex("""(?:#|troula://sala/)([A-Za-z0-9]{$CODE_LENGTH})(?:/([\w.:/-]*\w))?(?![\w-])""")
 
 /** Busca una invitación en un enlace o en el mensaje en el que se ha recibido. */
-fun parseInvitation(text: String): Invitation? = InvitationLink.find(text)?.destructured?.let { (host, code, mailbox) ->
-    Invitation(code, mailbox.ifEmpty { pageMailbox(host) })
+fun parseInvitation(text: String): Invitation? = InvitationCode.find(text)?.let { found ->
+    val (code, mailbox) = found.destructured
+    val page = text.substring(0, found.range.first).takeLastWhile { !it.isWhitespace() }
+    Invitation(code, mailbox.ifEmpty { pageMailbox(cleanAddress(page)) })
 }
 
 fun newRoomCode(): String {
@@ -56,7 +61,12 @@ fun newRoomCode(): String {
 /** Quien monta su propio servidor tiene la página y el buzón en la misma dirección. GitHub Pages solo puede ser la página. */
 fun pageMailbox(page: String) = if ('/' in page || '.' !in page || page.endsWith(".github.io")) "" else page
 
-fun cleanAddress(text: String) = text.trim().removePrefix("https://").removePrefix("wss://").trimEnd('/')
+fun cleanAddress(text: String) = text.trim().substringAfter("://").trimEnd('/')
+
+private val Address = Regex("""[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(:[0-9]{1,5})?(/[A-Za-z0-9._-]+)*""")
+
+/** Si [text] puede ir en una invitación como página o buzón. */
+fun isAddress(text: String) = Address.matches(text)
 
 /** Si [address] responde con la página de los invitados. Un servidor propio la tiene también en la dirección del buzón. */
 fun isTroulaPage(address: String): Boolean {
@@ -71,6 +81,9 @@ fun isTroulaPage(address: String): Boolean {
         connection.setRequestProperty("User-Agent", "TroulaGames")
         "js/online.js" in connection.inputStream.bufferedReader().use { it.readText() }
     } catch (_: IOException) {
+        false
+    } catch (_: IllegalArgumentException) {
+        // El puerto no existe.
         false
     } finally {
         connection.disconnect()
@@ -105,7 +118,7 @@ class Online(context: Context, private val invitation: Invitation, private val h
             createWebView()
         } catch (_: AndroidRuntimeException) {
             // El móvil no tiene navegador interno o se está actualizando.
-            handler.post { if (!closed) onEvent(Event.GONE, "", "") }
+            handler.postDelayed({ if (!closed) onEvent(Event.GONE, "", "") }, WEB_RETRY_MS)
             null
         }
     }
@@ -141,13 +154,13 @@ class Online(context: Context, private val invitation: Invitation, private val h
     fun close(peer: String) = call("room.close", peer)
 
     private fun call(function: String, vararg arguments: String) {
-        web?.evaluateJavascript("$function(${arguments.joinToString(transform = JSONObject::quote)})", null)
+        if (!closed) web?.evaluateJavascript("$function(${arguments.joinToString(transform = JSONObject::quote)})", null)
     }
 
     fun close() {
         if (closed) return
-        closed = true
         call("room.end")
+        closed = true
         handler.postDelayed({ web?.destroy() }, GOODBYE_MS)
     }
 }

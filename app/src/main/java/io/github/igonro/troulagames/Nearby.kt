@@ -1,8 +1,11 @@
 package io.github.igonro.troulagames
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.mutableStateListOf
@@ -22,6 +25,10 @@ fun localAddresses(): List<String> = NetworkInterface.getNetworkInterfaces()?.to
     .flatMap { it.inetAddresses.toList() }
     .filter { it is Inet4Address && it.isSiteLocalAddress }
     .mapNotNull { it.hostAddress }
+
+/** Desde Android 17 hay que pedir permiso para usar la red local. */
+fun canUseLocalNetwork(context: Context) = Build.VERSION.SDK_INT < 37 ||
+    context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED
 
 /** Anuncia una sala en la red local. */
 class RoomAnnouncement(context: Context, name: String) {
