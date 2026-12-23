@@ -31,6 +31,8 @@ gh workflow run release.yml -f bump=minor
 | `minor` | 0.1.1 → 0.2.0 | Juegos o funciones nuevas |
 | `major` | 0.2.0 → 1.0.0 | Grandes cambios |
 
-El workflow calcula la versión a partir de la última etiqueta, pasa las pruebas, firma el APK y lo publica en Releases. Obtainium lo detecta desde ahí.
+El workflow calcula la versión a partir de la última etiqueta, pasa las pruebas, firma el APK y lo publica en Releases. Obtainium y la propia aplicación lo detectan desde ahí.
 
-Obtainium necesita poder leer las releases, así que el repositorio debe ser público para que el botón del README funcione para cualquiera.
+Las versiones ya instaladas buscan la última etiqueta `vX.Y.Z` y descargan `troula-games-X.Y.Z.apk`. No cambies esos nombres ni el del repositorio, o dejarán de actualizarse solas.
+
+Las releases se leen sin cuenta, así que el repositorio debe ser público.

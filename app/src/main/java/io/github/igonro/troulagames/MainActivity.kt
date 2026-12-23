@@ -123,6 +123,7 @@ private fun TroulaApp(party: Party) {
     }
 
     BackHandler(enabled = stack.size > 1, onBack = ::back)
+    UpdateDialog(party.updater)
 
     AnimatedContent(
         targetState = stack.last(),
@@ -138,6 +139,9 @@ private fun TroulaApp(party: Party) {
             when (screen) {
                 HOME -> HomeScreen(
                     people,
+                    // Actualizar cierra la aplicación, y con ella la sala.
+                    update = party.updater.available.takeIf { party.room == null },
+                    onUpdate = party.updater::ask,
                     onGame = { open(it.name) },
                     onConnect = { open(if (room == null) CONNECT else ROOM) },
                     onSettings = { open(SETTINGS) },
@@ -162,7 +166,7 @@ private fun TroulaApp(party: Party) {
                     ::back,
                     ::home,
                 )
-                SETTINGS -> SettingsScreen(settings, ::back)
+                SETTINGS -> SettingsScreen(settings, party.updater, roomOpen = party.room != null, ::back)
                 else -> {
                     val game = Game.valueOf(screen.substringAfter(':'))
                     when {

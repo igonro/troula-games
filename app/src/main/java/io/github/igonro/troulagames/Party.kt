@@ -8,18 +8,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 
 /** Lo que comparten todas las partidas. Sobrevive a los cambios de configuración, como el tema o el idioma. */
 class Party(private val application: Application) : ViewModel() {
     val settings = Settings(application)
     val decks = Decks(application)
     val effects = Effects(application, settings)
+    val updater = Updater(application, viewModelScope)
 
     /** Sala de varios móviles en la que está este. */
     var room by mutableStateOf<Room?>(null)
         private set
     var roomOptions by mutableStateOf(RoomOptions())
     private var announcement: RoomAnnouncement? = null
+
+    init {
+        // La versión de desarrollo se instala aparte y no se puede actualizar desde GitHub.
+        if (!BuildConfig.DEBUG) updater.checkIfDue()
+    }
 
     fun createRoom() {
         leaveRoom()

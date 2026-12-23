@@ -60,9 +60,16 @@ private enum class DeviceFilter(@param:StringRes val label: Int, val excluded: D
 /** Del grupo más pequeño al más grande que limita algún juego. */
 private val PlayerCounts = 2..20
 
-/** Catálogo. [room] son los nombres de quienes están en la sala, si este móvil tiene una abierta. */
+/** Catálogo. [room] son los nombres de quienes están en la sala, si este móvil tiene una abierta, y [update] la versión nueva, si la hay. */
 @Composable
-fun HomeScreen(room: List<String>?, onGame: (Game) -> Unit, onConnect: () -> Unit, onSettings: () -> Unit) {
+fun HomeScreen(
+    room: List<String>?,
+    update: String?,
+    onUpdate: () -> Unit,
+    onGame: (Game) -> Unit,
+    onConnect: () -> Unit,
+    onSettings: () -> Unit,
+) {
     var devices by rememberSaveable { mutableStateOf(DeviceFilter.ALL) }
     var players by rememberSaveable { mutableStateOf<Int?>(null) }
     val games = remember(devices, players) {
@@ -92,6 +99,7 @@ fun HomeScreen(room: List<String>?, onGame: (Game) -> Unit, onConnect: () -> Uni
                 }
             }
         }
+        if (update != null) item(span = { GridItemSpan(maxLineSpan) }) { UpdateBanner(update, onUpdate) }
         item(span = { GridItemSpan(maxLineSpan) }) { ConnectBanner(room, onConnect) }
         if (room != null) {
             roomGames(room.size, onGame)
@@ -153,6 +161,19 @@ private fun FilterRow(@DrawableRes icon: Int, @StringRes description: Int, chips
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(painterResource(icon), stringResource(description), Modifier.size(20.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), content = chips)
+    }
+}
+
+@Composable
+private fun UpdateBanner(version: String, onClick: () -> Unit) {
+    Surface(onClick, Modifier.fillMaxWidth(), shape = CardShape, color = MaterialTheme.colorScheme.primary) {
+        Row(Modifier.padding(16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_update), null, Modifier.size(32.dp))
+            Column {
+                Text(stringResource(R.string.update_banner), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.update_banner_action, version), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }
 

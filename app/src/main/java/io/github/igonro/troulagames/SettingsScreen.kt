@@ -20,7 +20,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SettingsScreen(settings: Settings, onBack: () -> Unit) {
+fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBack: () -> Unit) {
     DetailScreen(stringResource(R.string.settings_title), onBack) {
         Panel {
             Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleLarge)
@@ -45,6 +45,7 @@ fun SettingsScreen(settings: Settings, onBack: () -> Unit) {
             Toggle(stringResource(R.string.settings_sound), settings.sound, settings::changeSound)
             Toggle(stringResource(R.string.settings_vibration), settings.vibration, settings::changeVibration)
         }
+        UpdateSettings(updater, roomOpen)
         Text(
             stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
             color = MaterialTheme.colorScheme.onSurfaceVariant,

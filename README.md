@@ -10,7 +10,9 @@ Colección de juegos de fiesta para Android pensada para jugar con amigos y fami
 
 [<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Consíguela en Obtainium" height="54">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.igonro.troulagames%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Figonro%2Ftroula-games%22%2C%22author%22%3A%22igonro%22%2C%22name%22%3A%22Troula%20Games%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Etroula-games-.%2Aapk%24%5C%22%2C%5C%22about%5C%22%3A%5C%22Juegos%20de%20fiesta%20para%20jugar%20sin%20internet.%5C%22%7D%22%7D)
 
-Pulsa el botón desde un móvil con [Obtainium](https://github.com/ImranR98/Obtainium) para instalar la aplicación y recibir sus actualizaciones. También puedes descargar el APK desde [Releases](https://github.com/igonro/troula-games/releases/latest). Requiere Android 7 o posterior.
+Pulsa el botón desde un móvil con [Obtainium](https://github.com/ImranR98/Obtainium) para instalar la aplicación, o descarga el APK desde [Releases](https://github.com/igonro/troula-games/releases/latest). Requiere Android 7 o posterior.
+
+Al abrirse, la aplicación mira como mucho cada 6 horas si hay una versión nueva en Releases y se puede actualizar desde ella misma. Es lo único para lo que usa internet y se puede desactivar en Ajustes.
 
 ## Desarrollo
 
