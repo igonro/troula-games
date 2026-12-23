@@ -38,14 +38,14 @@
 ¿Quién esculpió El peine del viento, en San Sebastián?|Eduardo Chillida|Auguste Rodin|Miguel Ángel|Louise Bourgeois
 ¿Quién esculpió el Pórtico de la Gloria?|Maestro Mateo|Louise Bourgeois|Miguel Ángel|Gian Lorenzo Bernini
 ¿Quién esculpió arañas gigantes, como la del Guggenheim de Bilbao?|Louise Bourgeois|Gian Lorenzo Bernini|Eduardo Chillida|Maestro Mateo
-¿Qué arquitecto o arquitecta diseñó la Sagrada Familia?|Antoni Gaudí|I. M. Pei|Frank Lloyd Wright|Frank Gehry
-¿Qué arquitecto o arquitecta diseñó el museo Guggenheim de Bilbao?|Frank Gehry|I. M. Pei|Antoni Gaudí|Jørn Utzon
-¿Qué arquitecto o arquitecta diseñó la Ciudad de las Artes y las Ciencias de Valencia, en su mayor parte?|Santiago Calatrava|Jørn Utzon|Frank Lloyd Wright|I. M. Pei
-¿Qué arquitecto o arquitecta diseñó la pirámide de cristal del Louvre?|I. M. Pei|Antoni Gaudí|Oscar Niemeyer|Santiago Calatrava
-¿Qué arquitecto o arquitecta diseñó la Casa de la Cascada?|Frank Lloyd Wright|I. M. Pei|Oscar Niemeyer|Frank Gehry
-¿Qué arquitecto o arquitecta diseñó la Ópera de Sídney?|Jørn Utzon|Oscar Niemeyer|Lluís Domènech i Montaner|Santiago Calatrava
-¿Qué arquitecto o arquitecta diseñó los edificios principales de Brasilia?|Oscar Niemeyer|Jørn Utzon|Frank Lloyd Wright|Antoni Gaudí
-¿Qué arquitecto o arquitecta diseñó el Palau de la Música Catalana?|Lluís Domènech i Montaner|Santiago Calatrava|Antoni Gaudí|Frank Gehry
+¿Qué arquitecto diseñó la Sagrada Familia?|Antoni Gaudí|I. M. Pei|Frank Lloyd Wright|Frank Gehry
+¿Qué arquitecto diseñó el museo Guggenheim de Bilbao?|Frank Gehry|I. M. Pei|Antoni Gaudí|Jørn Utzon
+¿Qué arquitecto diseñó la Ciudad de las Artes y las Ciencias de Valencia, en su mayor parte?|Santiago Calatrava|Jørn Utzon|Frank Lloyd Wright|I. M. Pei
+¿Qué arquitecto diseñó la pirámide de cristal del Louvre?|I. M. Pei|Antoni Gaudí|Oscar Niemeyer|Santiago Calatrava
+¿Qué arquitecto diseñó la Casa de la Cascada?|Frank Lloyd Wright|I. M. Pei|Oscar Niemeyer|Frank Gehry
+¿Qué arquitecto diseñó la Ópera de Sídney?|Jørn Utzon|Oscar Niemeyer|Lluís Domènech i Montaner|Santiago Calatrava
+¿Qué arquitecto diseñó los edificios principales de Brasilia?|Oscar Niemeyer|Jørn Utzon|Frank Lloyd Wright|Antoni Gaudí
+¿Qué arquitecto diseñó el Palau de la Música Catalana?|Lluís Domènech i Montaner|Santiago Calatrava|Antoni Gaudí|Frank Gehry
 ¿En qué ciudad está el museo del Louvre?|París|Madrid|Bilbao|Ámsterdam
 ¿En qué ciudad está el museo del Prado?|Madrid|Nueva York|Florencia|Bilbao
 ¿En qué ciudad está el museo del Hermitage?|San Petersburgo|Londres|Nueva York|Figueres

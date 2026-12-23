@@ -116,15 +116,15 @@
 ¿Quién fue el emperador que quiso nombrar cónsul a su caballo, según se cuenta?|Calígula|Augusto|Trajano|Adriano
 ¿Quién fue el emperador filósofo, autor de las Meditaciones?|Marco Aurelio|Augusto|Nerón|Calígula
 ¿Quién fue el emperador nacido en Itálica que conquistó la Dacia?|Trajano|Marco Aurelio|Calígula|Adriano
-¿Qué rey o reina de España inauguró el Museo del Prado?|Fernando VII|Isabel II|Felipe VI|Felipe II
-¿Qué rey o reina de España fue llamado el Rey Prudente?|Felipe II|Felipe V|Isabel II|Felipe VI
-¿Qué rey o reina de España fue llamado el Hechizado?|Carlos II|Alfonso XIII|Carlos III|Felipe VI
-¿Qué rey o reina de España fue el primer Borbón español?|Felipe V|Felipe II|Fernando VII|Isabel II
-¿Qué rey o reina de España fue llamado el mejor alcalde de Madrid?|Carlos III|Felipe II|Carlos II|Fernando VII
-¿Qué rey o reina de España se exilió al proclamarse la Segunda República?|Alfonso XIII|Fernando VII|Felipe VI|Isabel II
-¿Qué rey o reina de España fue emperador del Sacro Imperio como Carlos V?|Carlos I|Isabel II|Felipe V|Fernando VII
-¿Qué rey o reina de España fue destronada por la Revolución de 1868?|Isabel II|Carlos III|Carlos I|Felipe II
-¿Qué rey o reina de España sucedió a Juan Carlos I?|Felipe VI|Isabel II|Felipe II|Carlos III
+¿Qué monarca español inauguró el Museo del Prado?|Fernando VII|Isabel II|Felipe VI|Felipe II
+¿Qué monarca español fue llamado el Rey Prudente?|Felipe II|Felipe V|Isabel II|Felipe VI
+¿Qué monarca español fue llamado el Hechizado?|Carlos II|Alfonso XIII|Carlos III|Felipe VI
+¿Qué monarca español fue el primer Borbón español?|Felipe V|Felipe II|Fernando VII|Isabel II
+¿Qué monarca español fue llamado el mejor alcalde de Madrid?|Carlos III|Felipe II|Carlos II|Fernando VII
+¿Qué monarca español se exilió al proclamarse la Segunda República?|Alfonso XIII|Fernando VII|Felipe VI|Isabel II
+¿Qué monarca español fue emperador del Sacro Imperio como Carlos V?|Carlos I|Isabel II|Felipe V|Fernando VII
+¿Qué monarca español fue destronado por la Revolución de 1868?|Isabel II|Carlos III|Carlos I|Felipe II
+¿Qué monarca español sucedió a Juan Carlos I?|Felipe VI|Isabel II|Felipe II|Carlos III
 ¿Qué presidente de Estados Unidos fue el primero?|George Washington|Thomas Jefferson|John F. Kennedy|Richard Nixon
 ¿Qué presidente de Estados Unidos emitió la Proclamación de Emancipación?|Abraham Lincoln|Jimmy Carter|Barack Obama|Ronald Reagan
 ¿Qué presidente de Estados Unidos dimitió por el caso Watergate?|Richard Nixon|John F. Kennedy|Thomas Jefferson|George Washington

@@ -192,7 +192,7 @@
 ¿Cómo se llama la sede del presidente de Italia?|Palacio del Quirinal|Palacio Chigi|Villa Borghese|Palacio Pitti
 ¿Cómo se llama el edificio con forma de cinco lados del ejército de Estados Unidos?|Pentágono|Capitolio|Hexágono|Langley
 ¿Cómo se llama el complejo fortificado donde está el Gobierno ruso?|Kremlin|Ermitage|Lubianka|Duma
-¿Cómo se llama el heredero de la Corona española?|Príncipe o princesa de Asturias|Príncipe o princesa de Gales|Duque o duquesa de Palma|Infante o infanta de España
+¿Cómo se llama el heredero de la Corona española?|Príncipe de Asturias|Príncipe de Gales|Duque de Palma|Infante de España
 ¿Cómo se llama la hija mayor de Felipe VI?|Leonor|Sofía|Letizia|Elena
 ¿Qué título tiene el heredero al trono británico?|Príncipe de Gales|Duque de York|Príncipe de Escocia|Duque de Sussex
 ¿Qué dinastía reina en España?|Borbón|Austria|Saboya|Trastámara
