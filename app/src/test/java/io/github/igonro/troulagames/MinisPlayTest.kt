@@ -20,7 +20,7 @@ class MinisPlayTest : PlayTest() {
     private var coins: List<Int>? = null
 
     /** Empieza el minijuego cuando ha caído en la casilla la segunda persona. */
-    private fun play(game: Game, vararg names: String = arrayOf("Ana", "Leo", "Sol", "Uxía"), teams: Boolean = false) = rule.runOnUiThread {
+    private fun play(game: Game, vararg names: String = arrayOf("Ana", "Leo", "Sabela", "Uxía"), teams: Boolean = false) = rule.runOnUiThread {
         val party = Party(rule.activity.application)
         rule.activity.setContent {
             TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, names.indices.map { if (teams) it % 2 else it }, onExit = {}) { coins = it }) }
@@ -45,8 +45,8 @@ class MinisPlayTest : PlayTest() {
     fun explainsWords() {
         play(Game.PALABRAS)
         // Vigila una persona al azar, que no adivina.
-        val watcher = listOf("Ana", "Sol", "Uxía").single { rule.onAllNodesWithText("Vigila $it").fetchSemanticsNodes().isNotEmpty() }
-        val (first, second) = listOf("Ana", "Sol", "Uxía") - watcher
+        val watcher = listOf("Ana", "Sabela", "Uxía").single { rule.onAllNodesWithText("Vigila $it").fetchSemanticsNodes().isNotEmpty() }
+        val (first, second) = listOf("Ana", "Sabela", "Uxía") - watcher
         tap("Empezar")
         rule.onNodeWithText(watcher).assertDoesNotExist()
         tap(first)
@@ -58,7 +58,7 @@ class MinisPlayTest : PlayTest() {
         shows("2 aciertos · $watcher vigila: 2")
         wait(46)
         rule.waitForIdle()
-        assertEquals(mapOf("Leo" to 2, watcher to 2, first to 1, second to 1), listOf("Ana", "Leo", "Sol", "Uxía").zip(coins!!).toMap())
+        assertEquals(mapOf("Leo" to 2, watcher to 2, first to 1, second to 1), listOf("Ana", "Leo", "Sabela", "Uxía").zip(coins!!).toMap())
     }
 
     @Test
@@ -106,7 +106,7 @@ class MinisPlayTest : PlayTest() {
     fun cluesGoAroundOnTheForehead() {
         play(Game.FRENTE)
         wait(5)
-        shows("Pista de Sol")
+        shows("Pista de Sabela")
         tap("Pasar")
         shows("Pista de Uxía")
         wait(CLUE_SECONDS + 1)
@@ -119,10 +119,10 @@ class MinisPlayTest : PlayTest() {
 
     @Test
     fun wrongTiltsCanBeCorrected() {
-        play(Game.FRENTE, "Ana", "Leo", "Sol")
+        play(Game.FRENTE, "Ana", "Leo", "Sabela")
         wait(5)
         repeat(cluesFor(2)) { tap("Pasar") }
-        tap("Sol")
+        tap("Sabela")
         tap("Continuar")
         assertCoins(0, 3, 3)
     }
@@ -141,7 +141,7 @@ class MinisPlayTest : PlayTest() {
     fun passesTheBomb() {
         play(Game.BOMBA)
         wait(46)
-        tap("Sol")
+        tap("Sabela")
         wait(46)
         tap("Ana")
         assertCoins(0, 4, 0, 4)
@@ -160,7 +160,7 @@ class MinisPlayTest : PlayTest() {
         rule.onNodeWithText("Leo prefiere esta").assertDoesNotExist()
         tap("Ver qué ha elegido Leo")
         shows("Leo prefiere esta")
-        listOf("Ana", "Sol", "Uxía", "Sol").forEach(::tap)
+        listOf("Ana", "Sabela", "Uxía", "Sabela").forEach(::tap)
         tap("Continuar")
         assertCoins(2, 3, 0, 2)
     }
@@ -178,8 +178,8 @@ class MinisPlayTest : PlayTest() {
 
     @Test
     fun votesForTheImpostorOnce() {
-        play(Game.IMPOSTOR, "Ana", "Leo", "Sol")
-        listOf("Ana", "Leo", "Sol").forEach {
+        play(Game.IMPOSTOR, "Ana", "Leo", "Sabela")
+        listOf("Ana", "Leo", "Sabela").forEach {
             tap("Soy $it")
             tap("Ocultar")
         }
@@ -192,7 +192,7 @@ class MinisPlayTest : PlayTest() {
     @Test
     fun drawsWithAFakeArtist() {
         play(Game.ARTISTA)
-        listOf("Ana", "Leo", "Sol", "Uxía").forEach {
+        listOf("Ana", "Leo", "Sabela", "Uxía").forEach {
             tap("Soy $it")
             tap("Ocultar")
         }
