@@ -2,6 +2,17 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- Más de 5.000 cartas nuevas para que tardéis mucho más en ver repeticiones.
+- Censurados pasa a tener 3.000 cartas, y El impostor, De más a menos, En la frente, Trazo sospechoso, Pista única y Garabato comparten ahora 2.400 palabras.
+- Menuda trola llega a 500 curiosidades, ¿Qué prefieres? a 400 dilemas y Oveja negra a 300 preguntas.
+- También hay muchas más cartas en En clave, La bomba, Sintonía, Caos cooperativo, Arriba España y Teléfono escacharrado.
+
+### 🐛 Correcciones
+
+- En Menuda trola, aclaramos algunas curiosidades que podían tener más de una respuesta correcta.
+
 ## [0.32.0] - 2026-12-23
 
 ### ✨ Nuevo

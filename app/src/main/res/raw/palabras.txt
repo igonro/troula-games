@@ -183,8 +183,8 @@ sobre: carta, sello, enviar, papel, cerrar, buzón, postal, dentro, cartero, dir
 regalo: cumpleaños, sorpresa, envolver, lazo, dar, Navidad, papel, caja, abrir, Reyes
 globo: aire, inflar, volar, explotar, fiesta, helio, aerostático, goma, pinchar, cumpleaños
 disfraz: carnaval, Halloween, vestirse, traje, personaje, máscara, ponerse, pirata, vestido, fiesta
-carnaval: disfraz, febrero, Cádiz, Río, máscara, chirigota, brasil, desfile, careta, martes
-fuegos artificiales: cielo, explotar, colores, fiesta, pólvora, cohete, petardo, noche, ruido, valencia
+carnaval: disfraz, febrero, Cádiz, Río, máscara, chirigota, Brasil, desfile, careta, martes
+fuegos artificiales: cielo, explotar, colores, fiesta, pólvora, cohete, petardo, noche, ruido, Valencia
 tatuaje: piel, tinta, aguja, dibujo, permanente, brazo, doler, ancla, borrar, marca
 bigote: pelo, labio, cara, barba, hombre, afeitar, Dalí, nariz, Mario, mostacho
 gafas: ver, ojos, cristales, sol, graduadas, montura, miope, vista, patillas, nariz
@@ -697,6 +697,1308 @@ zombi: muerto, cerebro, Walking Dead, andar, lento, comer, vivo, apocalipsis, Th
 zoo: animales, jaula, león, visitar, monos, entrada, cocodrilo, niños, excursión, jirafa
 zorro: astuto, animal, naranja, cola, espada, bosque, gallinas, zeta, antifaz, uvas
 zumo: naranja, exprimir, fruta, beber, piña, vitaminas, tetrabrik, desayuno, melocotón, pajita
+acampada: tienda, saco de dormir, camping, monte, hoguera, naturaleza, noche, mochila, linterna, excursión
+acera: calle, peatón, bordillo, caminar, baldosas, carretera, bici, andar, pisar, farola
+acróbata: circo, saltos, piruetas, trapecio, equilibrio, gimnasta, voltereta, aire, red, Cirque du Soleil
+acuario: peces, agua, cristal, pecera, zodiaco, tiburones, delfines, visitar, horóscopo, algas
+adivino: futuro, bola de cristal, cartas, tarot, predecir, brujo, mano, vidente, horóscopo, magia
+afeitarse: barba, cuchilla, espuma, maquinilla, bigote, cara, pelos, hombre, cortar, loción
+alambre: hilo, metal, espino, valla, doblar, fino, cable, funambulista, pinchar, gallinero
+albaricoque: fruta, naranja, hueso, verano, melocotón, mermelada, dulce, árbol, orejones, pequeño
+albóndiga: carne picada, bola, salsa, redonda, tomate, pelota, Ikea, guiso, freír, abuela
+alcachofa: verdura, hojas, ducha, corazón, huerta, pelar, Tudela, micrófono, verde, jamón
+aldea: pueblo, pequeño, rural, campo, pocos habitantes, gala, Astérix, casas, Galicia, global
+aletas: pies, nadar, buceo, pez, tiburón, mar, gafas, playa, goma, pato
+alicates: herramienta, apretar, cortar, pinzas, tenazas, metal, bricolaje, electricista, mango, cable
+almacén: guardar, cajas, mercancía, nave, tienda, stock, carretilla, depósito, grande, trastero
+almeja: marisco, concha, marinera, mar, mejillón, arena, berberecho, salsa verde, molusco, abrir
+almendra: fruto seco, turrón, árbol, cáscara, amarga, garrapiñada, mazapán, leche, flor, ojos
+alpinista: montaña, escalar, cumbre, Everest, cuerda, nieve, piolet, subir, arnés, cima
+altavoz: sonido, música, volumen, escuchar, micrófono, móvil, bluetooth, gritar, equipo, megafonía
+alubias: judías, legumbres, fabada, guiso, cuchara, pintas, chorizo, gases, remojo, habichuelas
+amanecer: sol, mañana, !atardecer, alba, madrugada, día, gallo, salir, horizonte, despertar
+amapola: flor, roja, campo, primavera, Monet, pétalos, trigo, silvestre, delicada, mayo
+ambientador: olor, spray, coche, pino, baño, perfume, aire, fragancia, enchufe, casa
+amigo invisible: regalo, Navidad, sorteo, papelito, secreto, oficina, adivinar, grupo, imaginario, presupuesto
+anchoa: pescado, lata, salada, Santoña, boquerón, pizza, aceite, pequeño, aperitivo, Cantábrico
+andén: tren, metro, estación, esperar, vía, pasajeros, parada, borde, maletas, Harry Potter
+anguila: pez, serpiente, resbaladiza, eléctrica, río, larga, fango, escurridiza, agua, mar
+animadora: pompones, partido, bailar, equipo, instituto, películas, coreografía, falda, apoyar, baloncesto
+anuncio: publicidad, televisión, spot, marca, vender, descanso, cartel, producto, eslogan, pausa
+anzuelo: pesca, caña, cebo, gusano, pez, gancho, picar, sedal, trampa, curvo
+aparcamiento: coche, parking, plaza, dejar, garaje, subterráneo, línea, ticket, gorrilla, maniobra
+aperitivo: vermut, antes de comer, tapa, aceitunas, picar, bar, patatas fritas, caña, domingo, entrante
+apio: verdura, tallo, verde, hojas, caldo, ensalada, crudo, fibra, adelgazar, rama
+archivador: papeles, guardar, carpeta, oficina, documentos, anillas, cajones, ordenar, clasificar, folios
+arma: pistola, disparar, guerra, cuchillo, espada, defensa, peligro, policía, fuego, matar
+armadura: caballero, metal, Edad Media, casco, hierro, castillo, espada, protección, Iron Man, lanza
+arquitecto: planos, edificios, casas, diseñar, obra, Gaudí, carrera, maqueta, aparejador, construir
+arroz con leche: postre, canela, dulce, abuela, cuchara, limón, azúcar, cazuela, Asturias, me quiero casar
+artista: arte, pintor, cantante, actor, talento, crear, famoso, escenario, obra, museo
+asa: taza, agarrar, coger, mango, bolso, maleta, olla, jarra, sujetar, cesta
+aspirina: pastilla, dolor de cabeza, Bayer, medicamento, farmacia, fiebre, efervescente, resaca, ibuprofeno, tomar
+atleta: deporte, correr, Olimpiadas, pista, saltar, medalla, entrenar, carrera, físico, marca
+auriculares: oídos, música, cascos, escuchar, móvil, cable, bluetooth, orejas, inalámbricos, sonido
+autocaravana: viajar, casa, ruedas, camping, vacaciones, furgoneta, dormir, carretera, remolque, cama
+autoescuela: carnet, conducir, coche, examen, profesor, prácticas, teórico, volante, L, aprender
+autostop: dedo, pulgar, carretera, coche, viajar, mochilero, gratis, parar, llevar, desconocido
+avellana: fruto seco, Nutella, ardilla, árbol, cáscara, chocolate, turrón, crema, redonda, marrón
+avería: coche, estropeado, grúa, taller, arreglar, mecánico, fallo, roto, lavadora, técnico
+axila: sobaco, brazo, pelos, desodorante, sudor, olor, cosquillas, depilar, hombro, debajo
+azafrán: paella, especia, amarillo, caro, flor, hebras, La Mancha, color, arroz, condimento
+azotea: tejado, terraza, edificio, arriba, ropa, tender, ático, último piso, vistas, antenas
+azulejo: baño, cocina, pared, cerámica, baldosa, pegar, cuadrado, mosaico, Portugal, alicatar
+babero: bebé, comer, mancha, cuello, papilla, atar, ropa, babas, tela, marisco
+babosa: caracol, sin concha, lenta, pegajosa, huerto, lechuga, húmeda, animal, rastro, asco
+bacalao: pescado, salado, pil-pil, Semana Santa, desalar, Vizcaína, Noruega, croquetas, cortar, buñuelos
+bache: hoyo, carretera, coche, agujero, asfalto, salto, mala racha, rueda, superar, suelo
+balanza: frutería, pesar, platillos, justicia, libra, zodiaco, equilibrio, kilos, báscula, inclinar
+balneario: aguas termales, spa, relajarse, salud, masaje, baños, abuelos, Imserso, piscina, descanso
+bambú: caña, panda, China, planta, verde, tallo, madera, Asia, flexible, mueble
+banda sonora: película, música, canciones, cine, compositor, serie, Oscar, John Williams, disco, escenas
+bandeja: camarero, llevar, servir, platos, comedor, plata, horno, vasos, entrada, correo
+bandido: ladrón, Curro Jiménez, robar, forajido, Oeste, caballo, delincuente, sierra, pistola, antifaz
+baño de espuma: lujo, burbujas, relajarse, jabón, agua caliente, patito, velas, sales, sumergirse, gel
+bar: cerveza, camarero, beber, tapas, barra, café, taberna, cañas, terraza, copas
+baraja: cartas, naipes, juego, mazo, póquer, mus, oros, sota, ases, Fournier
+barandilla: escalera, agarrarse, balcón, hierro, apoyarse, barrotes, caerse, pasamanos, deslizarse, protección
+barbero: peluquero, afeitar, bigote, navaja, tijeras, Sevilla, hombres, corte, Fígaro, sillón
+barbilla: mentón, cara, papada, boca, hoyuelo, debajo, mandíbula, perilla, tocar, puñetazo
+barco pirata: calavera, bandera, parque de atracciones, tesoro, mar, loro, Jack Sparrow, cañones, vela, abordaje
+barra de pan: baguette, panadería, miga, corteza, bocadillo, harina, horno, comprar, rebanadas, desayuno
+barrer: escoba, recogedor, suelo, limpiar, polvo, cepillo, pelusas, fregar, casa, hojas
+barril: tonel, cerveza, vino, madera, petróleo, pirata, redondo, bodega, rodar, Donkey Kong
+barro: agua, tierra, lodo, mancharse, cerdo, arcilla, charco, alfarero, botas, lluvia
+báscula: farmacia, pesar, kilos, baño, gramos, cocina, dieta, números, balanza, engordar
+bata: casa, médico, blanca, ropa, abrigada, levantarse, laboratorio, albornoz, cinturón, cola
+bellota: encina, cerdo ibérico, jamón, árbol, fruto, ardilla, roble, Ice Age, otoño, dehesa
+berenjena: verdura, morada, lila, Almagro, rellena, pisto, frita, miel, huerta, musaca
+besugo: pescado, horno, Navidad, diálogo, mar, tonto, ojos, Nochebuena, espinas, dorada
+biblia: libro, Dios, religión, Jesús, evangelios, testamento, sagrada, cristianos, Moisés, iglesia
+bicho bola: insecto, enrollarse, gris, piedra, jardín, redondo, patas, tocar, cochinilla, humedad
+bidé: baño, lavarse, trasero, agua, váter, grifo, pies, partes íntimas, sanitario, Francia
+bikini: baño, playa, dos piezas, bañador, verano, sujetador, braguita, piscina, sándwich, mixto
+bingo: cartón, números, bolas, línea, premio, cantar, tachar, bombo, azar, jubilados
+bizcocho: tarta, horno, yogur, harina, huevos, dulce, merienda, molde, esponjoso, levadura
+bodega: vino, barriles, sótano, barco, guardar, botellas, cata, avión, maletas, viñedo
+bofetada: tortazo, mano, cara, golpe, pegar, mejilla, guantazo, cachete, Will Smith, sopapo
+bola de cristal: futuro, adivina, bruja, vidente, predecir, magia, feria, redonda, programa, Alaska
+bola de nieve: lanzar, guerra, invierno, fría, muñeco, crecer, adorno, agitar, blanca, rodar
+bolera: bolos, pleno, bola, pista, jugar, zapatos, tirar, derribar, diez, ocio
+bolsillo: pantalón, meter, llaves, móvil, monedas, chaqueta, agujero, mano, libro, guardar
+bolsa de basura: negra, plástico, tirar, contenedor, cubo, desperdicios, atar, rollo, reciclar, llenar
+bomba: explotar, TNT, guerra, atómica, mecha, desactivar, agua, inflar, reloj, piscina
+boquerón: pescado, vinagre, anchoa, frito, tapa, Málaga, aceite, ajo, perejil, pequeño
+bostezo: sueño, boca, abrir, aburrimiento, cansancio, contagioso, hambre, dormir, taparse, aire
+botijo: agua, barro, fresca, beber, pitorro, verano, cántaro, pueblo, chorro, España
+botiquín: tiritas, medicamentos, alcohol, vendas, primeros auxilios, caja, cruz roja, herida, gasas, baño
+botón: camisa, coser, ojal, apretar, pulsar, ascensor, ropa, abrochar, mando, redondo
+brasero: calor, mesa camilla, carbón, invierno, faldas, pies, abuela, estufa, picón, eléctrico
+brócoli: verdura, verde, árbol, coliflor, niños, hervir, sano, dieta, vapor, flores
+broma: chiste, inocentes, gracia, reírse, engaño, pesada, cámara oculta, burla, chasco, en serio
+bronceador: sol, playa, crema, moreno, piel, protector, verano, untar, aceite, quemarse
+brocha: pintar, pincel, maquillaje, pared, pelos, afeitar, gorda, bote, mango, rodillo
+búfalo: toro, cuernos, mozzarella, animal, bisonte, África, grande, manada, leche, agua
+buitre: ave, carroña, desierto, volar, muertos, calvo, rapaz, aprovechado, círculos, Monfragüe
+búnker: refugio, guerra, subterráneo, hormigón, golf, arena, bombas, escondite, nuclear, seguro
+buñuelo: dulce, frito, viento, Todos los Santos, crema, bacalao, bola, Fallas, calabaza, masa
+burbuja: jabón, pompa, aire, gas, explotar, champán, redonda, inmobiliaria, Freixenet, envolver
+butaca: sillón, cine, teatro, sentarse, entrada, sofá, fila, cómodo, patio, brazos
+caballito de mar: pez, océano, hipocampo, cola, pequeño, macho, embarazado, nadar, corales, enroscado
+cabalgata: Reyes Magos, caramelos, desfile, enero, carrozas, camellos, Navidad, calle, niños, pajes
+cabaña: madera, bosque, choza, montaña, pequeña, árbol, leña, refugio, rústica, Tío Tom
+cabeza: pelo, cuello, cerebro, pensar, sombrero, cráneo, cara, dolor, casco, frente
+cabina telefónica: móvil, monedas, llamar, calle, Superman, cristal, antigua, Londres, roja, auricular
+cable: enchufe, electricidad, corriente, cargador, conectar, enredado, alargador, teléfono, pelar, internet
+cacahuete: fruto seco, cáscara, maní, mono, elefante, Mister Peanut, crema, salado, aperitivo, alergia
+cachorro: perro, cría, bebé, león, pequeño, mascota, juguetón, tierno, lobo, adoptar
+cadena: eslabones, bici, atar, perro, collar, televisión, canal, tirar, váter, preso
+cadera: cintura, hueso, mover, Shakira, pelvis, prótesis, abuelos, bailar, caerse, operación
+cafetera: cortado, desayuno, italiana, cápsulas, Nespresso, hervir, filtro, enchufe, fuego, expreso
+cafetería: tostada, camarero, desayuno, bar, tomar, mesas, terraza, cruasán, barra, merienda
+caja registradora: tienda, dinero, dependiente, cobrar, supermercado, tique, billetes, monedas, pagar, cambio
+cajón: abrir, mueble, guardar, mesilla, calcetines, sastre, flamenco, cómoda, tirador, escritorio
+calabacín: verdura, verde, crema, pepino, tortilla, huerta, alargado, puré, pisto, rellenar
+calamar: tinta, mar, tentáculos, romana, rabas, bocadillo, pulpo, sepia, molusco, Madrid
+caldo: sopa, pollo, cocido, hervir, huesos, líquido, puchero, Aneto, consomé, abuela
+calefacción: calor, radiador, invierno, frío, caldera, gas, encender, factura, casa, termostato
+calle: ciudad, acera, número, plaza, avenida, coches, salir, nombre, vecinos, peatonal
+calzador: zapato, talón, meter, pie, alargado, ayuda, entrar, plástico, agacharse, hotel
+calzoncillos: ropa interior, hombre, bragas, slip, bóxer, pantalón, Abanderado, trasero, debajo, gayumbos
+cama: dormir, colchón, almohada, sábanas, noche, acostarse, somier, mueble, litera, descansar
+cama elástica: saltar, botar, niños, muelles, red, trampolín, jardín, feria, volteretas, goma
+camaleón: color, cambiar, reptil, lengua, lagarto, camuflaje, insectos, ojos, mimetizarse, Rango
+caminar: andar, pasos, pies, pasear, correr, zapatos, senderismo, despacio, piernas, peatón
+camión de la basura: noche, contenedores, barrenderos, recoger, ruido, olor, verde, municipal, vertedero, grande
+camisa: botones, cuello, mangas, planchar, corbata, ropa, puños, blusa, elegante, once varas
+campamento: verano, niños, monitores, tiendas, literas, hoguera, scouts, naturaleza, colonias, mochila
+campeón: ganar, primero, medalla, trofeo, copa, título, mejor, liga, mundo, victoria
+campo de fútbol: césped, portería, estadio, balón, gradas, partido, jugadores, árbitro, área, Bernabéu
+canario: pájaro, amarillo, jaula, cantar, Islas, Piolín, ave, pico, Tenerife, alpiste
+candado: llave, cerrar, taquilla, bici, seguridad, combinación, puente, maleta, abrir, enamorados
+candelabro: velas, brazos, luz, plata, iglesia, castillo, mesa, Lumière, antiguo, judío
+canela: especia, arroz con leche, rama, polvo, marrón, postre, árbol, olor, natillas, azúcar
+canelones: pasta, rellenos, bechamel, carne, San Esteban, horno, lasaña, Italia, gratinar, tubo
+canica: bola, cristal, jugar, gua, niños, patio, redonda, pequeña, rodar, colores
+canoa: barca, remo, río, piragua, kayak, indios, madera, navegar, agua, Pocahontas
+cantimplora: agua, beber, excursión, botella, mochila, senderismo, soldado, sed, tapón, metal
+cañón: guerra, bala, disparar, pirata, pólvora, Colorado, barranco, mecha, hombre bala, confeti
+capa: superhéroe, Superman, ropa, torero, vampiro, invisible, cebolla, Caperucita, pintura, Batman
+capucha: cabeza, sudadera, abrigo, lluvia, tapar, gorro, cordones, chubasquero, Caperucita, nuca
+caracola: mar, playa, oído, concha, escuchar, olas, arena, sonar, nácar, espiral
+carbón: negro, Reyes Magos, mina, barbacoa, quemar, malo, leña, dulce, vegetal, locomotora
+caries: diente, dentista, agujero, muela, azúcar, caramelos, empaste, dolor, cepillarse, boca
+carnet de conducir: autoescuela, coche, examen, puntos, DGT, permiso, teórico, dieciocho, multa, foto
+carpeta: folios, apuntes, gomas, anillas, colegio, documentos, guardar, ordenador, archivos, forrar
+carpintero: madera, muebles, sierra, martillo, serrín, pájaro, Geppetto, San José, clavos, taller
+carrera de sacos: saltar, meterse, fiestas, pueblo, niños, competición, caerse, tela, juego, meta
+carretera: coches, asfalto, autopista, viajar, curvas, camino, arcén, conducir, nacional, kilómetros
+carretilla: obra, albañil, una rueda, llevar, empujar, jardín, cargar, cemento, tierra, mango
+carroza: desfile, caballos, princesa, Cenicienta, calabaza, rey, carnaval, boda, anticuado, caramelos
+cartel: anuncio, póster, pared, letras, señal, película, toros, pegar, rótulo, letrero
+cartera: dinero, bolsillo, billetes, monedero, tarjetas, colegio, mochila, ladrón, DNI, piel
+casa rural: pueblo, campo, fin de semana, alquilar, chimenea, amigos, naturaleza, turismo, puente, montaña
+casa del árbol: madera, niños, escalera, rama, jardín, escondite, Bart Simpson, construir, alta, club
+cascabel: sonar, gato, serpiente, collar, campanilla, Navidad, ruido, trineo, redondo, poner
+cascada: agua, río, caer, catarata, montaña, Niágara, salto, chorro, roca, Iguazú
+cascanueces: cáscara, partir, ballet, Chaikovski, soldado, Navidad, turrón, herramienta, apretar, avellanas
+cáscara: huevo, plátano, nuez, pelar, piel, fruta, corteza, tirar, dura, resbalar
+castañuelas: flamenco, sevillanas, dedos, bailar, instrumento, palillos, folclórica, ruido, Andalucía, jota
+catedral: iglesia, gótica, Burgos, misa, obispo, Santiago, vidrieras, torre, grande, Notre Dame
+cazador: escopeta, animales, coto, perro, monte, conejo, Bambi, disparar, ciervo, Blancanieves
+cebra: rayas, África, caballo, paso de peatones, blanca y negra, sabana, animal, Madagascar, león, zoo
+ceja: ojo, pelo, frente, depilar, levantar, pinzas, cara, pestaña, Ancelotti, fruncir
+celda: cárcel, preso, barrotes, monje, Excel, encerrado, rejas, convento, abeja, prisión
+cena: noche, comida, Nochebuena, acostarse, Última, romántica, ligera, restaurante, empresa, velas
+cenicero: tabaco, cigarro, colillas, fumar, mesa, cristal, bar, apagar, humo, puro
+centollo: marisco, Galicia, pinzas, patas, nécora, mar, caro, Navidad, cangrejo, buey
+ceniza: fuego, quemar, polvo, gris, cigarro, volcán, miércoles, chimenea, incineración, Fénix
+centro comercial: tiendas, compras, cine, aparcamiento, escaleras mecánicas, sábado, rebajas, ropa, grande, hamburguesería
+cera: vela, depilar, abeja, pintar, oídos, derretir, museo, Manley, colmena, suelo
+cerámica: barro, arcilla, alfarería, horno, jarrón, platos, Talavera, torno, azulejo, Ghost
+cerilla: fuego, encender, fósforo, caja, mechero, cabeza, madera, rascar, llama, vendedora
+cerrajero: llave, puerta, abrir, ganzúa, urgencias, copia, olvidar, profesión, bombín, ladrón
+césped: hierba, jardín, verde, cortar, regar, fútbol, pisar, artificial, parque, segar
+cesta: mimbre, compra, fruta, Navidad, canasta, asa, Caperucita, huevos, baloncesto, picnic
+chaleco: antibalas, reflectante, sin mangas, ropa, salvavidas, botones, traje, amarillo, triángulos, abrigo
+chalet: casa, jardín, piscina, adosado, rico, urbanización, sierra, unifamiliar, grande, garaje
+champiñón: seta, hongo, Mario Bros, ajillo, blanco, lata, sombrero, pizza, bosque, plancha
+chanclas: playa, piscina, pies, verano, sandalias, dedo, zapatillas, goma, ducha, arena
+chándal: deporte, gimnasio, sudadera, pantalón, cómodo, Adidas, correr, mercadillo, ropa, táctel
+chapa: metal, botella, tapón, pin, coche, pintura, jugar, solapa, lata, taller
+chaqueta: ropa, abrigo, americana, traje, cremallera, mangas, botones, cazadora, ponerse, vaquera
+chichón: golpe, cabeza, bulto, hinchazón, caerse, hielo, frente, dolor, moratón, huevo
+chimpancé: mono, plátano, simio, selva, Tarzán, Chita, gorila, peludo, inteligente, primate
+chincheta: pinchar, corcho, pared, clavar, póster, punta, tablón, sentarse, broma, redonda
+chirimoya: fruta, pepitas, verde, dulce, blanca, Granada, semillas negras, otoño, escamas, tropical
+chiringuito: playa, bar, arena, verano, sardinas, paella, cerveza, Georgie Dann, tinto de verano, negocio
+chistera: mago, sombrero, conejo, alto, negro, magia, elegante, frac, truco, Monopoly
+chocolate con churros: desayuno, merienda, mojar, Nochevieja, taza, espeso, porras, San Ginés, caliente, dulce
+chófer: conductor, coche, particular, limusina, rico, gorra, autobús, uniforme, llevar, volante
+chubasquero: lluvia, impermeable, abrigo, mojarse, capucha, amarillo, plástico, paraguas, Pescanova, ropa
+ciclista: bici, pedalear, Tour, casco, maillot, Induráin, carrera, Vuelta, ruedas, pelotón
+cielo: azul, nubes, estrellas, infierno, arriba, Dios, pájaros, avión, sol, paraíso
+ciempiés: patas, bicho, insecto, muchas, gusano, andar, zapatos, largo, milpiés, miriápodo
+científico: laboratorio, experimentos, investigar, bata, Einstein, inventor, fórmulas, microscopio, loco, descubrir
+ciervo: cuernos, bosque, Bambi, venado, cornamenta, berrea, caza, reno, animal, Navidad
+cinta adhesiva: celo, pegar, rollo, papel, transparente, fixo, envolver, americana, cortar, aislante
+cinta métrica: medir, flexible, centímetros, enrollar, costurera, carpintero, amarilla, longitud, regla, sastre
+ciprés: árbol, cementerio, alto, alargado, Silos, puntiagudo, verde, seto, muertos, Van Gogh
+cíclope: un ojo, gigante, Ulises, Polifemo, mitología, monstruo, griego, Odisea, X-Men, frente
+ciruela: fruta, pasa, morada, hueso, estreñimiento, árbol, Claudia, amarilla, mermelada, verano
+cirujano: operar, médico, bisturí, quirófano, hospital, anestesia, estética, mascarilla, guantes, cicatriz
+ciudad: pueblo, calles, edificios, grande, alcalde, habitantes, coches, Madrid, urbano, capital
+clase: colegio, aula, profesor, alumnos, pizarra, social, lección, primera, pupitre, recreo
+clavel: flor, rojo, solapa, Sevilla, Portugal, revolución, pétalos, ramo, feria, oreja
+clavo: martillo, pared, punta, agujero, tornillo, colgar, especia, ardiendo, hierro, Cristo
+claxon: coche, pitar, bocina, ruido, volante, atasco, tocar, pito, enfadado, avisar
+clínica: médico, hospital, dental, privada, paciente, veterinario, consulta, enfermeras, salud, operación
+cocido madrileño: garbanzos, sopa, chorizo, morcilla, vuelcos, puchero, repollo, invierno, fideos, legumbre
+coche de choque: feria, golpes, fichas, volante, atracción, música, niños, pista, chispas, verbena
+coche de policía: sirena, patrulla, luces, azul, ladrón, persecución, zeta, guardia, agentes, detener
+codo: brazo, articulación, hincar, doblar, tenis, antebrazo, apoyar, mesa, empinar, tacaño
+cojín: sofá, almohada, blando, sentarse, funda, pedorretas, adorno, plumas, cama, apoyar
+colador: agujeros, escurrir, pasta, filtrar, cocina, zumo, infusión, grumos, verduras, harina
+coleta: pelo, goma, recogido, torero, niña, trenza, peinado, caballo, atar, moño
+coliflor: verdura, blanca, brócoli, olor, hervir, col, bechamel, gratinada, rebozada, huerta
+colmena: abejas, miel, panal, apicultor, reina, enjambre, Cela, cera, celdas, zumbido
+colmillo: diente, Drácula, vampiro, elefante, marfil, perro, afilado, morder, lobo, jabalí
+colonia: perfume, olor, frasco, Nenuco, fragancia, país, conquista, hormigas, verano, desodorante
+comedor: almorzar, mesa, colegio, salón, sillas, escolar, menú, cocina, bandeja, sala
+cómic: tebeo, viñetas, dibujos, historieta, superhéroes, Mortadelo, manga, bocadillos, Tintín, leer
+comida basura: hamburguesa, pizza, McDonald’s, grasa, chuches, rápida, patatas fritas, insana, engordar, refrescos
+compás: círculo, dibujo, punta, lápiz, música, ritmo, plástica, geometría, mina, brújula
+comunión: niños, iglesia, vestido blanco, marinero, misa, hostia, banquete, mayo, regalos, primera
+concha: mar, playa, caracola, almeja, vieira, tortuga, peregrino, caparazón, Velasco, apuntador
+conductor: coche, volante, autobús, chófer, piloto, carnet, pasajeros, electricidad, programa, manejar
+confeti: papelitos, fiesta, lanzar, colores, serpentinas, Carnaval, cumpleaños, cañón, celebración, barrer
+consola: videojuegos, PlayStation, Nintendo, mando, jugar, Xbox, Switch, pantalla, mueble, Game Boy
+contenedor: basura, reciclaje, amarillo, vidrio, tirar, barco, mercancías, calle, camión, escombros
+copo de nieve: blanco, frío, invierno, hielo, caer, cielo, distinto, cristal, derretirse, estrella
+coral: mar, arrecife, rojo, canto, coro, Australia, voces, barrera, buceo, pólipo
+cordero: oveja, asado, carne, cría, chuletas, borrego, lechal, Dios, silencio, Norit
+coro: cantar, voces, iglesia, director, grupo, góspel, canciones, orfeón, villancicos, a la vez
+corral: gallinas, animales, granja, cerca, cerdos, teatro, gallo, vallado, comedias, pueblo
+correr: deprisa, piernas, carrera, footing, atleta, sudar, caminar, running, huir, maratón
+cortacésped: jardín, hierba, máquina, segar, motor, ruido, verde, cuchillas, empujar, chalet
+cortaúñas: manos, pies, tijeras, lima, manicura, alicates, dedos, metal, neceser, pequeño
+cortina: ventana, tela, correr, ducha, humo, sol, barra, tapar, visillo, persiana
+cosecha: recoger, campo, trigo, agricultor, vendimia, siembra, vino, año, fruto, propia
+crema solar: playa, protector, piel, quemarse, verano, factor, bronceado, untar, Nivea, espalda
+cremallera: subir, bajar, pantalón, dientes, abrochar, chaqueta, maleta, atascar, cierre, bragueta
+cromo: álbum, colección, cambiar, sobre, pegar, futbolistas, repetido, Panini, niños, estampa
+cronómetro: tiempo, medir, segundos, reloj, carrera, parar, árbitro, contar, décimas, marca
+crucigrama: palabras, casillas, horizontal, vertical, periódico, pasatiempo, letras, definiciones, boli, autodefinido
+cruce: calles, carretera, semáforo, caminos, esquina, rotonda, cables, mezcla, peatones, stop
+cubito de hielo: frío, congelador, bebida, agua, vaso, cuadrado, derretirse, refresco, cubata, enfriar
+cubo de basura: tirar, cocina, bolsa, tapa, desperdicios, reciclar, contenedor, papelera, olor, pedal
+cubo de Rubik: colores, girar, caras, puzle, resolver, inteligencia, cuadrados, juguete, ochenta, récord
+cucaracha: bicho, insecto, asco, negra, plaga, pisar, canción, patitas, zapatilla, antenas
+cuento: historia, libro, niños, dormir, leer, narrar, hadas, Caperucita, érase una vez, lechera
+cuerda: atar, soga, saltar, comba, guitarra, nudo, tender, escalar, reloj, floja
+cuerno: toro, cabeza, asta, rinoceronte, infidelidad, África, ciervo, cabra, unicornio, pitón
+cuervo: pájaro, negro, ojos, pico, graznar, Edgar Allan Poe, mal agüero, ave, espantar, urraca
+culebra: serpiente, reptil, víbora, arrastrarse, veneno, campo, larga, telenovela, lengua, silbar
+cuñado: hermano, familia, Nochebuena, pareja, marido, sabelotodo, político, boda, opinar, parentesco
+curva: carretera, girar, recta, coche, peligro, frenar, volante, cerrada, señal, mareo
+cuscús: sémola, Marruecos, árabe, trigo, verduras, cordero, granitos, comida, pollo, África
+damas: tablero, fichas, ajedrez, blancas y negras, juego, comer, caballeros, reina, soplar, casillas
+dátil: palmera, desierto, fruta, hueso, beicon, dulce, árabes, oasis, marrón, Elche
+dedal: coser, dedo, aguja, costura, pinchar, metal, protección, abuela, pequeño, Peter Pan
+dedo: mano, uña, pie, índice, pulgar, anillo, señalar, chupar, meñique, cinco
+delantal: cocina, mancha, chef, ropa, fregar, atar, mandil, bolsillo, carnicero, peto
+delantero: fútbol, gol, marcar, portero, atacante, equipo, defensa, goleador, Messi, ariete
+demonio: diablo, infierno, cuernos, rojo, malo, ángel, tridente, Satanás, rabo, Tasmania
+dentadura postiza: dientes, abuelo, vaso, quitar, falsa, encías, boca, pegamento, Corega, noche
+depiladora: pelos, piernas, cera, láser, máquina, arrancar, dolor, axilas, cuchilla, Braun
+desayuno: mañana, café, tostadas, leche, galletas, comida, levantarse, cereales, zumo, diamantes
+descapotable: coche, parabrisas, techo, verano, viento, deportivo, abrir, lujo, pelo, plegable
+desfile: militar, marchar, carrozas, modelos, pasarela, calle, soldados, Hispanidad, bandas, moda
+desmayo: perder el conocimiento, caerse, mareo, suelo, desvanecerse, sangre, calor, piernas en alto, lipotimia, emoción
+desodorante: axila, sudor, olor, spray, roll-on, ducha, aplicar, Rexona, sobaco, perfume
+despedida de soltero: boda, novio, fiesta, amigos, disfraz, juerga, casarse, fin de semana, cena, ridículo
+destornillador: tornillo, herramienta, apretar, girar, estrella, punta plana, bricolaje, mango, caja, llave
+detector de metales: playa, pitar, aeropuerto, buscar, tesoro, monedas, arco, control, seguridad, anillo
+diadema: pelo, cabeza, princesa, corona, adorno, peinado, tiara, flequillo, niña, sujetar
+diana: dardos, centro, tiro, flechas, puntería, círculos, lanzar, blanco, Lady Di, toque
+dibujos animados: niños, televisión, Disney, caricaturas, Simpsons, Mickey Mouse, Pixar, infancia, series, Clan
+diente: boca, muela, dentista, masticar, blanco, ratoncito Pérez, ajo, cepillo, morder, sonrisa
+diente de leche: bebé, caerse, ratoncito Pérez, niños, almohada, moneda, primeros, encía, moverse, definitivo
+dinamita: explotar, demoler, mecha, cartucho, Nobel, mina, pólvora, TNT, Coyote, volar
+diploma: título, curso, premio, colgar, aprobar, certificado, enmarcar, orla, graduación, pergamino
+disc-jockey: música, cabina, platos, pinchar, DJ, fiesta, mezclar, sesión, auriculares, David Guetta
+discoteca: bailar, música, noche, portero, fiesta, copas, pista, luces, ligar, fiebre del sábado
+documental: televisión, La 2, animales, naturaleza, siesta, reportaje, real, leones, National Geographic, narrador
+dominó: fichas, puntos, pito doble, bar, abuelos, efecto, pieza, cerrar, seis, mesa
+dorada: pescado, lubina, sal, horno, oro, mar, piscifactoría, amarilla, época, espinas
+duna: arena, desierto, playa, montículo, viento, camello, Maspalomas, película, Sáhara, especia
+duquesa: noble, Alba, título, palacio, marquesa, condesa, aristocracia, Cayetana, rica, sangre azul
+echar gasolina: estación de servicio, coche, surtidor, depósito, manguera, combustible, pagar, Repsol, diésel, llenar
+edificio: pisos, construcción, casa, plantas, ascensor, rascacielos, bloque, vecinos, ciudad, portal
+edredón: cama, abrigar, invierno, nórdico, plumas, manta, colcha, funda, dormir, calor
+elfo: orejas puntiagudas, Legolas, Papá Noel, duende, Señor de los Anillos, Dobby, bosque, arco, mágico, fantasía
+empanada: Galicia, atún, masa, horno, relleno, mental, argentina, hojaldre, pisto, despistado
+empanadilla: atún, freír, masa, tomate, Móstoles, pequeña, horno, rellena, media luna, Encarna
+empate: iguales, partido, tablas, marcador, ganar, perder, cero a cero, prórroga, reparto, punto
+emperador: Roma, imperio, César, Napoleón, rey, trono, Japón, pez espada, Nerón, pingüino
+encía: diente, boca, sangrar, dentista, rosa, muela, cepillado, gingivitis, bebé, mandíbula
+enfadarse: cabreo, gritar, discutir, rabia, ira, !calmarse, mosqueo, ceño, molestarse, morros
+ensaimada: Mallorca, dulce, azúcar glas, espiral, avión, bollo, caja, desayuno, Baleares, manteca
+ensaladilla rusa: patata, mayonesa, atún, guisantes, zanahoria, tapa, huevo duro, verano, salmonela, aceitunas
+entierro: cementerio, muerto, funeral, ataúd, tumba, luto, flores, sardina, llorar, tanatorio
+equilibrista: circo, cuerda floja, altura, barra, funambulista, caerse, red, andar, alambre, malabares
+erupción: volcán, lava, La Palma, ceniza, piel, granos, explotar, Pompeya, magma, sarpullido
+escalera de caracol: espiral, vueltas, subir, peldaños, redonda, mareo, torre, faro, girar, estrecha
+escaparate: tienda, cristal, maniquí, mirar, ropa, exhibir, calle, rebajas, vitrina, comercio
+escarabajo: insecto, bicho, negro, Volkswagen, Egipto, pelotero, Beatles, caparazón, coche, Kafka
+escayola: yeso, brazo roto, pierna, firmar, fractura, muletas, hueso, blanca, picor, techo
+escenario: teatro, actores, concierto, telón, actuar, tablas, público, focos, cantante, crimen
+escorpión: veneno, cola, picar, aguijón, desierto, alacrán, zodiaco, pinzas, noviembre, horóscopo
+escritor: libros, novela, autor, Cervantes, pluma, firma, poeta, leer, inspiración, historias
+escritorio: mesa, estudiar, ordenador, cajones, oficina, silla, pantalla, flexo, carpetas, deberes
+escudo: espada, protección, guerrero, Capitán América, equipo, bandera, armadura, caballero, emblema, defenderse
+esgrima: espada, florete, careta, deporte, blanco, sable, tocado, pinchar, Olimpiadas, duelo
+esmoquin: traje, pajarita, boda, elegante, James Bond, gala, chaqueta, negro, etiqueta, pingüino
+espárrago: verdura, Navarra, lata, blanco, triguero, mayonesa, pipí, punta, verde, freír
+espalda: columna, dolor, mochila, hombros, detrás, masaje, nadar, pecho, lumbago, dorsal
+espantapájaros: paja, campo, huerto, cuervos, muñeco, asustar, Mago de Oz, ropa vieja, sombrero, cosecha
+espectador: público, ver, teatro, cine, televisión, butaca, mirar, audiencia, partido, testigo
+espina: pescado, rosa, pinchar, clavada, atragantarse, dorsal, cactus, Cristo, quitar, bífida
+espinaca: Popeye, verde, hojas, verdura, hierro, fuerza, lata, garbanzos, bechamel, ensalada
+espuma de afeitar: barba, cuchilla, spray, blanca, cara, maquinilla, bigote, baño, brocha, gel
+estación de esquí: nieve, montaña, telesilla, pistas, invierno, Sierra Nevada, remontes, forfait, Baqueira, frío
+estación de tren: andén, vía, Renfe, Atocha, billete, maletas, viajar, revisor, Sants, locomotora
+estadio: fútbol, gradas, deporte, Bernabéu, conciertos, Camp Nou, público, atletismo, grande, césped
+estantería: libros, baldas, mueble, pared, colocar, repisas, Ikea, biblioteca, adornos, polvo
+estiércol: caca, abono, vaca, campo, olor, boñiga, cuadra, huerta, caballo, fertilizante
+estrella de mar: playa, cinco puntas, brazos, Patricio, océano, arena, rocas, animal, Bob Esponja, naranja
+estropajo: fregar, platos, rascar, esponja, cocina, Scotch-Brite, lavavajillas, verde, sartén, suciedad
+estufa: calor, invierno, leña, butano, encender, frío, chimenea, radiador, eléctrica, pellets
+excavadora: obra, pala, tierra, máquina, agujero, cuchara, amarilla, construcción, grúa, zanja
+extintor: fuego, incendio, rojo, apagar, bombero, emergencia, espuma, pared, anilla, seguridad
+extraterrestre: marciano, ovni, alienígena, platillo volante, E.T., Marte, verde, espacio, planeta, antenas
+fabada: Asturias, fabes, chorizo, morcilla, guiso, cuchara, alubias, sidra, plato, lata
+fan: seguidor, admirador, ídolo, autógrafo, concierto, club, gritar, cantante, hincha, póster
+farero: faro, mar, luz, barcos, costa, torre, solitario, isla, vigilar, escaleras
+ferretería: tornillos, clavos, herramientas, martillo, tienda, llaves, bricolaje, tuercas, copia, pintura
+festival: música, conciertos, verano, Eurovisión, cine, carpa, escenario, grupos, entradas, Benidorm
+fideos: sopa, pasta, finos, arroz, chinos, caldo, espaguetis, cocido, cuchara, ramen
+fiebre: termómetro, temperatura, gripe, enfermo, calor, grados, sudar, paracetamol, frente, décimas
+fiesta de pijamas: dormir, amigas, noche, saco, almohadas, película, casa, niños, palomitas, secretos
+fiesta sorpresa: cumpleaños, escondidos, amigos, secreto, luces, gritar, tarta, globos, celebrar, organizar
+filete: carne, ternera, plancha, empanado, patatas, cuchillo, pescado, lomo, pechuga, carnicería
+flamenco: baile, Andalucía, guitarra, palmas, ave, rosa, pata, cante, tablao, olé
+flecha: arco, diana, Cupido, indio, punta, dirección, señalar, disparar, carcaj, Robin Hood
+flequillo: pelo, frente, cortar, peinado, peluquería, ojos, tijeras, recto, melena, tapar
+flotador: piscina, nadar, inflable, agua, playa, niño, pato, salvavidas, hinchar, michelines
+foto de carnet: DNI, pasaporte, pequeña, cabina, seria, documento, cara, fondo blanco, tamaño, identidad
+fotocopiadora: copias, papel, apuntes, tinta, oficina, atasco, imprimir, máquina, escanear, folios
+fotógrafo: cámara, imágenes, boda, retrato, posar, flash, sonreír, objetivo, paparazi, revelar
+frambuesa: fruta, roja, mora, fresa, bosque, mermelada, pequeña, ácida, baya, tarta
+fregadero: cocina, platos, grifo, agua, estropajo, lavar, desagüe, encimera, jabón, pila
+fregar los platos: estropajo, jabón, cocina, grifo, sucio, lavavajillas, turno, guantes, escurrir, después de comer
+freno: !acelerador, parar, coche, pedal, bici, mano, marcha, chirriar, velocidad, ABS
+frutero: manzanas, plátanos, naranjas, cuenco, mesa, tienda, cocina, vender, mercado, bodegón
+fuego: quemar, llamas, calor, bomberos, humo, incendio, cerillas, leña, mechero, Prometeo
+fuera de juego: fútbol, árbitro, línea, defensa, delantero, VAR, pitar, adelantado, gol anulado, regla
+furgoneta: vehículo, reparto, mudanza, carga, camper, grande, camión, puerta corredera, transporte, hippie
+futbolín: bar, muñecos, barras, girar, pelota, mesa, goles, moneda, equipos, recreativos
+futbolista: balón, deportista, gol, equipo, Messi, estadio, botas, camiseta, Cristiano, Liga
+gabardina: abrigo, lluvia, detective, larga, cinturón, Colombo, impermeable, prenda, beige, otoño
+gafas de buceo: piscina, nadar, ojos, máscara, tubo, snorkel, mar, goma, peces, sumergirse
+gafas de sol: verano, ojos, playa, cristales oscuros, patillas, Ray-Ban, proteger, rayos, funda, moda
+gaita: Galicia, instrumento, Asturias, soplar, Escocia, fuelle, falda, muiñeira, música, roncón
+gallinero: ponedoras, huevos, corral, pollos, granja, ruido, teatro, arriba, palo, jaula
+gamba: marisco, roja, pelar, plancha, ajillo, cabeza, bigotes, Huelva, langostino, metedura de pata
+ganador: !perdedor, premio, victoria, primero, medalla, concurso, copa, podio, campeón, sorteo
+ganso: ave, pato, oca, granja, graznar, pico, plumas, tonto, volar, bromista
+garaje: coche, aparcar, plaza, puerta, mando, sótano, casa, herramientas, trastero, moto
+garbanzos: cocido, legumbre, hummus, potaje, remojo, lentejas, espinacas, cuchara, redondos, chorizo
+garganta: tragar, cuello, anginas, voz, dolor, carraspera, amígdalas, bufanda, cañón, gritar
+garra: uñas, animal, león, águila, arañar, zarpa, oso, fuerza, afiladas, Lobezno
+garrafa: agua, litros, grande, plástico, aceite, botella, cinco, asa, supermercado, vino
+gasolina: coche, combustible, depósito, diésel, petróleo, surtidor, repostar, caro, litro, motor
+gatear: bebé, andar, rodillas, suelo, manos, cuatro patas, aprender, arrastrarse, pañal, meses
+gaviota: ave, mar, playa, blanca, puerto, graznar, pescado, volar, bocadillo, Juan Salvador
+gelatina: postre, temblar, fresa, hospital, transparente, colágeno, blanda, moldes, colores, niños
+genio de la lámpara: Aladdín, deseos, tres, frotar, magia, azul, humo, árabe, amo, Disney
+geranio: flor, maceta, balcón, planta, rojo, regar, patio, ventana, pétalos, Andalucía
+globo aerostático: volar, aire caliente, cesta, cielo, fuego, Montgolfier, Capadocia, viaje, altura, Willy Fog
+globo terráqueo: mundo, bola, girar, países, mapa, Tierra, geografía, escuela, océanos, esfera
+golondrina: pájaro, primavera, nido, volar, Bécquer, verano, cola, migrar, balcón, negra
+góndola: Venecia, barca, canales, remo, Italia, paseo, supermercado, estantería, romántico, negra
+gorra: cabeza, visera, sol, sombrero, béisbol, rapero, verano, policía, gratis, propina
+gorrión: pájaro, pequeño, ciudad, marrón, migas, nido, piar, parque, plumas, paloma
+goteras: techo, agua, lluvia, cubo, humedad, vecino, tejado, seguro, caer, mancha
+granizado: hielo, limón, verano, pajita, frío, bebida, café, horchata, picado, refrescante
+granizo: hielo, tormenta, piedras, lluvia, nieve, pedrisco, cosecha, bolas, coches, caer
+grapadora: metal, papel, oficina, unir, folios, apretar, clavar, escritorio, colegio, juntar
+grifo: agua, abrir, cerrar, fontanero, gotear, lavabo, cerveza, cocina, monomando, animal mitológico
+gripe: fiebre, virus, vacuna, enfermedad, resfriado, cama, contagio, invierno, mocos, tos
+grito: chillar, voz, alto, susto, Munch, ruido, miedo, cuadro, boca, Tarzán
+guacamole: aguacate, México, salsa, nachos, verde, cebolla, mojar, tomate, mortero, tacos
+guantera: coche, salpicadero, papeles, seguro, copiloto, guardar, abrir, compartimento, chaleco, documentación
+guantes de boxeo: puños, ring, rojos, golpear, saco, Rocky, combate, manos, pelea, acolchados
+guardabosques: monte, naturaleza, árboles, proteger, incendios, forestal, animales, Yellowstone, uniforme, cazadores
+guardaespaldas: proteger, famoso, escolta, fuerte, seguridad, pinganillo, traje, presidente, Whitney Houston, gafas
+guardia civil: tricornio, verde, multa, tráfico, policía, cuartel, carretera, benemérita, control, agente
+guerra de almohadas: plumas, cama, golpes, pijama, niños, hermanos, dormitorio, noche, cojín, pelea
+guillotina: cabeza, Revolución, Francia, cortar, cuchilla, rey, María Antonieta, ejecución, papel, verdugo
+guion: película, actores, escribir, texto, diálogos, raya, signo, teatro, Goya, serie
+guirnalda: fiesta, colgar, Navidad, adorno, luces, flores, banderines, papel, árbol, decorar
+guisantes: verdes, vaina, bolitas, congelados, legumbre, jamón, Mendel, princesa, verdura, ensaladilla
+hacer cola: esperar, turno, fila, supermercado, último, taquilla, entradas, paciencia, delante, número
+hacer la cama: sábanas, mañana, colcha, almohada, dormitorio, estirar, levantarse, edredón, madre, ordenar
+hacer la compra: supermercado, carro, comida, lista, mercado, bolsas, pagar, nevera, caja, dinero
+hacer las maletas: viaje, ropa, vacaciones, equipaje, doblar, cerrar, avión, hotel, preparar, cremallera
+halcón: ave, rapaz, peregrino, rápido, cetrería, vista, águila, cazar, Milenario, pico
+Halloween: calabaza, disfraz, octubre, brujas, truco o trato, miedo, caramelos, fantasmas, muertos, americano
+hambre: comer, !sed, estómago, nevera, rugir, ayuno, lobo, pobreza, apetito, gazuza
+harina: trigo, pan, masa, blanca, repostería, croquetas, polvo, rebozar, bizcocho, molino
+hechizo: magia, bruja, varita, conjuro, encantamiento, Harry Potter, rana, poción, abracadabra, maleficio
+helecho: planta, hojas, sombra, humedad, bosque, verde, prehistórico, maceta, esporas, jardín
+hélice: avión, barco, girar, turbina, aspas, motor, ventilador, ADN, volar, espiral
+herradura: caballo, suerte, hierro, pezuña, metal, clavos, forma de U, amuleto, casco, arco
+herramienta: martillo, destornillador, caja, arreglar, bricolaje, taller, útil, sierra, mecánico, alicates
+hiena: risa, carroñera, África, Rey León, manchas, sabana, hueso, perro, manada, carcajada
+higo: fruta, higuera, breva, seco, morado, dulce, semillas, árbol, chumbo, agosto
+hilo dental: dientes, caries, encías, limpiar, boca, seda, sarro, cepillo, restos, fino
+hipnotizador: péndulo, dormir, reloj, trance, mente, espectáculo, chasquido, ojos, mago, sugestión
+hoja: árbol, papel, verde, otoño, caer, cuchillo, folio, libro, rama, afeitar
+hombre bala: cañón, circo, volar, disparar, casco, red, pólvora, aire, espectáculo, proyectil
+hombre del tiempo: televisión, pronóstico, mapa, lluvia, meteorólogo, sol, nubes, borrasca, mañana, informativo
+hombro: brazo, cuello, espalda, mochila, llorar, encoger, articulación, loro, bolso, clavícula
+hora punta: atasco, tráfico, metro, gente, mañana, trabajo, lleno, prisa, colas, ciudad
+horchata: Valencia, chufa, fartons, bebida, blanca, verano, fría, dulce, Alboraya, terraza
+hormiguero: antenas, agujero, tierra, reina, Trancas, Pablo Motos, montículo, insectos, Barrancas, colonia
+huerto: tomates, lechugas, plantar, regar, verduras, tierra, pueblo, azada, cultivar, abuelo
+huevo de Pascua: chocolate, conejo, Semana Santa, buscar, pintado, sorpresa, mona, primavera, jardín, decorado
+huevo frito: sartén, aceite, yema, clara, puntilla, patatas, mojar pan, gallina, desayuno, chorizo
+huevos rellenos: atún, mayonesa, cocidos, tomate, yema, mitades, aperitivo, verano, entrante, abuela
+huracán: viento, ciclón, tornado, tormenta, Caribe, Florida, destrozos, ojo, nombre, tifón
+iceberg: hielo, Titanic, punta, flotar, Ártico, hundir, frío, mar, lechuga, bloque
+iguana: reptil, lagarto, verde, mascota, cresta, tropical, cola, escamas, terrario, dragón
+impresora: tinta, papel, cartuchos, copias, ordenador, folios, atasco, escáner, fotos, láser
+imperdible: aguja, pinchar, ropa, dorsal, sujetar, alfiler, cerrar, pañal, punk, broche
+indigestión: estómago, comer mucho, barriga, empacho, dolor, manzanilla, vomitar, atracón, pesadez, sal de frutas
+inodoro: váter, baño, cadena, tapa, sentarse, retrete, cisterna, taza, escobilla, papel
+interrogatorio: policía, preguntas, detective, sospechoso, lámpara, confesar, comisaría, juicio, delito, coartada
+interruptor: luz, encender, apagar, pared, botón, electricidad, lámpara, pulsar, enchufe, clic
+invernadero: plantas, plástico, cristal, calor, Almería, cultivo, tomates, efecto, flores, huerta
+invitación: boda, cumpleaños, tarjeta, fiesta, asistir, sobre, enviar, gratis, celebración, confirmar
+inyección: aguja, jeringuilla, pinchazo, enfermera, vacuna, culo, medicina, hospital, practicante, dolor
+jabalí: cerdo, salvaje, monte, colmillos, Obélix, caza, bosque, Pumba, hocico, pelo
+jacuzzi: burbujas, bañera, spa, relajarse, agua caliente, hotel, chorros, hidromasaje, lujo, piscina
+jaguar: felino, coche, manchas, selva, leopardo, Amazonas, garras, inglés, pantera, rápido
+jamón de York: cocido, sándwich, queso, lonchas, rosa, mixto, fiambre, pavo, serrano, nevera
+jarabe: tos, medicina, cuchara, botella, farmacia, dulce, arce, enfermo, tragar, de palo
+jardinero: plantas, césped, flores, regar, podar, cortacésped, tijeras, parque, setos, manguera
+jarra: agua, cerveza, asa, servir, mesa, sangría, cristal, pico, limonada, beber
+jefe: empresa, trabajo, mandar, empleado, oficina, director, sueldo, indio, superior, despedir
+jeroglífico: Egipto, faraones, dibujos, escritura, pirámides, descifrar, pasatiempo, Rosetta, símbolos, antiguo
+jinete: caballo, montar, hípica, silla, carreras, riendas, sin cabeza, botas, fusta, amazona
+joya: oro, anillo, collar, diamante, pendientes, valiosa, piedra preciosa, pulsera, corona, plata
+joyería: anillos, oro, relojes, tienda, escaparate, atraco, pendientes, plata, diamantes, caro
+juguetería: niños, muñecas, tienda, Reyes Magos, juegos, peluches, Navidad, regalos, Lego, coches
+juicio: juez, abogado, tribunal, acusado, jurado, sentencia, testigo, culpable, muela, mazo
+kayak: canoa, remo, piragua, río, mar, agua, Sella, aventura, esquimal, palíndromo
+kebab: turco, carne, pan, salsa, picante, durum, rollo, ternera, pollo, cordero
+kétchup: tomate, salsa, rojo, mostaza, patatas fritas, hamburguesa, mayonesa, bote, Heinz, perrito
+kilómetro: velocidad, distancia, mil, medida, carretera, hora, correr, mojón, longitud, lejos
+kimono: Japón, bata, seda, kárate, geisha, judo, prenda, mangas, cinturón, traje
+labios: boca, besar, pintalabios, carmín, rojos, cortados, cacao, morros, sonrisa, silbar
+laboratorio: científico, experimentos, probetas, análisis, microscopio, bata blanca, química, tubos, ratones, fórmulas
+ladrillo: obra, pared, construir, albañil, rojo, cemento, casa, muro, arcilla, aburrido
+lagartija: reptil, cola, pared, sol, pequeña, culebra, verano, escurridiza, salamanquesa, piedras
+lagarto: reptil, verde, cocodrilo, cola, escamas, sol, piedra, iguana, sangre fría, dragón
+lago: agua, !mar, Ness, barca, orilla, cisnes, montaña, Sanabria, dulce, patos
+lancha: barco, motora, mar, rápida, puerto, salvavidas, navegar, neumática, patera, pequeña
+lápida: tumba, cementerio, muerto, piedra, nombre, epitafio, RIP, mármol, fechas, flores
+lasaña: italiana, pasta, capas, horno, bechamel, carne, Garfield, láminas, boloñesa, queso
+lata: conserva, atún, refresco, abrir, metal, anilla, aluminio, sardinas, pesado, reciclar
+látigo: cuerda, domador, Indiana Jones, cuero, azotar, chasquido, circo, león, Zorro, golpear
+lavabo: baño, manos, grifo, agua, jabón, espejo, dientes, pila, aseo, desagüe
+lavandería: ropa, colada, autoservicio, monedas, secadora, tintorería, hotel, sábanas, sucia, detergente
+lavavajillas: platos, electrodoméstico, cocina, vasos, pastilla, fregar, cubiertos, abrillantador, sal, cargar
+lazo: nudo, cinta, regalo, pelo, cordones, adorno, vaquero, rosa, atar, pajarita
+leñador: hacha, árboles, cortar, bosque, madera, motosierra, barba, camisa de cuadros, tronco, Caperucita
+leopardo: felino, manchas, África, estampado, animal print, rápido, guepardo, sabana, jaguar, garras
+lechón: cerdo, cochinillo, asado, horno, cría, Navidad, Segovia, tierno, piel crujiente, manzana
+libélula: insecto, alas, volar, charca, río, transparentes, verano, agua, caballito del diablo, largo
+liebre: conejo, correr, tortuga, orejas, rápida, campo, saltar, galgo, fábula, gato
+lima: uñas, limón, verde, Perú, raspar, manicura, mojito, cítrico, capital, áspera
+limonada: cítrico, bebida, verano, azúcar, refresco, agua, fresca, exprimir, puesto, ácida
+limpiacristales: ventana, spray, espejo, trapo, brillo, coche, azul, producto, semáforo, bayeta
+lince: felino, ibérico, Doñana, vista, orejas, peligro de extinción, gato, listo, pinceles, patillas
+lista de la compra: supermercado, apuntar, papel, nevera, leche, huevos, olvidar, imán, móvil, comida
+llavero: metal, colgar, anilla, recuerdo, bolsillo, adorno, souvenir, casa, muñeco, puerta
+llorar: !reír, lágrimas, pena, triste, cebolla, ojos, bebé, pañuelo, emoción, magdalena
+lluvia de estrellas: Perseidas, agosto, deseos, cielo, noche, fugaces, San Lorenzo, meteoros, mirar, verano
+lombriz: gusano, tierra, pesca, cebo, lluvia, barro, intestinal, anélido, alargada, rosa
+lubina: pescado, horno, mar, sal, dorada, espinas, piscifactoría, róbalo, lomo, merluza
+lucha libre: ring, México, máscaras, Pressing Catch, combate, saltos, John Cena, cuerdas, pelea, golpes
+luciérnaga: insecto, luz, noche, brillar, bicho, verano, campo, verde, gusano, oscuridad
+luna llena: hombre lobo, redonda, noche, cielo, mareas, aullar, fase, satélite, brujas, queso
+lunar: antojo, piel, peca, mancha, vestido, flamenca, Marilyn, redondo, dermatólogo, cara
+lupa: aumentar, detective, cristal, grande, Sherlock Holmes, leer, mirar, sellos, mango, ver
+macarrones: pasta, tomate, chorizo, italiano, queso, gratinados, niños, espaguetis, tubo, boloñesa
+madrastra: Blancanieves, Cenicienta, padre, malvada, cuento, espejo, hijastra, manzana, pareja, bruja
+madrina: bautizo, padrino, ahijado, hada, boda, Cenicienta, tía, regalo, mafia, mona
+maestro: profesor, colegio, enseñar, aula, alumnos, pizarra, clase, Yoda, artes marciales, obra
+maíz: palomitas, mazorca, amarillo, cereal, tortitas, México, ensalada, pipas, kikos, campo
+maletero: coche, equipaje, compra, portón, guardar, detrás, bolsas, hotel, rueda de repuesto, carga
+malabarista: circo, bolas, lanzar, semáforo, mazas, aire, pelotas, equilibrio, manos, artista
+mamut: elefante, prehistoria, colmillos, extinguido, peludo, hielo, cavernícolas, Ice Age, Siberia, fósil
+mancha: sucio, ropa, quitar, camisa, vino, Quijote, grasa, detergente, tinta, lamparón
+mandarina: naranja, gajos, pipas, fruta, cítrico, pelar, pequeña, invierno, clementina, vitamina C
+mandíbula: boca, dientes, hueso, cara, masticar, quijada, Tiburón, desencajar, barbilla, muelas
+manguera: agua, regar, bomberos, jardín, goma, larga, mojar, enrollar, chorro, coche
+maniquí: escaparate, tienda, ropa, muñeco, modelo, quieto, posar, costura, sin cabeza, moda
+mano: dedos, brazo, palma, saludar, cinco, uñas, guante, aplaudir, muñeca, escribir
+mapache: antifaz, animal, basura, lavar, rayas, América, cola, oso, Pocahontas, ojeras
+maqueta: miniatura, construir, modelo, tren, pegamento, arquitecto, piezas, escala, barco, disco
+máquina de coser: aguja, hilo, ropa, modista, pedal, costura, abuela, Singer, tela, dobladillo
+máquina del tiempo: pasado, futuro, viajar, DeLorean, Doc, Marty McFly, historia, inventar, ciencia ficción, años
+máquina de escribir: teclas, papel, tinta, antigua, ruido, folio, ordenador, carrete, mecanografía, teclear
+maquinilla de afeitar: barba, cuchilla, espuma, eléctrica, rasurar, bigote, pelo, desechable, Gillette, baño
+maquinista: tren, conducir, locomotora, Renfe, vías, metro, revisor, carbón, cabina, ferrocarril
+marea: agua, bajar, pleamar, luna, subir, playa, negra, Prestige, olas, orilla
+margarita: flor, pétalos, deshojar, me quiere, blanca, pizza, cóctel, campo, amarillo, primavera
+marioneta: hilos, muñeco, títere, teatro, Pinocho, manejar, guiñol, niños, madera, ventrílocuo
+mariquita: insecto, roja, puntos, lunares, suerte, volar, pequeño, bicho, caparazón, hojas
+marisco: gambas, mar, Galicia, nécora, Navidad, caro, mejillones, percebes, langosta, paella
+marmota: dormir, febrero, día, hibernar, roedor, montaña, Atrapado en el tiempo, Phil, sueño, madriguera
+mármol: piedra, blanco, estatua, encimera, frío, suelo, escultura, lápida, Carrara, cantera
+masticar: dientes, chicle, boca, comer, tragar, muelas, triturar, mandíbula, rumiar, despacio
+mayonesa: salsa, huevo, aceite, ensaladilla, limón, blanca, cortarse, batidora, kétchup, alioli
+mayordomo: criado, mansión, asesino, señor, sirviente, Alfred, algodón, inglés, frac, bandeja
+mazapán: Toledo, Navidad, almendra, turrón, dulce, figuritas, azúcar, polvorones, masa, convento
+mazorca: maíz, granos, amarilla, asada, palomitas, campo, hojas, desgranar, pelos, planta
+media naranja: pareja, amor, alma gemela, novio, mitad, encontrar, zumo, matrimonio, ideal, San Valentín
+médico: doctor, hospital, enfermo, consulta, bata, curar, receta, fonendo, cabecera, salud
+mejillón: marisco, concha, negro, Galicia, escabeche, batea, lata, vapor, tigre, almeja
+mejilla: cara, beso, moflete, carrillo, rubor, bofetada, pómulo, pellizco, colorete, sonrojo
+melón: fruta, verano, sandía, pepitas, jamón, amarillo, dulce, Villaconejos, tajada, verde
+membrillo: queso, dulce, fruta, amarillo, compota, otoño, mermelada, carne, árbol, Puente Genil
+mensajero: paquete, moto, repartidor, enviar, carta, paloma, recado, urgente, Hermes, entregar
+mentiroso: !sincero, engaño, Pinocho, nariz, embustero, trola, falso, cuentista, pastor, lobo
+menú del día: restaurante, primero, segundo, postre, barato, bar, trabajadores, pan, bebida, carta
+menta: hierbabuena, chicle, fresco, verde, caramelo, infusión, pasta de dientes, mojito, planta, poleo
+mercadillo: puestos, calle, ropa, barato, regatear, domingo, toldos, gangas, vender, Rastro
+merengue: claras, azúcar, blanco, dulce, Real Madrid, baile, horno, limón, montar, dominicano
+merienda: tarde, bocadillo, comida, niños, colegio, galletas, parque, chocolate, cena, leche
+meteorito: espacio, piedra, cráter, dinosaurios, caer, cielo, asteroide, impacto, extinción, Tierra
+metralleta: arma, disparar, balas, ráfaga, guerra, gánster, fusil, rápido, soldado, Rambo
+microscopio: ver, pequeño, lentes, células, laboratorio, bacterias, aumentar, científico, biología, muestra
+miedo: !valor, susto, terror, temblar, fantasmas, oscuridad, película, pánico, monstruos, fobia
+miga: pan, corteza, pequeña, mesa, mantel, barrer, palomas, Pulgarcito, gorrión, blanda
+millonario: rico, dinero, lotería, mansión, yate, fortuna, banco, lujo, herencia, concurso
+mimo: callado, pintado, cara blanca, gestos, calle, imitar, rayas, cariño, Marcel Marceau, pared invisible
+mina: carbón, oro, pico, túnel, excavar, casco, lápiz, explosivo, bomba, Asturias
+minero: carbón, casco, pico, linterna, túnel, excavar, oro, Santa Bárbara, vagoneta, enanitos
+mirilla: puerta, mirar, agujero, timbre, vecino, ojo, casa, espiar, quién es, cotilla
+mochilero: viajar, trotamundos, barato, albergue, autostop, aventura, mundo, hostal, peregrino, saco de dormir
+mojito: cóctel, ron, hierbabuena, Cuba, hielo picado, lima, azúcar, bebida, verano, terraza
+monaguillo: iglesia, cura, misa, niño, campanilla, altar, sacristía, túnica, ayudante, cepillo
+monedero: dinero, suelto, bolso, cartera, billetes, abuela, cremallera, guardar, pagar, calderilla
+monja: convento, religiosa, hábito, iglesia, rezar, sor, clausura, toca, dulces, Sister Act
+monopatín: skate, ruedas, tabla, saltos, rampa, rodar, Tony Hawk, joven, parque, patinete
+montaña rusa: parque de atracciones, vértigo, vagones, gritar, caída, looping, feria, emociones, raíles, velocidad
+montar en bici: pedalear, casco, ruedines, equilibrio, caerse, manillar, sillín, paseo, olvidar, ciclismo
+mordisco: dientes, boca, comer, colmillos, perro, manzana, Drácula, marca, mandíbula, vampiro
+morir de risa: carcajada, chiste, gracioso, llorar, partirse, broma, divertido, mondarse, barriga, humor
+mordaza: boca, tapar, callar, secuestro, pañuelo, atado, silencio, cinta, rehén, censura
+morsa: colmillos, foca, hielo, Ártico, bigotes, gorda, mar, león marino, frío, Alicia
+mortadela: fiambre, embutido, aceitunas, italiana, bocadillo, lonchas, Bolonia, rosa, chopped, cerdo
+mostaza: salsa, amarilla, picante, Dijon, kétchup, perrito caliente, semillas, color, antigua, grano
+motosierra: cortar, árboles, cadena, ruido, leñador, Texas, matanza, gasolina, podar, madera
+móvil: teléfono, llamar, pantalla, batería, WhatsApp, smartphone, cargador, fotos, bolsillo, cuna
+muelle: puerto, barcos, resorte, espiral, saltar, colchón, rebotar, amarrar, metal, dique
+muela del juicio: dentista, sacar, dolor, boca, adulto, sensatez, cordal, extraer, flemón, encía
+muleta: cojo, escayola, bastón, apoyo, lesión, torero, roja, andar, pierna rota, capote
+muñeco de nieve: zanahoria, bufanda, invierno, bolas, Olaf, frío, derretirse, sombrero, escoba, Navidad
+muñeco vudú: alfileres, clavar, magia, brujería, maldición, trapo, agujas, Haití, pinchar, venganza
+muralla: China, muro, castillo, Lugo, piedra, defensa, ciudad, Ávila, almenas, fortaleza
+museo del Prado: Madrid, cuadros, pintura, arte, Velázquez, Las Meninas, Goya, visitar, pinacoteca, turistas
+músculo: fuerza, gimnasio, bíceps, pesas, cuerpo, agujetas, brazo, tirón, fibra, cachas
+músico: instrumento, tocar, orquesta, canciones, concierto, banda, guitarra, partitura, Mozart, artista
+nacimiento: bebé, parto, belén, cumpleaños, Navidad, !muerte, río, Jesús, origen, fecha
+nana: canción, dormir, bebé, cuna, arrullo, cantar, mecer, niño, noche, suave
+nariz: oler, cara, mocos, estornudar, Pinocho, respirar, olfato, agujeros, pañuelo, operación
+nata: leche, montada, fresas, blanca, tarta, crema, cocinar, spray, chantillí, pastel
+natillas: postre, huevo, leche, galleta, vainilla, canela, amarillas, cuchara, casero, Danone
+náufrago: isla, desierta, barco, hundido, Robinson Crusoe, balsa, botella, rescate, Wilson, Tom Hanks
+navaja: cuchillo, Albacete, suiza, afilada, marisco, barbero, bolsillo, cortar, filo, plegable
+nave espacial: cohete, astronauta, planetas, extraterrestres, Luna, NASA, despegar, galaxia, Star Wars, órbita
+neumático: rueda, coche, goma, pinchazo, taller, Michelin, repuesto, presión, caucho, cubierta
+nevada: nieve, invierno, copos, frío, Filomena, blanco, carreteras cortadas, Sierra, cadenas, quitanieves
+nieto: abuelo, hijo, familia, niño, propina, mimar, descendiente, paga, yayo, generación
+ninja: Japón, sigilo, estrellas, negro, espada, artes marciales, guerrero, máscara, katana, Tortugas
+niñera: canguro, bebé, cuidar, niños, padres, Mary Poppins, Supernanny, noche, pañales, biberón
+nómina: sueldo, trabajo, mensual, paga, banco, empresa, cobrar, salario, papel, IRPF
+noria: feria, girar, rueda, altura, vistas, atracción, cabinas, Londres, agua, vueltas
+nudo: cuerda, atar, lazo, marinero, corbata, deshacer, garganta, cordones, enredo, gordiano
+nuera: suegra, hijo, esposa, familia, yerno, política, mujer, boda, casada, parentesco
+nuez: fruto seco, cáscara, turrón, cuello, Adán, nogal, cerebro, pelar, Navidad, ardilla
+números rojos: banco, deuda, cuenta, dinero, pérdidas, saldo, negativo, descubierto, gastar, arruinado
+oasis: desierto, agua, palmeras, arena, camellos, sed, espejismo, sombra, Sáhara, grupo británico
+oca: juego, tablero, dado, casillas, puente, pozo, tiro porque me toca, ave, ganso, parchís
+océano: mar, Atlántico, Pacífico, agua, Índico, enorme, ballenas, barcos, profundo, azul
+oculista: ojos, gafas, vista, graduar, letras, médico, miopía, dioptrías, oftalmólogo, consulta
+oficina: trabajo, ordenador, mesa, jefe, papeles, empresa, grapadora, turismo, correos, empleados
+ogro: Shrek, monstruo, cuento, gigante, verde, feo, ciénaga, comer niños, Fiona, gruñón
+ojeras: ojos, sueño, cansancio, moradas, dormir mal, maquillaje, corrector, cara, trasnochar, bolsas
+olla: cocina, cazuela, exprés, guisar, cocido, puchero, tapa, hervir, podrida, irse
+ombligo: barriga, cordón umbilical, tripa, agujero, centro, pelusa, piercing, mundo, mirarse, bebé
+ópera: cantar, teatro, soprano, tenor, Pavarotti, Carmen, escenario, música clásica, Sídney, fantasma
+orca: ballena, asesina, mar, blanco y negro, delfín, Willy, veleros, aleta, acuario, Estrecho
+orangután: mono, naranja, simio, selva, Borneo, gorila, brazos largos, primate, chimpancé, árboles
+orégano: pizza, especia, hierba, aliñar, condimento, planta, monte, aroma, italiana, espolvorear
+oro: metal, amarillo, joyas, medalla, valioso, lingote, anillo, baraja, quilates, mina
+oruga: gusano, mariposa, crisálida, hojas, capullo, procesionaria, tanque, patas, arrastrarse, pino
+ostra: perla, marisco, concha, mar, limón, afrodisíaco, aburrirse, Francia, cruda, molusco
+ovillo: lana, hilo, tejer, bola, gato, agujas, punto, Ariadna, enredar, madeja
+ovni: platillo volante, extraterrestres, marcianos, nave, cielo, volador, alienígenas, luces, abducir, misterio
+paciente: médico, enfermo, hospital, consulta, turno, tranquilo, calma, esperar, cita, historial
+padrino: bautizo, boda, ahijado, mafia, madrina, película, Corleone, puros, regalo, tío
+página: libro, hoja, web, leer, número, pasar, periódico, amarillas, cuaderno, marcar
+palacio: rey, castillo, lujo, Oriente, Versalles, princesa, mansión, Buckingham, congresos, jardines
+palo de golf: hoyo, bola, golpear, hierro, césped, campo, caddie, bolsa, Tiger Woods, madera
+paloma: ave, plaza, paz, mensajera, migas, ciudad, blanca, arrullo, Picasso, excrementos
+pan rallado: empanar, croquetas, filete, rebozar, huevo, duro, migas, freír, gratinar, albóndigas
+pandereta: Navidad, villancicos, instrumento, tuna, zambomba, golpear, sonajas, música, España, pastores
+panda: oso, China, bambú, blanco y negro, ojeras, ternura, kung fu, extinción, coche, peluche
+pantalla: televisión, móvil, cine, ordenador, ver, táctil, lámpara, imagen, píxeles, proteger
+pantera: felino, negra, Rosa, leopardo, selva, Bagheera, garras, Wakanda, jaguar, sigilo
+papada: barbilla, cuello, gordura, doble, cara, cerdo, selfie, grasa, colgar, mentón
+papelera: basura, tirar, reciclaje, oficina, encestar, ordenador, borrar, calle, cubo, arrugado
+papiroflexia: origami, doblar, papel, figuras, pajarita, Japón, barquito, avión, pliegues, manualidad
+paquete: caja, envío, correos, regalo, envolver, repartidor, abrir, cartero, bulto, Amazon
+paracaidista: avión, saltar, caer, cielo, altura, militar, abrir, aire, vértigo, mochila
+parabrisas: coche, cristal, limpiar, delantero, lluvia, mosquitos, escobillas, luna, multa, conductor
+parada de autobús: esperar, marquesina, línea, calle, bajarse, pasajeros, horario, subirse, banco, poste
+pararrayos: tormenta, tejado, electricidad, Franklin, antena, campanario, proteger, trueno, edificio, punta
+parche: pirata, ojo, pinchazo, coser, rodillera, nicotina, ropa, roto, tapar, actualización
+parpadear: ojos, pestañas, cerrar, abrir, luz, guiño, mirada, rápido, intermitente, sin querer
+parque acuático: toboganes, piscina, verano, agua, olas, flotadores, bañador, Aquopolis, mojarse, niños
+parque de atracciones: montaña rusa, feria, PortAventura, noria, diversión, Disneyland, entradas, colas, Warner, tiovivo
+parrilla: asar, carne, brasas, barbacoa, asador, rejilla, chuletas, programación, salida, San Lorenzo
+partido: fútbol, tenis, jugar, equipos, político, roto, árbitro, mitades, votar, estadio
+pasear al perro: correa, parque, calle, caca, bolsita, mascota, sacar, caminar, collar, pipí
+pasillo: casa, largo, habitaciones, avión, boda, puertas, ventanilla, supermercado, estrecho, corredor
+paso de cebra: peatones, cruzar, rayas, blancas, calle, semáforo, coches, parar, Beatles, acera
+pasta de dientes: cepillo, tubo, boca, menta, flúor, dentífrico, Colgate, apretar, baño, caries
+patada: pie, golpe, pierna, fútbol, kárate, balón, culo, chutar, puñetazo, coz
+patatas bravas: salsa, picante, tapa, bar, fritas, alioli, ración, tacos, cañas, palillo
+patatas fritas: aceite, bolsa, huevo, hamburguesa, kétchup, sartén, chips, freidora, sal, guarnición
+patito feo: cisne, cuento, Andersen, granja, diferente, hermanos, huevo, transformarse, rechazado, lago
+pavo real: cola, plumas, colores, abanico, presumido, ave, ojos, jardín, bonito, lucirse
+peaje: autopista, pagar, barrera, carretera, cabina, coche, tarjeta, dinero, ticket, Vía-T
+peatón: caminar, acera, paso de cebra, calle, conductor, semáforo, a pie, cruzar, atropello, andar
+pecas: cara, pelirrojo, sol, puntitos, nariz, manchas, piel, lunares, Pippi, mejillas
+pedal: bici, pie, coche, acelerador, freno, embrague, pisar, piano, batería, ciclista
+pedir un deseo: tarta, velas, soplar, estrella fugaz, genio, cumpleaños, ojos, fuente, moneda, pestaña
+pegatina: colección, adhesivo, álbum, cromo, coche, papel, despegar, decorar, etiqueta, niños
+pelirrojo: pelo, naranja, pecas, rubio, moreno, zanahoria, Pippi, Irlanda, color, cabello
+película: cine, actores, director, palomitas, ver, Hollywood, estreno, pantalla, serie, Óscar
+pensión: jubilación, abuelo, cobrar, hostal, habitación, dinero, paga, huéspedes, alojamiento, vejez
+pepino: verdura, verde, ensalada, gazpacho, rodajas, vinagre, ojos, alargado, huerta, fresco
+percebe: marisco, Galicia, rocas, caro, olas, peligro, uña, Navidad, costa, torpe
+perejil: hierba, verde, ajo, Arguiñano, salsa, especia, planta, picado, isla, condimento
+pergamino: antiguo, rollo, escribir, piel, papel, Egipto, tesoro, diploma, medieval, enrollado
+perla: ostra, collar, blanca, joya, nácar, redonda, mar, Majorica, pendientes, valiosa
+perro guía: ciego, ONCE, lazarillo, labrador, ayuda, arnés, invidente, adiestrado, calle, ver
+perro policía: olfato, pastor alemán, Rex, rastro, adiestrado, aeropuerto, buscar, agente, maletas, comisaría
+pesas: gimnasio, músculos, levantar, fuerza, mancuernas, kilos, halterofilia, entrenar, discos, barra
+pesca: caña, peces, anzuelo, río, mar, cebo, barco, red, paciencia, lonja
+petardo: explosión, ruido, Fallas, fiesta, mecha, traca, cohete, pólvora, susto, aburrido
+pezuña: pata, vaca, caballo, cerdo, cabra, uña, animal, oveja, herradura, toro
+picadura: mosquito, avispa, abeja, roncha, picor, rascar, veneno, insecto, hinchazón, medusa
+picnic: campo, merienda, cesta, mantel, comer, césped, hormigas, parque, bocadillos, aire libre
+pico: ave, montaña, pájaro, cima, pala, punta, loro, tucán, cavar, hora
+piel: cuerpo, tocar, cuero, abrigo, arrugas, crema, poros, suave, morena, plátano
+pierna: !brazo, rodilla, andar, pie, muslo, cordero, correr, extremidad, jamón, coja
+pila: batería, mando, energía, gastada, recargable, Duracell, montón, linterna, voltios, fregadero
+pincho moruno: carne, brochetas, barbacoa, palillo, adobo, especias, feria, parrilla, cordero, tapa
+pingüino emperador: hielo, Antártida, pájaro, frío, huevo, polo, blanco y negro, nadar, frac, grande
+pintalabios: boca, rojo, maquillaje, carmín, beso, barra, mujer, color, bolso, marca
+pinza: coger, apretar, cangrejo, pelo, depilar, tender, hielo, dedos, ensalada, muelle
+pinzas de la ropa: tender, colgar, madera, plástico, cuerda, muelle, lavadora, secar, cesto, nariz
+pipa: fumar, girasol, semilla, tabaco, abuelo, cáscara, Sherlock, humo, sal, escupir
+piragua: remo, río, canoa, kayak, descenso, agua, barca, Sella, palas, Craviotto
+piraña: pez, dientes, Amazonas, morder, carnívoro, río, devorar, voraz, pequeño, película
+pirata informático: hacker, ordenador, contraseña, virus, internet, robar, datos, capucha, código, atacar
+pirulí: caramelo, palo, Torrespaña, Madrid, chupar, azúcar, televisión, cono, antena, La Habana
+piscina de bolas: niños, parque infantil, cumpleaños, colores, plástico, saltar, hundirse, tobogán, calcetines, jugar
+pista de hielo: patinar, frío, Navidad, cuchillas, resbalar, hockey, caerse, deslizarse, artístico, invierno
+pistacho: fruto seco, verde, cáscara, aperitivo, helado, abrir, sal, Irán, almendra, caro
+pizarra: tiza, colegio, escribir, profesor, borrar, aula, negra, digital, tejado, clase
+planta carnívora: moscas, insectos, comer, atrapamoscas, dientes, trampa, maceta, Mario, tragar, Venus
+plastilina: moldear, niños, colores, Play-Doh, figuras, masa, amasar, blanda, manualidades, barro
+poción: magia, bruja, Astérix, beber, caldero, brebaje, druida, Harry Potter, frasco, amor
+poeta: versos, rima, escribir, Lorca, Machado, libro, Bécquer, poema, musa, inspiración
+polilla: mariposa, armario, ropa, luz, agujeros, insecto, naftalina, bombilla, noche, lana
+político: elecciones, gobierno, partido, votar, presidente, alcalde, mitin, Congreso, promesas, ministro
+pollo: gallina, asado, ave, muslo, pechuga, Pascua, huevo, granja, KFC, alitas
+polvorón: Navidad, mantecado, Estepa, seco, turrón, Pamplona, apretar, almendra, dulce, migas
+pomelo: fruta, cítrico, naranja, amargo, rosa, zumo, limón, gajos, toronja, grande
+pompa de jabón: soplar, burbuja, explotar, aire, niños, flotar, redonda, agua, arco iris, frágil
+portero: fútbol, gol, guantes, parar, larguero, Casillas, edificio, discoteca, balón, conserje
+potro: caballo, cría, gimnasia, saltar, yegua, joven, tortura, montar, establo, crines
+predicción del tiempo: lluvia, sol, meteorólogo, telediario, mapa, mañana, nubes, paraguas, temperaturas, borrasca
+premio: ganar, lotería, Nobel, trofeo, concurso, Goya, gordo, regalo, sorteo, medalla
+prensa: periódico, noticias, exclusiva, quiosco, rosa, rueda, aplastar, revista, exprimir, deportiva
+primo: tío, familia, hermano, pariente, número, lejano, hijo, abuelos, Zumosol, tonto
+prismáticos: ver, lejos, binoculares, pájaros, lentes, anteojos, safari, teatro, aumentar, mirar
+probador: tienda, ropa, cortina, espejo, talla, vestirse, cola, desnudarse, centro comercial, quedar bien
+procesión: Semana Santa, virgen, paso, cofradía, nazarenos, santo, iglesia, costaleros, velas, tambores
+propina: camarero, bar, dinero, monedas, dejar, restaurante, bote, abuela, extra, repartidor
+proyector: cine, pantalla, película, diapositivas, imagen, pared, clase, luz, presentación, lente
+puerro: verdura, cebolla, vichyssoise, verde, blanco, sopa, huerta, caldo, porrusalda, alargado
+pulga: perro, saltar, picar, pequeña, insecto, rascar, circo, collar, Messi, garrapata
+pulgar: dedo, mano, gordo, arriba, chupar, dactilar, like, huella, uña, gladiador
+pulmón: respirar, aire, órgano, pecho, fumar, oxígeno, dos, neumonía, tos, costillas
+pulsera: muñeca, joya, brazo, oro, adorno, festival, actividad, reloj, cuentas, hospital
+puntería: diana, disparar, tiro, acertar, dardos, arco, flecha, fallar, blanco, apuntar
+puñetazo: golpe, mano, pegar, boxeo, mesa, nariz, pelea, nudillos, KO, cerrada
+puño: mano, cerrado, camisa, manga, dedos, apretar, espada, golpe, en alto, muñeca
+purpurina: brillo, carnaval, maquillaje, polvo, manualidades, pegamento, fiesta, colores, plata, pegarse
+puré: patata, triturar, batidora, verduras, bebé, crema, sin grumos, papilla, guarnición, calabacín
+queso de cabra: leche, rulo, ensalada, blanco, cebolla caramelizada, curado, fuerte, tostada, animal, lácteo
+quemadura solar: playa, rojo, crema, piel, verano, protector, escocer, pelarse, ampollas, gamba
+quirófano: operación, hospital, cirujano, anestesia, bisturí, médico, camilla, mascarilla, enfermera, sala
+quiniela: fútbol, apostar, pleno al quince, uno equis dos, domingo, premio, partidos, boleto, millonario, rellenar
+quitamanchas: lavadora, ropa, limpiar, detergente, lejía, producto, vino, grasa, spray, frotar
+rábano: rojo, picante, ensalada, hortaliza, importar, huerta, raíz, blanco, zanahoria, pimiento
+ramo de novia: flores, boda, lanzar, soltera, iglesia, vestido, rosas, casarse, coger, blanco
+rascacielos: edificio, alto, Nueva York, pisos, torre, ascensor, ciudad, Dubái, Benidorm, King Kong
+rascar: picor, uñas, espalda, lotería, gato, arañar, mosquito, bolsillo, piel, frotar
+rastrillo: hojas, jardín, púas, playa, arena, cubo, mercadillo, recoger, herramienta, otoño
+raya: línea, cebra, pez, camiseta, peinado, pelo, mar, tigre, paso, límite
+rayo: tormenta, trueno, relámpago, luz, electricidad, chispa, Zeus, McQueen, caer, cielo
+rayos X: radiografía, huesos, hospital, Superman, rotura, escáner, aeropuerto, médico, ver, esqueleto
+recogedor: escoba, barrer, basura, polvo, cepillo, suelo, limpiar, migas, mango, pala
+regadera: plantas, agua, flores, jardín, mojar, macetas, alcachofa, ducha, chorro, como una cabra
+regaliz: negro, chuche, rojo, palo, raíz, dulce, Haribo, chupar, golosina, tiras
+regañar: reñir, bronca, gritar, padres, portarse mal, castigo, niño, enfado, profesor, travesura
+remolacha: azúcar, morada, ensalada, raíz, hortaliza, roja, huerta, cocida, teñir, cultivo
+remolque: coche, enganchar, arrastrar, tractor, caravana, grúa, ruedas, carga, camión, atrás
+renacuajo: rana, charca, cola, sapo, cría, agua, niño, pequeño, transformarse, patas
+reno: Papá Noel, trineo, cuernos, Rudolf, Laponia, Navidad, ciervo, nieve, nariz roja, Frozen
+reportero: periodista, micrófono, noticia, cámara, televisión, directo, entrevista, guerra, Tintín, calle
+resbalar: suelo, mojado, caerse, hielo, plátano, jabón, patinar, deslizarse, fregado, culo
+retrovisor: coche, espejo, mirar, atrás, conducir, lateral, aparcar, ambientador, ángulo muerto, camión
+retrato: cuadro, pintar, cara, foto, pintor, persona, marco, Mona Lisa, dibujo, robot
+revisor: tren, billete, picar, multa, autobús, gorra, controlar, Renfe, pasajeros, colarse
+revista: quiosco, leer, Hola, portada, fotos, cotilleos, peluquería, páginas, semanal, pasar
+riñón: órgano, piedra, orina, dos, donar, al jerez, diálisis, filtrar, lumbares, caro
+riñonera: cintura, bolso, cremallera, dinero, turista, hebilla, llaves, noventa, mercadillo, colgar
+risa: reír, carcajada, chiste, gracia, floja, alegría, cosquillas, payaso, contagiosa, jaja
+rizos: pelo, bucles, Ricitos de Oro, peinado, ondulado, !liso, permanente, tirabuzones, rulos, champú
+roca: piedra, escalar, dura, montaña, grande, mineral, playa, acantilado, Peñón, The Rock
+rodilla: pierna, rótula, articulación, doblar, hueso, menisco, codo, rasguño, rezar, hincar
+rodillo: pintar, amasar, pintor, pared, masa, cocina, pizza, cilindro, brocha, madera
+ropa tendida: secar, pinzas, cuerda, balcón, sol, colada, lavadora, lluvia, colgar, sábanas
+rosario: rezar, cuentas, virgen, avemaría, cruz, iglesia, abuela, collar, Flores, misterios
+roscón de Reyes: haba, sorpresa, enero, nata, corona, figurita, fruta escarchada, Navidad, desayuno, pagar
+rotulador: pintar, colores, escribir, tinta, capucha, Carioca, fosforito, permanente, pizarra, punta
+ruleta: casino, girar, apostar, rojo, negro, rusa, suerte, números, bola, fortuna
+rulos: pelo, peluquería, rizar, señora, bata, secador, peinado, cabeza, redecilla, plástico
+sábado: domingo, viernes, fin de semana, fiebre, fiesta, noche, salir, día, plan, descanso
+sacacorchos: vino, botella, abrir, abridor, tapón, espiral, cocina, descorchar, navaja suiza, girar
+sacapuntas: lápiz, afilar, estuche, virutas, colegio, cuchilla, girar, mina, agujero, goma
+saco de dormir: camping, mochila, tienda de campaña, cremallera, acampada, esterilla, excursión, suelo, abrigo, montaña
+safari: África, leones, animales, jeep, fotos, jirafas, Kenia, explorador, sabana, parque
+sal de frutas: estómago, indigestión, Eno, burbujas, acidez, farmacia, vaso, digestión, empacho, sobre
+salamandra: anfibio, lagartija, negra, amarilla, manchas, fuego, cola, reptil, estufa, humedad
+salero: sal, mesa, cocina, gracia, pimienta, agujeros, arte, echar, Andalucía, frasco
+saltamontes: insecto, grillo, brincar, verde, patas, campo, Pinocho, hierba, langosta, chapulín
+saltar: brincar, comba, altura, rana, canguro, trampolín, pies, suelo, paracaídas, charcos
+saltar a la comba: cuerda, niños, recreo, patio, boxeadores, canciones, barquero, pies, cochecito leré, dar
+salto de altura: atletismo, listón, colchoneta, Ruth Beitia, Olimpiadas, carrerilla, metros, récord, Fosbury, deporte
+salto mortal: voltereta, giro, acrobacia, circo, gimnasta, aire, trampolín, peligro, triple, pirueta
+samurái: Japón, espada, katana, guerrero, honor, armadura, ninja, harakiri, luchar, antiguo
+San Fermín: Pamplona, toros, encierro, julio, chupinazo, pañuelo, rojo, blanco, Navarra, correr
+San Valentín: amor, febrero, enamorados, pareja, corazón, regalo, flores, Cupido, cena, novios
+San Juan: hogueras, junio, fuego, noche, saltar, playa, solsticio, verano, petardos, deseos
+sándwich: pan de molde, jamón, queso, mixto, merienda, triángulo, comer, Rodilla, tostado, bikini
+sanguijuela: sangre, chupar, gusano, charca, pegarse, médico, parásito, aprovechado, río, babosa
+sardina: pez, lata, entierro, espeto, aceite, mar, apretados, asada, escabeche, boquerón
+sargento: militar, ejército, cabo, mandar, soldado, cuartel, mili, rango, gritar, herramienta
+sauna: calor, vapor, sudar, spa, toalla, finlandesa, madera, balneario, gimnasio, relajarse
+saxofón: música, instrumento, viento, jazz, soplar, Lisa Simpson, metal, trompeta, clarinete, dorado
+secuestro: rescate, raptar, avión, rehén, policía, bandidos, encerrar, delito, película, exprés
+secretaria: oficina, jefe, agenda, teléfono, ayudante, citas, administrativa, despacho, apuntar, trabajo
+sed: agua, beber, hambre, calor, boca, seca, desierto, botella, Sprite, refrescar
+sello: carta, correos, sobre, pegar, colección, filatelia, estampilla, tampón, anillo, estanco
+selva: jungla, árboles, Tarzán, monos, Amazonas, tropical, liana, animales, ley, bosque
+sembrar: semillas, cosechar, campo, agricultor, plantar, huerto, recoger, pánico, arar, tierra
+semilla: planta, sembrar, germinar, pipa, fruta, tierra, brotar, hueso, grano, árbol
+señal de tráfico: stop, coche, triángulo, redonda, prohibido, carretera, conducir, semáforo, autoescuela, poste
+serpiente de cascabel: veneno, sonajero, cola, desierto, vaqueros, reptil, ruido, morder, víbora, Arizona
+serrucho: cortar, madera, sierra, carpintero, dientes, mago, herramienta, tronco, mango, serrín
+sidra: manzana, Asturias, escanciar, Navidad, botella, beber, Gaitero, chorizo, burbujas, vaso
+sierra: montaña, cortar, carpintero, dientes, madera, Nevada, serrucho, mecánica, cordillera, Morena
+silbar: labios, soplar, sonido, melodía, árbitro, pitar, pájaro, canción, dedos, boca
+silla de ruedas: Stephen Hawking, hospital, andar, paralímpicos, empujar, rampa, discapacidad, sentarse, accidente, abuelo
+sillón: sentarse, sofá, butaca, salón, cómodo, orejero, abuelo, reclinable, relax, siesta
+sobaco: axila, brazo, desodorante, olor, sudor, cosquillas, pelos, depilar, debajo, peste
+socorrista: playa, piscina, salvar, ahogarse, bañador, rojo, flotador, vigilante, silbato, boca a boca
+solomillo: carne, ternera, filete, cerdo, Wellington, lomo, tierno, caro, medallones, Pedro Ximénez
+sombrilla: playa, sol, sombra, paraguas, arena, verano, clavar, terraza, parasol, abrir
+somier: cama, colchón, láminas, muelles, patas, dormir, debajo, ruido, canapé, madera
+sótano: debajo, escaleras, casa, oscuro, bajo tierra, trastero, humedad, garaje, !ático, ratas
+suela: zapato, pie, goma, pisar, debajo, desgastar, plantilla, chicle, tacón, filete duro
+sujetador: pecho, sostén, mujer, copa, tirantes, ropa interior, talla, encaje, bragas, abrochar
+sumo: Japón, gordo, lucha, combate, pañal, empujar, círculo, moño, pontífice, grande
+superhéroe: capa, poderes, Superman, Batman, cómic, villano, salvar, Marvel, máscara, identidad secreta
+superviviente: isla, accidente, náufrago, vivo, reality, Honduras, Telecinco, catástrofe, salvarse, resistir
+surfista: ola, tabla, playa, neopreno, mar, rubio, Hawái, Australia, equilibrio, moreno
+tabaco: fumar, cigarrillo, puro, humo, estanco, vicio, nicotina, mechero, pulmones, cajetilla
+tabla de planchar: ropa, arrugas, camisa, patas, plegar, vapor, abrir, colada, casa, funda
+tablero: ajedrez, juego, fichas, parchís, casillas, madera, oca, mesa, dados, baloncesto
+taburete: sentarse, barra, bar, banco, respaldo, silla, tres patas, alto, cocina, piano
+tacón: zapato, alto, aguja, mujer, flamenco, andar, pie, plataforma, torcerse, boda
+talco: polvos, bebé, pañal, culito, blanco, suave, bote, escocido, mineral, pies
+taller: mecánico, coche, arreglar, herramientas, avería, reparar, grúa, curso, manualidades, ITV
+talón: pie, Aquiles, cheque, calcetín, banco, atrás, zapato, rozadura, tacón, tobillo
+tapa: bar, aperitivo, caña, cubrir, olla, libro, pincho, bote, cerrar, ración
+tapón: botella, corcho, cerrar, rosca, baloncesto, oídos, bañera, atasco, plástico, bajito
+taquilla: cine, entradas, vestuario, candado, gimnasio, colegio, cola, guardar, ventanilla, éxito
+tarta de cumpleaños: velas, soplar, deseo, pastel, chocolate, cantar, feliz, fiesta, nata, porciones
+tarjeta amarilla: árbitro, fútbol, falta, amonestación, aviso, jugador, sacar, roja, partido, protestar
+tarjeta de crédito: banco, pagar, dinero, plástico, cajero, comprar, Visa, pin, débito, datáfono
+tarjeta roja: árbitro, expulsión, fútbol, vestuario, falta grave, amarilla, jugador, sacar, sanción, partido
+tatuador: dibujo, piel, aguja, tinta, brazo, calavera, permanente, estudio, dolor, ancla
+tazón: desayuno, leche, cereales, bol, grande, taza, sopa, cuenco, Cola Cao, cuchara
+taza: café, asa, té, leche, váter, beber, desayuno, plato, Mr. Wonderful, porcelana
+teclado: ordenador, letras, escribir, piano, Intro, ratón, pantalla, música, espaciadora, dedos
+tejado: casa, goteras, gato, arriba, chimenea, lluvia, cubierta, techo, antena, violinista
+tejer: lana, agujas, punto, bufanda, abuela, araña, ganchillo, jersey, ovillo, coser
+tejón: animal, madriguera, rayas, hocico, noche, mofeta, bosque, brocha, blanco y negro, Hufflepuff
+telaraña: araña, Spiderman, mosca, hilo, tela, rincón, atrapar, polvo, seda, plumero
+telediario: noticias, televisión, presentador, informativo, deportes, comer, el tiempo, sucesos, Matías Prats, actualidad
+teleférico: cable, montaña, cabina, colgar, subir, altura, nieve, vistas, Teide, góndola
+telesilla: esquiar, nieve, montaña, subir, cable, sentado, pista, estación, colgar, remonte
+temblar: frío, miedo, terremoto, nervios, flan, tiritar, moverse, manos, gelatina, escalofrío
+tendedero: ropa, pinzas, secar, colgar, cuerdas, balcón, colada, plegable, terraza, patio
+tenista: raqueta, Nadal, Alcaraz, pelota, pista, red, Wimbledon, saque, Roland Garros, muñequera
+tentáculo: pulpo, calamar, medusa, ventosas, brazo, sepia, monstruo, mar, agarrar, ocho
+ternera: carne, filete, vaca, cría, solomillo, hamburguesa, Galicia, chuletón, estofado, carnicería
+ternero: vaca, cría, toro, becerro, granja, mamar, pequeño, leche, animal, establo
+tetera: té, agua, hervir, infusión, pitorro, Inglaterra, asa, silbar, La Bella y la Bestia, porcelana
+tiara: corona, princesa, diadema, cabeza, reina, joya, diamantes, boda, Papa, Miss
+tic: ojo, tac, reloj, gesto, nervios, repetir, involuntario, guiño, manía, movimiento
+tímpano: oído, oreja, sonido, romper, gritar, membrana, volumen, sordo, bastoncillo, dentro
+tinta: bolígrafo, calamar, impresora, escribir, mancha, pulpo, pluma, negra, cartucho, imprimir
+tío: tía, sobrino, hermano, familia, padre, Gilito, primo, Sam, pariente, chaval
+tiovivo: carrusel, caballitos, feria, girar, niños, vueltas, música, subir, atracción, parque
+tirachinas: piedra, goma, Bart Simpson, disparar, palo, puntería, David, cristal, gamberro, horquilla
+tirantes: pantalón, hombros, sujetar, camiseta, elásticos, cinturón, vestido, Steve Urkel, abuelo, espalda
+tiritar: frío, temblar, dientes, invierno, fiebre, castañetear, nieve, abrigo, helado, mojado
+tiro con arco: flecha, diana, puntería, Robin Hood, deporte, disparar, cuerda, Olimpiadas, carcaj, Guillermo Tell
+títere: marioneta, hilos, muñeco, teatro, mano, guiñol, manejar, calcetín, cachiporra, niños
+tiza: pizarra, blanca, escribir, colegio, profesor, polvo, billar, yeso, rayuela, borrador
+toalla: secar, ducha, playa, baño, algodón, piscina, tirar, mojado, albornoz, rizo
+tobillo: pie, pierna, torcer, esguince, pulsera, articulación, calcetín, hueso, muñeca, vendar
+tocadiscos: vinilo, aguja, música, girar, antiguo, discoteca, canciones, gramola, pinchar, LP
+tocino: cerdo, panceta, grasa, beicon, de cielo, cocido, velocidad, blanco, jamón, chicharrones
+toldo: sombra, sol, terraza, balcón, tela, verano, enrollar, manivela, ventana, lluvia
+tornado: viento, huracán, girar, embudo, Mago de Oz, torbellino, destrozos, remolino, Estados Unidos, volar
+torre de Pisa: inclinada, Italia, torcida, sujetar, foto, campanario, Galileo, caerse, turistas, monumento
+torrija: Semana Santa, pan, leche, huevo, canela, freír, dulce, postre, miel, Cuaresma
+tortilla francesa: huevos, sartén, cena, batir, plana, atún, jamón, rápida, doblada, española
+trabajo: empleo, jefe, sueldo, oficina, dinero, paro, lunes, currar, horario, vacaciones
+traje: chaqueta, corbata, boda, elegante, pantalón, sastre, vestir, americana, de baño, hombre
+traje de flamenca: lunares, volantes, Feria de Abril, Sevilla, gitana, bailar, peineta, faralaes, vestido, mantón
+trampolín: saltar, piscina, rebotar, colchoneta, cama elástica, esquí, altura, nadador, impulso, bañador
+trapecista: circo, columpio, altura, red, volar, acróbata, carpa, colgarse, equilibrio, salto
+trapo: limpiar, tela, polvo, sucio, cocina, fregar, viejo, lengua, bandera, secar
+tren de la bruja: feria, escobazo, atracción, niños, túnel, miedo, globo, raíles, vagones, verbena
+trenza: pelo, peinado, coleta, tres, mechones, Rapunzel, cruzar, niña, Elsa, goma
+tres en raya: cruces, círculos, juego, casillas, línea, papel, fichas, nueve, cuadrícula, ganar
+tribu: indios, jefe, poblado, selva, África, clan, hechicero, grupo, plumas, urbana
+triciclo: tres ruedas, niños, bicicleta, pedales, pequeño, manillar, juguete, parque, sillín, equilibrio
+trigo: harina, pan, cereal, campo, espiga, amarillo, segar, grano, cebada, molino
+tripa: barriga, estómago, intestino, ombligo, dolor, embarazada, cervecera, abdomen, rugir, gordo
+trofeo: copa, ganar, campeón, premio, vitrina, levantar, torneo, medalla, podio, caza
+trona: bebé, silla, comer, alta, papilla, niño, babero, bandeja, restaurante, sentar
+tropezar: caerse, piedra, pie, suelo, andar, escalón, traspié, bordillo, alfombra, torpe
+trucha: río, pez, pescar, salmón, asalmonada, navarra, piscifactoría, aleta, agua dulce, escamas
+trueno: tormenta, rayo, relámpago, ruido, lluvia, miedo, cielo, Thor, voz, nube
+trufa: seta, chocolate, cerdo, perro, cara, bombón, enterrada, negra, encina, aroma
+tsunami: ola, gigante, mar, terremoto, maremoto, Japón, playa, inundación, destrucción, Tailandia
+tuba: instrumento, viento, grande, banda, música, soplar, grave, metal, orquesta, trombón
+tuerca: tornillo, llave inglesa, apretar, hexagonal, rosca, metal, arandela, ferretería, aflojar, agujero
+tulipán: flor, Holanda, mantequilla, bulbo, primavera, rosa, jardín, pétalos, margarina, molinos
+tumba: cementerio, muerto, lápida, enterrar, faraón, nicho, sepultura, ataúd, silencio, Drácula
+tumbona: playa, piscina, sol, hamaca, acostarse, plegable, crucero, jardín, siesta, verano
+turbante: cabeza, árabe, tela, enrollar, faquir, India, genio, toalla, sultán, gorro
+turista: viajar, fotos, guía, vacaciones, extranjero, maleta, hotel, mapa, cámara, chanclas
+tutú: ballet, bailarina, falda, tul, danza, puntas, rosa, Lago de los Cisnes, carnaval, vuelo
+urna: votar, elecciones, cenizas, sobre, papeleta, cristal, ranura, museo, difunto, colegio
+urraca: pájaro, ladrona, brillante, negra, blanca, ave, joyas, cuervo, nido, coleccionar
+vacuna: pinchazo, virus, enfermedad, jeringuilla, médico, gripe, Covid, brazo, prevenir, aguja
+vagón: tren, metro, asientos, locomotora, carga, pasajeros, raíles, cafetería, mercancías, coche cama
+vaso: beber, agua, cristal, copa, taza, plástico, gota, medio lleno, sanguíneo, mesa
+vegetariano: carne, verduras, ensalada, vegano, animales, dieta, tofu, lechuga, comer, soja
+velero: barco, viento, mar, mástil, navegar, puerto, regata, timón, lona, pirata
+velo: novia, boda, cubrir, cara, monja, tul, transparente, iglesia, correr, árabe
+venda: herida, enrollar, momia, ojos, esguince, gasa, escayola, curar, botiquín, tirita
+veneno: matar, serpiente, cicuta, víbora, antídoto, calavera, tóxico, Blancanieves, picadura, frasco
+ventanilla: coche, tren, avión, bajar, banco, funcionario, asiento, pasillo, sobre, atención
+ventosa: pegar, pulpo, succión, desatascador, cristal, chupar, goma, espalda, tentáculo, soporte
+ventrílocuo: muñeco, voz, labios, Monchito, hablar, José Luis Moreno, espectáculo, barriga, Rockefeller, boca cerrada
+verja: valla, hierro, puerta, jardín, barrotes, cerca, reja, saltar, entrada, candado
+verruga: bruja, piel, bulto, nariz, grano, sapo, quemar, lunar, dedo, contagio
+vestuario: cambiarse, gimnasio, taquilla, ropa, ducha, equipo, piscina, actores, partido, banquillo
+viaje: maleta, vacaciones, avión, destino, turismo, agencia, hotel, conocer, novios, billete
+vikingo: barco, casco, cuernos, hacha, nórdico, barba, Thor, escandinavo, saquear, Vicky
+villancico: Navidad, cantar, pandereta, zambomba, campana sobre campana, peces, Belén, burrito, aguinaldo, canción
+vinagre: ensalada, aceite, ácido, aliñar, vino, Módena, boquerones, pepinillos, agrio, Jerez
+viñedo: uvas, vino, campo, bodega, Rioja, vendimia, cepas, parra, finca, cultivo
+visera: gorra, sol, ojos, frente, casco, tenista, cabeza, sombra, bajar, crupier
+vitrina: cristal, museo, mostrar, trofeos, armario, escaparate, expositor, pastelería, figuras, salón
+viuda: marido, muerte, luto, negra, araña, pensión, Alegre, esposa, soltera, herencia
+vómito: devolver, mareo, náuseas, estómago, potar, asco, barco, arcada, enfermo, gastroenteritis
+voleibol: red, pelota, playa, saque, remate, seis, deporte, manos, bloqueo, arena
+waterpolo: piscina, pelota, gorro, nadar, portería, deporte, agua, equipo, gol, Estiarte
+wasabi: picante, sushi, verde, Japón, pasta, nariz, jengibre, soja, rábano, restaurante
+yeso: escayola, pared, blanco, albañil, brazo roto, obra, estatua, polvo, firmar, enlucir
+zancos: andar, alto, circo, palos, piernas, equilibrio, gigante, desfile, madera, payaso
+zapatero: calzado, arreglar, suela, remendón, mueble, tacones, llaves, betún, insecto, cordones
+zapatillas de ballet: puntas, bailarina, danza, rosa, lazos, pies, tutú, raso, Cisne, academia
+zarzamora: mora, pinchos, frutos rojos, campo, arbusto, negra, mermelada, camino, Lola Flores, llora
+zócalo: pared, suelo, rodapié, abajo, base, madera, azulejos, friso, pintar, borde
+zurdo: izquierda, !diestro, mano, escribir, Messi, tijeras, ambidiestro, lado, pierna, Flanders
+París: Francia, torre Eiffel, amor, Louvre, cigüeña, Sena, croissant, Notre Dame, Disney, moda
+Londres: Inglaterra, Big Ben, niebla, Támesis, autobús rojo, reina, cabinas, metro, Buckingham, Peter Pan
+Nueva York: Estados Unidos, rascacielos, Manhattan, Estatua de la Libertad, taxis amarillos, Central Park, manzana, Broadway, Brooklyn, Times Square
+Roma: Italia, Coliseo, Papa, emperador, gladiadores, amor, Vaticano, ruinas, César, Fontana de Trevi
+Madrid: capital, España, oso, madroño, Cibeles, Puerta del Sol, Bernabéu, Retiro, chulapos, Gran Vía
+Barcelona: Cataluña, Gaudí, Sagrada Familia, Camp Nou, Ramblas, puerto, Mediterráneo, Olimpiadas, Messi, Montjuïc
+Sevilla: Andalucía, Giralda, Feria, Triana, Guadalquivir, Betis, calor, Torre del Oro, Semana Santa, azahar
+Galicia: pulpo, Santiago, lluvia, meiga, gaita, Coruña, percebes, rías, morriña, empanada
+Canarias: islas, Teide, plátanos, Tenerife, hora menos, África, volcanes, mojo picón, Lanzarote, guagua
+Mallorca: isla, Baleares, ensaimada, Palma, alemanes, playas, sobrasada, Nadal, perlas, Menorca
+Benidorm: Alicante, jubilados, playa, rascacielos, Imserso, ingleses, festival, turismo, sombrillas, Levante
+Italia: pizza, pasta, bota, Roma, Venecia, Ferrari, mafia, espagueti, gestos, Mario
+Francia: París, queso, vecino, Pirineos, croissant, baguette, Napoleón, boina, vino, gallo
+Japón: sushi, Tokio, samurái, sol naciente, kimono, manga, Asia, geisha, terremotos, cerezos
+China: Muralla, arroz, Pekín, oso panda, Asia, bazar, dragón, palillos, población, farolillos
+México: tacos, mariachi, sombrero, chile, Cantinflas, tequila, ranchera, aztecas, guacamole, Frida
+Egipto: pirámides, faraón, Nilo, momia, Cleopatra, desierto, camello, esfinge, jeroglíficos, África
+Australia: canguro, koala, Sídney, Oceanía, ópera, surf, bumerán, isla, lejos, antípodas
+Brasil: fútbol, carnaval, samba, Amazonas, Río de Janeiro, Pelé, Neymar, amarillo, Copacabana, Sudamérica
+Argentina: tango, Messi, mate, Maradona, Buenos Aires, asado, pampa, dulce de leche, Mafalda, che
+Estados Unidos: América, Washington, dólar, Hollywood, barras y estrellas, McDonald’s, presidente, Texas, yanquis, inglés
+Alemania: Berlín, cerveza, salchichas, Mercedes, Volkswagen, Múnich, Europa, muro, puntuales, Oktoberfest
+Portugal: Lisboa, fado, bacalao, toallas, vecino, Cristiano Ronaldo, Oporto, pastel de nata, obrigado, Algarve
+Inglaterra: Londres, té, reina, Harry Potter, fútbol, lluvia, libra, Beatles, Shakespeare, Reino Unido
+India: vacas, Taj Mahal, Gandhi, curry, sari, Ganges, Bollywood, elefante, Asia, lunar en la frente
+Rusia: Moscú, frío, zar, vodka, muñecas, Siberia, ensaladilla, Plaza Roja, Kremlin, montaña rusa
+Grecia: Atenas, Partenón, dioses, yogur, Zeus, islas, filósofos, Santorini, Olimpiadas, mitología
+Suiza: chocolate, relojes, Alpes, bancos, Heidi, queso, navaja, neutral, Ginebra, Federer
+Venecia: canales, góndolas, Italia, carnaval, máscaras, puente de los suspiros, San Marcos, agua, palomas, romántica
+Polo Norte: hielo, frío, trineo, oso polar, Ártico, Papá Noel, iglú, brújula, esquimales, !Antártida
+Hawái: surf, collar de flores, islas, volcanes, ukelele, Honolulu, hula, camisas, Pacífico, piña
+Cuba: La Habana, Varadero, puros, ron, Caribe, mojito, salsa, isla, coches antiguos, Celia Cruz
+Holanda: tulipanes, molinos, Ámsterdam, bicicletas, zuecos, queso de bola, naranja, canales, Países Bajos, diques
+Marruecos: Rabat, África, cuscús, Marrakech, té con menta, zoco, Casablanca, Estrecho, regatear, chilaba
+Sáhara: desierto, arena, camello, África, calor, dunas, oasis, sed, espejismo, beduinos
+Amazonas: río, selva, Brasil, pirañas, largo, anaconda, pulmón, caudaloso, indígenas, Perú
+Everest: montaña, Himalaya, alto, escalar, Nepal, cima, nieve, alpinista, oxígeno, sherpa
+Teide: volcán, Tenerife, Canarias, pico, España, alto, nieve, teleférico, lava, Orotava
+Alhambra: Granada, árabes, Patio de los Leones, palacio, Generalife, Andalucía, nazaríes, fuentes, cerveza, Boabdil
+Sagrada Familia: Gaudí, Barcelona, iglesia, obras, inacabada, torres, grúas, templo, modernismo, entradas
+Estatua de la Libertad: Nueva York, antorcha, corona, verde, Estados Unidos, Francia, isla, Manhattan, regalo, libro
+Coliseo: Roma, gladiadores, leones, anfiteatro, ruinas, Italia, circo, César, piedra, romanos
+Muralla China: larga, turistas, Pekín, Asia, mongoles, piedra, espacio, maravilla, defensa, dinastía
+Big Ben: reloj, Londres, torre, campanadas, Inglaterra, Westminster, Parlamento, Támesis, hora, Peter Pan
+Hollywood: cine, películas, Los Ángeles, actores, Óscar, estrellas, California, famosos, letras, alfombra roja
+Disneyland: Mickey, parque de atracciones, París, castillo, princesas, Orlando, Goofy, colas, niños, fuegos artificiales
+Camino de Santiago: peregrino, concha, andar, Compostela, ampollas, albergue, mochila, apóstol, flecha amarilla, Galicia
+Mediterráneo: mar, España, playa, Serrat, dieta, Baleares, Valencia, olivas, Italia, costa
+Rafa Nadal: tenis, Mallorca, raqueta, Roland Garros, tierra batida, Manacor, Federer, zurdo, campeón, vamos
+Messi: fútbol, Argentina, Barça, Balón de Oro, Cristiano Ronaldo, pulga, Leo, Mundial, Miami, diez
+Fernando Alonso: Fórmula 1, coche, Asturias, piloto, Oviedo, carreras, Ferrari, Renault, la treinta y tres, el Nano
+Pau Gasol: baloncesto, NBA, alto, Lakers, hermano, Marc, Kobe Bryant, barba, selección, pívot
+Shakira: cantante, Colombia, caderas, Piqué, Waka Waka, loba, rubia, bailar, Barranquilla, facturar
+Rosalía: cantante, flamenco, Motomami, Malamente, Cataluña, uñas, Despechá, tra tra, con altura, Grammy
+Michael Jackson: rey del pop, Thriller, moonwalk, guante, Neverland, zombis, bailar, cantante, sombrero, Billie Jean
+Elvis Presley: rey del rock, tupé, patillas, Memphis, guitarra, caderas, Las Vegas, cantante, traje blanco, imitadores
+Marilyn Monroe: actriz, rubia, vestido blanco, lunar, Kennedy, Hollywood, glamour, diamantes, rejilla, cumpleaños feliz
+Charles Chaplin: cine mudo, bigote, bastón, bombín, Charlot, actor, blanco y negro, andares, comedia, Tiempos modernos
+Albert Einstein: relatividad, genio, científico, lengua, físico, pelos, fórmula, inteligente, Alemania, bigote
+Picasso: pintor, Guernica, Málaga, cubismo, cuadros, paloma, Pablo, museo, ojos torcidos, arte
+Dalí: pintor, bigote, relojes blandos, surrealismo, Figueras, loco, Salvador, Cadaqués, Gala, cuadros
+Van Gogh: pintor, oreja, girasoles, Holanda, loco, noche estrellada, cuadros, amarillo, Vincent, museo
+Leonardo da Vinci: Mona Lisa, inventor, pintor, Italia, Renacimiento, Gioconda, Última Cena, genio, DiCaprio, Vitruvio
+Cervantes: Quijote, escritor, manco, Lepanto, Miguel, Sancho, Alcalá de Henares, libro, instituto, Siglo de Oro
+Shakespeare: Romeo y Julieta, teatro, inglés, escritor, Hamlet, ser o no ser, William, calavera, Macbeth, tragedia
+Mozart: música, compositor, piano, Austria, niño prodigio, peluca, Amadeus, clásica, Salzburgo, Flauta mágica
+Beethoven: sordo, música, compositor, novena, piano, sinfonía, alemán, Para Elisa, Himno de la Alegría, perro
+Cleopatra: Egipto, reina, faraona, Julio César, Marco Antonio, serpiente, nariz, baño de leche, Nilo, flequillo
+Julio César: romano, senado, Roma, Bruto, puñaladas, laurel, Cleopatra, Galias, toga, veni vidi vici
+Napoleón: francés, emperador, bajito, Bonaparte, mano en el pecho, Waterloo, guerra, Josefina, sombrero, Santa Elena
+Adán y Eva: paraíso, manzana, serpiente, primeros, desnudos, Biblia, Edén, costilla, Caín, hoja de parra
+Noé: arca, diluvio, animales, parejas, paloma, Biblia, lluvia, barco, inundación, rama de olivo
+Hércules: fuerza, doce trabajos, griego, héroe, Zeus, músculos, león, semidiós, mitología, Disney
+Zeus: dios, griego, rayo, Olimpo, Júpiter, Grecia, barba, mitología, Hércules, padre
+Cupido: flecha, amor, San Valentín, arco, alas, ángel, enamorar, corazón, niño, pañal
+Robin Hood: arco, flechas, ricos, pobres, Sherwood, ladrón, verde, Marian, zorro, sheriff
+Sherlock Holmes: detective, lupa, Watson, pipa, elemental, Londres, gorra, misterio, Conan Doyle, Baker Street
+Drácula: vampiro, colmillos, sangre, Transilvania, conde, ataúd, ajo, capa, murciélago, morder
+Frankenstein: monstruo, tornillos, doctor, verde, rayo, cicatrices, laboratorio, Mary Shelley, miedo, revivir
+King Kong: gorila, gigante, Empire State, mono, rubia, Nueva York, película, isla, aviones, pecho
+Tarzán: selva, liana, monos, Jane, grito, taparrabos, Chita, gorilas, Disney, África
+Spiderman: araña, Peter Parker, telaraña, rojo y azul, trepar, superhéroe, Marvel, Mary Jane, pared, máscara
+Hulk: verde, fuerte, Marvel, enfado, gigante, músculos, Bruce Banner, Vengadores, superhéroe, aplastar
+Wonder Woman: Mujer Maravilla, amazona, lazo, superheroína, DC, diadema, Diana, Liga de la Justicia, brazaletes, guerrera
+Darth Vader: Star Wars, negro, casco, respirar, padre, Luke, sable láser, villano, lado oscuro, capa
+Yoda: Star Wars, verde, maestro, Jedi, orejas, pequeño, anciano, fuerza, sabio, Luke
+Gandalf: mago, anillo, hobbit, barba, bastón, gris, Frodo, Tolkien, sombrero, Sauron
+James Bond: espía, 007, agente, inglés, película, martini, pistola, licencia, MI6, Aston Martin
+Indiana Jones: arqueólogo, látigo, sombrero, Harrison Ford, arca, aventura, serpientes, tesoro, templo, Spielberg
+Shrek: ogro, verde, pantano, Fiona, burro, orejas, película, cebolla, Muy Lejano, DreamWorks
+Mickey Mouse: Disney, Minnie, orejas, Pluto, guantes, negro, dibujos, Goofy, roedor, Walt
+Pato Donald: Disney, marinero, Daisy, sobrinos, enfado, pico, azul, Gilito, dibujos, voz
+Bugs Bunny: conejo, zanahoria, Warner, Looney Tunes, orejas, dibujos, Elmer, gris, Lucas, viejo
+Bob Esponja: Patricio, piña, amarillo, mar, Calamardo, cangrejo, hamburguesa, medusas, pantalones, dibujos
+Homer Simpson: Marge, dónuts, calvo, cerveza Duff, central nuclear, Springfield, amarillo, sofá, Bart, barriga
+Bart Simpson: monopatín, Lisa, travieso, amarillo, Homer, Springfield, colegio, pizarra, tirachinas, pelo de punta
+Doraemon: gato, robot, azul, Nobita, bolsillo, inventos, futuro, japonés, cascabel, puerta mágica
+Pikachu: Pokémon, amarillo, Ash, rayo, eléctrico, cola, mejillas, japonés, ratón, orejas
+Super Mario: Nintendo, fontanero, bigote, Luigi, seta, videojuego, gorra roja, Bowser, Peach, saltar
+Astérix: Obélix, galo, romanos, poción, cómic, francés, casco, Panorámix, aldea, Ideafix
+Mafalda: cómic, niña, Quino, argentina, sopa, tiras, Susanita, Manolito, lazo, Felipe
+Barbie: muñeca, Ken, rosa, rubia, Mattel, juguete, película, niñas, vestidos, descapotable
+Elsa: Frozen, hielo, Anna, reina, trenza, Disney, nieve, Olaf, soltar, Arendelle
+Simba: león, rey, Mufasa, Disney, Scar, Nala, Timón, Pumba, sabana, cachorro
+Nemo: pez, payaso, Dory, Pixar, mar, naranja, padre, Marlin, aleta, perdido
+Blancanieves: manzana, siete, enanitos, espejo, madrastra, veneno, bruja, príncipe, Disney, cuento
+Bella Durmiente: rueca, huso, beso, príncipe, hadas, Aurora, Maléfica, cien años, pinchazo, cuento
+Peter Pan: Nunca Jamás, volar, Wendy, niño, Garfio, verde, crecer, sombra, cocodrilo, Disney
+Campanilla: hada, Peter Pan, polvo mágico, volar, pequeña, alas, verde, rubia, Disney, varita
+Aladdín: lámpara, genio, alfombra, Jasmín, deseos, Abú, Jafar, árabe, Disney, ladrón
+Rapunzel: torre, pelo, trenza, larga, bruja, Enredados, príncipe, cuento, rubia, sartén
+Mary Poppins: niñera, paraguas, volar, Londres, supercalifragilístico, bolso, película, deshollinador, azúcar, cantar
+Los tres cerditos: lobo, soplar, paja, madera, ladrillo, casa, cuento, chimenea, feroz, hermanos
+Gato con Botas: cuento, marqués, Carabás, Shrek, sombrero, ojitos, espada, Antonio Banderas, ogro, felino
+Hansel y Gretel: bruja, chocolate, bosque, migas, hermanos, casita, horno, caramelo, cuento, piedrecitas
+Ricitos de Oro: osos, tres, sopa, cama, silla, niña, rubia, cuento, bosque, dormir
+Dumbo: elefante, orejas, volar, circo, Disney, pluma, bebé, trompa, ratón, película
+Bambi: ciervo, madre, cazador, bosque, Disney, cervatillo, Tambor, conejo, película, llorar
+Mowgli: selva, libro, Baloo, lobos, niño, Bagheera, Kipling, Disney, serpiente, tigre
+Popeye: marinero, espinacas, pipa, Olivia, músculos, antebrazos, dibujos, fuerza, Brutus, lata
+Garfield: gato, naranja, lasaña, vago, Jon, lunes, cómic, gordo, Odie, dormir
+Snoopy: perro, Charlie Brown, caseta, Woodstock, blanco, cómic, beagle, orejas, Carlitos, aviador
+Pitufos: azul, Gargamel, setas, pequeños, bosque, gorro blanco, gruñón, Azrael, aldea, dibujos
+Pantera Rosa: felino, música, inspector, dibujos, diamante, pastelito, silbar, cola, Clouseau, sigilo
+Scooby-Doo: perro, misterio, Shaggy, fantasmas, furgoneta, galletas, gran danés, Velma, miedo, dibujos
+Chewbacca: Star Wars, Han Solo, peludo, rugido, wookiee, Halcón Milenario, marrón, alto, piloto, gigante
+E.T.: extraterrestre, mi casa, teléfono, bicicleta, luna, Spielberg, dedo, Elliot, película, marciano
+Titanic: barco, iceberg, hundirse, DiCaprio, Rose, Jack, película, océano, transatlántico, naufragio
+Jurassic Park: dinosaurios, isla, Spielberg, T-Rex, ADN, mosquito, ámbar, película, velocirraptor, parque
+Buzz Lightyear: Toy Story, Woody, astronauta, juguete, infinito, alas, espacio, Pixar, guardián, láser
+Minions: amarillos, Gru, banana, pequeños, villano, gafas, peto, película, idioma, secuaces
+Heidi: abuelo, montaña, Alpes, Pedro, Clara, Suiza, cabras, Copo de Nieve, dibujos, Rottenmeier
+Pedro Picapiedra: Vilma, prehistoria, Pablo, troncomóvil, Yabadabadú, dibujos, cavernícola, Dino, roca, Piedradura
+Sancho Panza: Quijote, escudero, burro, gordo, Cervantes, refranes, molinos, rucio, Mancha, ínsula
+El Cid: Campeador, Rodrigo, caballero, Babieca, Valencia, Tizona, Burgos, cantar, Jimena, destierro
+Gollum: anillo, tesoro, hobbit, Frodo, Smeagol, cueva, calvo, Tolkien, acertijos, criatura
+Joker: Batman, villano, payaso, sonrisa, Gotham, risa, pelo verde, maquillaje, loco, carta
+Catwoman: Batman, gata, látigo, negro, cuero, villana, orejas, Gotham, antifaz, ladrona
+Thor: martillo, trueno, Marvel, nórdico, dios, Loki, rubio, Asgard, Vengadores, rayo
+Iron Man: Tony Stark, armadura, Marvel, rojo, millonario, volar, Vengadores, hierro, superhéroe, Robert Downey
+Mortadelo y Filemón: Ibáñez, cómic, agentes, disfraces, TIA, Súper, calvo, Ofelia, tebeo, Bacterio
+Correcaminos: Coyote, bip bip, desierto, veloz, ave, dibujos, ACME, perseguir, Warner, carretera
+Peppa Pig: cerdo, dibujos, George, barro, saltar, charcos, rosa, niños, familia, gruñido
+Lego: piezas, construir, bloques, juguete, danés, muñecos, encajar, pisar, colores, instrucciones
+Monopoly: calles, dinero, cárcel, hotel, comprar, tablero, banca, casas, dados, alquiler
+Scrabble: letras, palabras, tablero, fichas, puntos, diccionario, crucigrama, formar, atril, vocabulario
+parchís: dados, tablero, fichas, colores, contar veinte, cubilete, barrera, casa, oca, comer
+Pokémon: Pikachu, Ash, capturar, bolas, entrenador, japonés, cartas, Nintendo, evolucionar, hazte con todos
+Tetris: piezas, bloques, encajar, videojuego, líneas, ruso, caer, girar, Game Boy, música
+Twister: colores, alfombra, mano, pie, ruleta, círculos, enredarse, postura, equilibrio, juego
+YouTube: vídeos, buscar, canal, suscribirse, Google, rojo, reproducir, anuncios, me gusta, tutorial
+Netflix: series, películas, plataforma, suscripción, maratón, streaming, capítulo, televisión, roja, sofá
+WhatsApp: mensajes, móvil, grupo, verde, chat, audios, estados, doble check, teléfono, emoticonos
+TikTok: vídeos, bailes, móvil, chino, red social, cortos, deslizar, viral, influencer, retos
+Instagram: fotos, seguidores, filtros, historias, red social, likes, influencer, Meta, selfi, publicar
+Google: buscador, internet, Chrome, Gmail, Maps, preguntar, página, Android, colores, navegar
+Coca-Cola: refresco, burbujas, roja, lata, botella, Pepsi, cafeína, Papá Noel, negra, beber
+Nutella: chocolate, avellanas, untar, bote, crema de cacao, merienda, italiana, pan, cuchara, Nocilla
+Ikea: muebles, sueco, montar, albóndigas, tienda, azul y amarillo, instrucciones, tornillos, llave allen, catálogo
+McDonald’s: hamburguesa, patatas, Ronald, payaso, comida rápida, Burger King, americana, Happy Meal, McAuto, nuggets
+Ferrari: coche, rojo, caballo, italiano, Fórmula 1, deportivo, lujo, veloz, caro, Fernando Alonso
+PlayStation: Sony, consola, videojuegos, mando, Xbox, Nintendo, jugar, botones, pantalla, FIFA
+emoji: carita, móvil, icono, mensaje, amarillo, emoticono, corazón, WhatsApp, dibujito, expresar
+pódcast: audio, escuchar, episodios, radio, programa, auriculares, Spotify, micrófono, entrevista, internet
+videollamada: cámara, pantalla, ver, móvil, Zoom, teletrabajo, Skype, familia, distancia, conexión
+patinete eléctrico: ruedas, manillar, acera, batería, ciudad, casco, alquiler, enchufar, carril bici, multa
+dron: volar, cámara, mando, hélices, aéreo, piloto, control remoto, grabar, aparato, cielo
+código QR: cuadrado, escanear, móvil, menú, cámara, negro y blanco, enlace, restaurante, leer, entrada
+reloj inteligente: muñeca, pulsera, pasos, notificaciones, Apple Watch, latidos, correa, hora, móvil, deporte
+cargador: batería, móvil, enchufe, cable, corriente, energía, USB, conectar, olvidar, pila
+ratón de ordenador: clic, cursor, teclado, mano, rueda, botón, alfombrilla, puntero, inalámbrico, pantalla
+altavoz inteligente: Alexa, Google, música, voz, preguntar, Siri, casa, asistente, Amazon, enchufado
+modo avión: móvil, desconectar, volar, despegar, cobertura, ajustes, wifi, llamadas, activar, señal
+sin cobertura: móvil, señal, rayitas, túnel, llamada, internet, montaña, datos, red, ascensor
+captura de pantalla: móvil, foto, guardar, botones, imagen, recorte, enviar, prueba, ordenador, tecla
+nota de voz: audio, WhatsApp, grabar, micrófono, escuchar, mensaje, hablar, largo, móvil, enviar
+mensaje: texto, enviar, móvil, recibir, escribir, SMS, botella, carta, leer, WhatsApp
+correo electrónico: email, arroba, enviar, bandeja, Gmail, adjunto, spam, asunto, internet, contraseña
+Bizum: dinero, móvil, pagar, banco, enviar, deuda, cena, transferencia, número, instantáneo
+GPS: mapa, coche, ruta, satélite, navegador, perderse, ubicación, rotonda, voz, recalculando
+robot aspirador: Roomba, limpiar, suelo, polvo, solo, redondo, batería, pelusas, gato, automático
+freidora de aire: patatas, aceite, cocinar, crujiente, cesta, calor, enchufe, sano, horno, electrodoméstico
+cita a ciegas: conocer, pareja, desconocido, quedar, amor, cena, nervios, restaurante, app, sorpresa
+gato negro: mala suerte, superstición, bruja, cruzarse, Halloween, felino, escalera, martes trece, maullar, oscuro
+Año Nuevo: uvas, campanadas, Nochevieja, enero, propósitos, brindis, cotillón, fiesta, champán, calendario
+calcetín desparejado: lavadora, perdido, par, pie, cajón, solo, diferente, ropa, desaparecer, tendedero
+pata de palo: pirata, pierna, madera, loro, parche, garfio, barco, cojo, capitán, prótesis
+sopa de letras: pasatiempo, buscar, palabras, rodear, cuadrícula, caldo, fideos, revista, horizontal, abecedario
+sudoku: números, cuadrícula, nueve, japonés, pasatiempo, casillas, lógica, periódico, rellenar, lápiz
+carta de amor: enamorado, escribir, sobre, corazón, declaración, romántico, papel, San Valentín, buzón, poema
+Ratatouille: roedor, cocinero, París, Pixar, película, chef, pisto, Remy, restaurante, Francia
+patio de colegio: recreo, niños, jugar, bocadillo, timbre, canastas, columpios, correr, profesor, comba
+chuletón: carne, ternera, hueso, brasa, filete, Ávila, parrilla, buey, grande, poco hecho
+leche de almendras: bebida, vegetal, vegano, lactosa, vaca, soja, blanca, fruto seco, café, avena
+pan tostado: desayuno, integral, crujiente, mantequilla, mermelada, aceite, tomate, rebanada, quemado, biscote
+tortita: sartén, sirope, americana, desayuno, nata, redonda, harina, huevo, voltear, pancake
+gofre: cuadraditos, masa, Bélgica, plancha, chocolate, feria, dulce, nata, sirope, merienda
+barquillo: helado, galleta, cono, crujiente, ruleta, cilindro, canuto, fino, Madrid, verbena
+helado de vainilla: blanco, sabor, cucurucho, tarrina, frío, bola, chocolate, fresa, postre, verano
+algodón de azúcar: feria, rosa, palo, dulce, nube, pegajoso, máquina, niños, verbena, hilos
+manzana de caramelo: feria, palo, roja, dulce, fruta, pegajoso, cubierta, verbena, duro, Halloween
+tacos: México, tortilla, carne, picante, guacamole, maíz, comida, relleno, palabrotas, botas
+nachos: queso, triángulos, México, guacamole, cine, crujientes, salsa, maíz, picoteo, jalapeños
+burrito: México, tortilla, enrollar, frijoles, carne, relleno, picante, trigo, guacamole, comida
+ramen: sopa, fideos, japonés, caldo, palillos, huevo, Naruto, cuenco, cerdo, asiático
+alioli: ajo, aceite, salsa, mortero, arroz, mayonesa, fideuá, blanca, patatas, Cataluña
+salmorejo: Córdoba, gazpacho, tomate, frío, sopa, jamón, huevo duro, verano, pan, andaluz
+pisto: tomate, pimiento, calabacín, manchego, verduras, huevo, sofrito, cebolla, berenjena, fritada
+morcilla: sangre, Burgos, embutido, arroz, cebolla, negra, matanza, cerdo, chorizo, cocido
+longaniza: embutido, salchicha, chorizo, larga, cerdo, matanza, perros, fuet, carne, butifarra
+pulpo a la gallega: pimentón, patatas, aceite, tentáculos, Galicia, madera, cachelos, feira, sal gorda, ventosas
+calamares a la romana: rebozados, aros, fritos, limón, ración, tapa, bocadillo, Madrid, anillas, mayonesa
+rape: pescado, feo, boca, grande, cabeza, pelo corto, rodajas, sopa, cola, mar
+merluza: pez, mar, congelada, rodajas, rebozada, blanca, espinas, pincho, vasca, salsa verde
+bogavante: marisco, pinzas, langosta, arroz, mar, caro, azul, Navidad, crustáceo, caparazón
+nécora: marisco, cangrejo, Galicia, pinzas, buey, caparazón, centollo, mar, patas, cocida
+erizo de mar: púas, pinchos, rocas, playa, cangrejeras, negro, huevas, redondo, bucear, espinas
+hojaldre: masa, capas, crujiente, mantequilla, horno, empanada, pastel, miguitas, harina, repostería
+milhojas: pastel, capas, crema, merengue, hojaldre, dulce, azúcar glas, confitería, postre, nata
+palmera de chocolate: bollo, hojaldre, dulce, merienda, pastelería, corazón, cacao, coco, Morata, grande
+avena: cereal, desayuno, copos, porridge, fibra, leche, gachas, caballos, sano, bebida
+piñones: fruto seco, pino, piña, pequeños, pesto, caros, cáscara, pelar, bicicleta, partir
+arándano: fruto, azul, pequeño, bosque, rojo, mermelada, zumo, baya, frambuesa, antioxidante
+mora: zarza, fruto, negra, verano, silvestre, pinchos, mermelada, morera, seda, frambuesa
+mango: fruta, tropical, amarillo, hueso, dulce, sartén, asa, agarrar, Zara, exótico
+nectarina: melocotón, fruta, verano, piel lisa, hueso, jugosa, roja, dulce, paraguayo, ciruela
+caqui: fruta, naranja, otoño, color, militar, persimón, blando, árbol, dulce, astringente
+níspero: fruta, naranja, hueso, primavera, árbol, ácido, Callosa, pequeño, pipas, albaricoque
+autopista: coches, peaje, carretera, área de servicio, velocidad, radar, viaje, camiones, salida, conducir
+avispa: abeja, picar, aguijón, amarilla, rayas, insecto, panal, verano, zumbido, cintura
+boxeador: guantes, ring, puñetazo, pelea, combate, Rocky, campana, nocaut, deporte, asalto
+casa encantada: fantasmas, miedo, feria, abandonada, ruidos, telarañas, terror, puertas, crujir, mansión
+cepillo: dientes, pelo, cerdas, peine, barrer, púas, escoba, limpiar, carpintero, zapatos
+color: rojo, azul, pintar, arcoíris, lápiz, tono, verde, ver, daltónico, televisión
+crisantemo: flor, cementerio, difuntos, pétalos, noviembre, Japón, ramo, muertos, jardín, maceta
+cruz: iglesia, Jesús, Cristo, dos palos, roja, moneda, cara, farmacia, verde, crucifijo
+despacho: oficina, jefe, mesa, trabajar, abogado, escritorio, ordenador, habitación, notario, silla
+dromedario: joroba, camello, desierto, arena, una, animal, Arabia, caravana, Sahara, beber
+equipaje: maletas, viaje, aeropuerto, facturar, mochila, avión, bultos, mano, hotel, deshacer
+explosión: bomba, pum, fuego, estallar, dinamita, ruido, volar, petardo, humo, onda
+florero: jarrón, cerámica, agua, adorno, mesa, cristal, ramo, decorar, tallos, pintar
+humo: fuego, chimenea, gris, fumar, señales, incendio, nube, negro, extractor, quemar
+isla desierta: náufrago, palmera, mar, supervivencia, coco, Robinson, rodeada, botella, perdido, tesoro
+lana: oveja, jersey, tejer, ovillo, bufanda, abrigo, punto, esquilar, invierno, pica
+litera: cama, arriba, abajo, escalera, hermanos, campamento, dormir, tren, mili, albergue
+máscara: cara, disfraz, careta, carnaval, ocultar, antifaz, Venecia, Zorro, gas, esgrima
+mansión: casa, grande, lujo, ricos, jardín, piscina, mayordomo, famosos, habitaciones, millonario
+matrícula: coche, números, letras, placa, inscripción, honor, universidad, curso, multa, trasera
+mueble: casa, madera, armario, mesa, silla, Ikea, salón, estantería, montar, mudanza
+mula: burro, yegua, animal, carga, terco, caballo, híbrido, testarudo, estéril, coz
+órgano: iglesia, teclas, tubos, música, piano, corazón, hígado, cuerpo, donar, trasplante
+padre: papá, !madre, hijo, familia, progenitor, cura, nuestro, marzo, abuelo, José
+párpado: ojo, pestañas, cerrar, dormir, orzuelo, sombra, piel, pesado, guiño, maquillaje
+paja: seca, granero, cereal, campo, aguja, refresco, sorber, establo, espantapájaros, cerdito
+pared: muro, casa, pintar, colgar, cuadro, ladrillo, habitación, tabique, apoyarse, gotelé
+pepinillo: vinagre, encurtido, verde, bote, aceituna, hamburguesa, banderilla, pequeño, tapa, ácido
+piso: casa, apartamento, suelo, alquiler, planta, vivir, edificio, compartir, vecinos, hipoteca
+plato: comida, mesa, vajilla, hondo, llano, fregar, cubiertos, redondo, servir, menú
+portería: fútbol, gol, red, palos, larguero, conserje, edificio, balón, meta, vecinos
+postre: comida, final, dulce, fruta, tarta, flan, helado, yogur, natillas, menú
+puerto: barcos, mar, muelle, montaña, amarrar, pescadores, USB, ciclismo, ciudad, carga
+rama: árbol, hojas, tronco, palo, nido, pájaro, irse por, familia, columpio, podar
+refugio: cobijo, protegerse, montaña, guerra, lluvia, cabaña, escondite, animales, búnker, seguro
+seda: tela, gusano, suave, China, pañuelo, morera, corbata, capullo, fina, dental
+suelo: alfombra, pisar, tierra, caer, fregar, baldosas, abajo, barrer, parqué, !techo
+tiempo: reloj, horas, pasar, meteorológico, lluvia, oro, minutos, clima, pronóstico, perder
+tienda: comprar, vender, escaparate, comercio, dependiente, campaña, dinero, ropa, rebajas, mostrador
+vaquero: oeste, sombrero, caballo, pantalón, vaca, cowboy, pistola, tejano, lazo, botas
+vigilante: seguridad, guardia, porra, uniforme, noche, cuidar, cámaras, playa, museo, ronda
+yate: barco, lujo, rico, mar, velero, puerto, navegar, millonario, cubierta, verano
+yegua: caballo, hembra, potro, montar, relinchar, crin, cuadra, galopar, mula, animal
+tostada: desayuno, pan, mantequilla, mermelada, crujiente, aceite, tomate, quemada, rebanada, café
+crep: Francia, fina, sartén, rellena, chocolate, nata, doblar, harina, huevo, París
+pan de molde: rebanadas, sándwich, Bimbo, corteza, bolsa, cuadrado, tostadora, blando, miga, emparedado
+doce uvas: Nochevieja, campanadas, reloj, Puerta del Sol, atragantarse, suerte, medianoche, enero, pelar, tradición
+merendero: campo, mesas de piedra, bancos, comer, bocadillo, excursión, río, barbacoa, sombra, domingo
+máquina expendedora: monedas, refrescos, chocolatinas, botón, vending, hospital, cambio, atascado, snacks, estación
+puerta giratoria: hotel, entrar, vueltas, cristal, empujar, atrapado, edificio, oficinas, banco, salir
+escalera mecánica: centro comercial, metro, subir, bajar, peldaños, parada, automática, pasamanos, derecha, aeropuerto
+cinta de correr: gimnasio, máquina, andar, deporte, velocidad, sudar, adelgazar, ejercicio, cardio, casa
+aire acondicionado: calor, verano, frío, mando, aparato, enfriar, grados, refrescar, split, encender
+mascarilla: boca, nariz, pandemia, covid, virus, cirujano, tapar, gomas, pelo, contagio
+gel hidroalcohólico: manos, desinfectar, pandemia, alcohol, virus, limpiar, bote, frotar, entrada, pegajoso
+vaso de plástico: desechable, fiesta, beber, cumpleaños, botellón, reciclar, contaminar, usar y tirar, rotulador, nombre
+pajarita: corbata, cuello, camarero, lazo, esmoquin, elegante, papel, papiroflexia, boda, ave
+tarjeta de embarque: avión, aeropuerto, billete, vuelo, puerta, asiento, maleta, DNI, escanear, pasajero
+chaleco salvavidas: flotar, barco, avión, mar, ahogarse, naranja, hinchar, asiento, silbato, azafata
+caja de bombones: chocolate, regalo, dulces, San Valentín, Forrest Gump, surtido, praliné, lazo, sorpresa, envoltorio
+anillo de compromiso: boda, diamante, pedida, dedo, rodilla, joya, matrimonio, novios, proponer, sortija
+tarta nupcial: boda, novios, pisos, muñequitos, cortar, espada, banquete, pastel, blanca, merengue
+partido de fútbol: balón, equipos, árbitro, gol, estadio, noventa, jugadores, domingo, césped, afición
+balón de oro: premio, futbolista, mejor jugador, Messi, Cristiano, trofeo, gala, France Football, Rodri, dorado
+penalti: fútbol, falta, portero, área, once metros, árbitro, gol, lanzar, parar, tanda
+saque de esquina: córner, fútbol, banderín, balón, centrar, rematar, área, línea de fondo, cabezazo, sacar
+portero automático: telefonillo, timbre, abrir, edificio, botón, piso, llamar, interfono, ¿quién es?, cartero
+felpudo: puerta, entrada, limpiar, zapatos, bienvenido, pisar, llave, alfombra, suelas, casa
+mirar por la ventana: cristal, calle, cotillear, vecinos, asomarse, paisaje, cortina, fuera, lluvia, balcón
+parar un taxi: levantar, mano, calle, verde, libre, conductor, luz, silbar, acera, coche
+perder el tren: estación, andén, tarde, correr, oportunidad, billete, horario, vía, Renfe, escapar
+quedarse dormido: despertador, sueño, sofá, cama, tarde, roncar, sábanas, bostezar, cansancio, siesta
+llegar tarde: reloj, puntual, retraso, excusa, atasco, correr, esperar, cita, trabajo, despertador
+pasar la aspiradora: limpiar, polvo, suelo, ruido, alfombra, enchufe, pelusas, succionar, migas, escoba
+regar las plantas: agua, riego, macetas, flores, jardín, manguera, tierra, balcón, secas, vacaciones
+cambiar un pañal: bebé, culo, caca, toallitas, crema, sucio, olor, padres, talco, mojado
+montar una tienda de campaña: mazo, piquetas, varillas, acampar, lona, clavar, excursión, esterilla, saco, dormir
+hacer pis: baño, váter, orinar, urgencia, amarillo, retrete, vejiga, aguantarse, pipí, perro
+hacer la colada: lavadora, ropa, jabón, tender, detergente, suavizante, pinzas, sucia, planchar, secadora
+contar ovejas: dormir, insomnio, saltar, valla, sueño, noche, cama, rebaño, números, pastor
+tirar la basura: bolsa, contenedor, cubo, noche, reciclar, camión, olor, desperdicios, portal, vidrio
+comer pipas: girasol, cáscaras, sal, banco, parque, fútbol, escupir, bolsa, partir, loro
+mandar un audio: WhatsApp, móvil, grabar, micrófono, voz, hablar, escuchar, mensaje, botón, largo
+poner la mesa: mantel, platos, cubiertos, vasos, servilletas, cenar, comida, tenedor, colocar, ayudar
+atarse los zapatos: cordones, lazo, nudo, agacharse, pie, botas, velcro, aprender, desatados, tropezar
+cepillarse los dientes: pasta, boca, lavabo, caries, dentista, flúor, enjuagar, noche, higiene, limpiar
+hacer un castillo de arena: playa, cubo, pala, orilla, niños, olas, torre, foso, rastrillo, verano
+pisar un charco: agua, lluvia, salpicar, botas, barro, mojar, pie, saltar, calcetines, calle
+tocar la guitarra: cuerdas, música, púa, acordes, cantar, española, flamenco, rasgar, fogata, instrumento
+pedir la cuenta: camarero, restaurante, pagar, bar, tarjeta, propina, factura, gesto, dinero, por favor
+jugar al escondite: contar, buscar, niños, detrás, pillar, cien, armario, árbol, tapar ojos, salvado
+soplar las velas: cumpleaños, tarta, deseo, apagar, pastel, años, cera, fuego, cantar, fiesta
+Carnaval de Cádiz: chirigotas, comparsas, disfraces, febrero, Falla, coplas, cuarteto, coro, Andalucía, pito
+Fallas: Valencia, ninots, fuego, quemar, mascletà, marzo, petardos, San José, cremà, pólvora
+Tomatina: Buñol, calle, lanzar, Valencia, agosto, rojo, guerra, camión, fiesta, pringados
+Semana Santa: procesiones, pasos, nazarenos, capirote, cofradía, Jesús, Sevilla, torrijas, tambores, vacaciones
+Feria de Abril: Sevilla, casetas, bailar, farolillos, rebujito, traje de flamenca, caballos, portada, albero, Andalucía
+Eurovisión: canción, festival, países, votos, concurso, televisión, actuación, Chanel, doce puntos, Massiel
+Oscar: premio, cine, Hollywood, estatuilla, actor, gala, alfombra roja, película, academia, dorado
+Juegos Olímpicos: medallas, deporte, antorcha, aros, atletas, cuatro años, Grecia, Barcelona 92, oro, anillos
+Mundial de fútbol: selecciones, países, copa, Iniesta, Sudáfrica, cuatro años, estrella, balón, FIFA, campeón
+Tour de Francia: ciclismo, bicicleta, maillot amarillo, etapas, París, julio, Induráin, pelotón, montaña, carrera
+telenovela: serie, capítulos, amor, culebrón, sobremesa, venezolana, drama, turca, protagonista, lágrimas
+anuncio de colonia: perfume, televisión, Navidad, francés, modelo, susurro, frasco, sensual, marca, fragancia
+Lotería de Navidad: Gordo, décimo, niños de San Ildefonso, sorteo, número, diciembre, bombo, premio, cantar, millones
+belén: nacimiento, pesebre, Jesús, José, María, Reyes Magos, figuritas, buey, Navidad, caganer
+árbol de Navidad: abeto, bolas, luces, estrella, adornos, espumillón, regalos, decorar, diciembre, pino
+batamanta: manta, sofá, invierno, mangas, frío, pijama, polar, calentito, teletienda, casa
+mosca de la fruta: pequeña, insecto, plátano, podrida, vinagre, genética, cocina, volar, verano, molesta
+hormiga reina: nido, colonia, huevos, grande, alas, obreras, insecto, mandar, túneles, antenas
+abeja reina: colmena, miel, huevos, jalea real, obreras, zánganos, panal, apicultor, enjambre, aguijón
+pez globo: hincharse, veneno, pinchos, Japón, fugu, redondo, mar, inflarse, púas, tóxico
+pez espada: emperador, mar, nariz, pico, afilado, pescado, rodajas, grande, plancha, nadar
+pez payaso: Nemo, naranja, anémona, rayas blancas, acuario, mar, tropical, coral, pequeño, Marlin
+oso polar: blanco, hielo, Ártico, Polo Norte, nieve, foca, frío, deshielo, pelaje, Coca-Cola
+oso hormiguero: lengua, hocico, largo, termitas, América, trompa, cola, garras, insectos, selva
+gato siamés: raza, ojos azules, felino, Tailandia, maullido, La dama y el vagabundo, orejas, crema, mascota, elegante
+perro salchicha: teckel, alargado, patas cortas, raza, marrón, alemán, ladrar, mascota, bajito, orejas
+caniche: perro, rizos, raza, peluquería, francés, lazo, pelo, pequeño, blanco, poodle
+bulldog: perro, inglés, francés, arrugas, chato, babas, raza, mofletes, roncar, Churchill
+chihuahua: perro, pequeño, México, bolso, ladrar, raza, nervioso, ojos saltones, orejas, temblar
+ornitorrinco: pico, pato, huevos, Australia, mamífero, Perry, castor, venenoso, raro, río
+lémur: Madagascar, mono, cola, rayas, ojos grandes, rey Julien, primate, saltar, árboles, anillada
+nutria: río, nadar, peces, piel, mamífero, agua dulce, bigotes, flotar, manos, madriguera
+castor: presa, dientes, troncos, madera, roer, río, cola plana, Canadá, dique, peludo
+alce: cuernos, astas, Canadá, ciervo, grande, reno, bosque, nieve, Suecia, cornamenta
+topo: túneles, tierra, ciego, agujero, madriguera, excavar, lunares, espía, infiltrado, jardín
+cucharilla: café, yogur, pequeña, postre, remover, cubierto, azúcar, taza, helado, té
+abrelatas: conserva, abrir, atún, cocina, manivela, anilla, utensilio, cortar, metal, sacacorchos
+rallador: queso, zanahoria, agujeros, afilado, cocina, limón, nuez moscada, tomate, dedos, metal
+espátula: cocina, voltear, tortilla, sartén, rascar, pintor, repostería, silicona, plana, masilla
+papel de aluminio: envolver, bocadillo, plateado, horno, rollo, Albal, brillante, microondas, cocina, conservar
+táper: fiambrera, comida, tapa, sobras, trabajo, madre, nevera, guardar, plástico, recipiente
+higuera: higos, brevas, árbol, hojas, sombra, Adán, parra, fruto, huerto, estar en la
+olivo: aceitunas, tronco, árbol, Jaén, rama, paz, centenario, Mediterráneo, retorcido, varear
+encina: bellotas, árbol, dehesa, jamón, cerdo ibérico, roble, leña, hoja, Extremadura, carrasca
+pino: árbol, piñas, piñones, agujas, resina, bosque, Navidad, hacer el, abeto, verde
+roble: árbol, bellota, fuerte, madera, barrica, bosque, encina, robusto, Robin Hood, centenario
+acantilado: precipicio, mar, rocas, alto, olas, caer, vértigo, costa, borde, Moher
+cordillera: montañas, cadena, Pirineos, Andes, picos, Himalaya, cumbres, sierra, mapa, nieve
 
 # Difícil
 nostalgia: !futuro, pasado, recuerdo, triste, echar de menos, tiempo, melancolía, añorar, infancia, volver
@@ -837,7 +2139,7 @@ camuflaje: esconderse, camaleón, militar, verde, ver, disimular, color, soldado
 capitalismo: !comunismo, dinero, economía, empresa, mercado, consumo, Estados Unidos, sistema, rico, libre
 caricatura: dibujo, exagerar, cara, nariz, gracioso, famoso, retrato, parecido, cabeza, humor
 casualidad: suerte, coincidencia, azar, encontrarse, mundo, pequeño, destino, propósito, accidente, raro
-celebridad: famoso, conocido, actor, cantante, Hollywood, fama, revista, estrella, paparazzi, alfombra roja
+celebridad: famoso, conocido, actor, cantante, Hollywood, fama, revista, estrella, paparazi, alfombra roja
 chovinismo: patria, país, mejor, francés, nacionalismo, exagerado, propio, orgullo, extranjero, superior
 ciudadanía: país, ciudad, derechos, nacionalidad, gente, pasaporte, asignatura, vivir, votar, pertenecer
 clase media: rico, pobre, sociedad, dinero, económica, trabajador, nivel, normal, sueldo, alta
@@ -1051,3 +2353,651 @@ xenofobia: extranjeros, odio, racismo, miedo, rechazo, país, inmigrantes, difer
 yin y yang: blanco, negro, equilibrio, China, opuestos, círculo, símbolo, bien, mal, tatuaje
 zapping: tele, mando, canales, cambiar, televisión, sofá, aburrido, programa, botón, anuncios
 zona de confort: salir, cómodo, miedo, cambiar, coach, atreverse, seguro, rutina, nuevo, casa
+abismo: profundo, caer, precipicio, borde, fondo, mar, vacío, oscuro, Nietzsche, vértigo
+abolición: esclavitud, ley, eliminar, prohibir, Lincoln, pena de muerte, suprimir, derogar, acabar, monarquía
+absolución: !condena, cura, perdón, pecados, juez, inocente, confesarse, iglesia, juicio, penitencia
+absurdo: sentido, lógica, ridículo, tontería, teatro, Ionesco, disparate, Monty Python, humor, razón
+abstinencia: privarse, renunciar, tabaco, alcohol, dejar, síndrome, Cuaresma, carne, viernes, mono
+acoso: bullying, escolar, perseguir, víctima, colegio, molestar, derribo, denunciar, laboral, insultar
+acrónimo: siglas, letras, palabra, iniciales, ovni, láser, abreviatura, ONU, formar, radar
+acuerdo: !desacuerdo, pacto, firmar, trato, negociar, partes, llegar, contrato, manos, paz
+adaptación: libro, película, cambiar, Darwin, entorno, camaleón, novela, especie, acostumbrarse, evolución
+adicción: dependencia, tabaco, móvil, enganchado, juego, dejar, vicio, desintoxicarse, alcohol, necesitar
+adolescencia: granos, edad, joven, hormonas, instituto, pubertad, etapa, rebelde, pavo, padres
+adversario: !aliado, rival, contrario, enemigo, oponente, competir, vencer, partido, enfrentarse, ajedrez
+agotamiento: cansado, energía, dormir, fuerzas, esfuerzo, descansar, maratón, exhausto, sueño, batería
+agresividad: violencia, pegar, ira, perro, atacar, enfado, tranquilo, gritar, fuerza, morder
+agricultura: campo, ganadería, tractor, cosecha, sembrar, tierra, huerto, trigo, regar, cultivo
+aislamiento: solo, isla, pandemia, térmico, ventanas, separar, ruido, incomunicado, cárcel, Robinson
+alboroto: ruido, jaleo, gritos, follón, niños, escándalo, bulla, gente, calma, lío
+alegoría: Platón, caverna, representar, símbolo, metáfora, justicia, literatura, balanza, figura, significado
+alerta: aviso, peligro, sirena, roja, móvil, amarilla, tormenta, atento, emergencia, AEMET
+alianza: anillo, boda, unión, OTAN, pacto, dedo, matrimonio, países, oro, juntos
+alivio: descanso, peso, suspiro, dolor, uf, calmar, preocupación, luto, pomada, tranquilidad
+alma gemela: pareja, media naranja, amor, ideal, encontrar, destino, perfecta, vida, hermano, dos
+alquimia: oro, plomo, piedra filosofal, química, convertir, Edad Media, mercurio, elixir, Flamel, metales
+alegría: !tristeza, feliz, sonreír, contento, saltar, risa, Del revés, Macarena, amarillo, emoción
+amabilidad: simpático, educado, gracias, trato, sonrisa, ayudar, borde, favor, cortés, gentil
+amenaza: peligro, bomba, avisar, chantaje, miedo, muerte, anónimo, intimidar, fantasma, advertencia
+amnistía: perdón, presos, delito, internacional, ley, política, indulto, libertad, gobierno, condena
+amor platónico: imposible, filósofo, inalcanzable, enamorarse, secreto, famoso, ideal, correspondido, actor, físico
+análisis: sangre, laboratorio, médico, orina, estudiar, aguja, sintáctico, ayunas, resultados, detalle
+antagonista: !protagonista, malo, villano, película, enemigo, Joker, contrario, héroe, historia, rival
+antepasado: abuelo, familia, ascendiente, mono, árbol genealógico, generación, origen, tatarabuelo, apellido, Coco
+anticiclón: !borrasca, Azores, tiempo, sol, altas, presiones, meteorólogo, mapa, estable, lluvia
+antihéroe: Deadpool, protagonista, villano, Shrek, defectos, personaje, valiente, Breaking Bad, película, poderes
+añoranza: nostalgia, echar de menos, pasado, morriña, tierra, recuerdo, volver, lejos, ausencia, melancolía
+apatía: !entusiasmo, desgana, interés, pasota, indiferencia, motivación, nada, pereza, ánimo, dar igual
+apodo: mote, nombre, llamar, pueblo, alias, futbolista, familia, cariñoso, apellido, bautizar
+apuesta: dinero, ganar, casino, perder, ruleta, quiniela, caballos, jugar, póker, riesgo
+árbol genealógico: familia, abuelos, antepasados, ramas, raíces, apellidos, parientes, generaciones, descendencia, bisabuelo
+archipiélago: islas, Canarias, Baleares, conjunto, mar, Galápagos, agua, Hawái, grupo, Filipinas
+argumento: película, trama, debate, razón, libro, historia, convencer, sinopsis, peso, defender
+arrepentimiento: culpa, perdón, error, hacer, pasado, lamentar, pecado, tarde, marcha atrás, sentir
+arte abstracto: pintura, figurativo, Kandinsky, cuadro, manchas, museo, formas, colores, Miró, entender
+artesanía: manos, barro, mercadillo, cerámica, cestas, hecho, tradicional, cuero, taller, fábrica
+ascenso: !descenso, subir, trabajo, puesto, primera división, montaña, jefe, equipo, sueldo, escalar
+asilo: político, ancianos, residencia, refugiado, embajada, país, mayores, pedir, acoger, protección
+astucia: zorro, listo, inteligente, Ulises, ingenio, engañar, pícaro, truco, hábil, Troya
+ateo: !creyente, Dios, religión, creer, iglesia, agnóstico, fe, existir, misa, Nietzsche
+átomo: molécula, electrón, protón, pequeño, núcleo, bomba, materia, partícula, química, neutrón
+atracción: imán, feria, noria, parque, física, gustar, montaña rusa, polos, gravedad, fatal
+ausencia: !presencia, faltar, clase, vacío, justificante, estar, echar de menos, lista, irse, hueco
+austeridad: gastar, lujo, sencillo, recortes, dinero, monje, ahorrar, crisis, sobrio, ajustarse
+autobiografía: vida, libro, escribir, uno mismo, memorias, propia, contar, autor, persona, diario
+autoridad: mandar, policía, respeto, poder, padres, jefe, obedecer, órdenes, uniforme, profesor
+autorretrato: selfi, pintor, Van Gogh, uno mismo, cuadro, espejo, Frida Kahlo, oreja, cara, Rembrandt
+avaricia: !generosidad, romper, saco, tacaño, dinero, pecado capital, Scrooge, querer, acumular, rico
+aventura: Indiana Jones, viaje, explorar, peligro, emoción, tesoro, selva, riesgo, elige, mochila
+barroco: Velázquez, arte, siglo XVII, recargado, música, Quevedo, estilo, Bach, iglesias, Renacimiento
+batalla: guerra, campal, soldados, luchar, espadas, Trafalgar, ejército, gallos, naval, ganar
+beca: estudiar, dinero, Erasmus, universidad, ayuda, pedir, notas, matrícula, ministerio, comedor
+belleza: bestia, guapo, salón, Miss España, concurso, estética, interior, espejo, peluquería, feo
+beneficio: ganancia, dinero, empresa, ventaja, pérdida, duda, negocio, obtener, provecho, perjuicio
+bienestar: salud, spa, sentirse, relajación, Estado, calidad de vida, comodidad, mental, masaje, yoga
+big bang: teoría, universo, explosión, origen, Sheldon, serie, principio, espacio, galaxias, expansión
+biodiversidad: especies, animales, plantas, naturaleza, selva, variedad, ecosistema, planeta, Doñana, extinción
+bisiesto: febrero, 29, año, cuatro, día, 366, calendario, cumpleaños, 2024, olímpico
+bloqueo: mental, móvil, WhatsApp, Cuba, parar, contraseña, pantalla, baloncesto, impedir, contacto
+bolsa de valores: acciones, Wall Street, IBEX, invertir, Madrid, subir, bajar, dinero, empresas, parqué
+bulo: noticia, falso, mentira, internet, WhatsApp, desmentir, creer, difundir, rumor, redes
+cadena perpetua: cárcel, condena, vida, prisión, asesino, salir, juez, siempre, crimen, Shawshank
+caducidad: fecha, yogur, alimentos, consumir, preferente, comida, nevera, pasado, leche, etiqueta
+calambre: pierna, corriente, músculo, electricidad, nadar, enchufe, gemelo, dolor, plátano, estirar
+calma: !nervios, tranquilo, tempestad, respirar, paz, mar, silencio, relajarse, chicha, tila
+cambio climático: temperatura, planeta, contaminación, CO2, polos, calentamiento, Greta Thunberg, sequía, hielo, cumbre
+campaña electoral: partidos, votos, mitin, carteles, promesas, candidato, política, debate, presidente, jornada de reflexión
+candidato: elecciones, votar, presidente, político, puesto, entrevista, trabajo, alcalde, partido, Óscar
+canibalismo: comer, carne, humana, tribu, Hannibal Lecter, persona, isla, antropófago, mantis, Viven
+cansancio: dormir, sueño, agotado, descansar, bostezo, esfuerzo, trabajar, fatiga, sofá, siesta
+caos: !orden, desastre, lío, teoría, tráfico, confusión, mariposa, descontrol, jaleo, universo
+capricho: antojo, Goya, niño mimado, querer, necesitar, comprar, darse, Gaudí, deseo, dulce
+carisma: líder, encanto, personalidad, atraer, don, famoso, gustar, político, seducir, magnetismo
+caridad: pobres, limosna, dar, ayudar, iglesia, monjas, donar, virtud, solidaridad, Teresa de Calcuta
+carpe diem: momento, latín, vivir, aprovechar, tatuaje, día, disfrutar, Horacio, El club de los poetas muertos, presente
+carrera espacial: Luna, cohete, NASA, Guerra Fría, rusos, Apolo, Gagarin, Sputnik, astronauta, Laika
+castigo: !premio, crimen, malo, recreo, padres, rincón, portarse, pared, colegio, Dostoievski
+catarsis: emociones, liberar, tragedia, griego, Aristóteles, purificación, teatro, llorar, desahogo, limpieza
+catástrofe: desastre, terremoto, natural, inundación, tragedia, tsunami, accidente, víctimas, película, volcán
+cautela: cuidado, precaución, prudente, despacio, peligro, riesgo, prevenir, atención, confiarse, ojo
+caza de brujas: Salem, perseguir, hoguera, Inquisición, McCarthy, escoba, comunistas, acusar, inocentes, Edad Media
+certificado: papel, carta, Correos, digital, médico, documento, oficial, firma, curso, acreditar
+certeza: !duda, seguro, saber, verdad, cien por cien, absoluta, confirmar, convencido, evidente, quizás
+chapuza: Pepe Gotera, Otilio, mal hecho, albañil, obra, arreglo, fontanero, casa, Manolo y Benito, trabajo
+chivo expiatorio: culpa, inocente, cargar, cabra, pagar, Biblia, cabeza de turco, acusar, otro, responsable
+ciencia ficción: Star Wars, futuro, película, espacio, robots, género, extraterrestres, naves, Asimov, novela
+cinismo: hipócrita, Diógenes, sincero, falso, descaro, filósofo, vergüenza, mentir, sarcasmo, desconfiar
+círculo vicioso: salir, repetir, redondo, vueltas, bucle, problema, empezar, pescadilla, cola, fin
+cita previa: médico, hora, pedir, DNI, reservar, turno, ventanilla, Hacienda, esperar, llamar
+civilización: Egipto, romanos, mayas, antigua, cultura, sociedad, historia, pirámides, imperio, occidental
+clandestino: secreto, ilegal, Manu Chao, escondido, oculto, prohibido, reunión, noche, polizón, partida
+claroscuro: luz, sombra, pintura, contraste, Caravaggio, cuadro, barroco, técnica, Rembrandt, blanco y negro
+clon: Dolly, copia, oveja, idéntico, genética, igual, ADN, Star Wars, gemelo, ejército
+cobardía: !valentía, gallina, miedo, huir, rajarse, Scooby Doo, atreverse, perro, esconderse, enfrentarse
+código morse: puntos, rayas, SOS, telégrafo, mensaje, barco, comunicarse, letras, pitido, Titanic
+codicia: dinero, rico, querer, oro, ambición, avaricia, poder, riqueza, tesoro, ansia
+coincidencia: casualidad, azar, mismo, encontrarse, igual, parecido, destino, ropa, curioso, a la vez
+colesterol: grasa, sangre, médico, huevos, alto, bueno, malo, arterias, análisis, corazón
+colonización: América, países, imperio, territorio, Colón, conquista, Marte, África, indígenas, independencia
+competencia: rival, empresa, desleal, precios, mercado, Coca-Cola, Pepsi, ganar, monopolio, capacidad
+complejo: !simple, difícil, Edipo, inferioridad, nariz, autoestima, hotelero, inseguridad, físico, gafas
+cómplice: crimen, ayudar, robo, delito, ladrón, culpable, compinche, banco, secreto, mirada
+compromiso: boda, anillo, pedida, matrimonio, palabra, novios, cumplir, promesa, soltero, responsabilidad
+comunicación: hablar, emisor, receptor, mensaje, teléfono, medios, televisión, lenguaje, periodismo, entenderse
+comunidad de vecinos: portal, presidente, junta, escalera, ascensor, La que se avecina, edificio, gastos, derrama, piso
+concentración: atención, estudiar, silencio, distraerse, examen, mente, ajedrez, campo, enfocarse, móvil
+confesión: cura, pecados, iglesia, secreto, culpable, contar, crimen, perdón, verdad, penitencia
+confianza: fiarse, amigo, seguro, uno mismo, secretos, asco, pareja, creer, traicionar, familia
+conflicto: guerra, pelea, problema, enfrentamiento, bélico, solución, discusión, países, intereses, paz
+conquista: América, territorio, Hernán Cortés, imperio, invadir, ligar, romano, guerra, castillo, Granada
+consecuencia: !causa, efecto, acto, después, resultado, provocar, pasar, pagar, asumir, acción
+consejo: ayuda, dar, abuela, amigo, recomendación, ministros, Europa, opinión, seguir, sabio
+conservante: comida, colorante, aditivo, lata, natural, químico, durar, alimento, etiqueta, sal
+constelación: estrellas, Osa Mayor, cielo, Orión, noche, zodiaco, dibujo, astronomía, carro, telescopio
+constitución: ley, 1978, España, artículo, derechos, diciembre, puente, democracia, votar, Congreso
+consumismo: comprar, Black Friday, rebajas, Navidad, tiendas, gastar, necesitar, capitalismo, centro comercial, Amazon
+contaminación: humo, aire, coches, ciudad, fábricas, basura, acústica, medio ambiente, mar, lumínica
+contradicción: decir, discutir, opuesto, incoherente, mentira, lógica, dos, sí y no, paradoja, retractarse
+contraste: diferencia, colores, blanco, negro, fotografía, pantalla, radiografía, brillo, opuesto, luz
+contrato: firmar, trabajo, indefinido, empleo, temporal, cláusula, alquiler, papel, letra pequeña, fichaje
+copia de seguridad: guardar, ordenador, archivos, móvil, perder, nube, datos, disco duro, recuperar, fotos
+corazonada: presentir, intuición, pálpito, sentir, saber, instinto, lotería, algo, adivinar, latido
+cortesía: educación, gracias, por favor, visita, amable, saludar, invitar, modales, tratar, hotel
+costumbre: hábito, tradición, siempre, hacer, rutina, pueblo, acostumbrarse, repetir, manía, uvas
+cotilleo: Sálvame, famosos, revista, vecina, contar, rumor, vida, chisme, patio, Hola
+crítica: cine, opinar, constructiva, negativa, película, mal, juzgar, reseña, estrellas, restaurante
+criptomoneda: bitcoin, dinero, digital, invertir, minar, virtual, Ethereum, internet, valor, cadena de bloques
+cuento chino: mentira, trola, Asia, creer, inventar, tragarse, excusa, increíble, engaño, tomar el pelo
+cultura general: Trivial, saber, preguntas, capitales, Pasapalabra, conocimientos, historia, concurso, leer, colegio
+cumbre: montaña, cima, Everest, alto, escalar, pico, llegar, líderes, bandera, nieve
+currículum: trabajo, vitae, experiencia, estudios, foto, entrevista, enviar, empresa, idiomas, buscar
+daltonismo: colores, ver, rojo, verde, confundir, ojos, distinguir, semáforo, vista, hombres
+debate: discutir, política, opinión, televisión, moderador, candidatos, turno, hablar, tema, argumento
+decisión: elegir, tomar, pensar, dudar, opciones, importante, juez, última, sí o no, camino
+dedicatoria: libro, escribir, autor, firma, canción, para, Sant Jordi, regalo, primera página, cariño
+deducción: Sherlock Holmes, detective, pistas, conclusión, lógica, Hacienda, pensar, caso, razonar, renta
+deforestación: árboles, talar, Amazonas, bosque, madera, selva, cortar, desierto, sierra, repoblar
+demagogia: política, populismo, pueblo, prometer, convencer, votos, discurso, halagar, emociones, manipular
+denuncia: policía, comisaría, robo, multa, delito, poner, juzgado, víctima, abogado, ladrón
+dependencia: !autonomía, necesitar, adicción, móvil, tabaco, ayuda, mayores, emocional, tienda, cuidador
+derrota: !victoria, perder, partido, Waterloo, vencer, equipo, guerra, rendirse, fracaso, Napoleón
+desafío: reto, difícil, duelo, superar, aceptar, proponer, prueba, guante, enfrentarse, valiente
+desaparición: magia, misterio, buscar, Triángulo de las Bermudas, policía, perderse, persona, cartel, conejo, rastro
+descuento: rebajas, precio, cupón, porcentaje, tienda, menos, código, minutos, ahorrar, oferta
+descubrimiento: América, Colón, encontrar, nuevo, científico, penicilina, hallazgo, eureka, investigar, tesoro
+desengaño: amor, decepción, desilusión, amoroso, sufrir, corazón, realidad, llorar, pareja, verdad
+deseo: genio, lámpara, pedir, velas, estrella fugaz, tres, cumplirse, soplar, querer, pestaña
+desertor: soldado, ejército, huir, guerra, abandonar, traidor, militar, escapar, fusilar, filas
+desesperación: !esperanza, El grito, límite, angustia, agobio, salida, impotencia, nervios, perder, último recurso
+desigualdad: pobre, rico, injusticia, social, género, diferencia, brecha, sueldo, riqueza, clases
+desobediencia: caso, órdenes, castigo, niño, civil, Gandhi, normas, padres, Adán y Eva, rebelde
+despiste: olvidar, llaves, cabeza, distraído, Dory, nubes, sabio, atención, perder, memoria
+deuda: dinero, deber, pagar, banco, préstamo, pública, pendiente, saldar, moroso, cobrador del frac
+dialecto: lengua, hablar, región, idioma, andaluz, acento, variante, zona, local, pueblo
+diálogo: !monólogo, hablar, conversación, guion, dos, Platón, película, personajes, teatro, negociar
+diagnóstico: médico, enfermedad, síntomas, pruebas, House, hospital, paciente, tratamiento, resultado, segunda opinión
+dictadura: !democracia, Franco, militar, libertad, golpe de Estado, poder, régimen, censura, Hitler, Chaplin
+dignidad: respeto, orgullo, persona, humillar, perder, humana, honor, valor, merecer, cabeza alta
+dilema: elegir, dos, opciones, moral, difícil, decisión, duda, tranvía, prisionero, Hamlet
+disciplina: ejército, normas, deporte, militar, obedecer, entrenar, orden, esfuerzo, constancia, artes marciales
+discusión: pelea, gritar, pareja, enfado, opinar, razón, debate, cuñado, bronca, política
+disimular: silbar, notar, esconder, fingir, darse cuenta, mirar, ocultar, secreto, maquillaje, mentir
+distopía: !utopía, futuro, 1984, Los juegos del hambre, Orwell, novela, sociedad, Un mundo feliz, Black Mirror, control
+distracción: mosca, móvil, atención, clase, conducir, estudiar, entretenimiento, concentrarse, despistado, ruido
+diversidad: diferentes, variedad, culturas, inclusión, arcoíris, igual, razas, orgullo, especies, respetar
+doble moral: hipocresía, criticar, juzgar, decir, hacer, falso, ética, predicar, ejemplo, vara de medir
+doble sentido: calle, carretera, chiste, frase, interpretar, ambiguo, circular, pícaro, palabra, significado
+domesticar: animal, perro, salvaje, lobo, casa, caballo, amansar, El principito, zorro, humano
+don de gentes: simpático, hablar, sociable, tratar, caer bien, personas, habilidad, carisma, extrovertido, amigos
+donación: sangre, órganos, ONG, dar, dinero, trasplante, solidaridad, médula, regalar, hospital
+duda: !certeza, pregunta, seguro, saber, Hamlet, resolver, ser o no ser, profesor, beneficio, quizás
+ecología: medio ambiente, naturaleza, verde, Greenpeace, planeta, reciclar, bosque, contaminar, sostenible, huerto
+ecuación: matemáticas, x, incógnita, despejar, segundo grado, igual, resolver, álgebra, números, Einstein
+ecuador: país, mitad, Quito, línea, hemisferio, calor, Tierra, paralelo, viaje, latitud
+educación: colegio, profesor, física, enseñar, modales, padres, aprender, respeto, ministerio, niños
+efecto invernadero: calor, gases, CO2, planeta, atmósfera, coches, plantas, Tierra, temperatura, vacas
+egocentrismo: yo, ombligo, centro, mundo, creerse, narcisista, atención, Cristiano Ronaldo, protagonista, los demás
+ejemplo: poner, por, explicar, modelo, dar, frase, seguir, imitar, caso, predicar
+elección: votar, urna, escoger, opción, presidente, decidir, candidato, alcalde, libre, papeleta
+elixir: juventud, vida, pócima, beber, eterna, mágico, alquimista, frasco, enjuague bucal, inmortal
+emigrar: país, irse, pájaros, trabajo, maleta, golondrinas, Alemania, extranjero, frontera, invierno
+empate técnico: encuesta, elecciones, igualados, puntos, votos, partidos, sondeo, resultado, tablas, ganador
+encrucijada: cruce, caminos, elegir, dirección, decisión, dudar, difícil, bifurcación, situación, carretera
+encuesta: preguntas, opinión, teléfono, elecciones, CIS, responder, calle, porcentaje, satisfacción, votar
+energía: luz, solar, nuclear, eléctrica, fuerza, Red Bull, pilas, eólica, central, transformarse
+energía renovable: solar, eólica, viento, sol, limpia, molinos, placas, paneles, petróleo, agua
+envejecer: !rejuvenecer, viejo, arrugas, canas, años, vino, mayor, edad, piel, Benjamin Button
+épica: héroe, hazaña, Homero, batalla, poema, Ilíada, Cid, El señor de los anillos, remontada, literatura
+epicentro: terremoto, seísmo, centro, Richter, punto, superficie, origen, temblor, escala, tierra
+epílogo: !prólogo, final, libro, último, después, capítulo, Harry Potter, novela, cerrar, historia
+epitafio: tumba, lápida, muerto, cementerio, frase, escribir, Groucho Marx, inscripción, perdonen, descansar en paz
+era glacial: hielo, frío, mamut, ardilla, Scrat, bellota, película, prehistoria, Manny, perezoso
+erosión: viento, rocas, agua, desgaste, montaña, río, mar, geología, tierra, acantilado
+errata: libro, letra, texto, imprenta, corregir, ortografía, periódico, escribir, fallo, fe
+error: !acierto, fallo, 404, equivocarse, examen, humano, corregir, informático, aprender, rojo
+escándalo: Raphael, ruido, famosos, prensa, vergüenza, corrupción, alboroto, público, portada, político
+escasez: !abundancia, poco, falta, agua, sequía, comida, papel higiénico, recursos, hambre, alimentos
+escrúpulos: asco, vaso, compartir, remilgos, conciencia, villano, moral, comida, sucio, malvado
+esfuerzo: trabajo, sudor, conseguir, físico, estudiar, vago, recompensa, costar, deporte, empeño
+esperanza: perder, último, verde, ilusión, optimismo, vida, fe, futuro, Pandora, confiar
+esperanto: idioma, universal, lengua, inventada, Zamenhof, artificial, hablar, internacional, aprender, mundo
+espiral: caracol, girar, cuaderno, escalera, forma, círculo, curva, galaxia, vueltas, muelle
+estabilidad: equilibrio, fijo, trabajo, trípode, firme, económica, mesa, caerse, emocional, funcionario
+estado de alarma: coronavirus, pandemia, confinamiento, gobierno, 2020, salir, casa, aplausos, toque de queda, mascarilla
+estilo: ropa, moda, libre, vestir, elegante, natación, propio, mariposa, manera, arte
+estrés: trabajo, prisa, nervios, agobio, relajarse, ansiedad, exámenes, vacaciones, jefe, cortisol
+etcétera: lista, más, puntos suspensivos, latín, abreviatura, final, enumerar, seguir, demás, coma
+etimología: palabra, origen, latín, griego, lengua, significado, historia, diccionario, raíz, venir
+euforia: alegría, gol, celebrar, emoción, saltar, gritar, victoria, extremo, Eurovisión, éxtasis
+evidencia: prueba, claro, CSI, crimen, demostrar, obvio, científica, huella, saltar a la vista, policía
+excepción: regla, confirmar, todos, menos, norma, única, salvo, verbos irregulares, raro, caso
+excusa: perro, deberes, pretexto, llegar tarde, inventar, disculpa, barata, mentira, tráfico, justificar
+éxito: !fracaso, triunfar, fama, canción, Los 40, clave, lograr, conseguir, dinero, taquilla
+exorcismo: demonio, cura, niña, cabeza, película, poseído, cruz, vómito, Vaticano, espíritu
+expectativa: realidad, esperar, futuro, altas, cumplir, decepción, creer, resultado, ilusión, vida
+experimento: laboratorio, científico, probeta, probar, ratones, química, Frankenstein, gaseosa, ciencia, hipótesis
+éxtasis: Santa Teresa, Bernini, felicidad, placer, máximo, escultura, euforia, emoción, místico, trance
+extinción: dinosaurios, especie, desaparecer, peligro, lince, animales, incendio, meteorito, panda, dodo
+extrovertido: !introvertido, !tímido, sociable, abierto, hablar, personalidad, fiesta, gente, simpático, carácter
+factura: luz, pagar, IVA, empresa, agua, dinero, autónomo, teléfono, gas, tique
+falsificación: bolso, billete, copia, marca, original, dinero, La casa de papel, firma, cuadro, imitar
+falso amigo: inglés, traducir, idioma, parecido, palabra, constipated, carpet, confundir, significado, embarazada
+fantasía: imaginar, realidad, dragones, magia, género, hadas, Disney, El señor de los anillos, unicornio, sueño
+farol: póker, mentir, calle, cartas, luz, mus, engañar, apostar, tirarse, presumir
+favoritismo: preferir, enchufe, profesor, trato, hijo, injusto, ojito derecho, árbitro, mimado, igualdad
+fe: creer, religión, Dios, montañas, iglesia, ciega, confiar, santo Tomás, cristiano, esperanza
+fecha límite: plazo, entregar, último, día, trabajo, tarde, calendario, terminar, tope, matrícula
+felicidad: !tristeza, alegría, sonrisa, Al Bano, contento, dinero, perdiz, buscar, plena, cumpleaños
+feminismo: !machismo, mujer, igualdad, 8 de marzo, morado, derechos, voto, género, movimiento, sufragistas
+fenómeno: Iker Jiménez, paranormal, meteorológico, extraño, natural, ovni, suceso, crack, aurora boreal, Cuarto Milenio
+ficción: realidad, inventado, novela, película, personaje, serie, género, imaginario, literatura, superar
+final feliz: cuento, comer perdices, beso, película, Disney, príncipe, acabar bien, historia, boda, colorín colorado
+flashback: película, pasado, recuerdo, volver, atrás, escena, cine, inglés, Perdidos, narración
+flexibilidad: gimnasia, estirar, doblar, yoga, goma, cuerpo, horario, contorsionista, rígido, piernas
+fórmula: uno, Fernando Alonso, matemáticas, química, secreta, Coca-Cola, H2O, coche, física, Cangreburguer
+fortuna: rueda, dinero, suerte, millonario, galleta, diosa, riqueza, Forbes, azar, heredar
+fósil: dinosaurio, piedra, hueso, prehistoria, Atapuerca, paleontólogo, antiguo, ámbar, combustible, excavar
+franqueza: sincero, verdad, decir, claro, mentir, directo, honesto, a la cara, tapujos, hablar
+fuerza de voluntad: dejar de fumar, dieta, esfuerzo, conseguir, constancia, propósito, gimnasio, tentación, resistir, disciplina
+fuga de cerebros: científicos, extranjero, país, irse, jóvenes, talento, investigadores, trabajo, Alemania, emigrar
+galaxia: Vía Láctea, estrellas, espacio, universo, Star Wars, planetas, Andrómeda, lejana, espiral, autoestopista
+ganga: barato, precio, oferta, rebajas, chollo, comprar, mercadillo, segunda mano, regalado, Wallapop
+garantía: tres años, tique, producto, reparar, devolver, comprar, electrodoméstico, roto, tienda, asegurar
+generación: 27, Z, jóvenes, edad, milenial, abuelos, nacer, 98, espontánea, poetas
+geometría: triángulo, matemáticas, círculo, figuras, ángulo, compás, cuadrado, regla, formas, Pitágoras
+gloria: Estefan, cielo, fama, victoria, triunfo, héroe, Fuertes, bendita, eterna, pena
+golpe de Estado: militares, Tejero, 23-F, Congreso, tanques, gobierno, dictadura, poder, democracia, alzamiento
+gótico: catedral, vidrieras, estilo, románico, arcos, negro, Notre Dame, Burgos, barrio, Barcelona
+gramática: lengua, sintaxis, verbo, sujeto, oración, reglas, RAE, escribir, idioma, colegio
+gratis: pagar, dinero, regalo, muestra, precio, cero, tapa, cobrar, coste, por la cara
+guerra civil: España, Franco, 1936, bandos, republicanos, Guernica, hermanos, trincheras, batalla del Ebro, Lorca
+guerra fría: Rusia, Estados Unidos, espías, muro de Berlín, nuclear, comunismo, URSS, telón de acero, bloques, misiles
+gula: comer, pecado capital, comida, exceso, hambre, siete, empacho, chocolate, atracón, monje
+hábito: monje, costumbre, monja, saludable, rutina, vestir, repetir, 21 días, ropa, leer
+habilidad: destreza, talento, manos, hacer bien, malabares, capacidad, torpe, videojuego, práctica, don
+haiku: poema, japonés, tres, versos, sílabas, corto, naturaleza, estación, diecisiete, métrica
+hazaña: Hércules, héroe, logro, proeza, épico, récord, conseguir, difícil, heroico, valiente
+hipérbole: exagerar, figura, retórica, literatura, poesía, nariz, Quevedo, recurso, hambre, mil veces
+hipnosis: péndulo, dormir, ojos, mente, reloj, trance, gallina, sueño, regresión, mirar
+hipótesis: científico, suponer, teoría, comprobar, método, experimento, ciencia, posible, demostrar, si
+historial: médico, navegador, borrar, búsquedas, internet, paciente, hospital, incógnito, enfermedades, páginas
+homenaje: honrar, tributo, muerto, placa, reconocimiento, minuto de silencio, recordar, monumento, estatua, artista
+honestidad: verdad, sincero, mentir, íntegro, valor, Pinocho, corrupto, confianza, persona, decir
+honor: medalla, samurái, matrícula, duelo, caballero, Mulán, defender, palabra, dama, familia
+horóscopo: Aries, signo, zodiaco, revista, predicción, astros, Leo, futuro, nacer, Esperanza Gracia
+hospitalidad: huésped, acoger, casa, invitado, recibir, visita, anfitrión, amable, techo, bienvenida
+humanidad: personas, mundo, patrimonio, planeta, UNESCO, especie, historia, todos, compasión, Armstrong
+humor negro: chiste, muerte, broma, reír, cruel, gracia, tabú, Gila, color, macabro
+icono: símbolo, pantalla, aplicación, móvil, imagen, dibujo, pinchar, ordenador, emoji, Marilyn
+idea: bombilla, ocurrirse, cabeza, pensar, brillante, inventar, feliz, creativo, Platón, eureka
+idealista: pisos, soñador, sueños, realista, mundo mejor, Quijote, utopía, alquiler, perfecto, internet
+idioma: inglés, hablar, lengua, traducir, país, Duolingo, aprender, francés, extranjero, academia
+ídolo: fan, admirar, famoso, póster, cantante, adorar, futbolista, Indiana Jones, dios, barro
+ignorancia: !sabiduría, saber, felicidad, Sócrates, burro, atrevida, desconocer, inculto, estudiar, nada
+igualdad: hombre, mujer, derechos, mismo, feminismo, libertad, fraternidad, justicia, ley, Revolución francesa
+ilusión: esperanza, Reyes Magos, magia, sueño, ganas, óptica, niño, emoción, regalo, ONCE
+imitación: copiar, voz, famoso, loro, Carlos Latre, humorista, parecido, Tu cara me suena, falso, gestos
+impaciencia: esperar, prisa, nervioso, calma, ya, tiempo, cola, reloj, ansia, aguantar
+impostor: Among Us, hacerse pasar, falso, identidad, síndrome, fingir, engañar, suplantar, descubrir, disfraz
+impulsivo: pensar, actuar, reflexionar, rápido, arrebato, carácter, lanzarse, compra, controlarse, pronto
+incertidumbre: saber, duda, futuro, seguro, pasar, nervios, desconocido, inquietud, Heisenberg, esperar
+incompatible: juntos, agua y aceite, pareja, encajar, cargador, combinar, caracteres, contrarios, convivir, sangre
+indecisión: duda, elegir, sí, no, carta, restaurante, saber, opciones, inseguro, margarita
+indiferencia: dar igual, importar, pasar, ignorar, desprecio, caso, frío, ni fu ni fa, sentir, apatía
+indirecta: decir, claro, pillar, insinuar, lanzar, mensaje, estado de WhatsApp, entender, sutil, sin querer
+infarto: corazón, morir, ambulancia, pecho, brazo, hospital, susto, arteria, desfibrilador, miocardio
+infidelidad: cuernos, pareja, amante, engañar, matrimonio, La isla de las tentaciones, traición, armario, marido, divorcio
+influencia: poder, redes sociales, afectar, contactos, amigos, malas compañías, enchufe, Instagram, persona, marcas
+iniciativa: empezar, tomar, primero, propuesta, proponer, propia, líder, paso, decidir, popular
+injusticia: Robin Hood, Mafalda, árbitro, inocente, cárcel, protestar, merecer, desigualdad, quejarse, Calimero
+inmunidad: vacuna, virus, defensas, diplomática, enfermedad, rebaño, anticuerpos, cuerpo, Supervivientes, contagio
+inocencia: !culpabilidad, presunción, niño, juicio, 28 de diciembre, abogado, acusado, ingenuo, demostrar, perder
+inquilino: alquiler, piso, casero, vivir, pagar, casa, mes, fianza, propietario, habitación
+insolación: sol, playa, calor, sombrero, verano, cabeza, crema, mareo, quemarse, gorra
+instante: momento, segundo, foto, rápido, breve, tiempo, enseguida, presente, fugaz, parpadeo
+intriga: misterio, saber, suspense, película, Agatha Christie, curiosidad, final, asesino, palacio, detective
+introvertido: !extrovertido, tímido, callado, reservado, vergüenza, personalidad, cerrado, solo, social, carácter
+intruso: casa, colarse, alarma, ladrón, extraño, entrar, invitado, permiso, encontrar, profesional
+invasión: marcianos, territorio, país, alienígenas, ejército, bárbaros, cuerpo, ocupar, enemigo, Normandía
+invento: TBO, crear, bombilla, Edison, científico, nuevo, máquina, patente, rueda, Tesla
+ira: rabia, enfado, pecado capital, furia, rojo, Hulk, gritar, uvas, violencia, Del revés
+jornada laboral: horas, ocho, trabajo, oficina, fichar, empleado, semana, reducir, turno, horario
+juego de palabras: chiste, doble sentido, humor, ingenio, calambur, lengua, retruécano, sonar, malo, gracia
+juicio final: Miguel Ángel, Capilla Sixtina, Dios, Biblia, apocalipsis, Terminator, muertos, cielo, infierno, trompetas
+justicia: balanza, juez, ciega, ley, venda, tribunal, espada, Batman, liga, abogado
+lapsus: error, olvido, Freud, mente, despiste, decir, equivocarse, momento, lengua, blanco
+largo plazo: !corto, futuro, inversión, años, tiempo, planes, objetivo, hipoteca, tardar, ahorro
+latitud: !longitud, coordenadas, ecuador, mapa, norte, sur, geografía, paralelo, grados, GPS
+lavado de cerebro: secta, manipular, mente, convencer, ideas, jabón, pensar, propaganda, controlar, limpiar
+lección: aprender, profesor, libro, tema, clase, estudiar, moraleja, dar, vida, examen
+legendario: héroe, Pokémon, mito, famoso, histórico, rey Arturo, inolvidable, épico, espada, dragón
+lengua muerta: latín, hablar, romanos, idioma, griego antiguo, desaparecer, nadie, cura, clásica, extinguida
+lenguaje corporal: gestos, comunicación, manos, brazos cruzados, postura, hablar, mímica, movimiento, expresión, verbal
+ley seca: alcohol, prohibir, Al Capone, Estados Unidos, Chicago, mafia, años 20, contrabando, bar, gánster
+lógica: razón, Spock, matemáticas, sentido, pensar, aplastante, deducir, filosofía, Aristóteles, puzle
+lucidez: claridad, mente, sueño, pensar, locura, consciente, cordura, momento, inteligente, despierto
+lujo: caro, dinero, yate, rico, mansión, hotel, marca, limusina, joyas, detalle
+luto: negro, muerte, viuda, funeral, vestir, entierro, Bernarda Alba, duelo, pena, familiar
+maldición: bruja, momia, Tutankamón, hechizo, tumba, faraón, perla negra, romper, pirata, Bella Durmiente
+malentendido: confusión, aclarar, entender, error, interpretar, equivocarse, explicar, enfado, comedia, pensar
+manifestación: calle, pancarta, protesta, gente, derechos, policía, marcha, gritar, lema, huelga
+manía: costumbre, rara, obsesión, profesor, perseguir, superstición, tic, Monk, coger, orden
+maquiavélico: fin, medios, príncipe, malvado, plan, justificar, retorcido, villano, Italia, astuto
+marginación: excluir, sociedad, pobreza, rechazar, apartar, grupo, integrar, dejar de lado, discriminar, solo
+marketing: vender, publicidad, anuncio, marca, producto, empresa, campaña, cliente, redes sociales, mercado
+matrimonio de conveniencia: boda, papeles, amor, interés, nacionalidad, casarse, dinero, La proposición, falso, reyes
+mayoría: !minoría, absoluta, votos, más, elecciones, mitad, edad, ganar, democracia, casi todos
+mayoría de edad: 18, votar, carné, años, cumplir, adulto, menor, conducir, legal, DNI
+medio ambiente: naturaleza, contaminar, planeta, reciclar, cuidar, ecología, proteger, verde, bosque, 5 de junio
+memoria: recordar, olvidar, pez, elefante, móvil, alzhéimer, pendrive, histórica, cerebro, RAM
+memoria fotográfica: recordar, imagen, Sheldon, ver, cámara, detalle, cerebro, retener, superpoder, olvidar
+mente en blanco: olvidar, examen, nervios, recordar, memoria, pensar, nada, bloquearse, cabeza, quedarse
+mercado negro: ilegal, contrabando, comprar, vender, estraperlo, clandestino, robado, falsificado, policía, mafia
+meteorología: tiempo, lluvia, sol, predicción, mapa, borrasca, temperatura, nubes, AEMET, telediario
+milenio: mil, años, siglo, 2000, efecto, Halcón, Star Wars, década, tiempo, Nochevieja
+minoría: !mayoría, pocos, menos, grupo, étnica, votos, derechos, edad, parte, porcentaje
+miopía: gafas, ver, lejos, ojos, borroso, dioptrías, lentillas, óptica, oculista, láser
+mitología: Zeus, dioses, Grecia, Hércules, Olimpo, leyendas, Thor, Medusa, héroe, romana
+modestia: !arrogancia, humilde, presumir, falsa, sencillez, aparte, virtud, cumplido, mérito, discreto
+molécula: átomo, agua, química, H2O, pequeña, microscopio, oxígeno, enlace, compuesto, partícula
+momento incómodo: ascensor, silencio, vergüenza, tierra trágame, suegros, situación, ex, confundirse, pillar, meter la pata
+monarquía: !república, rey, reina, corona, trono, palacio, Felipe VI, príncipe, Borbones, Zarzuela
+monólogo: !diálogo, humor, hablar, solo, Club de la Comedia, cómico, micrófono, escenario, Goyo Jiménez, Hamlet
+monotonía: !variedad, siempre, igual, aburrido, rutina, repetir, tono, cambiar, días, gris
+moraleja: fábula, cuento, enseñanza, final, lección, Esopo, tortuga, liebre, aprender, Samaniego
+mosaico: teselas, romano, piezas, Gaudí, azulejos, suelo, Parque Güell, colores, baldosas, arte
+multa: coche, policía, pagar, radar, aparcar, velocidad, tráfico, infracción, puntos, parabrisas
+mundo paralelo: otro, universo, dimensión, realidad, Stranger Things, portal, ciencia ficción, Matrix, Narnia, doble
+narrador: contar, historia, cuento, voz, novela, personaje, relato, omnisciente, persona, documental
+naturaleza muerta: bodegón, cuadro, fruta, pintar, jarrón, arte, flores, museo, manzanas, óleo
+neologismo: palabra, nueva, lengua, RAE, idioma, diccionario, inventar, inglés, selfi, vocabulario
+nepotismo: enchufe, familia, trabajo, sobrino, favorecer, hijo, jefe, contratar, cargo, corrupción
+neurona: cerebro, célula, cabeza, pensar, Ramón y Cajal, nervioso, inteligencia, conexión, última, sinapsis
+nirvana: Kurt Cobain, budismo, Buda, grupo, paz, grunge, meditación, iluminación, yoga, rock
+noticia falsa: bulo, mentira, internet, periódico, engañar, WhatsApp, creer, compartir, fake news, inocentada
+noviazgo: pareja, amor, boda, salir, casarse, antes, compromiso, besos, anillo, enamorados
+obediencia: perro, mandar, orden, hacer caso, padres, militar, voto, monja, cumplir, sumisión
+obligación: !derecho, deber, hacer, tener que, responsabilidad, trabajo, forzar, cumplir, devoción, ley
+obra maestra: arte, mejor, Gioconda, artista, cuadro, museo, genio, perfecta, Quijote, Las Meninas
+obsolescencia programada: móvil, romperse, durar, impresora, comprar, lavadora, bombilla, fabricante, vida útil, electrodomésticos
+obstáculo: salto, vallas, carrera, impedir, camino, superar, dificultad, barrera, piedra, caballo
+ocio: !trabajo, tiempo libre, divertirse, cine, descansar, fin de semana, hobby, negocio, aficiones, vacaciones
+odio: !amor, sentimiento, rabia, enemigo, detestar, aborrecer, Romeo y Julieta, haters, manía, fuerte
+odisea: Ulises, Homero, viaje, Ítaca, Penélope, Grecia, cíclope, aventura, espacio, 2001
+olfato: nariz, oler, sentido, perro, perfume, sabueso, gusto, cinco, aroma, trufa
+oposiciones: funcionario, estudiar, plaza, examen, temario, academia, profesor, tribunal, policía, aprobar
+oráculo: Delfos, futuro, predecir, Grecia, adivinar, dioses, profecía, Matrix, sacerdotisa, templo
+orden alfabético: diccionario, letras, lista, A, Z, apellidos, clase, abecedario, colocar, agenda
+orientación: brújula, norte, perderse, mapa, GPS, sentido, monte, puntos cardinales, instituto, sur
+origami: papel, doblar, Japón, pajarita, papiroflexia, grulla, figuras, manualidades, arte, barco
+origen: !final, principio, de dónde, nacer, procedencia, raíz, comienzo, denominación, especies, Darwin
+originalidad: !copia, único, diferente, nuevo, creativo, idea, inventar, artista, auténtico, imaginación
+ortografía: tildes, faltas, escribir, dictado, lengua, B, V, haches, corregir, RAE
+oscuridad: !luz, noche, negro, miedo, ver, apagar, linterna, vela, murciélago, Darth Vader
+oxígeno: respirar, aire, gas, bombona, pulmones, O2, buzo, hidrógeno, plantas, química
+pacifismo: !guerra, Gandhi, hippies, violencia, paloma, protesta, manifestación, John Lennon, armas, flores
+palíndromo: revés, palabra, leer, reconocer, igual, Ana, derecha, izquierda, frase, capicúa
+pandemia: covid, virus, mascarilla, confinamiento, 2020, vacuna, contagio, cuarentena, epidemia, mundial
+panorama: vista, paisaje, ver, mirador, actual, desolador, foto, amplio, bonito, situación
+pánico: miedo, terror, escénico, ataque, botón, gritar, fobia, susto, huir, cundir
+parafrasear: decir, otras palabras, repetir, cita, copiar, explicar, texto, autor, resumir, mismo
+paranoia: perseguir, desconfiar, manía, obsesión, conspiración, vigilar, espiar, loco, creer, enemigos
+paro: !trabajo, desempleo, INEM, cobrar, despido, cola, cardíaco, SEPE, buscar, prestación
+patrocinador: marca, dinero, equipo, camiseta, publicidad, pagar, fútbol, evento, anuncio, financiar
+patrimonio: UNESCO, humanidad, bienes, riqueza, herencia, histórico, Alhambra, monumentos, cultural, propiedades
+paz: !guerra, paloma, blanca, bandera, Nobel, tranquilidad, amor, mundo, símbolo, tratado
+pecado: capital, siete, confesarse, cura, Adán, Eva, manzana, penitencia, infierno, gula
+peligro: !seguridad, señal, riesgo, cuidado, calavera, amenaza, alerta, zona, correr, triángulo
+pensamiento: cabeza, mente, idea, cerebro, flor, Rodin, filósofo, leer, bocadillo, telepatía
+perdón: !rencor, disculpa, pedir, lo siento, culpa, arrepentirse, error, enfado, aceptar, reconciliarse
+persecución: policía, ladrón, coches, huir, correr, alcanzar, película, escapar, sirena, pillar
+pesimismo: !optimismo, vaso, medio vacío, negativo, mal, futuro, triste, salir, Murphy, gris
+piratería: barco, copia, ilegal, descargar, películas, loro, internet, tesoro, falsificación, top manta
+pirómano: fuego, incendio, bosque, cerilla, quemar, bombero, gasolina, monte, mechero, delito
+plan B: alternativa, otro, fallar, repuesto, segundo, A, opción, por si acaso, emergencia, letra
+plazo: fecha, tiempo, límite, entregar, pagar, fijo, tarde, vencer, cuotas, final
+pluriempleo: trabajo, dos, varios, sueldo, horas, a la vez, dinero, llegar a fin de mes, turno, cansado
+pobreza: !riqueza, dinero, hambre, mendigo, limosna, necesidad, ONG, calle, miseria, comer
+poder: superhéroe, querer, mandar, fuerza, capaz, presidente, Spiderman, anillo, gobernar, control
+poliglota: idiomas, hablar, muchos, lenguas, traductor, inglés, bilingüe, intérprete, saber, extranjero
+política: partidos, elecciones, votar, gobierno, presidente, congreso, izquierda, derecha, debate, ministro
+popularidad: famoso, conocido, gustar, instituto, encuesta, caer bien, seguidores, éxito, gente, admirado
+posdata: carta, final, P. D., escribir, añadir, olvidar, abajo, te quiero, correo, después
+postureo: Instagram, fotos, aparentar, fingir, redes sociales, presumir, influencer, playa, quedar bien, falso
+potencia: motor, coche, caballos, fuerza, matemáticas, elevado, exponente, vatios, mundial, física
+precedente: antes, anterior, sentar, juez, primero, sin, caso, previo, histórico, ejemplo
+precoz: antes, niño, prodigio, temprano, edad, Mozart, adelantado, pronto, joven, genio
+predicción: futuro, tiempo, adivinar, bola de cristal, horóscopo, acertar, meteorólogo, tarot, anticipar, Nostradamus
+prehistoria: cavernas, Altamira, dinosaurios, Picapiedra, fuego, piedra, mamut, Atapuerca, neandertal, escritura
+premonición: sueño, futuro, presentir, ver, pasar, vidente, sensación, adelantarse, sobrenatural, aviso
+preocupación: !tranquilidad, problema, dormir, cabeza, Hakuna Matata, padres, nervios, darle vueltas, agobio, inquietud
+presentimiento: corazonada, intuición, sexto sentido, futuro, malo, pasar, creer, saber, mal, pálpito
+presunción de inocencia: culpable, juicio, demostrar, juez, acusado, derecho, abogado, pruebas, delito, sospechoso
+primer amor: olvidar, adolescencia, verano, beso, novio, instituto, corazón, enamorarse, recuerdo, juventud
+primera impresión: conocer, contar, imagen, cita, entrevista, causar, segunda, persona, juzgar, buena
+prioridad: importante, antes, primero, urgente, orden, ceda el paso, preferencia, embarazada, lista, ambulancia
+privacidad: !público, datos, cookies, intimidad, contraseña, cotilla, internet, cortina, pestillo, vida
+probabilidad: dados, matemáticas, estadística, porcentaje, suerte, lotería, calcular, azar, moneda, posible
+productividad: trabajar, empresa, rendimiento, horas, más, eficiente, fábrica, tiempo, resultados, café
+progreso: !retroceso, avanzar, mejorar, futuro, tecnología, adelanto, ciencia, evolución, adecuadamente, desarrollo
+prohibición: señal, no, permitir, fumar, ley seca, roja, aparcar, impedir, norma, veto
+promesa: cumplir, palabra, jurar, Rosalía, Virgen, romper, compromiso, dedo meñique, futuro, Año Nuevo
+protagonista: !secundario, película, actor, principal, personaje, novela, héroe, historia, serie, estrella
+protesta: queja, manifestación, pancarta, huelga, calle, reclamar, gritar, cacerolada, sindicato, megáfono
+proteína: carne, músculo, gimnasio, huevo, pollo, batido, pescado, comida, aminoácidos, legumbres
+prototipo: primer, modelo, prueba, fabricar, coche, diseño, inventor, muestra, producto, ingeniero
+provocación: torero, capote, picar, responder, burla, retar, enfadar, pelea, chulo, caer
+prudencia: cuidado, conducir, precaución, virtud, riesgo, cauto, sensato, volante, despacio, peligro
+psicosis: Hitchcock, ducha, cuchillo, película, Norman Bates, motel, locura, madre, psiquiatra, miedo
+publicidad: anuncios, tele, vender, marca, producto, valla, eslogan, folleto, buzón, pausa
+puntualidad: !retraso, llegar, hora, reloj, británica, tarde, cita, tren, inglés, minuto
+quiebra: empresa, bancarrota, dinero, deudas, cerrar, arruinarse, banco, negocio, pérdidas, acreedores
+radiación: nuclear, Chernóbil, sol, ultravioleta, Marie Curie, Hulk, rayos X, central, uranio, microondas
+ranking: lista, posición, clasificación, primero, mejores, orden, puesto, número uno, tenis, top
+rareza: !normal, extraño, único, manía, poco, especial, coleccionista, excéntrico, bicho, escaso
+rebelión: levantarse, Star Wars, granja, Orwell, esclavos, Espartaco, motín, pueblo, sublevación, máquinas
+recesión: economía, crisis, paro, bajar, país, PIB, caída, dinero, trimestre, crecer
+recompensa: premio, dinero, se busca, perro perdido, vaquero, Oeste, cartel, cazar, sheriff, esfuerzo
+reconciliación: paces, enfado, amigos, perdonar, abrazo, volver, pareja, discusión, juntos, pelea
+recuerdo: !olvido, memoria, pasado, foto, viaje, souvenir, nostalgia, imán, infancia, álbum
+red social: Instagram, Facebook, TikTok, internet, seguidores, Twitter, fotos, móvil, publicar, perfil
+reencarnación: vida, otra, morir, alma, budismo, volver, animal, India, nacer, karma
+referéndum: votar, sí, no, pueblo, consulta, pregunta, urna, Brexit, papeleta, decidir
+reflejo: espejo, agua, luz, cristal, Narciso, imagen, rápido, rodilla, vampiro, portero
+reflexión: pensar, jornada, elecciones, espejo, meditar, luz, profunda, filósofo, calma, idea
+regla de oro: principal, importante, norma, básica, cumplir, seguir, fundamental, saltarse, consejo, primera
+religión: Dios, iglesia, creer, fe, cristianismo, islam, asignatura, Biblia, judaísmo, cura
+renta: declaración, Hacienda, pagar, alquiler, impuestos, borrador, junio, dinero, devolver, casero
+rencor: !perdón, guardar, enfado, olvidar, resentimiento, pasado, odio, venganza, elefante, daño
+reputación: fama, mala, imagen, opinión, prestigio, Taylor Swift, honor, manchar, gente, arruinar
+resistencia: aguantar, maratón, fuerza, electricidad, correr, francesa, Dúo Dinámico, ohmios, fondo, cansarse
+respeto: Aretha Franklin, mayores, educación, usted, tolerar, faltar, trato, pedir, turno, merecer
+responsabilidad: poder, Spiderman, adulto, cargo, obligación, deber, culpa, cumplir, mascota, madurez
+resurrección: Jesús, morir, Lázaro, domingo, Pascua, vida, tumba, tres días, volver, milagro
+reunión: trabajo, empresa, sala, jefe, juntarse, vecinos, Zoom, correo, padres, oficina
+revelación: descubrir, secreto, foto, sorpresa, equipo, divina, carrete, saber, Dios, verdad
+revolución: francesa, guillotina, cambio, pueblo, rusa, Che Guevara, Bastilla, claveles, industrial, bandera
+rima: poesía, verso, Bécquer, asonante, consonante, terminar, rap, sonar, palabras, estrofa
+riesgo: peligro, atreverse, laboral, paracaidista, deporte, correr, seguro, prima, apostar, jugársela
+ritmo: música, bailar, tambor, compás, batería, percusión, corazón, latino, marcar, velocidad
+ritual: ceremonia, religión, magia, tribu, sacrificio, iniciación, velas, repetir, fuego, secta
+rivalidad: Madrid, Barça, enemigo, equipos, competir, contrario, derbi, fútbol, ganar, hermanos
+robótica: máquina, programar, tecnología, androide, Asimov, Lego, ingeniería, brazo, ordenador, extraescolar
+romper el hielo: conversación, empezar, conocer, hablar, timidez, frío, barco, silencio, cita, presentación
+ruptura: pareja, dejar, novios, separación, llorar, divorcio, helado, corazón, amor, relación
+sabático: año, descanso, trabajar, viajar, dejar, tomarse, vacaciones, profesor, doce meses, desconectar
+salud mental: psicólogo, ansiedad, depresión, terapia, cabeza, bienestar, emociones, estrés, psiquiatra, cuidarse
+sátira: burla, crítica, humor, política, Quevedo, ironía, viñeta, El Jueves, ridiculizar, chiste
+satisfacción: Rolling Stones, contento, cliente, orgullo, placer, trabajo, bien hecho, encuesta, alegría, logro
+secta: líder, religión, gurú, captar, adeptos, creencias, manipular, túnica, salir, grupo
+segunda oportunidad: otra vez, perdonar, repetir, dar, examen, recuperación, intentar, volver, merecer, pareja
+seguridad: cinturón, guardia, vigilante, alarma, cámara, social, aeropuerto, casco, candado, contraseña
+selección natural: Darwin, evolución, especies, fuerte, sobrevivir, adaptarse, jirafa, animales, biología, Galápagos
+sequía: !inundación, agua, lluvia, embalse, pantano, desierto, campo, cosecha, seco, restricciones
+serenidad: !nervios, calma, tranquilo, paz, mantener, relajado, lago, templanza, yoga, silencio
+sexto sentido: Bruce Willis, muertos, ver, intuición, película, niño, fantasmas, cinco, presentir, En ocasiones
+seudónimo: nombre, falso, escritor, firmar, artístico, autor, alias, Clarín, libro, ocultar
+sigilo: ruido, ninja, silencio, gato, puntillas, ladrón, secreto, pasos, espía, despacio
+significado: diccionario, palabra, definición, querer decir, RAE, buscar, sentido, entender, sueños, explicar
+siglo de oro: Cervantes, Quevedo, Lope de Vega, literatura, Góngora, Velázquez, Quijote, España, teatro, barroco
+silueta: sombra, contorno, cuerpo, tiza, forma, figura, recortar, perfil, negro, crimen
+símbolo: corazón, señal, bandera, emoji, paloma, representar, logotipo, dibujo, química, significado
+simpatía: !antipatía, agradable, sonrisa, amable, caer bien, gracia, majo, amigos, alegre, trato
+simulacro: incendio, colegio, evacuar, alarma, emergencia, ensayo, fila, patio, falso, bomberos
+sinceridad: !mentira, verdad, decir, honesto, directo, franco, pensar, amigo, niños, borrachos
+síndrome de Peter Pan: crecer, adulto, niño, madurar, inmaduro, Nunca Jamás, edad, eterno, Disney, responsabilidad
+sinfonía: orquesta, Beethoven, música, novena, director, clásica, violines, compositor, concierto, Mozart
+sinónimo: !antónimo, palabra, igual, significado, lengua, diccionario, parecido, mismo, repetir, vocabulario
+síntoma: enfermedad, fiebre, médico, tos, dolor, señal, gripe, diagnóstico, notar, malestar
+sismógrafo: terremoto, medir, Richter, aguja, temblor, aparato, Japón, vibración, escala, volcán
+sociedad: personas, gente, anónima, alta, convivir, socios, grupo, comunidad, ciudadanos, normas
+solidaridad: ayudar, ONG, donar, voluntario, compartir, Cruz Roja, apoyo, unión, generoso, banco de alimentos
+solsticio: verano, invierno, junio, San Juan, diciembre, día, largo, sol, Stonehenge, equinoccio
+soneto: poema, versos, catorce, cuartetos, tercetos, endecasílabo, Quevedo, rima, Garcilaso, Shakespeare
+soñar despierto: imaginar, nubes, distraído, fantasía, dormir, clase, ventana, pensar, ojos abiertos, futuro
+subjetivo: !objetivo, opinión, personal, punto de vista, gusto, depender, pensar, parecer, cada uno, sentimiento
+subtítulo: película, leer, letras, idioma, inglés, abajo, traducir, versión original, serie, sordos
+sueño americano: Estados Unidos, éxito, rico, emigrar, Nueva York, trabajar, dinero, oportunidades, casa, cero
+supervivencia: isla, refugio, naufragio, Bear Grylls, selva, instinto, concurso, comida, fuego, kit
+surrealismo: Dalí, relojes, cuadro, sueños, Buñuel, arte, Magritte, inconsciente, absurdo, pintor
+tabú: prohibido, palabras, juego, hablar, tema, decir, muerte, bocina, sagrado, evitar
+táctica: estrategia, entrenador, fútbol, pizarra, militar, ajedrez, plan, equipo, ataque, batalla
+telón de acero: Guerra Fría, Churchill, Europa, comunismo, muro, URSS, Berlín, este, oeste, dividir
+tensión: nervios, médico, alta, medir, arterial, brazo, suspense, sal, cuerda, cortar
+teorema: Pitágoras, matemáticas, triángulo, demostrar, hipotenusa, catetos, fórmula, Tales, geometría, Fermat
+terapia: psicólogo, sesión, diván, tratamiento, pareja, grupo, curar, hablar, consulta, problemas
+ternura: bebé, cariño, abrazo, peluche, cachorro, dulce, amor, caricia, mimos, abuela
+terquedad: burro, cabezón, mula, tozudo, insistir, razón, testarudo, aragonés, ceder, opinión
+testamento: herencia, morir, notario, Biblia, antiguo, nuevo, bienes, heredero, repartir, última voluntad
+tolerancia: respeto, aceptar, diferente, convivir, cero, lactosa, racismo, opiniones, permitir, diversidad
+tragedia: !comedia, desgracia, teatro, muerte, griega, Shakespeare, drama, triste, Titanic, Romeo y Julieta
+trauma: infancia, psicólogo, golpe, superar, pasado, cráneo, dolor, Bambi, marcar, accidente
+tribunal: juez, juicio, justicia, abogado, acusado, sentencia, supremo, oposiciones, sala, martillo
+trilogía: tres, películas, libros, El señor de los anillos, saga, partes, Regreso al futuro, tercera, Padrino, colección
+triunfo: !derrota, victoria, ganar, operación, arco, éxito, baraja, trofeo, celebrar, campeón
+trueque: cambiar, dinero, intercambio, cromos, comprar, antiguo, mercado, dar, gallina, moneda
+unanimidad: todos, acuerdo, votar, decisión, mismo, jurado, consenso, nadie, contra, junta
+universo: planetas, estrellas, galaxias, infinito, espacio, Big Bang, astronomía, Marvel, Miss, cosmos
+urgencia: hospital, prisa, ambulancia, médico, 112, rápido, grave, ya, esperar, baño
+vacante: puesto, libre, trabajo, plaza, ocupar, empleo, cubrir, hotel, oferta, currículum
+vagancia: !esfuerzo, pereza, sofá, holgazán, trabajar, hacer nada, cama, gandul, siesta, tumbado
+vanidad: espejo, creído, presumir, guapo, hoguera, pecado, Narciso, belleza, orgullo, ego
+vegano: carne, animales, huevos, leche, tofu, verduras, dieta, comer, soja, queso
+velocidad: rápido, coche, radar, correr, límite, kilómetros por hora, Fórmula 1, acelerar, multa, guepardo
+ventaja: !inconveniente, pros, tenis, delantera, carrera, mejor, beneficio, ganar, empezar antes, deuce
+verdad: !mentira, sinceridad, decir, juicio, cierto, detector, niños, Pinocho, realidad, consecuencia
+vicio: !virtud, tabaco, fumar, adicción, malo, dejar, juego, costumbre, enganchado, casino
+víctima: asesino, crimen, delito, culpable, accidente, muerto, sufrir, detective, verdugo, atraco
+victoria: !derrota, ganar, V, Beckham, reina, dedos, batalla, copa, Samotracia, triunfo
+vida extraterrestre: marcianos, ovni, planeta, E. T., alienígenas, espacio, nave, Área 51, galaxia, platillo volante
+vigilancia: cámara, guardia, seguridad, mirar, torre, socorrista, espiar, noche, prisión, controlar
+violencia: !paz, pegar, golpes, pelea, guerra, armas, agresivo, fuerza, puñetazo, maltrato
+virtual: realidad, gafas, ordenador, internet, videojuego, físico, reunión, digital, mundo, pantalla
+visado: pasaporte, viajar, país, extranjero, permiso, embajada, sello, turista, aeropuerto, entrar
+vocación: médico, trabajo, llamada, cura, profesor, gustar, desde pequeño, pasión, monja, dedicarse
+volumen: subir, bajar, música, tele, mando, ruido, alto, enciclopedia, litros, cubo
+voto: urna, elecciones, papeleta, cabina, partido, secreto, blanco, democracia, colegio, castidad
+vulnerabilidad: débil, frágil, daño, Aquiles, herir, proteger, talón, ataque, fuerte, sensible
+zodiaco: signos, horóscopo, aries, leo, doce, piscis, constelaciones, astrología, nacimiento, chino
+zona horaria: reloj, país, Canarias, huso, Greenwich, jet lag, meridiano, diferencia, viajar, mundo
+accidente: coche, choque, hospital, tráfico, ambulancia, herido, carretera, avión, laboral, geográfico
+antigüedad: viejo, anticuario, mueble, Roma, Grecia, años, rastro, valor, museo, siglos
+atmósfera: aire, tierra, capa, oxígeno, planeta, ozono, espacio, gases, cielo, presión
+automático: !manual, solo, coche, marchas, piloto, máquina, puertas, botón, robot, contestador
+causa: !consecuencia, efecto, motivo, razón, provocar, origen, por qué, luchar, perdida, accidente
+condena: cárcel, juez, años, cadena perpetua, culpable, sentencia, preso, cumplir, delito, juicio
+conexión: wifi, internet, cable, enchufar, red, router, vuelo, directo, cobertura, bluetooth
+congreso: diputados, leones, Madrid, política, votar, leyes, parlamento, médicos, escaños, hemiciclo
+confusión: lío, equivocarse, error, noche, entender, mezclar, despiste, claro, gemelos, malentendido
+corriente: agua, río, electricidad, luz, aire, mar, enchufe, nadar, calambre, normal
+cosmos: universo, espacio, estrellas, Carl Sagan, planetas, galaxia, infinito, cohete, astronomía, flor
+debilidad: !fuerza, flojo, punto flaco, kriptonita, chocolate, cansancio, flaqueza, enfermo, favorito, vulnerable
+dimisión: dejar, cargo, presidente, renunciar, trabajo, ministro, político, puesto, carta, irrevocable
+dolor: cabeza, médico, pastilla, muelas, pupa, sufrir, ay, herida, barriga, ibuprofeno
+economía: dinero, bolsa, banco, mercado, país, finanzas, empresa, ahorro, ministro, euro
+empleo: trabajo, sueldo, contrato, oferta, paro, buscar, InfoJobs, puesto, entrevista, currículum
+ensayo: teatro, obra, repetir, error, practicar, laboratorio, libro, grupo, clínico, estreno
+época: tiempo, siglo, historia, vestido, periodo, antigua, película, era, años, medieval
+espectáculo: circo, teatro, show, escenario, público, música, función, entradas, aplausos, magia
+exiliado: país, irse, guerra, patria, político, desterrado, volver, Napoleón, dictadura, refugiado
+fórmula secreta: Coca-Cola, ingredientes, receta, laboratorio, científico, Cangreburger, poción, química, misterio, caja fuerte
+género: masculino, femenino, terror, música, comedia, literario, ropa, tela, igualdad, película
+improvisación: preparar, teatro, jazz, momento, rap, espontáneo, inventar, guion, sobre la marcha, humor
+inauguración: abrir, cinta, tijeras, alcalde, estreno, Juegos Olímpicos, tienda, ceremonia, primer día, evento
+industria: fábrica, máquinas, polígono, obreros, producir, humo, chimeneas, textil, sector, automóvil
+innovación: nuevo, tecnología, inventar, idea, empresa, investigación, cambio, creatividad, moderno, desarrollo
+ley: justicia, congreso, norma, cumplir, policía, juez, abogado, orden, delito, seca
+método: científico, pasos, sistema, forma, estudiar, Montessori, procedimiento, ensayo y error, técnica, aprender
+multitud: gente, mucha, concierto, muchedumbre, masa, estadio, agobio, manifestación, personas, tres
+propiedad privada: dueño, cartel, valla, intrusos, finca, casa, perro, entrar, terreno, okupa
+sentencia: juez, juicio, culpable, tribunal, dictar, cárcel, condena, muerte, inocente, veredicto
+sueldo: trabajo, cobrar, mes, dinero, nómina, jefe, subida, empresa, salario, pagar
+trámite: papeles, burocracia, administración, ventanilla, formulario, DNI, ayuntamiento, gestión, cita previa, cola
+transparencia: cristal, ver, agua, invisible, ropa, claro, proyector, medusa, diapositiva, vidrio
+versión: canción, original, cover, diferente, película, copia, actualizar, app, adaptación, borrador
+moral: ética, bien, mal, valores, ánimo, cuento, alta, conciencia, Alcoyano, principios
+agujero negro: espacio, estrella, tragar, galaxia, gravedad, Stephen Hawking, luz, universo, Interstellar, absorber
+aurora boreal: Noruega, cielo, luces, verde, norte, Islandia, noche, polo, Laponia, frío
+talón de Aquiles: punto débil, pie, tendón, Troya, flecha, Brad Pitt, griego, héroe, mitología, invulnerable
+caballo de Troya: madera, griegos, Ulises, guerra, soldados, esconderse, virus, regalo, engaño, trampa
+caja de Pandora: abrir, males, mitología, esperanza, griega, desgracias, curiosidad, cerrar, Zeus, mujer
+oveja negra: familia, diferente, rebaño, blanca, raro, lana, destacar, hermano, rebelde, distinta
+manzana de la discordia: fruta, conflicto, Troya, Paris, diosas, pelea, mitología, dorada, Afrodita, disputa
+lágrimas de cocodrilo: falso, llorar, fingir, pena, reptil, mentira, tristeza, dientes, ojos, teatro
+patata caliente: quemar, pasar, problema, tubérculo, juego, manos, música, explotar, marrón, librarse
+vergüenza ajena: otro, ridículo, pasar, bochorno, sentir, cringe, mirar, padres, karaoke, taparse los ojos
+punto muerto: coche, marcha, palanca, neutro, parado, embrague, negociación, avanzar, cambio, atascado
+salto de fe: confiar, Indiana Jones, vacío, creer, Assassin’s Creed, atreverse, abismo, religión, arriesgar, Spiderman
+ojo por ojo: diente, venganza, ley del Talión, Hammurabi, justicia, devolver, Biblia, ciego, daño, castigo
+carne de cañón: soldados, guerra, primera línea, sacrificar, frente, morir, batalla, ejército, peones, tropa
+alfombra roja: Óscar, famosos, vestidos, estrellas, Hollywood, cine, Goya, posar, fotógrafos, gala
+letra pequeña: contrato, leer, firmar, condiciones, lupa, banco, seguro, engaño, abajo, cláusulas
+lista negra: nombres, enemigos, apuntar, vetado, excluir, morosos, prohibido, serie, tachar, venganza
+ley de Murphy: tostada, mantequilla, mal, salir, suelo, gafe, caer, pesimista, peor, pan
+ley de la selva: fuerte, león, animales, sobrevivir, Mowgli, tigre, jungla, salvaje, débil, rey
+física cuántica: átomos, partículas, gato, Schrödinger, ciencia, Einstein, electrón, difícil, Ant-Man, Planck
+velocidad de la luz: rápido, Einstein, 300.000, segundo, kilómetros, relatividad, sol, espacio, física, nave
+número pi: catorce, círculo, matemáticas, decimales, circunferencia, infinito, radio, diámetro, griego, área
+raíz cuadrada: matemáticas, número, calculadora, nueve, tres, operación, símbolo, potencia, elevar, colegio
+código genético: ADN, células, genes, padres, herencia, biología, cromosomas, humano, doble hélice, mutación
+ADN: genes, hélice, célula, sangre, padres, policía, saliva, cromosoma, prueba, paternidad
+ratón de biblioteca: libros, leer, empollón, estudiar, gafas, lector, roedor, silencio, estanterías, Matilda
+hora de la verdad: momento, decisivo, llegar, final, demostrar, examen, nervios, reloj, importante, enfrentarse
+última voluntad: testamento, morir, deseo, herencia, cumplir, notario, final, cenizas, despedida, condenado
+edad de oro: mejor, época, esplendor, auge, cine, Hollywood, apogeo, siglo, pasado, dorada
+efecto rebote: dieta, engordar, adelgazar, kilos, pelota, volver, milagro, régimen, peso, contrario
+línea roja: límite, cruzar, pasar, metro, prohibido, teléfono, frontera, negociar, tope, traspasar
+tiempo muerto: baloncesto, entrenador, pedir, partido, pausa, parar, minuto, pizarra, descanso, cancha
+tiro por la culata: salir mal, escopeta, plan, contrario, arma, disparar, esperar, revés, fallar, pistola
+lluvia de ideas: brainstorming, grupo, pizarra, pensar, reunión, proponer, creatividad, ocurrencias, bombilla, post-it
+pensamiento crítico: razonar, cuestionar, analizar, filosofía, opinión, dudar, creer, colegio, bulos, propio
+juego sucio: trampas, faltas, árbitro, limpio, reglas, deporte, tarjeta, engañar, fútbol, zancadilla
+falsa alarma: bomberos, susto, incendio, sonar, peligro, embarazo, sirena, error, real, lobo
+dilema del tranvía: vías, palanca, cinco, uno, salvar, matar, atropellar, ética, decidir, filosofía
+gato de Schrödinger: caja, vivo, muerto, cuántica, veneno, física, abrir, animal, a la vez, experimento
+prueba de fuego: demostrar, superar, quemar, difícil, decisiva, examen, reto, valor, llamas, definitiva
+guerra mundial: Hitler, Alemania, segunda, primera, bomba, Normandía, soldados, nazis, trincheras, Hiroshima
+guerra de Troya: caballo, Aquiles, Helena, Homero, griegos, Ulises, Héctor, Paris, Ilíada, madera
+Imperio Romano: Julio César, gladiador, Coliseo, Augusto, legiones, latín, acueducto, Nerón, Astérix, emperador
+Ilustración: Voltaire, siglo XVIII, dibujo, razón, Enciclopedia, Francia, luces, libro, Rousseau, filósofos
+Transición española: Franco, Suárez, democracia, dictadura, Constitución, Juan Carlos I, 1978, elecciones, Cuéntame, historia
+muro de Berlín: Alemania, caer, 1989, dividir, comunismo, pared, Guerra Fría, grafitis, capital, este
+realidad virtual: gafas, casco, videojuego, tecnología, Meta, mundo, simulación, 3D, inmersión, mandos
+criptografía: código, mensaje, secreto, cifrar, Enigma, clave, Alan Turing, descifrar, ordenador, jeroglífico
+huella digital: dedo, policía, móvil, crimen, identificar, tinta, DNI, detective, desbloquear, única
+huella de carbono: contaminar, CO2, planeta, medio ambiente, clima, avión, emisiones, coche, reducir, ecología
+ciberacoso: internet, redes sociales, insultar, móvil, bullying, instituto, víctima, denunciar, anónimo, amenazas
+desconexión digital: móvil, apagar, vacaciones, trabajo, internet, pantallas, correo, descansar, notificaciones, modo avión
+cortina de humo: distraer, tapar, ocultar, político, noticia, engañar, atención, ninja, desviar, fuego
+fuego amigo: disparar, bando, soldado, error, guerra, propio, compañero, equipo, bala, videojuego
+paraíso fiscal: dinero, impuestos, Suiza, banco, Panamá, Gibraltar, Andorra, evadir, Hacienda, Islas Caimán
+economía sumergida: dinero negro, sin factura, IVA, Hacienda, contrato, ilegal, pagar, impuestos, chapuzas, declarar
+amor propio: autoestima, quererse, uno mismo, orgullo, respetarse, dignidad, ego, herir, valorarse, espejo
+golpe de suerte: lotería, azar, fortuna, inesperado, casualidad, ganar, trébol, premio, racha, chiripa
+memoria histórica: Guerra Civil, Franco, fosas, ley, pasado, víctimas, España, dictadura, olvidar, recordar
+poder notarial: firma, representar, documento, autorizar, abogado, en nombre de, legal, papel, permiso, herencia
+libre albedrío: elegir, decidir, destino, voluntad, Dios, filosofía, uno mismo, determinismo, humano, opción
+brecha salarial: hombres, mujeres, sueldo, diferencia, igualdad, cobrar, menos, trabajo, machismo, desigual
+techo de cristal: mujeres, ascender, empresa, trabajo, directiva, límite, invisible, igualdad, jefa, machismo
+crisis de los cuarenta: edad, moto, mediana, cumpleaños, canas, deportivo, juventud, divorcio, envejecer, calvo
+círculo de confianza: amigos, familia, Los padres de ella, cercano, Robert De Niro, íntimo, secreto, dentro, pocos, suegro

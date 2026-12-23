@@ -59,6 +59,144 @@ caracol
 saltamontes
 mariquita
 pez payaso
+toro
+ternero
+potro
+cordero
+jabalí
+alce
+reno
+bisonte
+gacela
+ñu
+llama
+leopardo
+pantera
+guepardo
+lince
+hiena
+mapache
+mofeta
+castor
+nutria
+marmota
+hámster
+cobaya
+rata
+topo
+liebre
+hurón
+tejón
+oso hormiguero
+oso pardo
+oso perezoso
+armadillo
+suricata
+chimpancé
+orangután
+lémur
+ornitorrinco
+demonio de Tasmania
+puercoespín
+morsa
+orca
+cachalote
+narval
+manta raya
+pez espada
+tiburón martillo
+pez globo
+pez volador
+pez de colores
+piraña
+anguila
+calamar gigante
+estrella de mar
+erizo de mar
+langosta
+cangrejo ermitaño
+lagarto
+lagartija
+camaleón
+iguana
+salamandra
+dragón de Komodo
+cobra
+serpiente de cascabel
+sapo
+renacuajo
+avestruz
+cisne
+ganso
+pavo
+gallo
+pollito
+perdiz
+paloma
+gaviota
+pelícano
+cuervo
+gorrión
+golondrina
+colibrí
+tucán
+periquito
+canario
+buitre
+halcón
+lechuza
+pájaro carpintero
+urraca
+avispa
+abejorro
+mosca
+libélula
+luciérnaga
+escarabajo
+cucaracha
+grillo
+mantis religiosa
+polilla
+oruga
+gusano
+ciempiés
+escorpión
+tarántula
+pulga
+garrapata
+termita
+babosa
+sanguijuela
+cigarra
+piojo
+gusano de seda
+bicho bola
+insecto palo
+perro salchicha
+dálmata
+caniche
+bulldog
+mula
+poni
+alpaca
+dodo
+mamut
+tiranosaurio
+triceratops
+velociraptor
+pterodáctilo
+búfalo
+coyote
+puma
+mandril
+petirrojo
+cuco
+faisán
+panda rojo
+lirón
+grulla
+cacatúa
+tapir
 
 # Comida
 pizza
@@ -121,6 +259,204 @@ champiñón
 miel
 café
 batido
+fabada
+pulpo a la gallega
+pisto
+salmorejo
+migas
+albóndigas
+filete
+chuletón
+costillas
+salchicha
+chorizo
+salchichón
+morcilla
+mortadela
+beicon
+sobrasada
+paté
+pincho moruno
+tortilla francesa
+huevo duro
+huevos rotos
+ensaladilla rusa
+lasaña
+canelones
+raviolis
+fideos
+arroz a la cubana
+fideuá
+puré de patatas
+patatas bravas
+aros de cebolla
+nachos
+guacamole
+burrito
+rollito de primavera
+ramen
+falafel
+hummus
+cuscús
+fondue
+crep
+gofre
+tortitas
+sándwich
+tostada
+pan con tomate
+picatostes
+cruasán
+napolitana de chocolate
+ensaimada
+palmera de chocolate
+bizcocho
+rosquilla
+buñuelo
+torrija
+polvorón
+mazapán
+huevo de Pascua
+brownie
+milhojas
+brazo de gitano
+tiramisú
+natillas
+yogur
+gelatina
+crema catalana
+macedonia
+profiteroles
+bombón
+caramelo
+chicle
+regaliz
+algodón de azúcar
+polo
+granizado
+horchata
+crema de cacao
+mermelada
+mantequilla
+nata
+leche
+zumo de naranja
+limonada
+té
+agua
+refresco de cola
+vino
+cerveza
+champán
+sangría
+manzanilla
+cereales
+barquillo
+quesito
+caviar
+ostra
+almejas
+sardinas
+atún
+anchoas
+bacalao
+salmón
+palitos de cangrejo
+varitas de merluza
+percebes
+pera
+melocotón
+albaricoque
+ciruela
+cereza
+kiwi
+mango
+papaya
+limón
+mandarina
+pomelo
+granada
+higo
+dátil
+frambuesa
+mora
+arándanos
+chirimoya
+caqui
+níspero
+nuez
+almendra
+avellana
+cacahuete
+pistacho
+castaña
+pipas
+pasas
+lechuga
+pepino
+pimiento
+berenjena
+calabacín
+calabaza
+espinacas
+acelgas
+coliflor
+repollo
+alcachofa
+espárragos
+puerro
+apio
+rábano
+remolacha
+nabo
+judías verdes
+guisantes
+garbanzos
+alubias
+habas
+mazorca de maíz
+pimientos de Padrón
+pepinillo
+patata
+boniato
+guindilla
+perejil
+canela
+sal
+pimienta
+azúcar
+aceite de oliva
+vinagre
+kétchup
+mostaza
+mayonesa
+alioli
+harina
+cubito de hielo
+azafrán
+pimentón
+nuggets de pollo
+alitas de pollo
+pavo relleno
+cochinillo
+cordero asado
+filete empanado
+san jacobo
+empanadilla
+arroz tres delicias
+pollo al curry
+cachopo
+calçots
+caldo
+papilla
+cortezas de cerdo
+tarta de Santiago
+pan de molde
+tarta de queso
+sobaos
+leche condensada
+pan de ajo
+callos
 
 # Objetos
 paraguas
@@ -187,6 +523,273 @@ yoyó
 puzle
 dado
 imán
+tornillo
+clavo
+alicates
+sierra
+taladro
+llave inglesa
+cinta métrica
+hacha
+pala
+rastrillo
+regadera
+manguera
+carretilla
+maceta
+jarrón
+brocha
+pincel
+paleta de pintor
+caballete
+grapadora
+clip
+chincheta
+goma de borrar
+regla
+compás
+bolígrafo
+rotulador
+tiza
+pizarra
+cuaderno
+cinta adhesiva
+pegamento
+sobre
+sello
+postal
+buzón
+caja de cartón
+periódico
+cómic
+diccionario
+calendario
+bandera
+trofeo
+medalla
+corona
+espada
+escudo
+armadura
+casco
+catapulta
+cañón
+ancla
+timón
+flotador
+gafas de buceo
+tabla de surf
+sombrilla
+toalla
+castillo de arena
+tumbona
+hamaca
+bikini
+crema solar
+gorra
+sombrero
+boina
+chistera
+bufanda
+guantes
+corbata
+pajarita
+cinturón
+camiseta
+camisa
+pantalón
+falda
+vestido
+abrigo
+jersey
+chubasquero
+pijama
+calcetín
+zapato
+chancla
+botas de agua
+zapato de tacón
+botón
+cremallera
+percha
+aguja
+carrete de hilo
+dedal
+ovillo de lana
+máquina de coser
+imperdible
+pinza de la ropa
+tendedero
+tabla de planchar
+carrito de la compra
+bolso
+moneda
+billete
+hucha
+tarjeta de crédito
+caja registradora
+caja fuerte
+cofre del tesoro
+cerradura
+puerta
+timbre
+ventana
+cortina
+alfombra
+lámpara
+enchufe
+pila
+radiador
+ventilador
+chimenea
+mechero
+cerillas
+extintor
+radio
+tocadiscos
+disco de vinilo
+altavoz
+impresora
+teclado
+videoconsola
+robot
+dron
+reloj de arena
+reloj de cuco
+termómetro
+báscula
+balanza
+lupa
+microscopio
+tubo de ensayo
+jeringuilla
+tirita
+muletas
+escayola
+estetoscopio
+pastilla
+mascarilla
+botiquín
+gafas
+bastón
+dentadura postiza
+jabón
+esponja
+pintalabios
+pintaúñas
+cortaúñas
+perfume
+rulos
+diadema
+peluca
+pendientes
+collar
+pulsera
+grifo
+bañera
+váter
+desatascador
+orinal
+fregona
+lavavajillas
+horno
+batidora
+cafetera
+tetera
+cucharón
+tenedor
+cuchillo
+palillos
+plato
+vaso
+copa
+taza
+jarra
+botella
+biberón
+chupete
+abrelatas
+rallador
+colador
+embudo
+rodillo de cocina
+delantal
+servilleta
+bandeja
+salero
+fiambrera
+cantimplora
+cama
+litera
+cuna
+silla
+mesa
+armario
+estantería
+perchero
+cama elástica
+balón
+canasta
+raqueta
+silbato
+oso de peluche
+muñeca
+marioneta
+cubo de Rubik
+caballito de madera
+pistola de agua
+diábolo
+patito de goma
+piñata
+confeti
+petardo
+fuegos artificiales
+árbol de Navidad
+belén
+bola de cristal
+varita mágica
+máscara
+trompeta
+saxofón
+violín
+flauta
+arpa
+acordeón
+gaita
+castañuelas
+pandereta
+maracas
+xilófono
+armónica
+batería
+campana
+tienda de campaña
+saco de dormir
+caña de pescar
+anzuelo
+barril
+cuerda
+cadena
+esposas
+ratonera
+jaula
+pecera
+hueso
+herradura
+señal de stop
+semáforo
+farola
+papelera
+cono de tráfico
+antena
+panel solar
+ladrillo
+ataúd
+espantapájaros
+walkie-talkie
+cabina telefónica
+máquina de escribir
+palo de selfi
 
 # Lugares
 playa
@@ -249,6 +852,176 @@ Venecia
 Nueva York
 Hollywood
 la Luna
+pueblo
+rascacielos
+puente
+túnel
+autopista
+rotonda
+paso de peatones
+parada de autobús
+plaza mayor
+parque
+jardín
+huerto
+invernadero
+viñedo
+mercado
+quiosco
+librería
+zapatería
+juguetería
+carnicería
+pescadería
+frutería
+floristería
+joyería
+ferretería
+heladería
+pastelería
+bar
+pizzería
+centro comercial
+lavandería
+taller mecánico
+comisaría
+parque de bomberos
+palacio
+mazmorra
+laberinto
+casa encantada
+casa del árbol
+cabaña
+iglú
+bloque de pisos
+granero
+establo
+gallinero
+molino de viento
+mezquita
+catedral
+monasterio
+guardería
+universidad
+aula
+patio de recreo
+comedor
+salón
+dormitorio
+pasillo
+balcón
+sótano
+desván
+sala de espera
+quirófano
+balneario
+sauna
+campo de golf
+pista de esquí
+pista de patinaje
+bolera
+parque acuático
+acuario
+planetario
+feria
+noria
+montaña rusa
+tiovivo
+plaza de toros
+casino
+museo de cera
+plató de televisión
+mina
+vertedero
+central nuclear
+presa
+pantano
+oasis
+selva
+sabana
+pradera
+valle
+acantilado
+bahía
+glaciar
+fondo del mar
+cráter
+mirador
+estación espacial
+Marte
+frontera
+estación de metro
+peaje
+área de servicio
+muelle
+Acueducto de Segovia
+Puerta de Alcalá
+Puerta del Sol
+la Giralda
+Mezquita de Córdoba
+Catedral de Santiago
+Museo del Prado
+Guggenheim de Bilbao
+El Escorial
+fuente de Cibeles
+Parque del Retiro
+Parque Güell
+el Teide
+Santiago Bernabéu
+Camino de Santiago
+Casas Colgadas de Cuenca
+Murallas de Ávila
+Torre de Hércules
+Benidorm
+Ibiza
+islas Canarias
+Madrid
+Barcelona
+Sevilla
+Valencia
+Pamplona
+Toledo
+los Pirineos
+Gibraltar
+PortAventura
+Lisboa
+París
+Londres
+Ámsterdam
+Moscú
+Estambul
+Tokio
+Río de Janeiro
+Las Vegas
+Disneyland
+Big Ben
+Arco de Triunfo
+Museo del Louvre
+Notre Dame
+Partenón de Atenas
+Fontana de Trevi
+el Vaticano
+Taj Mahal
+Machu Picchu
+Stonehenge
+Golden Gate
+Empire State
+Monte Rushmore
+Gran Cañón
+cataratas del Niágara
+Everest
+Isla de Pascua
+Ópera de Sídney
+Amazonas
+Sáhara
+China
+Japón
+México
+Australia
+África
+Pompeya
+Triángulo de las Bermudas
+Central Park
 
 # Profesiones
 bombero
@@ -311,6 +1084,126 @@ bibliotecario
 guía turístico
 canguro de niños
 director de orquesta
+sastre
+zapatero
+joyero
+relojero
+herrero
+cerrajero
+soldador
+cristalero
+deshollinador
+minero
+leñador
+ganadero
+apicultor
+heladero
+pastelero
+pizzero
+sumiller
+crítico gastronómico
+cajero
+repartidor
+mozo de mudanzas
+conductor de autobús
+maquinista de tren
+capitán de barco
+marinero
+revisor
+controlador aéreo
+chófer
+gondolero
+botones de hotel
+recepcionista
+conserje
+portero de discoteca
+vigilante de seguridad
+guardaespaldas
+guardia de tráfico
+cirujano
+pediatra
+oculista
+psicólogo
+masajista
+comadrona
+anestesista
+nutricionista
+podólogo
+profesor de autoescuela
+monitor de esquí
+entrenador
+químico
+biólogo
+matemático
+arqueólogo
+astrónomo
+hombre del tiempo
+inventor
+ingeniero
+filósofo
+historiador
+traductor
+secretario
+contable
+alcalde
+presidente
+rey
+notario
+cura
+monja
+monje
+presentador de televisión
+locutor de radio
+cámara de televisión
+guionista
+actor de doblaje
+doble de acción
+maquillador
+diseñador de moda
+decorador
+dibujante de cómics
+grafitero
+tatuador
+alfarero
+guitarrista
+pianista
+violinista
+trompetista
+DJ
+compositor
+rapero
+cantante de ópera
+trapecista
+malabarista
+equilibrista
+contorsionista
+ventrílocuo
+mimo
+humorista
+hipnotizador
+adivino
+hombre bala
+cuentacuentos
+torero
+bailaor de flamenco
+ciclista
+boxeador
+jockey
+cazador
+guardabosques
+adiestrador de perros
+peluquero canino
+limpiacristales
+limpiabotas
+enterrador
+gruista
+vendedor de lotería
+subastador
+afilador
+teleoperador
+influencer
+paparazi
+intérprete de signos
 
 # Deportes y juegos
 fútbol
@@ -373,6 +1266,96 @@ tres en raya
 piedra, papel o tijera
 sillas musicales
 karaoke
+fútbol americano
+bádminton
+squash
+críquet
+polo a caballo
+curling
+bobsleigh
+sumo
+lucha libre
+taekwondo
+capoeira
+triatlón
+marcha atlética
+carrera de relevos
+carrera de vallas
+salto de altura
+lanzamiento de jabalina
+lanzamiento de disco
+lanzamiento de martillo
+salto de trampolín
+natación sincronizada
+barra de equilibrio
+anillas
+crossfit
+spinning
+zumba
+pilates
+windsurf
+kitesurf
+esquí acuático
+rafting
+puenting
+tirolina
+espeleología
+parkour
+patinaje artístico
+damas
+Monopoly
+Scrabble
+Cluedo
+Trivial
+Jenga
+Twister
+Operación
+Quién es quién
+Hundir la flota
+Conecta 4
+Tetris
+Comecocos
+pinball
+Minecraft
+Fortnite
+Just Dance
+sudoku
+crucigrama
+sopa de letras
+mus
+póker
+solitario
+ruleta
+lotería de Navidad
+pilla-pilla
+polis y cacos
+escondite inglés
+balón prisionero
+carrera de sacos
+tirar de la cuerda
+la goma
+chapas
+canicas
+teléfono escacharrado
+verdad o atrevimiento
+veo veo
+el ahorcado
+pulso
+hula-hoop
+frisbee
+tiro al plato
+minigolf
+paintball
+rodeo
+carrera de caballos
+karts
+rally
+castells
+pelota vasca
+levantamiento de piedras
+escape room
+yincana
+pares o nones
 
 # Personajes
 Papá Noel
@@ -435,6 +1418,147 @@ Elsa de Frozen
 Simba
 Buzz Lightyear
 Mary Poppins
+Rapunzel
+Hansel y Gretel
+el mago Merlín
+Pulgarcito
+Ricitos de Oro
+el flautista de Hamelín
+el lobo feroz
+el hada madrina
+el genio de la lámpara
+el capitán Garfio
+el Sombrerero Loco
+la Reina de Corazones
+Pepito Grillo
+el príncipe azul
+Maléfica
+Cruella de Vil
+Mowgli
+Winnie the Pooh
+Goofy
+Pluto
+Minnie Mouse
+el Tío Gilito
+Mulán
+Pocahontas
+Vaiana
+Stitch
+Olaf
+Timón y Pumba
+Woody
+Rayo McQueen
+los Minions
+Piolín
+el gato Silvestre
+el Correcaminos
+el pato Lucas
+Tom y Jerry
+Popeye
+Betty Boop
+la Pantera Rosa
+el inspector Gadget
+el oso Yogui
+Garfield
+Snoopy
+Lucky Luke
+los Pitufos
+Gargamel
+Zipi y Zape
+Superlópez
+Rompetechos
+Carpanta
+el Capitán Trueno
+Manolito Gafotas
+el Lazarillo de Tormes
+Sancho Panza
+Dulcinea
+don Juan Tenorio
+la Celestina
+el Cid Campeador
+Platero
+Curro Jiménez
+Naranjito
+Cobi
+la abeja Maya
+Vicky el Vikingo
+D’Artacán
+David el Gnomo
+Willy Fog
+Espinete
+Epi y Blas
+el Monstruo de las Galletas
+la rana Gustavo
+los Lunnis
+Pocoyó
+Peppa Pig
+Bluey
+Caillou
+Dora la Exploradora
+los Teletubbies
+Ladybug
+Shin-chan
+Nobita
+Naruto
+Oliver y Benji
+Mazinger Z
+Hello Kitty
+Lisa Simpson
+Marge Simpson
+Patricio Estrella
+Calamardo
+el Joker
+Robin
+Catwoman
+Iron Man
+Thor
+Lobezno
+Luke Skywalker
+la princesa Leia
+R2-D2
+Chewbacca
+Frodo
+Gollum
+Hermione
+Dumbledore
+Voldemort
+Jack Sparrow
+Rambo
+Robocop
+el Grinch
+Willy Wonka
+Eduardo Manostijeras
+Lara Croft
+Luigi
+la princesa Peach
+Donkey Kong
+Miércoles Addams
+Hércules
+Zeus
+Poseidón
+Cupido
+Ulises
+Adán y Eva
+Noé
+David y Goliat
+el hombre lobo
+la momia
+el hombre invisible
+el Yeti
+el monstruo del lago Ness
+Quasimodo
+el fantasma de la ópera
+Romeo y Julieta
+Robinson Crusoe
+Gulliver
+Moby Dick
+el Principito
+Pippi Calzaslargas
+Matilda
+Geronimo Stilton
+el hombre del saco
+Mr. Potato
+Mr. Bean
 
 # Famosos
 Rafa Nadal
@@ -496,7 +1620,136 @@ Bill Gates
 Ferran Adrià
 Agatha Christie
 Bruce Lee
-Mr. Bean
+Andrés Iniesta
+Iker Casillas
+Lamine Yamal
+Alexia Putellas
+Aitana Bonmatí
+Carolina Marín
+Mireia Belmonte
+Marc Márquez
+Miguel Induráin
+Severiano Ballesteros
+Ángel Nieto
+Vicente del Bosque
+Perico Delgado
+Pelé
+Johan Cruyff
+Zinedine Zidane
+Kylian Mbappé
+Roger Federer
+Serena Williams
+Muhammad Ali
+Magic Johnson
+LeBron James
+Michael Phelps
+Simone Biles
+Valentino Rossi
+Lewis Hamilton
+Lola Flores
+Rocío Jurado
+Nino Bravo
+Joan Manuel Serrat
+Joaquín Sabina
+Camarón de la Isla
+Paco de Lucía
+Alejandro Sanz
+David Bisbal
+Chenoa
+Aitana
+Pablo Alborán
+Estopa
+Mecano
+Enrique Iglesias
+Montserrat Caballé
+Luciano Pavarotti
+Lady Gaga
+Rihanna
+Ed Sheeran
+Justin Bieber
+Bruno Mars
+Bad Bunny
+Karol G
+Los Beatles
+Mick Jagger
+Bob Marley
+Tina Turner
+Elton John
+ABBA
+Frank Sinatra
+Louis Armstrong
+Vivaldi
+Javier Bardem
+Concha Velasco
+Paco Martínez Soria
+Sara Montiel
+Santiago Segura
+Mario Casas
+Chiquito de la Calzada
+Miguel Gila
+Martes y Trece
+José Mota
+David Broncano
+Andreu Buenafuente
+Pablo Motos
+Jordi Hurtado
+Matías Prats
+Anne Igartiburu
+Karlos Arguiñano
+Ibai Llanos
+El Rubius
+Los payasos de la tele
+Félix Rodríguez de la Fuente
+Tom Hanks
+Tom Cruise
+Julia Roberts
+Angelina Jolie
+George Clooney
+Harrison Ford
+Sylvester Stallone
+Jackie Chan
+Audrey Hepburn
+Emma Watson
+Jim Carrey
+Cantinflas
+el Gordo y el Flaco
+Stephen Hawking
+Nikola Tesla
+Thomas Edison
+Santiago Ramón y Cajal
+Alexander Fleming
+Arquímedes
+Pitágoras
+los hermanos Wright
+Sócrates
+Miguel Ángel
+Francisco de Goya
+Joan Miró
+El Greco
+Antoni Gaudí
+Andy Warhol
+Federico García Lorca
+Antonio Machado
+Lope de Vega
+Gloria Fuertes
+Gustavo Adolfo Bécquer
+Gabriel García Márquez
+Julio Verne
+Edgar Allan Poe
+los hermanos Grimm
+Stephen King
+Ana Frank
+Isabel la Católica
+Alejandro Magno
+Marco Polo
+Tutankamón
+María Antonieta
+Lady Di
+Abraham Lincoln
+Clara Campoamor
+Teresa de Calcuta
+Jane Goodall
+Houdini
 
 # Cine y series
 Titanic
@@ -559,6 +1812,148 @@ Pokémon
 Los Picapiedra
 Scooby-Doo
 Torrente
+Ocho apellidos vascos
+Campeones
+Los otros
+Mar adentro
+El orfanato
+Volver
+El laberinto del fauno
+Bienvenido Mister Marshall
+La gran familia
+Marcelino pan y vino
+Los santos inocentes
+El día de la bestia
+Lo imposible
+La vida es bella
+Padre no hay más que uno
+La sociedad de la nieve
+Las aventuras de Tadeo Jones
+Médico de familia
+Los Serrano
+Farmacia de guardia
+Siete vidas
+El internado
+Un paso adelante
+Águila Roja
+Hospital Central
+El tiempo entre costuras
+El Ministerio del Tiempo
+Los hombres de Paco
+Aída
+Barrio Sésamo
+Camera café
+Merlí
+Star Trek
+Alien
+Los Goonies
+Gremlins
+Blade Runner
+Mad Max
+El exorcista
+Los pájaros
+Casablanca
+Lo que el viento se llevó
+Ben-Hur
+Cantando bajo la lluvia
+West Side Story
+Desayuno con diamantes
+Tiempos modernos
+Los diez mandamientos
+El planeta de los simios
+Fiebre del sábado noche
+Flashdance
+Ghost
+Top Gun
+Señora Doubtfire
+La jungla de cristal
+Sister Act
+Jumanji
+Babe el cerdito valiente
+Liberad a Willy
+La historia interminable
+La princesa prometida
+El show de Truman
+Braveheart
+La lista de Schindler
+Independence Day
+Men in Black
+Dos tontos muy tontos
+Notting Hill
+Love Actually
+El diario de Bridget Jones
+El diablo viste de Prada
+Crepúsculo
+Los juegos del hambre
+El código Da Vinci
+Náufrago
+Troya
+Interstellar
+Los Vengadores
+Transformers
+Fast and Furious
+Noche en el museo
+La La Land
+Los miserables
+Billy Elliot
+Los chicos del coro
+Oppenheimer
+Las crónicas de Narnia
+Stuart Little
+Paddington
+Space Jam
+Los aristogatos
+101 dálmatas
+La dama y el vagabundo
+El libro de la selva
+La bella y la bestia
+Bichos
+Del revés
+Zootrópolis
+Encanto
+WALL-E
+Cómo entrenar a tu dragón
+Chicken Run
+Hotel Transilvania
+El viaje de Chihiro
+Pesadilla antes de Navidad
+La LEGO película
+Las guerreras k-pop
+La casa de la pradera
+El equipo A
+El coche fantástico
+MacGyver
+Los vigilantes de la playa
+El príncipe de Bel-Air
+Cosas de casa
+ALF
+Expediente X
+Colombo
+Se ha escrito un crimen
+Los ángeles de Charlie
+Las chicas de oro
+Sensación de vivir
+Perdidos
+House
+CSI
+The Big Bang Theory
+Cómo conocí a vuestra madre
+Modern Family
+Los Bridgerton
+Anatomía de Grey
+The Walking Dead
+Vikingos
+Pasión de gavilanes
+Hannah Montana
+High School Musical
+Phineas y Ferb
+Digimon
+Los Caballeros del Zodiaco
+La Patrulla Canina
+Power Rangers
+Las Tortugas Ninja
+Lassie
+Érase una vez la vida
 
 # Naturaleza y mundo
 sol
@@ -621,6 +2016,86 @@ marea
 niebla
 eclipse
 aurora boreal
+bellota
+raíz
+tronco
+rama
+tulipán
+amapola
+clavel
+orquídea
+nenúfar
+diente de león
+hiedra
+helecho
+musgo
+alga
+bambú
+bonsái
+sauce llorón
+olivo
+encina
+espiga de trigo
+arbusto
+césped
+ortiga
+planta carnívora
+lluvia
+charco
+gota de agua
+granizo
+trueno
+viento
+huracán
+escarcha
+copo de nieve
+carámbano
+avalancha
+inundación
+sequía
+incendio forestal
+tsunami
+lava
+barro
+arenas movedizas
+estalactita
+remolino
+burbuja
+espuma
+amanecer
+atardecer
+medianoche
+luna llena
+estrella
+constelación
+Vía Láctea
+meteorito
+Júpiter
+sistema solar
+géiser
+ecuador
+horizonte
+océano
+plata
+hierro
+carbón
+rubí
+esmeralda
+perla
+manantial
+átomo
+electricidad
+hormiguero
+madriguera
+capullo de seda
+banco de peces
+polen
+calor
+frío
+marfil
+cuerno
+reflejo
+espejismo
 
 # Transporte
 coche
@@ -663,6 +2138,56 @@ triciclo
 silla de ruedas
 carrito de bebé
 coche de carreras
+autobús de dos pisos
+autobús escolar
+limusina
+todoterreno
+descapotable
+coche de caballos
+diligencia
+carretilla elevadora
+quad
+moto con sidecar
+tándem
+monociclo
+avioneta
+hidroavión
+avión de papel
+avión de combate
+ala delta
+zepelín
+nave espacial
+tren de alta velocidad
+locomotora de vapor
+funicular
+telesilla
+moto de nieve
+quitanieves
+camión de la basura
+camión cisterna
+apisonadora
+volquete
+cosechadora
+tanque
+coche fúnebre
+coche teledirigido
+coche de choque
+portaaviones
+petrolero
+barco pesquero
+lancha
+hidropedal
+balsa
+barco de vapor
+barco vikingo
+carabela
+catamarán
+yate
+tuk-tuk
+alfombra voladora
+escalera mecánica
+camión de helados
+tren de la bruja
 
 # Acciones
 bailar
@@ -725,3 +2250,174 @@ abrir un regalo
 pedir matrimonio
 tocar la guitarra
 tener hipo
+andar de puntillas
+cojear
+correr
+arrastrarse
+dar una voltereta
+tropezar
+resbalar
+estirarse
+hacer abdominales
+hacer sentadillas
+levantar pesas
+saltar a la pata coja
+tirar un penalti
+meter una canasta
+hacer malabares
+andar por la cuerda floja
+saludar
+abrazar
+dar un beso
+dar la mano
+chocar los cinco
+guiñar un ojo
+sacar la lengua
+encogerse de hombros
+susurrar
+gritar
+discutir
+pedir silencio
+escuchar detrás de la puerta
+mirar por la cerradura
+robar
+rendirse
+rezar
+meditar
+contar con los dedos
+escribir una carta
+leer el periódico
+pintar un cuadro
+pintar la pared
+esculpir
+borrar la pizarra
+levantar la mano en clase
+copiar en un examen
+escribir en el ordenador
+hablar por teléfono
+mandar un mensaje
+hacer una foto
+cambiar de canal
+jugar a la consola
+cambiar una bombilla
+llamar al timbre
+llamar a la puerta
+abrir con llave
+subir escaleras
+subir en ascensor
+cruzar la calle
+parar un taxi
+hacer autostop
+montar en bici
+echar gasolina
+tocar el claxon
+limpiar los cristales
+pasar la aspiradora
+quitar el polvo
+fregar el suelo
+hacer la cama
+doblar la ropa
+coser un botón
+hacer punto
+enhebrar una aguja
+sacar la basura
+clavar un clavo
+serrar una tabla
+taladrar la pared
+empujar un mueble
+cavar un hoyo
+cortar el césped
+oler una flor
+deshojar una margarita
+coger manzanas
+ordeñar una vaca
+dar el biberón
+acunar a un bebé
+hacer cosquillas
+dar un masaje
+rascarse la espalda
+sonarse la nariz
+toser
+marearse
+tiritar de frío
+abanicarse
+secarse el sudor
+desmayarse
+poner una inyección
+ponerse el termómetro
+tomarse una pastilla
+poner una tirita
+sacar una muela
+cortarse las uñas
+pintarse las uñas
+depilarse
+lavarse las manos
+lavarse el pelo
+secarse el pelo
+hacerse una coleta
+cortar el pelo
+mirarse al espejo
+hacer el nudo de la corbata
+ponerse los calcetines
+subirse la cremallera
+ponerse crema
+tomar el sol
+batir huevos
+amasar pan
+cortar jamón
+pelar un plátano
+pelar una gamba
+comer espaguetis
+comer con palillos
+lamer un helado
+hacer una pompa de chicle
+beber con pajita
+descorchar una botella
+brindar
+probar la sopa
+quemarse la lengua
+echar sal
+tomar las uvas
+empujar el carrito
+contar billetes
+cargar con las bolsas
+envolver un regalo
+pegar un sello
+adornar el árbol de Navidad
+lanzar una bola de nieve
+volar una cometa
+columpiarse
+tirarse por un tobogán
+tirarse de cabeza
+hacer pompas de jabón
+tirar los dados
+barajar las cartas
+hacer trampas
+lanzar una moneda al aire
+sacar un conejo de la chistera
+tocar el piano
+tocar el violín
+tocar el tambor
+tocar la flauta
+dirigir el tráfico
+dar un discurso
+hacer una reverencia
+firmar un autógrafo
+posar para una foto
+desfilar
+bailar un vals
+bailar sevillanas
+imitar a un mono
+matar un mosquito
+huir de una avispa
+buscar las llaves
+mirar el reloj
+apagar el despertador
+levantarse de la cama
+andar sonámbulo
+contar ovejas
+quedarse dormido en el sofá
+pisar una caca
+quitarse una piedra del zapato
+rescatar a un gato de un árbol
+ver una película de miedo

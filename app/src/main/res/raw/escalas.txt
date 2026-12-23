@@ -117,3 +117,134 @@ lo dice una abuela: lo dice un adolescente
 sobra en una maleta: imprescindible en una maleta
 inútil en una isla desierta: vital en una isla desierta
 inútil contra zombis: arma perfecta contra zombis
+se olvida en un día: se recuerda toda la vida
+pasa desapercibido: llama muchísimo la atención
+cabe en un bolsillo: no cabe en un camión
+lo tiene todo el mundo: no lo tiene casi nadie
+de mala educación: de muy buena educación
+lo arregla cualquiera: solo lo arregla un experto
+se aprende en un minuto: se aprende en años
+odiado por los niños: adorado por los niños
+gusta a poca gente: gusta a todo el mundo
+elección propia: obligación
+crudo: muy hecho
+líquido: sólido
+vacío: lleno
+delicado: indestructible
+invisible: se ve desde el espacio
+liso: rugoso
+recto: curvo
+limpio: sucísimo
+oscuro: luminoso
+real: imaginario
+de letras: de ciencias
+animal lento: animal veloz
+animal inofensivo: animal mortal
+animal solitario: animal de manada
+animal común: animal rarísimo de ver
+merienda: comida de domingo
+capricho: necesidad
+bebida refrescante: bebida que calienta el cuerpo
+comida ligera: comida pesadísima
+comida de hospital: comida de restaurante de lujo
+mejor frío: mejor caliente
+se cocina en un minuto: se cocina en todo el día
+lo comería cada día: no lo comería jamás
+bebida de niños: bebida de adultos
+crujiente: cremoso
+receta de siempre: experimento raro
+se mastica poco: se mastica mucho
+postre sencillo: postre espectacular
+odio popular: cariño popular
+famoso olvidado: leyenda eterna
+famoso discreto: famoso escandaloso
+personaje débil: personaje invencible
+personaje serio: personaje payaso
+da pena: da envidia
+da sueño: da energía
+da pereza: apetece muchísimo
+da asco: da hambre
+da igual: importa muchísimo
+broma inocente: broma pesada
+piropo: insulto
+susurro: grito
+regañina: castigo ejemplar
+manía normal: manía rarísima
+defecto perdonable: defecto insoportable
+tímido: atrevido
+cariñoso: arisco
+tacaño: generoso
+humilde: creído
+despistado: atento a todo
+tranquilo: nervioso
+pesimista: optimista
+travieso: angelito
+sensato: locura total
+serio: ridículo
+formal: informal
+clásico: rompedor
+se dice en casa: se dice en un discurso
+palabra fea: palabra bonita
+palabra de cada día: palabra que nadie usa
+mentira evidente: mentira muy creíble
+secreto sin importancia: secreto que lo cambia todo
+noticia pequeña: noticia de portada
+rumor: hecho demostrado
+casualidad: destino
+lo hace un niño: solo lo hace un adulto
+lo hace una persona: hace falta un ejército
+lo haces sin pensar: exige máxima concentración
+se hace sentado: se hace corriendo
+se hace en silencio: se hace gritando
+trabajo de oficina: trabajo al aire libre
+trabajo que no mancha: trabajo que mancha mucho
+poca responsabilidad: vidas en juego
+trabajo poco admirado: trabajo admiradísimo
+no hace falta estudiar: hay que estudiar años
+afición barata: afición carísima
+afición de abuelos: afición de jóvenes
+juego de pequeños: juego de expertos
+juego para pocos: juego para multitudes
+deporte de fuerza: deporte de precisión
+deporte individual: deporte de equipo
+deporte para cualquiera: deporte solo para atletas
+película para reír: película para llorar
+película de sofá: película de cine
+película infantil: película de miedo
+final previsible: final sorprendente
+letra absurda: letra profunda
+canción olvidada: canción que canta todo el mundo
+canción de ducha: canción de estadio
+país diminuto: país gigantesco
+sitio vacío: sitio abarrotado
+sitio alegre: sitio siniestro
+lugar para una hora: lugar para quedarse a vivir
+viaje de descanso: viaje de aventura
+se llega andando: solo se llega en avión
+plan de sofá: plan agotador
+plan improvisado: plan preparado durante meses
+fiesta íntima: fiesta multitudinaria
+ropa de andar por casa: ropa de boda
+ropa de una vez al año: ropa de diario
+diplomático: sin pelos en la lengua
+regalo para cualquiera: regalo solo para alguien especial
+lo prestarías sin problema: no lo prestarías jamás
+objeto sin valor: tesoro
+se usa y se tira: pasa de padres a hijos
+invento sencillo: invento complejísimo
+sin tecnología: tecnología punta
+huele a casa: huele a hospital
+llega pronto: se hace esperar
+siempre igual: cambia sin parar
+no engancha: engancha muchísimo
+contamina poco: contamina mucho
+duele poco: duele muchísimo
+susto pequeño: susto de muerte
+peligro imaginario: peligro real
+lo cura un beso: hay que ir a urgencias
+se perdona enseguida: no se perdona nunca
+no se lo contarías a nadie: se lo contarías a todos
+se nota enseguida: tarda años en notarse
+suena a chiste: suena a problema
+está sobrando: hace falta más en el mundo
+desaparecería y nadie lo notaría: sería el caos

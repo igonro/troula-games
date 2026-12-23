@@ -4,9 +4,9 @@
 ¿Cuál es el animal nacional de Escocia?: el unicornio
 ¿Cuánto duró la guerra más corta de la historia, entre Reino Unido y Zanzíbar?: unos 38 minutos
 ¿Con qué se borraba el lápiz antes de que existiera la goma?: con miga de pan
-¿En qué planeta un día dura más que un año?: en Venus
+¿Qué planeta tarda más en girar sobre sí mismo que en dar la vuelta al Sol?: Venus
 ¿Qué hacen las nutrias marinas para no separarse mientras duermen?: se dan la mano
-¿Qué le regala un pingüino de Adelia a su pareja para conquistarla?: una piedra
+¿Qué se roban unos a otros los pingüinos de Adelia?: piedras para el nido
 ¿Qué fabricaba Nintendo cuando se fundó en 1889?: naipes
 ¿De qué material eran los primeros juguetes de Lego?: de madera
 ¿Para qué se vendía al principio la pasta que luego fue la plastilina Play-Doh?: para limpiar papel pintado
@@ -57,7 +57,7 @@
 ¿Cuáles fueron los primeros animales enviados al espacio, en 1947?: moscas de la fruta
 ¿Cuántos huesos tiene más o menos un bebé al nacer?: unos trescientos
 ¿Qué parte del ojo no recibe sangre?: la córnea
-¿Cómo duermen los vencejos durante meses?: volando
+¿Cuánto tiempo puede pasar volando un vencejo común sin posarse?: unos diez meses
 ¿De qué color brilla un ornitorrinco bajo la luz ultravioleta?: verde azulado
 ¿De qué color nacen los flamencos?: grises
 ¿Cuántos ojos tiene una abeja?: cinco
@@ -77,3 +77,424 @@
 ¿Qué hacían los antiguos egipcios cuando se les moría el gato, según Heródoto?: afeitarse las cejas
 ¿Qué comen los pandas durante unas doce horas al día?: bambú
 ¿Qué se le cayó a un astronauta en 2008 mientras reparaba la Estación Espacial?: una bolsa de herramientas
+¿En qué se envuelven algunos peces loro para dormir?: en un saco de mocos
+¿Qué lanza por los ojos el lagarto cornudo para ahuyentar a los coyotes?: chorros de sangre
+¿Qué expulsan algunos pepinos de mar para defenderse?: sus propias tripas
+¿Qué se ponen en el morro algunos delfines australianos para rebuscar en el fondo?: esponjas marinas
+¿Con qué parte del cuerpo notan los elefantes las llamadas de otros muy lejanos?: con las patas
+¿Para qué usan las hormigas tejedoras a sus larvas?: para pegar hojas con su seda
+¿Cómo pasa el invierno la rana de bosque de Alaska?: congelada
+¿Qué lleva en las pinzas el cangrejo boxeador para defenderse?: dos anémonas
+¿Qué colecciona el pergolero satinado, un pájaro australiano, para enamorar a la hembra?: objetos azules
+¿Dónde lleva sus huevos la hembra del sapo de Surinam?: dentro de la piel del lomo
+¿Con qué se orientan de noche algunos escarabajos peloteros?: con la Vía Láctea
+¿A qué letra se parece la pupila de una sepia?: a la W
+¿Qué órgano le falta al ornitorrinco?: el estómago
+¿Qué pieza de los veleros rompen algunas orcas cerca de Gibraltar desde 2020?: el timón
+¿Qué moda siguieron varias orcas del Pacífico en 1987?: llevar un salmón muerto de sombrero
+¿Qué hacen las ratas si les haces cosquillas?: reírse con ultrasonidos
+¿Qué aprendieron a hacer unas ratas en una universidad de Virginia en 2019?: conducir cochecitos
+¿Qué buscan en Camboya unas ratas gigantes entrenadas?: minas enterradas
+¿Cómo matan las abejas japonesas a un avispón?: lo rodean y lo cuecen
+¿Qué metal tiñe de naranja los dientes de los castores?: el hierro
+¿A qué huele el pis del binturong, un mamífero asiático?: a palomitas
+¿Qué finge la hembra de una libélula para librarse de un macho pesado?: que está muerta
+¿Cuánto dura cada cabezada de un pingüino barbijo en el nido?: unos cuatro segundos
+¿Qué beben algunas mariposas del Amazonas para conseguir sal?: lágrimas de tortuga
+¿Cómo prefieren colocarse los perros al hacer caca, según un estudio de 2013?: mirando al norte o al sur
+¿Qué pintaron en el culo de unas vacas de Botsuana para espantar a los leones?: unos ojos
+¿Para qué pintaron rayas de cebra a unas vacas en Japón?: para evitar picaduras de moscas
+¿A qué edad se calcula que puede tener crías la hembra del tiburón de Groenlandia?: a unos 150 años
+¿En qué se lee la edad de una ballena, como en los anillos de un árbol?: en la cera de sus oídos
+¿Con qué se tiñe las plumas el quebrantahuesos?: con barro rojizo
+¿Qué se pusieron unos científicos para probar la memoria de los cuervos?: caretas de cavernícola
+¿Para qué meten colillas en el nido algunos pájaros de Ciudad de México?: para ahuyentar parásitos
+¿Con qué construyeron su nido unas urracas de Amberes en 2021?: con pinchos antipájaros
+¿Con qué se perfuman las ardillas de California para despistar a las serpientes?: con piel de serpiente masticada
+¿Qué hacen unos monos de Bali con lo que roban a los turistas?: lo cambian por comida
+¿A qué órgano de los peces sustituye el parásito Cymothoa exigua?: a la lengua
+¿Dónde se esconden algunos peces perla?: en el culo de otro animal
+¿Qué se lanzan entre sí los pulpos de una bahía australiana?: arena y conchas
+¿Qué llevan a cuestas algunos pulpos de Indonesia para esconderse?: medio coco
+¿Cómo enseñan las suricatas a sus crías a comer escorpiones?: dándoselos sin aguijón
+¿Cómo votan los licaones, unos perros salvajes, si salen a cazar?: estornudando
+¿Con qué creen los científicos que se comunican los arenques de noche?: con pedos
+¿Dónde tiene el kiwi los agujeros de la nariz?: en la punta del pico
+¿Qué tienen en las alas las crías del hoacín, un ave del Amazonas?: garras
+¿Qué tiene de peligroso el pitohuí, un pájaro de Nueva Guinea?: las plumas venenosas
+¿Qué finge un chorlitejo para alejar a los zorros de su nido?: tener un ala rota
+¿Qué usa el alcaudón como despensa?: los pinchos de los arbustos
+¿Cómo roba la comida a las suricatas el drongo, un pájaro africano?: dando falsas alarmas
+¿Qué traía clavado una cigüeña que demostró en 1822 que estas aves migran?: una lanza africana
+¿Qué les pusieron a unas mantis para estudiar cómo ven?: gafas 3D
+¿Qué tiene de rara la araña Bagheera kiplingi?: que es casi vegetariana
+¿De qué se disfrazan algunas orugas para que no se las coman?: de caca de pájaro
+¿Qué lleva a la espalda una chinche asesina para camuflarse?: cadáveres de hormigas
+¿Qué piezas mecánicas se descubrieron en 2013 en las patas de un insecto saltarín?: engranajes
+¿Qué le pasa al pez payaso macho cuando muere la hembra del grupo?: que se convierte en hembra
+¿Qué hace un pequeño pez globo japonés para atraer a la hembra?: dibujar círculos en la arena
+¿Cómo huele bajo el agua el topo de nariz estrellada?: soplando y aspirando burbujas
+¿Qué guarda el topo en su despensa?: lombrices vivas paralizadas
+¿Qué le pasa al cráneo de la musaraña común en invierno?: que encoge
+¿De qué color pasa a ser en invierno el brillo de los ojos de los renos?: azul
+¿Qué sabor no notan los gatos?: el dulce
+¿En qué postura hace pis el panda macho para marcar más alto?: haciendo el pino
+¿Para qué brilla por la noche el calamar hawaiano?: para borrar su sombra
+¿Cómo se traslada en helicóptero a algunos rinocerontes en África?: colgados boca abajo
+¿Qué animal inspiró el morro de un tren bala japonés?: el martín pescador
+¿Qué animal da la sangre azul con la que se comprueban muchas vacunas?: el cangrejo herradura
+¿Qué era Ming, un animal que vivió 507 años?: una almeja
+¿Cuánto vivió sin cabeza Mike, un pollo de Colorado, en los años cuarenta?: dieciocho meses
+¿Cómo se abre paso entre la nieve la col de mofeta?: derritiéndola con su calor
+¿Qué encontraron en 2013 en las hojas de unos eucaliptos australianos?: oro
+¿Qué hacen los frutos del jabillo, un árbol tropical, cuando maduran?: explotar
+¿Qué necesitan las piñas de algunos pinos para abrirse?: un incendio
+¿De qué planta germinó en 2005 una semilla de unos 2.000 años?: de una palmera datilera
+¿Qué es en realidad Pando, un bosque de Utah con unos 47.000 troncos?: un solo árbol
+¿A qué huelen las orquídeas Dracula para atraer a las moscas?: a setas
+¿Qué uso dan unos animalillos de Borneo a la planta carnívora Nepenthes lowii?: la usan de váter
+¿Hacia dónde miran los girasoles cuando ya son adultos?: hacia el este
+¿Qué plantaron cerca de Chernóbil para quitarle la radiación al agua?: girasoles
+¿Qué hacen las tomateras cuando tienen sed, según un estudio de 2023?: chasquidos que no oímos
+¿Qué causaba las rayas de los tulipanes más caros del siglo XVII?: un virus
+¿Qué derribó en 1973 el árbol del Teneré, el más solitario del mundo?: un camión
+¿Dónde está el único hueso que no se une a ningún otro?: en el cuello
+¿Qué le pasa a más o menos una de cada cuatro personas al mirar una luz fuerte?: que estornuda
+¿Qué vive en las pestañas de casi todos los adultos?: ácaros
+¿Qué hizo la paciente Dagmar Turner mientras la operaban del cerebro en 2020?: tocar el violín
+¿Qué suele hacerse con los riñones enfermos al trasplantar uno nuevo?: dejarlos en su sitio
+¿Con qué se han despertado algunas personas tras una lesión cerebral?: con acento extranjero
+¿Qué nota quien tiene el síndrome de Alicia en el país de las maravillas?: que las cosas cambian de tamaño
+¿Qué uña de la mano crece más deprisa?: la del dedo corazón
+¿Qué tenemos todos unas semanas antes de nacer y luego perdemos?: cola
+¿Qué les falta a los bebés al llorar durante sus primeras semanas?: lágrimas
+¿Qué oyen algunas personas con un agujerito en el hueso del oído interno?: sus ojos al moverse
+¿Qué se sincroniza en la gente que canta en un coro, según un estudio sueco?: el latido del corazón
+¿Qué le duró 68 años al estadounidense Charles Osborne?: un ataque de hipo
+¿De dónde viene el color marrón de la caca?: de glóbulos rojos viejos
+¿Por dónde sale del cuerpo casi toda la grasa que perdemos al adelgazar?: por los pulmones
+¿Con qué han curado quemaduras en Brasil?: con piel de tilapia
+¿Qué animales se usan hoy en hospitales al reimplantar un dedo?: sanguijuelas
+¿Por qué inventó Laennec el estetoscopio en 1816?: por pudor ante una paciente
+¿Cómo comprobaban los médicos antiguos si alguien tenía diabetes?: probando su pis
+¿Qué hizo Barry Marshall en 1984 para demostrar la causa de las úlceras?: beberse un caldo de bacterias
+¿Dónde se metió un tubo a sí mismo el médico Werner Forssmann en 1929?: en el corazón
+¿De qué se operó a sí mismo un médico soviético en la Antártida en 1961?: de apendicitis
+¿Qué puso Alexander Fleming en un cultivo cuando descubrió la lisozima?: mocos
+¿De dónde salió en 1943 un moho ideal para fabricar penicilina?: de un melón
+¿De la saliva de qué animal salió un medicamento para la diabetes?: del monstruo de Gila
+¿Cómo llevó Balmis la vacuna de la viruela a América en 1803?: en los brazos de unos niños
+¿Qué se trasplanta para curar una infección grave del intestino?: caca de una persona sana
+¿Qué hacía la rana con la que se confirmaban los embarazos hacia 1950?: poner huevos
+¿Qué enfermedad es capaz de oler la escocesa Joy Milne?: el párkinson
+¿De qué color son los atardeceres en Marte?: azules
+¿A qué sabría el centro de la galaxia, según una molécula hallada en 2009?: a frambuesa
+¿Qué creen que llueve de lado en el planeta HD 189733 b?: cristal
+¿Qué forma tiene la corriente de nubes del polo norte de Saturno?: de hexágono
+¿A qué huelen las nubes de Urano, según un estudio de 2018?: a huevos podridos
+¿Quién propuso el nombre de Plutón en 1930?: una niña de once años
+¿Qué llevó a la Luna la sonda Lunar Prospector en 1998?: las cenizas de un geólogo
+¿Qué dejó el astronauta Charles Duke en la Luna en 1972?: una foto de su familia
+¿A qué olía el polvo lunar, según los astronautas del Apolo?: a pólvora
+¿Con qué pulsó Buzz Aldrin un interruptor roto para poder salir de la Luna?: con un rotulador
+¿Qué brotó en la cara oculta de la Luna en 2019?: una semilla de algodón
+¿Qué coló a escondidas el astronauta John Young en su nave en 1965?: un bocadillo
+¿A quién dijeron haber visto los astronautas de la Gemini 6 en diciembre de 1965?: a Papá Noel
+¿Qué se les cae a los astronautas tras meses en órbita?: la piel de los pies
+¿Cuántas veces amanece al día en la Estación Espacial Internacional?: dieciséis
+¿Qué les puede pasar a dos metales limpios si se tocan en el espacio?: que se suelden solos
+¿Por dónde sale el Sol en Venus?: por el oeste
+¿Por qué multó a la NASA un municipio australiano en 1979?: por tirar basura
+¿Por qué perdió la NASA una sonda en Marte en 1999?: por un lío de unidades
+¿Qué hizo el robot Curiosity en Marte en agosto de 2013?: tararearse el cumpleaños feliz
+¿Qué llevaba pegado el helicóptero Ingenuity, que voló en Marte?: tela del avión de los Wright
+¿Qué iba a bordo de la sonda Juno, que llegó a Júpiter en 2016?: tres muñecos de Lego
+¿Qué causaba unas señales misteriosas en un telescopio australiano hasta 2015?: un microondas
+¿A qué culparon al principio Penzias y Wilson del ruido del Big Bang en su antena?: a la caca de paloma
+¿Qué animales rodearon la Luna antes que las personas, en 1968?: dos tortugas
+¿Qué hicieron Anita y Arabella en la estación espacial Skylab en 1973?: tejer telarañas
+¿Dónde hacen pis por tradición los cosmonautas antes de despegar?: en la rueda del autobús
+¿Qué hacía también la empresa que cosió los trajes lunares del Apolo?: sujetadores y fajas
+¿Qué había desaparecido cuando Serguéi Krikaliov volvió del espacio en 1992?: su país
+¿Qué hace el helio superfluido dentro de un vaso?: trepar y salirse
+¿Qué dio nombre a cuatro elementos químicos?: un pueblo sueco
+¿Dónde se detectó el helio antes que en la Tierra?: en el Sol
+¿En qué descubrió un alquimista el fósforo en 1669?: en la orina
+¿Qué cae más o menos una vez por década en un experimento australiano?: una gota de brea
+¿Qué consiguió hacer doce veces la estudiante Britney Gallivan en 2002?: doblar un papel
+¿Qué emite la cinta adhesiva al despegarla en el vacío?: rayos X
+¿Qué hacen algunos caramelos duros al morderlos a oscuras?: soltar chispas azules
+¿Qué era F. D. C. Willard, que firmó un artículo de física en 1975?: un gato
+¿Qué hizo levitar el físico Andre Geim con imanes en 1997?: una rana
+¿Qué animal dejó sin luz el acelerador de partículas del CERN en abril de 2016?: una garduña
+¿Qué usaron en 1971 para limpiar los tubos de un acelerador de partículas?: un hurón
+¿Qué se metió Newton detrás del ojo para estudiar los colores?: una aguja sin punta
+¿Cómo escondieron de los nazis las medallas de oro de dos premios Nobel?: disueltas en ácido
+¿En qué se guardan los cuadernos de Marie Curie?: en cajas de plomo
+¿Qué hace el estaño cuando lo doblas?: crujir como si gritara
+¿Qué hunden a propósito cerca del punto Nemo, en medio del Pacífico?: naves espaciales
+¿Qué hay en las rocas de la cima del Everest?: fósiles marinos
+¿Qué abona la selva del Amazonas desde el otro lado del océano?: el polvo del Sáhara
+¿Qué crece casi a la misma velocidad a la que se separan Europa y América?: las uñas
+¿Qué mueve las piedras viajeras del Valle de la Muerte?: láminas de hielo y viento
+¿Qué forma tienen los granos de arena de la playa japonesa de Hoshizuna?: de estrella
+¿Dónde está la catarata más grande del planeta?: bajo el mar
+¿Qué ilumina el techo de las cuevas de Waitomo, en Nueva Zelanda?: larvas de insecto
+¿Qué funcionó solo en Gabón hace casi 2.000 millones de años?: un reactor nuclear natural
+¿A qué distancia se oyó la erupción del Krakatoa en 1883?: a casi 5.000 kilómetros
+¿Dónde nació en 1943 el volcán mexicano Paricutín?: en un campo de maíz
+¿De dónde salió la tomatera hallada en la isla deshabitada de Surtsey?: de la caca de un visitante
+¿Qué metal suelta en polvo el volcán Erebus, en la Antártida?: oro
+¿Qué no tiene el mar de los Sargazos, a diferencia de los demás?: costas
+¿Qué le pasó siete veces al guarda forestal Roy Sullivan?: que le cayó un rayo
+¿Qué se forma en la arena cuando le cae un rayo?: tubos de vidrio
+¿Cómo se burlaba el meteorólogo Clement Wragge de los políticos?: poniendo sus nombres a ciclones
+¿Qué se puede calcular contando los cantos de un grillo?: la temperatura
+¿A qué llaman «el susurro de las estrellas» en Siberia?: al aliento que se congela
+¿Qué cae de los árboles en Florida cuando hace mucho frío?: iguanas
+¿Cómo se llaman los destellos rojos que saltan por encima de las tormentas?: duendes
+¿Qué animales avisaban de las tormentas en un aparato inglés de 1851?: sanguijuelas
+¿Qué hizo un estudiante en 1964 con uno de los árboles más viejos del mundo?: talarlo
+¿Cuánto tiempo voló sin aterrizar una avioneta en Las Vegas entre 1958 y 1959?: 64 días
+¿Qué vigilaba la primera cámara web, en Cambridge?: una cafetera
+¿Qué bicho encontraron en 1947 atascado en el ordenador Mark II?: una polilla
+¿Qué llegó del primer mensaje de ARPANET antes de que fallara el sistema?: las letras «lo»
+¿Qué decía el primer SMS, enviado en 1992?: feliz Navidad
+¿Qué fue lo primero que se vendió en eBay, en 1995?: un puntero láser roto
+¿Qué producto pasó primero por un lector de códigos de barras, en 1974?: un paquete de chicles
+¿Dónde usaba Art Fry los papelitos que acabaron siendo los pósits?: en su libro de cantos
+¿Qué significa el 40 del aceite WD-40?: que salió al intento cuarenta
+¿A quién llamó Martin Cooper en la primera llamada con un móvil, en 1973?: a su rival
+¿Qué quería Graham Bell que dijéramos al contestar al teléfono?: «ahoy», un saludo marinero
+¿Qué aparato de oficina se patentó en 1843, antes que el teléfono?: el fax
+¿Con qué se abrían las primeras latas, antes de que hubiera abrelatas?: con martillo y cincel
+¿Qué hizo Volvo con la patente del cinturón de tres puntos?: dejar que todos la usaran gratis
+¿Cómo demostró Elisha Otis que su ascensor era seguro?: cortando la cuerda
+¿Cómo se llamaba Google al principio?: BackRub
+¿A qué ayudábamos sin saberlo al teclear palabras torcidas en muchas webs?: a digitalizar libros
+¿Dónde sigue encendida una bombilla desde 1901?: en un parque de bomberos
+¿Qué le pasó al primer semáforo de Londres pocas semanas después de instalarlo?: que explotó
+¿Dónde compró Bertha Benz el combustible en el primer viaje largo en coche?: en una farmacia
+¿En qué tipo de libro salió un palo selfi en 1995?: en uno de inventos inútiles
+¿Para qué se vendían al principio los Kleenex?: para quitar el maquillaje
+¿Cómo llegaba a las casas la aspiradora a motor de 1901?: en un carro de caballos
+¿Qué olvidó hacer antes de cenar, según contó, el químico que halló la sacarina?: lavarse las manos
+¿Qué consiguió la robot Sophia en Arabia Saudí en 2017?: la nacionalidad
+¿Cómo cruzó Canadá en 2014 un robot que no podía andar?: haciendo autoestop
+¿Qué le hacían al hombre que sale en la foto más antigua de una persona, de 1838?: limpiarle los zapatos
+¿Qué animales quiso usar B. F. Skinner para guiar misiles?: palomas
+¿Dónde escondió la CIA un micrófono en los años sesenta?: dentro de un gato
+¿Para qué se inventó el aire acondicionado moderno en 1902?: para una imprenta
+¿Qué dibujo pusieron en los urinarios del aeropuerto de Ámsterdam?: una mosca
+¿Qué se tiran unos a otros en Haro, La Rioja, cada 29 de junio?: vino
+¿Sobre qué salta el Colacho en la fiesta de Castrillo de Murcia, en Burgos?: sobre bebés tumbados
+¿Quién va dentro de los ataúdes en la romería de Santa Marta de Ribarteme, en Pontevedra?: personas vivas
+¿Qué hacen los vecinos de San Pedro Manrique, en Soria, la noche de San Juan?: caminar descalzos sobre brasas
+¿Qué intenta llevarse de Baza el Cascamorras, un vecino de Guadix, cada septiembre?: una Virgen
+¿Qué le lanzan al Jarramplas en las fiestas de Piornal, en Cáceres?: nabos
+¿Con qué cocina un restaurante de Timanfaya, en Lanzarote?: con el calor de un volcán
+¿Para quién escribió Luis Coloma el cuento del Ratoncito Pérez?: para el rey niño Alfonso XIII
+¿A quién declaró la guerra el pueblo almeriense de Líjar en 1883?: a Francia
+¿Con qué país estuvo oficialmente en guerra el pueblo granadino de Huéscar hasta 1981?: con Dinamarca
+¿Qué le pasa cada seis meses a la isla de los Faisanes, en el río Bidasoa?: cambia de país
+¿Con qué baja Celedón volando sobre la plaza en las fiestas de Vitoria?: con un paraguas
+¿Qué anunciaba en su origen el toro de Osborne de las carreteras?: brandy
+¿Qué figura moderna esculpieron en la catedral nueva de Salamanca en 1992?: un astronauta
+¿De qué tiene forma una gárgola de la catedral de Palencia?: de fotógrafo
+¿Qué era Julio Iglesias de joven, antes de ser cantante?: portero de fútbol
+¿Qué tuvo de raro el final de Eurovisión 1969?: ganaron cuatro países
+¿Cómo se llamaba hasta 1943 Valderrubio, un pueblo granadino donde vivió Lorca?: Asquerosa
+¿Qué fruta esconde en árabe el nombre de Guarromán, un pueblo de Jaén?: la granada
+¿Con qué se fundieron los leones del Congreso de los Diputados?: con cañones enemigos
+¿Qué hace de techo en muchas casas de Setenil de las Bodegas, en Cádiz?: una roca gigante
+¿Sobre qué asunto juzga un tribunal que se reúne los jueves ante la catedral de Valencia?: el agua de riego
+¿Adónde fue a parar la flecha que encendió la llama de Barcelona 92?: fuera del estadio
+¿Qué se escupe en un concurso internacional de Cieza, en Murcia?: huesos de aceituna
+¿De qué van vestidos muchos de los que tocan en la Tamborrada de San Sebastián?: de cocineros
+¿Qué hacen los niños catalanes con un tronco para que les dé regalos en Navidad?: pegarle con un palo
+¿Qué les toca a los niños el Apalpador, un personaje navideño gallego?: la barriga
+¿Qué le pasó a Alfredo Di Stéfano durante un viaje a Caracas en 1963?: lo secuestraron
+¿Qué hizo Bahamontes en la cima de un puerto del Tour de 1954 mientras esperaba al resto?: comerse un helado
+¿Qué hizo el ministro Fraga en 1966 para demostrar que Palomares era seguro?: bañarse en el mar
+¿Con qué trataron de curar la tristeza del rey Felipe V?: con un cantante de ópera
+¿Qué trabajo tenía Cervantes cuando lo encarcelaron en Sevilla en 1597?: recaudador de impuestos
+¿Con qué cargamento se pagó la primera vuelta al mundo?: con clavo, una especia
+¿Con qué asustó Colón a los indígenas de Jamaica en 1504 para que le dieran comida?: con un eclipse
+¿Qué nombre quiso poner Amancio Ortega a su primera tienda antes de llamarla Zara?: Zorba
+¿Para anunciar qué dibujó Quino por primera vez a Mafalda?: electrodomésticos
+¿Qué no tuvo en regla la Sagrada Familia hasta 2019?: la licencia de obras
+¿Por quién tomaron a Gaudí cuando lo atropelló un tranvía en 1926?: por un mendigo
+¿Quién inspiró la canción «Macarena»?: una bailaora venezolana
+¿Cómo se hablan de un barranco a otro en La Gomera?: silbando
+¿Dónde se rodó gran parte de «Doctor Zhivago», ambientada en Rusia?: en España
+¿Qué logotipo de una golosina diseñó Salvador Dalí en 1969?: el de Chupa Chups
+¿Qué animal sacó a pasear Dalí por París en 1969?: un oso hormiguero
+¿Con qué traje dio Salvador Dalí una conferencia en Londres en 1936?: de buzo
+¿De qué llenó Dalí un Rolls-Royce para ir a la Sorbona en 1955?: de coliflores
+¿Por qué robo interrogaron a Picasso en 1911?: por el de la Mona Lisa
+¿Dónde colgó Napoleón la Mona Lisa durante unos años?: en su dormitorio
+¿Qué faltaba en la tumba de Goya cuando la abrieron en 1888?: la cabeza
+¿Para qué compraba pájaros enjaulados Leonardo da Vinci, según Vasari?: para soltarlos
+¿Qué hizo un artista en 2019 con el plátano que Cattelan había pegado a la pared?: comérselo
+¿Qué decía contener la lata que Piero Manzoni puso a la venta en 1961?: caca del artista
+¿Qué pasó con un cuadro de Matisse durante 47 días en un museo de Nueva York en 1961?: estuvo boca abajo
+¿Qué persiguen ladera abajo los corredores de Cooper’s Hill, en Inglaterra?: un queso
+¿A quién ofrecen un enorme banquete en la ciudad tailandesa de Lopburi?: a los monos
+¿Qué se lanzan en el carnaval de Ivrea, en Italia?: naranjas
+¿Qué premio se da en el mundial finlandés de cargar con la esposa?: el peso de ella en cerveza
+¿Qué se tira contra la puerta de los amigos en Nochevieja, según una vieja costumbre danesa?: platos
+¿Qué les echan por encima a los daneses que cumplen 25 años solteros?: canela
+¿Qué cenan por tradición muchas familias japonesas en Navidad?: pollo frito
+¿Cómo van muchos vecinos de Caracas a misa en Navidad?: en patines
+¿Qué le pasa muchos años a la cabra gigante de paja de Gävle, en Suecia?: la queman
+¿A quién se come el Gato de Navidad, según la leyenda islandesa?: a quien no estrena ropa
+¿Con qué decoran el árbol de Navidad en Ucrania para atraer la suerte?: con telarañas
+¿Quién lleva los regalos a los niños italianos la noche del 5 de enero?: una bruja
+¿Qué hacen en Bremen, Alemania, muchos solteros al cumplir 30 años?: barrer escaleras ante la catedral
+¿Por qué no se debe regalar un reloj en China?: suena a despedir a un muerto
+¿Qué se come en Corea del Sur el día del cumpleaños?: sopa de algas
+¿Qué se prohíbe en Corea del Sur durante el examen de escucha de inglés de selectividad?: despegar y aterrizar aviones
+¿Qué lanzan los japoneses cada febrero para espantar a los demonios?: soja tostada
+¿Qué intentan hacer con los bebés los luchadores de sumo en un festival japonés?: que lloren
+¿Qué esconden muchos japoneses al ver pasar un coche fúnebre?: el pulgar
+¿A quién llevan a la iglesia para que lo bendigan antes del Palio de Siena?: al caballo
+¿Qué les hacen los hombres húngaros a las mujeres el Lunes de Pascua?: echarles agua
+¿Qué hacen por tradición los habitantes de Bermudas el Viernes Santo?: volar cometas
+¿Qué leen por tradición los noruegos en Semana Santa?: novelas policíacas
+¿Quién trae los huevos de Pascua a los niños franceses, según la tradición?: las campanas
+¿De qué se disfrazan los niños suecos en Semana Santa?: de brujas
+¿Qué fabrican en Ghana con forma de pez, de avión o de zapato?: ataúdes
+¿Con quién bailan en la «famadihana», una ceremonia de Madagascar?: con sus muertos
+¿Qué se atan a los tobillos para saltar de una torre en la isla de Pentecostés?: lianas
+¿A quién adornan con flores en Nepal durante la fiesta de Kukur Tihar?: a los perros
+¿Qué instrumento se toca en el mundial que se celebra en Oulu, Finlandia?: la guitarra invisible
+¿Con qué se lucha en un campeonato mundial de Derbyshire, en Inglaterra?: con los dedos de los pies
+¿Qué hacen en la cima de una montaña los aficionados al «extreme ironing»?: planchar ropa
+¿Con qué se alterna el boxeo en un deporte que combina las dos cosas?: con el ajedrez
+¿Con qué se jugaba al principio al pato, el deporte nacional argentino?: con un pato dentro de una cesta
+¿Qué se disputan los jinetes del «buzkashi», un deporte de Asia central?: una cabra muerta
+¿Qué hacen los masáis con los recién nacidos para bendecirlos?: escupirles
+¿Qué sacaban los tibetanos para saludar?: la lengua
+¿Qué se regala en Fiyi al pedir la mano de alguien?: un diente de cachalote
+¿Qué tallaban los galeses para regalárselo a su enamorada?: una cuchara de madera
+¿Dónde duermen la siesta muchos bebés daneses en invierno?: al aire libre
+¿Qué reciben los niños alemanes en su primer día de colegio?: un cucurucho lleno de regalos
+¿Qué hace muchísima gente en Quebec cada 1 de julio?: mudarse de casa
+¿Qué quiere decir en Bulgaria mover la cabeza de lado a lado?: que sí
+¿Para quién son los agujeros de algunos rascacielos de Hong Kong, según se cuenta?: para los dragones
+¿Qué se oye casi todos los días a la una en punto en Edimburgo?: un cañonazo
+¿A quién se queda como rehén el palacio de Buckingham cuando el rey abre el Parlamento?: a un diputado
+¿Qué está prohibido vestir en el Parlamento británico desde 1313?: armadura
+¿Qué es delito manejar «en circunstancias sospechosas» en Reino Unido?: un salmón
+¿Qué mascota muy común está prohibido llevar a las islas Svalbard, en Noruega?: el gato
+¿Qué debe aprobar un comité oficial en Islandia?: los nombres de pila nuevos
+¿Qué tiene prohibido aterrizar en el pueblo francés de Châteauneuf-du-Pape desde 1954?: los ovnis
+¿De qué color no podía ser la margarina en Quebec hasta 2008?: amarilla
+¿Qué obliga a medir una ley japonesa desde 2008 en las revisiones médicas a partir de los 40?: la cintura
+¿Qué desapareció del calendario de Samoa en 2011?: el 30 de diciembre
+¿Con qué votaron los gambianos en las elecciones de 2021?: con canicas
+¿Por dónde pasa la frontera en Baarle, entre Bélgica y Países Bajos?: por dentro de las casas
+¿Dónde vive mucha gente en Coober Pedy, un pueblo minero de Australia?: bajo tierra
+¿Dónde viven casi todos los habitantes de Whittier, en Alaska?: en el mismo edificio
+¿Qué copiaron entero en la ciudad china de Huizhou en 2012?: un pueblo austriaco
+¿Qué animal enviaron al presidente Coolidge para cenar y acabó siendo su mascota?: un mapache
+¿De qué tiene Suiza plazas para toda su población?: de refugios nucleares
+¿Cómo se ordenaba a la gente en la guía telefónica de Islandia?: por el nombre de pila
+¿Qué hacen los «oshiya» en el metro de Tokio?: empujar a los pasajeros
+¿Qué encontró la policía en las catacumbas de París en 2004?: un cine clandestino
+¿A quién tenía contratado la ciudad neozelandesa de Christchurch hasta 2021?: a un mago oficial
+¿A quién votaron unas cien mil personas en las elecciones de São Paulo de 1959?: a un rinoceronte
+¿Por respeto a quién se ha desviado alguna carretera en Islandia?: a los elfos
+¿Qué compró un empresario en Londres en 1968 para llevárselo a Arizona?: un puente
+¿Dónde quiso colocar su escultor una primera idea de la Estatua de la Libertad?: en el canal de Suez
+¿De qué tiene Quebec una reserva estratégica?: de sirope de arce
+¿A quién quiso nombrar cónsul Calígula, según Suetonio?: a su caballo
+¿Dentro de qué entró Cleopatra a ver a Julio César, según Plutarco?: de un saco de ropa de cama
+¿Qué le pasó a Nerón en la carrera olímpica que le dieron por ganada?: se cayó del carro
+¿Qué le pidió Diógenes a Alejandro Magno cuando este le ofreció lo que quisiera?: que no le tapara el sol
+¿Qué especia pidió el rey visigodo Alarico para dejar en paz a Roma?: pimienta
+¿Qué hicieron los constructores de tumbas de Ramsés III cuando no les pagaban?: una huelga
+¿Qué alimento lleva la argamasa de algunos tramos de la Gran Muralla china?: arroz
+¿A quién juzgó el papa Esteban VI en el año 897?: al cadáver de otro papa
+¿A quién juzgaron y condenaron por asesinato en Falaise, Francia, en 1386?: a una cerda
+¿De qué creía estar hecho el rey Carlos VI de Francia?: de cristal
+¿Dónde encontraron en 2012 los restos del rey Ricardo III de Inglaterra?: bajo un aparcamiento
+¿Qué objeto robado da nombre a una guerra entre Módena y Bolonia de 1325?: un cubo de madera
+¿Qué muerte casi provoca una guerra entre Estados Unidos y Gran Bretaña en 1859?: la de un cerdo
+¿Qué parte de las casas pagaba un impuesto en Inglaterra desde 1696?: las ventanas
+¿Qué buscaban por el olfato unos inspectores de Federico el Grande?: café tostado
+¿Con qué se hirió de muerte el músico Lully en 1687?: con su bastón de dirigir
+¿Qué escribió Napoleón de joven?: una novela romántica
+¿Dónde guardaba Abraham Lincoln cartas y papeles importantes?: en el sombrero
+¿Qué hizo Theodore Roosevelt en 1912 justo después de recibir un disparo?: dar un discurso
+¿De qué se proclamó emperador Joshua Norton, un vecino de San Francisco, en 1859?: de Estados Unidos
+¿A qué se dedicaban los «knocker-ups» en la Inglaterra industrial?: a despertar a la gente
+¿Qué vendió como chatarra el estafador Victor Lustig en 1925?: la Torre Eiffel
+¿Cómo eran muchos tanques del «ejército fantasma» de Estados Unidos en 1944?: hinchables
+¿En qué voló Larry Walters a casi 5000 metros de altura en 1982?: en una silla con globos
+¿Qué deporte practicó Agatha Christie en Hawái en 1922?: surf
+¿Qué ponía en la nota que Hans Christian Andersen dejaba junto a su cama?: solo parezco muerto
+¿En qué seres creía Arthur Conan Doyle, el creador de Sherlock Holmes?: en las hadas
+¿Qué hizo desaparecer Houdini en un escenario de Nueva York en 1918?: un elefante
+¿Qué dijo la BBC en su boletín de noticias del 18 de abril de 1930?: que no había noticias
+¿Qué emitió entero la televisión noruega en 2009 durante más de siete horas?: un viaje en tren
+¿Con qué se hizo la sangre de la escena de la ducha de «Psicosis»?: con sirope de chocolate
+¿De qué era el disfraz del León Cobarde en «El mago de Oz»?: de piel de león
+¿De quién tomó su apodo el tiburón mecánico de «Tiburón»?: del abogado de Spielberg
+¿Qué le pasó a «Toy Story 2» mientras la hacían?: la borraron por error
+¿Qué anunciaba el cartel de Hollywood cuando lo pusieron en 1923?: una urbanización
+¿Qué probaron para el papel de Yoda antes de usar una marioneta?: un mono con máscara
+¿De qué dos animales sale el nombre japonés de Godzilla?: del gorila y la ballena
+¿Qué robaron de un cementerio suizo en 1978 para pedir un rescate?: el ataúd de Charles Chaplin
+¿Quién grabó los gritos del ejército de orcos de «Las dos torres»?: el público de un estadio
+¿Por qué Doraemon no tiene orejas?: se las mordió un ratón
+¿De qué color era Hulk en su primer cómic?: gris
+¿Qué decía la primera letra provisional de «Yesterday», de los Beatles?: huevos revueltos
+¿Qué exigía el grupo Van Halen que no hubiera en su camerino?: M&M’s marrones
+¿Con quién hablaba por teléfono Freddie Mercury cuando estaba de viaje?: con sus gatos
+¿Qué animal parecía Shakira al cantar, según sus compañeros de colegio?: una cabra
+¿Por qué llevaba ABBA trajes tan extravagantes, según uno de sus miembros?: para pagar menos impuestos
+¿Con qué hace sus instrumentos una orquesta de Viena?: con verduras
+¿Cuánto durará un concierto de órgano que empezó en Halberstadt, Alemania, en 2001?: 639 años
+¿Qué tocan los músicos en una famosa obra de John Cage de 1952?: nada, se quedan callados
+¿Qué aparato de cocina fabricaba Peugeot antes que coches?: molinillos de café
+¿Qué vendía Samsung cuando se fundó en 1938?: pescado seco y fideos
+¿Qué electrodoméstico le salió mal al cofundador de Sony en sus comienzos?: una arrocera eléctrica
+¿Qué aparato de cocina estropeó el cofundador de Nike probando una suela?: una gofrera
+¿Qué significa «Häagen-Dazs»?: nada, es inventado
+¿Qué discusión dio origen al Libro Guinness de los Récords?: cuál es el ave de caza más rápida de Europa
+¿Dónde iba pintado el caballo de Ferrari antes de ser su símbolo?: en un avión de guerra
+¿Con qué se hizo la primera Fanta, en 1940?: con restos de manzana y suero de leche
+¿De qué color pidió su Coca-Cola el mariscal soviético Zhúkov?: transparente
+¿De dónde viene el nombre de los nachos?: de un cocinero llamado Ignacio
+¿En qué país se inventó la pizza hawaiana?: en Canadá
+¿Qué acepta un banco italiano como garantía de sus préstamos?: quesos parmesanos
+¿En qué cuecen huevos cada primavera en la ciudad china de Dongyang?: en orina de niños
+¿Qué son los escamoles, un plato mexicano?: larvas de hormiga
+¿Qué país convenció a los japoneses de poner salmón en el sushi?: Noruega
+¿Qué era el «tripalium», del que viene la palabra «trabajo»?: un instrumento de tortura
+¿Qué significaba «cementerio» en griego?: dormitorio
+¿A quién servían las azafatas antes de que hubiera aviones?: a la reina
+¿A quiénes llamaban «guiris» los carlistas del siglo XIX?: a los partidarios de la reina Cristina
+¿Qué vendían en París los que dieron nombre al chándal?: ajos
+¿Qué era un «hortera» en el Madrid del siglo XIX?: el dependiente de una tienda
+¿Qué era la nostalgia cuando se inventó la palabra, en 1688?: una enfermedad
+¿Qué es un «Kummerspeck» para los alemanes?: los kilos ganados por la pena
+¿Qué medía el «poronkusema» en Laponia?: lo que anda un reno sin hacer pis
+¿Qué significa «jenga» en suajili?: construye
+¿Cómo llaman los franceses al alfil del ajedrez?: el loco
+¿Qué quería criticar la autora del juego en el que se basa el Monopoly?: a los caseros ricos
+¿Qué afición de infancia inspiró Pokémon a su creador?: coleccionar bichos
+¿Quién encontró la Copa del Mundo de fútbol que robaron en Londres en 1966?: un perro
+¿Dónde escondió un directivo italiano la Copa del Mundo durante la guerra?: en una caja de zapatos
+¿En qué se inspiró el árbitro que ideó las tarjetas amarilla y roja?: en un semáforo
+¿Qué hizo Fred Lorz durante el maratón olímpico de 1904?: subirse a un coche
+¿Cuánto tardó el japonés Shizo Kanakuri en acabar su maratón olímpico de 1912?: más de 54 años
+¿Qué usaron para hacer trampas varios ciclistas del Tour de 1904?: el tren
+¿Por qué es amarillo el maillot del líder del Tour?: por el papel de un periódico
+¿Qué descubrieron Haití y Liechtenstein en los Juegos Olímpicos de 1936?: que tenían la misma bandera
+¿Qué hicieron dos pertiguistas japoneses con sus medallas de 1936?: partirlas y unir las mitades
+¿Además de deportistas, quién podía ganar medallas olímpicas entre 1912 y 1948?: los artistas
+¿De dónde salió el código verde de «Matrix», según su diseñador?: de recetas de sushi
+¿Qué animal fue alistado en el ejército polaco en la Segunda Guerra Mundial?: un oso
+¿Dónde guardaron parte de las cenizas del creador del tubo de Pringles?: en un tubo de Pringles
