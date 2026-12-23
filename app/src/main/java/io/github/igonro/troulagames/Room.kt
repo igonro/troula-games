@@ -17,7 +17,7 @@ import org.json.JSONObject
 const val ROOM_PORT = 47_613
 const val MAX_ROOM_PLAYERS = 20
 private const val CONNECT_TIMEOUT_MS = 4_000
-private const val RETRY_MS = 1_500L
+const val RETRY_MS = 1_500L
 
 data class RoomPlayer(val name: String, val online: Boolean)
 
@@ -85,13 +85,13 @@ class HostRoom(
     /** Archivos para quien entra desde el navegador. */
     private val webFile: (path: String) -> WebFile? = { null },
 ) : Room() {
-    private class Member(val id: String, var name: String, var connection: Connection?) {
+    private class Member(val id: String, var name: String, var connection: Link?) {
         var lastSent = ""
     }
 
     private val host = Member("", name, null)
     private val members = mutableListOf(host)
-    private val waiting = mutableSetOf<Connection>()
+    private val waiting = mutableSetOf<Link>()
     private var match = 0
     private var game: Game? = null
     private var engine: RoomGame? = null
@@ -137,14 +137,19 @@ class HostRoom(
                 onMessage = { from, message -> onMain { receive(from, message) } },
                 onClosed = { onMain { lost(it) } },
             )
-            onMain { if (closed) connection.close() else waiting += connection }
+            onMain { welcome(connection) }
             connection.start()
         } catch (_: IOException) {
             socket.close()
         }
     }
 
-    private fun receive(connection: Connection, message: JSONObject) {
+    /** Llega alguien, por la red local o por internet. Aún no ha dicho quién es. */
+    fun welcome(connection: Link) {
+        if (closed) connection.close() else waiting += connection
+    }
+
+    fun receive(connection: Link, message: JSONObject) {
         if (closed) return
         val member = members.find { it.connection === connection }
         if (member != null) {
@@ -180,7 +185,7 @@ class HostRoom(
         broadcast()
     }
 
-    private fun lost(connection: Connection) {
+    fun lost(connection: Link) {
         waiting -= connection
         val member = members.find { it.connection === connection } ?: return
         member.connection = null
@@ -247,42 +252,54 @@ class HostRoom(
             it.send(bye)
             it.finish()
         }
-        waiting.toList().forEach(Connection::close)
+        waiting.toList().forEach(Link::close)
         server.close()
     }
 }
 
-class GuestRoom(
-    private val address: String,
-    private val name: String,
-    private val id: String,
-    private val port: Int = ROOM_PORT,
-) : Room() {
-    private var connection: Connection? = null
+/** Cómo se llega al anfitrión. Avisa desde cualquier hilo. */
+interface Dialer {
+    /** Si es normal que tarde en responder, se sigue insistiendo aunque aún no se haya entrado. */
+    val patient: Boolean
+    fun dial(onOpen: (Link) -> Unit, onMessage: (JSONObject) -> Unit, onClosed: () -> Unit)
+    fun close() = Unit
+}
+
+/** Por la red local. */
+class LocalDialer(private val address: String, private val port: Int = ROOM_PORT) : Dialer {
+    override val patient = false
+
+    override fun dial(onOpen: (Link) -> Unit, onMessage: (JSONObject) -> Unit, onClosed: () -> Unit) {
+        thread(name = "room-connect") {
+            try {
+                val socket = Socket()
+                socket.connect(InetSocketAddress(address, port), CONNECT_TIMEOUT_MS)
+                val connection = Connection(socket, onMessage = { _, message -> onMessage(message) }, onClosed = { onClosed() })
+                onOpen(connection)
+                connection.start()
+            } catch (_: IOException) {
+                onClosed()
+            }
+        }
+    }
+}
+
+class GuestRoom(private val dialer: Dialer, private val name: String, private val id: String) : Room() {
+    private var connection: Link? = null
     private var closed = false
 
     init {
         connect()
     }
 
-    private fun connect() {
-        thread(name = "room-connect") {
-            try {
-                val socket = Socket()
-                socket.connect(InetSocketAddress(address, port), CONNECT_TIMEOUT_MS)
-                val new = Connection(
-                    socket,
-                    onMessage = { _, message -> onMain { receive(message) } },
-                    onClosed = { onMain { retry() } },
-                )
-                onMain { if (closed) new.close() else connection = new }
-                new.start()
-                new.send(JSONObject().put("version", BuildConfig.VERSION_CODE).put("id", id).put("name", name))
-            } catch (_: IOException) {
-                onMain { retry() }
-            }
-        }
-    }
+    private fun connect() = dialer.dial(
+        onOpen = { new ->
+            new.send(JSONObject().put("version", BuildConfig.VERSION_CODE).put("id", id).put("name", name))
+            onMain { if (closed) new.close() else connection = new }
+        },
+        onMessage = { onMain { receive(it) } },
+        onClosed = { onMain { retry() } },
+    )
 
     private fun receive(message: JSONObject) {
         if (closed) return
@@ -302,7 +319,7 @@ class GuestRoom(
     private fun retry() {
         if (closed) return
         connection = null
-        if (state == null) {
+        if (state == null && !dialer.patient) {
             stop(Status.UNREACHABLE)
         } else {
             status = Status.RECONNECTING
@@ -313,7 +330,8 @@ class GuestRoom(
     private fun stop(reason: Status) {
         closed = true
         status = reason
-        connection?.close()
+        connection?.finish()
+        dialer.close()
     }
 
     override fun act(action: JSONObject) {

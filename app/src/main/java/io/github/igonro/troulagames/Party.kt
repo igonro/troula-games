@@ -23,6 +23,17 @@ class Party(private val application: Application) : ViewModel() {
     var roomOptions by mutableStateOf(RoomOptions())
     private var announcement: RoomAnnouncement? = null
 
+    /** Entrada por internet a la sala de este móvil. */
+    var online by mutableStateOf<OnlineRoom?>(null)
+        private set
+
+    /** Invitación con la que se ha entrado en la sala, si ha sido por internet. */
+    var joined: Invitation? = null
+        private set
+
+    /** Invitación que se ha abierto y a la que aún no se ha respondido. */
+    var invited by mutableStateOf<Invitation?>(null)
+
     init {
         // La versión de desarrollo se instala aparte y no se puede actualizar desde GitHub.
         if (!BuildConfig.DEBUG) updater.checkIfDue()
@@ -30,20 +41,38 @@ class Party(private val application: Application) : ViewModel() {
 
     fun createRoom() {
         leaveRoom()
-        room = HostRoom(settings.playerName.trim(), webFile = { webFile(application, it) })
+        val host = HostRoom(settings.playerName.trim(), webFile = { webFile(application, it) })
+        room = host
         announcement = RoomAnnouncement(application, settings.playerName.trim())
+        val invitation = Invitation(settings.roomCode(), settings.mailbox.ifEmpty { pageMailbox(settings.webPage) })
+        online = OnlineRoom(application, host, invitation, settings.webPage) { onlinePage(application) }
+        RoomService.start(application)
     }
 
-    fun joinRoom(address: String) {
-        leaveRoom()
-        room = GuestRoom(address, settings.playerName.trim(), settings.deviceId)
+    fun joinRoom(address: String) = join(LocalDialer(address))
+
+    fun joinRoom(invitation: Invitation) {
+        join(OnlineDialer(application, invitation))
+        joined = invitation
     }
+
+    private fun join(dialer: Dialer) {
+        leaveRoom()
+        room = GuestRoom(dialer, settings.playerName.trim(), settings.deviceId)
+    }
+
+    /** Si [invitation] es de la sala en la que ya está este móvil. */
+    fun isIn(invitation: Invitation) = room != null && invitation.code == (online?.invitation ?: joined)?.code
 
     fun leaveRoom() {
         announcement?.stop()
         announcement = null
         room?.close()
         room = null
+        online?.close()
+        online = null
+        joined = null
+        RoomService.stop(application)
     }
 
     override fun onCleared() = leaveRoom()

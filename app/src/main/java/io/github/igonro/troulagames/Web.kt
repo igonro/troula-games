@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
+import android.util.Base64
 import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.compose.ui.graphics.Color
@@ -235,6 +236,7 @@ val WebStrings = mapOf(
     "room_unreachable" to R.string.room_unreachable,
     "room_vote_hint" to R.string.room_vote_hint,
     "room_wait_game" to R.string.room_wait_game,
+    "room_waiting_host" to R.string.room_waiting_host,
     "room_waiting" to R.string.room_waiting,
     "round" to R.string.round,
     "round_of" to R.string.round_of,
@@ -260,6 +262,7 @@ val WebStrings = mapOf(
     "web_leave" to R.string.web_leave,
     "web_off" to R.string.web_off,
     "web_on" to R.string.web_on,
+    "web_open_app" to R.string.web_open_app,
     "web_replaced" to R.string.web_replaced,
     "web_welcome" to R.string.web_welcome,
     "winner" to R.string.winner,
@@ -292,6 +295,13 @@ fun webFile(context: Context, path: String): WebFile? = when (path) {
     "/" -> WebFile("text/html; charset=utf-8", webPage(context.resources).toByteArray())
     "/letra.ttf" -> WebFile("font/ttf", context.resources.openRawResource(R.font.lilita_one).use { it.readBytes() })
     else -> null
+}
+
+/** La misma página en un solo archivo, para enviársela a quien entra por internet. */
+@SuppressLint("ResourceType")
+fun onlinePage(context: Context): String {
+    val font = context.resources.openRawResource(R.font.lilita_one).use { it.readBytes() }
+    return webPage(context.resources).replace("url(/letra.ttf)", "url(data:font/ttf;base64,${Base64.encodeToString(font, Base64.NO_WRAP)})")
 }
 
 private fun webPage(resources: Resources): String {

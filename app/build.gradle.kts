@@ -53,6 +53,9 @@ android {
         }
     }
 
+    // El mismo código que usa la página de los invitados para conectarse por internet.
+    sourceSets["main"].assets.directories += "../online/public/js"
+
     buildFeatures {
         compose = true
         buildConfig = true

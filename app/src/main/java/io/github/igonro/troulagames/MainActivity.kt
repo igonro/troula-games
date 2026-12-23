@@ -1,10 +1,12 @@
 package io.github.igonro.troulagames
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -37,6 +39,8 @@ class MainActivity : ComponentActivity() {
         // El estado de las partidas no sirve si la app se ha actualizado mientras tanto.
         super.onCreate(savedInstanceState?.takeIf { it.getInt(STATE_VERSION) == BuildConfig.VERSION_CODE })
         enableEdgeToEdge()
+        // Al recrear la pantalla, la invitación ya se ha atendido.
+        if (savedInstanceState == null) openInvitation(intent)
         val settings = party.settings
         setContent {
             val dark = when (settings.theme) {
@@ -54,6 +58,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openInvitation(intent)
+    }
+
+    private fun openInvitation(intent: Intent) {
+        // Al volver desde la lista de aplicaciones recientes, Android repite el enlace con el que se abrió.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        party.invited = intent.dataString?.let(::parseInvitation) ?: return
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -122,7 +137,28 @@ private fun TroulaApp(party: Party) {
         open(MATCH)
     }
 
-    BackHandler(enabled = stack.size > 1, onBack = ::back)
+    val activity = LocalActivity.current
+    BackHandler(enabled = stack.size > 1 || party.room != null) {
+        // En los Android antiguos, salir desde el inicio cierra la aplicación, y con ella la sala.
+        if (stack.size > 1) back() else activity?.moveTaskToBack(true)
+    }
+
+    fun accept(invitation: Invitation) {
+        party.invited = null
+        if (!party.isIn(invitation)) party.joinRoom(invitation)
+        home()
+        open(ROOM)
+    }
+
+    val invited = party.invited
+    LaunchedEffect(invited) {
+        when {
+            invited == null -> Unit
+            // Si ya está en otra sala, antes de dejarla se pregunta.
+            party.isIn(invited) || party.room == null && settings.playerName.isNotBlank() -> accept(invited)
+            else -> open(CONNECT)
+        }
+    }
     UpdateDialog(party.updater)
 
     AnimatedContent(
@@ -148,14 +184,20 @@ private fun TroulaApp(party: Party) {
                 )
                 CONNECT -> ConnectScreen(
                     settings,
-                    ::back,
+                    invited != null,
+                    inRoom = party.room != null,
+                    onBack = {
+                        party.invited = null
+                        back()
+                    },
                     onCreate = {
                         party.createRoom()
                         replace(ROOM)
                     },
                     onJoin = { open(JOIN) },
+                    onAccept = { invited?.let(::accept) },
                 )
-                JOIN -> JoinScreen(::back) { address ->
+                JOIN -> JoinScreen(::back, ::accept) { address ->
                     party.joinRoom(address)
                     open(ROOM)
                 }

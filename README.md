@@ -1,6 +1,8 @@
 # Troula Games
 
-Colección de juegos de fiesta para Android pensada para jugar con amigos y familia sin internet. Se puede compartir un móvil o conectar varios en una red local. Solo hace falta la aplicación en el móvil que crea la sala: quien tenga un iPhone o no quiera instalarla entra desde el navegador con un código QR.
+Colección de juegos de fiesta para Android para jugar con amigos y familia, juntos o a distancia. Se puede compartir un móvil o conectar varios, en la red local y sin internet, o cada uno desde su casa. Solo hace falta la aplicación en el móvil que crea la sala: quien tenga un iPhone o no quiera instalarla entra desde el navegador con un enlace o un código QR.
+
+**Sin servidor central:** la partida la lleva el móvil que crea la sala. [Así funciona por internet](docs/online.md).
 
 **Modo tablero:** el Modo Esmorga junta versiones cortas de los juegos en un tablero con dado, monedas y estrellas, todos contra todos o por equipos.
 
@@ -12,7 +14,7 @@ Colección de juegos de fiesta para Android pensada para jugar con amigos y fami
 
 Pulsa el botón desde un móvil con [Obtainium](https://github.com/ImranR98/Obtainium) para instalar la aplicación, o descarga el APK desde [Releases](https://github.com/igonro/troula-games/releases/latest). Requiere Android 7 o posterior.
 
-Al abrirse, la aplicación mira como mucho cada 6 horas si hay una versión nueva en Releases y se puede actualizar desde ella misma. Es lo único para lo que usa internet y se puede desactivar en Ajustes.
+Al abrirse, la aplicación mira como mucho cada 6 horas si hay una versión nueva en Releases y se puede actualizar desde ella misma. Se puede desactivar en Ajustes.
 
 ## Desarrollo
 
@@ -24,6 +26,7 @@ La aplicación usa Kotlin y Jetpack Compose. Hacen falta JDK 17 y el SDK de Andr
 ```
 
 - [Catálogo de juegos](docs/juegos.md)
+- [Jugar por internet](docs/online.md)
 - [Publicar una versión](docs/publicar.md)
 
 ## Recursos de terceros

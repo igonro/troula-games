@@ -16,7 +16,18 @@ import org.json.JSONObject
 private const val PING_SECONDS = 3L
 const val TIMEOUT_MS = 12_000
 
-/** Intercambia mensajes JSON con otro móvil. [onMessage] y [onClosed] se llaman desde otro hilo. */
+/** Unión con otro móvil de la sala, sea por la red local o por internet. */
+interface Link {
+    fun send(message: String)
+
+    /** Envía lo que quede pendiente y cierra. */
+    fun finish()
+    fun close()
+}
+
+fun Link.send(message: JSONObject) = send(message.toString())
+
+/** Intercambia mensajes JSON con otro móvil de la red local. [onMessage] y [onClosed] se llaman desde otro hilo. */
 class Connection(
     private val socket: Socket,
     /** Lo que llega por [socket], por si ya se ha leído algo de ahí. */
@@ -24,7 +35,7 @@ class Connection(
     private val framing: Framing = AppFraming,
     private val onMessage: (Connection, JSONObject) -> Unit,
     private val onClosed: (Connection) -> Unit,
-) {
+) : Link {
     private val writer = Executors.newSingleThreadScheduledExecutor()
     private val output by lazy { DataOutputStream(socket.getOutputStream().buffered()) }
     private val closed = AtomicBoolean()
@@ -34,9 +45,7 @@ class Connection(
         writer.scheduleWithFixedDelay({ write(ByteArray(0)) }, PING_SECONDS, PING_SECONDS, TimeUnit.SECONDS)
     }
 
-    fun send(message: JSONObject) = send(message.toString())
-
-    fun send(message: String) {
+    override fun send(message: String) {
         try {
             writer.execute { write(message.toByteArray()) }
         } catch (_: RejectedExecutionException) {
@@ -44,8 +53,7 @@ class Connection(
         }
     }
 
-    /** Envía lo que quede pendiente y cierra. */
-    fun finish() {
+    override fun finish() {
         try {
             writer.execute { close() }
         } catch (_: RejectedExecutionException) {
@@ -53,7 +61,7 @@ class Connection(
         }
     }
 
-    fun close() {
+    override fun close() {
         if (!closed.compareAndSet(false, true)) return
         writer.shutdownNow()
         try {

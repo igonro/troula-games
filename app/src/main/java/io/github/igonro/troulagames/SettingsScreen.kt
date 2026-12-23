@@ -1,5 +1,7 @@
 package io.github.igonro.troulagames
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,16 +10,33 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private const val ONLINE_HELP = "https://github.com/igonro/troula-games/blob/main/docs/online.md"
 
 @Composable
 fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBack: () -> Unit) {
@@ -46,6 +65,7 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
             Toggle(stringResource(R.string.settings_vibration), settings.vibration, settings::changeVibration)
         }
         UpdateSettings(updater, roomOpen)
+        AdvancedSettings(settings)
         Text(
             stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -53,6 +73,61 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
         )
     }
 }
+
+private enum class Check(@param:StringRes val text: Int?) {
+    NONE(null), RUNNING(R.string.advanced_checking), OK(R.string.advanced_ok), FAILED(R.string.advanced_failed)
+}
+
+/** Servidores propios para jugar por internet. Casi nadie los necesita, así que están escondidos. */
+@Composable
+private fun AdvancedSettings(settings: Settings) = Panel {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val uris = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
+    var page by rememberSaveable { mutableStateOf(settings.webPage) }
+    var mailbox by rememberSaveable { mutableStateOf(settings.mailbox) }
+    var check by remember { mutableStateOf(Check.NONE) }
+
+    fun save(newPage: String, newMailbox: String) {
+        page = cleanAddress(newPage)
+        mailbox = cleanAddress(newMailbox)
+        settings.changeServers(page, mailbox)
+        // Un buzón con ruta no es el de Troula Games, y no tiene ninguna página que comprobar.
+        val addresses = setOf(page, mailbox.takeIf { '/' !in it }.orEmpty()) - ""
+        check = if (addresses.isEmpty()) Check.NONE else Check.RUNNING
+        if (check == Check.RUNNING) scope.launch {
+            check = if (withContext(Dispatchers.IO) { addresses.all(::isTroulaPage) }) Check.OK else Check.FAILED
+        }
+    }
+
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { open = !open },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.advanced_title), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(if (open) R.string.hide else R.string.advanced_show), color = MaterialTheme.colorScheme.primary)
+    }
+    if (!open) return@Panel
+    Text(stringResource(R.string.advanced_help))
+    TextButton({ uris.openUri(ONLINE_HELP) }) { Text(stringResource(R.string.advanced_instructions)) }
+    AddressField(stringResource(R.string.advanced_page), page) { page = it }
+    AddressField(stringResource(R.string.advanced_mailbox), mailbox) { mailbox = it }
+    check.text?.let { Text(stringResource(it), color = if (check == Check.FAILED) MaterialTheme.colorScheme.error else Color.Unspecified) }
+    BigButton(stringResource(R.string.advanced_save), { save(page, mailbox) }, enabled = check != Check.RUNNING)
+    SecondaryButton(stringResource(R.string.advanced_reset), { save("", "") }, enabled = check != Check.RUNNING)
+}
+
+@Composable
+private fun AddressField(label: String, value: String, onChange: (String) -> Unit) = OutlinedTextField(
+    value,
+    onChange,
+    Modifier.fillMaxWidth(),
+    label = { Text(label) },
+    placeholder = { Text(stringResource(R.string.advanced_automatic)) },
+    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+    singleLine = true,
+    shape = CardShape,
+)
 
 @Composable
 fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {

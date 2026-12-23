@@ -28,16 +28,26 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 const val MAX_NAME_LENGTH = 20
-private const val MAX_ADDRESS_LENGTH = 15
 
 @Composable
-fun ConnectScreen(settings: Settings, onBack: () -> Unit, onCreate: () -> Unit, onJoin: () -> Unit) {
+fun ConnectScreen(
+    settings: Settings,
+    /** Se ha abierto una invitación. */
+    invited: Boolean,
+    /** Ya está en otra sala, de la que saldrá si entra en esta. */
+    inRoom: Boolean,
+    onBack: () -> Unit,
+    onCreate: () -> Unit,
+    onJoin: () -> Unit,
+    onAccept: () -> Unit,
+) {
     val context = LocalContext.current
     var denied by rememberSaveable { mutableStateOf(false) }
     var creating by rememberSaveable { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         denied = !granted
-        if (granted) if (creating) onCreate() else onJoin()
+        // Sin el permiso, a la sala se puede entrar por internet.
+        if (creating) onCreate() else if (granted) onJoin()
     }
 
     fun connect(create: Boolean) {
@@ -54,8 +64,9 @@ fun ConnectScreen(settings: Settings, onBack: () -> Unit, onCreate: () -> Unit, 
         }
     }
 
-    DetailScreen(stringResource(R.string.connect_title), onBack) {
-        IconText(R.drawable.ic_wifi, stringResource(R.string.connect_wifi))
+    DetailScreen(stringResource(if (invited) R.string.connect_invited else R.string.connect_title), onBack) {
+        if (!invited) IconText(R.drawable.ic_connect, stringResource(R.string.connect_help))
+        if (invited && inRoom) Text(stringResource(R.string.connect_leaves))
         OutlinedTextField(
             value = settings.playerName,
             onValueChange = { settings.changePlayerName(it.take(MAX_NAME_LENGTH)) },
@@ -65,15 +76,19 @@ fun ConnectScreen(settings: Settings, onBack: () -> Unit, onCreate: () -> Unit, 
             shape = CardShape,
         )
         val hasName = settings.playerName.isNotBlank()
-        BigButton(stringResource(R.string.connect_create), { connect(create = true) }, enabled = hasName)
-        SecondaryButton(stringResource(R.string.connect_join), { connect(create = false) }, enabled = hasName)
+        if (invited) {
+            BigButton(stringResource(R.string.connect_accept), onAccept, enabled = hasName)
+        } else {
+            BigButton(stringResource(R.string.connect_create), { connect(create = true) }, enabled = hasName)
+            SecondaryButton(stringResource(R.string.connect_join), { connect(create = false) }, enabled = hasName)
+        }
         if (!hasName) Hint(stringResource(R.string.connect_name_needed))
         if (denied) Text(stringResource(R.string.connect_denied), color = MaterialTheme.colorScheme.error)
     }
 }
 
 @Composable
-fun JoinScreen(onBack: () -> Unit, onRoom: (address: String) -> Unit) {
+fun JoinScreen(onBack: () -> Unit, onInvitation: (Invitation) -> Unit, onRoom: (address: String) -> Unit) {
     val context = LocalContext.current
     val search = remember { RoomSearch(context) }
     DisposableEffect(search) { onDispose { search.stop() } }
@@ -91,15 +106,20 @@ fun JoinScreen(onBack: () -> Unit, onRoom: (address: String) -> Unit) {
             Text(stringResource(R.string.join_manual), color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(
                 address,
-                // Algunos teclados numéricos solo tienen coma.
-                { value -> address = value.replace(',', '.').filter { it.isDigit() || it == '.' }.take(MAX_ADDRESS_LENGTH) },
+                { address = it },
                 Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.join_address)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 singleLine = true,
                 shape = CardShape,
             )
-            SecondaryButton(stringResource(R.string.join_enter), { onRoom(address) }, enabled = validAddress(address))
+            // Se puede pegar el mensaje entero en el que ha llegado el enlace.
+            val invitation = remember(address) { parseInvitation(address) }
+            SecondaryButton(
+                stringResource(R.string.join_enter),
+                { if (invitation != null) onInvitation(invitation) else onRoom(address.trim()) },
+                enabled = invitation != null || validAddress(address.trim()),
+            )
         }
     }
 }

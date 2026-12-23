@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import android.content.Intent
 import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -18,6 +19,8 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
+import androidx.core.net.toUri
+import androidx.test.platform.app.InstrumentationRegistry
 import java.io.DataOutputStream
 import java.net.ServerSocket
 import java.net.Socket
@@ -81,7 +84,26 @@ class NavigationTest {
         rule.onAllNodesWithText("Cerrar la sala").onLast().performClick()
         tap("Conectar móviles")
         tap("Unirse a una sala")
-        shows("Buscando salas…")
+        shows("Buscando salas cercanas…")
+    }
+
+    @Test
+    fun anInvitationOnlyAsksForTheName() {
+        val link = Intent(Intent.ACTION_VIEW, "troula://sala/abcdefghijklmnopqrst12".toUri())
+        rule.activityRule.scenario.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, link) }
+        rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
+        tap("Entrar en la sala")
+        shows("Entrando en la sala…")
+    }
+
+    @Test
+    fun ownServersAreHiddenInSettings() {
+        rule.onNodeWithContentDescription("Ajustes").performClick()
+        rule.onNodeWithText("Página web").assertDoesNotExist()
+        scrollTo("Avanzado").performClick()
+        scrollTo("Página web").performTextInput("https://example.com/troula/")
+        scrollTo("Restablecer").performClick()
+        rule.onNodeWithText("https://example.com/troula/").assertDoesNotExist()
     }
 
     @Test
@@ -115,7 +137,7 @@ class NavigationTest {
         try {
             // De uno en uno, para que el orden sea siempre el mismo.
             names.forEach {
-                guests += GuestRoom("127.0.0.1", it, it)
+                guests += GuestRoom(LocalDialer("127.0.0.1"), it, it)
                 until { guests.last().state != null }
             }
             // El juego ya está elegido.
@@ -217,7 +239,7 @@ class NavigationTest {
             tap("Conectar móviles")
             rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
             tap("Unirse a una sala")
-            rule.onNodeWithText("Dirección").performTextInput("127.0.0.1")
+            rule.onNodeWithText("Enlace o dirección").performTextInput("127.0.0.1")
             rule.onNodeWithText("Entrar").performScrollTo().performClick()
             val first = welcome()
             until { rule.onAllNodesWithText("Animal").fetchSemanticsNodes().isNotEmpty() }

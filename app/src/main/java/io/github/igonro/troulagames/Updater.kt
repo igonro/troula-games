@@ -30,7 +30,7 @@ import kotlinx.coroutines.withContext
 private const val RELEASES = "https://github.com/igonro/troula-games/releases"
 private val CheckInterval = 6.hours
 
-/** Busca versiones nuevas en GitHub y las instala. Es lo único de la aplicación que usa internet. */
+/** Busca versiones nuevas en GitHub y las instala. */
 class Updater(private val context: Context, private val scope: CoroutineScope, private val releases: String = RELEASES) {
     enum class Search { IDLE, RUNNING, UP_TO_DATE, FAILED }
 

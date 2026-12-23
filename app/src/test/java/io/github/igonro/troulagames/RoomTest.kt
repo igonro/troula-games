@@ -29,7 +29,7 @@ class RoomTest {
     private val rooms = mutableListOf<Room>()
     private val host = HostRoom("Ana", port).also { rooms += it }
 
-    private fun join(name: String, id: String = name) = GuestRoom("127.0.0.1", name, id, port).also { rooms += it }
+    private fun join(name: String, id: String = name) = GuestRoom(LocalDialer("127.0.0.1", port), name, id).also { rooms += it }
 
     private fun waitFor(what: String, condition: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 10_000
@@ -108,7 +108,7 @@ class RoomTest {
     @Test
     fun tellsWhenThereIsNoRoom() {
         openHost()
-        val lost = GuestRoom("127.0.0.1", "Leo", "Leo", java.net.ServerSocket(0).use { it.localPort }).also { rooms += it }
+        val lost = GuestRoom(LocalDialer("127.0.0.1", java.net.ServerSocket(0).use { it.localPort }), "Leo", "Leo").also { rooms += it }
         waitFor("no hay sala") { lost.status == Room.Status.UNREACHABLE }
     }
 

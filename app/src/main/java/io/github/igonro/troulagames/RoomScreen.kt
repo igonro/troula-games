@@ -1,5 +1,8 @@
 package io.github.igonro.troulagames
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -14,6 +17,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -29,6 +34,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -37,6 +44,9 @@ private val GamesWithRounds = setOf(Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS
 
 /** Juegos de sala que tienen algo que elegir antes de empezar. */
 val GamesWithSetup = GamesWithRounds + setOf(Game.ESMORGA, Game.IMPOSTOR, Game.ARTISTA, Game.PREGUNTAS, Game.GATILLO)
+
+/** Lo que se espera a que haya internet antes de proponer jugar sin él. */
+private const val ONLINE_WAIT_MS = 6_000L
 
 /** Último juego de la sala y cómo se juega. Se conserva para la siguiente partida. */
 data class RoomOptions(
@@ -80,6 +90,7 @@ fun RoomScreen(
     onBack: () -> Unit,
     onHome: () -> Unit,
 ) {
+    val context = LocalContext.current
     val room = party.room
     val state = room?.state
     val message = when (room?.status) {
@@ -98,7 +109,14 @@ fun RoomScreen(
     when {
         message != null -> DetailScreen(stringResource(R.string.lobby_title), leave) {
             Hint(stringResource(message))
-            BigButton(stringResource(R.string.back), leave)
+            val invitation = party.joined
+            if (room?.status == Room.Status.OTHER_VERSION && invitation != null) {
+                // En el navegador se usa la versión del anfitrión, así que siempre se puede entrar.
+                BigButton(stringResource(R.string.room_open_browser), { context.openBrowser(invitation.link()) })
+                SecondaryButton(stringResource(R.string.back), leave)
+            } else {
+                BigButton(stringResource(R.string.back), leave)
+            }
         }
         state == null || room.status == Room.Status.RECONNECTING -> LeaveGuard(playing = state != null, leave) { askLeave ->
             DetailScreen(stringResource(R.string.lobby_title), askLeave) {
@@ -106,11 +124,12 @@ fun RoomScreen(
                     CircularProgressIndicator()
                     Text(stringResource(if (state == null) R.string.room_connecting else R.string.room_reconnecting))
                 }
+                if (room?.status == Room.Status.RECONNECTING && party.joined != null) Hint(stringResource(R.string.room_waiting_host))
             }
         }
         // La partida ha terminado y ya se está volviendo al inicio.
         state.game == null && inMatch -> Unit
-        state.game == null && room is HostRoom -> HostLobby(state, chosen, onBack, onClose = leave)
+        state.game == null && room is HostRoom -> HostLobby(state, party.online, chosen, onBack, onClose = leave)
         state.game == null -> LeaveGuard(playing = true, leave) { askLeave ->
             DetailScreen(
                 stringResource(R.string.lobby_title),
@@ -223,13 +242,12 @@ private fun Players(state: RoomState) = Panel {
 
 /** Quién ha entrado y cómo invitar a los demás. Al volver al inicio, la sala sigue abierta. */
 @Composable
-private fun HostLobby(state: RoomState, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit) {
+private fun HostLobby(state: RoomState, online: OnlineRoom?, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit) {
     var closing by rememberSaveable { mutableStateOf(false) }
     val next = if (chosen == null) stringResource(R.string.lobby_choose_game) else stringResource(R.string.lobby_continue, stringResource(chosen.title))
     DetailScreen(stringResource(R.string.lobby_title), onBack, actions = { BigButton(next, onBack) }) {
         Players(state)
-        val addresses = remember(state.players.size) { localAddresses() }
-        if (addresses.isEmpty()) Hint(stringResource(R.string.lobby_no_network)) else Invitation(addresses)
+        InvitePanel(online, remember(state.players.size) { localAddresses() })
         TextButton({ closing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lobby_close)) }
     }
     if (closing) {
@@ -243,14 +261,58 @@ private fun HostLobby(state: RoomState, chosen: Game?, onBack: () -> Unit, onClo
     }
 }
 
-/** Cómo entrar con la aplicación o desde el navegador. */
+/** Con internet, un solo enlace sirve para todos. Sin él, hay que estar en la misma red. */
 @Composable
-private fun Invitation(addresses: List<String>) = Panel {
-    val urls = addresses.map { "http://$it:$ROOM_PORT" }
+private fun InvitePanel(online: OnlineRoom?, addresses: List<String>) = Panel {
+    var waited by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(ONLINE_WAIT_MS)
+        waited = true
+    }
+    val link = online?.link
     Text(stringResource(R.string.lobby_invite), style = MaterialTheme.typography.titleLarge)
+    when {
+        link != null -> {
+            LinkInvitation(link)
+            if (online.ownPageFailed) Text(stringResource(R.string.lobby_page_failed), color = MaterialTheme.colorScheme.error)
+            if (addresses.isNotEmpty()) {
+                var shown by rememberSaveable { mutableStateOf(false) }
+                TextButton({ shown = !shown }, Modifier.fillMaxWidth()) { Text(stringResource(if (shown) R.string.hide else R.string.lobby_someone_offline)) }
+                if (shown) LocalInvitation(addresses)
+            }
+        }
+        !waited -> Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.lobby_preparing))
+        }
+        addresses.isEmpty() -> Text(stringResource(R.string.lobby_no_network))
+        else -> {
+            Text(stringResource(R.string.lobby_offline))
+            LocalInvitation(addresses)
+        }
+    }
+}
+
+@Composable
+private fun LinkInvitation(link: String) {
+    val context = LocalContext.current
+    val message = stringResource(R.string.lobby_message, link)
+    Text(stringResource(R.string.lobby_link_help))
+    CenteredQrCode(link)
+    BigButton(stringResource(R.string.lobby_send_link), {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
+        context.startActivity(Intent.createChooser(send, null))
+    })
+    Text(stringResource(R.string.lobby_call), color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/** Cómo entrar sin internet, con la aplicación o desde el navegador. */
+@Composable
+private fun LocalInvitation(addresses: List<String>) {
+    val urls = addresses.map { "http://$it:$ROOM_PORT" }
     Text(stringResource(R.string.lobby_app))
     Text(stringResource(R.string.lobby_web))
-    Box(Modifier.fillMaxWidth(), Alignment.Center) { QrCode(urls.first(), stringResource(R.string.lobby_qr)) }
+    CenteredQrCode(urls.first())
     urls.forEach {
         SelectionContainer { Text(it, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium) }
     }
@@ -258,6 +320,17 @@ private fun Invitation(addresses: List<String>) = Panel {
         stringResource(R.string.lobby_address, addresses.joinToString(" · ")),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+}
+
+@Composable
+private fun CenteredQrCode(text: String) =
+    Box(Modifier.fillMaxWidth(), Alignment.Center) { QrCode(text, stringResource(R.string.lobby_qr)) }
+
+/** Abre un enlace en el navegador aunque también lo pueda abrir esta aplicación. */
+private fun Context.openBrowser(link: String) = try {
+    startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER).setData(link.toUri()))
+} catch (_: ActivityNotFoundException) {
+    // No hay ningún navegador.
 }
 
 /** Lo que se puede elegir antes de empezar una partida en la sala. */

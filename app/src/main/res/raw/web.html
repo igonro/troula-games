@@ -204,16 +204,42 @@ let socket = null
 let lastHeard = 0
 let retry = 0
 let reading = false
-const store = (area, key, value) => { try { area.setItem(key, value) } catch (_) { /* Navegación privada. */ } }
-const stored = (area, key) => { try { return area.getItem(key) } catch (_) { return null } }
-const id = stored(localStorage, 'id') || 'web-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), it => it.toString(36)).join('')
-store(localStorage, 'id', id)
-let playerName = stored(localStorage, 'name') || ''
+/** Si se entra por internet, esta página va dentro de otra (online/public/index.html), que se encarga de la conexión y de guardar. */
+const online = window.troula || null
+const tell = message => parent.postMessage(message, '*')
+const store = (area, key, value) => {
+  if (online) {
+    online.saved[key] = value
+    tell({ store: [area, key, value] })
+  } else try { window[area].setItem(key, value) } catch (_) { /* Navegación privada. */ }
+}
+const stored = (area, key) => {
+  if (online) return online.saved[key]
+  try { return window[area].getItem(key) } catch (_) { return null }
+}
+const id = stored('localStorage', 'id') || 'web-' + Array.from(crypto.getRandomValues(new Uint32Array(4)), it => it.toString(36)).join('')
+store('localStorage', 'id', id)
+let playerName = stored('localStorage', 'name') || ''
+
+/** Hace de WebSocket con la página de fuera, que avisa cuando se pierde la conexión. */
+class OnlineSocket {
+  constructor() { tell({ connect: true }) }
+  send(text) { tell({ send: text }) }
+  close() { tell({ close: true }) }
+}
+if (online) addEventListener('message', e => {
+  if (e.source !== parent || !socket) return
+  if (e.data.type === 'open') {
+    socket.readyState = 1
+    socket.onopen()
+  } else if (e.data.type === 'message') socket.onmessage({ data: e.data.text })
+  else if (e.data.type === 'closed' && socket.onclose) socket.onclose()
+})
 
 function connect() {
   clearTimeout(retry)
   if (socket) { socket.onclose = null; socket.close() }
-  const current = socket = new WebSocket(`ws://${location.host}/`)
+  const current = socket = online ? new OnlineSocket() : new WebSocket(`ws://${location.host}/`)
   lastHeard = Date.now()
   current.onopen = () => current.send(JSON.stringify({ version, id, name: playerName }))
   current.onmessage = e => {
@@ -225,21 +251,21 @@ function connect() {
 }
 
 function receive(message) {
-  if (message.refused === 'OTHER_VERSION') return location.reload()
+  if (message.refused === 'OTHER_VERSION') return online ? tell({ reload: true }) : location.reload()
   if (message.refused) return stop(message.refused)
   if (message.closed) return stop('CLOSED')
   if (message.replaced) return stop('REPLACED')
   if (!room || room.match !== message.match) boxes = loadBoxes(message.match)
   room = message
   status = 'CONNECTED'
-  store(sessionStorage, 'joined', '1')
+  store('sessionStorage', 'joined', '1')
   render()
 }
 
-/** Si ya había entrado, insiste hasta volver. */
+/** Si ya había entrado, insiste hasta volver. Por internet insiste siempre, porque puede que el anfitrión haya salido un momento. */
 function lost() {
   socket = null
-  if (!room) return stop('UNREACHABLE')
+  if (!room && !online) return stop('UNREACHABLE')
   status = 'RECONNECTING'
   render()
   retry = setTimeout(connect, 1500)
@@ -250,14 +276,14 @@ function stop(reason) {
   status = reason
   room = null
   if (socket) { socket.onclose = null; socket.close(); socket = null }
-  store(sessionStorage, 'joined', '')
+  store('sessionStorage', 'joined', '')
   render()
 }
 
 function join() {
   playerName = playerName.trim()
   if (!playerName) return
-  store(localStorage, 'name', playerName)
+  store('localStorage', 'name', playerName)
   status = 'CONNECTING'
   render()
   connect()
@@ -266,7 +292,7 @@ function join() {
 const send = action => { if (socket && socket.readyState === 1) socket.send(JSON.stringify({ act: action })) }
 
 setInterval(() => {
-  if (!socket || socket.readyState !== 1) return
+  if (online || !socket || socket.readyState !== 1) return
   // Un mensaje vacío indica que este móvil sigue aquí.
   if (Date.now() - lastHeard > TIMEOUT) lost()
   else socket.send('')
@@ -274,7 +300,7 @@ setInterval(() => {
 
 // Al bloquear la pantalla el navegador corta la conexión sin avisar.
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && room && Date.now() - lastHeard > 4000) {
+  if (!online && document.visibilityState === 'visible' && room && Date.now() - lastHeard > 4000) {
     status = 'RECONNECTING'
     render()
     connect()
@@ -287,13 +313,13 @@ let boxes = {}
 /** Va delante de cada clave para que un minijuego del Modo Esmorga no vea lo que se escribió en otro. */
 let scope = ''
 const loadBoxes = match => {
-  const saved = JSON.parse(stored(sessionStorage, 'boxes') || 'null')
+  const saved = JSON.parse(stored('sessionStorage', 'boxes') || 'null')
   return saved && saved.match === match ? saved.boxes : {}
 }
 const read = (key, initial) => scope + key in boxes ? boxes[scope + key] : initial
 const write = (key, value) => {
   boxes[scope + key] = value
-  store(sessionStorage, 'boxes', JSON.stringify({ match: room.match, boxes }))
+  store('sessionStorage', 'boxes', JSON.stringify({ match: room.match, boxes }))
   render()
 }
 
@@ -1254,7 +1280,7 @@ function lobby() {
 function outside() {
   const messages = { CLOSED: t.room_closed, FULL: t.room_full, UNREACHABLE: t.room_unreachable, REPLACED: t.web_replaced }
   if (status === 'CONNECTING') return { content: hint(t.room_connecting) }
-  if (status === 'RECONNECTING') return { content: hint(t.room_reconnecting) }
+  if (status === 'RECONNECTING') return { content: [hint(room ? t.room_reconnecting : t.room_connecting), online && hint(t.room_waiting_host)] }
   return {
     content: [
       messages[status] && h('p', { class: 'error' }, messages[status]),
@@ -1262,7 +1288,10 @@ function outside() {
       h('form', { onsubmit: e => { e.preventDefault(); join() } },
         field(t.connect_name, playerName, 20, it => { playerName = it }, { autocomplete: 'nickname', enterkeyhint: 'go' })),
     ],
-    actions: mainButton(t.join_enter, join, !playerName.trim()),
+    actions: [
+      mainButton(t.join_enter, join, !playerName.trim()),
+      online && online.android && button(t.web_open_app, () => tell({ app: true }), { class: 'text' }),
+    ],
   }
 }
 
@@ -1295,7 +1324,7 @@ function render() {
 
 render()
 // Al recargar la página se vuelve a la sala sin preguntar.
-if (stored(sessionStorage, 'joined') && playerName) join()
+if (stored('sessionStorage', 'joined') && playerName) join()
 </script>
 </body>
 </html>

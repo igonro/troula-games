@@ -1,41 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Cabe en la zona segura: ningún móvil recorta las cartas, sea cual sea la forma del icono. -->
     <group
-        android:pivotX="54"
-        android:pivotY="54"
-        android:scaleX="0.76"
-        android:scaleY="0.76">
-        <group
-            android:rotation="-20"
-            android:translateX="41"
-            android:translateY="56">
-            <path
-                android:fillColor="#FF6F61"
-                android:pathData="M-12,-23h24a5,5 0 0 1 5,5v36a5,5 0 0 1 -5,5h-24a5,5 0 0 1 -5,-5v-36a5,5 0 0 1 5,-5z" />
-        </group>
-        <group
-            android:rotation="20"
-            android:translateX="67"
-            android:translateY="56">
-            <path
-                android:fillColor="#3FD3A5"
-                android:pathData="M-12,-23h24a5,5 0 0 1 5,5v36a5,5 0 0 1 -5,5h-24a5,5 0 0 1 -5,-5v-36a5,5 0 0 1 5,-5z" />
-        </group>
-        <group
-            android:rotation="0"
-            android:translateX="54"
-            android:translateY="54">
-            <path
-                android:fillColor="#FFCB3D"
-                android:pathData="M-12,-23h24a5,5 0 0 1 5,5v36a5,5 0 0 1 -5,5h-24a5,5 0 0 1 -5,-5v-36a5,5 0 0 1 5,-5z" />
-            <path
-                android:fillColor="@color/icon_background"
-                android:pathData="M0,-11L3.2,-4.4L10.5,-3.4L5.2,1.7L6.5,8.9L0,5.5L-6.5,8.9L-5.2,1.7L-10.5,-3.4L-3.2,-4.4Z" />
-        </group>
+        android:rotation="-20"
+        android:translateX="54"
+        android:translateY="53">
+        <path
+            android:pathData="M-32.5,3.2A32.5,9.6 0 0 1 32.5,3.2"
+            android:strokeLineCap="round"
+            android:strokeWidth="4.2">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="-33" android:startY="0" android:endX="33" android:endY="0">
+                    <item android:offset="0" android:color="#FF9A3C" />
+                    <item android:offset="0.5" android:color="#FFE28A" />
+                    <item android:offset="1" android:color="#FFCB3D" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M-10.5,-17.5h21a7,7 0 0 1 7,7v21a7,7 0 0 1 -7,7h-21a7,7 0 0 1 -7,-7v-21a7,7 0 0 1 7,-7z" />
+        <path
+            android:fillColor="#1B1240"
+            android:pathData="M-11.1,-9.8a3,3 0 1 1 6,0a3,3 0 1 1 -6,0zM5.1,-9.8a3,3 0 1 1 6,0a3,3 0 1 1 -6,0zM-3,-1.7a3,3 0 1 1 6,0a3,3 0 1 1 -6,0zM-11.1,6.4a3,3 0 1 1 6,0a3,3 0 1 1 -6,0zM5.1,6.4a3,3 0 1 1 6,0a3,3 0 1 1 -6,0z" />
+        <path
+            android:pathData="M-32.5,3.2A32.5,9.6 0 0 0 32.5,3.2"
+            android:strokeLineCap="round"
+            android:strokeWidth="4.2">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="-33" android:startY="0" android:endX="33" android:endY="0">
+                    <item android:offset="0" android:color="#FF9A3C" />
+                    <item android:offset="0.5" android:color="#FFE28A" />
+                    <item android:offset="1" android:color="#FFCB3D" />
+                </gradient>
+            </aapt:attr>
+        </path>
     </group>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,37.6Q27.7,41.3 31.4,42Q27.7,42.7 27,46.4Q26.3,42.7 22.6,42Q26.3,41.3 27,37.6zM77,27.4Q77.58,30.42 80.6,31Q77.58,31.58 77,34.6Q76.42,31.58 73.4,31Q76.42,30.42 77,27.4z" />
 </vector>

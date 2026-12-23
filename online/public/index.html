@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troula Games</title>
+<meta name="description" content="Juegos de fiesta para jugar con amigos y familia, cada uno con su móvil. Sin instalar nada.">
+<meta name="theme-color" content="#150938">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="¡Vente a jugar a Troula Games!">
+<meta property="og:description" content="Entra en la sala desde el navegador, sin instalar nada.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://igonro.github.io/troula-games/invitacion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+body { background: #150938; color: #fff; font: 18px/1.45 system-ui, sans-serif; overflow: hidden; }
+main {
+  min-height: 100%; max-width: 480px; margin: 0 auto; padding: 32px 24px; overflow: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+}
+main img { width: 160px; height: 160px; }
+.busy img { animation: float 2s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(6px) rotate(-4deg); } to { transform: translateY(-6px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .busy img { animation: none; } }
+h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+p { margin: 0; color: #D9CFFF; }
+a {
+  display: block; width: 100%; max-width: 320px; padding: 16px; border-radius: 20px; font-weight: 600; text-decoration: none;
+  background: #FFCB3D; color: #1B1240;
+}
+a.quiet { background: none; color: #fff; padding: 8px; }
+/* El mismo fondo que el juego, por si el navegador deja ver algo alrededor. */
+body.playing { background: #F5F2FC; }
+@media (prefers-color-scheme: dark) { body.playing { background: #130E29; } }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main id="cover" class="busy">
+  <img src="icono.svg" alt="">
+  <h1 id="title">Entrando en la sala…</h1>
+  <p id="text" role="status"></p>
+  <a id="download" href="https://github.com/igonro/troula-games/releases/latest" hidden>Descargar para Android</a>
+  <a id="source" class="quiet" href="https://github.com/igonro/troula-games" hidden>Ver el proyecto</a>
+</main>
+<noscript>Hace falta JavaScript para jugar.</noscript>
+<script src="js/online.js"></script>
+<script>
+'use strict'
+// Esta página solo conecta con el anfitrión. Es él quien envía el juego, así que siempre es el de su versión.
+const APP = 'io.github.igonro.troulagames'
+const RELEASES = 'https://github.com/igonro/troula-games/releases/latest'
+const RETRY = 1500
+/** Tras este tiempo sin respuesta se explica qué puede estar pasando. */
+const PATIENCE = 8000
+
+const get = id => document.getElementById(id)
+const [, code, invitedMailbox] = /^#([A-Za-z0-9]{22})(?:\/([\w.:/-]+))?$/.exec(location.hash) || []
+// Un servidor propio es a la vez página y buzón. GitHub Pages solo puede ser la página.
+const mailbox = invitedMailbox || (location.host.endsWith('.github.io') ? '' : location.host)
+
+let link = null
+/** La conexión está abierta y el juego aún no la ha pedido. */
+let waiting = false
+let reachable = false
+let frame = null
+let hiddenAt = 0
+let lock = null
+
+const area = name => { try { return window[name] } catch (_) { return null } }
+const saved = {}
+for (const [name, keys] of [['localStorage', ['id', 'name']], ['sessionStorage', ['joined', 'boxes']]]) {
+  for (const key of keys) if (area(name)) saved[key] = area(name).getItem(key)
+}
+
+function connect() {
+  if (link) link.end()
+  const mine = link = Troula({ code, mailbox, emit: (type, _, text) => { if (link === mine) receive(type, text) } })
+}
+
+function receive(type, text) {
+  if (type === 'closed') waiting = false
+  if (type === 'ready') reachable = !!text
+  else if (frame) tell(type, text)
+  else if (type === 'open') link.send('', '{"page":true}')
+  else if (type === 'message') show(text)
+  else if (type === 'closed') setTimeout(connect, RETRY)
+}
+
+const tell = (type, text) => frame.contentWindow.postMessage({ type, text }, '*')
+
+/** El juego llega de otro móvil, así que va aislado: no puede ver nada de esta página ni de este navegador. */
+function show(page) {
+  const troula = { saved, android: /Android/.test(navigator.userAgent) }
+  const script = `<script>window.troula = ${JSON.stringify(troula).replace(/</g, '\\u003c')}<\/script>`
+  waiting = true
+  frame = document.createElement('iframe')
+  frame.title = 'Troula Games'
+  frame.setAttribute('sandbox', 'allow-scripts allow-forms')
+  frame.srcdoc = page.replace('<head>', it => it + script)
+  frame.onload = () => {
+    get('cover').hidden = true
+    document.body.className = 'playing'
+    document.querySelector('[name=theme-color]').remove()
+  }
+  document.body.append(frame)
+}
+
+addEventListener('message', e => {
+  if (!frame || e.source !== frame.contentWindow) return
+  const message = e.data
+  if (message.connect) {
+    keepAwake()
+    if (waiting) tell('open')
+    else connect()
+    waiting = false
+  } else if (message.send) link.send('', message.send)
+  else if (message.close) link.close('')
+  else if (message.store && area(message.store[0])) {
+    const [name, key, value] = message.store
+    try { area(name).setItem(key, value) } catch (_) { /* No cabe o no se permite. */ }
+  } else if (message.reload) location.reload()
+  else if (message.app) {
+    const path = `sala/${code}${mailbox ? '/' + mailbox : ''}`
+    location.href = `intent://${path}#Intent;scheme=troula;package=${APP};S.browser_fallback_url=${encodeURIComponent(RELEASES)};end`
+  }
+})
+
+/** Mientras se juega, la pantalla no se apaga sola. */
+async function keepAwake() {
+  try {
+    if (!lock || lock.released) lock = await navigator.wakeLock.request('screen')
+  } catch (_) {
+    // Este navegador no lo permite.
+  }
+}
+
+// Al salir a otra aplicación, el móvil suele cortar la conexión sin avisar.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') hiddenAt = Date.now()
+  else if (frame) {
+    keepAwake()
+    if (Date.now() - hiddenAt > 3000 && link.silence > 5000) {
+      link.end()
+      link = null
+      tell('closed')
+    }
+  }
+})
+
+function home(title, text) {
+  get('cover').className = ''
+  get('title').textContent = title
+  get('text').textContent = text
+  get('download').hidden = get('source').hidden = false
+}
+
+if (code) {
+  connect()
+  setTimeout(function explain() {
+    if (frame) return
+    get('text').textContent = reachable
+      ? 'La sala no responde. Pide al anfitrión que abra Troula Games. En cuanto vuelva, entrarás solo.'
+      : 'No hay conexión. Comprueba que tienes internet.'
+    setTimeout(explain, 1000)
+  }, PATIENCE)
+} else if (location.hash.length > 1) {
+  home('Falta un trozo del enlace', 'Pide que te lo envíen otra vez y ábrelo entero.')
+} else {
+  home('Troula Games', 'Juegos de fiesta para jugar con amigos y familia, juntos o a distancia. El anfitrión crea la sala con la aplicación y los demás entran con un enlace, sin instalar nada.')
+}
+addEventListener('hashchange', () => location.reload())
+</script>
+</body>
+</html>

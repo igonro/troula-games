@@ -1,0 +1,11 @@
+{
+  "name": "troula-online",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -6,3 +6,5 @@ build/
 local.properties
 *.jks
 *.keystore
+node_modules/
+.wrangler/

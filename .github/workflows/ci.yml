@@ -16,6 +16,13 @@ permissions:
   contents: read
 
 jobs:
+  online:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the online connection
+        run: npm test
+        working-directory: online
   build:
     runs-on: ubuntu-latest
     steps:

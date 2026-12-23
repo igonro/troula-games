@@ -25,11 +25,22 @@ class WebTest {
     private val page = webFile(RuntimeEnvironment.getApplication(), "/")!!.bytes.decodeToString()
 
     @Test
-    fun qrCodesCanBeRead() = listOf("http://10.0.0.1:47613", "http://192.168.1.34:47613", "http://192.168.100.200:47613", "ñ", "x".repeat(42)).forEach {
-        val code = qrCode(it)
+    fun qrCodesCanBeRead() = listOf("http://10.0.0.1:47613", "http://192.168.1.34:47613", "http://192.168.100.200:47613", "ñ", Invitation(newRoomCode()).link(), "x".repeat(106)).forEach {
+        val code = qrCode(it)!!
         val matrix = BitMatrix(code.size)
         code.forEachIndexed { y, row -> row.forEachIndexed { x, dark -> if (dark) matrix.set(x, y) } }
         assertEquals(it, Decoder().decode(matrix).text)
+    }
+
+    @Test
+    fun longerTextsHaveNoQrCode() = assertNull(qrCode("x".repeat(107)))
+
+    @Test
+    fun thePageSentOnlineIsASingleFile() {
+        val sent = onlinePage(RuntimeEnvironment.getApplication())
+        assertFalse("url(/" in sent)
+        // Aquí mete la página de fuera lo que tenía guardado.
+        assertTrue("<head>" in sent)
     }
 
     @Test
