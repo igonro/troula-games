@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.32.0] - 2026-12-23
+
 ### ✨ Nuevo
 
 - En Ajustes puedes abrir Novedades para ver qué ha cambiado en cada versión, incluso sin conexión.
