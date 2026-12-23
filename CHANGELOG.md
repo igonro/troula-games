@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.33.0] - 2026-12-23
+
 ### 🚀 Mejoras
 
 - Más de 5.000 cartas nuevas para que tardéis mucho más en ver repeticiones.
