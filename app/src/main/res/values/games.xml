@@ -200,7 +200,7 @@
     <string-array name="categorias_steps">
         <item>Sale una letra y seis categorías, como «animal» o «algo que hay en una cocina».</item>
         <item>Escribe en tu móvil una respuesta para cada una que empiece por esa letra. Tienes dos minutos.</item>
-        <item>Cuando alguien las tenga todas puede tocar «¡Basta!» y se acaba la ronda para todo el grupo.</item>
+        <item>Cuando alguien las tenga todas puede tocar «¡Arriba España!» y se acaba la ronda para todo el grupo.</item>
         <item>Se revisan entre todos. Toca una respuesta si crees que no vale: se anula si lo piensa la mayoría.</item>
         <item>Una respuesta que no tenga nadie más vale 10 puntos. Si está repetida, vale 5.</item>
     </string-array>

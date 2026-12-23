@@ -466,8 +466,8 @@
     <string name="rebano_black_sheep">🐑 %1$s es la oveja negra. No puede ganar hasta que otra persona se quede sola con su respuesta.</string>
 
     <!-- Arriba España -->
-    <string name="categorias_stop">¡Basta!</string>
-    <string name="categorias_stopped">%1$s ha dicho «¡Basta!» · Letra %2$s</string>
+    <string name="categorias_stop">¡Arriba España!</string>
+    <string name="categorias_stopped">%1$s ha dicho «¡Arriba España!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
     <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría.</string>
     <string name="categorias_review_two">Si una respuesta no vale, tocadla las dos partes para anularla.</string>

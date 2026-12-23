@@ -38,7 +38,7 @@ private const val LETTERS = "ABCDEFGHILMNOPRSTV"
 /** Si una respuesta empieza por la letra, sin contar el artículo ni las tildes. */
 fun startsWith(answer: String, letter: Char) = normalized(answer).startsWith(letter.lowercaseChar())
 
-/** Cada persona rellena sus casillas. Cuando alguien grita «¡Basta!», se revisan entre todos. */
+/** Cada persona rellena sus casillas. Cuando alguien grita «¡Arriba España!», se revisan entre todos. */
 class CategoriasRoom(
     private val names: List<String>,
     private val rounds: Int,
