@@ -119,7 +119,7 @@
 ¿Qué monarca español inauguró el Museo del Prado?|Fernando VII|Isabel II|Felipe VI|Felipe II
 ¿Qué monarca español fue llamado el Rey Prudente?|Felipe II|Felipe V|Isabel II|Felipe VI
 ¿Qué monarca español fue llamado el Hechizado?|Carlos II|Alfonso XIII|Carlos III|Felipe VI
-¿Qué monarca español fue el primer Borbón español?|Felipe V|Felipe II|Fernando VII|Isabel II
+¿Qué monarca fue el primer Borbón de España?|Felipe V|Felipe II|Fernando VII|Isabel II
 ¿Qué monarca español fue llamado el mejor alcalde de Madrid?|Carlos III|Felipe II|Carlos II|Fernando VII
 ¿Qué monarca español se exilió al proclamarse la Segunda República?|Alfonso XIII|Fernando VII|Felipe VI|Isabel II
 ¿Qué monarca español fue emperador del Sacro Imperio como Carlos V?|Carlos I|Isabel II|Felipe V|Fernando VII
