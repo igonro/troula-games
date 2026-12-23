@@ -106,7 +106,7 @@
     <string name="undo">Deshacer</string>
     <string name="done">Listo</string>
 
-    <!-- Palabras prohibidas -->
+    <!-- Censurados -->
     <string name="palabras_classic">Clásico</string>
     <string name="palabras_hard">Difícil</string>
     <string name="palabras_classic_help">Palabras de todos los días, con 5 prohibidas en cada carta.</string>
@@ -166,7 +166,7 @@
     </plurals>
     <string name="impostor_decoy">La palabra parecida era «%1$s».</string>
 
-    <!-- Tres rondas -->
+    <!-- De más a menos -->
     <string name="rondas_words">Palabras</string>
     <string name="rondas_included">Las de la aplicación</string>
     <string name="rondas_own">Las vuestras</string>
@@ -221,7 +221,7 @@
     <string name="frente_prepare_buttons">¡Preparados!</string>
 
     <!-- Sintonía -->
-    <string name="sintonia_ready">Una persona del equipo será la guía. Que coja el móvil y mire el objetivo sin enseñarlo.</string>
+    <string name="sintonia_ready">Un jugador del equipo será el guía. Que coja el móvil y mire el objetivo sin enseñarlo.</string>
     <string name="sintonia_see_target">Ver el objetivo</string>
     <string name="sintonia_change">Cambiar de escala</string>
     <string name="sintonia_clue">Piensa algo que encaje justo en la zona de color y dilo en voz alta. Después, oculta el objetivo y pasa el móvil.</string>
@@ -260,7 +260,7 @@
         <item quantity="other">%1$d vidas</item>
     </plurals>
 
-    <!-- El falso artista -->
+    <!-- Trazo sospechoso -->
     <string name="artista_fakes">Falsos artistas</string>
     <string name="artista_laps">Trazos por persona</string>
     <string name="artista_you">Eres el falso artista</string>
@@ -398,23 +398,23 @@
     <string name="aldea_votes_missing">Faltan por votar: %1$s</string>
     <string name="aldea_nobody_out">No sale nadie</string>
 
-    <!-- Código secreto -->
+    <!-- En clave -->
     <string name="codigo_red">Rojo</string>
     <string name="codigo_blue">Azul</string>
     <string name="codigo_neutral">Neutral</string>
     <string name="codigo_trap">Trampa</string>
-    <string name="codigo_setup">Haced dos equipos y elegid una guía en cada uno. Las guías ven la clave y dan pistas para que su equipo encuentre todas sus palabras. Quien toque la trampa pierde.</string>
+    <string name="codigo_setup">Haced dos equipos y elegid un guía en cada uno. Los guías ven la clave y dan pistas para que su equipo encuentre todas sus palabras. Quien toque la trampa pierde.</string>
     <string name="codigo_elsewhere">Ver la clave en otro móvil</string>
-    <string name="codigo_elsewhere_help">Las guías abren este juego en su móvil, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</string>
+    <string name="codigo_elsewhere_help">Los guías abren este juego en su móvil, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</string>
     <string name="codigo_view_key">Ver una clave</string>
     <string name="codigo_view_key_help">Escribe el código que aparece en el móvil de la partida. No enseñes la clave a tu equipo.</string>
     <string name="codigo_close_key">Cerrar la clave</string>
     <string name="codigo_code">Código de la partida</string>
     <string name="codigo_code_is">Código: %1$d</string>
     <string name="codigo_starts">Empieza el equipo %1$s.</string>
-    <string name="codigo_pass">Pasad el móvil a la guía. Los demás no podéis mirar la clave.</string>
-    <string name="codigo_pass_elsewhere">La guía piensa una pista mirando la clave en su móvil.</string>
-    <string name="codigo_i_am_guide">Soy la guía</string>
+    <string name="codigo_pass">Pasad el móvil al guía. Los demás no podéis mirar la clave.</string>
+    <string name="codigo_pass_elsewhere">El guía piensa una pista mirando la clave en su móvil.</string>
+    <string name="codigo_i_am_guide">Soy el guía</string>
     <string name="codigo_clue">Di en voz alta una sola palabra y cuántas del tablero tienen que ver con ella.</string>
     <string name="codigo_number">Número de la pista</string>
     <string name="codigo_guess">Ocultar y adivinar</string>
@@ -428,16 +428,16 @@
     <string name="codigo_end_turn">Plantarse</string>
     <!-- Con un móvil por persona. -->
     <string name="codigo_teams">Equipos</string>
-    <string name="codigo_teams_help">Hacen falta al menos dos personas en cada uno. La guía es la única que ve la clave y da las pistas.</string>
+    <string name="codigo_teams_help">Hacen falta al menos dos personas en cada uno. El guía es el único que ve la clave y da las pistas.</string>
     <string name="codigo_is_guide">%1$s · Guía</string>
     <string name="codigo_switch">Ir al equipo %1$s</string>
-    <string name="codigo_be_guide">Quiero ser la guía</string>
+    <string name="codigo_be_guide">Quiero ser el guía</string>
     <string name="codigo_give_clue">Ya he dado la pista</string>
     <string name="codigo_thinking">%1$s está pensando una pista.</string>
     <string name="codigo_guessing">Adivina el equipo %1$s.</string>
     <string name="codigo_skip">Pasar el turno del equipo %1$s</string>
     <string name="codigo_you">Estás en el equipo %1$s.</string>
-    <string name="codigo_you_guide">Eres la guía del equipo %1$s. Que nadie vea tu pantalla.</string>
+    <string name="codigo_you_guide">Eres el guía del equipo %1$s. Que nadie vea tu pantalla.</string>
     <string name="codigo_winner">¡Gana el equipo %1$s!</string>
 
     <!-- Teléfono escacharrado -->
@@ -448,7 +448,7 @@
     <string name="telefono_idea">Dame una idea</string>
     <string name="telefono_chain">La frase de %1$s</string>
 
-    <!-- Respuestas falsas -->
+    <!-- Menuda trola -->
     <string name="respuestas_write">Tu mentira</string>
     <string name="respuestas_write_help">Inventa una respuesta creíble. Ganas un punto por cada persona que la elija.</string>
     <string name="respuestas_too_good">¡Esa es la respuesta verdadera! Inventa otra y guarda el secreto.</string>
@@ -457,7 +457,7 @@
     <string name="respuestas_lie">Mentira de %1$s</string>
     <string name="respuestas_voters">Elegida por %1$s</string>
 
-    <!-- Mentalidad de rebaño -->
+    <!-- Oveja negra -->
     <string name="rebano_answer">Tu respuesta</string>
     <string name="rebano_help_once">Piensa qué responderá la mayoría.</string>
     <string name="rebano_help">Piensa qué responderá la mayoría. Gana quien llegue antes a %1$d puntos.</string>
@@ -465,7 +465,7 @@
     <string name="rebano_count">Contar puntos</string>
     <string name="rebano_black_sheep">🐑 %1$s es la oveja negra. No puede ganar hasta que otra persona se quede sola con su respuesta.</string>
 
-    <!-- Categorías -->
+    <!-- Arriba España -->
     <string name="categorias_stop">¡Basta!</string>
     <string name="categorias_stopped">%1$s ha dicho «¡Basta!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
@@ -496,7 +496,7 @@
         <item quantity="other">Entre todos habéis cumplido %1$d órdenes.</item>
     </plurals>
 
-    <!-- Dibuja y adivina -->
+    <!-- Garabato -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_draws">Dibuja %1$s</string>
     <string name="dibuja_change">Cambiar palabra</string>

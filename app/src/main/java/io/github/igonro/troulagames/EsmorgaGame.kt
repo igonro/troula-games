@@ -367,7 +367,7 @@ private fun TurnActions(game: Esmorga, send: (String, Any) -> Unit) {
 private fun BonusReveal(game: Esmorga) {
     val bonus = game.bonuses.first()
     Hint(stringResource(R.string.esmorga_final))
-    WordCard(stringResource(bonus.title), Gold) { Icon(painterResource(bonus.icon), null, Modifier.size(72.dp)) }
+    WordCard(stringResource(bonus.title), Gold) { GameIcon(bonus.icon, Modifier.size(72.dp)) }
     Headline(stringResource(R.string.esmorga_bonus_star, game.winnersOf(bonus).map { game.sideName(it) }.joinToString(", ")))
     Standings(game)
 }

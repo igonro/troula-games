@@ -41,7 +41,7 @@ private val BoardPoints = listOf(3, 2, 1)
 /** La palabra con rayas en lugar de letras. */
 fun masked(word: String) = word.map { if (it.isLetterOrDigit()) '_' else it }.joinToString(" ")
 
-/** Dibuja y adivina con un móvil por persona: una dibuja en directo y las demás escriben qué creen que es. */
+/** Garabato con un móvil por persona: uno dibuja en directo y los demás escriben qué creen que es. */
 class DibujaRoom(
     private val names: List<String>,
     private val rounds: Int,

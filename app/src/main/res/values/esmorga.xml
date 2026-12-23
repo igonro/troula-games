@@ -119,7 +119,7 @@
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
     <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 monedas, y las repetidas, 1.</string>
     <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. El primer puesto gana 5 monedas, el segundo 3 y el tercero 1.</string>
-    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. La primera persona que acierte cada una gana 3 monedas.</string>
+    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 monedas.</string>
     <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 monedas.</string>
     <!-- Por equipos. -->
     <string name="mini_team_palabras">Explica palabras a tu equipo sin decir las prohibidas durante 45 segundos. Los rivales vigilan. Cada acierto os da 1 moneda. Si dices una prohibida, pasa a la siguiente.</string>
@@ -130,7 +130,7 @@
     <string name="mini_team_room_dibuja">Dibuja para tu equipo sin letras ni números. Solo adivina tu equipo y los rivales vigilan. Si alguien acierta, ganáis 4 monedas.</string>
     <string name="mini_team_room_frente">Todo el mundo ve una palabra menos tú. Tu equipo te da pistas por turnos, de una sola palabra, y respondes después de cada una. Si aciertas, ganáis 4 monedas.</string>
     <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Una persona de tu equipo pone la aguja con la ayuda del resto. Ganáis hasta 4 monedas según lo cerca que se quede.</string>
-    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. La primera persona que acierte cada una gana 3 monedas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
+    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 monedas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
     <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
     <string name="mini_team_hit">¡Ha acertado mi equipo!</string>
     <string name="mini_watch_words">Explica %1$s. Vigila que no diga ninguna de las prohibidas.</string>

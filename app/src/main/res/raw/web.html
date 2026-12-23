@@ -192,7 +192,7 @@ const field = (label, value, maxlength, oninput, props) => h('label', null, labe
   type: 'text', value, maxlength, autocomplete: 'off', enterkeyhint: 'done',
   oninput: e => { oninput(e.target.value); render() }, ...props,
 }))
-const icon = (name, size, label) => h('svg', { viewBox: `0 0 ${icons[name].size} ${icons[name].size}`, width: size, height: size, fill: 'currentColor', role: 'img', 'aria-label': label, 'aria-hidden': label ? null : 'true' }, h('path', { d: icons[name].path }))
+const icon = (name, size, label) => h('svg', { viewBox: `0 0 ${icons[name].size} ${icons[name].size}`, width: size, height: size, fill: 'currentColor', role: 'img', 'aria-label': label, 'aria-hidden': label ? null : 'true' }, icons[name].paths.map((d, i) => h('path', { d, fill: icons[name].colors ? icons[name].colors[i] : 'currentColor' })))
 const bar = (value, max) => h('div', { class: 'bar' }, h('div', { style: `width:${100 * value / max}%` }))
 
 // ——— Conexión con el anfitrión ———
@@ -1151,7 +1151,7 @@ const screens = {
         isGuide && legend(),
         hint(f(isGuide ? t.codigo_you_guide : t.codigo_you, inText(view.yourTeam))),
       ],
-      // El número va abajo para que la guía vea a la vez el tablero entero.
+      // El número va abajo para que el guía vea a la vez el tablero entero.
       actions: clues ? [
         hint(t.codigo_number),
         h('div', { class: 'levels' }, Array.from({ length: limits.clueNumbers }, (_, i) => choice(i + 1, () => write(key, i + 1), number === i + 1))),

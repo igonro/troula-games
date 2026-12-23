@@ -26,12 +26,12 @@ private const val TEAMS = "TEAMS"
 private val Teams = listOf(CodeColor.BLUE, CodeColor.RED)
 val ClueNumbers = 1..8
 
-/** Código secreto con un móvil por persona: el tablero está en todos y solo las guías ven la clave. */
+/** En clave con un móvil por persona: el tablero está en todos y solo los guías ven la clave. */
 class CodigoRoom(private val names: List<String>, private val drawWords: () -> List<String>) : RoomGame {
     private var game: Codigo? = null
     private val teams = names.indices.map { Teams[it % Teams.size] }.toMutableList()
 
-    /** Quien ha pedido ser la guía de cada equipo. Si no, o si ha cambiado de equipo, es la primera persona. */
+    /** Quien ha pedido ser el guía de cada equipo. Si no, o si ha cambiado de equipo, es la primera persona. */
     private val chosenGuides = mutableMapOf<CodeColor, Int>()
 
     private fun members(team: CodeColor) = names.indices.filter { teams[it] == team }
@@ -50,7 +50,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
         val isGuide = player == guide(teams[player])
         val plays = teams[player] == current.team
         game = when (current.phase) {
-            // La guía mira la clave en su móvil, así que no hace falta pasar el de la partida.
+            // El guía mira la clave en su móvil, así que no hace falta pasar el de la partida.
             Phase.PASS, Phase.CLUE -> {
                 val number = action.optInt("clue")
                 if (plays && isGuide && number in ClueNumbers) current.clue(number) else skipped(current, isHost, action)
@@ -129,7 +129,7 @@ fun CodigoScreen(play: RoomPlay) {
             when {
                 phase == Phase.END.name -> RoomEndActions(play) { send("again") }
                 clues -> {
-                    // Va aquí para que la guía vea a la vez el tablero entero.
+                    // Va aquí para que el guía vea a la vez el tablero entero.
                     Stepper(stringResource(R.string.codigo_number), number, ClueNumbers) { number = it }
                     BigButton(stringResource(R.string.codigo_give_clue), { send("clue", number) })
                 }

@@ -8,7 +8,7 @@ import org.junit.Test
 class PalabrasPlayTest : PlayTest() {
     @Test
     fun palabras() {
-        open("Palabras prohibidas")
+        open("Censurados")
         repeat(2) { tapIcon("Reducir: Rondas") }
         tap("Empezar partida")
 
@@ -38,7 +38,7 @@ class PalabrasPlayTest : PlayTest() {
 
     @Test
     fun turnsCanLastAnyTimeBetweenFiveSecondsAndFiveMinutes() {
-        open("Palabras prohibidas")
+        open("Censurados")
         tap("Otro")
         val field = rule.onNodeWithText("Segundos por turno")
         field.performTextReplacement("4")
@@ -55,7 +55,7 @@ class PalabrasPlayTest : PlayTest() {
 
     @Test
     fun readingTheRulesPausesTheTimer() {
-        open("Palabras prohibidas")
+        open("Censurados")
         tap("Empezar partida")
         tap("Empezar turno")
         tapIcon("Cómo se juega")
@@ -66,7 +66,7 @@ class PalabrasPlayTest : PlayTest() {
 
     @Test
     fun asksBeforeLeavingAndPausesTheTimer() {
-        open("Palabras prohibidas")
+        open("Censurados")
         tap("Empezar partida")
         tap("Empezar turno")
         tapIcon("Volver")

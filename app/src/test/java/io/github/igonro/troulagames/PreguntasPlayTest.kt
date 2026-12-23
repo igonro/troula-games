@@ -5,7 +5,7 @@ import org.junit.Test
 class PreguntasPlayTest : PlayTest() {
     @Test
     fun answersAloudByTurns() {
-        open("Preguntas")
+        open("Sabelotodo")
         repeat(2) { tapIcon("Reducir: Jugadores") }
         repeat(4) { tapIcon("Reducir: Preguntas por persona") }
         tap("Historia")

@@ -9,21 +9,21 @@ import org.junit.Test
 class CodigoPlayTest : PlayTest() {
     @Test
     fun givesAClueAndPassesTheTurn() {
-        open("Código secreto")
+        open("En clave")
         tap("Empezar partida")
-        tap("Soy la guía")
+        tap("Soy el guía")
         tapIcon("Aumentar: Número de la pista")
         rule.activityRule.scenario.recreate()
         tap("Ocultar y adivinar")
         shows("Os quedan 3 intentos. Elegid una palabra.")
         rule.onNodeWithText("Descubrir").assertIsNotEnabled()
         tap("Plantarse")
-        shows("Soy la guía")
+        shows("Soy el guía")
     }
 
     @Test
     fun showsTheKeyOnAnotherPhone() {
-        open("Código secreto")
+        open("En clave")
         tap("Ver una clave")
         rule.onNodeWithText("Código de la partida").performTextInput("1234")
         rule.onNode(hasText("Empieza el equipo", substring = true)).assertExists()

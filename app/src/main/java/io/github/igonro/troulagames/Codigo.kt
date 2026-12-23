@@ -67,7 +67,7 @@ fun codeKey(code: Int): CodeKey {
 data class Codigo(
     val code: Int,
     val words: List<String>,
-    /** Las guías miran la clave en otro móvil. */
+    /** Los guías miran la clave en otro móvil. */
     val keyElsewhere: Boolean,
     val key: CodeKey = codeKey(code),
     val team: CodeColor = key.starts,

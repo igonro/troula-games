@@ -83,7 +83,7 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
 
 /**
  * Una persona explica o hace mímica. Va marcando quién acierta y cobran las dos. Por equipos solo adivina el suyo,
- * [team], y los rivales ven la carta para vigilar. Si no, en Palabras prohibidas vigila [watcher], que no adivina.
+ * [team], y los rivales ven la carta para vigilar. Si no, en Censurados vigila [watcher], que no adivina.
  */
 class RaceRoom(
     private val names: List<String>,

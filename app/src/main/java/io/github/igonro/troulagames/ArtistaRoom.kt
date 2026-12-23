@@ -15,7 +15,7 @@ import io.github.igonro.troulagames.Artista.Phase
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** El falso artista con un móvil por persona: cada uno dibuja en el suyo y el dibujo crece en todos. */
+/** Trazo sospechoso con un móvil por persona: cada uno dibuja en el suyo y el dibujo crece en todos. */
 class ArtistaRoom(private var game: Artista) : RoomGame {
     private val names = game.names
     private val ready = mutableSetOf<Int>()

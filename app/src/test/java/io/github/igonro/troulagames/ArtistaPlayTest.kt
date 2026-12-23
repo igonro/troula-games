@@ -12,7 +12,7 @@ class ArtistaPlayTest : PlayTest() {
 
     @Test
     fun drawsAndVotes() {
-        open("El falso artista")
+        open("Trazo sospechoso")
         tapIcon("Reducir: Trazos por persona")
         tap("Empezar partida")
         repeat(4) {

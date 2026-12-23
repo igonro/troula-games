@@ -47,7 +47,7 @@ data class RoomOptions(
     val esmorga: EsmorgaOptions = EsmorgaOptions(),
     val quiz: QuizOptions = QuizOptions(),
 ) {
-    // En Dibuja y adivina, en cada ronda dibujan todas las personas.
+    // En Garabato, en cada ronda dibujan todos.
     fun choose(game: Game) = if (game == this.game) this else copy(game = game, rounds = if (game == Game.DIBUJA) 2 else 5)
 }
 

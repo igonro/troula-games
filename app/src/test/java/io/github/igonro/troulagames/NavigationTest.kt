@@ -55,7 +55,7 @@ class NavigationTest {
     @Test
     fun filtersGamesByDevices() {
         tap("Varios")
-        rule.onNodeWithText("Palabras prohibidas").assertDoesNotExist()
+        rule.onNodeWithText("Censurados").assertDoesNotExist()
         shows("Teléfono escacharrado")
     }
 
@@ -162,7 +162,7 @@ class NavigationTest {
     }
 
     @Test
-    fun drawsWithOnePhoneEach() = host("El falso artista", "Leo", "Sol", "Uxía") { guests ->
+    fun drawsWithOnePhoneEach() = host("Trazo sospechoso", "Leo", "Sol", "Uxía") { guests ->
         guests.forEach { it.send("done") }
         tapButton("Listo")
         until { rule.onAllNodesWithContentDescription("Dibujo").fetchSemanticsNodes().isNotEmpty() }
@@ -175,11 +175,11 @@ class NavigationTest {
     }
 
     @Test
-    fun playsCodigoWithOnePhoneEach() = host("Código secreto", "Leo", "Sol", "Uxía") { guests ->
+    fun playsCodigoWithOnePhoneEach() = host("En clave", "Leo", "Sol", "Uxía") { guests ->
         tapWhenShown("Ir al equipo rojo")
         until { guests[1].state?.view?.getBoolean("isGuide") == true }
         tapWhenShown("Ir al equipo azul")
-        tapWhenShown("Quiero ser la guía")
+        tapWhenShown("Quiero ser el guía")
         tapButton("Empezar partida")
         until { guests[0].phase() == "PASS" }
         // Si empieza el otro equipo, el anfitrión puede pasar su turno.

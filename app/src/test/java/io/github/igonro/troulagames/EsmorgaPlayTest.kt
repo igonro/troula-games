@@ -25,8 +25,8 @@ class EsmorgaPlayTest : PlayTest() {
         repeat(2) { tapIcon("Reducir: Jugadores") }
         shows("Para jugar por equipos hacen falta al menos 4 personas.")
         // Con dos personas solo quedan los juegos en los que compiten.
-        assertTrue(!has("Palabras prohibidas") && !has("El impostor"))
-        listOf("La bomba", "Preguntas").forEach {
+        assertTrue(!has("Censurados") && !has("El impostor"))
+        listOf("La bomba", "Sabelotodo").forEach {
             scrollTo(it).performClick()
         }
         rule.onNodeWithText("Empezar partida").assertIsNotEnabled()
@@ -60,7 +60,7 @@ class EsmorgaPlayTest : PlayTest() {
         open("Modo Esmorga")
         repeat(2) { tapIcon("Reducir: Jugadores") }
         repeat(3) { tapIcon("Reducir: Rondas") }
-        scrollTo("Preguntas").performClick()
+        scrollTo("Sabelotodo").performClick()
         tap("Empezar partida")
         shows("Ronda 1 de 3")
         rule.activityRule.scenario.recreate()

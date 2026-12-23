@@ -309,8 +309,10 @@ private fun webData(resources: Resources): JSONObject {
     val icons = JSONObject().put("STAR", vectorIcon(resources, R.drawable.ic_star)).put("COIN", vectorIcon(resources, R.drawable.ic_coin))
         .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
         .put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close))
+    // Los demás se pintan de un solo color.
+    val dieColors = JSONArray(listOf(Ink.toCss(), Color.White.toCss()))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
-        icons.put(it.name, vectorIcon(resources, it.icon))
+        icons.put(it.name, vectorIcon(resources, it.icon).apply { if (it == Game.ESMORGA) put("colors", dieColors) })
         games.put(
             it.name,
             JSONObject().put("title", resources.getString(it.title)).put("color", it.color.toCss())
@@ -361,13 +363,13 @@ private fun partyData(resources: Resources): JSONObject {
 @SuppressLint("ResourceType") // Se lee el propio archivo del vector.
 private fun vectorIcon(resources: Resources, @DrawableRes id: Int): JSONObject = resources.getXml(id).use { xml ->
     var size = 0f
-    val path = StringBuilder()
+    val paths = JSONArray()
     while (xml.next() != XmlPullParser.END_DOCUMENT) {
         if (xml.eventType != XmlPullParser.START_TAG) continue
         xml.getAttributeValue(ANDROID, "viewportWidth")?.let { size = it.toFloat() }
-        xml.getAttributeValue(ANDROID, "pathData")?.let(path::append)
+        xml.getAttributeValue(ANDROID, "pathData")?.let(paths::put)
     }
-    JSONObject().put("size", size.toInt()).put("path", path)
+    JSONObject().put("size", size.toInt()).put("paths", paths)
 }
 
 private fun Color.toCss() = "#%06X".format(toArgb() and 0xFFFFFF)

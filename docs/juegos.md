@@ -14,14 +14,14 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 - **Pregunta de estrella.** Quien cae en la casilla responde en voz alta y sin opciones. Si acierta, se lleva una estrella gratis. Con un móvil por persona, los rivales ven la solución y deciden si vale.
 - **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro al azar, una vez por casilla.
   - **Incentivos.** Nadie debe salir ganando por hacerlo mal a propósito. Cuando alguien da pistas, cobra por cada acierto, y hay varias personas compitiendo por acertar. Frenar entre todos a quien va ganando sí forma parte del juego.
-  - Con un móvil: Palabras prohibidas, El impostor, Tres rondas (solo mímica), En la frente, La bomba, El falso artista, Dibuja y adivina, Preguntas y ¿Qué prefieres? Por equipos, también Sintonía.
-  - Con un móvil por persona: los mismos, Sintonía, Respuestas falsas, Mentalidad de rebaño, Categorías y Gatillo rápido.
-  - En Palabras prohibidas, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una moneda por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
+  - Con un móvil: Censurados, El impostor, De más a menos (solo mímica), En la frente, La bomba, Trazo sospechoso, Garabato, Sabelotodo y ¿Qué prefieres? Por equipos, también Sintonía.
+  - Con un móvil por persona: los mismos, Sintonía, Menuda trola, Oveja negra, Arriba España y Gatillo rápido.
+  - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una moneda por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
   - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
   - En ¿Qué prefieres?, quien cae elige en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
-  - En Sintonía y en Dibuja con varios móviles, todos responden a la vez y quien cae gana hasta 4 monedas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
-  - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Preguntas, y con dos móviles se añaden Categorías y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
-  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, El falso artista, Mentalidad de rebaño ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Categorías, las protestas cuentan por equipos.
+  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien cae gana hasta 4 monedas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
+  - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Arriba España y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
+  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Arriba España, las protestas cuentan por equipos.
   - Si un equipo tiene más gente, en cada minijuego solo se suman los mejores resultados de tantas personas como haya en el equipo más pequeño.
   - Pista única queda fuera del tablero, porque a quien escribe las pistas le conviene que no se acierte.
 - **Final.** La última ronda da el doble de monedas. Después se reparten hasta tres estrellas de premio, que se pueden desactivar.
@@ -34,31 +34,31 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 
 | Puesto | Juego | Referencia | Móviles | Nota |
 |---:|---|---|:---:|---:|
-| 1 | Palabras prohibidas | Tabú | 1 | 9,8 |
+| 1 | Censurados | Tabú | 1 | 9,8 |
 | 2 | El impostor | Undercover | 1 o varios | 9,8 |
-| 3 | Tres rondas | Time’s Up! / Monikers / El papelito | 1 | 9,7 |
+| 3 | De más a menos | Time’s Up! / Monikers / El papelito | 1 | 9,7 |
 | 4 | En la frente | Heads Up! | 1 | 9,5 |
 | 5 | Teléfono escacharrado | Gartic Phone / Telestrations | Varios | 9,5 |
 | 6 | Sintonía | Wavelength | 1 | 9,4 |
 | 7 | La bomba | Pass the Bomb / Tapple | 1 | 9,2 |
-| 8 | El falso artista | A Fake Artist Goes to New York | 1 o varios | 9,1 |
-| 9 | Preguntas | Trivial / Kahoot! | 1 o varios | 9,1 |
+| 8 | Trazo sospechoso | A Fake Artist Goes to New York | 1 o varios | 9,1 |
+| 9 | Sabelotodo | Trivial / Kahoot! | 1 o varios | 9,1 |
 | 10 | Pista única | Just One | 1 o varios | 9,0 |
-| 11 | Respuestas falsas | Psych! | Varios | 9,0 |
-| 12 | Mentalidad de rebaño | Herd Mentality | Varios | 8,9 |
+| 11 | Menuda trola | Psych! | Varios | 9,0 |
+| 12 | Oveja negra | Herd Mentality | Varios | 8,9 |
 | 13 | Gatillo rápido | Kahoot! / Jeopardy! | Varios | 8,8 |
 | 14 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
-| 15 | Código secreto | Codenames | 1 o varios | 8,6 |
-| 16 | Categorías | Stop / Basta / Scattergories | Varios | 8,4 |
+| 15 | En clave | Codenames | 1 o varios | 8,6 |
+| 16 | Arriba España | Stop / Basta / Scattergories | Varios | 8,4 |
 | 17 | Caos cooperativo | Spaceteam | Varios | 8,4 |
-| 18 | Dibuja y adivina | Pictionary / Pinturillo | 1 o varios | 8,3 |
+| 18 | Garabato | Pictionary / Pinturillo | 1 o varios | 8,3 |
 | 19 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
 
 ## S · Imprescindibles
 
 Los tamaños de grupo son orientativos para las adaptaciones de Troula Games.
 
-### 1. Palabras prohibidas
+### 1. Censurados
 
 **4 o más · Equipos.** Una persona explica palabras a su equipo a contrarreloj. Un rival vigila que no diga ninguna palabra prohibida. Cada carta tiene 10, y en cada partida salen al azar 5 en el mazo clásico y 8 en el difícil. Las contrarias, como «pesimismo» para «optimismo», salen siempre. El móvil permite marcar aciertos, pases e infracciones y lleva el marcador entre turnos.
 
@@ -76,7 +76,7 @@ Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones
 
 Con un móvil por persona, cada uno recibe su carta a la vez y puede volver a mirarla. Se sigue hablando y votando en persona.
 
-### 3. Tres rondas
+### 3. De más a menos
 
 **4 o más · Equipos.** Se reutiliza el mismo mazo en cada ronda. Primero se describe libremente, luego solo se permite una palabra y finalmente se hace mímica. Una cuarta ronda opcional admite un sonido o una postura estática.
 
@@ -106,45 +106,45 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 **2 o más.** Cada persona da una respuesta válida y pasa el teléfono. Pierde quien lo tenga cuando se agote el tiempo aleatorio y oculto. Se puede jugar con sílabas como «tra», categorías como «países de Europa» o letras disponibles, sin repetir respuestas.
 
-### 8. El falso artista
+### 8. Trazo sospechoso
 
 **4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía. Con un móvil por persona, cada uno dibuja en el suyo y el dibujo crece en todos.
 
-### 9. Preguntas
+### 9. Sabelotodo
 
 **2–20.** Hay 4000 preguntas, 500 de cada una de sus ocho categorías. Con un móvil por persona sale la misma para todos con cuatro respuestas, y acertar da más puntos cuanto antes se haga. Cada móvil mide lo que se tarda desde que enseña las respuestas, así que la conexión no da ventaja a nadie. Con un solo móvil se responde por turnos, en voz alta y sin opciones.
 
 ### 10. Pista única
 
-**3–10 · Cooperativo.** Una persona intenta adivinar una palabra. Las demás escriben en secreto una pista de una sola palabra. Se eliminan todas las copias de las pistas repetidas. Si para «castillo» dos personas escriben «rey», solo se muestran las pistas únicas, como «muralla» o «princesa».
+**3–10 · Cooperativo.** Una persona intenta adivinar una palabra. Los demás escriben en secreto una pista de una sola palabra. Se eliminan todas las copias de las pistas repetidas. Si para «castillo» dos personas escriben «rey», solo se muestran las pistas únicas, como «muralla» o «princesa».
 
-### 11. Respuestas falsas
+### 11. Menuda trola
 
 **3–16.** La aplicación plantea una pregunta curiosa. Cada participante inventa una respuesta creíble y la aplicación mezcla las propuestas con la verdadera. Se puntúa por acertar y por conseguir que otros voten la mentira propia.
 
-### 12. Mentalidad de rebaño
+### 12. Oveja negra
 
 **4–20.** Cada persona responde en secreto a una pregunta abierta. Gana puntos quien coincida con la respuesta mayoritaria. Por ejemplo, ante «¿Qué comida pedirías a domicilio?», si cinco eligen pizza, tres hamburguesa y dos sushi, puntúan quienes eligieron pizza. También se puede jugar con un móvil y papel.
 
 ### 13. Gatillo rápido
 
-**2–20.** Usa las mismas preguntas y respuestas que el juego Preguntas, pero solo puntúa la primera persona que acierte. Quien falla se queda fuera hasta la siguiente, así que correr demasiado también se paga.
+**2–20.** Usa las mismas preguntas y respuestas que el juego Sabelotodo, pero solo puntúa el primero que acierte. Quien falla se queda fuera hasta la siguiente, así que correr demasiado también se paga.
 
 ### 14. La aldea
 
 **5–20.** La aplicación reparte roles secretos y narra las fases de la partida por voz. Por la noche se usan habilidades y durante el día se debate y se vota. La modalidad clásica dura varias noches. La variante de una noche evita eliminaciones intermedias.
 
-### 15. Código secreto
+### 15. En clave
 
-**4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Con un móvil por persona, el tablero está en todos y solo las guías ven la clave. También se puede jugar con uno y consultar la clave en otro.
+**4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Con un móvil por persona, el tablero está en todos y solo los guías ven la clave. También se puede jugar con uno y consultar la clave en otro.
 
 ## B · Complementos
 
 | Juego | Jugadores | Cómo se juega | Principal dificultad |
 |---|---|---|---|
-| 16. Categorías | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
+| 16. Arriba España | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
 | 17. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
-| 18. Dibuja y adivina | 3 o más (4 con un solo móvil) | Dibujar un concepto para que lo adivinen a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
+| 18. Garabato | 3 o más (4 con un solo móvil) | Dibujar un concepto para que lo adivinen a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
 | 19. ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
 
 ## Organización del catálogo
@@ -153,13 +153,13 @@ Para simplificar el menú, algunas propuestas pueden presentarse como modalidade
 
 | Entrada | Modalidades |
 |---|---|
-| Palabras prohibidas | Clásico y difícil |
+| Censurados | Clásico y difícil |
 | El impostor | Clásico, encubierto y El espía |
-| Tres rondas | Clásico, cuarta ronda opcional y palabras personalizadas |
+| De más a menos | Clásico, cuarta ronda opcional y palabras personalizadas |
 | En la frente | Descripción, mímica y sonidos |
 | La bomba | Sílabas, categorías y letras |
 | Sintonía | Cooperativo o por equipos |
-| El falso artista | Uno o varios impostores |
+| Trazo sospechoso | Uno o varios impostores |
 | La aldea | Clásica o una noche |
 | Juegos conectados | Acceso a los juegos con varios dispositivos |
 
@@ -169,14 +169,14 @@ Esfuerzo relativo estimado con componentes compartidos.
 
 | Juego | Esfuerzo | Móviles |
 |---|---|---|
-| El falso artista | Medio | 1 |
+| Trazo sospechoso | Medio | 1 |
 | El impostor | Bajo | 1 |
 | En la frente | Bajo | 1 |
 | La bomba | Muy bajo | 1 |
-| Palabras prohibidas | Medio | 1 |
+| Censurados | Medio | 1 |
 | Pista única | Medio | 1 inicialmente |
 | Sintonía | Medio | 1 |
 | Teléfono escacharrado | Alto | Varios |
-| Tres rondas | Bajo | 1 |
+| De más a menos | Bajo | 1 |
 
 **Modo Troula.** Más adelante, combinar distintos juegos al azar en una misma competición. Se mantienen los equipos y la clasificación global durante toda la fiesta, con una ronda de desempate si hace falta.

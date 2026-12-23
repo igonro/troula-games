@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.add
@@ -40,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -207,11 +209,16 @@ private fun GameCard(game: Game, onGame: (Game) -> Unit, people: Int? = null) {
     // El Modo Esmorga junta los demás juegos, así que ocupa todo el ancho.
     val wide = game == Game.ESMORGA
     val height = if (wide) Modifier.heightIn(min = 144.dp) else Modifier.height(176.dp * fontScale())
-    Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height).alpha(if (people == null) 1f else 0.6f), shape = CardShape, color = game.color, contentColor = Ink) {
-        Box {
-            Icon(
-                painterResource(game.icon),
-                contentDescription = null,
+    Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height).alpha(if (people == null) 1f else 0.6f), shape = CardShape, color = game.color, contentColor = game.onBackground) {
+        Box(
+            Modifier.gameBackground(game) {
+                // Entre el borde y las letras también cabe confeti.
+                val edge = 9.dp.toPx()
+                listOf(Rect(0f, edge, it.width * 0.72f, it.height - edge))
+            },
+        ) {
+            GameIcon(
+                game.icon,
                 Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(if (wide) 112.dp else 76.dp).rotate(-12f),
             )
             Column(Modifier.padding(12.dp), Arrangement.spacedBy(6.dp)) {
@@ -224,7 +231,8 @@ private fun GameCard(game: Game, onGame: (Game) -> Unit, people: Int? = null) {
                 if (people != null) {
                     Text(peopleNeeded(game, people), style = MaterialTheme.typography.labelLarge)
                 } else if (wide) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    // Con letra grande van en dos líneas, para no meterse debajo del dado.
+                    FlowRow(Modifier.fillMaxWidth(0.7f), Arrangement.spacedBy(16.dp)) {
                         PlayersFact(game)
                         DevicesFact(game.devices, short = true)
                     }

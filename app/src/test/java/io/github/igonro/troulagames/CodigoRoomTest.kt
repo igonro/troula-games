@@ -33,7 +33,7 @@ class CodigoRoomTest {
         assertEquals(listOf("BLUE", "RED", "BLUE", "RED", "BLUE"), List(5) { room.view(it).getString("yourTeam") })
         send(4, "guide")
         assertEquals(listOf(false, true, false, false, true), List(5) { room.view(it).getBoolean("isGuide") })
-        // Al irse la guía, la sustituye alguien de su equipo.
+        // Al irse el guía, la sustituye alguien de su equipo.
         send(4, "team", "RED")
         assertEquals(listOf(true, true, false, false, false), List(5) { room.view(it).getBoolean("isGuide") })
         send(2, "team", "RED")

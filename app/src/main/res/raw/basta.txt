@@ -11,7 +11,7 @@ Color
 Deporte o juego
 Película o serie
 Personaje de ficción
-Famoso o famosa
+Famoso
 Cantante o grupo
 Marca
 Fruta o verdura

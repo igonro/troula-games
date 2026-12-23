@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="preguntas_name">Preguntas</string>
+    <string name="preguntas_name">Sabelotodo</string>
     <string name="preguntas_tagline">4000 preguntas de ocho categorías. Cuanto antes aciertes, más puntos.</string>
     <string-array name="preguntas_steps">
         <item>Elegid las categorías y cuántas preguntas queréis. Hay 500 de cada una.</item>
@@ -18,7 +18,7 @@
     <string-array name="gatillo_steps">
         <item>La misma pregunta sale a la vez en todos los móviles. Tenéis unos segundos para leerla y después aparecen cuatro respuestas.</item>
         <item>Tocad la correcta lo antes posible. Solo se puede responder una vez, así que, si fallas, te quedas fuera hasta la siguiente.</item>
-        <item>Se lleva el punto la primera persona que acierte. Si fallan todas, no se lo lleva nadie.</item>
+        <item>Se lleva el punto el primero que acierte. Si fallan todos, no se lo lleva nadie.</item>
         <item>Cada móvil mide lo que tardas desde que ves las respuestas, así que da igual tener peor wifi.</item>
         <item>Gana quien tenga más puntos al final.</item>
     </string-array>

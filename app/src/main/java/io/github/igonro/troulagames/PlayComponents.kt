@@ -138,7 +138,7 @@ private fun PlayFrame(
             ) {
                 BackButton(leave)
                 Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
-                    Icon(painterResource(game.icon), null, Modifier.size(22.dp), Ink)
+                    GameIcon(game.icon, Modifier.size(22.dp), Ink)
                 }
                 Text(
                     stringResource(game.title),

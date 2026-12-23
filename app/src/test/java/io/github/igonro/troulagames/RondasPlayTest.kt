@@ -7,7 +7,7 @@ import org.junit.Test
 class RondasPlayTest : PlayTest() {
     @Test
     fun playsThreeRoundsWithOwnWords() {
-        open("Tres rondas")
+        open("De más a menos")
         tap("Las vuestras")
         tap("Empezar partida")
         repeat(8) {

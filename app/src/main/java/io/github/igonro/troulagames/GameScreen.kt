@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -50,7 +51,7 @@ fun GameScreen(
 ) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-            CompositionLocalProvider(LocalContentColor provides Ink) { Hero(game, onBack) }
+            CompositionLocalProvider(LocalContentColor provides game.onBackground) { Hero(game, onBack) }
             Column(
                 Modifier
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -104,16 +105,21 @@ private fun RoomActions(game: Game, people: Int, onPlay: () -> Unit, onInvite: (
 
 @Composable
 private fun Hero(game: Game, onBack: () -> Unit) {
+    if (game == Game.ESMORGA) LightStatusIcons()
     Box(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
-            .background(game.color),
+            .gameBackground(game) {
+                val text = Rect(0f, it.height - 168.dp.toPx() * fontScale.coerceAtLeast(1f), it.width, it.height)
+                val backButton = Rect(0f, 0f, 60.dp.toPx(), text.top)
+                listOf(text, backButton)
+            },
     ) {
-        Icon(
-            painterResource(game.icon),
-            contentDescription = null,
-            Modifier.align(Alignment.TopEnd).offset(24.dp, 24.dp).size(176.dp).rotate(-12f),
+        GameIcon(
+            game.icon,
+            // El dado es blanco, como el título, así que no pueden tocarse.
+            Modifier.align(Alignment.TopEnd).offset(24.dp, 24.dp).size(if (game == Game.ESMORGA) 144.dp else 176.dp).rotate(-12f),
         )
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))) {
             BackButton(onBack, Modifier.padding(4.dp))

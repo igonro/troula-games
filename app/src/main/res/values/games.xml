@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- En las instrucciones, lo que empieza por «# » es el título de un apartado. -->
-    <string name="palabras_name">Palabras prohibidas</string>
+    <string name="palabras_name">Censurados</string>
     <string name="palabras_tagline">Explícalo sin decir lo evidente.</string>
     <string-array name="palabras_steps">
         <item>Haced dos equipos o más. En cada turno, una persona coge el móvil y su equipo tiene que adivinar.</item>
@@ -46,7 +46,7 @@
         <item>Se habla y se vota en persona, igual que con uno. El anfitrión marca a quien haya señalado la mayoría.</item>
         <item>El espía dice el lugar desde su móvil: abre su carta y toca «Decir el lugar».</item>
     </string-array>
-    <string name="rondas_name">Tres rondas</string>
+    <string name="rondas_name">De más a menos</string>
     <string name="rondas_tagline">Las mismas palabras, cada vez más difícil.</string>
     <string-array name="rondas_steps">
         <item>Haced dos equipos o más. En cada turno, una persona coge el móvil y su equipo adivina todas las palabras que pueda.</item>
@@ -67,7 +67,7 @@
     <string name="frente_name">En la frente</string>
     <string name="frente_tagline">Tú eres quien no ve la palabra.</string>
     <string-array name="frente_steps">
-        <item>Una persona se pone el móvil en la frente, con la pantalla hacia el grupo. Es la única que no ve la palabra.</item>
+        <item>Un jugador se pone el móvil en la frente, con la pantalla hacia el grupo. Es el único que no ve la palabra.</item>
         <item>Los demás le dan pistas y tiene que adivinar todas las que pueda antes de que acabe el tiempo.</item>
         <item>Si acierta, inclina el móvil hacia el suelo. Para pasar, lo inclina hacia el techo. Después vuelve a la frente y sale otra palabra.</item>
         <item>Al terminar, revisad la lista por si hay que corregir algo y pasad el móvil.</item>
@@ -92,9 +92,9 @@
     <string name="sintonia_name">Sintonía</string>
     <string name="sintonia_tagline">¿Pensáis en la misma escala?</string>
     <string-array name="sintonia_steps">
-        <item>En cada turno, una persona es la guía. Mira la pantalla a solas y ve una escala entre dos extremos, como «frío» y «caliente», con un objetivo escondido en algún punto.</item>
-        <item>La guía dice en voz alta algo que encaje justo en ese punto. Si el objetivo está casi en «caliente», podría decir «una sopa».</item>
-        <item>Oculta el objetivo y pasa el móvil. Su equipo debate y mueve la aguja hasta donde cree que está. La guía no puede hablar ni hacer gestos.</item>
+        <item>En cada turno, un jugador es el guía. Mira la pantalla a solas y ve una escala entre dos extremos, como «frío» y «caliente», con un objetivo escondido en algún punto.</item>
+        <item>El guía dice en voz alta algo que encaje justo en ese punto. Si el objetivo está casi en «caliente», podría decir «una sopa».</item>
+        <item>Oculta el objetivo y pasa el móvil. Su equipo debate y mueve la aguja hasta donde cree que está. El guía no puede hablar ni hacer gestos.</item>
         <item>Se descubre el objetivo: 4 puntos si la aguja está en el centro, 3 si está cerca y 2 si está un poco más lejos.</item>
         <item># Todos juntos</item>
         <item>Con un solo equipo sumáis puntos entre todos e intentáis superaros.</item>
@@ -104,10 +104,10 @@
     <string name="bomba_name">La bomba</string>
     <string name="bomba_tagline">Responde y pasa el móvil antes de que explote.</string>
     <string-array name="bomba_steps">
-        <item>Sentaos en círculo. Quien tiene el móvil da una respuesta en voz alta y se lo pasa a la siguiente persona.</item>
+        <item>Sentaos en círculo. Quien tiene el móvil da una respuesta en voz alta y se lo pasa al siguiente.</item>
         <item>No se pueden repetir respuestas ni pasar el móvil sin contestar.</item>
         <item>La bomba explota sin avisar. Quien tenga el móvil en ese momento pierde una vida.</item>
-        <item>Sin vidas, estás fuera. Gana la última persona que quede.</item>
+        <item>Sin vidas, estás fuera. Gana el último que quede.</item>
         <item># Categorías</item>
         <item>Di algo que encaje en la categoría. Para «países de Europa» vale «Francia».</item>
         <item># Sílabas</item>
@@ -115,10 +115,10 @@
         <item># Letras</item>
         <item>Di algo de la categoría y toca la letra por la que empieza. Esa letra ya no la puede usar nadie más en la ronda.</item>
     </string-array>
-    <string name="artista_name">El falso artista</string>
+    <string name="artista_name">Trazo sospechoso</string>
     <string name="artista_tagline">Un trazo cada uno. Uno va a ciegas.</string>
     <string-array name="artista_steps">
-        <item>Cada persona mira a solas lo que hay que dibujar. Todas ven lo mismo menos el falso artista, que solo ve el tema.</item>
+        <item>Cada uno mira a solas lo que hay que dibujar. Todos ven lo mismo menos el falso artista, que solo ve el tema.</item>
         <item>El dibujo se hace entre todos. En tu turno añades un solo trazo, sin levantar el dedo.</item>
         <item>Dibuja algo que demuestre que sabes qué es, pero sin ponérselo fácil al falso artista. Él tiene que disimular.</item>
         <item>Cuando todos han hecho sus trazos, señalad a la vez a quien creáis que fingía.</item>
@@ -131,8 +131,8 @@
     <string name="pista_name">Pista única</string>
     <string name="pista_tagline">Si coincidís, la pista desaparece.</string>
     <string-array name="pista_steps">
-        <item>Jugáis todos juntos. En cada ronda, una persona adivina y las demás la ayudan.</item>
-        <item>Quien adivina no mira. Las demás ven la palabra secreta y escriben una pista de una sola palabra, sin hablarlo entre ellas.</item>
+        <item>Jugáis todos juntos. En cada ronda, un jugador adivina y los demás le ayudan.</item>
+        <item>Quien adivina no mira. Los demás ven la palabra secreta y escriben una pista de una sola palabra, sin hablarlo entre ellos.</item>
         <item>Las pistas repetidas se borran. Si para «castillo» dos personas ponen «rey», desaparecen las dos, así que conviene ser original.</item>
         <item>Quien adivina ve las pistas que quedan y tiene un solo intento.</item>
         <item>Con tres jugadores, cada persona escribe dos pistas.</item>
@@ -141,7 +141,7 @@
         <item># Con un móvil por persona</item>
         <item>Todas las pistas se escriben a la vez y nadie tiene que esperar ni dejar de mirar.</item>
     </string-array>
-    <string name="respuestas_name">Respuestas falsas</string>
+    <string name="respuestas_name">Menuda trola</string>
     <string name="respuestas_tagline">Miente bien y te votarán.</string>
     <string-array name="respuestas_steps">
         <item>Sale una pregunta muy rara que tiene una respuesta verdadera.</item>
@@ -149,7 +149,7 @@
         <item>Aparecen todas mezcladas con la verdadera. Vota la que creas que es cierta.</item>
         <item>Ganas 2 puntos si aciertas y 1 más por cada persona que se haya creído tu mentira.</item>
     </string-array>
-    <string name="rebano_name">Mentalidad de rebaño</string>
+    <string name="rebano_name">Oveja negra</string>
     <string name="rebano_tagline">Gana quien piensa como los demás.</string>
     <string-array name="rebano_steps">
         <item>Sale una pregunta abierta, como «¿qué pedirías a domicilio?», y todos responden en secreto.</item>
@@ -179,23 +179,23 @@
         <item># Con un móvil por persona</item>
         <item>Se juega a la clásica. Cada uno ve su papel y actúa desde su pantalla, así que no hay que cerrar los ojos.</item>
     </string-array>
-    <string name="codigo_name">Código secreto</string>
+    <string name="codigo_name">En clave</string>
     <string name="codigo_tagline">Una palabra para relacionarlas todas.</string>
     <string-array name="codigo_steps">
-        <item>Haced dos equipos, azul y rojo. Cada uno elige una guía, que es la única que puede ver la clave: de qué equipo es cada palabra del tablero.</item>
-        <item>En su turno, la guía dice una sola palabra y un número. «Mar, 2» significa que hay dos palabras suyas que tienen que ver con el mar.</item>
+        <item>Haced dos equipos, azul y rojo. Cada uno elige un guía, que es el único que puede ver la clave: de qué equipo es cada palabra del tablero.</item>
+        <item>En su turno, el guía dice una sola palabra y un número. «Mar, 2» significa que hay dos palabras suyas que tienen que ver con el mar.</item>
         <item>Su equipo toca las palabras de una en una. Puede intentar una más de las que dice el número o plantarse antes.</item>
         <item>Si toca una palabra neutral o del rival, se acaba el turno. Si toca la trampa, pierde la partida.</item>
         <item>Gana el equipo que descubra antes todas sus palabras.</item>
         <item># Con un móvil</item>
-        <item>La guía mira la clave en este móvil, la oculta y se lo pasa a su equipo.</item>
+        <item>El guía mira la clave en este móvil, la oculta y se lo pasa a su equipo.</item>
         <item># Con la clave en otro móvil</item>
-        <item>Las guías abren este juego en el suyo, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</item>
+        <item>Los guías abren este juego en el suyo, tocan «Ver una clave» y escriben el código de la partida. No hace falta conexión.</item>
         <item># Con un móvil por persona</item>
-        <item>Elegís equipo y guía en la sala. El tablero está en todas las pantallas y solo las guías ven la clave en la suya.</item>
-        <item>La guía da la pista en voz alta y marca el número. Cualquiera de su equipo puede tocar las palabras.</item>
+        <item>Elegís equipo y guía en la sala. El tablero está en todas las pantallas y solo los guías ven la clave en la suya.</item>
+        <item>El guía da la pista en voz alta y marca el número. Cualquiera de su equipo puede tocar las palabras.</item>
     </string-array>
-    <string name="categorias_name">Categorías</string>
+    <string name="categorias_name">Arriba España</string>
     <string name="categorias_tagline">Una letra y muchas casillas vacías.</string>
     <string-array name="categorias_steps">
         <item>Sale una letra y seis categorías, como «animal» o «algo que hay en una cocina».</item>
@@ -213,7 +213,7 @@
         <item>Cada orden que no se cumple a tiempo daña la nave. Si se queda sin vida, se acaba la partida.</item>
         <item>Al superar un nivel, la nave se repara un poco, los mandos cambian y hay menos tiempo.</item>
     </string-array>
-    <string name="dibuja_name">Dibuja y adivina</string>
+    <string name="dibuja_name">Garabato</string>
     <string name="dibuja_tagline">No hace falta dibujar bien.</string>
     <string-array name="dibuja_steps">
         <item>Una persona ve una palabra y la dibuja. Los demás intentan adivinarla antes de que acabe el tiempo.</item>
@@ -221,7 +221,7 @@
         <item># Con un móvil</item>
         <item>Haced dos equipos o más. Tu equipo adivina en voz alta mientras dibujas y salen todas las palabras que os dé tiempo. Cada una vale un punto.</item>
         <item># Con un móvil por persona</item>
-        <item>Cada uno juega por su cuenta. Dibuja una persona en cada turno y las demás escriben lo que creen que es en su móvil.</item>
+        <item>Cada uno juega por su cuenta. En cada turno dibuja un jugador y los demás escriben lo que creen que es en su móvil.</item>
         <item>Cuanto antes aciertes, más puntos ganas. Quien dibuja también puntúa si le entienden.</item>
     </string-array>
     <string name="prefieres_name">¿Qué prefieres?</string>

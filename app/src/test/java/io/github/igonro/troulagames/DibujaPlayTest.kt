@@ -10,7 +10,7 @@ import org.junit.Test
 class DibujaPlayTest : PlayTest() {
     @Test
     fun drawsAndGuesses() {
-        open("Dibuja y adivina")
+        open("Garabato")
         tap("Empezar partida")
         tap("Empezar turno")
         tap("Ocultar y dibujar")
