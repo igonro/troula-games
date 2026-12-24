@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.37.0] - 2026-12-24
+
 ### ✨ Nuevo
 
 - Houston: uno ve las averías de la nave y los demás tienen el manual. Arregladla hablando, sin enseñar el móvil y antes de que explote.
