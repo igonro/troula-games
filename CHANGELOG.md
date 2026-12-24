@@ -8,6 +8,7 @@
 - En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
 - Al final de Teléfono escacharrado ves por qué historia vais.
 - En ¡A la carrera! se explica qué da cada apuesta y se ve lo que ha ganado o perdido cada uno.
+- La sexta pringa dice qué cartas te llevas, y ¡Al abordaje! avisa de que robar acaba el turno.
 - En Trazo sospechoso se ve de quién es cada color al votar y al final.
 - En clave cuenta qué palabra ha acabado con el turno o con la partida.
 - En La aldea se lee mejor quién ha votado a quién.

@@ -31,7 +31,7 @@
     <string name="mode_free">Libre</string>
     <string name="mode_competition">Competición</string>
     <string name="mode_free_help">Sin límite: jugáis hasta que queráis parar.</string>
-    <string name="mode_competition_help">Al terminar hay un ganador.</string>
+    <string name="mode_competition_help">Eliges cuánto dura y al final se ve el resultado.</string>
     <string name="end_match">Terminar partida</string>
     <string name="variant">Modalidad</string>
     <string name="series_rounds">Pruebas</string>

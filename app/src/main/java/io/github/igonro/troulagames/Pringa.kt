@@ -139,11 +139,12 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
         val player = current
         val card = chosen.getValue(player)
         val price = cost(row)
+        val taken = rows[row].joinToString(", ")
         scores[player] += price
         rows = rows.mapIndexed { index, cards -> if (index == row) listOf(card) else cards }
         put(player, card)
         stuck = player
-        news = "💦 ¡${names[player]} se pringa! Se lleva la fila ${row + 1}: $price ${if (price == 1) "punto" else "puntos"}."
+        news = "💦 ¡${names[player]} se pringa! Se lleva $taken: $price ${if (price == 1) "punto" else "puntos"}."
     }
 
     private fun put(player: Int, card: Int) {

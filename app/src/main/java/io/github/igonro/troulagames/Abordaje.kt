@@ -216,11 +216,11 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         }
         val wrecks = deck.count { it == Loot.NAUFRAGIO }
         if (plays) {
-            main("Robar una carta", act("draw" to true))
+            main("Robar carta y acabar el turno", act("draw" to true))
         } else {
             panel("Tripulación", names.indices.map { Line(names[it], if (it in outs) "hundido" else cards(it), it == player) })
         }
-        hint("En el mazo quedan ${deck.size} cartas y $wrecks ${if (wrecks == 1) "naufragio" else "naufragios"}.")
+        hint("En el mazo: ${if (deck.size == 1) "1 carta" else "${deck.size} cartas"}, con $wrecks ${if (wrecks == 1) "naufragio" else "naufragios"}.")
     }
 
     override fun ScreenBuilder.end(player: Int) {
