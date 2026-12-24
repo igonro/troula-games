@@ -29,6 +29,7 @@
 ### 🐛 Correcciones
 
 - En ¿Cuánto es? algunas preguntas pedían un año cuando había que decir una cantidad.
+- Al volver a tocar «Competición» ya no se pierde el número de rondas que habías elegido.
 - En ¡Tocado! ves dónde ha caído tu disparo cuando fallas, y ya no se marca una casilla equivocada en tu mar.
 - Garabato y Arriba España ya no se quedan parados si quien ha creado la sala abre las instrucciones durante la ronda.
 - En Ojo de lince sin límite de rondas se puede terminar la partida en cualquier momento.

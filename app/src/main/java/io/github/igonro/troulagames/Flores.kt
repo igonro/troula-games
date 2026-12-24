@@ -217,6 +217,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
         if (player !in pending) return
         when (phase) {
             Phase.FIRST -> {
+                if (scores.all { it == 0 }) hint("Gana quien consiga $WINS estrellas.")
                 title("Elige tu carta")
                 placing(hand)
             }
