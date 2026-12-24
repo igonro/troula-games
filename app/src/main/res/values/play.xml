@@ -400,6 +400,7 @@
     <string name="aldea_nobody_died">Esta noche no ha muerto nadie.</string>
     <string name="aldea_was">Su papel era: %1$s.</string>
     <string name="aldea_out">%1$s queda fuera. Su papel era: %2$s.</string>
+    <string name="aldea_voted_out">Queda fuera. Su papel era: %1$s.</string>
     <string name="aldea_hunter_title">¡El cazador dispara!</string>
     <string name="aldea_hunter_help">Antes de caer, el cazador señala a quién se lleva.</string>
     <string name="aldea_day">Debate</string>
@@ -410,6 +411,8 @@
     <string name="aldea_nobody">A nadie</string>
     <string name="aldea_village_wins">¡Gana la aldea!</string>
     <string name="aldea_wolves_win">¡Ganan los lobos!</string>
+    <string name="aldea_village_why">No queda ningún lobo.</string>
+    <string name="aldea_wolves_why">Los lobos ya son tantos como los demás.</string>
     <string name="aldea_night">Noche %1$d</string>
     <string name="aldea_wolf_alone">Elige a tu víctima.</string>
     <string-array name="aldea_room_night">

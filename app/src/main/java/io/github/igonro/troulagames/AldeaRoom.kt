@@ -271,7 +271,7 @@ fun AldeaScreen(play: RoomPlay) {
                 if (fallen.isEmpty()) Headline(stringResource(R.string.aldea_nobody_out))
                 fallen.forEach {
                     Headline(it.getString("name"))
-                    Hint(stringResource(R.string.aldea_was, roleName(it)))
+                    Hint(stringResource(R.string.aldea_voted_out, roleName(it)))
                 }
                 Panel {
                     view.getJSONArray("votes").objects().forEach {
@@ -283,6 +283,7 @@ fun AldeaScreen(play: RoomPlay) {
             Phase.VOTE -> Unit
             Phase.END -> {
                 Headline(stringResource(if (view.getBoolean("villageWins")) R.string.aldea_village_wins else R.string.aldea_wolves_win))
+                Hint(stringResource(if (view.getBoolean("villageWins")) R.string.aldea_village_why else R.string.aldea_wolves_why))
                 Panel {
                     view.getJSONArray("roles").objects().forEach {
                         Text(stringResource(R.string.aldea_role_of, it.getString("name"), roleName(it)))

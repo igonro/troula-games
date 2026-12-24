@@ -145,12 +145,14 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
             }
             Phase.OUT -> current.fallen.forEach {
                 Headline(current.names[it])
-                Hint(stringResource(R.string.aldea_was, roleName(current.roles[it])))
+                Hint(stringResource(R.string.aldea_voted_out, roleName(current.roles[it])))
             }
             Phase.END -> {
                 Headline(stringResource(if (current.villageWins) R.string.aldea_village_wins else R.string.aldea_wolves_win))
                 if (current.oneNight) {
                     current.fallen.forEach { Hint(stringResource(R.string.aldea_out, current.names[it], roleName(current.roles[it]))) }
+                } else {
+                    Hint(stringResource(if (current.villageWins) R.string.aldea_village_why else R.string.aldea_wolves_why))
                 }
                 Panel {
                     current.names.forEachIndexed { player, name ->
