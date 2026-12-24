@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.38.3] - 2026-12-24
+
 ### 🐛 Correcciones
 
 - En el Bingo se puede marcar cualquier número, haya salido o no, así que ya no sirve tocarlos todos sin mirar. Si completas una línea falsa, se borran los números que estaban mal y pagas al bote lo que cuesta un cartón.
