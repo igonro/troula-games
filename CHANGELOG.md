@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.38.0] - 2026-12-24
+
 ### 🚀 Mejoras
 
 - Todos los juegos explican mejor qué ha pasado: de dónde salen los puntos, por qué gana cada uno y a quién le toca.
