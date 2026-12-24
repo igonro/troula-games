@@ -2,6 +2,13 @@ package io.github.igonro.troulagames
 
 import android.os.SystemClock
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -95,12 +103,17 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
     }
 
     val shown = frames.getOrNull(frame) ?: view
+    // El orden de las cartas de la mano y lo ya animado duran toda la partida.
+    val orders = remember { mutableMapOf<String, List<String>>() }
+    val seen = remember { Seen() }
     PlayScreen(
         game,
         playing = !over || play.onBoard,
         play.onLeave,
         step = step,
         turn = turn,
+        look = view.optString("look"),
+        cheer = view.optString("cheer"),
         actions = {
             shown.getJSONArray("actions").objects().forEach { block ->
                 val text = block.getString("text")
@@ -149,12 +162,14 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
             }
         }
         if (view.has("left")) Clock(view.getInt("left"), effects)
-        shown.getJSONArray("ui").objects().forEach { Block(it, step, effects, fields, { id, value -> fields = fields + (id to value) }, ::send) }
+        CompositionLocalProvider(LocalSeen provides seen) {
+            shown.getJSONArray("ui").objects().forEach { Block(it, step, effects, fields, orders, { id, value -> fields = fields + (id to value) }, ::send) }
+        }
     }
 }
 
 @Composable
-private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map<String, String>, onField: (String, String) -> Unit, send: (JSONObject) -> Unit) {
+private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map<String, String>, orders: MutableMap<String, List<String>>, onField: (String, String) -> Unit, send: (JSONObject) -> Unit) {
     val text = block.optString("text")
     when (block.getString("t")) {
         "big" -> Headline(text)
@@ -171,6 +186,8 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                     val weight = if (line.getBoolean("strong")) FontWeight.Bold else null
                     Text(line.getString("text"), Modifier.weight(1f), fontWeight = weight, style = MaterialTheme.typography.bodyLarge)
+                    val gain = line.optInt("gain")
+                    if (gain != 0) GainChip(gain, "$step/${line.getString("text")}")
                     Text(line.getString("value"), fontWeight = weight, style = MaterialTheme.typography.titleMedium)
                 }
             }
@@ -195,6 +212,13 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "balls" -> Balls(block)
         "ticket" -> Ticket(block, send)
         "letters" -> Letters(block.getJSONArray("words").strings())
+        "cards" -> Cards(block, step, orders, send)
+        "dice" -> DiceRow(block)
+        "wires" -> Wires(block, step, send)
+        "push" -> PushButton(block, send)
+        "lamps" -> Lamps(block)
+        "display" -> Display(text, block.optString("sub"))
+        "keypad" -> block.getString("id").let { id -> Keypad(block, fields[id].orEmpty()) { onField(id, it) } }
         "field" -> {
             val id = block.getString("id")
             val number = block.getBoolean("number")
@@ -271,7 +295,7 @@ private fun Grid(block: JSONObject, step: String, effects: Effects, send: (JSONO
                         val mark = if (picked && !repeats) Mark.CHOSEN else cell.mark()
                         val onClick = if (count > 0) ({ pick(index) }) else action?.let { { send(it) } }
                         val number = if (picked && block.optBoolean("numbered")) "${picks.indexOf(index) + 1}" else if (repeats && index == last) "${picks.size} de $count" else ""
-                        GridCell(cell, mark, number, width, height, largest, onClick, Modifier.size(width, height))
+                        GridCell(cell, mark, number, width, height, largest, onClick, Modifier.size(width, height), block.optString("look"))
                     }
                 }
             }
@@ -279,8 +303,19 @@ private fun Grid(block: JSONObject, step: String, effects: Effects, send: (JSONO
     }
 }
 
+private val KeyFace = Brush.verticalGradient(listOf(Color(0xFFFBFBFD), Color(0xFFDCDDE3)))
+private val RadarGlass = Color(0xFF072A1B)
+private val RadarLine = Color(0xFF2E8F5E)
+private val RadarText = Color(0xFF8CFFB9)
+private val Water = Brush.verticalGradient(listOf(Color(0xFF3E8FC7), Color(0xFF256A9E)))
+private val Wood = Brush.verticalGradient(listOf(Color(0xFFF5DDAE), Color(0xFFE0B676)))
+
+/**
+ * Casilla de una cuadrícula. Con [look] parece otra cosa: «keys» son teclas, «radar» una pantalla de radar, «sea» agua y «tile» fichas
+ * de madera.
+ */
 @Composable
-private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, height: Dp, largest: Dp, onClick: (() -> Unit)?, modifier: Modifier) {
+private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, height: Dp, largest: Dp, onClick: (() -> Unit)?, modifier: Modifier, look: String) {
     val colors = MaterialTheme.colorScheme
     val own = cell.color()
     val (background, content) = when (mark) {
@@ -292,13 +327,35 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
     val text = cell.getString("text")
     val sub = number.ifEmpty { cell.optString("sub") }
     val says = cell.optString("says")
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val (paint, ink, edge) = when {
+        look == "keys" && mark == Mark.NONE && own == null -> Triple(KeyFace, Ink, Color(0xFF9EA4AE))
+        look == "keys" -> Triple(SolidColor(background), Ink, lerp(background, Color.Black, 0.3f))
+        look == "radar" && mark == Mark.CHOSEN -> Triple(SolidColor(Color(0xFF14663F)), Color.White, null)
+        look == "radar" -> Triple(SolidColor(own ?: RadarGlass), if (own != null) Ink else RadarText, null)
+        look == "sea" && mark == Mark.NONE && own == null -> Triple(Water, Color.White, null)
+        look == "tile" && mark == Mark.NONE && own == null -> Triple(Wood, Ink, Color(0xFFA9783A))
+        look == "tile" -> Triple(SolidColor(background), content, lerp(background, Color.Black, 0.3f))
+        else -> Triple(SolidColor(background), content, null)
+    }
+    val down = edge != null && pressed
     Column(
         modifier
             .alpha(if (cell.optBoolean("blank")) 0f else if (cell.optBoolean("dim")) 0.45f else 1f)
+            .then(if (edge != null) Modifier.background(edge, CellShape).padding(bottom = if (down) 1.dp else 4.dp).offset(y = if (down) 3.dp else 0.dp) else Modifier)
             .clip(CellShape)
-            .background(background)
-            .then(if (onClick != null && mark == Mark.NONE) Modifier.border(1.5.dp, colors.outline, CellShape) else Modifier)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .background(paint)
+            .then(
+                when {
+                    look == "radar" && onClick != null && mark == Mark.NONE -> Modifier.border(2.dp, RadarText, CellShape)
+                    look == "radar" -> Modifier.border(1.dp, RadarLine, CellShape)
+                    edge == null && look != "sea" && onClick != null && mark == Mark.NONE -> Modifier.border(1.5.dp, colors.outline, CellShape)
+                    look == "sea" && onClick != null && mark == Mark.NONE -> Modifier.border(1.dp, Color.White.copy(alpha = 0.5f), CellShape)
+                    else -> Modifier
+                },
+            )
+            .then(if (onClick != null) Modifier.clickable(source, LocalIndication.current, onClick = onClick) else Modifier)
             .then(if (says.isNotEmpty()) Modifier.semantics { contentDescription = says } else Modifier),
         Arrangement.Center,
         Alignment.CenterHorizontally,
@@ -306,8 +363,8 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         val length = text.codePointCount(0, text.length).coerceAtLeast(1)
         // La letra se calcula para que quepa siempre, aunque en Android se haya elegido más grande.
         val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / length).coerceAtLeast(if (height < 48.dp) 12.dp else 9.dp).toSp() }
-        if (text.isNotEmpty()) Text(text, color = content, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
-        if (sub.isNotEmpty()) Text(sub, color = content, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
+        if (text.isNotEmpty()) Text(text, color = ink, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
+        if (sub.isNotEmpty()) Text(sub, color = ink, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
     }
 }
 

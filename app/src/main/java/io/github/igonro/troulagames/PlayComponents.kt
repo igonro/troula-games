@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
@@ -54,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -119,14 +122,23 @@ fun PlayScreen(
     turn: Turn? = null,
     /** Lo que sigue a la vista aunque se deslice el resto. */
     pinned: (@Composable ColumnScope.() -> Unit)? = null,
+    /** Fondo de la mesa, como «felt». Ver [lookOf]. */
+    look: String = "",
+    /** Con un texto, cae confeti una vez. Cada texto distinto, otra vez. */
+    cheer: String = "",
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) = LeaveGuard(playing, onExit) { leave ->
     var reading by rememberSaveable { mutableStateOf(false) }
     if (reading) RulesDialog(game) { reading = false }
+    val reduced = LocalReducedMotion.current
+    var cheering by rememberSaveable(cheer) { mutableStateOf(cheer.isNotEmpty() && !reduced) }
     // Leer las instrucciones también detiene el tiempo.
     CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading)) {
-        PlayFrame(game, step, team, turn, pinned, leave, onHelp = { reading = true }, actions, content)
+        Box(Modifier.fillMaxSize()) {
+            PlayFrame(game, step, team, turn, pinned, lookOf(look), leave, onHelp = { reading = true }, actions, content)
+            if (cheering) Confetti(cheer) { cheering = false }
+        }
     }
 }
 
@@ -137,6 +149,7 @@ private fun PlayFrame(
     team: Int?,
     turn: Turn?,
     pinned: (@Composable ColumnScope.() -> Unit)?,
+    look: Look?,
     leave: () -> Unit,
     onHelp: () -> Unit,
     actions: @Composable ColumnScope.() -> Unit,
@@ -166,17 +179,21 @@ private fun PlayFrame(
         if (team != null) TeamBar(team)
         if (turn != null) TurnStrip(turn)
         if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(key(step) { rememberScrollState() })
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                .widthIn(max = 600.dp)
-                .fillMaxWidth()
-                .padding(16.dp),
-            Arrangement.spacedBy(16.dp),
-            content = content,
-        )
+        Box(Modifier.weight(1f).fillMaxWidth().then(if (look != null) Modifier.background(look.backdrop) else Modifier), Alignment.TopCenter) {
+            OnLook(look) {
+                Column(
+                    Modifier
+                        .fillMaxHeight()
+                        .verticalScroll(key(step) { rememberScrollState() })
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                        .widthIn(max = 600.dp)
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    Arrangement.spacedBy(16.dp),
+                    content = content,
+                )
+            }
+        }
         Column(
             Modifier
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
@@ -310,18 +327,23 @@ fun OptionCard(
 
 /** Carta con una palabra grande, que encoge si no cabe. */
 @Composable
-fun WordCard(word: String, color: Color, contentColor: Color = Ink, details: @Composable ColumnScope.() -> Unit = {}) {
-    Surface(Modifier.fillMaxWidth(), CardShape, color, contentColor) {
-        Column(Modifier.padding(20.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
-            Text(
-                word,
-                Modifier.padding(vertical = 8.dp),
-                autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = 40.sp, stepSize = 2.sp),
-                textAlign = TextAlign.Center,
-                maxLines = if (' ' in word) 3 else 1,
-                style = MaterialTheme.typography.displaySmall,
-            )
-            details()
+fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, details: @Composable ColumnScope.() -> Unit = {}) {
+    // Una carta de papel con el marco del color del juego, igual con los dos temas.
+    Box(Modifier.fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(CardPaper, RoundedCornerShape(14.dp))) {
+        MaterialTheme(PaperColors, typography = MaterialTheme.typography) {
+            CompositionLocalProvider(LocalContentColor provides Ink) {
+                Column(Modifier.fillMaxWidth().padding(18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
+                    Text(
+                        word,
+                        Modifier.padding(vertical = 8.dp),
+                        autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = 40.sp, stepSize = 2.sp),
+                        textAlign = TextAlign.Center,
+                        maxLines = if (' ' in word) 3 else 1,
+                        style = MaterialTheme.typography.displaySmall,
+                    )
+                    details()
+                }
+            }
         }
     }
 }

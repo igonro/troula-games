@@ -26,7 +26,9 @@ class TablesTest {
         val fields = mutableMapOf<String, String>()
         for (block in view.getJSONArray("ui").objects()) {
             if (block.getString("t") == "field") fields[block.getString("id")] = if (block.getBoolean("number")) "${random.nextInt(2000)}" else listOf("hola", "casa", "A", "ñandú").random(random)
-            val cells = block.optJSONArray("cells")?.objects() ?: continue
+            if (block.getString("t") == "keypad") fields[block.getString("id")] = "${random.nextInt(2000)}"
+            block.optJSONObject("act")?.let(found::add)
+            val cells = (block.optJSONArray("cells") ?: block.optJSONArray("cards") ?: block.optJSONArray("wires"))?.objects() ?: continue
             assertTrue(cells.isNotEmpty())
             val count = block.optInt("pick")
             if (count > 0) {
@@ -257,11 +259,11 @@ class TablesTest {
         val random = Random(seed)
         for (module in houstonModules(random)) {
             fun screen() = with(module) { ScreenBuilder().apply { this.panel() }.build() }.getJSONArray("ui").objects()
-            val fixed = if (screen().any { it.getString("t") == "field" }) {
+            val fixed = if (screen().any { it.getString("t") == "field" || it.getString("t") == "keypad" }) {
                 (0..999).any { module.touch(act("code" to "%03d".format(it))) == true }
             } else {
                 val ready = act("ready" to true)
-                (0..3000).any { module.touch((screen().flatMap { block -> block.optJSONArray("cells")?.objects().orEmpty() }.mapNotNull { it.optJSONObject("act") } + ready).random(random)) == true }
+                (0..3000).any { module.touch((screen().flatMap { block -> listOfNotNull(block.optJSONObject("act")) + (block.optJSONArray("cells") ?: block.optJSONArray("wires"))?.objects().orEmpty().mapNotNull { it.optJSONObject("act") } } + ready).random(random)) == true }
             }
             assertTrue(module.name, fixed)
         }

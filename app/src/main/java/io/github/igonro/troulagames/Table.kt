@@ -39,8 +39,33 @@ class Cell(
     val says: String = "",
 )
 
-/** Una línea de un panel: lo de la izquierda, lo de la derecha y si es la de quien mira. */
-class Line(val text: String, val value: String = "", val strong: Boolean = false)
+/** Una línea de un panel: lo de la izquierda, lo de la derecha y si es la de quien mira. [gain] sale aparte, con un saltito. */
+class Line(val text: String, val value: String = "", val strong: Boolean = false, val gain: Int = 0)
+
+/**
+ * Carta de una baraja. Con [act] se puede tocar o jugar. [id] la distingue de las iguales para poder ordenarlas, y con [fresh] entra
+ * como si se acabara de robar.
+ */
+class Face(
+    val title: String = "",
+    val icon: String = "",
+    val sub: String = "",
+    val color: Color? = null,
+    val act: JSONObject? = null,
+    val mark: Mark = Mark.NONE,
+    val dim: Boolean = false,
+    val back: Boolean = false,
+    /** Hueco vacío en la mesa. */
+    val slot: Boolean = false,
+    val id: String = "",
+    val fresh: Boolean = false,
+    val says: String = "",
+    /** Lo que va en las esquinas. Si no, el icono. */
+    val corner: String = "",
+)
+
+/** Cable de una avería. */
+class Wire(val color: Color, val says: String, val act: JSONObject?, val cut: Boolean = false)
 
 /**
  * Describe una pantalla con piezas que pintan igual la aplicación (BlocksScreen.kt) y el navegador (web.html). Así cada juego se
@@ -75,6 +100,16 @@ class ScreenBuilder {
         json.put("sound", "$name:$id")
     }
 
+    /** Fondo de la pantalla: «felt» (tapete), «console» (cuadro de mandos), «paper» (papel) o «sea» (mar). */
+    fun look(name: String) {
+        json.put("look", name)
+    }
+
+    /** Confeti, una sola vez por [id]. Solo al terminar algo que se ha ganado. */
+    fun cheer(id: Any) {
+        json.put("cheer", "$id")
+    }
+
     /** Lo lee en voz alta el móvil del anfitrión. */
     fun say(text: String) {
         json.put("say", text)
@@ -87,7 +122,7 @@ class ScreenBuilder {
     fun panel(title: String, lines: List<Line>) = add(
         "panel",
         "title" to title,
-        "lines" to JSONArray(lines.map { act("text" to it.text, "value" to it.value, "strong" to it.strong) }),
+        "lines" to JSONArray(lines.map { act("text" to it.text, "value" to it.value, "strong" to it.strong, "gain" to it.gain) }),
     )
 
     fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
@@ -96,16 +131,67 @@ class ScreenBuilder {
     fun options(cells: List<Cell>, columns: Int = 1) = add("options", "columns" to columns, "cells" to cells.json())
 
     /** Cuadrícula de casillas cuadradas o, con [flat], más bajas. Con [thin] son las más bajas, para muchas filas. */
-    fun grid(columns: Int, cells: List<Cell>, flat: Boolean = false, thin: Boolean = false) = add("grid", "columns" to columns, "cells" to cells.json(), "flat" to flat, "thin" to thin)
+    fun grid(columns: Int, cells: List<Cell>, flat: Boolean = false, thin: Boolean = false, look: String = "") =
+        add("grid", "columns" to columns, "cells" to cells.json(), "flat" to flat, "thin" to thin, "look" to look)
 
     /**
      * Cuadrícula en la que se tocan varias casillas antes de enviar nada. Al completar [count] manda «picks» en el orden en que se
      * han tocado. Con [order] solo vale tocarlas en ese orden, y los fallos se cuentan en «errors».
      */
-    fun picker(columns: Int, cells: List<Cell>, count: Int, repeats: Boolean = false, numbered: Boolean = false, order: List<Int>? = null, flat: Boolean = false) = add(
+    fun picker(columns: Int, cells: List<Cell>, count: Int, repeats: Boolean = false, numbered: Boolean = false, order: List<Int>? = null, flat: Boolean = false, look: String = "") = add(
         "grid", "columns" to columns, "cells" to cells.json(), "flat" to flat, "pick" to count, "repeats" to repeats, "numbered" to numbered,
-        "order" to JSONArray(order.orEmpty()),
+        "order" to JSONArray(order.orEmpty()), "look" to look,
     )
+
+    /**
+     * Cartas en la mesa o, con [hand], la mano de quien mira, que puede ordenarlas a su gusto. Con [play] se elige una y se juega con
+     * un botón que lo dice. Sin él, tocar una carta la envía. [size]: 0, pequeñas; 1, normales; 2, una grande.
+     */
+    fun cards(faces: List<Face>, hand: String = "", play: String = "", size: Int = 1) = add(
+        "cards", "hand" to hand, "play" to play, "size" to size,
+        "cards" to JSONArray(
+            faces.map {
+                act("title" to it.title).apply {
+                    if (it.icon.isNotEmpty()) put("icon", it.icon)
+                    if (it.sub.isNotEmpty()) put("sub", it.sub)
+                    it.color?.let { color -> put("color", color.css()) }
+                    it.act?.let { action -> put("act", action) }
+                    if (it.mark != Mark.NONE) put("mark", it.mark.name)
+                    if (it.dim) put("dim", true)
+                    if (it.back) put("back", true)
+                    if (it.slot) put("slot", true)
+                    if (it.id.isNotEmpty()) put("id", it.id)
+                    if (it.fresh) put("new", true)
+                    if (it.says.isNotEmpty()) put("says", it.says)
+                    if (it.corner.isNotEmpty()) put("corner", it.corner)
+                }
+            },
+        ),
+    )
+
+    /** Dados. Con 0, tapado. Cada [roll] distinto rueda una vez antes de enseñar los números. */
+    fun dice(values: List<Int>, roll: String = "", color: Color? = null, marks: List<Mark>? = null, big: Boolean = false, says: String = "") = add(
+        "dice", "values" to JSONArray(values), "roll" to roll, "color" to color.css(), "big" to big, "says" to says,
+        "marks" to JSONArray(marks.orEmpty().map { if (it == Mark.NONE) "" else it.name }),
+    )
+
+    fun wires(wires: List<Wire>) = add(
+        "wires",
+        "wires" to JSONArray(wires.map { act("color" to it.color.css(), "says" to it.says, "cut" to it.cut).apply { it.act?.let { action -> put("act", action) } } }),
+    )
+
+    /** Botón grande de los que se aprietan, con una pantallita que dice [count]. */
+    fun push(color: Color, label: String, act: JSONObject?, count: String = "", sub: String = "") =
+        add("push", "color" to color.css(), "label" to label, "count" to count, "sub" to sub).also { if (act != null) content.getJSONObject(content.length() - 1).put("act", act) }
+
+    /** Luces encendidas, con el nombre de su color. */
+    fun lamps(lamps: List<Pair<String, Color>>) = add("lamps", "lamps" to JSONArray(lamps.map { (text, color) -> act("text" to text, "color" to color.css()) }))
+
+    /** Teclado de números que escribe en el campo [id], como [field]. */
+    fun keypad(id: String, label: String, max: Int) = add("keypad", "id" to id, "label" to label, "max" to max)
+
+    /** Pantalla de cristal oscuro con letras verdes. */
+    fun display(text: String, sub: String = "") = add("display", "text" to text, "sub" to sub)
 
     /** Bolas de bingo con sus números y un texto al lado. */
     fun balls(numbers: List<Int>, text: String, color: Color) = add("balls", "numbers" to JSONArray(numbers), "text" to text, "color" to color.css())
@@ -238,6 +324,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         val best = standing().max()
         val winners = names.indices.filter { standing()[it] == best }
         sound("hit", "end")
+        cheer("end")
         big(if (winners.size == names.size && winners.size > 1) "¡Empate!" else if (winners.size > 1) "Ganan ${winners.names()}" else "Gana ${names[winners.single()]}")
         ranking(player)
     }
@@ -252,9 +339,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         panel(
             title,
             names.indices.sortedByDescending { standing[it] }.map {
-                val gain = gains?.get(it) ?: 0
-                val change = if (gain == 0) "" else if (gain > 0) " (+$gain)" else " (−${-gain})"
-                Line("${standing.count { other -> other > standing[it] } + 1}. ${names[it]}", "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}$change".replace('-', '−'), strong = !onePhone && it == player)
+                Line("${standing.count { other -> other > standing[it] } + 1}. ${names[it]}", "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), strong = !onePhone && it == player, gain = gains?.get(it) ?: 0)
             },
         )
     }
