@@ -5,7 +5,7 @@ import kotlin.math.abs
 import kotlin.random.Random
 import org.json.JSONObject
 
-/** Una prueba corta. [judge] da el resultado de lo que se ha hecho: milisegundos o, en La trituradora, monedas. */
+/** Una prueba corta. [judge] da el resultado de lo que se ha hecho: milisegundos (negativos si uno se queda corto) o, en La trituradora, monedas. */
 private class Challenge(val judge: (JSONObject) -> Int, val show: ScreenBuilder.() -> Unit)
 
 private const val MISS_MS = 2_000
@@ -119,7 +119,7 @@ private val Solos = mapOf(
     Game.CRONO to SoloSpec(3, aim = true) { index, random ->
         val target = listOf(5, 7, 9)[index] + random.nextInt(2)
         val seen = 3
-        Challenge({ abs(it.ms() + seen * 1000 - target * 1000) }) {
+        Challenge({ it.ms() + seen * 1000 - target * 1000 }) {
             repeat(seen) { second ->
                 frame(1000) {
                     hint("Para el reloj justo en el segundo $target")
@@ -127,7 +127,7 @@ private val Solos = mapOf(
                 }
             }
             hint("Sigue contando mentalmente y párate en el $target")
-            big("?")
+            big("⏱️")
             main("¡Parar!", act("stop" to true))
         }
     },
@@ -165,7 +165,9 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
 
     /** Cada prueba empieza de cero en la pantalla de quien la hace. */
     override fun stepFor(player: Int) = "$step${results[player].size}$closed"
-    override fun standing() = results.map { if (spec.prize) it.sum() else if (it.size < challenges.size) Int.MIN_VALUE + it.size else -it.sum() }
+    override fun standing() = results.map { if (spec.prize) it.sum() else if (it.size < challenges.size) Int.MIN_VALUE + it.size else -total(it) }
+
+    private fun total(results: List<Int>) = results.sumOf(::abs)
 
     override fun play(player: Int, action: JSONObject) {
         if (pending.isEmpty()) {
@@ -187,7 +189,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         closed = true
     }
 
-    private fun shown(value: Int) = if (spec.prize) "$value monedas" else "%.2f s".format(value / 1000f).replace('.', ',')
+    private fun shown(value: Int) = if (spec.prize) "$value monedas" else "%.2f s".format(abs(value) / 1000f).replace('.', ',')
 
     override fun ScreenBuilder.show(player: Int) {
         val mine = results[player]
@@ -196,7 +198,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             val winners = names.indices.filter { standing()[it] == best }
             big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
             val order = names.indices.sortedByDescending { standing()[it] }
-            panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(results[it].sum()), !onePhone && it == player) })
+            panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(total(results[it])), !onePhone && it == player) })
             if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Gana el tiempo más corto. Cada fallo suma segundos.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
@@ -205,8 +207,8 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         together(player, "Ronda ${(mine.size + 1).coerceAtMost(challenges.size)} de ${challenges.size}")
         val failed = player in missed || spec.prize && mine.lastOrNull() == 0
         if (mine.size == challenges.size) {
-            hint("Última ronda: ${if (spec.aim) "" else if (failed) "❌ " else "✅ "}${shown(mine.last())}")
-            card(shown(mine.sum()), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
+            hint("Última ronda: ${if (spec.aim) (if (mine.last() < 0) "te has quedado corto " else "te has pasado ") else if (failed) "❌ " else "✅ "}${shown(mine.last())}")
+            card(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
             if (onePhone) main("Listo", act("seen" to true))
             return
         }
@@ -216,7 +218,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             sound(if (failed) "foul" else "hit", "${mine.size}")
             // Antes de la siguiente prueba, para que nadie se quede sin saber cómo le ha ido.
             frame(if (spec.aim) 1500 else 900) {
-                if (spec.aim) hint("Te has desviado")
+                hint("Ronda ${mine.size}${if (!spec.aim) "" else if (mine.last() < 0) ": te has quedado corto" else ": te has pasado"}")
                 big(if (spec.aim) shown(mine.last()) else "${if (failed) "❌" else "✅"} ${shown(mine.last())}")
             }
         }
@@ -292,7 +294,7 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
             big("🔥 ¡Quema!")
             hint("La tenía ${names[holder]}")
             panel("Quemaduras", names.indices.map { Line(names[it], "${-scores[it]}", it == player) })
-            if (player == 0) main(if (burns + 1 == BURNS) "Ver resultado" else "Otra patata", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
+            if (player == 0) main(if (burns + 1 == BURNS) "Ver resultado" else "Patata ${burns + 2} de $BURNS", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
         if (player != holder) {

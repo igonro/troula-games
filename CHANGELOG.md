@@ -14,6 +14,8 @@
 - En ¡A la carrera! se ve siempre el orden de los animales, qué da cada apuesta y lo que ha ganado o perdido cada uno.
 - La sexta pringa dice qué cartas te llevas, y ¡Al abordaje! avisa de que robar acaba el turno.
 - En El detective, con un solo móvil, la solución no se ve hasta que la pides.
+- En el Bingo se ve cuánto queda para repasar los cartones tras la última bola.
+- En Cronómetro ciego sabes si te has pasado o te has quedado corto.
 - En los minijuegos ves cómo te ha ido nada más terminar cada ronda, Cuenta y calla da más tiempo para mirar, y Modo Esmorga explica mejor el tablero y las estrellas del final.
 - En la última ronda de Modo Esmorga, los regalos dan monedas en vez de un objeto que ya no podías usar.
 - En Caos cooperativo tu orden se queda siempre a la vista, aunque bajes a buscar un mando.
