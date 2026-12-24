@@ -18,6 +18,8 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -279,10 +281,13 @@ fun Cards(block: JSONObject, step: String, orders: MutableMap<String, List<Strin
         face.optString("id").ifEmpty { val text = face.optString("title"); "$text#${faces.take(index).count { it.optString("title") == text }}" }
     }
     if (hand.isEmpty()) {
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val label = block.optString("label")
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+        if (label.isNotEmpty()) Text(label, Modifier.width(88.dp), style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        BoxWithConstraints(Modifier.weight(1f)) {
             val gap = 6.dp
             val width = minOf(cardWidth(size, maxWidth), (maxWidth - gap * (faces.size - 1)) / faces.size.coerceAtLeast(1))
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(gap, if (label.isEmpty()) Alignment.CenterHorizontally else Alignment.Start)) {
                 faces.forEachIndexed { index, face ->
                     val action = face.optJSONObject("act")
                     key(ids[index]) {
@@ -304,13 +309,14 @@ fun Cards(block: JSONObject, step: String, orders: MutableMap<String, List<Strin
                 }
             }
         }
+        }
         return
     }
-    Hand(hand, faces, ids, block.optString("play"), step, orders, send)
+    Hand(hand, faces, ids, block.optString("play"), if (size == 0) 70.dp else 96.dp, step, orders, send)
 }
 
 @Composable
-private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play: String, step: String, orders: MutableMap<String, List<String>>, send: (JSONObject) -> Unit) {
+private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play: String, largest: Dp, step: String, orders: MutableMap<String, List<String>>, send: (JSONObject) -> Unit) {
     val reduced = LocalReducedMotion.current
     val byId = ids.zip(faces).toMap()
     var order by remember(hand) { mutableStateOf(emptyList<String>()) }
@@ -333,9 +339,9 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val count = shown.size.coerceAtLeast(1)
         // Si no caben bien en una fila, van en dos, como cuando se sujetan con las dos manos.
-        val perRow = if (count > 6 && (maxWidth - 96.dp) / (count - 1) < 40.dp) (count + 1) / 2 else count
+        val perRow = if (count > 6 && (maxWidth - largest) / (count - 1) < 40.dp) (count + 1) / 2 else count
         // Más pequeñas cuantas más haya, para que de cada una se vea bastante.
-        val width = minOf(96.dp, maxWidth / perRow.coerceAtMost(3).coerceAtLeast(1) - 8.dp, maxWidth / (1 + 0.8f * (perRow - 1))).coerceAtLeast(56.dp)
+        val width = minOf(largest, maxWidth / perRow.coerceAtMost(3).coerceAtLeast(1) - 8.dp, maxWidth / (1 + 0.8f * (perRow - 1))).coerceAtLeast(56.dp)
         val step2 = if (perRow == 1) 0.dp else minOf(width + 6.dp, (maxWidth - width) / (perRow - 1))
         val rowWidth = width + step2 * (perRow - 1)
         val rows = (count + perRow - 1) / perRow
@@ -392,7 +398,7 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
                                 }
                             }
                             .clickable(onClickLabel = if (isSelected) "Soltar" else "Elegir") { selected = if (isSelected) null else id }
-                            .semantics {
+                            .clearAndSetSemantics {
                                 contentDescription = face.cardSays()
                                 this.selected = isSelected
                                 customActions = listOfNotNull(
@@ -408,6 +414,10 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
     }
     val chosen = selected?.let(byId::get) ?: return
     val index = shown.indexOf(selected)
+    // Al elegir una carta, sus botones pueden quedar por debajo de la pantalla: se acercan a la vista.
+    val view = remember { BringIntoViewRequester() }
+    LaunchedEffect(selected) { view.bringIntoView() }
+    Column(Modifier.bringIntoViewRequester(view), verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         FilledTonalIconButton({ move(selected!!, index - 1) }, Modifier.semantics { contentDescription = "Mover a la izquierda" }, enabled = index > 0) { Text("◀") }
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -422,6 +432,7 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
         FilledTonalButton({ send(action) }, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = CardShape) {
             Text("$play ${chosen.optString("title")}", style = MaterialTheme.typography.titleMedium)
         }
+    }
     }
 }
 
@@ -811,4 +822,48 @@ fun GainChip(gain: Int, id: String) {
         color = Ink,
         fontWeight = FontWeight.Bold,
     )
+}
+
+/** Carta redonda con los símbolos repartidos, cada uno de un tamaño y girado a su manera, como en la mesa. */
+@Composable
+fun Spots(block: JSONObject, send: (JSONObject) -> Unit) {
+    val cells = block.getJSONArray("cells").objects()
+    val accent = block.colorOr(Color(0xFF3FD3A5))
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val size = minOf(maxWidth * if (block.optBoolean("big")) 0.86f else 0.56f, if (block.optBoolean("big")) 340.dp else 220.dp)
+        Box(Modifier.size(size).shadow(4.dp, CircleShape).background(accent, CircleShape).padding(size * 0.025f).background(CardPaper, CircleShape)) {
+            cells.forEachIndexed { index, cell ->
+                // Siempre igual para el mismo símbolo, para que no baile al volver a pintar.
+                val seed = cell.getString("text").hashCode()
+                val scale = 0.17f + (abs(seed) % 7) * 0.012f
+                val angle = (abs(seed / 7) % 80) - 40f
+                val center = if (index == 0) Offset(0.5f, 0.5f) else {
+                    val turn = (index - 1) * 2 * Math.PI / (cells.size - 1) + 0.4
+                    Offset(0.5f + 0.31f * kotlin.math.cos(turn).toFloat(), 0.5f + 0.31f * kotlin.math.sin(turn).toFloat())
+                }
+                val action = cell.optJSONObject("act")
+                val mark = cell.markOf()
+                val box = size * (scale + 0.06f)
+                Box(
+                    Modifier
+                        .offset(size * center.x - box / 2, size * center.y - box / 2)
+                        .size(box)
+                        .alpha(if (cell.optBoolean("dim")) 0.45f else 1f)
+                        .then(if (mark == Mark.RIGHT) Modifier.background(GoColor, CircleShape) else Modifier)
+                        .clip(CircleShape)
+                        .clearAndSetSemantics {
+                            contentDescription = cell.optString("says").ifEmpty { cell.getString("text") }
+                            if (action != null) {
+                                role = Role.Button
+                                onClick { send(action); true }
+                            }
+                        }
+                        .then(if (action != null) Modifier.clickable { send(action) } else Modifier),
+                    Alignment.Center,
+                ) {
+                    Text(cell.getString("text"), Modifier.rotate(angle), fontSize = sp(size * scale), lineHeight = 1.em)
+                }
+            }
+        }
+    }
 }

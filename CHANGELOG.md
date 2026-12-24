@@ -2,6 +2,23 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Las cartas parecen cartas de verdad: en ¡Al abordaje!, La sexta pringa y Flores y calaveras tienes tu mano en abanico, la ordenas arrastrando o con las flechas y juegas la que elijas.
+- Los dados ruedan de verdad en Dados mentirosos y en ¡A la carrera!.
+- En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.
+
+### 🚀 Mejoras
+
+- Cada juego tiene su mesa: tapete verde para las cartas y los dados, mar para ¡Tocado! y consola para Houston.
+- En ¡Lince! las tarjetas son redondas, con los dibujos repartidos como en la mesa.
+- Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
+- Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
+
+### 🐛 Correcciones
+
+- En Houston, tocar otra vez un cable ya cortado ya no cuenta como otro fallo.
+
 ## [0.38.2] - 2026-12-24
 
 ### 🚀 Mejoras

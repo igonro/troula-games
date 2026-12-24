@@ -214,6 +214,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "letters" -> Letters(block.getJSONArray("words").strings())
         "cards" -> Cards(block, step, orders, send)
         "dice" -> DiceRow(block, send)
+        "spots" -> Spots(block, send)
         "wires" -> Wires(block, step, send)
         "push" -> PushButton(block, send)
         "lamps" -> Lamps(block)

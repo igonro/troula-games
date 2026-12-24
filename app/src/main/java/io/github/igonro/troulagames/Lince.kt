@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
 import org.json.JSONObject
 
@@ -89,10 +90,12 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
             sound(if (player == winner) "hit" else "pass", "$round")
             if (player == winner) you("¡Te la llevas!") else wait("Se la lleva ${names[winner]}")
             card(Symbols[symbol], if (player == winner) "La carta del centro es ahora la tuya" else "El símbolo que compartían las dos cartas", Game.LINCE.color)
+            look("felt")
             ranking(player, "Cartas")
             if (rounds == FREE_ROUNDS && player == 0) button("Terminar partida", act("finish" to true))
             return
         }
+        look("felt")
         val waits = blocked[player] > 0
         if (waits) {
             sound("foul", misses[player])
@@ -101,9 +104,8 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
             you("Toca en tu carta el símbolo que se repite")
         }
         hint(if (rounds == FREE_ROUNDS) "Carta $round del centro" else "Carta $round de $rounds")
-        grid(4, center.map { Cell(Symbols[it], color = Game.LINCE.color) })
-        title("Tu carta")
-        grid(4, hands[player].map { Cell(Symbols[it], if (waits || player in found) null else act("symbol" to it), dim = waits, mark = if (player in found && it in center) Mark.RIGHT else Mark.NONE) })
+        spots(center.map { Cell(Symbols[it]) }, Game.LINCE.color, big = false)
+        spots(hands[player].map { Cell(Symbols[it], if (waits || player in found) null else act("symbol" to it), dim = waits, mark = if (player in found && it in center) Mark.RIGHT else Mark.NONE) }, Color(0xFF63BDFF), big = true)
         // Debajo de las cartas, para no quitarles sitio.
         if (rounds == FREE_ROUNDS && player == 0) options(listOf(Cell("Terminar partida", act("finish" to true))))
     }

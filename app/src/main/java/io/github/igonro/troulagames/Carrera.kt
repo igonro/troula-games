@@ -55,6 +55,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         legBets.clear()
         finalBets.clear()
         news = "¡Empieza la carrera!"
+        rolled = null
         phase = Phase.TURN
     }
 
@@ -110,10 +111,16 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         choosing = false
     }
 
+    /** El último dado que ha salido: de qué animal y cuánto. */
+    private var rolled: Pair<Int, Int>? = null
+    private var rolledTurn = -1
+
     private fun roll() {
         val racer = waiting.random(random)
         waiting.remove(racer)
         val steps = random.nextInt(1, 4)
+        rolled = racer to steps
+        rolledTurn = turn + 1
         val square = squares.indexOfFirst { racer in it }
         val from = squares[square]
         // Se lleva a quienes tenga encima.
@@ -174,7 +181,13 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         }
     }
 
+    /** El dado del animal que acaba de correr, que rueda una vez. */
+    private fun ScreenBuilder.die() = rolled?.takeIf { rolledTurn == turn }?.let { (racer, steps) ->
+        dice(listOf(steps), roll = "carrera$moves", color = Racers[racer].color, says = "Dado de ${Racers[racer].name}: $steps")
+    }
+
     override fun ScreenBuilder.show(player: Int) {
+        look("felt")
         if (phase != Phase.TURN) {
             val winner = Racers[ranked.first()]
             sound("hit", "$phase$turn")
@@ -200,6 +213,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         val plays = player == active
         if (moves > 0) sound("tick", moves)
         hint(news)
+        die()
         track()
         hint("Orden: $order\nPor tirar: ${waiting.joinToString("") { Racers[it].icon }}")
         if (plays && choosing) {

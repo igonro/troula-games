@@ -145,10 +145,10 @@ class ScreenBuilder {
 
     /**
      * Cartas en la mesa o, con [hand], la mano de quien mira, que puede ordenarlas a su gusto. Con [play] se elige una y se juega con
-     * un botón que lo dice. Sin él, tocar una carta la envía. [size]: 0, pequeñas; 1, normales; 2, una grande.
+     * un botón que lo dice. Sin él, tocar una carta la envía. [size]: 0, pequeñas; 1, normales; 2, una grande. Sin cartas, no pinta nada.
      */
-    fun cards(faces: List<Face>, hand: String = "", play: String = "", size: Int = 1) = add(
-        "cards", "hand" to hand, "play" to play, "size" to size,
+    fun cards(faces: List<Face>, hand: String = "", play: String = "", size: Int = 1, label: String = "") = if (faces.isEmpty()) Unit else add(
+        "cards", "hand" to hand, "play" to play, "size" to size, "label" to label,
         "cards" to JSONArray(
             faces.map {
                 act("title" to it.title).apply {
@@ -168,6 +168,9 @@ class ScreenBuilder {
             },
         ),
     )
+
+    /** Carta redonda con símbolos de distintos tamaños, como las del Dobble. [big] es la grande, la que se toca. */
+    fun spots(cells: List<Cell>, color: Color, big: Boolean) = add("spots", "cells" to cells.json(), "color" to color.css(), "big" to big)
 
     /** Dados. Con 0, tapado. Cada [roll] distinto rueda una vez antes de enseñar los números. */
     fun dice(

@@ -255,6 +255,11 @@ button.cell.radar { border: 2px solid #8CFFB9; }
 .cell.sea { background: linear-gradient(#3E8FC7, #256A9E); color: #fff; }
 button.cell.sea { border: 1px solid #ffffff80; }
 .cell.tile { background: linear-gradient(#F5DDAE, #E0B676); color: var(--ink); border: 0; box-shadow: 0 4px 0 #A9783A; margin-bottom: 4px; }
+.spots { position: relative; margin: 0 auto; border-radius: 50%; background: #FFFCF3; border: 6px solid var(--accent); box-shadow: 0 3px 10px #0004; }
+.spot { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; padding: 0; min-height: 0; background: none; line-height: 1; touch-action: manipulation; }
+.spot > span { display: block; }
+.spot.right { background: #3FD3A5; }
+.spot.dim { opacity: .45; }
 /* Lo que se acaba de ganar. */
 .gain { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #3FD3A5; color: var(--ink); font-weight: bold; animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
 .gain.lose { background: #E8857F; }
@@ -920,6 +925,12 @@ const cardIds = cards => cards.map((card, i) => card.id || `${card.title}#${card
 /** Orden que ha elegido cada uno para su mano. */
 const handOrders = {}
 
+// Al elegir una carta, sus botones pueden quedar por debajo de la pantalla: se acercan a la vista.
+function reveal() {
+  const element = document.querySelector('button.play') || document.querySelector('.chosen-card')
+  if (element && element.scrollIntoView) element.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' })
+}
+
 function handPiece(it, act, state) {
   const ids = cardIds(it.cards)
   const byId = Object.fromEntries(ids.map((id, i) => [id, it.cards[i]]))
@@ -934,8 +945,9 @@ function handPiece(it, act, state) {
   }
   const full = Math.min(innerWidth, 600) - 32
   const count = Math.max(1, order.length)
-  const perRow = count > 6 && (full - 96) / (count - 1) < 40 ? Math.ceil(count / 2) : count
-  const width = Math.max(56, Math.min(96, full / Math.min(3, perRow) - 8, full / (1 + 0.8 * (perRow - 1))))
+  const largest = it.size === 0 ? 70 : 96
+  const perRow = count > 6 && (full - largest) / (count - 1) < 40 ? Math.ceil(count / 2) : count
+  const width = Math.max(56, Math.min(largest, full / Math.min(3, perRow) - 8, full / (1 + 0.8 * (perRow - 1))))
   const step = perRow === 1 ? 0 : Math.min(width + 6, (full - width) / (perRow - 1))
   const rows = Math.ceil(count / perRow)
   const height = width * 1.4
@@ -954,7 +966,7 @@ function handPiece(it, act, state) {
     const card = byId[id]
     return paperCard(card, width, {
       key: id, class: [selected && 'lifted', dragging && 'dragging', card.new && dealing(state, id) && 'dealt'].filter(Boolean).join(' '), 'aria-pressed': String(selected),
-      onclick: e => { if (e.detail === 0) { state.selected = selected ? null : id; render() } },
+      onclick: e => { if (e.detail === 0) { state.selected = selected ? null : id; render(); if (state.selected) reveal() } },
       style: `left:${left}px;margin-top:${top}px;z-index:${dragging ? 200 : selected ? 100 : index};transform:rotate(${dragging || selected ? 0 : tilt}deg)`,
       onpointerdown: e => {
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -978,6 +990,7 @@ function handPiece(it, act, state) {
         state.drag = null
         if (now && !now.moved) state.selected = state.selected === id ? null : id
         render()
+        if (now && !now.moved && state.selected) reveal()
       },
       onpointercancel: () => { state.drag = null; render() },
     })
@@ -1196,15 +1209,33 @@ const drawn = {
   },
   cards: (it, act, state) => {
     if (it.hand) return handPiece(it, act, state)
-    const full = Math.min(innerWidth, 600) - 32
+    const full = Math.min(innerWidth, 600) - 32 - (it.label ? 98 : 0)
     const size = it.size === 0 ? 64 : it.size === 2 ? Math.max(150, Math.min(230, full * 0.58)) : 96
     const width = Math.min(size, (full - 6 * (it.cards.length - 1)) / Math.max(1, it.cards.length))
     const ids = cardIds(it.cards)
-    return h('div', { class: 'cards' }, it.cards.map((card, i) => paperCard(card, width, {
+    const row = h('div', { class: 'cards', style: it.label ? 'justify-content:flex-start' : '' }, it.cards.map((card, i) => paperCard(card, width, {
       key: ids[i], class: card.new && dealing(state, ids[i]) ? 'dealt' : '', onclick: card.act && (() => act(card.act)),
     })))
+    return it.label ? h('div', { class: 'pdice' }, h('span', { class: 'who' }, it.label), row) : row
   },
   dice: dicePiece,
+  spots: (it, act) => {
+    const size = Math.min((Math.min(innerWidth, 600) - 32) * (it.big ? 0.86 : 0.56), it.big ? 340 : 220)
+    // Mismo tamaño y giro que en la aplicación para cada símbolo.
+    const hash = text => { let value = 0; for (let i = 0; i < text.length; i++) value = (Math.imul(31, value) + text.charCodeAt(i)) | 0; return value }
+    return h('div', { class: 'spots', style: `width:${size}px;height:${size}px;--accent:${it.color}` }, it.cells.map((cell, i) => {
+      const seed = hash(cell.text)
+      const scale = 0.17 + (Math.abs(seed) % 7) * 0.012
+      const angle = (Math.abs(Math.trunc(seed / 7)) % 80) - 40
+      const turn = (i - 1) * 2 * Math.PI / (it.cells.length - 1) + 0.4
+      const [x, y] = i === 0 ? [0.5, 0.5] : [0.5 + 0.31 * Math.cos(turn), 0.5 + 0.31 * Math.sin(turn)]
+      const box = size * (scale + 0.06)
+      return h(cell.act ? 'button' : 'span', {
+        class: dressed(cell, 'spot'), onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says || cell.text,
+        style: `left:${size * x - box / 2}px;top:${size * y - box / 2}px;width:${box}px;height:${box}px;font-size:${size * scale}px`,
+      }, h('span', { style: `transform:rotate(${angle}deg)` }, cell.text))
+    }))
+  },
   wires: wiresPiece,
   push: (it, act) => h('div', { class: 'push' },
     h('button', {

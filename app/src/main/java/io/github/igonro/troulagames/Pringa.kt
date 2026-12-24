@@ -153,10 +153,11 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
         pause()
     }
 
-    private fun cell(card: Int, act: JSONObject? = null, mark: Mark = Mark.NONE, dim: Boolean = false) =
-        Cell("$card", act, Sticky[listOf(1, 2, 3, 5, 7).indexOf(stickiness(card))], mark, sub = "💧${stickiness(card)}", dim = dim, says = "$card, ${stickiness(card)} puntos malos")
+    private fun face(card: Int, act: JSONObject? = null, mark: Mark = Mark.NONE) =
+        Face("$card", sub = "💧${stickiness(card)}", color = Sticky[listOf(1, 2, 3, 5, 7).indexOf(stickiness(card))].takeIf { it != Color.White } ?: Color(0xFFB9C3D6), act = act, mark = mark, id = "$card", corner = "$card", says = "$card, ${stickiness(card).let { if (it == 1) "1 punto malo" else "$it puntos malos" }}")
 
     override fun ScreenBuilder.show(player: Int) {
+        look("felt")
         roundTitle()
         if (phase == Phase.RESULT) {
             sound("hit", "end$round")
@@ -173,20 +174,17 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
             else -> together(player, "Elige una carta")
         }
         if (news.isNotEmpty()) hint(news)
-        grid(
-            FULL + 1,
-            rows.flatMapIndexed { index, cards ->
-                val takes = phase == Phase.TAKE && player == current
-                val last = if (takes) Cell("Coger", act("row" to index), sub = "${cost(index)} 💧") else Cell("⛔", dim = true, says = "Quien ponga aquí se lleva la fila")
-                cards.map { cell(it, mark = if (it == latest) Mark.CHOSEN else Mark.NONE) } + List(FULL - cards.size) { Cell("", dim = true) } + last
-            },
-            flat = true,
-        )
-        if (hands[player].isNotEmpty()) {
-            title("Tus cartas")
-            val mine = chosen[player]
-            grid(5, hands[player].map { cell(it, if (phase == Phase.CHOOSE && mine == null) act("card" to it) else null, if (it == mine) Mark.CHOSEN else Mark.NONE) }, flat = true)
+        // Cuatro filas en la mesa. La sexta carta de cada una, en el hueco rojo, se lleva la fila.
+        val takes = phase == Phase.TAKE && player == current
+        rows.forEachIndexed { index, cards ->
+            val last = if (takes) Face("Coger", "✋", "${cost(index)}💧", Color(0xFFFF7D6E), act("row" to index), says = "Llevarte esta fila: ${cost(index)} puntos malos")
+            else Face("⛔", slot = true, says = "Quien ponga aquí se lleva la fila")
+            cards(cards.map { face(it, mark = if (it == latest) Mark.CHOSEN else Mark.NONE) } + List(FULL - cards.size) { Face(slot = true, says = "Hueco") } + last, size = 0)
         }
-        hint("Quien ponga la sexta carta de una fila, en ⛔, se la lleva entera. Llevas ${scores[player]} 💧 y gana quien menos tenga.")
+        if (hands[player].isNotEmpty()) {
+            val mine = chosen[player]
+            cards(hands[player].map { face(it, if (phase == Phase.CHOOSE && mine == null) act("card" to it) else null, if (it == mine) Mark.CHOSEN else Mark.NONE) }, hand = "pringa", play = "Jugar el", size = 0)
+        }
+        hint("Llevas ${scores[player]} 💧. Gana quien menos tenga.")
     }
 }

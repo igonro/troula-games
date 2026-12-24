@@ -108,6 +108,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     override fun ScreenBuilder.show(player: Int) {
+        look("felt")
         roundTitle()
         if (news.isNotEmpty()) hint(news)
         val siren = "🚨".repeat(alarms) + "⚪".repeat(MAX_ALARMS - alarms)
@@ -128,11 +129,22 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         if (round == 1 && turn == 1) hint("Si te vas, pones a salvo lo que llevas. A la tercera alarma, quien siga dentro lo pierde todo.")
         val alarm = card == ALARM
         sound(if (alarm) "foul" else "tick", step)
-        card(
-            if (alarm) "🚨 ¡Alarma!" else if (card == 1) "💰 +1 moneda" else "💰 +$card monedas",
-            if (alarm) "$siren\n${if (alarms == MAX_ALARMS - 1) "¡A la próxima perdéis todo!" else "A la tercera os pillan."}" else "$siren\n${if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${card / inside.size} para cada uno de los ${inside.size} de dentro"}",
-            if (alarm) Color(0xFFFF7D6E) else Color(0xFFFFCB3D),
+        // La carta que acaba de salir de la maleta, como si se robara del mazo.
+        cards(
+            listOf(
+                Face(
+                    if (alarm) "¡Alarma!" else if (card == 1) "+1 moneda" else "+$card monedas",
+                    if (alarm) "🚨" else "💰",
+                    if (alarm) (if (alarms == MAX_ALARMS - 1) "¡A la próxima perdéis todo!" else "A la tercera os pillan") else if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${card / inside.size} para cada uno de los ${inside.size} de dentro",
+                    if (alarm) Color(0xFFFF7D6E) else Color(0xFFFFCB3D),
+                    id = step,
+                    fresh = true,
+                    corner = if (alarm) "🚨" else "$card",
+                ),
+            ),
+            size = 2,
         )
+        hint("Alarmas: $siren")
         // Quienes siguen dentro desde el principio llevan lo mismo, así que basta con decir quiénes son.
         panel(
             "",
@@ -140,9 +152,9 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
                 Line("🎒 Llevas encima", "${bags[player]}", true).takeIf { player in inside },
                 Line("🏦 Tienes a salvo", "${scores[player]}", player !in inside),
                 Line("👣 En el suelo, para quien salga", "$floor").takeIf { floor > 0 },
+                Line("Dentro: ${inside.sorted().joinToString(", ") { names[it] + if (it in stays) " ✔" else "" }}"),
             ),
         )
-        hint("Dentro: ${inside.sorted().joinToString(", ") { names[it] + if (it in stays) " ✔" else "" }}")
         if (player !in inside) {
             wait("Estás fuera. Mira si pillan a los demás")
         } else if (player in stays) {

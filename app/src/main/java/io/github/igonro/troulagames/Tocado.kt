@@ -7,7 +7,6 @@ import org.json.JSONObject
 
 private const val SEA = 8
 private val Fleet = listOf(4, 3, 3, 2)
-private val Water = Color(0xFF9BD4FF)
 private val Hull = Color(0xFF9AA3B8)
 
 /** Barcos colocados al azar, sin que se toquen ni en diagonal. Cada uno son sus casillas. */
@@ -116,14 +115,16 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
                 cell in side.shots -> Cell("•", dim = cell != side.latest, mark = if (cell == side.latest) Mark.CHOSEN else Mark.NONE, says = "${spot(cell)}, agua")
                 own && ship != null -> Cell("", color = Hull, says = "${spot(cell)}, barco")
                 // Por equipos, los demás ayudan diciendo la casilla.
-                else -> Cell(if (!own && names.size > 2) spot(cell) else "", if (canShoot) act("cell" to cell) else null, Water, says = spot(cell))
+                else -> Cell(if (!own && names.size > 2) spot(cell) else "", if (canShoot) act("cell" to cell) else null, says = spot(cell))
             }
         },
+        look = "sea",
     )
 
     private fun ScreenBuilder.left(title: String, side: Side) = panel("", listOf(Line(title, side.ships.filter { it !in side.sunk }.joinToString("  ") { "■".repeat(it.size) }.ifEmpty { "ninguno" })))
 
     override fun ScreenBuilder.show(player: Int) {
+        look("sea")
         val side = sideOf(player)
         val own = sides[side]
         val enemy = sides[1 - side]
@@ -176,6 +177,8 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val side = sideOf(player)
         val winner = sides.first { !it.lost }
         sound(if (player in winner.members) "hit" else "timeUp", "end")
+        look("sea")
+        if (player in winner.members) cheer("end")
         hint(news)
         big(if (winner.members.size == 1) "¡Gana ${names[winner.members.single()]}!" else "¡Ganan ${winner.members.names()}!")
         title("Así estaba el otro mar")
