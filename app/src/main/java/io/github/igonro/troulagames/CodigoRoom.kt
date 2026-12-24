@@ -136,6 +136,7 @@ fun CodigoScreen(play: RoomPlay) {
         playing = play.onBoard || phase != Phase.END.name,
         play.onLeave,
         step = listOf(phase, team),
+        look = "felt",
         actions = {
             when {
                 phase == Phase.END.name -> RoomEndActions(play) { send("again") }

@@ -14,6 +14,7 @@
 - En De la A a la Z las letras forman un rosco y se ponen verdes o rojas según aciertas o fallas.
 - En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
 - Los dados del Modo Esmorga parecen de marfil y ruedan torcidos antes de pararse.
+- En En clave las palabras son cartas sobre el tapete y se dan la vuelta al descubrir su color.
 
 ### 🚀 Mejoras
 

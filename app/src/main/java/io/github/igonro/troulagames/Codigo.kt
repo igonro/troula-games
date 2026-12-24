@@ -1,6 +1,9 @@
 package io.github.igonro.troulagames
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,14 +21,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -124,6 +131,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
         playing = current != null && current.phase != Codigo.Phase.END,
         onExit,
         step = current?.phase ?: viewingKey,
+        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> if (viewingKey) {
@@ -267,18 +275,36 @@ fun CodeBoard(
     }
 }
 
+/** Carta de palabra sobre la mesa. Al descubrir su color se da la vuelta una vez. */
 @Composable
 private fun WordTile(word: String, color: CodeColor?, faded: Boolean, selected: Boolean, onClick: (() -> Unit)?, modifier: Modifier) {
     val colorName = color?.let { stringResource(it.label) }
-    val border = if (selected) BorderStroke(3.dp, MaterialTheme.colorScheme.primary) else null
+    val reduced = LocalReducedMotion.current
+    var hidden by remember { mutableStateOf(color == null) }
+    val turn = remember { Animatable(1f) }
+    LaunchedEffect(color) {
+        if (hidden && color != null && !reduced) {
+            turn.snapTo(0f)
+            turn.animateTo(1f, tween(420, easing = FastOutSlowInEasing))
+        }
+        hidden = color == null
+    }
+    val shown = color.takeIf { turn.value >= 0.5f }
+    val shape = RoundedCornerShape(10.dp)
+    val border = if (selected) BorderStroke(3.dp, MaterialTheme.colorScheme.primary) else BorderStroke(1.dp, Color(0xFFD9CFB8))
     Surface(
         onClick = onClick ?: {},
-        modifier.height(52.dp).semantics { if (colorName != null) contentDescription = "$word, $colorName" },
+        modifier
+            .height(52.dp)
+            .graphicsLayer { rotationY = 180f * (1 - turn.value) }
+            .alpha(if (faded) 0.35f else 1f)
+            .semantics { if (colorName != null) contentDescription = "$word, $colorName" },
         enabled = onClick != null,
-        shape = RoundedCornerShape(12.dp),
-        color = (color?.color ?: MaterialTheme.colorScheme.surfaceContainer).copy(alpha = if (faded) 0.35f else 1f),
-        contentColor = if (faded || color == null) MaterialTheme.colorScheme.onSurface else color.contentColor,
+        shape = shape,
+        color = shown?.color ?: CardPaper,
+        contentColor = shown?.contentColor ?: Ink,
         border = border,
+        shadowElevation = 2.dp,
     ) {
         Box(Modifier.padding(4.dp), Alignment.Center) {
             Text(

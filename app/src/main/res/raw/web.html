@@ -81,7 +81,9 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .bar .fuse { background: var(--error); animation: burn linear forwards; }
 @keyframes burn { from { width: 100%; } to { width: 0; } }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.board button { min-height: 52px; padding: 2px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); white-space: nowrap; overflow: hidden; }
+.board button { min-height: 52px; padding: 2px; border-radius: 10px; border: 1px solid #D9CFB8; background: #FFFCF3; color: #1B1240; box-shadow: 0 2px 3px rgba(0,0,0,.25); white-space: nowrap; overflow: hidden; }
+.board button[style*="background:#"] { animation: turn .42s ease-out; }
+@keyframes turn { from { transform: perspective(400px) rotateY(180deg); } }
 .board button:disabled { opacity: 1; }
 .board button.chosen { outline: 3px solid var(--primary); }
 .team { border-radius: 20px; padding: 12px 16px; }
@@ -1309,10 +1311,13 @@ const drawn = {
   field: (it, act, state) => field(it.label, state.fields[it.id] || '', it.max, value => { state.fields[it.id] = it.number ? value.replace(/\D/g, '') : value }, it.number ? { inputmode: 'numeric' } : {}),
 }
 
+/** Mesa de los juegos con su propia pantalla, como en la app. */
+const LOOKS = { CODIGO: 'felt' }
+
 /** Los juegos comunes traen su pantalla descrita, y en un torneo dentro va la de cada prueba. */
 function draw(name, view) {
   if (view.ui) return blocks(view)
-  if (view.phase !== 'SERIES') return screens[name](view)
+  if (view.phase !== 'SERIES') return { look: LOOKS[name], ...screens[name](view) }
   scope += view.step + '-'
   const screen = draw(view.game, view.mini)
   return { ...screen, game: view.game, step: [view.step, view.mini.phase, !!view.mini.done, screen.step].join() }
@@ -1782,6 +1787,7 @@ const screens = {
     if (phase === 'TEAMS') {
       const rival = view.yourTeam === 'RED' ? 'BLUE' : 'RED'
       return {
+        look: '',
         content: [
           big(t.codigo_teams), hint(t.codigo_teams_help),
           view.teams.map(it => team(codes[it.team], title(codes[it.team].label),
