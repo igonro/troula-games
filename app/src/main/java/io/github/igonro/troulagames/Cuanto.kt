@@ -73,7 +73,7 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
         big(worded(solution))
         panel(
             "Quién se ha acercado más",
-            names.indices.sortedBy(::miss).map { Line(names[it] + if (miss(it) == 0L) " 🎯 ¡Clavado!" else "", answers[it]?.let(::spaced) ?: "sin respuesta", it == player && !onePhone) },
+            names.indices.sortedBy(::miss).map { Line(names[it] + if (miss(it) == 0L) " 🎯 ¡Clavado! +$EXACT" else "", answers[it]?.let(::spaced) ?: "sin respuesta", it == player && !onePhone) },
         )
         ranking(player, gains = gains)
         between(player, "Siguiente pregunta")

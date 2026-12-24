@@ -286,6 +286,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         modules = houstonModules(random).shuffled(random).take(missions + 2)
         errors = 0
         moves = 0
+        noise = "tick"
         news = ""
         ticks = ticksIn((BASE_SECONDS + MODULE_SECONDS * modules.size - 5 * missions.coerceAtMost(12)) * (if (calm) 3 else 2) / 2)
         names.indices.forEach { open[it] = pages(it).first() }
@@ -366,7 +367,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             sound(if (success) "hit" else "boom", "end$round")
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")
             hint(if (success) "Os sobraban $seconds segundos." + if (missions < KINDS - 1) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
-            panel("Averías", modules.map { Line("${it.icon} ${it.name}", if (it.solved) "✅" else "❌") })
+            panel("Averías", modules.map { Line("${it.icon} ${it.name}", if (it.solved) "✅" else "sin arreglar") })
             panel("", listOf(Line("Misiones superadas", "$missions", strong = true)))
             between(player, if (success) "Siguiente misión" else "Volver a intentarlo")
             return
@@ -388,8 +389,9 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         }
         time(seconds)
         if (moves > 0) sound(noise, moves)
-        you(if (isAstronaut) "Cuenta lo que ves" else "Ayuda a $name")
-        hint("Fallos: ${"❌".repeat(errors)}${"⚪".repeat(MAX_ERRORS - errors)}" + if (news.isEmpty()) "" else " · $news")
+        val left = MAX_ERRORS - errors
+        if (noise == "foul") soon("❌ $news ${if (left == 1) "¡Al próximo, explota!" else "Quedan $left."}") else you(if (isAstronaut) "Cuenta lo que ves" else "Ayuda a $name")
+        hint("Fallos: ${"❌".repeat(errors)}${"⚪".repeat(left)}" + if (noise == "hit") " · $news" else "")
         val mine = pages(player)
         if (mine.size > 1) {
             grid(

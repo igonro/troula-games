@@ -88,7 +88,7 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
         if (winner >= 0) {
             sound(if (player == winner) "hit" else "pass", "$round")
             if (player == winner) you("¡Te la llevas!") else wait("Se la lleva ${names[winner]}")
-            card(Symbols[symbol], "El símbolo que compartían las dos cartas", Game.LINCE.color)
+            card(Symbols[symbol], if (player == winner) "La carta del centro es ahora la tuya" else "El símbolo que compartían las dos cartas", Game.LINCE.color)
             ranking(player, "Cartas")
             // Mientras se busca, el botón quitaría sitio a la carta.
             if (rounds == FREE_ROUNDS && player == 0) button("Terminar partida", act("finish" to true))

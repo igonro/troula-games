@@ -94,7 +94,7 @@ class SeriesRoom(
             panel("Cómo se juega", current.steps.map { Line(it) })
             if (player == 0) main("Jugar", act("next" to true)) else note("Empezará cuando lo diga ${names[0]}.")
         } else {
-            hint("Así ha quedado ${current.title}")
+            hint("Así ha quedado ${current.title}. $PRIZES_HELP")
             ranking(player, gains = gains)
             between(player, "Siguiente prueba")
         }

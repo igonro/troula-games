@@ -132,6 +132,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
                 else -> wait("${names[decides]} coloca los barcos")
             }
             hint("Contra ${enemy.members.names()}" + if (mates.isEmpty()) "." else ". Vas con ${mates.names()}.")
+            hint("En gris, ${if (mates.isEmpty()) "tus" else "vuestros"} barcos. El otro bando no los ve.")
             sea(own, own = true, canShoot = false)
             if (player == decides && !own.ready) {
                 button("Colocar de otra forma", act("move" to true))
