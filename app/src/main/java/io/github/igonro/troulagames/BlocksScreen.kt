@@ -64,6 +64,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -407,6 +408,8 @@ private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.
     Text(block.getString("text"), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
 }
 
+private val TicketWrong = Color(0xFFFFD866)
+
 /** Cartón de papel, igual en el tema claro y en el oscuro. */
 @Composable
 private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modifier.fillMaxWidth().clip(CellShape).background(block.color()!!).padding(start = 5.dp, end = 5.dp, bottom = 5.dp)) {
@@ -427,11 +430,12 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
                         val action = cell.optJSONObject("act")
                         val text = cell.getString("text")
                         val says = cell.optString("says")
-                        val marked = cell.mark() != Mark.NONE
+                        val marked = cell.mark() == Mark.RIGHT
+                        val wrong = cell.mark() == Mark.WRONG
                         Box(
                             Modifier
                                 .size(width, height)
-                                .background(if (text.isEmpty()) color.copy(alpha = 0.35f).compositeOver(Color.White) else Color.White)
+                                .background(if (text.isEmpty()) color.copy(alpha = 0.35f).compositeOver(Color.White) else if (wrong) TicketWrong else Color.White)
                                 .then(if (action != null) Modifier.clickable { send(action) } else Modifier)
                                 .then(if (says.isNotEmpty()) Modifier.semantics { contentDescription = says } else Modifier),
                             Alignment.Center,
@@ -442,7 +446,7 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
                                 LaunchedEffect(Unit) { dab.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f)) }
                                 Box(Modifier.size(minOf(width, height) - 4.dp).graphicsLayer { scaleX = dab.value; scaleY = dab.value }.background(color.copy(alpha = 0.85f), CircleShape))
                             }
-                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(28.dp).toSp() }, fontWeight = FontWeight.Bold)
+                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(28.dp).toSp() }, fontWeight = FontWeight.Bold, textDecoration = if (wrong) TextDecoration.LineThrough else null)
                         }
                     }
                 }

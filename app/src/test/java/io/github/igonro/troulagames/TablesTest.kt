@@ -151,6 +151,35 @@ class TablesTest {
     }
 
     @Test
+    fun bingoOnlyChecksMarksWhenTheyCompleteALine() {
+        val room = BingoRoom(listOf("Ana", "Leo"), 1, seconds = 3, crazy = false, history = false, doubleLast = false, random = Random(1))
+        repeat(2) { room.act(it, act("cards" to 1)) }
+        val seen = mutableSetOf<Int>()
+        fun ui() = room.view(0).getJSONArray("ui").objects()
+        fun cells() = ui().first { it.getString("t") == "ticket" }.getJSONArray("cells").objects()
+        fun marked(mark: Mark) = cells().filter { it.optString("mark") == mark.name }.map { it.getString("text").toInt() }.toSet()
+        fun prizes() = ui().first { "Línea: " in it.optString("text") }.getString("text")
+        val row = cells().take(9).mapNotNull { it.getString("text").toIntOrNull() }
+        // Hasta que haya salido alguno de la primera fila, pero no todos.
+        while (row.none { it in seen }) {
+            room.tick()
+            ui().firstOrNull { it.getString("t") == "balls" }?.getJSONArray("numbers")?.let { seen += it.getInt(0) }
+        }
+        row.dropLast(1).forEach { room.act(0, act("mark" to it)) }
+        assertEquals("No se chiva de los que están mal", row.dropLast(1).toSet(), marked(Mark.RIGHT))
+        room.act(0, act("unmark" to row.first()))
+        assertEquals(row.drop(1).dropLast(1).toSet(), marked(Mark.RIGHT))
+        room.act(0, act("mark" to row.first()))
+        val before = prizes()
+        room.act(0, act("mark" to row.last()))
+        assertEquals("Solo se borran los que estaban mal", row.filter { it in seen }.toSet(), marked(Mark.RIGHT))
+        assertEquals(row.filter { it !in seen }.toSet(), marked(Mark.WRONG))
+        assertTrue("Línea: 6 monedas" in before && "Línea: 9 monedas" in prizes())
+        repeat(ticksIn(4)) { room.tick() }
+        assertTrue(marked(Mark.WRONG).isEmpty())
+    }
+
+    @Test
     fun bingoCardsFollowTheSpanishLayout() = repeat(200) { seed ->
         val rows = bingoCard(Random(seed)).chunked(9)
         assertEquals(listOf(5, 5, 5), rows.map { row -> row.count { it > 0 } })

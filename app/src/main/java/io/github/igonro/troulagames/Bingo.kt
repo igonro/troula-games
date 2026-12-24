@@ -16,6 +16,9 @@ val BallSeconds = 3..20
 private const val LAST_BALL_SECONDS = 20
 private const val SHOUT_SECONDS = 4
 
+/** Lo que se ven tachados los números de una línea mal cantada, antes de borrarse. */
+private const val FOUL_SECONDS = 4
+
 /** Cada cartón es de un color, para no confundir sus números con los de otro. */
 private val TicketColors = listOf(Color(0xFFD9433B), Color(0xFF2F6FD0), Color(0xFF1F8A55))
 private val BallColors = listOf(Color(0xFFFFCB3D), Color(0xFFFF7D6E), Color(0xFF3FD3A5), Color(0xFF63BDFF), Color(0xFFB59BFF), Color(0xFFFF94CB))
@@ -36,7 +39,13 @@ fun bingoCard(random: Random = Random): List<Int> {
 
 private enum class Prize(val shout: String, val lines: Int) { LINE("¡Línea!", 1), TWO_LINES("¡Dos líneas!", 2), BINGO("¡Bingo!", 3) }
 
-/** Las bolas salen solas y cada uno marca sus cartones a mano: canta el primero que complete algo. */
+/** Una línea mal cantada: los números que no habían salido, con qué bola fue y lo que falta para que se borren. */
+private class Foul(val numbers: Set<Int>, val ball: Int, val id: Int, var ticks: Int = ticksIn(FOUL_SECONDS))
+
+/**
+ * Las bolas salen solas y cada uno marca sus cartones a mano: canta el primero que complete algo. Se puede marcar cualquier número,
+ * pero al completar una línea se comprueba: si alguno no ha salido, se borra y se paga lo que cuesta un cartón.
+ */
 class BingoRoom(
     names: List<String>,
     rounds: Int,
@@ -55,6 +64,8 @@ class BingoRoom(
     private var phase = Phase.BUY
     private var cards = mutableMapOf<Int, List<List<Int>>>()
     private val marks = List(names.size) { mutableSetOf<Int>() }
+    private val fouls = arrayOfNulls<Foul>(names.size)
+    private var foulCount = 0
     private var balls = emptyList<Int>()
     private var drawn = 0
     private var ticks = 0
@@ -86,7 +97,7 @@ class BingoRoom(
                 if (count in 1..MAX_CARDS && player !in cards) buy(player, count)
                 if (pending.isEmpty()) start()
             }
-            Phase.DRAW -> mark(player, action.optInt("mark"))
+            Phase.DRAW -> if (action.has("unmark")) marks[player] -= action.optInt("unmark") else mark(player, action.optInt("mark"))
             Phase.RESULT -> if (player == 0 && action.has("next") && nextRound()) {
                 phase = Phase.BUY
                 cards.clear()
@@ -106,6 +117,7 @@ class BingoRoom(
 
     private fun start() {
         marks.forEach { it.clear() }
+        fouls.fill(null)
         won.clear()
         gains = IntArray(names.size) { -cards.getValue(it).size * price }
         pot = carried - gains.sum()
@@ -120,7 +132,9 @@ class BingoRoom(
     override val tickMs = MINI_TICK_MS
 
     override fun tick() {
-        if (over || phase != Phase.DRAW || --ticks > 0) return
+        if (over || phase != Phase.DRAW) return
+        fouls.forEach { if (it != null) it.ticks-- }
+        if (--ticks > 0) return
         shout = ""
         if (drawn == balls.size) {
             // Nadie ha cantado bingo, así que lo que queda se juega en la siguiente.
@@ -134,8 +148,17 @@ class BingoRoom(
 
     private fun mark(player: Int, number: Int) {
         val own = cards.getValue(player)
-        if (number !in balls.take(drawn) || own.none { number in it }) return
+        if (number <= 0 || own.none { number in it }) return
         marks[player] += number
+        // No se avisa de un número mal marcado hasta que completa una línea, porque si no bastaría con tocarlos todos.
+        val completed = own.flatMap { it.chunked(COLUMNS) }.filter { row -> number in row && row.all { it == 0 || it in marks[player] } }
+        val wrong = completed.flatten().filter { it != 0 }.toSet() - balls.take(drawn).toSet()
+        if (wrong.isNotEmpty()) {
+            marks[player] -= wrong
+            fouls[player] = Foul(wrong, drawn, ++foulCount)
+            gains[player] -= price
+            pot += price
+        }
         // Dos líneas del mismo cartón. Con varios cartones, cada uno cuenta por separado.
         val lines = own.maxOf { card -> card.chunked(COLUMNS).count { row -> row.all { it == 0 || it in marks[player] } } }
         for ((prize, percent) in prizes) {
@@ -189,9 +212,11 @@ class BingoRoom(
         val last = balls.take(drawn).takeLast(atOnce)
         // Con tres cartones puede que haya que desplazarse, así que la bola sale también en la franja de arriba.
         val ball = if (own.size == MAX_CARDS && drawn > 0) "${last.joinToString(" y ")} · " else ""
-        if (missing == 1) soon("$ball¡Te falta uno para el bingo!") else you("${ball}Marca lo que salga")
+        val foul = fouls[player]
+        val crossed = foul?.takeIf { it.ticks > 0 }?.numbers.orEmpty()
+        if (crossed.isNotEmpty()) soon("$ball❌ ¡Línea falsa! Pagas $price monedas") else if (missing == 1) soon("$ball¡Te falta uno para el bingo!") else you("${ball}Marca lo que salga")
         if (shout.isEmpty()) {
-            sound("tick", drawn)
+            if (foul?.ball == drawn) sound("foul", foul.id) else sound("tick", drawn)
             say(last.joinToString(". "))
         } else {
             sound("hit", shout)
@@ -199,7 +224,7 @@ class BingoRoom(
         }
         if (drawn == 0) {
             big("¡Empezamos!")
-            hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo.")
+            hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo. Si te equivocas, tócalo otra vez para quitarlo.")
         } else {
             val before = if (history) balls.take(drawn - atOnce).takeLast(6).reversed().joinToString(" · ") else ""
             balls(last, if (before.isEmpty()) "Bola $drawn de ${balls.size}" else "Antes:\n$before", BallColors[drawn / atOnce % BallColors.size])
@@ -220,7 +245,8 @@ class BingoRoom(
                 card.map {
                     when (it) {
                         0 -> Cell("")
-                        in marks[player] -> Cell("$it", mark = Mark.RIGHT, says = "$it, marcado")
+                        in crossed -> Cell("$it", mark = Mark.WRONG, says = "$it, no ha salido")
+                        in marks[player] -> Cell("$it", act("unmark" to it), mark = Mark.RIGHT, says = "$it, marcado")
                         else -> Cell("$it", act("mark" to it))
                     }
                 },
