@@ -233,6 +233,7 @@ private fun TroulaApp(party: Party) {
                             onPlay = { open(PLAY + screen) },
                             onConnect = { open(if (room == null) CONNECT else ROOM) },
                             onRoomPlay = { if (game in GamesWithSetup) open(SETUP + screen) else startInRoom(game) },
+                            onAddBot = room?.let { { it.addBot(party::botWords) } },
                         )
                     }
                 }

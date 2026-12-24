@@ -72,7 +72,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         val frames = view.optJSONArray("frames")?.objects().orEmpty()
         val framesMs = frames.sumOf { it.getLong("ms") }
         val ui = view.getJSONArray("ui").objects()
-        val choices = if (heard != null && chance(0.8)) listOf(Choice(heard, 1.0)) else choices(game, ui, view.getJSONArray("actions").objects())
+        val choices = if (heard != null && chance(0.75)) listOf(Choice(heard, 1.0)) else choices(game, ui, view.getJSONArray("actions").objects())
         if (choices.isEmpty()) return timed(frames, view.optJSONObject("auto"), step)
         val action = JSONObject(pick(choices).toString()).put("step", step)
         return BotMove(action, framesMs + tempo(game, again), framesMs)
@@ -93,7 +93,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
 
     /** Lo que se tarda en decidir. En los juegos en los que se habla, más, para dar tiempo a hablar. */
     private fun tempo(game: Game?, again: Boolean) = when {
-        game == Game.HOUSTON -> if (again) pause(0.6, 1.4) else pause(4.0, 8.0)
+        game == Game.HOUSTON -> if (again) pause(1.5, 3.5) else pause(5.0, 10.0)
         game == Game.DETECTIVE -> pause(10.0, 20.0)
         game == Game.DIEZ -> pause(8.0, 15.0)
         game == Game.ROSCO -> pause(3.0, 6.0)
