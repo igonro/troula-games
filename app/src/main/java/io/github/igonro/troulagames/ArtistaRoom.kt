@@ -54,11 +54,11 @@ class ArtistaRoom(private var game: Artista) : RoomGame {
         if (game.phase == Phase.DEAL) {
             return view.put("done", player in ready).put("waiting", JSONArray((names.indices - ready).map(names::get)))
         }
-        view.put("strokes", strokesToJson(game.strokes))
+        view.put("strokes", strokesToJson(game.strokes)).put("names", JSONArray(names))
         when (game.phase) {
             Phase.DRAW -> view.put("turn", game.turn).put("player", game.player).put("name", names[game.player])
                 .put("draws", player == game.player).put("draft", strokesToJson(listOfNotNull(game.draft)))
-            Phase.VOTE -> view.put("names", JSONArray(names))
+            Phase.VOTE -> Unit
             Phase.GUESS -> view.put("name", names[game.accused!!]).put("caught", player == game.accused)
             else -> view.put("fakesWin", game.fakesWin).put("answer", game.word).put("fakes", JSONArray(game.fakeNames))
         }
@@ -122,6 +122,7 @@ fun ArtistaScreen(play: RoomPlay) {
             return@PlayScreen
         }
         val strokes = remember(view) { strokesFromJson(view.getJSONArray("strokes")) }
+        val names = view.getJSONArray("names").strings()
         when (phase) {
             Phase.DRAW -> {
                 val player = view.getInt("player")
@@ -131,6 +132,7 @@ fun ArtistaScreen(play: RoomPlay) {
                     Hint(stringResource(R.string.artista_room_draw))
                 } else {
                     DrawingPad(strokes + strokesFromJson(view.getJSONArray("draft")))
+                    Hint(stringResource(R.string.artista_watch))
                 }
                 Peek { ArtistaSecret(word, theme) }
             }
@@ -138,18 +140,18 @@ fun ArtistaScreen(play: RoomPlay) {
                 Headline(stringResource(R.string.vote_title))
                 DrawingPad(strokes)
                 RoomVoteHint(play)
-                if (play.isHost) {
-                    view.getJSONArray("names").strings().forEachIndexed { player, name -> SecondaryButton(name, { send("target", player) }) }
-                }
+                ArtistaNames(names, if (play.isHost) ({ send("target", it) }) else null)
             }
             Phase.GUESS -> {
                 Headline(stringResource(R.string.artista_caught, view.getString("name")))
                 Hint(stringResource(R.string.impostor_guess_hint))
                 DrawingPad(strokes)
+                ArtistaNames(names)
             }
             else -> {
                 ArtistaResult(view.getBoolean("fakesWin"), view.getString("answer"), view.getJSONArray("fakes").strings())
                 DrawingPad(strokes)
+                ArtistaNames(names)
             }
         }
     }

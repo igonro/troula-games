@@ -100,6 +100,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
             .put("guide", guide(current.team)?.let(names::get)).put("words", JSONArray(current.words)).put("colors", JSONArray(colors))
             .put("open", JSONArray(current.open.sorted())).put("selected", current.selected ?: -1).put("guessesLeft", current.guessesLeft)
             .put("winner", current.winner?.name.orEmpty())
+            .put("missed", current.missed?.takeIf { current.phase != Phase.GUESS } ?: -1)
     }
 }
 
@@ -121,6 +122,7 @@ fun CodigoScreen(play: RoomPlay) {
     val open = view.getJSONArray("open").ints().toSet()
     val words = view.getJSONArray("words").strings()
     val colors = view.getJSONArray("colors").strings().map { name -> CodeColor.entries.find { it.name == name } }
+    val missed = view.getInt("missed")
     // Cada turno empieza en 1 otra vez.
     var number by rememberSaveable(team) { mutableIntStateOf(1) }
     val clues = phase == Phase.PASS.name && plays && isGuide
@@ -148,10 +150,12 @@ fun CodigoScreen(play: RoomPlay) {
     ) {
         if (phase == Phase.END.name) {
             Headline(stringResource(R.string.codigo_winner, CodeColor.valueOf(view.getString("winner")).nameInText))
+            if (missed >= 0) MissedWord(words[missed], colors[missed]!!)
             CodeBoard(words, open) { colors[it] }
             CodeLegend()
             return@PlayScreen
         }
+        if (missed >= 0) MissedWord(words[missed], colors[missed]!!)
         CodeTurn(team, view.getInt("left"))
         when {
             clues -> Hint(stringResource(R.string.codigo_clue))

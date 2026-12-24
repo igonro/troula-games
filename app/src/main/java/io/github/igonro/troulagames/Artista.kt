@@ -4,10 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -165,18 +170,18 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
                 Headline(stringResource(R.string.vote_title))
                 DrawingPad(current.strokes)
                 Hint(stringResource(R.string.vote_hint))
-                current.names.forEachIndexed { player, name ->
-                    SecondaryButton(name, { state = current.accuse(player) })
-                }
+                ArtistaNames(current.names) { state = current.accuse(it) }
             }
             Artista.Phase.GUESS -> {
                 Headline(stringResource(R.string.artista_caught, current.names[current.accused!!]))
                 Hint(stringResource(R.string.impostor_guess_hint))
                 DrawingPad(current.strokes)
+                ArtistaNames(current.names)
             }
             Artista.Phase.END -> {
                 ArtistaResult(current.fakesWin, current.word, current.fakeNames)
                 DrawingPad(current.strokes)
+                ArtistaNames(current.names)
             }
         }
     }
@@ -195,8 +200,32 @@ fun ArtistaSecret(word: String, theme: String) {
 @Composable
 fun ArtistaTurn(player: Int, name: String) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-        Box(Modifier.size(24.dp).background(PenColors[player], CircleShape))
+        PenDot(player)
         Text(name, style = MaterialTheme.typography.headlineMedium)
+    }
+}
+
+@Composable
+private fun PenDot(player: Int) = Box(Modifier.size(24.dp).background(PenColors[player], CircleShape))
+
+/** De quién es cada color. Con [onPick], además se puede elegir a alguien. */
+@Composable
+fun ArtistaNames(names: List<String>, onPick: ((Int) -> Unit)? = null) {
+    names.indices.chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+            pair.forEach { player ->
+                val content: @Composable RowScope.() -> Unit = {
+                    PenDot(player)
+                    Text(names[player], Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+                }
+                if (onPick == null) {
+                    Row(Modifier.weight(1f), Arrangement.Center, Alignment.CenterVertically, content)
+                } else {
+                    OutlinedButton({ onPick(player) }, Modifier.weight(1f).heightIn(min = 56.dp), shape = CardShape, content = content)
+                }
+            }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
+        }
     }
 }
 

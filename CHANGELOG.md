@@ -7,6 +7,8 @@
 - En ¡Suéltala!, Dados mentirosos y el torneo se explica cuántos puntos vale cada puesto.
 - En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
 - Al final de Teléfono escacharrado ves por qué historia vais.
+- En Trazo sospechoso se ve de quién es cada color al votar y al final.
+- En clave cuenta qué palabra ha acabado con el turno o con la partida.
 - En La aldea se lee mejor quién ha votado a quién.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
 

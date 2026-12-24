@@ -22,7 +22,7 @@ class PistaPlayTest : PlayTest() {
         shows("zigzag")
         rule.onNodeWithText("xilófono").assertDoesNotExist()
         tap("Ha acertado")
-        shows("1 acierto")
+        shows("Lleváis 1 acierto.")
         tap("Siguiente ronda")
         shows("Adivina Jugador 2")
     }

@@ -43,6 +43,7 @@ p { margin: 0; overflow-wrap: anywhere; }
 .center { text-align: center; }
 .pair { display: flex; gap: 8px; }
 .turn { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); }
 .panel { background: var(--panel); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--game); color: var(--ink); border-radius: 20px; padding: 24px 16px; }
@@ -1100,7 +1101,7 @@ const screens = {
       return { content: [big(plural(t.hits, view.hits)), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
     }
     if (phase === 'RESULT') {
-      return { content: [roundOf(view), big(view.lastHit ? t.hit : t.miss), card(word), hint(plural(t.hits, view.hits))], actions: hostContinues() }
+      return { content: [roundOf(view), big(view.lastHit ? t.hit : t.miss), card(word), hint(f(t.hits_so_far, plural(t.hits, view.hits)))], actions: hostContinues() }
     }
     const top = [roundOf(view), guesses ? big(t.pista_you_guess) : hint(f(t.pista_guesser, view.guesser))]
     if (phase === 'WRITE') {
@@ -1287,6 +1288,8 @@ const screens = {
 
   ARTISTA(view) {
     const { phase, word, strokes } = view
+    const dot = player => h('span', { class: 'dot', style: `background:${pens[player].color}` })
+    const names = () => h('div', { class: 'grid2' }, view.names.map((it, i) => h('div', { class: 'turn' }, dot(i), it)))
     const secret = () => [secretCard(word || t.artista_you, view.theme), hint(word ? t.artista_secret : t.artista_secret_fake)]
     if (phase === 'DEAL') {
       if (view.done) return { content: waiting(view.waiting) }
@@ -1298,20 +1301,20 @@ const screens = {
       const change = it => { send({ draft: it }); write(key, it) }
       return {
         content: [
-          h('div', { class: 'turn' }, h('span', { class: 'dot', style: `background:${pens[view.player].color}` }), big(view.name)),
+          h('div', { class: 'turn' }, dot(view.player), big(view.name)),
           pad([...strokes, ...draft], view.player, view.draws && !draft.length ? it => change([it]) : null),
-          view.draws && hint(t.artista_room_draw), peek('peek', secret()),
+          hint(view.draws ? t.artista_room_draw : t.artista_watch), peek('peek', secret()),
         ],
         actions: view.draws && h('div', { class: 'pair' },
           button(t.undo, () => change(NO_STROKES), { disabled: !draft.length }), mainButton(t.done, () => send({ done: draft }), !draft.length)),
       }
     }
-    if (phase === 'VOTE') return { content: [big(t.vote_title), pad(strokes), hint(f(t.room_vote_hint, hostName()))] }
-    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes)], actions: judge(view) }
+    if (phase === 'VOTE') return { content: [big(t.vote_title), pad(strokes), names(), hint(f(t.room_vote_hint, hostName()))] }
+    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes), names()], actions: judge(view) }
     return {
       content: [
         big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins), card(view.answer),
-        hint(list(t.artista_were, view.fakes)), pad(strokes),
+        hint(list(t.artista_were, view.fakes)), pad(strokes), names(),
       ],
       actions: hostContinues(),
     }
@@ -1333,7 +1336,9 @@ const screens = {
         actions: hostContinues(),
       }
     }
-    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), board(view, true), legend()], actions: hostContinues() }
+    const color = view.missed >= 0 && view.colors[view.missed]
+    const missed = color && hint(f(color === 'TRAP' ? t.codigo_missed_trap : color === 'NEUTRAL' ? t.codigo_missed_neutral : t.codigo_missed, view.words[view.missed], inText(color)))
+    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), missed, board(view, true), legend()], actions: hostContinues() }
     const plays = view.team === view.yourTeam
     const clues = phase === 'PASS' && plays && isGuide
     const guesses = phase === 'GUESS' && plays && !isGuide
@@ -1342,7 +1347,7 @@ const screens = {
     return {
       step: view.team,
       content: [
-        team(codes[view.team], h('div', { class: 'row' }, title(codes[view.team].label), h('span', null, f(t.codigo_left, view.left)))),
+        missed, team(codes[view.team], h('div', { class: 'row' }, title(codes[view.team].label), h('span', null, f(t.codigo_left, view.left)))),
         hint(clues ? t.codigo_clue : guesses ? plural(t.codigo_guesses, view.guessesLeft)
           : phase === 'GUESS' ? f(t.codigo_guessing, inText(view.team)) : f(t.codigo_thinking, view.guide)),
         board(view, isGuide, guesses && (i => send({ select: i }))),

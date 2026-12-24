@@ -492,7 +492,7 @@ fun HostNext(play: RoomPlay, label: Int = R.string.next, canFinish: Boolean = tr
 /** Se vota en persona y el anfitrión marca el resultado. */
 @Composable
 fun RoomVoteHint(play: RoomPlay) =
-    Hint(if (play.isHost) stringResource(R.string.vote_hint) else stringResource(R.string.room_vote_hint, play.hostName))
+    Hint(if (play.isHost) stringResource(R.string.room_vote_host) else stringResource(R.string.room_vote_hint, play.hostName))
 
 /** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
 @Composable

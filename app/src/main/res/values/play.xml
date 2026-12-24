@@ -12,7 +12,7 @@
     <string name="start_turn">Empezar turno</string>
     <string name="next_turn">Siguiente turno</string>
     <string name="next_round">Siguiente ronda</string>
-    <string name="miss">¡Casi!</string>
+    <string name="miss">No ha podido ser</string>
     <string name="mark_right">Correcta</string>
     <string name="mark_wrong">Incorrecta</string>
     <string name="see_result">Ver resultado</string>
@@ -27,7 +27,7 @@
     <string name="rebano_herd">Con la mayoría</string>
     <string name="rebano_pairs">En la misma onda</string>
     <string name="goal_points">Puntos para ganar</string>
-    <string name="play_mode">Cómo jugar</string>
+    <string name="play_mode">Modo de juego</string>
     <string name="mode_free">Libre</string>
     <string name="mode_competition">Competición</string>
     <string name="mode_free_help">Sin límite: jugáis hasta que queráis parar.</string>
@@ -94,6 +94,7 @@
     <string name="room_secret">Que nadie vea tu pantalla.</string>
     <string name="room_peek">Ver mi carta</string>
     <string name="room_vote_hint">Contad tres y señalad todos a la vez. %1$s tocará en su móvil a quien tenga más votos.</string>
+    <string name="room_vote_host">Contad tres y señalad todos a la vez. Después, toca tú a quien tenga más votos. Si hay empate, seguid hablando.</string>
     <string name="room_host_starts_vote">Cuando queráis votar, avisad a %1$s.</string>
     <string name="room_skip">Saltar el turno de %1$s</string>
     <string name="keep_talking">Seguir hablando</string>
@@ -110,6 +111,8 @@
         <item quantity="many">%1$d votos</item>
         <item quantity="other">%1$d votos</item>
     </plurals>
+    <!-- %1$s es, por ejemplo, «2 aciertos». -->
+    <string name="hits_so_far">Lleváis %1$s.</string>
     <plurals name="hits">
         <item quantity="one">%1$d acierto</item>
         <item quantity="many">%1$d aciertos</item>
@@ -289,6 +292,7 @@
     <string name="artista_secret_fake">Solo sabes el tema. Disimula al dibujar e intenta averiguar qué es.</string>
     <string name="artista_draw">Dibuja un solo trazo sin levantar el dedo y pasa el móvil.</string>
     <string name="artista_room_draw">Te toca. Dibuja un solo trazo sin levantar el dedo.</string>
+    <string name="artista_watch">Está dibujando. Fíjate bien en su trazo.</string>
     <string name="artista_caught">¡Habéis pillado a %1$s!</string>
     <plurals name="artista_fakes_win">
         <item quantity="one">¡Gana el falso artista!</item>
@@ -313,7 +317,7 @@
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
     <string name="pista_you_guess">Te toca adivinar</string>
     <string name="pista_reviewing">Los demás están revisando las pistas.</string>
-    <string name="pista_which">Cada persona da dos pistas. Esta es la %1$d.ª</string>
+    <string name="pista_which">Como sois tres, cada persona da dos pistas. Esta es la %1$d.ª</string>
     <string name="pista_show">Enseñar a %1$s</string>
     <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
 
@@ -406,10 +410,10 @@
         <item>Elegid todos los lobos a la misma víctima.</item>
         <item>¿A quién quieres investigar?</item>
         <item>¿A quién proteges esta noche?</item>
-        <item>Duermes. Toca a quien te parezca sospechoso para que nadie note que no tienes nada que hacer.</item>
+        <item>Esta noche no tienes nada que hacer, pero disimula: toca a quien te parezca sospechoso.</item>
         <item></item>
         <item></item>
-        <item>Duermes. Toca a quien te parezca sospechoso para que nadie note que no tienes nada que hacer.</item>
+        <item>Esta noche no tienes nada que hacer, pero disimula: toca a quien te parezca sospechoso.</item>
     </string-array>
     <string name="aldea_mates">Los demás lobos: %1$s</string>
     <string name="aldea_sleeping">Duermes. Falta gente por terminar su noche.</string>
@@ -440,7 +444,10 @@
     <string name="codigo_clue">Di en voz alta una sola palabra y cuántas del tablero tienen que ver con ella.</string>
     <string name="codigo_number">Número de la pista</string>
     <string name="codigo_guess">Ocultar y adivinar</string>
-    <string name="codigo_left">Quedan %1$d</string>
+    <string name="codigo_left">Por encontrar: %1$d</string>
+    <string name="codigo_missed">«%1$s» era del equipo %2$s.</string>
+    <string name="codigo_missed_neutral">«%1$s» era neutral.</string>
+    <string name="codigo_missed_trap">¡«%1$s» era la trampa!</string>
     <plurals name="codigo_guesses">
         <item quantity="one">Os queda %1$d intento. Elegid una palabra.</item>
         <item quantity="many">Os quedan %1$d intentos. Elegid una palabra.</item>

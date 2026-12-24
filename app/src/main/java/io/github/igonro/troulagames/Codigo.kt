@@ -76,19 +76,24 @@ data class Codigo(
     val selected: Int? = null,
     val guessesLeft: Int = 0,
     val winner: CodeColor? = null,
+    /** Última palabra que se ha descubierto con la pista actual. */
+    val opened: Int? = null,
 ) : Serializable {
     enum class Phase { PASS, CLUE, GUESS, END }
+
+    /** Palabra equivocada que ha acabado con el turno o con la partida. */
+    val missed get() = opened?.takeIf { key.colors[it] != if (phase == Phase.END) team else team.rival }
 
     fun left(team: CodeColor) = key.colors.indices.count { key.colors[it] == team && it !in open }
 
     /** Se puede intentar una palabra más de las que indica la pista. */
-    fun clue(number: Int) = copy(phase = Phase.GUESS, guessesLeft = number + 1)
+    fun clue(number: Int) = copy(phase = Phase.GUESS, guessesLeft = number + 1, opened = null)
 
     fun select(word: Int) = copy(selected = if (selected == word) null else word)
 
     fun reveal(): Codigo {
         val word = selected ?: return this
-        val next = copy(open = open + word, selected = null, guessesLeft = guessesLeft - 1)
+        val next = copy(open = open + word, selected = null, guessesLeft = guessesLeft - 1, opened = word)
         val color = key.colors[word]
         return when {
             color == CodeColor.TRAP -> next.copy(phase = Phase.END, winner = team.rival)
@@ -178,6 +183,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
                 }
             }
             Codigo.Phase.PASS -> {
+                current.missed?.let { MissedWord(current.words[it], current.key.colors[it]) }
                 CodeTurn(current.team, current.left(current.team))
                 if (current.keyElsewhere) Hint(stringResource(R.string.codigo_code_is, current.code))
                 Hint(stringResource(if (current.keyElsewhere) R.string.codigo_pass_elsewhere else R.string.codigo_pass))
@@ -203,6 +209,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
             }
             Codigo.Phase.END -> {
                 Headline(stringResource(R.string.codigo_winner, current.winner!!.nameInText))
+                current.missed?.let { MissedWord(current.words[it], current.key.colors[it]) }
                 CodeBoard(current.words, current.open) { current.key.colors[it] }
                 CodeLegend()
             }
@@ -220,6 +227,16 @@ fun CodeTurn(team: CodeColor, left: Int) {
         }
     }
 }
+
+/** Por qué se ha acabado el turno o la partida. */
+@Composable
+fun MissedWord(word: String, color: CodeColor) = Hint(
+    when (color) {
+        CodeColor.NEUTRAL -> stringResource(R.string.codigo_missed_neutral, word)
+        CodeColor.TRAP -> stringResource(R.string.codigo_missed_trap, word)
+        else -> stringResource(R.string.codigo_missed, word, color.nameInText)
+    },
+)
 
 /** Tablero de palabras. [colorOf] devuelve null si el color de la palabra todavía es secreto. */
 @Composable

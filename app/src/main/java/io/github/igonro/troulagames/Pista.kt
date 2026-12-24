@@ -192,7 +192,7 @@ fun ValidClues(clues: List<String>) {
 fun PistaRoundResult(hit: Boolean, word: String, hits: Int) {
     Headline(stringResource(if (hit) R.string.hit else R.string.miss))
     WordCard(word, Game.PISTA.color)
-    Hint(pluralStringResource(R.plurals.hits, hits, hits))
+    Hint(stringResource(R.string.hits_so_far, pluralStringResource(R.plurals.hits, hits, hits)))
 }
 
 @Composable
