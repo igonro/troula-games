@@ -11,8 +11,10 @@ private class Challenge(val judge: (JSONObject) -> Int, val show: ScreenBuilder.
 private const val MISS_MS = 2_000
 private const val MAX_MS = 60_000
 
-/** Minijuego que cada persona hace en su pantalla, con las mismas pruebas para todos. */
-/** Con [aim] cuenta lo que se ha desviado cada uno, así que no hay aciertos ni fallos. */
+/**
+ * Minijuego que cada persona hace en su pantalla, con las mismas pruebas para todos.
+ * Con [aim] cuenta lo que se ha desviado cada uno, así que no hay aciertos ni fallos.
+ */
 private class SoloSpec(val count: Int, val prize: Boolean = false, val aim: Boolean = false, val make: (index: Int, random: Random) -> Challenge)
 
 private fun JSONObject.ms() = optInt("ms").coerceIn(0, MAX_MS)
@@ -65,7 +67,7 @@ private val Solos = mapOf(
         val cells = (List(count) { things[0] } + List(20 - count) { things.drop(1).random(random) }).shuffled(random)
         val answers = (listOf(count) + (count - 3..count + 3).filter { it != count && it > 0 }.shuffled(random).take(3)).sorted()
         Challenge({ it.ms() + if (it.optBoolean("right")) 0 else 2 * MISS_MS }) {
-            frame(2800) {
+            frame(4000) {
                 hint("¡Memoriza! Te preguntaremos cuántos había de uno.")
                 grid(5, cells.map { Cell(it) })
             }
@@ -188,14 +190,14 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
             val order = names.indices.sortedByDescending { standing()[it] }
             panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(results[it].sum()), !onePhone && it == player) })
-            if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Cada fallo suma tiempo.")
+            if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Gana el tiempo más corto. Cada fallo suma segundos.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
-        together(player, "Prueba ${(mine.size + 1).coerceAtMost(challenges.size)} de ${challenges.size}")
+        together(player, "Ronda ${(mine.size + 1).coerceAtMost(challenges.size)} de ${challenges.size}")
         if (player !in pending) {
-            card(shown(mine.sum()), "Tu resultado")
+            card(shown(mine.sum()), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
             return
         }
         if (mine.isEmpty()) {
