@@ -86,9 +86,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.zIndex
+import androidx.core.graphics.toColorInt
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -131,7 +133,7 @@ fun cardWidth(size: Int, available: Dp) = when (size) {
     else -> 96.dp
 }
 
-private fun JSONObject.colorOr(default: Color) = optString("color").takeIf(String::isNotEmpty)?.let { Color(android.graphics.Color.parseColor(it)) } ?: default
+private fun JSONObject.colorOr(default: Color) = optString("color").takeIf(String::isNotEmpty)?.let { Color(it.toColorInt()) } ?: default
 private fun JSONObject.markOf() = optString("mark").takeIf(String::isNotEmpty)?.let(Mark::valueOf) ?: Mark.NONE
 
 /** Lo que lee un lector de pantalla de una carta. */
@@ -155,11 +157,11 @@ fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted
     if (face.optBoolean("slot")) {
         // Hueco de la mesa: solo el contorno.
         Box(
-            modifier.size(width, height).border(1.5.dp, LocalContentColorSoft(), shape),
+            modifier.size(width, height).border(1.5.dp, softContent(), shape),
             Alignment.Center,
         ) {
             val text = face.optString("title")
-            if (text.isNotEmpty()) Text(text, color = LocalContentColorSoft(), fontSize = sp(width * 0.3f), textAlign = TextAlign.Center)
+            if (text.isNotEmpty()) Text(text, color = softContent(), fontSize = sp(width * 0.3f), textAlign = TextAlign.Center)
         }
         return
     }
@@ -199,7 +201,7 @@ fun Pile(count: Int, color: Color, says: String, width: Dp = 64.dp) {
 }
 
 @Composable
-private fun LocalContentColorSoft() = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+private fun softContent() = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
 
 @Composable
 private fun sp(size: Dp) = with(LocalDensity.current) { size.toSp() }
@@ -408,7 +410,7 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
                     Box(
                         Modifier
                             .zIndex(if (dragging == id) 200f else if (isSelected) 100f else index.toFloat())
-                            .offset(x = if (dragging == id) baseX + with(density) { dragged.toDp() } else x, y = baseY + lift)
+                            .offset { IntOffset((if (dragging == id) baseX + with(density) { dragged.toDp() } else x).roundToPx(), (baseY + lift).roundToPx()) }
                             .rotate(if (dragging == id || isSelected) 0f else tilt)
                             .dealt("$step/$id", face.optBoolean("new"))
                             .pointerInput(hand) {
@@ -710,12 +712,12 @@ fun PushButton(block: JSONObject, send: (JSONObject) -> Unit) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .offset(y = (5 * depth).dp)
+                    .offset { IntOffset(0, (5 * depth).dp.roundToPx()) }
                     .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.45f), color, lerp(color, Color.Black, 0.2f)), center = Offset(150f, 120f)), CircleShape),
             )
         }
         val count = block.optString("count")
-        if (count.isNotEmpty()) Display(count, block.optString("sub"), Modifier.width(110.dp))
+        if (count.isNotEmpty()) Display(count, Modifier.width(110.dp), block.optString("sub"))
     }
 }
 
@@ -724,9 +726,10 @@ private val LcdText = Color(0xFF8CFFB9)
 
 /** Pantalla de cristal oscuro con letras verdes. */
 @Composable
-fun Display(text: String, sub: String = "", modifier: Modifier = Modifier.fillMaxWidth()) {
+fun Display(text: String, modifier: Modifier = Modifier, sub: String = "") {
     Column(
         modifier
+            .fillMaxWidth()
             .background(Color(0xFF2C323A), RoundedCornerShape(14.dp))
             .padding(6.dp)
             .background(Brush.verticalGradient(listOf(Color(0xFF173024), LcdGlass)), RoundedCornerShape(10.dp))
@@ -769,7 +772,7 @@ fun Keypad(block: JSONObject, value: String, onChange: (String) -> Unit) {
         Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF39414D), Color(0xFF262B33))), RoundedCornerShape(16.dp)).padding(12.dp),
         Arrangement.spacedBy(8.dp),
     ) {
-        Display(value.padEnd(max, '_').toList().joinToString(" "), block.optString("label"))
+        Display(value.padEnd(max, '_').toList().joinToString(" "), sub = block.optString("label"))
         listOf("123", "456", "789", "⌫0").forEach { row ->
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
                 row.forEach { key ->
@@ -807,7 +810,7 @@ fun Keycap(text: String, says: String, modifier: Modifier, enabled: Boolean = tr
             .then(if (onPress != null) Modifier.clickable(source, null, enabled) { onPress() } else Modifier)
             .background(Color(0xFF9EA4AE), shape)
             .padding(bottom = if (pressed) 1.dp else 4.dp)
-            .offset(y = if (pressed) 3.dp else 0.dp)
+            .offset { IntOffset(0, if (pressed) 3.dp.roundToPx() else 0) }
             .background(Brush.verticalGradient(listOf(Color(0xFFFBFBFD), Color(0xFFDCDDE3))), shape),
         Alignment.Center,
     ) {
@@ -860,7 +863,7 @@ fun Ring(block: JSONObject) {
 
 /** Bomba con la mecha encendida. La chispa salta con cada [tick], sin decir cuánto queda. */
 @Composable
-fun Bomb(tick: Int, modifier: Modifier = Modifier.size(150.dp)) {
+fun Bomb(tick: Int, modifier: Modifier = Modifier) {
     val reduced = LocalReducedMotion.current
     val spark = remember { Animatable(1f) }
     LaunchedEffect(tick) {
@@ -868,7 +871,7 @@ fun Bomb(tick: Int, modifier: Modifier = Modifier.size(150.dp)) {
         spark.snapTo(1.5f)
         spark.animateTo(1f, tween(260))
     }
-    Canvas(modifier.clearAndSetSemantics { contentDescription = "Bomba encendida" }) {
+    Canvas(modifier.size(150.dp).clearAndSetSemantics { contentDescription = "Bomba encendida" }) {
         val w = size.minDimension
         val body = Offset(w * 0.44f, w * 0.6f)
         val radius = w * 0.33f
@@ -894,11 +897,11 @@ fun Bomb(tick: Int, modifier: Modifier = Modifier.size(150.dp)) {
 
 /** Estallido que se abre una vez. */
 @Composable
-fun Blast(modifier: Modifier = Modifier.size(170.dp)) {
+fun Blast(modifier: Modifier = Modifier) {
     val reduced = LocalReducedMotion.current
     val open = remember { Animatable(if (reduced) 1f else 0.2f) }
     LaunchedEffect(Unit) { open.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
-    Canvas(modifier.graphicsLayer { scaleX = open.value; scaleY = open.value }) {
+    Canvas(modifier.size(170.dp).graphicsLayer { scaleX = open.value; scaleY = open.value }) {
         fun star(points: Int, outer: Float, inner: Float, color: Color) {
             val path = Path()
             repeat(points * 2) { index ->

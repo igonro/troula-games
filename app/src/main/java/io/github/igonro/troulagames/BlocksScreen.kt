@@ -226,7 +226,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "wires" -> Wires(block, step, send)
         "push" -> PushButton(block, send)
         "lamps" -> Lamps(block)
-        "display" -> Display(text, block.optString("sub"))
+        "display" -> Display(text, sub = block.optString("sub"))
         "keypad" -> block.getString("id").let { id -> Keypad(block, fields[id].orEmpty()) { onField(id, it) } }
         "field" -> {
             val id = block.getString("id")

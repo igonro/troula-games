@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.random.Random
@@ -344,7 +345,7 @@ private fun RoundButton(name: String, onPress: () -> Unit) {
             .clickable(source, indication = null) { onPress() },
     ) {
         Box(Modifier.fillMaxSize().offset(y = 4.dp).background(Color(0xFF7A1F1A), CircleShape))
-        Box(Modifier.fillMaxSize().offset(y = if (pressed) 4.dp else 0.dp).background(Brush.radialGradient(listOf(Color(0xFFFF8A80), Color(0xFFD9433B), Color(0xFFA8302A))), CircleShape))
+        Box(Modifier.fillMaxSize().offset { IntOffset(0, if (pressed) 4.dp.roundToPx() else 0) }.background(Brush.radialGradient(listOf(Color(0xFFFF8A80), Color(0xFFD9433B), Color(0xFFA8302A))), CircleShape))
     }
 }
 
@@ -363,7 +364,7 @@ private fun Lever(name: String, on: Boolean, onChange: (Boolean) -> Unit) {
             Box(
                 Modifier
                     .size(32.dp, 28.dp)
-                    .offset(y = 28.dp * (1 - up))
+                    .offset { IntOffset(0, (28.dp * (1 - up)).roundToPx()) }
                     .background(Brush.verticalGradient(listOf(Color(0xFFE9EDF2), Color(0xFF9AA3AE))), RoundedCornerShape(7.dp)),
             )
         }
