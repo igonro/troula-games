@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
@@ -46,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -377,9 +379,29 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
 
 @Composable
 private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-    block.getJSONArray("numbers").ints().forEach {
-        Box(Modifier.size(84.dp).background(block.color()!!, CircleShape).padding(12.dp).background(Color.White, CircleShape), Alignment.Center) {
-            Text("$it", color = Ink, fontSize = with(LocalDensity.current) { 36.dp.toSp() }, fontWeight = FontWeight.Black)
+    val color = block.color()!!
+    val numbers = block.getJSONArray("numbers").ints()
+    val reduced = LocalReducedMotion.current
+    numbers.forEachIndexed { index, number ->
+        key(number) {
+            // La bola nueva llega rodando desde la izquierda, una vez.
+            val roll = remember { Animatable(if (index == 0 && !reduced) 0f else 1f) }
+            LaunchedEffect(Unit) { roll.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
+            Box(
+                Modifier
+                    .size(if (index == 0) 84.dp else 60.dp)
+                    .graphicsLayer {
+                        translationX = -size.width * 2.5f * (1 - roll.value)
+                        rotationZ = -300f * (1 - roll.value)
+                    }
+                    .shadow(4.dp, CircleShape)
+                    .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.45f), color, lerp(color, Color.Black, 0.25f)), center = Offset(60f, 50f)), CircleShape)
+                    .padding(if (index == 0) 12.dp else 9.dp)
+                    .background(Color.White, CircleShape),
+                Alignment.Center,
+            ) {
+                Text("$number", color = Ink, fontSize = with(LocalDensity.current) { (if (index == 0) 36.dp else 24.dp).toSp() }, fontWeight = FontWeight.Black)
+            }
         }
     }
     Text(block.getString("text"), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
@@ -388,6 +410,7 @@ private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.
 /** Cartón de papel, igual en el tema claro y en el oscuro. */
 @Composable
 private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modifier.fillMaxWidth().clip(CellShape).background(block.color()!!).padding(start = 5.dp, end = 5.dp, bottom = 5.dp)) {
+    val reduced = LocalReducedMotion.current
     val color = block.color()!!
     val columns = block.getInt("columns")
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 3.dp), Arrangement.SpaceBetween) {
@@ -413,7 +436,12 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
                                 .then(if (says.isNotEmpty()) Modifier.semantics { contentDescription = says } else Modifier),
                             Alignment.Center,
                         ) {
-                            if (marked) Box(Modifier.size(minOf(width, height) - 4.dp).background(color, CircleShape))
+                            // La marca del rotulador de bingo aparece de golpe, con un pequeño rebote.
+                            if (marked) key(text) {
+                                val dab = remember { Animatable(if (reduced) 1f else 0.4f) }
+                                LaunchedEffect(Unit) { dab.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f)) }
+                                Box(Modifier.size(minOf(width, height) - 4.dp).graphicsLayer { scaleX = dab.value; scaleY = dab.value }.background(color.copy(alpha = 0.85f), CircleShape))
+                            }
                             if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(28.dp).toSp() }, fontWeight = FontWeight.Bold)
                         }
                     }
