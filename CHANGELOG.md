@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.35.0] - 2026-12-24
+
 ### ✨ Nuevo
 
 - Bingo: compra cartones, marca tus números antes que nadie y llévate el bote. El móvil canta las bolas y hay modo tranquilo y modo loco.
