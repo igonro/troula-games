@@ -9,7 +9,7 @@ private val DieColor = Color(0xFFFFE9A8)
 
 /** Cuántos dados de un número se dice que hay entre los de todos. */
 private class Bid(val player: Int, val count: Int, val face: Int) {
-    val text get() = "$count ${FaceNames[face - 1].let { if (count == 1) it.first else it.second }}"
+    val text get() = "${if (count == 1) "un" else "$count"} ${FaceNames[face - 1].let { if (count == 1) it.first else it.second }}"
 }
 
 /** Cada uno ve solo sus dados. Se sube la apuesta por turnos hasta que alguien dice que es mentira, y quien se equivoca pierde un dado. */
@@ -164,7 +164,7 @@ class DadosRoom(
         if (player in alive) turn(player, orderFrom(active, alive), if (said == null) "empieza la apuesta" else "sube o di que es mentira") else wait("Te has quedado sin dados. Juega ${names[active]}")
         if (turns > 0) sound("tick", turns)
         if (said == null) {
-            hint("${names[active]} empieza. Entre todos tenéis $total dados.")
+            hint("${if (hand > 1) "Habéis vuelto a tirar todos los dados. " else ""}${names[active]} empieza. Entre todos tenéis $total dados.")
         } else {
             card(said.text, "Lo dice ${names[said.player]}. Hay $total dados en juego.", Game.DADOS.color)
         }

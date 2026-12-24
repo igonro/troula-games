@@ -184,7 +184,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
                 hint("${names[bidder]} quería levantar $bid y pierde una carta para siempre.${if (hands[bidder].size == 0) " Se ha quedado sin ninguna." else ""}")
             } else {
                 big("$FLOWER ¡${names[bidder]} lo consigue!")
-                hint("Ha levantado $bid flores sin encontrar una calavera. Con $WINS estrellas se gana.")
+                hint("Ha levantado ${if (bid == 1) "una flor" else "$bid flores"} sin encontrar una calavera. Con $WINS estrellas se gana.")
             }
             table(player)
             if (winner >= 0) hint("¡${names[winner]} gana la partida!")
@@ -201,7 +201,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             hand.size == 0 -> wait("Ya no te quedan cartas")
             phase == Phase.FIRST -> together(player, "Pon una carta boca abajo")
             phase == Phase.FLIP -> if (player == bidder) you("Levanta ${bid - flipped} más de los demás") else wait("${names[bidder]} levanta cartas")
-            phase == Phase.BID && player == bidder -> wait("Tu apuesta va ganando. Decide ${names[active]}")
+            phase == Phase.BID && player == bidder -> wait("Tu apuesta es la más alta. ${names[active]} la sube o se planta")
             phase == Phase.BID && player in passed -> wait("Te has plantado. Decide ${names[active]}")
             else -> turn(player, order, if (phase == Phase.PLACE) "pon otra carta o apuesta" else "sube o plántate")
         }
@@ -227,6 +227,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             Phase.BID -> {
                 title("Sube la apuesta")
                 bids()
+                hint("Si te plantas, ya no apuestas más en esta ronda. Si nadie sube, ${names[bidder]} levanta las cartas.")
                 main("Me planto", act("pass" to true))
             }
             else -> {

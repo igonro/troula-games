@@ -31,6 +31,7 @@
     <string name="mode_free">Libre</string>
     <string name="mode_competition">Competición</string>
     <string name="mode_free_help">Sin límite: jugáis hasta que queráis parar.</string>
+    <string name="mode_competition_help">Al terminar hay un ganador.</string>
     <string name="end_match">Terminar partida</string>
     <string name="variant">Modalidad</string>
     <string name="series_rounds">Pruebas</string>
@@ -166,9 +167,9 @@
     <string name="impostor_spy_no_agreement">No hay acuerdo: gana el espía</string>
     <string name="impostor_spy_wins">¡Gana el espía!</string>
     <string name="impostor_spy_was">El espía era %1$s.</string>
-    <string name="impostor_was_innocent">Era inocente.</string>
+    <string name="impostor_was_innocent">Era inocente. Queda fuera: ya no da pistas ni vota.</string>
     <string name="impostor_was_undercover">¡Era un impostor! Tenía otra palabra.</string>
-    <string name="impostor_was_blank">¡Le habéis pillado! No sabía nada.</string>
+    <string name="impostor_was_blank">¡Le habéis pillado! No sabía la palabra.</string>
     <string name="impostor_guess_title">Última oportunidad</string>
     <string name="impostor_guess_hint">Que diga en voz alta qué cree que era. Si acierta, gana.</string>
     <string name="impostor_guess_right">Ha acertado</string>
@@ -273,7 +274,7 @@
     <string name="bomba_change_syllable">Cambiar de sílaba</string>
     <string name="bomba_boom">¡BUM!</string>
     <string name="bomba_who">¿Quién tenía el móvil?</string>
-    <string name="bomba_out">Fuera</string>
+    <string name="bomba_out">Fuera: ya no juega</string>
     <plurals name="bomba_lives_left">
         <item quantity="one">%1$d vida</item>
         <item quantity="many">%1$d vidas</item>

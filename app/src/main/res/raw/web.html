@@ -354,7 +354,7 @@ const write = (key, value) => {
 }
 
 /** Segundos que quedan de una cuenta atrás. El anfitrión lleva la de verdad. */
-const seconds = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, left)
+const seconds = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, `⏳ ${left}`)
 function countdown(key, total) {
   const start = read('time' + key, 0) || Date.now()
   boxes[scope + 'time' + key] = start

@@ -223,7 +223,7 @@ fun Clock(left: Int, effects: Effects, inMinutes: Boolean = false) {
     LaunchedEffect(left) { if (left in 1..5) effects.tick() }
     val description = pluralStringResource(R.plurals.seconds_left, left, left)
     Text(
-        if (inMinutes) "%d:%02d".format(left / 60, left % 60) else "$left",
+        "⏳ " + if (inMinutes) "%d:%02d".format(left / 60, left % 60) else "$left",
         Modifier.fillMaxWidth().semantics { contentDescription = description },
         color = if (left <= 5) MaterialTheme.colorScheme.error else LocalContentColor.current,
         textAlign = TextAlign.Center,

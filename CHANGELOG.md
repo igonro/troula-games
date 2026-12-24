@@ -2,8 +2,6 @@
 
 ## [Sin publicar]
 
-## [0.36.0] - 2026-12-24
-
 ### ✨ Nuevo
 
 - Houston: uno ve las averías de la nave y los demás tienen el manual. Arregladla hablando, sin enseñar el móvil y antes de que explote.
@@ -11,9 +9,26 @@
 - Ojo de lince: encuentra antes que nadie el símbolo que se repite.
 - ¡Al abordaje!: roba cartas, mira el mazo y esquiva los naufragios. Gana quien quede a flote.
 - ¡Tocado!: hundid la flota del otro bando, uno contra uno o por equipos.
+
+### 🚀 Mejoras
+
+- Al preparar una partida se explica qué cambia entre Libre y Competición.
+- Los avisos de El impostor, La bomba, Bingo, Dados mentirosos y Flores y calaveras son más claros.
+
+### 🐛 Correcciones
+
+- El torneo ya no se queda parado si alguien se va en mitad de una prueba.
+- En Orden en la sala, con un solo móvil, todos colocan las mismas tarjetas aunque seáis muchos.
+- De la A a la Z sigue adelante si se va quien leía las definiciones.
+- Corregimos preguntas y casos que podían tener más de una respuesta.
+
+## [0.36.0] - 2026-12-24
+
+### ✨ Nuevo
+
 - ¡Suéltala!: di algo de la categoría, suelta su inicial y quédate sin letras antes que nadie.
 - ¿Cuánto es?: preguntas que se responden con un número. Puntúa quien más se acerca.
-- Orden en la sala: ¿qué fue antes, el bolígrafo o el microondas? Coloca cada tarjeta en su sitio.
+- Orden en la sala: ¿qué fue antes, el velcro o el microondas? Coloca cada tarjeta en su sitio.
 - De la A a la Z: un rosco para cada uno, un minuto y pasapalabra.
 - La ruleta: gira, pide letras y resuelve el panel antes que los demás.
 - El detective: resolved entre todos casos misteriosos con preguntas de sí o no.

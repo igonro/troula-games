@@ -193,6 +193,7 @@ class BingoRoom(
         }
         if (drawn == 0) {
             big("¡Empezamos!")
+            hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo.")
         } else {
             val before = if (crazy) "" else balls.take(drawn - 1).takeLast(6).reversed().joinToString(" · ")
             if (fixed) hint(if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before") else card(last.joinToString("   "), if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before", BallColors[drawn / atOnce % BallColors.size])
