@@ -338,4 +338,62 @@
         <item>Toca «¡Cobrar ya!» para llevártelo. Si esperas demasiado, no te llevas nada.</item>
         <item>Son 3 premios. Gana quien más monedas junte.</item>
     </string-array>
+    <string name="bingo_name">Bingo</string>
+    <string name="bingo_tagline">Marca, canta y llévate el bote.</string>
+    <string-array name="bingo_steps">
+        <item>Todos empezáis con 100 monedas. Antes de cada ronda compráis de 1 a 3 cartones por 10 monedas cada uno, y todo ese dinero va al bote.</item>
+        <item>Las bolas salen solas y se leen en voz alta. Toca en tus cartones los números que vayan saliendo: nadie los marca por ti.</item>
+        <item>El primero que complete una fila canta línea y se lleva el 30 % del bote. El primero que complete un cartón canta bingo y se lleva el resto.</item>
+        <item>No hace falta pulsar nada para cantar: se canta en cuanto marcas el último número. Si vas despacio, otro puede adelantarse.</item>
+        <item>Se puede seguir jugando con monedas negativas. Gana quien más tenga al final.</item>
+        <item># Tranquilo</item>
+        <item>Pasan 5 segundos entre bolas. Es la mejor opción para jugar con niños o con personas mayores.</item>
+        <item># Loco</item>
+        <item>Las bolas salen de dos en dos y no se ven las anteriores. Hay otro premio para quien complete antes dos líneas del mismo cartón.</item>
+        <item># Última ronda doble</item>
+        <item>Si la activáis, en la última ronda los cartones cuestan el doble y los premios también son el doble.</item>
+    </string-array>
+    <string name="dados_name">Dados mentirosos</string>
+    <string name="dados_tagline">¿Hay cinco seises? Demuéstralo.</string>
+    <string-array name="dados_steps">
+        <item>Cada uno tiene unos cuantos dados que solo ve él. En la partida rápida son 3 y en la clásica, 5.</item>
+        <item>Por turnos, decís cuántos dados de un número creéis que hay entre los de todos, por ejemplo «cuatro cincos». Se puede mentir.</item>
+        <item>El siguiente tiene que subir: decir más dados, o los mismos de un número más alto. Si no se lo cree, toca «¡Mentira!».</item>
+        <item>Entonces se enseñan todos los dados. Si hay tantos como se dijo o más, pierde un dado quien ha dudado. Si hay menos, lo pierde quien lo dijo.</item>
+        <item>Quien se queda sin dados queda fuera. Gana el último que tenga alguno.</item>
+        <item># Los unos valen por cualquier número</item>
+        <item>Si lo activáis, cada uno cuenta también como si fuera del número que se ha dicho. Hay más de todo y es más difícil calcular.</item>
+    </string-array>
+    <string name="maleta_name">La maleta</string>
+    <string name="maleta_tagline">Un poco más… ¿o te vas ya?</string>
+    <string-array name="maleta_steps">
+        <item>Habéis entrado a por una maleta llena de monedas. Cada vez que sale una carta con monedas, se reparten entre los que siguen dentro.</item>
+        <item>Después de cada carta, todos elegís a la vez si os quedáis o si os vais.</item>
+        <item>Quien se va pone a salvo lo que lleva encima y también recoge las monedas que hayan quedado en el suelo. Ya no juega hasta la siguiente maleta.</item>
+        <item>Quien se queda puede ganar más, y cuanta menos gente quede dentro, a más toca cada uno.</item>
+        <item>También salen alarmas. Con la tercera, quienes sigan dentro pierden todo lo que llevaban encima en esa maleta.</item>
+        <item>Gana quien más monedas tenga a salvo al final.</item>
+    </string-array>
+    <string name="carrera_name">¡A la carrera!</string>
+    <string name="carrera_tagline">Apuesta por el animal que va encima.</string>
+    <string-array name="carrera_steps">
+        <item>Corren cinco animales. Si uno cae en una casilla ocupada, se sube encima de los que ya están y se deja llevar cuando se mueven.</item>
+        <item>En tu turno haces una sola cosa: tirar un dado o apostar.</item>
+        <item>Si tiras, avanza de 1 a 3 casillas un animal al azar, junto a los que lleve encima, y ganas 1 moneda.</item>
+        <item>Cada animal tira una sola vez por tramo. Cuando han tirado los cinco, se pagan las apuestas de ese tramo.</item>
+        <item>Si apuestas por un animal y termina el tramo primero, ganas 5, 3 o 2 monedas, según quién haya apostado antes por él. Si termina segundo, ganas 1. Si no, pierdes 1.</item>
+        <item>Si dos animales están en la misma casilla, va delante el de arriba.</item>
+        <item>Una sola vez por carrera puedes apostar en secreto por quién llegará a la meta. Cuanto antes aciertes, más ganas: 8, 5, 3 o 2 monedas.</item>
+        <item>La carrera termina cuando un animal pasa de la casilla 16. Gana quien más monedas tenga.</item>
+    </string-array>
+    <string name="flores_name">Flores y calaveras</string>
+    <string name="flores_tagline">Tres flores, una calavera y mucha cara.</string>
+    <string-array name="flores_steps">
+        <item>Cada uno tiene cuatro cartas: tres flores y una calavera. Al empezar la ronda, todos ponéis una boca abajo.</item>
+        <item>Por turnos, pones otra carta encima o dices cuántas flores eres capaz de levantar.</item>
+        <item>En cuanto alguien apuesta, los demás solo pueden subir o plantarse.</item>
+        <item>Quien haya dicho el número más alto levanta cartas. Primero se levantan todas las suyas y después elige las de los demás.</item>
+        <item>Si levanta todas las flores que dijo, gana una estrella. Si sale una calavera, aunque sea la suya, pierde una de sus cartas para siempre.</item>
+        <item>Gana quien consiga dos estrellas o sea el último con cartas.</item>
+    </string-array>
 </resources>

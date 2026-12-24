@@ -35,6 +35,7 @@ class Effects(context: Context, private val settings: Settings) {
         "pass" -> pass()
         "tick" -> tick()
         "boom" -> boom()
+        "timeUp" -> timeUp()
         else -> Unit
     }
 

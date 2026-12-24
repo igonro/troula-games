@@ -2,6 +2,15 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Bingo: compra cartones, marca tus números antes que nadie y llévate el bote. El móvil canta las bolas y hay modo tranquilo y modo loco.
+- Dados mentirosos: di cuántos dados hay entre todos, sube la apuesta o grita «¡Mentira!».
+- La maleta: ¿te vas con lo que llevas o te quedas a por más? A la tercera alarma se pierde todo.
+- ¡A la carrera!: apuesta por animales que se suben unos encima de otros.
+- Flores y calaveras: pon tus cartas boca abajo y presume de cuántas flores puedes levantar sin toparte con una calavera.
+- Los cinco salen también en el Torneo Troula.
+
 ## [0.34.0] - 2026-12-24
 
 ### ✨ Nuevo

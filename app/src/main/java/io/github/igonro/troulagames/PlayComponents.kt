@@ -268,6 +268,8 @@ fun OptionCard(
     modifier: Modifier = Modifier,
     /** Atenuada, cuando ya se ha elegido otra. */
     dimmed: Boolean = false,
+    /** Con poco sitio para el texto, por ejemplo en dos columnas. */
+    narrow: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -280,7 +282,7 @@ fun OptionCard(
     Surface(onClick, Modifier.fillMaxWidth().alpha(if (dimmed) 0.6f else 1f), enabled, CardShape, color, contentColor) {
         Box(modifier, Alignment.Center) {
             // Con el mismo hueco a los dos lados, para que el texto no se mueva al salir el icono.
-            Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content)
+            Column(Modifier.fillMaxWidth().padding(horizontal = if (narrow) 0.dp else 32.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content)
             if (mark == Mark.RIGHT || mark == Mark.WRONG) {
                 val right = mark == Mark.RIGHT
                 Icon(

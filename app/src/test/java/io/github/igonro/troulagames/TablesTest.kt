@@ -41,7 +41,7 @@ class TablesTest {
             if (!block.getBoolean("enabled")) continue
             val needs = block.getString("needs")
             if (needs.isNotEmpty()) action.put(needs, fields.getValue(needs))
-            if (action.has("finish") && random.nextInt(6) > 0) continue
+            if (action.has("finish") && random.nextBoolean()) continue
             found += action
         }
         return found.map { choice -> JSONObject(choice.toString()).put("ms", random.nextInt(9000)).apply { if (view.has("item")) put("item", view.getInt("item")) } }
@@ -49,7 +49,7 @@ class TablesTest {
 
     private fun playToTheEnd(label: String, names: List<String>, game: TableGame, random: Random) {
         val table = if (game.onePhone) OnePhoneTable(names, game) else null
-        repeat(40_000) {
+        repeat(150_000) {
             game.coins?.let { coins ->
                 assertEquals(label, names.size, coins.size)
                 assertTrue(label, coins.all { it >= 0 })
@@ -124,5 +124,41 @@ class TablesTest {
         val coins = room.coins!!
         assertEquals(5, coins[captain])
         assertEquals(listOf(0, 0, 0), coins.filterIndexed { player, _ -> player != captain })
+    }
+
+    @Test
+    fun bingoCardsFollowTheSpanishLayout() = repeat(200) { seed ->
+        val rows = bingoCard(Random(seed)).chunked(9)
+        assertEquals(listOf(5, 5, 5), rows.map { row -> row.count { it > 0 } })
+        for (column in 0..8) {
+            val numbers = rows.map { it[column] }.filter { it > 0 }
+            assertTrue(numbers.isNotEmpty() && numbers == numbers.sorted().distinct())
+            assertTrue(numbers.all { minOf(it / 10, 8) == column })
+        }
+    }
+
+    private fun JSONObject.texts() = getJSONArray("ui").objects().map { it.optString("text") }
+
+    @Test
+    fun liarDiceTakesADieFromWhoeverIsWrong() {
+        val room = DadosRoom(listOf("Ana", "Leo"), 1, 3, wild = false, Random(5))
+        val bidder = room.pending.single()
+        val own = room.view(bidder).getJSONArray("ui").objects().first { it.getString("t") == "grid" }.getJSONArray("cells").objects().first().getString("text").toInt()
+        room.act(bidder, act("face" to own))
+        room.act(bidder, act("bid" to true))
+        room.act(1 - bidder, act("doubt" to true))
+        val doubter = listOf("Ana", "Leo")[1 - bidder]
+        assertTrue(room.view(0).texts().any { it.startsWith("¡Era verdad!") })
+        assertTrue("$doubter pierde un dado." in room.view(0).texts())
+    }
+
+    @Test
+    fun aSkullOfYourOwnCostsACard() {
+        val names = listOf("Ana", "Leo", "Sol")
+        val room = FloresRoom(names, Random(2))
+        names.indices.forEach { room.act(it, act("skull" to true)) }
+        val bidder = room.pending.single()
+        room.act(bidder, act("bid" to 3))
+        assertTrue("💀 ¡Calavera de ${names[bidder]}!" in room.view(0).texts())
     }
 }

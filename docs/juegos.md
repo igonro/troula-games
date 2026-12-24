@@ -188,3 +188,23 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 ### Del 1 al 10 · 9,2
 
 **4–11 · 1 o varios móviles · Referencia: Top Ten.** Cada persona recibe un número secreto e improvisa una respuesta de esa intensidad para una situación. El capitán las ordena de menos a más. Puntúan él, por cada una en su sitio, y quienes han quedado bien colocados.
+
+### Bingo · 9,7
+
+**2–20 · Un móvil por persona.** Bingo español de 90 bolas. Cada ronda se compran de 1 a 3 cartones con monedas, que forman el bote: el 30 % es para la línea y el resto para el bingo. Cada uno marca sus números a mano, porque si se marcaran solos no habría juego. El móvil del anfitrión canta las bolas. En la modalidad loca salen de dos en dos, no se ven las anteriores y también hay premio para dos líneas.
+
+### Dados mentirosos · 9,4
+
+**2–8 · Un móvil por persona · Referencia: Perudo.** Cada uno ve solo sus dados y se va subiendo la apuesta sobre los de todos, hasta que alguien no se la cree. Con 3 dados dura unos 10 minutos.
+
+### La maleta · 9,0
+
+**3–16 · Un móvil por persona · Referencia: Diamant.** Todos deciden a la vez si se van con lo que llevan o se quedan a por más. A la tercera alarma, quienes siguen dentro lo pierden. Quien no decide a tiempo se queda.
+
+### ¡A la carrera! · 8,9
+
+**2–8 · 1 o varios móviles · Referencia: Camel Up.** Cinco animales que se suben unos encima de otros. En cada turno se tira un dado o se apuesta por quién ganará el tramo o la carrera.
+
+### Flores y calaveras · 8,3
+
+**3–8 · Un móvil por persona · Referencia: Skull.** Se ponen cartas boca abajo y se apuesta cuántas flores se es capaz de levantar sin dar con una calavera, empezando por las propias.

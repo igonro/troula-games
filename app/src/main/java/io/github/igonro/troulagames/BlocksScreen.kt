@@ -179,7 +179,7 @@ private fun Block(block: JSONObject, step: String, fields: Map<String, String>, 
         }
         "options" -> block.getJSONArray("cells").objects().chunked(block.getInt("columns")).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { cell -> Box(Modifier.weight(1f)) { Option(cell, send) } }
+                row.forEach { cell -> Box(Modifier.weight(1f)) { Option(cell, narrow = block.getInt("columns") > 1, send) } }
             }
         }
         "grid" -> Grid(block, step, send)
@@ -204,9 +204,9 @@ private fun JSONObject.color() = optString("color").takeIf(String::isNotEmpty)?.
 private fun JSONObject.mark() = optString("mark").takeIf(String::isNotEmpty)?.let(Mark::valueOf) ?: Mark.NONE
 
 @Composable
-private fun Option(cell: JSONObject, send: (JSONObject) -> Unit) {
+private fun Option(cell: JSONObject, narrow: Boolean, send: (JSONObject) -> Unit) {
     val action = cell.optJSONObject("act")
-    OptionCard(cell.mark(), enabled = action != null, { action?.let(send) }, Modifier.heightIn(min = 56.dp).padding(12.dp, 10.dp), dimmed = cell.optBoolean("dim")) {
+    OptionCard(cell.mark(), enabled = action != null, { action?.let(send) }, Modifier.heightIn(min = 56.dp).padding(12.dp, 10.dp), dimmed = cell.optBoolean("dim"), narrow = narrow) {
         Text(cell.getString("text"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
         val sub = cell.optString("sub")
         if (sub.isNotEmpty()) Text(sub, textAlign = TextAlign.Center)
@@ -276,7 +276,7 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, fl
     val says = cell.optString("says")
     Column(
         modifier
-            .alpha(if (cell.optBoolean("dim")) 0.45f else 1f)
+            .alpha(if (cell.optBoolean("blank")) 0f else if (cell.optBoolean("dim")) 0.45f else 1f)
             .clip(CellShape)
             .background(background)
             .then(if (onClick != null && mark == Mark.NONE) Modifier.border(1.5.dp, colors.outline, CellShape) else Modifier)
@@ -288,7 +288,7 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, fl
         val length = text.codePointCount(0, text.length).coerceAtLeast(1)
         val largest = (if (flat) 24.dp else width * 0.55f).coerceAtMost(40.dp)
         // La letra se calcula para que quepa siempre, aunque en Android se haya elegido más grande.
-        val size = with(LocalDensity.current) { minOf(largest, width * 1.55f / length).coerceAtLeast(9.dp).toSp() }
+        val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / length).coerceAtLeast(9.dp).toSp() }
         if (text.isNotEmpty()) Text(text, color = content, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
         if (sub.isNotEmpty()) Text(sub, color = content, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
     }

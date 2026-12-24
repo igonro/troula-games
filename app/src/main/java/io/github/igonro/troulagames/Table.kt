@@ -29,6 +29,8 @@ class Cell(
     val mark: Mark = Mark.NONE,
     val sub: String = "",
     val dim: Boolean = false,
+    /** Solo ocupa el hueco. */
+    val blank: Boolean = false,
     /** Lo que lee un lector de pantalla, si no basta con el texto. */
     val says: String = "",
 )
@@ -64,7 +66,7 @@ class ScreenBuilder {
         json.put("left", left)
     }
 
-    /** Suena una vez al cambiar [id]. [name] es un sonido de Effects: hit, foul, pass, boom o tick. */
+    /** Suena una vez al cambiar [id]. [name] es un sonido de Effects: hit, foul, pass, boom, timeUp o tick. */
     fun sound(name: String, id: Any) {
         json.put("sound", "$name:$id")
     }
@@ -151,6 +153,7 @@ class ScreenBuilder {
                 if (it.mark != Mark.NONE) put("mark", it.mark.name)
                 if (it.sub.isNotEmpty()) put("sub", it.sub)
                 if (it.dim) put("dim", true)
+                if (it.blank) put("blank", true)
                 if (it.says.isNotEmpty()) put("says", it.says)
             }
         },
@@ -247,7 +250,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
             names.indices.sortedByDescending { standing[it] }.map {
                 val gain = gains?.get(it) ?: 0
                 val change = if (gain == 0) "" else if (gain > 0) " (+$gain)" else " (−${-gain})"
-                Line("${standing.count { other -> other > standing[it] } + 1}. ${names[it]}", "${scores[it]}$unit$change".replace('-', '−'), strong = !onePhone && it == player)
+                Line("${standing.count { other -> other > standing[it] } + 1}. ${names[it]}", "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}$change".replace('-', '−'), strong = !onePhone && it == player)
             },
         )
     }

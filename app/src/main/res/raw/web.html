@@ -130,9 +130,11 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--pr
 .cell small { font-size: 12px; font-weight: normal; }
 button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .cell.dim { opacity: .45; }
+.cell.blank { visibility: hidden; }
 .cell.chosen { background: var(--primary); color: var(--on-primary); }
 .cell.right { background: #3FD3A5; color: var(--ink); }
 .cell.wrong { background: #E8857F; color: var(--ink); }
+.columns .option { padding: 12px 10px; }
 .option small { display: block; font: 15px/1.3 system-ui, sans-serif; }
 .option { white-space: pre-line; }
 .letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; }
@@ -734,7 +736,7 @@ addEventListener('pointerdown', () => {
     if (audio.state === 'suspended') audio.resume()
   } catch (_) { /* Sin sonido. */ }
 }, true)
-const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], boom: [700, 90, 120, 60, 200, 45, 500] }
+const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], boom: [700, 90, 120, 60, 200, 45, 500], timeUp: [500, 520, 160, 390, 160, 260, 380] }
 function play(name) {
   if (!tunes[name] || document.visibilityState !== 'visible') return
   const [vibration, ...notes] = tunes[name]
@@ -799,12 +801,12 @@ function blocks(view) {
     actions: [
       shown.actions.map(it => it.t === 'hint' ? hint(it.text) : button(it.text,
         () => act({ ...it.act, ...(it.needs && { [it.needs]: (state.fields[it.needs] || '').trim() }) }),
-        { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || it.needs && !(state.fields[it.needs] || '').trim() })),
+        { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || !!it.needs && !(state.fields[it.needs] || '').trim() })),
       view.phase === 'END' && hostContinues(),
     ],
   }
 }
-const dressed = (it, name) => [name, it.mark && it.mark.toLowerCase(), it.dim && 'dim'].filter(Boolean).join(' ')
+const dressed = (it, name) => [name, it.mark && it.mark.toLowerCase(), it.dim && 'dim', it.blank && 'blank'].filter(Boolean).join(' ')
 const colored = it => it.color ? `;background:${it.color};color:var(--ink)` : ''
 const drawn = {
   big: it => big(it.text),
@@ -816,7 +818,7 @@ const drawn = {
     return h('div', { class: 'row' }, h(tag, null, line.text), h(tag, null, line.value))
   })),
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
-  options: (it, act) => h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
+  options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
     option((cell.mark || '').toLowerCase(), { class: cell.dim ? 'dim' : '', onclick: cell.act && (() => act(cell.act)) }, cell.text, cell.sub && h('small', null, cell.sub)))),
   grid(it, act, state) {
     const gap = it.columns > 6 ? 3 : 6
@@ -841,7 +843,7 @@ const drawn = {
       // La letra se calcula para que quepa siempre.
       const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
       return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, it.flat ? 'cell flat' : 'cell'), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
-        cell.text && h('span', { style: `font-size:max(9px, min(${it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.55 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
+        cell.text && h('span', { style: `font-size:max(9px, min(${it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
   letters(it) {

@@ -21,6 +21,7 @@
     <string name="teams_need">Hacen falta al menos %1$d personas, dos por equipo.</string>
     <string name="rounds">Rondas</string>
     <string name="matches">Partidas</string>
+    <string name="races">Carreras</string>
     <string name="goal_points">Puntos para ganar</string>
     <string name="play_mode">Cómo jugar</string>
     <string name="mode_free">Libre</string>
