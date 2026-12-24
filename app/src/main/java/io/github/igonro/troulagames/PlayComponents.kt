@@ -192,20 +192,23 @@ private fun PlayFrame(
         }
         if (team != null) TeamBar(team)
         if (turn != null) TurnStrip(turn)
-        if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
+        // La mesa ocupa también lo fijo de arriba, para que no quede una franja de otro color.
         Box(Modifier.weight(1f).fillMaxWidth().then(if (look != null) Modifier.background(look.backdrop) else Modifier), Alignment.TopCenter) {
             OnLook(look) {
-                Column(
-                    Modifier
-                        .fillMaxHeight()
-                        .verticalScroll(key(step) { rememberScrollState() })
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                        .widthIn(max = 600.dp)
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    Arrangement.spacedBy(16.dp),
-                    content = content,
-                )
+                Column(Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .verticalScroll(key(step) { rememberScrollState() })
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                            .widthIn(max = 600.dp)
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        Arrangement.spacedBy(16.dp),
+                        content = content,
+                    )
+                }
             }
         }
         Column(

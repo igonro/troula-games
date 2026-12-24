@@ -15,6 +15,7 @@
 - En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
 - Los dados del Modo Esmorga parecen de marfil y ruedan torcidos antes de pararse.
 - En En clave las palabras son cartas sobre el tapete y se dan la vuelta al descubrir su color.
+- Caos cooperativo es una consola de nave: la orden sale en una pantalla verde y los mandos son palancas, pulsadores y teclas.
 
 ### 🚀 Mejoras
 
