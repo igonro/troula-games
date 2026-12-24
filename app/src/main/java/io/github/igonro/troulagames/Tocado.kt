@@ -46,12 +46,12 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
     private var moves = 0
     private var news = ""
     private var hit = false
+    private var latest = -1
     private val shooter get() = sides[active].let { it.members[it.next % it.members.size] }
     private fun sideOf(player: Int) = sides.indexOfFirst { player in it.members }
 
     override val pending get() = if (phase == Phase.PLACE) sides.filter { !it.ready }.map { it.members.first() }.sorted() else listOf(shooter)
-    override val step get() = "$phase$active"
-    override fun stepFor(player: Int) = if (phase == Phase.PLACE) "place" else "$moves"
+    override val step get() = "$phase$moves"
     override fun standing() = names.indices.map { if (sides[sideOf(it)].lost) 0 else 1 }
 
     override fun play(player: Int, action: JSONObject) {
@@ -74,13 +74,14 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val enemy = sides[1 - active]
         val name = names[shooter]
         if (!enemy.shots.add(cell)) return
+        latest = cell
         moves++
         val ship = enemy.ships.firstOrNull { cell in it }
         hit = ship != null
         news = when {
-            ship == null -> "💧 $name dispara y… ¡agua!"
+            ship == null -> "💧 $name dispara a ${spot(cell)} y… ¡agua!"
             enemy.shots.containsAll(ship) -> "🔥 ¡$name hunde un barco de ${ship.size}!"
-            else -> "💥 ¡Tocado! $name sigue disparando."
+            else -> "💥 ¡Tocado en ${spot(cell)}! $name sigue disparando."
         }
         // Alrededor de un barco hundido solo puede haber agua.
         if (ship != null && enemy.shots.containsAll(ship)) enemy.shots += around(ship)
@@ -108,9 +109,10 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
             val ship = side.ships.firstOrNull { cell in it }
             when {
                 cell in side.shots && ship != null -> if (side.shots.containsAll(ship)) Cell("🔥", mark = Mark.WRONG, says = "${spot(cell)}, hundido") else Cell("💥", color = Hull, says = "${spot(cell)}, tocado")
-                cell in side.shots -> Cell("•", dim = true, says = "${spot(cell)}, agua")
+                cell in side.shots -> Cell("•", dim = cell != latest, mark = if (cell == latest) Mark.CHOSEN else Mark.NONE, says = "${spot(cell)}, agua")
                 own && ship != null -> Cell("", color = Hull, says = "${spot(cell)}, barco")
-                else -> Cell("", if (canShoot) act("cell" to cell) else null, Water, says = spot(cell))
+                // Por equipos, los demás ayudan diciendo la casilla.
+                else -> Cell(if (!own && names.size > 2) spot(cell) else "", if (canShoot) act("cell" to cell) else null, Water, says = spot(cell))
             }
         },
     )

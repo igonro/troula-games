@@ -168,7 +168,7 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
         if (moves > 0) sound(if (stuck >= 0) "foul" else "tick", moves)
         when {
             phase == Phase.TAKE -> if (player == current) you("Tu carta no cabe: elige qué fila te llevas") else wait("${names[current]} elige qué fila se lleva")
-            phase == Phase.PLACE -> wait(if (chosen.isEmpty()) "Enseguida elegís otra carta" else "Colocando: ${chosen.entries.sortedBy { it.value }.joinToString(" · ") { "${names[it.key]} ${it.value}" }}")
+            phase == Phase.PLACE -> wait(if (chosen.isEmpty()) (if (hands.first().isEmpty()) "Fin de la ronda" else "Enseguida elegís otra carta") else "Colocando: ${chosen.entries.sortedBy { it.value }.joinToString(" · ") { "${names[it.key]} ${it.value}" }}")
             else -> together(player, "Elige una carta")
         }
         if (news.isNotEmpty()) hint(news)

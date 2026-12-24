@@ -8,6 +8,9 @@ private const val MAX_ERRORS = 3
 private const val BASE_SECONDS = 60
 private const val MODULE_SECONDS = 45
 
+/** Averías distintas que hay. */
+private const val KINDS = 6
+
 private enum class Paint(val title: String, val color: Color) {
     RED("rojo", Color(0xFFFF7D6E)),
     BLUE("azul", Color(0xFF8DB4FF)),
@@ -173,7 +176,7 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
                 goal -> Cell("🏁", if (cell in beside(ship)) act("to" to cell) else null, says = "${spot(cell)}, la meta")
                 else -> Cell(spot(cell), if (cell in beside(ship)) act("to" to cell) else null, dim = cell !in beside(ship))
             }
-        }, flat = true)
+        }, thin = true)
     }
 
     override fun ScreenBuilder.manual() {
@@ -189,10 +192,10 @@ private val Keys = listOf("HECHO", "ECHO", "TUVO", "TUBO", "BOTA", "VOTA", "HOLA
 /** Palabras que suenan igual o casi: según la que salga en la pantalla, unos botones van antes que otros. */
 private class Words(random: Random) : HoustonModule("💬", "Palabras") {
     private val shown = Screens.random(random)
-    private val buttons = Keys.shuffled(random).take(4)
+    private val buttons = Keys.shuffled(random).take(6)
 
-    // Con cinco de ocho siempre hay al menos una entre los cuatro botones.
-    private val lists = Screens.associateWith { Keys.shuffled(random).take(5) }
+    // Con cuatro de ocho siempre hay al menos una entre los seis botones.
+    private val lists = Screens.associateWith { Keys.shuffled(random).take(4) }
     private val answer = lists.getValue(shown).first { it in buttons }
 
     override fun touch(action: JSONObject, seconds: Int) = action.optString("word").takeIf { it in buttons }?.let { it == answer }
@@ -206,7 +209,7 @@ private class Words(random: Random) : HoustonModule("💬", "Palabras") {
     override fun ScreenBuilder.manual() {
         title("¿Qué pone en su pantalla? ¿Y en los botones?")
         hint("Busca en azul la palabra de su pantalla, ¡y ojo a la ortografía! En esa fila, de izquierda a derecha, la primera que tenga en un botón es la correcta.")
-        grid(6, lists.flatMap { (word, list) -> listOf(Cell(word, color = Paint.BLUE.color)) + list.map { Cell(it) } }, thin = true)
+        grid(5, lists.flatMap { (word, list) -> listOf(Cell(word, color = Paint.BLUE.color)) + list.map { Cell(it) } }, thin = true)
     }
 }
 
@@ -239,14 +242,14 @@ private class BigButton(random: Random) : HoustonModule("🔴", "Botón") {
 private class Code(random: Random) : HoustonModule("🔢", "Código") {
     private val lights = List(3) { Paint.entries.random(random) }
     private val digits = Paint.entries.map { List(3) { random.nextInt(10) } }
-    private val answer = lights.mapIndexed { place, it -> digits[it.ordinal][place] }
+    private val answer = lights.mapIndexed { place, it -> digits[it.ordinal][place] }.joinToString("")
 
-    override fun touch(action: JSONObject, seconds: Int) = action.optJSONArray("picks")?.ints()?.let { it == answer }
+    override fun touch(action: JSONObject, seconds: Int) = action.optString("code").takeIf(String::isNotEmpty)?.let { it == answer }
 
     override fun ScreenBuilder.panel() {
-        title("Escribe el código")
         grid(3, lights.mapIndexed { index, it -> Cell(it.title, color = it.color, sub = "${index + 1}.º piloto") }, flat = true)
-        picker(5, List(10) { Cell("$it") }, 3, repeats = true, flat = true)
+        field("code", "Código de tres cifras", 3, number = true)
+        main("Probar el código", act(), needs = "code")
     }
 
     override fun ScreenBuilder.manual() {
@@ -297,11 +300,11 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
     }
 
     private val success get() = modules.all { it.solved }
-    private val seconds get() = (ticks + 1) / ticksIn(1)
+    private val seconds get() = secondsIn(ticks)
 
     override val pending get() = if (phase == Phase.INTRO) listOf(astronaut) else emptyList()
     override val step get() = "$phase$round"
-    override fun stepFor(player: Int) = "$phase$round-$astronaut-${open[player]}" + if (player == astronaut) "-$moves" else ""
+    override fun stepFor(player: Int) = "$phase$round-$astronaut-${open[player]}" + if (player == astronaut) "-$errors" else ""
     override val tickMs = MINI_TICK_MS
 
     override fun tick() {
@@ -337,7 +340,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         noise = if (result == false) "foul" else if (result == true) "hit" else "tick"
         if (result == false) {
             errors++
-            news = "❌ ¡Fallo en ${module.name}!"
+            news = "¡Fallo en ${module.name}!"
             if (errors == MAX_ERRORS) end()
         } else if (result == true) {
             module.solved = true
@@ -354,7 +357,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         prepare()
     }
 
-    private fun experts(page: Int) = names.indices.filter { it != astronaut && page in pages(it) }.names()
+    private fun experts(page: Int) = names.indices.filter { it != astronaut && page in pages(it) }.map(names::get).joinToString(" o ")
 
     override fun ScreenBuilder.show(player: Int) {
         val isAstronaut = player == astronaut
@@ -362,7 +365,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         if (phase == Phase.RESULT) {
             sound(if (success) "hit" else "boom", "end$round")
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")
-            hint(if (success) "Os sobraban $seconds segundos. En la siguiente habrá más averías." else "$news Con otro astronauta seguro que sale.")
+            hint(if (success) "Os sobraban $seconds segundos." + if (missions < KINDS - 1) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
             panel("Averías", modules.map { Line("${it.icon} ${it.name}", if (it.solved) "✅" else "❌") })
             panel("", listOf(Line("Misiones superadas", "$missions", strong = true)))
             between(player, if (success) "Siguiente misión" else "Volver a intentarlo")
@@ -386,15 +389,16 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         time(seconds)
         if (moves > 0) sound(noise, moves)
         you(if (isAstronaut) "Cuenta lo que ves" else "Ayuda a $name")
+        hint("Fallos: ${"❌".repeat(errors)}${"⚪".repeat(MAX_ERRORS - errors)}" + if (news.isEmpty()) "" else " · $news")
         val mine = pages(player)
         if (mine.size > 1) {
             grid(
                 minOf(mine.size, 3),
                 mine.map {
                     val module = modules[it]
-                    Cell(module.name, act("page" to it), mark = if (module.solved) Mark.RIGHT else if (it == open[player]) Mark.CHOSEN else Mark.NONE, sub = if (isAstronaut) experts(it) else "")
+                    Cell(module.name, act("page" to it), mark = if (module.solved) Mark.RIGHT else if (it == open[player]) Mark.CHOSEN else Mark.NONE)
                 },
-                flat = true,
+                thin = true,
             )
         }
         val module = modules[open[player]]
@@ -402,10 +406,9 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             big("✅ ${module.name}")
             hint(if (isAstronaut) "Ya está arreglado." else "Ya está arreglado. Ayuda a los demás.")
         } else {
-            if (isAstronaut && mine.size > 1) hint("Esta página del manual: ${experts(open[player])}.")
+            hint(if (isAstronaut) "El manual de ${module.name} lo tiene ${experts(open[player])}." else "Página del manual: ${module.icon} ${module.name}")
             with(module) { if (isAstronaut) panel() else manual() }
         }
-        hint("Fallos: ${"❌".repeat(errors)}${"⚪".repeat(MAX_ERRORS - errors)}" + if (news.isEmpty()) "" else " · $news")
     }
 
     private fun duration(seconds: Int) = "${seconds / 60}:${"%02d".format(seconds % 60)}"

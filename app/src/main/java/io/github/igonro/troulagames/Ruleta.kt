@@ -43,12 +43,12 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     /** La letra sin tilde, que es como se pide. */
-    private fun plain(letter: Char) = "ÁÉÍÓÚÜ".indexOf(letter).let { if (it < 0) letter else "AEIOUU"[it] }
-    private fun hidden(letter: Char) = letter.isLetter() && plain(letter) !in used
+    private fun bare(letter: Char) = "ÁÉÍÓÚÜ".indexOf(letter).let { if (it < 0) letter else "AEIOUU"[it] }
+    private fun hidden(letter: Char) = letter.isLetter() && bare(letter) !in used
 
     /** Sin consonantes no hay cómo ganar dinero, así que las vocales que falten son gratis. */
     private val price get() = if (left(CONSONANTS)) VOWEL_PRICE else 0
-    private fun left(letters: String) = panel.any { hidden(it) && plain(it) in letters }
+    private fun left(letters: String) = panel.any { hidden(it) && bare(it) in letters }
 
     override val unit get() = " €"
     override val secret get() = false
@@ -71,12 +71,13 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             action.has("vowel") && phase == Phase.SPIN && money[player] >= price && left(VOWELS) -> phase = Phase.VOWEL
             action.has("solve") && phase == Phase.SPIN -> phase = Phase.SOLVE
             letter != null && letter !in used && letter in (if (phase == Phase.CONSONANT) CONSONANTS else if (phase == Phase.VOWEL) VOWELS else "") -> ask(letter)
-            action.has("answer") && phase == Phase.SOLVE -> if (normalized(action.getString("answer")) == normalized(panel)) solve() else lose("«${action.getString("answer").take(60)}» no es.")
+            action.has("answer") && phase == Phase.SOLVE -> if (plain(action.getString("answer")) == plain(panel)) solve() else lose("«${action.getString("answer").take(60)}» no es.")
         }
     }
 
     private fun spin() {
-        wedge = Wheel.random(random)
+        // Sin dinero no hay nada que doblar.
+        wedge = Wheel.filter { it != DOUBLE || money[active] > 0 }.random(random)
         when (wedge) {
             BANKRUPT -> {
                 money[active] = 0
@@ -93,7 +94,7 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     private fun ask(letter: Char) {
         if (phase == Phase.VOWEL) money[active] -= price
         used += letter
-        val count = panel.count { plain(it) == letter }
+        val count = panel.count { bare(it) == letter }
         if (count == 0) {
             lose("No hay ninguna $letter.")
             return
@@ -135,13 +136,20 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             between(player, "Siguiente panel")
             return
         }
-        if (moves > 0) sound(if (good) "hit" else "foul", moves)
+        if (moves > 0) sound(if (phase == Phase.CONSONANT) "tick" else if (good) "hit" else "foul", moves)
         val plays = player == active
         turn(player, orderFrom(active))
         hint(if (rounds == 1) clue else "Panel $round · $clue")
         letters(words.map { word -> word.map { if (hidden(it)) '_' else it }.joinToString("") })
         if (news.isNotEmpty() && phase == Phase.SPIN) hint(news)
         if (!plays) {
+            val name = names[active]
+            when (phase) {
+                Phase.CONSONANT -> hint(if (wedge == DOUBLE) "🎡 $name puede doblar su dinero. Pide una consonante." else "🎡 $name juega por $wedge € cada letra. Pide una consonante.")
+                Phase.VOWEL -> hint("$name compra una vocal.")
+                Phase.SOLVE -> hint("$name va a resolver el panel…")
+                else -> Unit
+            }
             panel("Dinero de este panel", names.indices.map { Line(names[it], "${money[it]} €", it == active) })
             if (used.isNotEmpty()) hint("Ya han dicho: ${used.sorted().joinToString(" ")}")
             return

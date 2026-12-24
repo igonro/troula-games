@@ -180,7 +180,7 @@ class DadosRoom(
         val possible = least(face) <= total
         if (faces.any { least(it) <= total }) {
             title("Tu apuesta")
-            grid(6, faces.map { Cell("$it", if (least(it) <= total) act("face" to it) else null, mark = if (it == face) Mark.CHOSEN else Mark.NONE, dim = least(it) > total) }, flat = true)
+            grid(faces.count(), faces.map { Cell("$it", if (least(it) <= total) act("face" to it) else null, mark = if (it == face) Mark.CHOSEN else Mark.NONE, dim = least(it) > total) }, flat = true)
             grid(
                 3,
                 listOf(

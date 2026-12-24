@@ -47,7 +47,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
 
     override val unit get() = " puntos"
     override val pending get() = emptyList<Int>()
-    override val step get() = "$phase$round"
+    override val step get() = if (phase == Phase.DISPUTE) "$phase$moves" else "$phase$round"
     private val empty get() = hands.any { it.isEmpty() }
 
     override val tickMs = MINI_TICK_MS
@@ -74,7 +74,8 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
                     }
                 } else if (letter != null && letter in hands[player] && !empty) {
                     hands[player] -= letter
-                    last = Drop(player, letter, category)
+                    // Puede haber cambiado justo mientras tocaba.
+                    last = Drop(player, letter, action.optString("category", category))
                     doubtTicks = ticksIn(DOUBT_SECONDS)
                     moves++
                     news = ""
@@ -131,8 +132,8 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         }
         if (moves > 0) sound(if (drop?.player == player) "hit" else "tick", moves)
         card(category, color = Game.SUELTALA.color)
-        progress("Otra categoría dentro de ${secondsIn(ticks)} s", ticks, ticksIn(CATEGORY_SECONDS))
-        if (hand.isNotEmpty()) grid(HAND, hand.map { Cell("$it", if (empty) null else act("letter" to "$it")) })
+        if (empty) progress("La ronda termina dentro de ${secondsIn(doubtTicks)} s", doubtTicks, ticksIn(DOUBT_SECONDS)) else progress("Otra categoría dentro de ${secondsIn(ticks)} s", ticks, ticksIn(CATEGORY_SECONDS))
+        if (hand.isNotEmpty()) grid(HAND, hand.map { Cell("$it", if (empty) null else act("letter" to "$it", "category" to category)) })
         if (news.isNotEmpty()) hint(news)
         panel("Les quedan", names.indices.sortedBy { hands[it].size }.map { Line(names[it], remaining(it), it == player) })
         // El hueco no cambia, para que nadie toque sin querer otra cosa al aparecer el botón.

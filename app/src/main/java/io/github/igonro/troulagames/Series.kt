@@ -109,8 +109,8 @@ fun SeriesScreen(play: RoomPlay) {
             Game.valueOf(play.view.getString("game")),
             play.copy(
                 view = play.view.getJSONObject("mini"),
-                // Un toque de más al terminar una prueba no puede saltarse la clasificación.
-                send = { play.send(if (it.has("step")) it else it.put("step", play.view.getString("step"))) },
+                // Un toque de más al terminar una prueba no puede saltarse la clasificación. Seguir sin esperar vale siempre.
+                send = { play.send(if (it.has("step") || it.has("force")) it else it.put("step", play.view.getString("step"))) },
                 onBoard = true,
             ),
         )

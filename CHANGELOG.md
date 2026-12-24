@@ -13,7 +13,7 @@
 - ¡Tocado!: hundid la flota del otro bando, uno contra uno o por equipos.
 - ¡Suéltala!: di algo de la categoría, suelta su inicial y quédate sin letras antes que nadie.
 - ¿Cuánto es?: preguntas que se responden con un número. Puntúa quien más se acerca.
-- Orden en la sala: ¿qué fue antes, el velcro o el microondas? Coloca cada tarjeta en su sitio.
+- Orden en la sala: ¿qué fue antes, el bolígrafo o el microondas? Coloca cada tarjeta en su sitio.
 - De la A a la Z: un rosco para cada uno, un minuto y pasapalabra.
 - La ruleta: gira, pide letras y resuelve el panel antes que los demás.
 - El detective: resolved entre todos casos misteriosos con preguntas de sí o no.

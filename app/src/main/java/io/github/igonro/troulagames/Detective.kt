@@ -73,7 +73,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
         }
         if (shown > 0) panel("Pistas", clues.take(shown).map { Line("🔎 $it") })
         if (!narrates) return
-        if (shown < clues.size) options(listOf(Cell("Dar una pista", act("clue" to shown + 1), sub = "Os costará una estrella. Quedan ${clues.size - shown}")))
+        if (shown < clues.size) options(listOf(Cell("Dar una pista", act("clue" to shown + 1), sub = if (STARS - shown > 1) "Os costará una estrella" else "Es la última y ya no cuesta nada")))
         button("Se rinden", act("solved" to false))
         main("¡Lo han resuelto!", act("solved" to true))
     }

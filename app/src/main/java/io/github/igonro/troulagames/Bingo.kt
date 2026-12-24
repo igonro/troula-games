@@ -193,9 +193,9 @@ class BingoRoom(
         }
         if (drawn == 0) {
             big("¡Empezamos!")
-        } else if (!fixed) {
+        } else {
             val before = if (crazy) "" else balls.take(drawn - 1).takeLast(6).reversed().joinToString(" · ")
-            card(last.joinToString("   "), if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before", BallColors[drawn / atOnce % BallColors.size])
+            if (fixed) hint(if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before") else card(last.joinToString("   "), if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before", BallColors[drawn / atOnce % BallColors.size])
         }
         if (drawn == balls.size) hint("Han salido todas. ¡Repasa tus cartones!")
         hint(

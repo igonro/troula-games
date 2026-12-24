@@ -6,7 +6,7 @@
 ¿Cuántos dientes tiene un perro adulto?|42|dientes
 ¿Cuántos dientes tiene un gato adulto?|30|dientes
 ¿Cuántas costillas tiene una persona?|24|costillas
-¿Cuántos cromosomas tiene cada célula de nuestro cuerpo?|46|cromosomas
+¿Cuántos cromosomas tienen casi todas las células de nuestro cuerpo?|46|cromosomas
 ¿Cuántas teclas tiene un piano normal?|88|teclas
 ¿Cuántas cuerdas tiene un arpa de concierto?|47|cuerdas
 ¿Cuántas casillas tiene un tablero de ajedrez?|64|casillas
@@ -36,7 +36,7 @@
 ¿Cuántos metros mide el Aconcagua?|6961|m
 ¿Cuántos metros mide hoy la Torre Eiffel, contando las antenas?|330|m
 ¿Cuántos metros mide el Burj Khalifa, el rascacielos de Dubái?|828|m
-¿Cuántos metros mide la torre más alta de la Sagrada Familia?|172|m
+¿Cuántos metros, sin decimales, mide la torre más alta de la Sagrada Familia?|172|m
 ¿Cuántos metros mide la Estatua de la Libertad, desde el suelo hasta la antorcha?|93|m
 ¿Cuántos metros mide el Cristo Redentor de Río, sin contar el pedestal?|30|m
 ¿Cuántos escalones hay hasta lo más alto de la Torre Eiffel?|1665|escalones
@@ -149,7 +149,7 @@
 ¿Cuántos euros le tocan a un décimo con el Gordo de Navidad, antes de impuestos?|400000|€
 ¿Cuántos dólares costaba el iPhone más barato cuando salió, en 2007?|499|dólares
 ¿Cuántos dólares costaba la primera PlayStation al salir en Estados Unidos, en 1995?|299|dólares
-¿Cuántos euros costaba la PlayStation 5 con lector de discos al salir, en 2020?|499|€
+¿Cuántos euros, sin céntimos, costaba la PlayStation 5 con lector de discos al salir, en 2020?|499|€
 ¿Cuántos euros costaba la Wii al salir en Europa, en 2006?|249|€
 ¿Cuántos dólares costaba, sin céntimos, el primer ordenador de Apple, en 1976?|666|dólares
 ¿Cuántos dólares costaba el primer móvil que se vendió, el Motorola DynaTAC, en 1983?|3995|dólares
@@ -163,7 +163,7 @@
 ¿Cuántos millones de euros pagó el PSG por Neymar en 2017?|222|millones
 ¿Cuántos millones de euros pagó el Real Madrid por Figo en 2000?|60|millones
 ¿Cuántos millones de dólares pagó Google por YouTube en 2006?|1650|millones
-¿Cuántos millones de dólares pagó Facebook por Instagram en 2012?|1000|millones
+¿Por cuántos millones de dólares anunció Facebook la compra de Instagram, en 2012?|1000|millones
 ¿Por cuántos millones de dólares anunció Facebook la compra de WhatsApp, en 2014?|19000|millones
 ¿Cuántos millones de dólares pagó Elon Musk por Twitter en 2022?|44000|millones
 ¿Cuántos millones de dólares pagó Disney por Marvel en 2009?|4000|millones
@@ -176,7 +176,7 @@
 ¿Cuántos millones de dólares costó construir el Burj Khalifa, más o menos?|1500|millones
 ¿Por cuántos millones de euros se vendió en 2022 el coche más caro de la historia, un Mercedes de 1955?|135|millones
 ¿Por cuántos dólares se vendió en 2016 el vestido con el que Marilyn Monroe le cantó a Kennedy?|4800000|dólares
-¿Por cuántos dólares se vendió en 2009 el primer guante blanco de Michael Jackson?|350000|dólares
+¿Por cuántos dólares, sin comisiones, se subastó en 2009 un guante blanco de Michael Jackson?|350000|dólares
 ¿Por cuántos dólares se vendió en 2024 un ejemplar del primer cómic de Superman?|6000000|dólares
 ¿Cuántos bitcoins pagó un hombre por dos pizzas en 2010?|10000|bitcoins
 ¿Por cuántos millones de dólares se vendió en 2020 la guitarra acústica de Kurt Cobain?|6|millones

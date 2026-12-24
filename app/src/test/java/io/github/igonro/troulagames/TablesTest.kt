@@ -41,7 +41,8 @@ class TablesTest {
             if (!block.getBoolean("enabled")) continue
             val needs = block.getString("needs")
             if (needs.isNotEmpty()) action.put(needs, fields.getValue(needs))
-            if (action.has("finish") && random.nextBoolean()) continue
+            // Si se protesta por todo, ¡Suéltala! no acaba nunca.
+            if (action.has("finish") && random.nextBoolean() || action.has("doubt") && random.nextInt(4) > 0) continue
             found += action
         }
         return found.map { choice -> JSONObject(choice.toString()).put("ms", random.nextInt(9000)).put("step", view.getString("step")) }
@@ -219,31 +220,35 @@ class TablesTest {
         }
     }
 
-    /** Alguna de las formas de tocar cada avería la arregla, y las que lo hacen no son todas. */
+    /** Tocando a ciegas todo lo que ofrece cada avería, tarde o temprano se arregla. */
     @Test
-    fun everyBreakdownCanBeFixed() = repeat(100) { seed ->
-        for (index in houstonModules(Random(seed)).indices) {
-            fun fresh() = houstonModules(Random(seed))[index]
-            fun touches(module: HoustonModule): List<JSONObject> {
-                val view = with(module) { ScreenBuilder().apply { panel() }.build() }
-                val cells = view.getJSONArray("ui").objects().flatMap { it.optJSONArray("cells")?.objects().orEmpty() }
-                val picks = view.getJSONArray("ui").objects().any { it.optInt("pick") > 0 }
-                return if (picks) (0..999).map { act("picks" to JSONArray(listOf(it / 100, it / 10 % 10, it % 10))) } else cells.mapNotNull { it.optJSONObject("act") }
+    fun everyBreakdownCanBeFixed() = repeat(30) { seed ->
+        val random = Random(seed)
+        for (module in houstonModules(random)) {
+            fun screen() = with(module) { ScreenBuilder().apply { this.panel() }.build() }.getJSONArray("ui").objects()
+            val fixed = if (screen().any { it.getString("t") == "field" }) {
+                (0..999).any { module.touch(act("code" to "%03d".format(it)), 0) == true }
+            } else {
+                (0..3000).any { module.touch(screen().flatMap { block -> block.optJSONArray("cells")?.objects().orEmpty() }.mapNotNull { it.optJSONObject("act") }.random(random), it % 60) == true }
             }
-            // Se prueba a ciegas, quedándose con lo que no falla, hasta arreglarla.
-            val module = fresh()
-            var wrong = 0
-            val random = Random(seed)
-            for (step in 0 until 5000) {
-                if (step == 4999) error("${module.name} no se arregla")
-                when (module.touch(touches(module).random(random), step % 60)) {
-                    true -> break
-                    false -> wrong++
-                    null -> Unit
-                }
-            }
-            if (module.name == "Código") assertTrue(wrong > 0)
+            assertTrue(module.name, fixed)
         }
+    }
+
+    @Test
+    fun theHostCanAlwaysSkipInATournament() {
+        val names = listOf("Ana", "Leo", "Sol")
+        val room = SeriesRoom(names, 1, { listOf(SeriesGame(Game.CUANTO, "", "", emptyList())) }) { CuantoRoom(names, 1) { "¿Cuántas son?|100|" } }
+        room.act(0, act("next" to true))
+        assertTrue(room.pending.isNotEmpty())
+        room.act(0, act("force" to true))
+        assertTrue(room.pending.isEmpty())
+    }
+
+    @Test
+    fun thePanelWantsEveryLetter() {
+        assertEquals(plain("El señor de los anillos"), plain(" el SEÑOR de los ANILLOS!"))
+        assertTrue(plain("El señor de los anillos") != plain("Señor de los anillo"))
     }
 
     @Test

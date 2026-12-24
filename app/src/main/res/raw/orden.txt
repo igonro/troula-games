@@ -55,8 +55,8 @@ La cremallera moderna|1913
 La penicilina|1928
 El bolígrafo de bola|1938
 El microondas|1945
-El velcro|1955
-El ratón de ordenador|1968
+La patente del velcro|1955
+La presentación del ratón de ordenador|1968
 El correo electrónico|1971
 El teléfono móvil|1973
 El código QR|1994
@@ -113,7 +113,7 @@ Macarena, de Los del Río|1993
 Wonderwall, de Oasis|1995
 Corazón partío, de Alejandro Sanz|1997
 Aserejé, de Las Ketchup|2002
-La camisa negra, de Juanes|2004
+La camisa negra, de Juanes|2005
 Umbrella, de Rihanna|2007
 Waka Waka, de Shakira|2010
 Gangnam Style, de PSY|2012
@@ -144,7 +144,7 @@ Fortnite|2017
 La Nintendo Switch|2017
 Among Us|2018
 # Empresas y aplicaciones|De la más antigua a la más reciente|
-Coca-Cola|1886
+La bebida Coca-Cola|1886
 Nintendo|1889
 Ford|1903
 Lego|1932
@@ -256,7 +256,7 @@ La Giralda|104
 La catedral de Burgos|88
 El London Eye|135
 La Gran Pirámide|139
-La Sagrada Familia|172
+La Sagrada Familia|172,5
 La Torre Cristal de Madrid|249
 La Torre Eiffel|330
 El Empire State, con antena|443
@@ -416,7 +416,7 @@ El huevo cocido|155
 Los garbanzos cocidos|164
 La pechuga de pollo a la plancha|165
 El pan blanco|265
-Las patatas fritas|312
+Las patatas fritas de sartén|312
 La miel|304
 El queso curado|400
 El azúcar|400

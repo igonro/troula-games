@@ -36,6 +36,9 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
     /** Las próximas cartas que conoce cada uno por el catalejo. */
     private val known = List(names.size) { mutableListOf<Loot>() }
     private var drawn: Pair<Int, Loot>? = null
+
+    /** A quién le acaban de quitar una carta, y cuál. */
+    private var lost: Pair<Int, Loot>? = null
     private var moves = 0
     private var news = ""
     private var noise = "tick"
@@ -80,6 +83,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
             return
         }
         hands[active] -= card
+        lost = null
         moves++
         noise = "tick"
         drawn = null
@@ -111,12 +115,14 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         noise = "tick"
         news = "🎣 ${names[active]} le quita una carta a ${names[victim]}."
         drawn = active to loot
+        lost = victim to loot
         phase = Phase.TURN
     }
 
     private fun draw() {
         val card = deck.removeAt(0)
         known.forEach { it.removeFirstOrNull() }
+        lost = null
         moves++
         noise = "tick"
         when {
@@ -180,7 +186,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         val hand = hands[player]
         val plays = player == active
         if (moves > 0) sound(noise, moves)
-        if (player in outs) wait("Te has hundido. Juega ${names[active]}") else turn(player, orderFrom(active, alive), if (turns > 1) "te quedan $turns turnos" else "juega cartas o roba")
+        if (player in outs) wait("Te has hundido. Juega ${names[active]}") else turn(player, orderFrom(active, alive), if (phase == Phase.HIDE) "¡te salvas! Esconde el naufragio" else if (phase == Phase.STEAL) "elige a quién quitarle una carta" else if (turns > 1) "te quedan $turns turnos" else "usa cartas o roba")
         hint(news)
         if (plays && phase == Phase.HIDE) {
             title("¿Dónde escondes el naufragio?")
@@ -195,6 +201,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
             return
         }
         drawn?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Es la que te has llevado") }
+        lost?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Te la han quitado") }
         if (known[player].isNotEmpty()) panel("Próximas cartas del mazo", known[player].mapIndexed { index, it -> Line("${index + 1}. ${it.icon} ${it.title}") })
         if (player !in outs) {
             title("Tus cartas")
@@ -214,6 +221,14 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
             panel("Tripulación", names.indices.map { Line(names[it], if (it in outs) "hundido" else cards(it), it == player) })
         }
         hint("En el mazo quedan ${deck.size} cartas y $wrecks ${if (wrecks == 1) "naufragio" else "naufragios"}.")
+    }
+
+    override fun ScreenBuilder.end(player: Int) {
+        val winner = alive.maxBy { hands[it].size }
+        sound(if (player == winner) "hit" else noise, "end")
+        hint(news)
+        big("¡${names[winner]} sigue a flote y gana!")
+        panel("Clasificación", (listOf(winner) + outs.reversed()).mapIndexed { index, it -> Line("${index + 1}. ${names[it]}", if (it == winner) "a flote" else "hundido", it == player) })
     }
 
     private fun cards(player: Int) = hands[player].size.let { if (it == 1) "1 carta" else "$it cartas" }

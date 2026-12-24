@@ -51,7 +51,7 @@ class OndaRoom(names: List<String>, rounds: Int, random: Random = Random, privat
     private fun solve() {
         matched = emptySet()
         pairs.indices.filter { pair ->
-            val said = pairs[pair].mapNotNull(answers::get).map(::normalized)
+            val said = pairs[pair].mapNotNull(answers::get).map { normalized(it).ifEmpty { it } }
             said.distinct().size < said.size
         }.forEach(::toggle)
         solved = true
@@ -76,7 +76,7 @@ class OndaRoom(names: List<String>, rounds: Int, random: Random = Random, privat
         if (player == 0) hint("Si dos respuestas querían decir lo mismo, toca la pareja para darla por buena.")
         options(
             pairs.mapIndexed { index, pair ->
-                Cell(pair.names(), if (player == 0) act("pair" to index) else null, mark = if (index in matched) Mark.RIGHT else Mark.NONE, sub = pair.joinToString(" / ") { answers[it] ?: "—" })
+                Cell("${pair.names()} · ${scores[pair.first()]}", if (player == 0) act("pair" to index) else null, mark = if (index in matched) Mark.RIGHT else Mark.NONE, sub = pair.joinToString(" / ") { answers[it] ?: "—" })
             },
         )
         between(player, "Siguiente pregunta")

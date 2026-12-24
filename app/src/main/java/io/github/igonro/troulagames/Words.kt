@@ -10,15 +10,14 @@ private val Articles = Regex("^(el|la|los|las|un|una|unos|unas) (?=.)")
  * Forma común para comparar lo que escriben varias personas. No distingue mayúsculas, tildes, signos,
  * artículos iniciales ni, de forma aproximada, singular y plural.
  */
-fun normalized(text: String): String {
-    val plain = Normalizer.normalize(text.lowercase().replace('ñ', '\u0001'), Normalizer.Form.NFD)
-        .replace(Accents, "")
-        .replace('\u0001', 'ñ')
-        .replace(Symbols, " ")
-        .trim()
-        .replace(Articles, "")
-    return plain.split(' ').joinToString(" ", transform = ::singular)
-}
+fun normalized(text: String) = plain(text).replace(Articles, "").split(' ').joinToString(" ", transform = ::singular)
+
+/** Sin mayúsculas, tildes ni signos. */
+fun plain(text: String) = Normalizer.normalize(text.lowercase().replace('ñ', '\u0001'), Normalizer.Form.NFD)
+    .replace(Accents, "")
+    .replace('\u0001', 'ñ')
+    .replace(Symbols, " ")
+    .trim()
 
 private fun singular(word: String) = when {
     word.length > 4 && word.endsWith("es") && word[word.length - 3] !in "aeiou" -> word.dropLast(2)

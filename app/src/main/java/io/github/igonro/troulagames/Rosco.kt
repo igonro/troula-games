@@ -37,16 +37,18 @@ class RoscoRoom(
     private var moves = 0
     private var news = ""
 
+    /** Quienes tenían que leer y se han ido. */
+    private val away = mutableSetOf<Int>()
+
     init {
         val cards = letters.map { draw("$it", names.size) }
         roscos = names.indices.map { player -> Rosco(cards.map { it[player % it.size].split('|') }, ticksIn(if (short) SHORT_SECONDS else LONG_SECONDS)) }
     }
 
-    private val reader get() = (active + 1) % names.size
+    private val reader get() = orderFrom(active + 1).filter { it != active }.let { others -> others.firstOrNull { it !in away } ?: others.first() }
     private fun hits(player: Int) = roscos[player].marks.count { it == Mark.RIGHT }
     private fun misses(player: Int) = roscos[player].marks.count { it == Mark.WRONG }
 
-    override val unit get() = " aciertos"
     override val secret get() = false
     override val pending get() = listOf(reader)
     override val step get() = "$active-$running-${roscos[active].at}"
@@ -71,7 +73,6 @@ class RoscoRoom(
             !running -> running = action.has("start")
             action.has("hit") -> {
                 rosco.marks[rosco.at] = Mark.RIGHT
-                scores[active]++
                 rosco.advance()
                 moves++
                 news = ""
@@ -95,9 +96,9 @@ class RoscoRoom(
     }
 
     override fun force() {
-        news = "Se salta el turno de ${names[active]}."
-        roscos[active].advance()
-        pass()
+        away += reader
+        running = false
+        if (names.indices.any { it != active && it !in away }) news = "Ahora lee ${names[reader]}." else finish()
     }
 
     private fun pass() {
@@ -135,8 +136,8 @@ class RoscoRoom(
             else -> wait("Juega $name")
         }
         if (moves > 0 && news.isEmpty()) sound("hit", moves)
-        card("$letter", (if (normalized(answer).startsWith(letter.lowercase())) "Empieza por $letter" else "Contiene la $letter") + "\n$definition", Game.ROSCO.color)
         if (player != active || onePhone) title("Respuesta: $answer")
+        card("$letter", (if (normalized(answer).startsWith(letter.lowercase())) "Empieza por $letter" else "Contiene la $letter") + "\n$definition", Game.ROSCO.color)
         wheel(rosco)
         if (!reads) return
         button("Mal", act("miss" to true))

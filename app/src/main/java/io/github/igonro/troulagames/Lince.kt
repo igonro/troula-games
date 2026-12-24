@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 private const val ORDER = 7
 private const val BLOCK_SECONDS = 2
-private const val SHOW_SECONDS = 2
+private const val SHOW_SECONDS = 3
 
 // Todos existen en Android 7 y se distinguen bien entre sí.
 private val Symbols = listOf(
@@ -90,6 +90,8 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
             if (player == winner) you("¡Te la llevas!") else wait("Se la lleva ${names[winner]}")
             card(Symbols[symbol], "El símbolo que compartían las dos cartas", Game.LINCE.color)
             ranking(player, "Cartas")
+            // Mientras se busca, el botón quitaría sitio a la carta.
+            if (rounds == FREE_ROUNDS && player == 0) button("Terminar partida", act("finish" to true))
             return
         }
         val waits = blocked[player] > 0
@@ -103,6 +105,5 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
         grid(4, center.map { Cell(Symbols[it], color = Game.LINCE.color) })
         title("Tu carta")
         grid(4, hands[player].map { Cell(Symbols[it], if (waits || player in found) null else act("symbol" to it), dim = waits, mark = if (player in found && it in center) Mark.RIGHT else Mark.NONE) })
-        if (rounds == FREE_ROUNDS && player == 0) button("Terminar partida", act("finish" to true))
     }
 }

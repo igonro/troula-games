@@ -407,7 +407,7 @@
         <item>Di en voz alta algo de esa categoría que empiece por una de tus letras y tócala para soltarla. No valen palabras que ya se hayan dicho.</item>
         <item>Si crees que la última palabra no vale, toca «¡No vale!» y decididlo entre todos.</item>
         <item>Si no valía, quien la dijo recupera la letra y se lleva otra. Si valía, la letra de más es para quien ha protestado.</item>
-        <item>Cuando alguien suelta la última, hay unos segundos para protestar.</item>
+        <item>Cuando alguien suelta la última, hay unos segundos para protestar. Luego se reparten 5, 3, 2 y 1 puntos, de quien menos letras tenga a quien más.</item>
     </string-array>
     <string name="cuanto_name">¿Cuánto es?</string>
     <string name="cuanto_tagline">No hace falta saberlo. Basta con acercarse.</string>
@@ -420,7 +420,7 @@
         <item>Solo salen preguntas de dinero: ventas de récord, fichajes o lo que costaban las cosas.</item>
     </string-array>
     <string name="orden_name">Orden en la sala</string>
-    <string name="orden_tagline">¿Qué fue antes, el velcro o el microondas?</string>
+    <string name="orden_tagline">¿Qué fue antes, el bolígrafo o el microondas?</string>
     <string-array name="orden_steps">
         <item>Cada ronda tiene un tema, como inventos por fecha o animales por su peso.</item>
         <item>En la mesa hay una fila ordenada de tarjetas. Sale una nueva sin su dato y hay que tocar el hueco en el que va.</item>
@@ -442,8 +442,8 @@
     <string name="ruleta_tagline">Gira, pide letras y resuelve.</string>
     <string-array name="ruleta_steps">
         <item>Hay un panel con una frase tapada y una pista de qué es.</item>
-        <item>En tu turno giras la ruleta y pides una consonante. Ganas lo que ha salido por cada vez que aparece, y sigues jugando.</item>
-        <item>Las vocales no dan dinero: cuestan 50 € cada una.</item>
+        <item>En tu turno giras la ruleta y pides una consonante. Ganas lo que ha salido por cada vez que aparece, y sigues jugando. Si sale «Dobla», acertar dobla lo que llevas en ese panel.</item>
+        <item>Las vocales no dan dinero: cuestan 50 € cada una, y son gratis si ya no quedan consonantes.</item>
         <item>Pierdes el turno si la letra no está o si sale «Pierde turno». Con «Quiebra» pierdes además el dinero de ese panel.</item>
         <item>Cuando sepas lo que pone, toca «Sé lo que pone» y escríbelo. Da igual si te olvidas de las tildes.</item>
         <item>Solo se queda el dinero de ese panel quien lo resuelve, y como poco se lleva 100 €. Gana quien más tenga al final.</item>
@@ -465,7 +465,7 @@
         <item>El astronauta cuenta lo que ve, quien tenga esa página le dice qué hacer y él lo toca.</item>
         <item>Nadie puede enseñar su móvil. Tenéis que entenderos hablando.</item>
         <item>Si tenéis tres fallos o se acaba el tiempo, la nave explota y lo volvéis a intentar.</item>
-        <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambia el astronauta y cada vez hay más averías.</item>
+        <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambia el astronauta y cada vez es más difícil.</item>
     </string-array>
     <string name="pringa_name">La sexta pringa</string>
     <string name="pringa_tagline">Coloca tus cartas sin llevarte la fila.</string>

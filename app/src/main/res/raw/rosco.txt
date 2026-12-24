@@ -182,15 +182,15 @@ Planeta más alejado del Sol|Neptuno
 # Ñ
 Persona que nació en España|Español
 Lo que se celebra una vez al año con tarta y velas|Cumpleaños
-Parte dura que tenemos en la punta de los dedos|Uña
+Ave de patas largas que, según los cuentos, trae a los bebés|Cigüeña
 Fruta tropical con una corona de hojas verdes|Piña
 Tela que se le pone a un bebé antes de que sepa ir al baño|Pañal
-Animal de ocho patas que teje telas|Araña
+Habitación de la casa en la que están la ducha y el váter|Baño
 Ver historias en la cabeza mientras duermes|Soñar
 Trozo de tela para el cuello o la cabeza|Pañuelo
 Lo contrario de grande|Pequeño
 Fruto seco del otoño que se come asado|Castaña
-Elevación muy grande del terreno|Montaña
+Planta alta y hueca con la que se hacen flautas y sombrillas de playa|Caña
 Persona que estudia contigo en la misma clase|Compañero
 Juguete con forma de niña o de bebé|Muñeca
 # O
@@ -327,7 +327,7 @@ Marido de tu hija|Yerno
 Actividad con posturas y estiramientos que viene de la India|Yoga
 Lo contrario de tú|Yo
 Líquido marrón que escuece y se ponía en las heridas|Yodo
-Arte marcial japonés con cinturones de colores|Yudo
+Bloque de hierro sobre el que golpea el herrero|Yunque
 Persona que nació en Nueva York, o en Estados Unidos en general|Yanqui
 # Z
 Hortaliza naranja que les gusta a los conejos|Zanahoria

@@ -28,7 +28,7 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
     private var line = emptyList<Dated>()
     private var card = Dated("|0")
     private var placed = 0
-    private var turn = 0
+    private var turn = random.nextInt(names.size)
 
     /** Hueco que ha elegido cada uno. */
     private val guesses = mutableMapOf<Int, Int>()
@@ -47,7 +47,7 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
         }
         deck = cards.shuffled(random).map(::Dated)
         line = listOf(deck.first())
-        placed = 0
+        deck = deck.drop(1)
         nextCard()
     }
 
@@ -79,7 +79,15 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
             if (player != 0 || !action.has("next")) return
             line = (line + card).sortedBy { it.value }.let { if (it.size > LONGEST) it - it.random(random) else it }
             turn++
-            if (isLast || !nextCard()) if (nextRound()) deal()
+            if (!isLast) {
+                // Si se acaban las tarjetas, se sigue con otro tema para que a todos les toque lo mismo.
+                if (!nextCard()) deal()
+            } else if (nextRound()) {
+                // Colocar la primera es lo más fácil, así que cada ronda empieza otra persona.
+                turn++
+                placed = 0
+                deal()
+            }
             return
         }
         val slot = action.optInt("slot", -1)

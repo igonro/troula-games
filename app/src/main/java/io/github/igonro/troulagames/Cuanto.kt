@@ -63,7 +63,7 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
             if (player in answers) {
                 card(worded(answers.getValue(player)), "Es lo que has dicho")
             } else {
-                field("answer", card[2].ifEmpty { if ("año" in card[0]) "Año" else "Número" }.replaceFirstChar(Char::uppercase), 10, number = true)
+                field("answer", (if ("año" in card[0]) "Año" else card[2].ifEmpty { "Número" }).replaceFirstChar(Char::uppercase), 10, number = true)
                 main("Listo", act(), needs = "answer")
             }
             return

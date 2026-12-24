@@ -12,7 +12,8 @@ private const val MISS_MS = 2_000
 private const val MAX_MS = 60_000
 
 /** Minijuego que cada persona hace en su pantalla, con las mismas pruebas para todos. */
-private class SoloSpec(val count: Int, val prize: Boolean = false, val make: (index: Int, random: Random) -> Challenge)
+/** Con [aim] cuenta lo que se ha desviado cada uno, así que no hay aciertos ni fallos. */
+private class SoloSpec(val count: Int, val prize: Boolean = false, val aim: Boolean = false, val make: (index: Int, random: Random) -> Challenge)
 
 private fun JSONObject.ms() = optInt("ms").coerceIn(0, MAX_MS)
 
@@ -113,7 +114,7 @@ private val Solos = mapOf(
             picker(2, Inks.map { (name, color) -> Cell("", color = color, says = name.lowercase()) }, melody.size, repeats = true)
         }
     },
-    Game.CRONO to SoloSpec(3) { index, random ->
+    Game.CRONO to SoloSpec(3, aim = true) { index, random ->
         val target = listOf(5, 7, 9)[index] + random.nextInt(2)
         val seen = 3
         Challenge({ abs(it.ms() + seen * 1000 - target * 1000) }) {
@@ -170,7 +171,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         val result = challenges[results[player].size].judge(action)
         results[player] += result
         // Los fallos suman tiempo al que se ha tardado.
-        if (action.has("early") || !spec.prize && result > action.ms()) missed += player else missed -= player
+        if (action.has("early") || !spec.prize && !spec.aim && result > action.ms()) missed += player else missed -= player
     }
 
     override fun force() {
@@ -187,7 +188,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
             val order = names.indices.sortedByDescending { standing()[it] }
             panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(results[it].sum()), !onePhone && it == player) })
-            if (!spec.prize) hint("Cada fallo suma tiempo.")
+            if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Cada fallo suma tiempo.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
@@ -202,7 +203,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         } else {
             val failed = player in missed || spec.prize && mine.last() == 0
             sound(if (failed) "foul" else "hit", "${mine.size}")
-            hint("${if (failed) "❌" else "✅"} La anterior: ${shown(mine.last())}")
+            hint(if (spec.aim) "En la anterior te desviaste ${shown(mine.last())}" else "${if (failed) "❌" else "✅"} La anterior: ${shown(mine.last())}")
         }
         challenges[mine.size].show(this)
     }
