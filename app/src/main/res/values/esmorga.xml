@@ -165,7 +165,7 @@
     <string name="frente_hit">¡Acierto con la pista de %1$s!</string>
     <string name="frente_who">¿Con la pista de quién ha acertado?</string>
     <string name="frente_nobody">No ha acertado</string>
-    <string name="sintonia_tell">Di en voz alta algo que encaje justo en la zona de color.</string>
+    <string name="sintonia_tell">Di en voz alta algo que encaje justo en el centro, la franja roja.</string>
     <string name="sintonia_told">Ya la he dicho</string>
     <string name="sintonia_wait_clue">%1$s está pensando una pista.</string>
     <string name="sintonia_place">Arrastra la aguja hasta donde encaje la pista de %1$s.</string>

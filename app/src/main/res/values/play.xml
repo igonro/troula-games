@@ -224,7 +224,7 @@
     </string-array>
     <string-array name="rondas_rules">
         <item>Descripción libre: di lo que quieras menos la palabra o parte de ella.</item>
-        <item>Una sola palabra: di una y nada más. El equipo solo tiene un intento por carta.</item>
+        <item>Una sola palabra: di una y nada más. El equipo solo tiene un intento por carta: si falla, toca «Pasar» y la palabra volverá a salir más tarde.</item>
         <item>Solo mímica: sin hablar ni hacer sonidos.</item>
         <item>Un sonido o una postura: elige uno y no te muevas más.</item>
     </string-array>
@@ -249,7 +249,7 @@
     <string name="sintonia_ready">Un jugador del equipo será el guía. Que coja el móvil y mire el objetivo sin enseñarlo.</string>
     <string name="sintonia_see_target">Ver el objetivo</string>
     <string name="sintonia_change">Cambiar de escala</string>
-    <string name="sintonia_clue">Piensa algo que encaje justo en la zona de color y dilo en voz alta. Después, oculta el objetivo y pasa el móvil.</string>
+    <string name="sintonia_clue">Piensa algo que encaje justo en el centro, la franja roja, y dilo en voz alta. Después, oculta el objetivo y pasa el móvil.</string>
     <string name="sintonia_guess">Debatid dónde encaja la pista y arrastrad la aguja. Quien dio la pista no puede hablar ni hacer gestos.</string>
     <string name="sintonia_lock">Ahí se queda</string>
     <string name="sintonia_bet">¿Hacia qué lado de la aguja está el objetivo? Si acertáis, os lleváis un punto.</string>
