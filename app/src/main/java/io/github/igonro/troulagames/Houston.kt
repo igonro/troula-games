@@ -37,6 +37,9 @@ private class Cables(random: Random) : HoustonModule("✂️", "Cables") {
     private val rules: List<Rule>
     private val answer: Int
 
+    /** Los que ya se han cortado no se pueden volver a cortar. */
+    private val cut = mutableSetOf<Int>()
+
     init {
         val target = random.nextInt(4)
         // Se repite hasta que toque la regla elegida, para que no sea casi siempre la primera.
@@ -69,12 +72,15 @@ private class Cables(random: Random) : HoustonModule("✂️", "Cables") {
         return questions.map { (question, holds) -> rule(question, holds) } + rule("¿Ha dicho que no a todo?") { true }
     }
 
-    override fun touch(action: JSONObject) = action.optInt("wire", -1).takeIf { it in wires.indices }?.let { it == answer }
+    override fun touch(action: JSONObject) = action.optInt("wire", -1).takeIf { it in wires.indices && cut.add(it) }?.let { it == answer }
 
     override fun ScreenBuilder.panel() {
         title("Hay que cortar un cable")
         hint("Contesta a lo que te pregunten y corta solo el que te digan.")
-        grid(1, wires.mapIndexed { index, it -> Cell("${index + 1}. Cable ${it.title}", act("wire" to index), it.color) }, flat = true)
+        grid(1, wires.mapIndexed { index, it ->
+            val gone = index in cut
+            Cell("${index + 1}. Cable ${it.title}" + if (gone) ", cortado" else "", if (gone) null else act("wire" to index), it.color, dim = gone)
+        }, flat = true)
     }
 
     override fun ScreenBuilder.manual() {

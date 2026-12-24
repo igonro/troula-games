@@ -133,6 +133,17 @@ class TablesTest {
     }
 
     @Test
+    fun houstonCountsEachCutWireOnce() = repeat(50) { seed ->
+        val room = HoustonRoom(listOf("Ana", "Leo"), calm = false, random = Random(seed))
+        val astronaut = (0..1).first { "Eres el astronauta" in room.view(it).toString() }
+        room.act(astronaut, act("start" to true))
+        fun screen() = room.view(astronaut).toString()
+        if ("Hay que cortar un cable" !in screen()) return@repeat
+        repeat(3) { room.act(astronaut, act("wire" to 0)) }
+        assertTrue("⚪⚪" in screen())
+    }
+
+    @Test
     fun bingoFollowsTheChosenPaceAndHistory() = listOf(true, false).forEach { history ->
         val room = BingoRoom(listOf("Ana", "Leo"), 1, seconds = 10, crazy = false, history = history, doubleLast = false, random = Random(1))
         repeat(2) { room.act(it, act("cards" to 3)) }

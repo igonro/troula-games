@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🐛 Correcciones
+
+- En Houston, tocar otra vez un cable ya cortado no cuenta como otro fallo.
+
 ## [0.38.2] - 2026-12-24
 
 ### 🚀 Mejoras
