@@ -7,11 +7,13 @@
 - Las cartas parecen cartas de verdad: en ¡Al abordaje!, La sexta pringa y Flores y calaveras tienes tu mano en abanico, la ordenas arrastrando o con las flechas y juegas la que elijas.
 - Los dados ruedan de verdad en Dados mentirosos y en ¡A la carrera!.
 - En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.
+- En El impostor, tu carta secreta se da la vuelta al mirarla.
 
 ### 🚀 Mejoras
 
 - Cada juego tiene su mesa: tapete verde para las cartas y los dados, mar para ¡Tocado! y consola para Houston.
 - En ¡Lince! las tarjetas son redondas, con los dibujos repartidos como en la mesa.
+- En Censurados, las palabras prohibidas salen en rojo y cada carta nueva llega a la mesa.
 - Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
 - Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
 

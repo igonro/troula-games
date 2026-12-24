@@ -51,6 +51,8 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -132,14 +134,26 @@ fun PlayScreen(
     var reading by rememberSaveable { mutableStateOf(false) }
     if (reading) RulesDialog(game) { reading = false }
     val reduced = LocalReducedMotion.current
-    var cheering by rememberSaveable(cheer) { mutableStateOf(cheer.isNotEmpty() && !reduced) }
+    // El confeti sale una vez por cada celebración, aunque se vuelva a pintar la pantalla.
+    var asked by remember { mutableStateOf("") }
+    var done by rememberSaveable { mutableStateOf("") }
+    val party = cheer.ifEmpty { asked }
     // Leer las instrucciones también detiene el tiempo.
-    CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading)) {
+    CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading), LocalCheer provides { asked = it }) {
         Box(Modifier.fillMaxSize()) {
             PlayFrame(game, step, team, turn, pinned, lookOf(look), leave, onHelp = { reading = true }, actions, content)
-            if (cheering) Confetti(cheer) { cheering = false }
+            if (party.isNotEmpty() && party != done && !reduced) Confetti(party) { done = party }
         }
     }
+}
+
+private val LocalCheer = staticCompositionLocalOf<(String) -> Unit> { {} }
+
+/** Echa confeti una vez al aparecer, para celebrar el final de una partida. Con otro [id], otra vez. */
+@Composable
+fun Cheer(id: String = "end") {
+    val cheer = LocalCheer.current
+    LaunchedEffect(id) { cheer(id) }
 }
 
 @Composable
@@ -327,9 +341,9 @@ fun OptionCard(
 
 /** Carta con una palabra grande, que encoge si no cabe. */
 @Composable
-fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, details: @Composable ColumnScope.() -> Unit = {}) {
-    // Una carta de papel con el marco del color del juego, igual con los dos temas.
-    Box(Modifier.fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(CardPaper, RoundedCornerShape(14.dp))) {
+fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, deal: Boolean = true, details: @Composable ColumnScope.() -> Unit = {}) {
+    // Una carta de papel con el marco del color del juego, igual con los dos temas. Cada carta nueva llega a la mesa.
+    Box(Modifier.dealt("word:$word", deal).fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(CardPaper, RoundedCornerShape(14.dp))) {
         MaterialTheme(PaperColors, typography = MaterialTheme.typography) {
             CompositionLocalProvider(LocalContentColor provides Ink) {
                 Column(Modifier.fillMaxWidth().padding(18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
@@ -506,6 +520,7 @@ fun TeamScores(scores: List<Int>) {
 fun TeamResult(scores: List<Int>) {
     val best = scores.max()
     val winner = scores.indexOf(best)
+    Cheer()
     Headline(if (scores.count { it == best } > 1) stringResource(R.string.tie) else stringResource(R.string.team_winner, teamInText(winner)))
     TeamScores(scores)
 }

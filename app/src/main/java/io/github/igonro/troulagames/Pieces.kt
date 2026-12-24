@@ -175,6 +175,22 @@ fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted
     }
 }
 
+/** Mazo boca abajo con las cartas que quedan, más alto cuantas más haya. */
+@Composable
+fun Pile(count: Int, color: Color, says: String, width: Dp = 64.dp) {
+    val face = JSONObject().put("back", true).put("color", color.css()).put("title", "$count")
+    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, Alignment.Center) {
+        Box {
+            // Una carta más debajo por cada diez que queden, hasta tres.
+            repeat(minOf(3, (count + 9) / 10)) { below ->
+                val offset = (3 - below) * 3
+                Box(Modifier.offset(offset.dp, offset.dp).size(width, width * 1.4f).shadow(2.dp, RoundedCornerShape(width * 0.09f)).background(lerp(color, Ink, 0.25f), RoundedCornerShape(width * 0.09f)))
+            }
+            PaperCard(face, width)
+        }
+    }
+}
+
 @Composable
 private fun LocalContentColorSoft() = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
 
@@ -251,9 +267,27 @@ private fun BoxScope.CardBack(face: JSONObject, width: Dp) {
     }
 }
 
-/** Entra como si se acabara de robar del mazo. */
+/** Carta que se da la vuelta al aparecer, para descubrir algo secreto. [id] distinto, otra vuelta. */
 @Composable
-private fun Modifier.dealt(id: String, fresh: Boolean): Modifier {
+fun FlipCard(id: String, color: Color, front: @Composable () -> Unit) {
+    val reduced = LocalReducedMotion.current
+    val turn = remember(id) { Animatable(if (reduced) 1f else 0f) }
+    LaunchedEffect(id) { turn.animateTo(1f, tween(560, delayMillis = 150, easing = FastOutSlowInEasing)) }
+    Box(
+        Modifier.fillMaxWidth().graphicsLayer {
+            rotationY = 180f * (1 - turn.value)
+            cameraDistance = 14 * density
+        },
+    ) {
+        front()
+        // El dorso tapa la carta hasta que está de canto.
+        if (turn.value < 0.5f) Box(Modifier.matchParentSize().clip(CardShape).background(color)) { CardBack(JSONObject(), 140.dp) }
+    }
+}
+
+/** La carta llega a la mesa, una sola vez por [id]. */
+@Composable
+fun Modifier.dealt(id: String, fresh: Boolean): Modifier {
     val reduced = LocalReducedMotion.current
     val seen = LocalSeen.current
     val start = remember(id) { fresh && !reduced && seen.first("deal:$id") }
