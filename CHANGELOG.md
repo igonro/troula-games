@@ -7,6 +7,7 @@
 - En ¡Suéltala!, Dados mentirosos y el torneo se explica cuántos puntos vale cada puesto.
 - En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
 - Al final de Teléfono escacharrado ves por qué historia vais.
+- En La aldea se lee mejor quién ha votado a quién.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
 
 ## [0.37.0] - 2026-12-24

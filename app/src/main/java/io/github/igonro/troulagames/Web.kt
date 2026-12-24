@@ -30,6 +30,7 @@ val WebStrings = mapOf(
     "aldea_nobody_out" to R.string.aldea_nobody_out,
     "aldea_not_wolf" to R.string.aldea_not_wolf,
     "aldea_role_of" to R.string.aldea_role_of,
+    "aldea_vote_of" to R.string.aldea_vote_of,
     "aldea_room_shoot" to R.string.aldea_room_shoot,
     "aldea_see_role" to R.string.aldea_see_role,
     "aldea_shot" to R.string.aldea_shot,

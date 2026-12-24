@@ -336,7 +336,7 @@
         <item>Aldeano</item>
     </string-array>
     <string-array name="aldea_role_help">
-        <item>Cada noche eliges una víctima con los demás lobos. De día, disimula.</item>
+        <item>Cada noche eliges una víctima, junto a los demás lobos si los hay. De día, disimula.</item>
         <item>Cada noche descubres si alguien es un lobo.</item>
         <item>Cada noche proteges a alguien. No puedes repetir dos noches seguidas.</item>
         <item>Si te eliminan, te llevas a alguien contigo.</item>
@@ -381,6 +381,7 @@
     <string name="aldea_lone_wolf">No hay más lobos. En el centro hay una carta de %1$s.</string>
     <string name="aldea_not_wolf">No es un lobo</string>
     <string name="aldea_role_of">%1$s: %2$s</string>
+    <string name="aldea_vote_of">%1$s votó: %2$s</string>
     <string name="aldea_role_changed">%1$s: %2$s → %3$s</string>
     <string name="aldea_stolen">Ahora eres: %1$s</string>
     <string name="aldea_dawn">Se hace de día.</string>

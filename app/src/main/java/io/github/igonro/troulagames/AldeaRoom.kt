@@ -276,7 +276,7 @@ fun AldeaScreen(play: RoomPlay) {
                 Panel {
                     view.getJSONArray("votes").objects().forEach {
                         val voted = it.getString("voted").ifEmpty { stringResource(R.string.aldea_nobody) }
-                        Text(stringResource(R.string.aldea_role_of, it.getString("name"), voted))
+                        Text(stringResource(R.string.aldea_vote_of, it.getString("name"), voted))
                     }
                 }
             }

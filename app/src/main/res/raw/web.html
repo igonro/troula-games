@@ -1415,7 +1415,7 @@ const screens = {
         content: [
           !view.fallen.length && big(t.aldea_nobody_out),
           view.fallen.map(it => [big(it.name), hint(f(t.aldea_was, role(it.role)))]),
-          panel(view.votes.map(it => h('p', null, f(t.aldea_role_of, it.name, it.voted || t.aldea_nobody)))),
+          panel(view.votes.map(it => h('p', null, f(t.aldea_vote_of, it.name, it.voted || t.aldea_nobody)))),
         ],
         actions: hostContinues(),
       }

@@ -87,8 +87,9 @@ class SeriesRoom(
     }
 
     override fun ScreenBuilder.show(player: Int) {
+        val kind = if (bag.size == 1) "partida" else "prueba"
         if (phase == Phase.INTRO) {
-            hint(if (rounds == FREE_ROUNDS) "Prueba $round" else if (isLastRound) "¡Última prueba!" else "Prueba $round de $rounds")
+            hint(if (isLastRound) "¡Última $kind!" else kind.replaceFirstChar(Char::uppercase) + if (rounds == FREE_ROUNDS) " $round" else " $round de $rounds")
             big(current.title)
             hint(current.tagline)
             panel("Cómo se juega", current.steps.map { Line(it) })
@@ -96,7 +97,7 @@ class SeriesRoom(
         } else {
             hint("Así ha quedado ${current.title}. $PRIZES_HELP")
             ranking(player, gains = gains)
-            between(player, "Siguiente prueba")
+            between(player, "Siguiente $kind")
         }
     }
 }
