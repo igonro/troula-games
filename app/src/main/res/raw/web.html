@@ -1137,7 +1137,7 @@ const screens = {
   DIBUJA(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     if (view.phase === 'RESULT') {
-      return { content: [roundOf(view), card(view.word), scores(view), pad(view.strokes)], actions: hostContinues() }
+      return { content: [roundOf(view), card(view.word), scores(view), view.scored && hint(f(t.dibuja_points, view.drawer)), pad(view.strokes)], actions: hostContinues() }
     }
     const key = 'strokes' + view.turn
     const strokes = read(key, NO_STROKES)

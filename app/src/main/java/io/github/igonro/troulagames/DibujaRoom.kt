@@ -124,6 +124,7 @@ class DibujaRoom(
             .put("strokes", strokes)
         if (phase == Phase.RESULT) {
             return view.put("word", word).put("scores", scoresToJson(names, scores)).put("last", turn == turns - 1)
+                .put("scored", !onBoard && winners.isNotEmpty())
         }
         val draws = player == drawer
         // Por equipos, los rivales ven la palabra para vigilar.
@@ -176,6 +177,7 @@ fun DibujaScreen(play: RoomPlay) {
             RoundHint(view.getInt("round"), view.getInt("rounds"))
             WordCard(word, Game.DIBUJA.color)
             RoomScores(view)
+            if (view.getBoolean("scored")) Hint(stringResource(R.string.dibuja_points, view.getString("drawer")))
             WatchedDrawing(view)
             return@PlayScreen
         }

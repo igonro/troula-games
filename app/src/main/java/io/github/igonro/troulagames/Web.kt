@@ -97,6 +97,7 @@ val WebStrings = mapOf(
     "dibuja_draws" to R.string.dibuja_draws,
     "dibuja_guess" to R.string.dibuja_guess,
     "dibuja_guessed" to R.string.dibuja_guessed,
+    "dibuja_points" to R.string.dibuja_points,
     "done" to R.string.done,
     "drawing" to R.string.drawing,
     "duel_early" to R.string.duel_early,
