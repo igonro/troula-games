@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.38.1] - 2026-12-24
+
 ### 🚀 Mejoras
 
 - Houston es mucho más fácil de entender: las averías salen de una en una, los demás veis todos la misma página del manual y cada pantalla dice qué hay que contar o preguntar.
