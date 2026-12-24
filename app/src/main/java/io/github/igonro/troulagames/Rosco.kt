@@ -61,8 +61,9 @@ class RoscoRoom(
 
     override fun tick() {
         if (over || !running) return
-        if (--roscos[active].ticks <= 0) {
-            news = "Se acabó el tiempo de ${names[active]}."
+        val rosco = roscos[active]
+        if (--rosco.ticks <= 0) {
+            news = "Se acabó el tiempo de ${names[active]}: era «${rosco.cards[rosco.at][1]}»."
             pass()
         }
     }
@@ -105,7 +106,7 @@ class RoscoRoom(
     override fun force() {
         away += reader
         running = false
-        if (names.indices.any { it != active && it !in away }) news = "Ahora lee ${names[reader]}." else finish()
+        if (names.indices.any { it != active && it !in away }) news = "Ahora lee ${names[reader]}." else closing = true
     }
 
     private fun pass() {

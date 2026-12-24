@@ -183,7 +183,7 @@ private fun TelefonoReveal(play: RoomPlay) {
     val entries = view.getJSONArray("entries").objects()
     PlayScreen(
         Game.TELEFONO,
-        playing = play.onBoard || !last,
+        playing = !last,
         play.onLeave,
         step = view.getInt("chain"),
         actions = {

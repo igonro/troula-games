@@ -39,7 +39,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
     private fun guide(team: CodeColor) = members(team).let { all -> chosenGuides[team]?.takeIf { it in all } ?: all.firstOrNull() }
     private var closed = false
 
-    /** Pistas dadas, para que en el navegador el número vuelva a empezar en cada turno. */
+    /** Pistas dadas y turnos saltados, para que en el navegador el número vuelva a empezar en cada turno. */
     private var clues = 0
     override val coins get() = if (closed) teams.map { if (it == game?.winner) 1 else 0 } else null
     private val ready get() = Teams.all { members(it).size >= 2 }
@@ -82,7 +82,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
 
     /** El anfitrión puede pasar el turno si el otro equipo no responde. */
     private fun skipped(game: Codigo, isHost: Boolean, action: JSONObject) =
-        if (isHost && action.optString("skip") == game.team.name) game.endTurn() else game
+        if (isHost && action.optString("skip") == game.team.name) game.endTurn().also { clues++ } else game
 
     override fun view(player: Int): JSONObject {
         val team = teams[player]

@@ -154,7 +154,7 @@ fun CaosScreen(play: RoomPlay) {
     Sounds(play.party.effects, view.getInt("fulfilled"), hull)
     PlayScreen(
         Game.CAOS,
-        playing = play.onBoard || phase != "END",
+        playing = phase != "END",
         play.onLeave,
         step = listOf(phase, level),
         pinned = if (phase == "PLAY") ({ CurrentOrder(view.getJSONObject("order")) }) else null,
