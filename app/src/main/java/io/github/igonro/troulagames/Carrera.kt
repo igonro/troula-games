@@ -41,6 +41,9 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     private var choosing = false
     private var gains = IntArray(names.size)
 
+    /** Lo que ha dado cada apuesta al terminar el tramo o la carrera. */
+    private val paid = List(names.size) { mutableListOf<String>() }
+
     init {
         deal()
     }
@@ -126,14 +129,20 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         if (finished) payRace()
     }
 
+    private fun pay(bet: Bet, gain: Int, icon: String = "") {
+        gains[bet.player] += gain
+        scores[bet.player] += gain
+        paid[bet.player] += "$icon${Racers[bet.racer].icon} ${if (gain > 0) "+$gain" else "−1"}"
+    }
+
     private fun payLeg() {
         gains = IntArray(names.size)
         val (first, second) = ranked
+        paid.forEach { it.clear() }
         legBets.forEachIndexed { index, bet ->
             val place = legBets.take(index).count { it.racer == bet.racer }
-            gains[bet.player] += if (bet.racer == first) LegPrizes[place] else if (bet.racer == second) 1 else -1
+            pay(bet, if (bet.racer == first) LegPrizes[place] else if (bet.racer == second) 1 else -1)
         }
-        gains.forEachIndexed { player, it -> scores[player] += it }
         legBets.clear()
         waiting = Racers.indices.toMutableList()
         phase = Phase.LEG
@@ -142,9 +151,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     private fun payRace() {
         val won = finalBets.filter { it.racer == ranked.first() }
         finalBets.forEach {
-            val gain = if (it in won) FinalPrizes.getOrElse(won.indexOf(it)) { 1 } else -1
-            gains[it.player] += gain
-            scores[it.player] += gain
+            pay(it, if (it in won) FinalPrizes.getOrElse(won.indexOf(it)) { 1 } else -1, "🏁")
         }
         phase = Phase.END
     }
@@ -173,7 +180,9 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
             big(if (phase == Phase.LEG) "Fin del tramo: va primero ${winner.icon}" else "🏁 ¡Gana ${winner.name} ${winner.icon}!")
             hint(news)
             if (phase == Phase.LEG) track()
-            if (phase == Phase.END && finalBets.isNotEmpty()) panel("Apuestas por la carrera", finalBets.map { Line(names[it.player], Racers[it.racer].icon + if (it.racer == ranked.first()) " ✅" else " ❌", it.player == player && !onePhone) })
+            val bets = names.indices.filter { paid[it].isNotEmpty() }
+            if (bets.isNotEmpty()) panel("Apuestas", bets.map { Line("${names[it]}: ${paid[it].joinToString(" · ")}", strong = it == player && !onePhone) })
+            if (phase == Phase.END && isLastRound) hint("Gana la partida quien tenga más monedas.")
             ranking(player, "Monedas", gains.toList())
             if (phase == Phase.LEG) {
                 if (player == 0) main("Siguiente tramo", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
@@ -204,6 +213,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
                 Cell(Racers[racer].icon, if (plays && prize > 0) act("bet" to racer) else null, Racers[racer].color, sub = if (prize > 0) "gana $prize" else "agotada", dim = prize == 0)
             },
         )
+        if (plays) hint("Si queda segundo, ganas 1. Si no, pierdes 1.")
         // Cada uno con lo que ha apostado en este tramo.
         panel("Monedas", names.indices.map { who -> Line("${names[who]} ${legBets.filter { it.player == who }.joinToString("") { Racers[it.racer].icon }}", "${scores[who]}".replace('-', '−'), who == player && !onePhone) })
         if (!plays) return

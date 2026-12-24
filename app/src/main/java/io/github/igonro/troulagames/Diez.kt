@@ -84,7 +84,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             val hits = guess.indices.count { guess[it] == right[it] }
             sound(if (hits > 0) "hit" else "foul", "result$round")
             big(if (hits == speakers.size) "¡Orden perfecto!" else "$hits de ${speakers.size} en su sitio")
-            panel("Lo que dijo ${names[captain]}", guess.mapIndexed { place, it -> Line("${if (right[place] == it) "✅" else "❌"} ${names[it]}", "tenía un ${numbers[it]}") })
+            panel("Así ha ordenado ${names[captain]}", guess.mapIndexed { place, it -> Line("${if (right[place] == it) "✅" else "❌"} ${names[it]}", "tenía un ${numbers[it]}") })
             ranking(player, gains = gains)
             between(player)
             return
