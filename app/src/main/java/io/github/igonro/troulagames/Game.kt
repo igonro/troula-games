@@ -50,7 +50,7 @@ enum class Game(
     /** Junta los demás en un tablero, así que va antes del ranking. */
     ESMORGA(R.string.esmorga_name, R.string.esmorga_tagline, R.array.esmorga_steps, R.drawable.game_esmorga, VIOLET, ONE_OR_MORE, Style.COMPETITION, 45, 2, 10),
     TORNEO(R.string.torneo_name, R.string.torneo_tagline, R.array.torneo_steps, R.drawable.game_torneo, YELLOW, ONE_OR_MORE, Style.COMPETITION, 30, 2, 20),
-    BINGO(R.string.bingo_name, R.string.bingo_tagline, R.array.bingo_steps, R.drawable.game_bingo, PINK, SEVERAL, Style.COMPETITION, 15, 2, 20),
+    BINGO(R.string.bingo_name, R.string.bingo_tagline, R.array.bingo_steps, R.drawable.game_bingo, PINK, SEVERAL, Style.COMPETITION, 20, 2, 20),
     HOUSTON(R.string.houston_name, R.string.houston_tagline, R.array.houston_steps, R.drawable.game_houston, SKY, SEVERAL, Style.TEAM, 15, 2, 8),
     PALABRAS(R.string.palabras_name, R.string.palabras_tagline, R.array.palabras_steps, R.drawable.game_palabras, YELLOW, ONE, Style.WORDS, 20, 4),
     IMPOSTOR(R.string.impostor_name, R.string.impostor_tagline, R.array.impostor_steps, R.drawable.game_impostor, CORAL, ONE_OR_MORE, Style.BLUFF, 10, 3, 20),

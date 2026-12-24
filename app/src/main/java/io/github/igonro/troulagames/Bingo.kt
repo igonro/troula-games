@@ -9,10 +9,15 @@ private const val CARD_PRICE = 10
 private const val MAX_CARDS = 3
 private const val COLUMNS = 9
 
+/** Lo que puede tardar en salir cada bola. */
+val BallSeconds = 3..20
+
 /** Lo que se espera después de la última bola, o al cantar algo, antes de seguir. */
 private const val LAST_BALL_SECONDS = 20
 private const val SHOUT_SECONDS = 4
 
+/** Cada cartón es de un color, para no confundir sus números con los de otro. */
+private val TicketColors = listOf(Color(0xFFD9433B), Color(0xFF2F6FD0), Color(0xFF1F8A55))
 private val BallColors = listOf(Color(0xFFFFCB3D), Color(0xFFFF7D6E), Color(0xFF3FD3A5), Color(0xFF63BDFF), Color(0xFFB59BFF), Color(0xFFFF94CB))
 
 /** Cartón español: 3 filas y 9 columnas con 15 números, 5 en cada fila y al menos uno en cada columna. Los huecos son 0. */
@@ -37,8 +42,10 @@ class BingoRoom(
     rounds: Int,
     /** Lo que tarda en salir otra bola. */
     private val seconds: Int,
-    /** Bolas de dos en dos, sin ver las anteriores y con premio también para las dos líneas. */
+    /** Bolas de dos en dos y con premio también para las dos líneas. */
     private val crazy: Boolean,
+    /** Si se ven también las bolas anteriores. */
+    private val history: Boolean,
     /** En la última ronda todo vale el doble. */
     private val doubleLast: Boolean,
     private val random: Random = Random,
@@ -180,9 +187,8 @@ class BingoRoom(
         val own = cards.getValue(player)
         val missing = own.minOf { card -> card.count { it != 0 && it !in marks[player] } }
         val last = balls.take(drawn).takeLast(atOnce)
-        // Con tres cartones hay que desplazarse, así que la bola se queda en la franja de arriba.
-        val fixed = own.size == MAX_CARDS && drawn > 0
-        val ball = if (fixed) "${last.joinToString(" y ")} · " else ""
+        // Con tres cartones puede que haya que desplazarse, así que la bola sale también en la franja de arriba.
+        val ball = if (own.size == MAX_CARDS && drawn > 0) "${last.joinToString(" y ")} · " else ""
         if (missing == 1) soon("$ball¡Te falta uno para el bingo!") else you("${ball}Marca lo que salga")
         if (shout.isEmpty()) {
             sound("tick", drawn)
@@ -195,8 +201,8 @@ class BingoRoom(
             big("¡Empezamos!")
             hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo.")
         } else {
-            val before = if (crazy) "" else balls.take(drawn - 1).takeLast(6).reversed().joinToString(" · ")
-            if (fixed) hint(if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before") else card(last.joinToString("   "), if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before", BallColors[drawn / atOnce % BallColors.size])
+            val before = if (history) balls.take(drawn - atOnce).takeLast(6).reversed().joinToString(" · ") else ""
+            balls(last, if (before.isEmpty()) "Bola $drawn de ${balls.size}" else "Antes:\n$before", BallColors[drawn / atOnce % BallColors.size])
         }
         if (drawn == balls.size) progress("Han salido todas. ¡Repasa tus cartones! ${secondsIn(ticks)} s", ticks, ticksIn(LAST_BALL_SECONDS))
         hint(
@@ -204,13 +210,17 @@ class BingoRoom(
                 prizes.keys.joinToString(" · ") { prize -> prize.shout.trim('¡', '!') + ": " + (won[prize]?.let { names[it.first] } ?: "${pot * prizes.getValue(prize) / 100} monedas") }
             },
         )
-        own.forEach { card ->
-            grid(
+        own.forEachIndexed { index, card ->
+            val left = card.count { it != 0 && it !in marks[player] }
+            ticket(
+                "Cartón ${index + 1}",
+                if (left == 1) "Falta 1" else "Faltan $left",
+                TicketColors[index],
                 COLUMNS,
                 card.map {
                     when (it) {
-                        0 -> Cell("", dim = true)
-                        in marks[player] -> Cell("$it", mark = Mark.RIGHT)
+                        0 -> Cell("")
+                        in marks[player] -> Cell("$it", mark = Mark.RIGHT, says = "$it, marcado")
                         else -> Cell("$it", act("mark" to it))
                     }
                 },

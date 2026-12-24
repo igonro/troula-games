@@ -343,16 +343,17 @@
     </string-array>
     <string name="bingo_name">Bingo</string>
     <string name="bingo_tagline">Marca, canta y llévate el bote.</string>
+    <string name="bingo_seconds">Segundos entre bolas</string>
+    <string name="bingo_history">Ver las últimas bolas</string>
     <string-array name="bingo_steps">
         <item>Todos empezáis con 100 monedas. Antes de cada ronda compráis de 1 a 3 cartones por 10 monedas cada uno, y todo ese dinero va al bote.</item>
         <item>Las bolas salen solas y se leen en voz alta. Toca en tus cartones los números que vayan saliendo: nadie los marca por ti.</item>
         <item>El primero que complete una fila canta línea y se lleva el 30 % del bote. El primero que complete un cartón canta bingo y se lleva el resto.</item>
         <item>No hace falta pulsar nada para cantar: se canta en cuanto marcas el último número. Si vas despacio, otro puede adelantarse.</item>
         <item>Se puede seguir jugando con monedas negativas. Gana quien más tenga al final.</item>
-        <item># Tranquilo</item>
-        <item>Pasan 5 segundos entre bolas. Es la mejor opción para jugar con niños o con personas mayores.</item>
+        <item>Antes de empezar elegís cuántos segundos pasan entre bolas y si se ven las últimas que han salido o solo la de ahora.</item>
         <item># Loco</item>
-        <item>Las bolas salen de dos en dos y no se ven las anteriores. Hay otro premio para quien complete antes dos líneas del mismo cartón.</item>
+        <item>Las bolas salen de dos en dos. Hay otro premio para quien complete antes dos líneas del mismo cartón.</item>
         <item># Última ronda doble</item>
         <item>Si la activáis, en la última ronda los cartones cuestan el doble y los premios también son el doble.</item>
     </string-array>

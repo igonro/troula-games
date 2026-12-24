@@ -102,6 +102,10 @@ fun TableSetup(game: Game, options: TableOptions, players: Int, onePhone: Boolea
         if (spec.variants.isNotEmpty()) {
             Choice(stringResource(R.string.variant), spec.variants.indices.toList(), options.variant, { onChange(options.copy(variant = it)) }) { spec.variants[it] }
         }
+        if (game == Game.BINGO) {
+            Stepper(stringResource(R.string.bingo_seconds), options.seconds, BallSeconds) { onChange(options.copy(seconds = it)) }
+            Toggle(stringResource(R.string.bingo_history), options.history) { onChange(options.copy(history = it)) }
+        }
         // Sin una última ronda, no hay nada que doblar.
         spec.extra?.takeIf { game != Game.BINGO || options.rounds > 1 }?.let { label -> Toggle(label, options.extra) { onChange(options.copy(extra = it)) } }
         if (spec.help.isNotEmpty()) Text(spec.help, color = MaterialTheme.colorScheme.onSurfaceVariant)

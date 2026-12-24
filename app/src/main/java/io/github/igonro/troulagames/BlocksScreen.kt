@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
@@ -37,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -190,6 +192,8 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
             }
         }
         "grid" -> Grid(block, step, effects, send)
+        "balls" -> Balls(block)
+        "ticket" -> Ticket(block, send)
         "letters" -> Letters(block.getJSONArray("words").strings())
         "field" -> {
             val id = block.getString("id")
@@ -304,6 +308,54 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / length).coerceAtLeast(if (height < 48.dp) 12.dp else 9.dp).toSp() }
         if (text.isNotEmpty()) Text(text, color = content, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
         if (sub.isNotEmpty()) Text(sub, color = content, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
+    }
+}
+
+@Composable
+private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+    block.getJSONArray("numbers").ints().forEach {
+        Box(Modifier.size(84.dp).background(block.color()!!, CircleShape).padding(12.dp).background(Color.White, CircleShape), Alignment.Center) {
+            Text("$it", color = Ink, fontSize = with(LocalDensity.current) { 36.dp.toSp() }, fontWeight = FontWeight.Black)
+        }
+    }
+    Text(block.getString("text"), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
+}
+
+/** Cartón de papel, igual en el tema claro y en el oscuro. */
+@Composable
+private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modifier.fillMaxWidth().clip(CellShape).background(block.color()!!).padding(start = 5.dp, end = 5.dp, bottom = 5.dp)) {
+    val color = block.color()!!
+    val columns = block.getInt("columns")
+    Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 3.dp), Arrangement.SpaceBetween) {
+        Text(block.getString("title"), color = Color.White, fontWeight = FontWeight.Bold)
+        Text(block.getString("note"), color = Color.White, fontWeight = FontWeight.Bold)
+    }
+    BoxWithConstraints {
+        val width = (maxWidth - 1.dp * (columns - 1)) / columns
+        val height = width.coerceIn(42.dp, 56.dp)
+        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            block.getJSONArray("cells").objects().chunked(columns).forEach { line ->
+                Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                    line.forEach { cell ->
+                        val action = cell.optJSONObject("act")
+                        val text = cell.getString("text")
+                        val says = cell.optString("says")
+                        val marked = cell.mark() != Mark.NONE
+                        Box(
+                            Modifier
+                                .size(width, height)
+                                .background(if (text.isEmpty()) color.copy(alpha = 0.35f).compositeOver(Color.White) else Color.White)
+                                .then(if (action != null) Modifier.clickable { send(action) } else Modifier)
+                                .then(if (says.isNotEmpty()) Modifier.semantics { contentDescription = says } else Modifier),
+                            Alignment.Center,
+                        ) {
+                            if (marked) Box(Modifier.size(minOf(width, height) - 4.dp).background(color, CircleShape))
+                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(28.dp).toSp() }, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

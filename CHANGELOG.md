@@ -2,6 +2,12 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- En el Bingo eliges cuántos segundos pasan entre bolas, de 3 a 20. Si no lo cambias, ahora son 7 en vez de 3.
+- Los cartones del Bingo parecen de papel y cada uno es de un color, con lo que le falta siempre a la vista. En el móvil caben mejor los tres a la vez.
+- En el Bingo decides si se ven las últimas bolas o solo la de ahora, para tener que estar atento.
+
 ## [0.38.1] - 2026-12-24
 
 ### 🚀 Mejoras

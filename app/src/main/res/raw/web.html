@@ -138,6 +138,13 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .cell.chosen { background: var(--primary); color: var(--on-primary); }
 .cell.right { background: #3FD3A5; color: var(--ink); }
 .cell.wrong { background: #E8857F; color: var(--ink); }
+.balls { display: flex; align-items: center; justify-content: center; gap: 12px; white-space: pre-line; }
+.balls b { flex: none; width: 84px; height: 84px; border: 12px solid; border-radius: 50%; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.ticket { padding: 0 5px 5px; border-radius: 10px; background: var(--ticket); color: #fff; }
+.ticket .row { padding: 3px 6px; }
+.ticket .grid > * { height: clamp(42px, 9vw, 56px); min-height: 0; min-width: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font: bold min(5.6vw, 28px) system-ui, sans-serif; touch-action: manipulation; }
+.ticket .grid > .gap { background: linear-gradient(#ffffffa6, #ffffffa6), var(--ticket); }
+.ticket .marked span { width: min(9vw, 38px); height: min(9vw, 38px); border-radius: 50%; background: var(--ticket); color: #fff; display: flex; align-items: center; justify-content: center; }
 .columns .option { padding: 12px 10px; }
 .option small { display: block; font: 15px/1.3 system-ui, sans-serif; }
 .option { white-space: pre-line; }
@@ -867,6 +874,11 @@ const drawn = {
         cell.text && h('span', { style: `font-size:max(${it.thin ? 12 : 9}px, min(${it.thin ? 18 : it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
+  balls: it => h('div', { class: 'balls' }, it.numbers.map(number => h('b', { style: `border-color:${it.color}` }, number)), h('strong', null, it.text)),
+  // Cartón de papel, igual en el tema claro y en el oscuro.
+  ticket: (it, act) => h('div', { class: 'ticket', style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
+    h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:1px` }, it.cells.map(cell =>
+      h(cell.act ? 'button' : 'div', { class: cell.mark ? 'marked' : cell.text ? '' : 'gap', onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says }, cell.text && h('span', null, cell.text))))),
   letters(it) {
     const longest = Math.max(9, ...it.words.map(word => word.length))
     return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 32px - ${3 * longest}px) / ${longest}))` },

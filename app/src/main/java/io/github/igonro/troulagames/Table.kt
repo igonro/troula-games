@@ -15,6 +15,10 @@ data class TableOptions(
     /** Posición de la modalidad elegida en [TableSpec.variants]. */
     val variant: Int = 0,
     val extra: Boolean = false,
+    /** Segundos entre bolas del Bingo. */
+    val seconds: Int = 7,
+    /** Si en el Bingo se ven también las bolas anteriores. */
+    val history: Boolean = false,
     /** Juegos que se han quitado del torneo o de los minijuegos. */
     val excluded: Set<Game> = emptySet(),
 )
@@ -102,6 +106,13 @@ class ScreenBuilder {
         "grid", "columns" to columns, "cells" to cells.json(), "flat" to flat, "pick" to count, "repeats" to repeats, "numbered" to numbered,
         "order" to JSONArray(order.orEmpty()),
     )
+
+    /** Bolas de bingo con sus números y un texto al lado. */
+    fun balls(numbers: List<Int>, text: String, color: Color) = add("balls", "numbers" to JSONArray(numbers), "text" to text, "color" to color.css())
+
+    /** Cartón de bingo de papel. Las casillas sin texto son los huecos y las que llevan marca, los números tapados. */
+    fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>) =
+        add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json())
 
     /** Panel de letras de La Ruleta. Las ocultas son «_». */
     fun letters(words: List<String>) = add("letters", "words" to JSONArray(words))

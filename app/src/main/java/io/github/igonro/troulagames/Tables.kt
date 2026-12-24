@@ -76,11 +76,11 @@ val Tables: Map<Game, TableSpec> = mapOf(
     Game.BINGO to TableSpec(
         TableOptions(rounds = 3),
         1..15,
-        variants = listOf("Normal", "Tranquilo", "Loco"),
+        variants = listOf("Normal", "Loco"),
         extra = "Última ronda doble",
-        help = "En Tranquilo pasan más segundos entre bolas. En Loco salen de dos en dos, no se ven las anteriores y también se cantan dos líneas.",
+        help = "En Loco salen las bolas de dos en dos y también se cantan dos líneas.",
     ) { names, options, _, _ ->
-        BingoRoom(names, options.rounds, seconds = listOf(3, 5, 4)[options.variant], crazy = options.variant == 2, doubleLast = options.extra)
+        BingoRoom(names, options.rounds, options.seconds, crazy = options.variant == 1, options.history, doubleLast = options.extra)
     },
     Game.DADOS to TableSpec(
         TableOptions(rounds = 1),

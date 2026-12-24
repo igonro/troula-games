@@ -133,6 +133,22 @@ class TablesTest {
     }
 
     @Test
+    fun bingoFollowsTheChosenPaceAndHistory() = listOf(true, false).forEach { history ->
+        val room = BingoRoom(listOf("Ana", "Leo"), 1, seconds = 10, crazy = false, history = history, doubleLast = false, random = Random(1))
+        repeat(2) { room.act(it, act("cards" to 3)) }
+        fun ball() = room.view(0).getJSONArray("ui").objects().firstOrNull { it.getString("t") == "balls" }
+        while (ball() == null) room.tick()
+        val first = ball()!!.getJSONArray("numbers").getInt(0)
+        var waited = 0
+        while (ball()!!.getJSONArray("numbers").getInt(0) == first) {
+            room.tick()
+            waited++
+        }
+        assertEquals(10_000L, waited * room.tickMs)
+        assertEquals(if (history) "Antes:\n$first" else "Bola 2 de 90", ball()!!.getString("text"))
+    }
+
+    @Test
     fun bingoCardsFollowTheSpanishLayout() = repeat(200) { seed ->
         val rows = bingoCard(Random(seed)).chunked(9)
         assertEquals(listOf(5, 5, 5), rows.map { row -> row.count { it > 0 } })
