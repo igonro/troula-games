@@ -4,6 +4,8 @@
 
 ### 🐛 Correcciones
 
+- En el Bingo se puede marcar cualquier número, haya salido o no, así que ya no sirve tocarlos todos sin mirar. Si completas una línea falsa, se borran los números que estaban mal y pagas al bote lo que cuesta un cartón.
+- En el Bingo, si marcas un número sin querer, tócalo otra vez para quitarlo.
 - En Houston, tocar otra vez un cable ya cortado no cuenta como otro fallo.
 
 ## [0.38.2] - 2026-12-24

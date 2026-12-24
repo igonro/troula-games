@@ -110,7 +110,7 @@ class ScreenBuilder {
     /** Bolas de bingo con sus números y un texto al lado. */
     fun balls(numbers: List<Int>, text: String, color: Color) = add("balls", "numbers" to JSONArray(numbers), "text" to text, "color" to color.css())
 
-    /** Cartón de bingo de papel. Las casillas sin texto son los huecos y las que llevan marca, los números tapados. */
+    /** Cartón de bingo de papel. Las casillas sin texto son los huecos y las que llevan marca, los números tapados o, con WRONG, tachados. */
     fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>) =
         add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json())
 

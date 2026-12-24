@@ -208,7 +208,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Bingo · 9,7
 
-**2–20 · Un móvil por persona.** Bingo español de 90 bolas. Cada ronda se compran de 1 a 3 cartones con monedas, que forman el bote: el 30 % es para la línea y el resto para el bingo. Cada uno marca sus números a mano, porque si se marcaran solos no habría juego. El móvil del anfitrión canta las bolas. Se eligen los segundos entre bolas (7 si no se cambia) y si se ven las últimas o solo la actual. En la modalidad loca salen de dos en dos y también hay premio para dos líneas.
+**2–20 · Un móvil por persona.** Bingo español de 90 bolas. Cada ronda se compran de 1 a 3 cartones con monedas, que forman el bote: el 30 % es para la línea y el resto para el bingo. Cada uno marca sus números a mano, porque si se marcaran solos no habría juego. Se puede marcar cualquier número, haya salido o no, y solo se comprueba al completar una línea: si es falsa, se borran los que estaban mal y se paga al bote lo que cuesta un cartón, para que no compense tocarlos todos. El móvil del anfitrión canta las bolas. Se eligen los segundos entre bolas (7 si no se cambia) y si se ven las últimas o solo la actual. En la modalidad loca salen de dos en dos y también hay premio para dos líneas.
 
 ### Dados mentirosos · 9,4
 
