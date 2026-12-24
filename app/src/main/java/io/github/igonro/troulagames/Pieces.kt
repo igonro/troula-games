@@ -124,7 +124,7 @@ private val CardSoft = Color(0xFF6B6386)
 /** Tamaños de carta: pequeña para las filas de la mesa, normal en la mano y grande cuando es lo único que importa. */
 fun cardWidth(size: Int, available: Dp) = when (size) {
     0 -> 64.dp
-    2 -> (available * 0.58f).coerceIn(150.dp, 230.dp)
+    2 -> (available * 0.45f).coerceIn(130.dp, 170.dp)
     else -> 96.dp
 }
 
@@ -808,6 +808,46 @@ fun Keycap(text: String, says: String, modifier: Modifier, enabled: Boolean = tr
     ) {
         Text(text, color = Ink, fontWeight = FontWeight.Bold, fontSize = sp(if (text.length > 3) 17.dp else 24.dp), textAlign = TextAlign.Center, maxLines = 1)
         if (lit) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(10.dp).background(GoColor, CircleShape).border(1.dp, Color(0xFF1E7A5A), CircleShape))
+    }
+}
+
+// ——— Rosco ———
+
+/** Letras en corro, empezando arriba y en el sentido del reloj. La de ahora crece un poco. */
+@Composable
+fun Ring(block: JSONObject) {
+    val cells = block.getJSONArray("cells").objects()
+    val says = cells.joinToString(". ") { it.optString("says").ifEmpty { it.getString("text") } }
+    BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, Alignment.Center) {
+        val side = minOf(maxWidth, 330.dp)
+        val count = cells.size.coerceAtLeast(1)
+        // Lo más grandes posible sin que se toquen.
+        val dot = side * (PI.toFloat() / (1.1f * count + PI.toFloat()))
+        Box(Modifier.size(side)) {
+            cells.forEachIndexed { index, cell ->
+                val angle = 2 * PI * index / count - PI / 2
+                val radius = (side - dot) / 2
+                val mark = cell.markOf()
+                val now = mark == Mark.CHOSEN
+                val scale by animateFloatAsState(if (now) 1.18f else 1f, tween(250), label = "letra")
+                val (color, content) = when (mark) {
+                    Mark.CHOSEN -> Color(0xFFFFCB3D) to Ink
+                    Mark.RIGHT -> GoColor to Ink
+                    Mark.WRONG -> WaitColor to Ink
+                    Mark.NONE -> Color(0xFF3E6CC9) to Color.White
+                }
+                Box(
+                    Modifier
+                        .offset(radius + radius * cos(angle).toFloat(), radius + radius * sin(angle).toFloat())
+                        .size(dot)
+                        .graphicsLayer { scaleX = scale; scaleY = scale }
+                        .shadow(if (now) 6.dp else 2.dp, CircleShape)
+                        .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.25f), color)), CircleShape)
+                        .border(1.5.dp, lerp(color, Color.Black, 0.25f), CircleShape),
+                    Alignment.Center,
+                ) { Text(cell.getString("text"), color = content, fontSize = sp(dot * 0.5f), fontWeight = FontWeight.Bold, lineHeight = 1.em) }
+            }
+        }
     }
 }
 

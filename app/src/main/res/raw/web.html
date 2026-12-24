@@ -148,10 +148,11 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .columns .option { padding: 12px 10px; }
 .option small { display: block; font: 15px/1.3 system-ui, sans-serif; }
 .option { white-space: pre-line; }
-.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; }
+.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; background: #1F2A44; border-radius: 14px; padding: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
 .letters > div { display: flex; gap: 3px; }
-.letters span { width: var(--size); height: calc(var(--size) * 1.25); border-radius: 5px; background: var(--strong-panel); display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; }
-.letters .hidden { background: var(--primary); }
+.letters span { width: var(--size); height: calc(var(--size) * 1.25); border-radius: 5px; background: #FFFCF3; color: #1B1240; display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; animation: tile .38s ease-out; }
+.letters .hidden { background: linear-gradient(#4C7BD9, #2F5DB8); animation: none; }
+@keyframes tile { from { transform: rotateX(90deg); } }
 .option.reply { min-height: 52px; padding-top: 6px; padding-bottom: 6px; font-size: 18px; margin-top: -6px; }
 .word { font: 21px/1.3 Lilita, sans-serif; text-align: center; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
@@ -246,6 +247,10 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .blast svg { position: absolute; width: 170px; height: 170px; animation: blast .5s cubic-bezier(.3, 1.6, .5, 1); }
 .blast h2 { position: relative; color: #1B1530; margin: 0; }
 @keyframes blast { from { transform: scale(.2); } }
+.ring { position: relative; width: 100%; max-width: 330px; margin: 0 auto; }
+.ring::before { content: ''; display: block; padding-top: 100%; }
+.ring span { position: absolute; width: var(--dot); height: var(--dot); border-radius: 50%; display: flex; align-items: center; justify-content: center; font: bold var(--font) system-ui, sans-serif; box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.3); transition: transform .25s; }
+.ring .now { transform: scale(1.18); z-index: 1; }
 .zones { animation: zones .5s ease-out; }
 @keyframes zones { from { opacity: 0; } }
 .lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 10px var(--lamp-glow); margin: 10px; }
@@ -1234,15 +1239,25 @@ const drawn = {
   ticket: (it, act) => h('div', { class: 'ticket', style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
     h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:1px` }, it.cells.map(cell =>
       h(cell.act ? 'button' : 'div', { class: cell.mark ? 'marked' : cell.text ? '' : 'gap', onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says }, cell.text && h('span', null, cell.text))))),
+  ring(it) {
+    const count = Math.max(1, it.cells.length), dot = Math.PI / (1.1 * count + Math.PI) * 100
+    const colors = { CHOSEN: ['#FFCB3D', '#1B1240'], RIGHT: ['#3FD3A5', '#1B1240'], WRONG: ['#E8857F', '#1B1240'] }
+    return h('div', { class: 'ring', role: 'img', 'aria-label': it.cells.map(cell => cell.says || cell.text).join('. '), style: `--dot:${dot.toFixed(2)}%;--font:${(Math.min(innerWidth - 32, 330) * dot / 200).toFixed(1)}px` },
+      it.cells.map((cell, index) => {
+        const angle = 2 * Math.PI * index / count - Math.PI / 2, radius = (100 - dot) / 2
+        const [fill, ink] = colors[cell.mark] || ['#3E6CC9', '#fff']
+        return h('span', { class: cell.mark === 'CHOSEN' ? 'now' : '', style: `left:${(radius + radius * Math.cos(angle)).toFixed(2)}%;top:${(radius + radius * Math.sin(angle)).toFixed(2)}%;background:${fill};color:${ink}` }, cell.text)
+      }))
+  },
   letters(it) {
     const longest = Math.max(9, ...it.words.map(word => word.length))
-    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 32px - ${3 * longest}px) / ${longest}))` },
+    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 52px - ${3 * longest}px) / ${longest}))` },
       it.words.map(word => h('div', null, [...word].map(letter => h('span', { class: letter === '_' ? 'hidden' : '' }, letter === '_' ? '' : letter)))))
   },
   cards: (it, act, state) => {
     if (it.hand) return handPiece(it, act, state)
     const full = Math.min(innerWidth, 600) - 32 - (it.label ? 98 : 0)
-    const size = it.size === 0 ? 64 : it.size === 2 ? Math.max(150, Math.min(230, full * 0.58)) : 96
+    const size = it.size === 0 ? 64 : it.size === 2 ? Math.max(130, Math.min(170, full * 0.45)) : 96
     const width = Math.min(size, (full - 6 * (it.cards.length - 1)) / Math.max(1, it.cards.length))
     const ids = cardIds(it.cards)
     const row = h('div', { class: 'cards', style: it.label ? 'justify-content:flex-start' : '' }, it.cards.map((card, i) => paperCard(card, width, {

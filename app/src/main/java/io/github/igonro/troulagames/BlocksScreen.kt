@@ -1,16 +1,15 @@
 package io.github.igonro.troulagames
 
 import android.os.SystemClock
-import androidx.compose.foundation.background
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,6 +20,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -45,8 +45,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -212,6 +217,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "balls" -> Balls(block)
         "ticket" -> Ticket(block, send)
         "letters" -> Letters(block.getJSONArray("words").strings())
+        "ring" -> Ring(block)
         "cards" -> Cards(block, step, orders, send)
         "dice" -> DiceRow(block, send)
         "spots" -> Spots(block, send)
@@ -419,25 +425,47 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
 
 /** Las palabras del panel, sin partir ninguna entre dos líneas. */
 @Composable
-private fun Letters(words: List<String>) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+private fun Letters(words: List<String>) = BoxWithConstraints(
+    // El panel del concurso: un marco oscuro con casillas que se dan la vuelta al salir su letra.
+    Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(14.dp)).background(BoardFrame, RoundedCornerShape(14.dp)).padding(10.dp),
+) {
     val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(36.dp)
+    val reduced = LocalReducedMotion.current
     FlowRow(
         Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = words.joinToString(" ") { it.replace('_', '·') } },
         horizontalArrangement = Arrangement.spacedBy(size * 0.7f, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        words.forEach { word ->
+        words.forEachIndexed { at, word ->
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                word.forEach {
-                    val hidden = it == '_'
-                    Box(
-                        Modifier.size(size, size * 1.25f).background(if (hidden) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(5.dp)),
-                        Alignment.Center,
-                    ) {
-                        if (!hidden) Text("$it", fontSize = with(LocalDensity.current) { (size * 0.7f).toSp() }, fontWeight = FontWeight.Bold)
+                word.forEachIndexed { index, letter ->
+                    key(at, index) {
+                        val hidden = letter == '_'
+                        var was by remember { mutableStateOf(hidden) }
+                        val turn = remember { Animatable(1f) }
+                        LaunchedEffect(hidden) {
+                            if (was && !hidden && !reduced) {
+                                turn.snapTo(0f)
+                                turn.animateTo(1f, tween(380, delayMillis = 60 * index, easing = FastOutSlowInEasing))
+                            }
+                            was = hidden
+                        }
+                        val face = if (hidden || turn.value < 0.5f) BoardHidden else SolidColor(CardPaper)
+                        Box(
+                            Modifier
+                                .size(size, size * 1.25f)
+                                .graphicsLayer { rotationX = 180f * (1 - turn.value) }
+                                .background(face, RoundedCornerShape(5.dp)),
+                            Alignment.Center,
+                        ) {
+                            if (!hidden && turn.value >= 0.5f) Text("$letter", color = Ink, fontSize = with(LocalDensity.current) { (size * 0.7f).toSp() }, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
         }
     }
 }
+
+private val BoardFrame = Color(0xFF1F2A44)
+private val BoardHidden = Brush.verticalGradient(listOf(Color(0xFF4C7BD9), Color(0xFF2F5DB8)))

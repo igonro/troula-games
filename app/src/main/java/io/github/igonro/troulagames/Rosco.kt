@@ -159,10 +159,16 @@ class RoscoRoom(
         main("¡Bien!", act("hit" to true))
     }
 
-    private fun ScreenBuilder.wheel(rosco: Rosco) = grid(
-        if (letters.size > SHORT_LETTERS) 9 else 6,
-        letters.mapIndexed { index, letter -> Cell("$letter", mark = if (running && index == rosco.at) Mark.CHOSEN else rosco.marks[index]) },
-        thin = true,
+    private fun ScreenBuilder.wheel(rosco: Rosco) = ring(
+        letters.mapIndexed { index, letter ->
+            val mark = if (running && index == rosco.at) Mark.CHOSEN else rosco.marks[index]
+            Cell("$letter", mark = mark, says = "$letter" + when (mark) {
+                Mark.CHOSEN -> ", ahora"
+                Mark.RIGHT -> ", acertada"
+                Mark.WRONG -> ", fallada"
+                Mark.NONE -> ""
+            })
+        },
     )
 
     private fun ScreenBuilder.others() = panel("", names.indices.map { Line(names[it], "✅ ${hits(it)}   ❌ ${misses(it)}   ⏱ ${secondsIn(roscos[it].ticks.coerceAtLeast(0))}", it == active) })

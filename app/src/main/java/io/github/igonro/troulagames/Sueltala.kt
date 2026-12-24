@@ -135,7 +135,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         card(category, color = Game.SUELTALA.color)
         if (empty) progress("La ronda termina dentro de ${secondsIn(doubtTicks)} s", doubtTicks, ticksIn(DOUBT_SECONDS)) else progress("Otra categoría dentro de ${secondsIn(ticks)} s", ticks, ticksIn(CATEGORY_SECONDS))
         if (hand.isNotEmpty()) title("Tus letras")
-        if (hand.isNotEmpty()) grid(HAND, hand.map { Cell("$it", if (empty) null else act("letter" to "$it", "category" to category)) })
+        if (hand.isNotEmpty()) grid(HAND, hand.map { Cell("$it", if (empty) null else act("letter" to "$it", "category" to category)) }, look = "tile")
         if (news.isNotEmpty()) hint(news)
         panel("Les quedan", names.indices.sortedBy { hands[it].size }.map { Line(names[it], remaining(it), it == player) })
         // El hueco no cambia, para que nadie toque sin querer otra cosa al aparecer el botón.

@@ -10,6 +10,9 @@
 - En El impostor, tu carta secreta se da la vuelta al mirarla.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
+- La ruleta tiene un panel de concurso y cada letra se da la vuelta al salir.
+- En De la A a la Z las letras forman un rosco y se ponen verdes o rojas según aciertas o fallas.
+- En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
 
 ### 🚀 Mejoras
 

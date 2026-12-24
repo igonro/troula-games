@@ -216,6 +216,9 @@ class ScreenBuilder {
         add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json())
 
     /** Panel de letras de La Ruleta. Las ocultas son «_». */
+    /** Letras en corro, como un rosco. La marcada con CHOSEN es la de ahora. */
+    fun ring(cells: List<Cell>) = add("ring", "cells" to cells.json())
+
     fun letters(words: List<String>) = add("letters", "words" to JSONArray(words))
 
     /** Texto o número que se escribe. Se envía con el nombre [id] al tocar el botón que lo pide. */

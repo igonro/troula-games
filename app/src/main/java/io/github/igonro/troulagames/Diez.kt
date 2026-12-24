@@ -106,7 +106,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
         val number = numbers[player]
         if (phase == Phase.NUMBERS && onePhone) {
             you("${names[player]}, este es tu número")
-            card("$number", color = Game.DIEZ.color)
+            cards(listOf(Face("$number", color = Game.DIEZ.color, corner = "$number", fresh = true, id = "diez$round-$player", says = "Tu número: $number")), size = 2)
             hint("Piensa una respuesta que valga un $number. No digas el número.")
             if (seen.isEmpty()) button("Otra situación", act("change" to true))
             main("Ya lo tengo", act("seen" to true))
@@ -120,7 +120,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             return
         }
         you("Improvisa en voz alta una respuesta que valga un $number")
-        card("$number", "Tu número. No lo digas.", Game.DIEZ.color)
+        cards(listOf(Face("$number", sub = "Tu número. No lo digas.", color = Game.DIEZ.color, corner = "$number", fresh = true, id = "diez$round-$player", says = "Tu número: $number. No lo digas.")), size = 2)
         hint("Empieza ${names[speakers.first()]} y seguís por orden. ${names[captain]} tiene que adivinar quién va de menos a más.")
     }
 }
