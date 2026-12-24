@@ -187,6 +187,6 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
             val mine = chosen[player]
             grid(5, hands[player].map { cell(it, if (phase == Phase.CHOOSE && mine == null) act("card" to it) else null, if (it == mine) Mark.CHOSEN else Mark.NONE) }, flat = true)
         }
-        hint("Llevas ${scores[player]} 💧. Gana quien menos tenga.")
+        hint("Quien ponga la sexta carta de una fila, en ⛔, se la lleva entera. Llevas ${scores[player]} 💧 y gana quien menos tenga.")
     }
 }

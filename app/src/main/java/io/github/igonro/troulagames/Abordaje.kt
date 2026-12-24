@@ -200,7 +200,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
             button("Volver", act("back" to true))
             return
         }
-        drawn?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Es la que te has llevado") }
+        drawn?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Tu carta nueva") }
         lost?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Te la han quitado") }
         if (known[player].isNotEmpty()) panel("Próximas cartas del mazo", known[player].mapIndexed { index, it -> Line("${index + 1}. ${it.icon} ${it.title}") })
         if (player !in outs) {
@@ -220,7 +220,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         } else {
             panel("Tripulación", names.indices.map { Line(names[it], if (it in outs) "hundido" else cards(it), it == player) })
         }
-        hint("En el mazo: ${if (deck.size == 1) "1 carta" else "${deck.size} cartas"}, con $wrecks ${if (wrecks == 1) "naufragio" else "naufragios"}.")
+        hint("Cartas en el mazo: ${deck.size}. De ellas, $wrecks ${if (wrecks == 1) "es un naufragio" else "son naufragios"}.")
     }
 
     override fun ScreenBuilder.end(player: Int) {

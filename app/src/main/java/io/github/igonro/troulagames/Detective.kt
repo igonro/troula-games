@@ -18,6 +18,9 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
     private var won: Int? = null
     private var total = 0
     private var closed = 0
+
+    /** Con un solo móvil, la solución se enseña al pedirla, para que nadie la lea de reojo. */
+    private var peeked = false
     private var solved = 0
 
     override val pending get() = if (won == null) listOf(narrator) else emptyList()
@@ -29,6 +32,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
                 case = draw().split('|')
                 narrator = (narrator + 1) % names.size
                 shown = 0
+                peeked = false
                 won = null
             }
             return
@@ -36,6 +40,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
         if (player != narrator) return
         when {
             action.optInt("clue") == shown + 1 && shown < clues.size -> shown++
+            action.has("peek") -> peeked = true
             action.has("solved") -> close(if (action.getBoolean("solved")) (STARS - shown).coerceAtLeast(1) else 0)
         }
     }
@@ -69,7 +74,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
         }
         card(title, story)
         if (narrates) {
-            panel("Solución, solo para ti", listOf(Line(solution)))
+            if (peeked || !onePhone) panel("Solución, solo para ti", listOf(Line(solution))) else button("Ver la solución, solo para ti", act("peek" to true))
         }
         if (shown > 0) panel("Pistas", clues.take(shown).map { Line("🔎 $it") })
         if (!narrates) return
@@ -81,6 +86,6 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
     override fun ScreenBuilder.end(player: Int) {
         sound("hit", "end")
         big(if (closed == 0) "Fin de la partida" else "Habéis resuelto $solved de $closed")
-        if (closed > 0) card("⭐ $total de ${closed * STARS}", if (total == closed * STARS) "¡Sherlock Holmes estaría orgulloso!" else "Cada caso da 3 estrellas y se pierde una por pista.", Game.DETECTIVE.color)
+        if (closed > 0) card("⭐ $total de ${closed * STARS}", if (total == closed * STARS) "¡Sherlock Holmes estaría orgulloso!" else "Cada caso da 3 estrellas. Se pierde una por pista, y todas si os rendís.", Game.DETECTIVE.color)
     }
 }
