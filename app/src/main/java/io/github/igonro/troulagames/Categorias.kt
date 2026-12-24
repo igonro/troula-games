@@ -173,7 +173,7 @@ fun CategoriasScreen(play: RoomPlay) {
                     { play.send(JSONObject().put("draft", JSONArray(answers)).put("stop", true)) },
                     enabled = answers.all { startsWith(it, letter) },
                 )
-                "REVIEW" -> HostNext(play)
+                "REVIEW" -> HostNext(play, canFinish = false)
                 "RESULT" -> HostNext(play, if (round == view.getInt("rounds")) R.string.see_result else R.string.next_round)
                 else -> RoomEndActions(play)
             }

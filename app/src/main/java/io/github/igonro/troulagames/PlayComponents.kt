@@ -83,7 +83,7 @@ val LocalPaused = compositionLocalOf { false }
 @Composable
 fun LeaveGuard(playing: Boolean, onExit: () -> Unit, content: @Composable (leave: () -> Unit) -> Unit) {
     var leaving by rememberSaveable { mutableStateOf(false) }
-    BackHandler(playing) { leaving = true }
+    BackHandler { if (playing) leaving = true else onExit() }
     CompositionLocalProvider(LocalPaused provides leaving) {
         content { if (playing) leaving = true else onExit() }
     }

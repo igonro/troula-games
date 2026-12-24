@@ -127,6 +127,7 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--pr
 .grid { display: grid; }
 .cell { min-width: 0; min-height: 0; aspect-ratio: 1; padding: 1px; border: 0; border-radius: 10px; overflow: hidden; background: var(--strong-panel); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font: bold 16px/1.1 system-ui, sans-serif; white-space: normal; overflow-wrap: normal; }
 .cell.flat { aspect-ratio: auto; height: 52px; }
+.cell.thin { aspect-ratio: auto; height: 38px; }
 .cell small { font-size: 12px; font-weight: normal; }
 button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .cell.dim { opacity: .45; }
@@ -267,7 +268,10 @@ function connect() {
   if (socket) { socket.onclose = null; socket.close() }
   const current = socket = online ? new OnlineSocket() : new WebSocket(`ws://${location.host}/`)
   lastHeard = Date.now()
-  current.onopen = () => current.send(JSON.stringify({ version, id, name: playerName }))
+  current.onopen = () => {
+    local.sent = false
+    current.send(JSON.stringify({ version, id, name: playerName }))
+  }
   current.onmessage = e => {
     if (current !== socket) return
     lastHeard = Date.now()
@@ -764,7 +768,7 @@ let lastTurn = ''
 let lastLeft = 0
 let frameTimer = 0
 function blocks(view) {
-  const key = scope + view.step
+  const key = room.match + scope + view.step
   if (local.key !== key) local = { key, start: performance.now(), picks: [], errors: 0, last: -1, fields: {}, sent: false }
   const state = local
   const frames = view.frames || []
@@ -781,7 +785,7 @@ function blocks(view) {
       break
     }
   }
-  const act = action => send({ ...action, ms: Math.max(0, Math.round(performance.now() - state.start - wait)), ...('item' in view && { item: view.item }) })
+  const act = action => send({ ...action, ms: Math.max(0, Math.round(performance.now() - state.start - wait)), step: view.step })
   if (shown === view && view.auto && !state.sent) {
     state.sent = true
     act(view.auto)
@@ -821,12 +825,16 @@ const drawn = {
   options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
     option((cell.mark || '').toLowerCase(), { class: cell.dim ? 'dim' : '', onclick: cell.act && (() => act(cell.act)) }, cell.text, cell.sub && h('small', null, cell.sub)))),
   grid(it, act, state) {
-    const gap = it.columns > 6 ? 3 : 6
+    const gap = it.columns > 6 || it.thin ? 3 : 6
     const order = it.order || []
     const pick = i => {
-      if (state.picks.length === it.pick) return
+      // Si ya estaban todas y no ha llegado, porque se cortó la conexión, se empieza de nuevo.
+      if (state.picks.length === it.pick) state.picks = []
       state.last = i
-      if (order.length && order[state.picks.length] !== i) state.errors++
+      if (order.length && order[state.picks.length] !== i) {
+        state.errors++
+        play('foul')
+      }
       else if (state.picks.includes(i) && !it.repeats) { if (!order.length) state.picks = state.picks.filter(other => other !== i) }
       else {
         state.picks = [...state.picks, i]
@@ -836,14 +844,14 @@ const drawn = {
     }
     return h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:${gap}px` }, it.cells.map((cell, i) => {
       const picked = state.picks.includes(i)
-      const mark = picked && it.pick && (!it.repeats || state.last === i) ? 'CHOSEN' : picked && it.pick ? '' : cell.mark
+      const mark = picked && it.pick && !it.repeats ? 'CHOSEN' : cell.mark
       const onclick = it.pick ? () => pick(i) : cell.act && (() => act(cell.act))
-      const sub = picked && it.numbered ? state.picks.indexOf(i) + 1 : cell.sub
+      const sub = picked && it.numbered ? state.picks.indexOf(i) + 1 : it.repeats && state.last === i ? `${state.picks.length} de ${it.pick}` : cell.sub
       const length = Math.max(1, [...cell.text].length)
       // La letra se calcula para que quepa siempre.
       const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
-      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, it.flat ? 'cell flat' : 'cell'), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
-        cell.text && h('span', { style: `font-size:max(9px, min(${it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
+      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell'), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
+        cell.text && h('span', { style: `font-size:max(${it.thin ? 12 : 9}px, min(${it.thin ? 18 : it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
   letters(it) {

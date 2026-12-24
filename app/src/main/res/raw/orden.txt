@@ -1,0 +1,475 @@
+# Historia|De lo más antiguo a lo más reciente|
+La Gran Pirámide de Keops|-2560
+Los primeros Juegos Olímpicos|-776
+La muerte de Julio César|-44
+La caída de Roma|476
+Los vikingos llegan a América|1000
+Marco Polo viaja a China|1271
+La peste negra llega a Europa|1347
+Colón llega a América|1492
+La primera vuelta al mundo|1522
+La Armada Invencible|1588
+El gran incendio de Londres|1666
+El terremoto de Lisboa|1755
+La independencia de EE. UU.|1776
+La Revolución francesa|1789
+La batalla de Waterloo|1815
+La muerte de Napoleón|1821
+La unificación de Italia|1861
+El fin de la esclavitud en EE. UU.|1865
+El hundimiento del Titanic|1912
+Empieza la Primera Guerra Mundial|1914
+La Revolución rusa|1917
+El crac de la bolsa de Nueva York|1929
+El desembarco de Normandía|1944
+La coronación de Isabel II|1953
+La muerte de Kennedy|1963
+La llegada a la Luna|1969
+La Constitución española|1978
+El accidente de Chernóbil|1986
+La caída del Muro de Berlín|1989
+La Expo de Sevilla|1992
+La llegada de los billetes de euro|2002
+Obama llega a presidente|2009
+El confinamiento por la covid|2020
+# Inventos|De lo más antiguo a lo más reciente|
+La rueda|-3500
+La brújula|-200
+Las gafas|1286
+La imprenta de Gutenberg|1450
+El telescopio|1608
+El termómetro de mercurio|1714
+El globo aerostático|1783
+La vacuna|1796
+La pila eléctrica|1800
+La fotografía|1826
+El sistema braille|1829
+El imperdible|1849
+La dinamita|1867
+El teléfono de Bell|1876
+La bombilla de Edison|1879
+El automóvil de gasolina|1885
+Los rayos X|1895
+El avión de los hermanos Wright|1903
+La cremallera moderna|1913
+La penicilina|1928
+El bolígrafo de bola|1938
+El microondas|1945
+El velcro|1955
+El ratón de ordenador|1968
+El correo electrónico|1971
+El teléfono móvil|1973
+El código QR|1994
+El Bluetooth|1999
+# Estrenos de cine|De la más antigua a la más reciente|
+King Kong, la primera|1933
+Blancanieves y los siete enanitos|1937
+Lo que el viento se llevó|1939
+Casablanca|1942
+Bienvenido, Mister Marshall|1953
+Psicosis|1960
+Mary Poppins|1964
+2001. Una odisea del espacio|1968
+El padrino|1972
+Tiburón|1975
+Rocky|1976
+La guerra de las galaxias|1977
+Grease|1978
+Alien|1979
+E. T., el extraterrestre|1982
+Los cazafantasmas|1984
+Regreso al futuro|1985
+Dirty Dancing|1987
+Mujeres al borde de un ataque…|1988
+Pretty Woman|1990
+Parque Jurásico|1993
+Forrest Gump|1994
+Toy Story|1995
+Titanic|1997
+Matrix|1999
+Gladiator|2000
+Buscando a Nemo|2003
+Los increíbles|2004
+Avatar|2009
+Origen|2010
+Frozen|2013
+Ocho apellidos vascos|2014
+Coco|2017
+Parásitos|2019
+Barbie|2023
+# Canciones|De la más antigua a la más reciente|
+Jailhouse Rock, de Elvis Presley|1957
+La, la, la, de Massiel|1968
+Imagine, de John Lennon|1971
+Mediterráneo, de Serrat|1971
+Waterloo, de ABBA|1974
+Bohemian Rhapsody, de Queen|1975
+Y.M.C.A., de Village People|1978
+Billie Jean, de Michael Jackson|1983
+Like a Virgin, de Madonna|1984
+La puerta de Alcalá, de Ana y Víctor|1986
+Smells Like Teen Spirit, de Nirvana|1991
+Macarena, de Los del Río|1993
+Wonderwall, de Oasis|1995
+Corazón partío, de Alejandro Sanz|1997
+Aserejé, de Las Ketchup|2002
+La camisa negra, de Juanes|2004
+Umbrella, de Rihanna|2007
+Waka Waka, de Shakira|2010
+Gangnam Style, de PSY|2012
+Bailando, de Enrique Iglesias|2014
+Despacito, de Luis Fonsi|2017
+Malamente, de Rosalía|2018
+SloMo, de Chanel|2022
+# Videojuegos y juguetes|De lo más antiguo a lo más reciente|
+El oso de peluche|1902
+El Monopoly|1935
+La muñeca Barbie|1959
+El Trivial Pursuit|1981
+El cubo de Rubik, en las tiendas|1980
+Los clicks de Playmobil|1974
+El Pong|1972
+El Tetris|1984
+Super Mario Bros.|1985
+La Game Boy|1989
+Los primeros Pokémon|1996
+El Tamagotchi|1996
+Los Sims|2000
+La PlayStation 2|2000
+Los Pokémon de Pokémon Go|2016
+La Wii|2006
+Angry Birds|2009
+Candy Crush|2012
+Fortnite|2017
+La Nintendo Switch|2017
+Among Us|2018
+# Empresas y aplicaciones|De la más antigua a la más reciente|
+Coca-Cola|1886
+Nintendo|1889
+Ford|1903
+Lego|1932
+Seat|1950
+McDonald’s|1940
+Adidas|1949
+Nike|1964
+Microsoft|1975
+Apple|1976
+Amazon|1994
+Google|1998
+Wikipedia|2001
+Facebook|2004
+YouTube|2005
+Spotify|2006
+WhatsApp|2009
+Instagram|2010
+TikTok fuera de China|2017
+ChatGPT|2022
+# Nacieron…|Del que nació antes al que nació después|
+Cleopatra|-69
+Leonardo da Vinci|1452
+Miguel de Cervantes|1547
+William Shakespeare|1564
+Isaac Newton|1643
+Mozart|1756
+Napoleón|1769
+Charles Darwin|1809
+Rosalía de Castro|1837
+Vincent van Gogh|1853
+Marie Curie|1867
+Albert Einstein|1879
+Pablo Picasso|1881
+Charles Chaplin|1889
+Federico García Lorca|1898
+Walt Disney|1901
+Salvador Dalí|1904
+Marilyn Monroe|1926
+Elvis Presley|1935
+Julio Iglesias|1943
+Pedro Almodóvar|1949
+Michael Jackson|1958
+Antonio Banderas|1960
+Penélope Cruz|1974
+Shakira|1977
+Rafa Nadal|1986
+Messi|1987
+Rosalía|1992
+Lamine Yamal|2007
+# Animales por su peso|Del más ligero al más pesado|kg
+Un ratón de campo|0,02
+Una ardilla|0,3
+Un erizo|0,8
+Un conejo|2
+Un gato|4
+Un águila real|5
+Un zorro rojo|7
+Un lince ibérico|12
+Un pingüino emperador|30
+Un lobo|40
+Un chimpancé|50
+Una oveja|75
+Un avestruz|120
+Un gorila macho|170
+Un león|190
+Un tigre siberiano|220
+Un oso polar macho|450
+Un caballo|550
+Un toro de lidia|600
+Una jirafa|1200
+Un rinoceronte blanco|2300
+Un elefante africano|6000
+Un tiburón ballena|19000
+Un cachalote|45000
+Una ballena azul|150000
+# A toda velocidad|Del más lento al más rápido|km/h
+Un caracol|0,05
+Una tortuga terrestre|0,3
+Una persona andando|5
+Un corredor aficionado|10
+Un ratón|13
+Un autobús por la ciudad, de media|14
+Un elefante a la carrera|25
+Usain Bolt en su mejor momento|44
+Un gato asustado|48
+Un galgo|70
+Un caballo de carreras|75
+Un guepardo|110
+Un saque de tenis profesional|200
+Un AVE|300
+Un coche de Fórmula 1|350
+Un halcón peregrino en picado|380
+Un avión de pasajeros|900
+El sonido en el aire|1235
+Un caza de combate|2400
+La Estación Espacial Internacional|28000
+La Tierra alrededor del Sol|107000
+La luz|1080000000
+# Edificios y monumentos|Del más bajo al más alto|m
+La Cibeles de Madrid|8
+El Arco de Triunfo de París|50
+El Coliseo de Roma|48
+La Torre de Hércules|55
+La Torre de Pisa|57
+La catedral de Santiago|75
+La Estatua de la Libertad|93
+El Big Ben|96
+La Giralda|104
+La catedral de Burgos|88
+El London Eye|135
+La Gran Pirámide|139
+La Sagrada Familia|172
+La Torre Cristal de Madrid|249
+La Torre Eiffel|330
+El Empire State, con antena|443
+Las Torres Petronas|452
+El One World Trade Center|541
+El Burj Khalifa|828
+# Montañas|De la más baja a la más alta|m
+El monte do Gozo, en Santiago|380
+El Tibidabo, en Barcelona|512
+El Pan de Azúcar, en Río|396
+El Vesubio|1281
+Sant Jeroni, en Montserrat|1236
+La Peña Trevinca, techo de Galicia|2127
+La Bola del Mundo, en Madrid|2257
+El Naranjo de Bulnes|2519
+El Olimpo|2918
+El Etna|3400
+El Mulhacén|3479
+El Teide|3715
+El monte Fuji|3776
+El Cervino|4478
+El Mont Blanc|4806
+El Kilimanjaro|5895
+El Aconcagua|6961
+El Annapurna|8091
+El K2|8611
+El Everest|8849
+# Países por población|Del que tiene menos gente al que tiene más|millones
+Andorra|0,08
+Islandia|0,39
+Luxemburgo|0,67
+Uruguay|3,4
+Irlanda|5,3
+Dinamarca|6
+Suiza|9
+Portugal|10,7
+Bolivia|12
+Países Bajos|18
+Australia|27
+Perú|34
+Marruecos|38
+Canadá|41
+Argentina|46
+España|49
+Italia|59
+Francia|68
+Alemania|84
+Egipto|116
+Japón|123
+México|131
+Brasil|212
+Indonesia|283
+Estados Unidos|340
+China|1409
+La India|1450
+# Países por tamaño|Del más pequeño al más grande|km²
+El Vaticano|0,44
+Mónaco|2
+San Marino|61
+Malta|316
+Andorra|468
+Luxemburgo|2586
+Bélgica|30500
+Suiza|41300
+Irlanda|70300
+Portugal|92200
+Cuba|109900
+Grecia|132000
+Uruguay|176000
+Reino Unido|244000
+Italia|302000
+Alemania|357600
+Japón|378000
+Marruecos|446600
+España|506000
+Francia, sin ultramar|551500
+Colombia|1141700
+México|1964000
+Argentina|2780000
+La India|3287000
+Australia|7692000
+Brasil|8515000
+Canadá|9985000
+Rusia|17098000
+# Lejos de Madrid|De lo más cercano a lo más lejano, en línea recta|km
+Toledo|67
+Segovia|68
+Valladolid|162
+Zaragoza|273
+Valencia|302
+Bilbao|323
+Sevilla|391
+Santiago de Compostela|485
+Lisboa|503
+Barcelona|505
+Palma|546
+París|1053
+Roma|1364
+Berlín|1870
+Las Palmas de Gran Canaria|1760
+Atenas|2370
+Moscú|3440
+Nueva York|5770
+Pekín|9220
+Ciudad de México|9060
+Buenos Aires|10040
+Tokio|10770
+Sídney|17690
+# Cuánto viven|Del que menos vive al que más|años
+Una abeja obrera en verano|0,1
+Un ratón|2
+Un hámster|3
+Un conejo doméstico|9
+Un canario|10
+Un perro|13
+Un gato|15
+Un león salvaje|12
+Un caballo|28
+Un delfín mulo|45
+Un chimpancé|40
+Un elefante|65
+Un esturión beluga|100
+Una tortuga gigante|150
+Una ballena boreal|200
+Un tiburón de Groenlandia|300
+# Temperaturas|De lo más frío a lo más caliente|°C
+El nitrógeno líquido, al hervir|-196
+La más baja medida en la Antártida|-89
+La superficie de Marte, de media|-63
+Un congelador de casa|-18
+El hielo al derretirse|0
+Una nevera|4
+La superficie de la Tierra, de media|15
+Una persona sana|36,6
+La más alta medida en el aire|56,7
+El agua al hervir|100
+Una freidora de casa|180
+El papel al arder|233
+El plomo al fundirse|327
+La superficie de Venus|465
+Un horno de pizza de leña|430
+La plata al fundirse|962
+La lava de un volcán|1100
+El hierro al fundirse|1538
+La superficie del Sol|5500
+El centro del Sol|15000000
+# Calorías por 100 gramos|De menos a más calorías|kcal
+El pepino|15
+El tomate|18
+La sandía|30
+La naranja|47
+La manzana|52
+La leche entera|63
+Las patatas cocidas|80
+El plátano|89
+El huevo cocido|155
+Los garbanzos cocidos|164
+La pechuga de pollo a la plancha|165
+El pan blanco|265
+Las patatas fritas|312
+La miel|304
+El queso curado|400
+El azúcar|400
+Las galletas María|440
+El chocolate con leche|535
+Las almendras|580
+La mantequilla|720
+El aceite de oliva|884
+# Planetas, lunas y otros astros|Del más pequeño al más grande|km de lado a lado
+El asteroide Ceres|939
+Plutón|2377
+La Luna|3474
+Mercurio|4879
+Ganímedes, luna de Júpiter|5268
+Marte|6779
+Venus|12104
+La Tierra|12742
+Neptuno|49244
+Urano|50724
+Saturno|116460
+Júpiter|139820
+El Sol|1392700
+# Cuánto dura|De lo más corto a lo más largo|min
+Un estornudo|0,01
+Un anuncio de la tele|0,33
+Un asalto de boxeo|3
+Freír un huevo|2
+Hervir un huevo duro|10
+La luz del Sol en llegar a la Tierra|8,3
+Un episodio de Los Simpson|22
+Un partido de fútbol, sin el descanso|90
+La película Titanic|194
+El récord del mundo de maratón|120
+Un vuelo de Madrid a Nueva York|500
+Un día|1440
+# Kilómetros de río|Del más corto al más largo|km
+El Lérez|60
+El Manzanares|92
+El Ulla|132
+El Segura|325
+El Miño|315
+El Támesis|346
+El Turia|280
+El Guadalquivir|657
+El Sena|777
+El Guadiana|818
+El Duero|897
+El Ebro|930
+El Tajo|1007
+El Rin|1233
+El Danubio|2850
+El Volga|3530
+El Misisipi|3770
+El Yangtsé|6300
+El Amazonas|6400
+El Nilo|6650

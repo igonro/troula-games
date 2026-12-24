@@ -42,6 +42,10 @@ class SeriesRoom(
     override val step get() = "$phase$round"
     override val unit get() = " puntos"
 
+    /** El de la partida, porque hay juegos que cuentan segundos enteros. */
+    override val tickMs get() = match?.tickMs?.takeIf { it > 0 } ?: MINI_TICK_MS
+    override fun stepFor(player: Int) = table?.stepFor(player) ?: step
+
     override fun tick() {
         match?.tick()
         settle()
@@ -71,8 +75,7 @@ class SeriesRoom(
     }
 
     private fun settle() {
-        val coins = match?.coins ?: return
-        gains = prizes(coins)
+        gains = prizes(match?.places ?: return)
         gains.forEachIndexed { player, it -> scores[player] += it }
         match = null
         phase = Phase.TABLE
@@ -102,7 +105,15 @@ class SeriesRoom(
 @Composable
 fun SeriesScreen(play: RoomPlay) {
     key(play.view.getString("step")) {
-        RoomGameScreen(Game.valueOf(play.view.getString("game")), play.copy(view = play.view.getJSONObject("mini"), onBoard = true))
+        RoomGameScreen(
+            Game.valueOf(play.view.getString("game")),
+            play.copy(
+                view = play.view.getJSONObject("mini"),
+                // Un toque de más al terminar una prueba no puede saltarse la clasificación.
+                send = { play.send(if (it.has("step")) it else it.put("step", play.view.getString("step"))) },
+                onBoard = true,
+            ),
+        )
     }
 }
 

@@ -179,7 +179,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Torneo Troula
 
-**2–20 · 1 o varios móviles.** Pruebas cortas de distintos juegos, elegidas al azar entre los que se pueden jugar siendo esa gente. En cada una cuenta el puesto (5, 3, 2 y 1 puntos, y nada para el último), para poder mezclar segundos, monedas y aciertos. Quedan fuera los cooperativos y los que no tienen ganador.
+**2–20 · 1 o varios móviles.** Pruebas cortas de distintos juegos, elegidas al azar entre los que se pueden jugar siendo esa gente. En cada una cuenta el puesto (5, 3, 2 y 1 puntos, y nada para el último), para poder mezclar segundos, monedas y aciertos. Quedan fuera los cooperativos, los que no tienen ganador y los que duran demasiado, como Dados mentirosos y Flores y calaveras.
 
 ### Minijuegos
 
@@ -187,7 +187,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Del 1 al 10 · 9,2
 
-**4–11 · 1 o varios móviles · Referencia: Top Ten.** Cada persona recibe un número secreto e improvisa una respuesta de esa intensidad para una situación. El capitán las ordena de menos a más. Puntúan él, por cada una en su sitio, y quienes han quedado bien colocados.
+**4–11 · 1 o varios móviles · Referencia: Top Ten.** Cada persona recibe un número secreto e improvisa una respuesta de esa intensidad para una situación. El capitán las ordena de menos a más. Puntúan quienes han quedado bien colocados y él, que gana 1 si acierta la mitad y 2 si acierta todo.
 
 ### Bingo · 9,7
 
@@ -199,7 +199,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### La maleta · 9,0
 
-**3–16 · Un móvil por persona · Referencia: Diamant.** Todos deciden a la vez si se van con lo que llevan o se quedan a por más. A la tercera alarma, quienes siguen dentro lo pierden. Quien no decide a tiempo se queda.
+**3–8 · Un móvil por persona · Referencia: Diamant.** Todos deciden a la vez si se van con lo que llevan o se quedan a por más. A la tercera alarma, quienes siguen dentro lo pierden. Quien no decide a tiempo se queda.
 
 ### ¡A la carrera! · 8,9
 
@@ -208,3 +208,31 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 ### Flores y calaveras · 8,3
 
 **3–8 · Un móvil por persona · Referencia: Skull.** Se ponen cartas boca abajo y se apuesta cuántas flores se es capaz de levantar sin dar con una calavera, empezando por las propias.
+
+### ¡Suéltala! · 9,0
+
+**2–10 · Un móvil por persona · Referencia: Tapple.** Cinco letras cada uno y una categoría que cambia cada 25 segundos. Se dice una palabra en voz alta y se suelta su inicial. La aplicación no comprueba las palabras: cualquiera puede protestar y se decide entre todos.
+
+### ¿Cuánto es? · 9,0
+
+**2–20 · 1 o varios móviles · Referencia: Wits & Wagers.** Preguntas con respuesta numérica, en las que puntúan los más cercanos. No se apuesta por las respuestas de los demás, porque complicaba las reglas. La modalidad Precios usa ventas y precios históricos, que no caducan.
+
+### De la A a la Z · 8,5
+
+**2–6 · 1 o varios móviles.** Un rosco y un reloj por persona. Lee otro, que ve las respuestas y decide si vale. El corto tiene 12 letras y un minuto.
+
+### La ruleta · 8,1
+
+**2–8 · 1 o varios móviles.** Panel oculto, consonantes que dan dinero, vocales que cuestan 50 € y solución escrita. Solo cobra quien resuelve el panel.
+
+### Orden en la sala · 8,0
+
+**2–20 · 1 o varios móviles · Referencia: Timeline.** Se colocan tarjetas en una fila ordenada por fecha, peso, altura, velocidad… Con un móvil por persona colocan todos a la vez. No salen juntas dos tarjetas con valores casi iguales.
+
+### El detective · 7,9
+
+**2–20 · 1 o varios móviles · Referencia: Black Stories.** Casos con una explicación inesperada, aptos para toda la familia. Se juega en equipo y cada pista cuesta una estrella.
+
+### En la misma onda
+
+Modalidad de Oveja negra. Se juega por parejas al azar, que ganan un punto si responden lo mismo. Si son impares, hay un trío en el que basta con que coincidan dos.

@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -72,13 +73,12 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
     val frames = view.optJSONArray("frames")?.objects().orEmpty()
     var frame by rememberSaveable(step) { mutableIntStateOf(0) }
     var since by rememberSaveable(step) { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    var pausedAt by remember(step) { mutableLongStateOf(0) }
     var fields by rememberSaveable(step) { mutableStateOf(emptyMap<String, String>()) }
 
     fun send(action: JSONObject) {
         // Una copia, porque la acción forma parte de la pantalla y se puede volver a tocar.
-        val sent = JSONObject(action.toString()).put("ms", SystemClock.elapsedRealtime() - since)
-        if (view.has("item")) sent.put("item", view.getInt("item"))
-        play.send(sent)
+        play.send(JSONObject(action.toString()).put("ms", SystemClock.elapsedRealtime() - since).put("step", step))
     }
 
     val turn = view.optJSONObject("turn")?.let { Turn(it.getString("kind"), it.getString("text")) }
@@ -115,17 +115,25 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
                     else -> Hint(text)
                 }
             }
-            if (over) RoomEndActions(play) else if (view.optBoolean("force")) ForceButton(play)
+            if (over) RoomEndActions(play) else if (view.optBoolean("force")) key(step) { ForceButton(play) }
         },
     ) {
-        val paused = LocalPaused.current
+        // En una sala los demás siguen jugando, así que leer las instrucciones no detiene nada.
+        val paused = LocalPaused.current && play.party.room == null
         LaunchedEffect(step, paused) {
-            if (paused || frames.isEmpty() || frame == frames.size) return@LaunchedEffect
+            if (paused) {
+                pausedAt = SystemClock.elapsedRealtime()
+                return@LaunchedEffect
+            }
+            // Leer las instrucciones no cuenta como tiempo de la prueba.
+            if (pausedAt > 0) since += SystemClock.elapsedRealtime() - pausedAt
+            pausedAt = 0
+            if (frames.isEmpty()) return@LaunchedEffect
             while (frame < frames.size) {
                 delay(frames[frame].getLong("ms"))
-                frame++
+                if (++frame == frames.size) since = SystemClock.elapsedRealtime()
             }
-            since = SystemClock.elapsedRealtime()
+            // Si se perdió la conexión, se vuelve a enviar.
             view.optJSONObject("auto")?.let(::send)
         }
         play.onTick?.let { tick ->
@@ -140,12 +148,12 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
             }
         }
         if (view.has("left")) Clock(view.getInt("left"), effects)
-        shown.getJSONArray("ui").objects().forEach { Block(it, step, fields, { id, value -> fields = fields + (id to value) }, ::send) }
+        shown.getJSONArray("ui").objects().forEach { Block(it, step, effects, fields, { id, value -> fields = fields + (id to value) }, ::send) }
     }
 }
 
 @Composable
-private fun Block(block: JSONObject, step: String, fields: Map<String, String>, onField: (String, String) -> Unit, send: (JSONObject) -> Unit) {
+private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map<String, String>, onField: (String, String) -> Unit, send: (JSONObject) -> Unit) {
     val text = block.optString("text")
     when (block.getString("t")) {
         "big" -> Headline(text)
@@ -182,7 +190,7 @@ private fun Block(block: JSONObject, step: String, fields: Map<String, String>, 
                 row.forEach { cell -> Box(Modifier.weight(1f)) { Option(cell, narrow = block.getInt("columns") > 1, send) } }
             }
         }
-        "grid" -> Grid(block, step, send)
+        "grid" -> Grid(block, step, effects, send)
         "letters" -> Letters(block.getJSONArray("words").strings())
         "field" -> {
             val id = block.getString("id")
@@ -214,7 +222,7 @@ private fun Option(cell: JSONObject, narrow: Boolean, send: (JSONObject) -> Unit
 }
 
 @Composable
-private fun Grid(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
+private fun Grid(block: JSONObject, step: String, effects: Effects, send: (JSONObject) -> Unit) {
     val columns = block.getInt("columns")
     val cells = block.getJSONArray("cells").objects()
     val count = block.optInt("pick")
@@ -225,10 +233,12 @@ private fun Grid(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
     var last by remember(step) { mutableIntStateOf(-1) }
 
     fun pick(index: Int) {
-        if (picks.size == count) return
+        // Si ya estaban todas y no ha llegado, porque se cortó la conexión, se empieza de nuevo.
+        if (picks.size == count) picks = emptyList()
         last = index
         if (order.isNotEmpty() && order[picks.size] != index) {
             errors++
+            effects.foul()
             return
         }
         if (index in picks && !repeats) {
@@ -240,9 +250,14 @@ private fun Grid(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
         if (picks.size == count) send(JSONObject().put("picks", JSONArray(picks)).put("errors", errors))
     }
 
-    val gap = if (columns > 6) 3.dp else 6.dp
+    val gap = if (columns > 6 || block.optBoolean("thin")) 3.dp else 6.dp
     BoxWithConstraints {
         val width = (maxWidth - gap * (columns - 1)) / columns
+        val (height, largest) = when {
+            block.optBoolean("thin") -> 38.dp to 18.dp
+            block.optBoolean("flat") -> 52.dp to 24.dp
+            else -> width to (width * 0.55f).coerceAtMost(40.dp)
+        }
         Column(verticalArrangement = Arrangement.spacedBy(gap)) {
             cells.chunked(columns).forEachIndexed { row, line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -250,10 +265,10 @@ private fun Grid(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                         val index = row * columns + column
                         val action = cell.optJSONObject("act")
                         val picked = index in picks
-                        val mark = if (!picked) cell.mark() else if (repeats) (if (index == last) Mark.CHOSEN else Mark.NONE) else Mark.CHOSEN
+                        val mark = if (picked && !repeats) Mark.CHOSEN else cell.mark()
                         val onClick = if (count > 0) ({ pick(index) }) else action?.let { { send(it) } }
-                        val number = if (picked && block.optBoolean("numbered")) "${picks.indexOf(index) + 1}" else ""
-                        GridCell(cell, mark, number, width, block.getBoolean("flat"), onClick, Modifier.size(width, if (block.getBoolean("flat")) 52.dp else width))
+                        val number = if (picked && block.optBoolean("numbered")) "${picks.indexOf(index) + 1}" else if (repeats && index == last) "${picks.size} de $count" else ""
+                        GridCell(cell, mark, number, width, height, largest, onClick, Modifier.size(width, height))
                     }
                 }
             }
@@ -262,7 +277,7 @@ private fun Grid(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
 }
 
 @Composable
-private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, flat: Boolean, onClick: (() -> Unit)?, modifier: Modifier) {
+private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, height: Dp, largest: Dp, onClick: (() -> Unit)?, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val own = cell.color()
     val (background, content) = when (mark) {
@@ -286,9 +301,8 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, fl
         Alignment.CenterHorizontally,
     ) {
         val length = text.codePointCount(0, text.length).coerceAtLeast(1)
-        val largest = (if (flat) 24.dp else width * 0.55f).coerceAtMost(40.dp)
         // La letra se calcula para que quepa siempre, aunque en Android se haya elegido más grande.
-        val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / length).coerceAtLeast(9.dp).toSp() }
+        val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / length).coerceAtLeast(if (height < 48.dp) 12.dp else 9.dp).toSp() }
         if (text.isNotEmpty()) Text(text, color = content, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
         if (sub.isNotEmpty()) Text(sub, color = content, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
     }

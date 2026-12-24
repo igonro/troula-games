@@ -50,11 +50,12 @@ private val GamesWithRounds = setOf(Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJ
 private val GamesWithMatches = setOf(Game.IMPOSTOR, Game.ARTISTA, Game.ALDEA, Game.CODIGO)
 
 /** Juegos de sala que tienen algo que elegir antes de empezar. */
-val GamesWithSetup = GamesWithRounds + GamesWithMatches + Tables.keys + setOf(Game.ESMORGA, Game.PREGUNTAS, Game.PISTA, Game.REBANO)
+val GamesWithSetup = GamesWithRounds + GamesWithMatches + Tables.filterValues { it.hasSetup }.keys + setOf(Game.ESMORGA, Game.PREGUNTAS, Game.PISTA, Game.REBANO)
 
 /** Lo que se espera a que haya internet antes de proponer jugar sin él. */
 private const val ONLINE_WAIT_MS = 6_000L
 private const val ADDRESSES_REFRESH_MS = 3_000L
+private const val FORCE_WAIT_MS = 8_000L
 
 /** Último juego de la sala y cómo se juega. Se conserva para la siguiente partida. */
 data class RoomOptions(
@@ -250,7 +251,10 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
     }
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, options.table.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
-    Game.REBANO -> RebanoRoom(names, single = short, goal = options.table.rounds) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
+    Game.REBANO -> {
+        val draw = { decks.draw("rebano", decks.cards(R.raw.rebano)) }
+        if (options.table.variant == PAIRS) OndaRoom(names, options.table.rounds, draw = draw) else RebanoRoom(names, single = short, goal = options.table.rounds, draw)
+    }
     Game.DIBUJA -> DibujaRoom(names, options.table.rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
     Game.ALDEA -> AldeaRoom(names, roomRoles(names.size).shuffled())
     Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO || options.quiz.race, options.quiz.count, options.quiz.seconds) {
@@ -403,7 +407,13 @@ fun RoomSetup(party: Party, game: Game, names: List<String>, onBack: () -> Unit,
         fun changeRounds(value: Int) = change(options.copy(table = options.table.copy(rounds = value)))
         if (game in GamesWithRounds) Panel { RoundsChoice(rounds, 1..15, defaultRounds(game), onChange = ::changeRounds) }
         if (game in GamesWithMatches) Panel { RoundsChoice(rounds, 2..15, 5, R.string.matches, ::changeRounds) }
-        if (game == Game.REBANO) Panel { RoundsChoice(rounds, 3..15, REBANO_GOAL, R.string.goal_points, ::changeRounds) }
+        if (game == Game.REBANO) Panel {
+            val variant = options.table.variant
+            Choice(stringResource(R.string.variant), listOf(0, PAIRS), variant, { change(options.copy(table = options.table.copy(variant = it))) }) {
+                stringResource(if (it == PAIRS) R.string.rebano_pairs else R.string.rebano_herd)
+            }
+            RoundsChoice(rounds, 3..15, REBANO_GOAL, if (variant == PAIRS) R.string.rounds else R.string.goal_points, ::changeRounds)
+        }
         if (game == Game.PISTA) Panel { Stepper(stringResource(R.string.rounds), rounds, 1..15, ::changeRounds) }
         if (game in Tables) TableSetup(game, options.table, names.size, onePhone = false) { change(options.copy(table = it)) }
         when (game) {
@@ -443,7 +453,14 @@ fun RoundHint(round: Int, rounds: Int) {
 /** Permite al anfitrión seguir si alguien se ha ido o tarda demasiado. */
 @Composable
 fun ForceButton(play: RoomPlay) {
-    if (play.isHost) SecondaryButton(stringResource(R.string.room_force), { play.send(JSONObject().put("force", true)) })
+    if (!play.isHost) return
+    // Al principio lo normal es que los demás sigan pensando.
+    var waited by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(FORCE_WAIT_MS)
+        waited = true
+    }
+    if (waited) SecondaryButton(stringResource(R.string.room_force), { play.send(JSONObject().put("force", true)) })
 }
 
 @Composable
@@ -460,10 +477,10 @@ fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
 
 /** El anfitrión marca el ritmo y los demás esperan. */
 @Composable
-fun HostNext(play: RoomPlay, label: Int = R.string.next) {
+fun HostNext(play: RoomPlay, label: Int = R.string.next, canFinish: Boolean = true) {
     if (play.isHost) {
         // Sin límite de rondas, el final lo decide el anfitrión.
-        if (play.view.optInt("rounds", 1) == FREE_ROUNDS) SecondaryButton(stringResource(R.string.end_match), { play.send(JSONObject().put("finish", true)) })
+        if (canFinish && play.view.optInt("rounds", 1) == FREE_ROUNDS) SecondaryButton(stringResource(R.string.end_match), { play.send(JSONObject().put("finish", true)) })
         // En el tablero no hay pantalla final: se vuelve directamente a él.
         val shown = if (play.onBoard && label == R.string.see_result) R.string.next else label
         BigButton(stringResource(shown), { play.send(JSONObject().put("next", true)) })

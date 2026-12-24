@@ -22,6 +22,9 @@ class TableSpec(
     val games: ((players: Int, onePhone: Boolean) -> List<Game>)? = null,
     val create: (names: List<String>, options: TableOptions, decks: Decks, onePhone: Boolean) -> TableGame,
 ) {
+    /** Si hay algo que elegir antes de empezar. */
+    val hasSetup get() = rounds != null || variants.isNotEmpty() || extra != null || games != null
+
     fun canStart(options: TableOptions, players: Int, onePhone: Boolean) = games == null || !options.excluded.containsAll(games(players, onePhone))
 }
 
@@ -30,12 +33,15 @@ val SoloGames = Game.entries.filter { it.style == Style.MINI }
 
 fun createSolo(game: Game, names: List<String>): TableGame = if (game == Game.PATATA) PatataRoom(names) else SoloRoom(names, game)
 
+/** Como dibujan todos, siendo más se haría eterno para una prueba del torneo. */
+private const val MAX_DRAWERS = 6
+
 /** Juegos con ganador que ya existían antes que [Tables] y caben en un torneo con un móvil por persona. */
 private val RoomSeries = listOf(Game.PREGUNTAS, Game.GATILLO, Game.RESPUESTAS, Game.REBANO, Game.DIBUJA, Game.CATEGORIAS, Game.IMPOSTOR, Game.ARTISTA)
 
 private fun tournamentGames(players: Int, onePhone: Boolean): List<Game> {
     val tables = Tables.filter { (game, spec) -> spec.short != null && (if (onePhone) game.playsOnOnePhone else game.playsInRoom) }.keys
-    return Game.entries.filter { (it == Game.MINIS || it in tables || !onePhone && it in RoomSeries) && players in it.minPlayers..it.maxPlayers }
+    return Game.entries.filter { (it == Game.MINIS || it in tables || !onePhone && it in RoomSeries) && players in it.minPlayers..minOf(it.maxPlayers, if (it == Game.DIBUJA) MAX_DRAWERS else it.maxPlayers) }
 }
 
 private fun seriesGame(game: Game, decks: Decks) = SeriesGame(game, decks.text(game.title), decks.text(game.tagline), decks.steps(game))
@@ -83,10 +89,36 @@ val Tables: Map<Game, TableSpec> = mapOf(
         variants = listOf("Rápida", "Clásica"),
         extra = "Los unos valen por cualquier número",
         help = "En la rápida empezáis con 3 dados y en la clásica, con 5.",
+        short = null,
     ) { names, options, _, _ -> DadosRoom(names, options.rounds, dice = if (options.variant == 0) 3 else 5, wild = options.extra) },
     Game.MALETA to TableSpec(TableOptions(rounds = 5), 1..15, short = TableOptions(rounds = 3)) { names, options, _, _ -> MaletaRoom(names, options.rounds) },
     Game.CARRERA to TableSpec(TableOptions(rounds = 1), 1..10, R.string.races) { names, options, _, _ -> CarreraRoom(names, options.rounds) },
-    Game.FLORES to TableSpec { names, _, _, _ -> FloresRoom(names) },
+    Game.FLORES to TableSpec(short = null) { names, _, _, _ -> FloresRoom(names) },
+    Game.SUELTALA to TableSpec(TableOptions(rounds = 5), 1..15, short = TableOptions(rounds = 2)) { names, options, decks, _ ->
+        SueltalaRoom(names, options.rounds) { decks.draw("categorias", decks.cards(R.raw.categorias)) }
+    },
+    Game.CUANTO to TableSpec(TableOptions(rounds = 8), 1..30, variants = listOf("De todo", "Precios"), short = TableOptions(rounds = 3)) { names, options, decks, _ ->
+        val cards = if (options.variant == 1) decks.sections(R.raw.cuanto).getValue("Precios") else decks.cards(R.raw.cuanto)
+        CuantoRoom(names, options.rounds) { decks.draw("cuanto", cards) }
+    },
+    Game.ORDEN to TableSpec(TableOptions(rounds = 3), 1..15, R.string.themes, short = TableOptions(rounds = 1)) { names, options, decks, _ ->
+        val themes = decks.sections(R.raw.orden)
+        OrdenRoom(names, options.rounds) { decks.draw("orden", themes.keys.toList()).let { it to themes.getValue(it) } }
+    },
+    Game.ROSCO to TableSpec(
+        variants = listOf("Corto", "Completo"),
+        help = "En el corto son 12 letras y un minuto por persona. En el completo, 25 letras y algo más de dos minutos.",
+    ) { names, options, decks, _ ->
+        val cards = decks.sections(R.raw.rosco)
+        RoscoRoom(names, short = options.variant == 0) { letter, count -> decks.draw("rosco$letter", cards.getValue(letter), count) }
+    },
+    Game.RULETA to TableSpec(TableOptions(rounds = 3), 1..10, R.string.panels) { names, options, decks, _ ->
+        val cards = decks.sections(R.raw.ruleta).flatMap { (clue, panels) -> panels.map { clue to it } }.associateBy { it.second }
+        RuletaRoom(names, options.rounds) { cards.getValue(decks.draw("ruleta", cards.keys.toList())) }
+    },
+    Game.DETECTIVE to TableSpec(TableOptions(rounds = 3), 1..15, R.string.cases, short = null) { names, options, decks, _ ->
+        DetectiveRoom(names, options.rounds) { decks.draw("detective", decks.cards(R.raw.detective), 1) { it.substringBefore('|') }.first() }
+    },
 )
 
 /** Jugar sin límite o hasta un final. */

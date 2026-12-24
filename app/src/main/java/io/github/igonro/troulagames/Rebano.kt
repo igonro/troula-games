@@ -150,7 +150,7 @@ fun RebanoScreen(play: RoomPlay) {
         actions = {
             when {
                 phase == "END" -> RoomEndActions(play)
-                phase == "REVIEW" -> HostNext(play, R.string.rebano_count)
+                phase == "REVIEW" -> HostNext(play, R.string.rebano_count, canFinish = false)
                 phase == "RESULT" -> HostNext(play, if (!play.onBoard && view.getString("winner").isEmpty()) R.string.next_round else R.string.see_result)
                 done -> ForceButton(play)
                 else -> BigButton(

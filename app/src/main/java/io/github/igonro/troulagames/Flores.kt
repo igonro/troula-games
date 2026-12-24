@@ -150,7 +150,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
         val player = pending.firstOrNull() ?: return
         val hand = hands[player]
         when (phase) {
-            Phase.FIRST -> play(player, act("skull" to (hand.flowersLeft == 0)))
+            Phase.FIRST -> pending.forEach { play(it, act("skull" to (hands[it].flowersLeft == 0))) }
             Phase.PLACE -> if (hand.flowersLeft > 0) play(player, act("skull" to false)) else play(player, act("bid" to 1))
             Phase.BID -> play(player, act("pass" to true))
             else -> play(player, act("flip" to alive.first { hands[it].hidden > 0 }))

@@ -34,10 +34,11 @@ private val Solos = mapOf(
     Game.TRAMPOSOS to SoloSpec(8) { index, random ->
         if (index % 2 == 0) {
             val (a, b) = Opposites.random(random).let { if (random.nextBoolean()) it else it.second to it.first }
+            val cells = listOf(Cell(a, act("right" to false)), Cell(b, act("right" to true))).shuffled(random)
             Challenge({ it.ms() + if (it.optBoolean("right")) 0 else MISS_MS }) {
                 hint("Toca lo CONTRARIO de…")
                 card(a)
-                options(listOf(Cell(a, act("right" to false)), Cell(b, act("right" to true))).shuffled(random), 2)
+                options(cells, 2)
             }
         } else {
             val (word, ink) = Inks.shuffled(random).let { it[0].first to it[1] }
@@ -137,7 +138,7 @@ private val Solos = mapOf(
                     main("¡Cobrar ya!", act("cash" to value * 5))
                 }
             }
-            big("💥 ¡Triturado!")
+            frame(1200) { big("💥 ¡Triturado!") }
             auto(act("cash" to 0))
         }
     },
@@ -155,6 +156,9 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
 
     override val pending get() = if (closed) emptyList() else names.indices.filter { results[it].size < challenges.size }
     override val step get() = "solo"
+
+    /** Cada prueba empieza de cero en la pantalla de quien la hace. */
+    override fun stepFor(player: Int) = "$step${results[player].size}$closed"
     override fun standing() = results.map { if (spec.prize) it.sum() else if (it.size < challenges.size) Int.MIN_VALUE + it.size else -it.sum() }
 
     override fun play(player: Int, action: JSONObject) {
@@ -162,10 +166,11 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             if (player == 0 && action.has("next")) finish()
             return
         }
-        // Un toque de más no puede contar para la prueba siguiente.
-        if (player !in pending || action.optInt("item", -1) != results[player].size) return
-        results[player] += challenges[results[player].size].judge(action)
-        if (action.has("early") || !action.optBoolean("right", true)) missed += player else missed -= player
+        if (player !in pending) return
+        val result = challenges[results[player].size].judge(action)
+        results[player] += result
+        // Los fallos suman tiempo al que se ha tardado.
+        if (action.has("early") || !spec.prize && result > action.ms()) missed += player else missed -= player
     }
 
     override fun force() {
@@ -174,17 +179,12 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
 
     private fun shown(value: Int) = if (spec.prize) "$value monedas" else "%.2f s".format(value / 1000f).replace('.', ',')
 
-    override fun view(player: Int): JSONObject {
-        val view = super.view(player)
-        // Cada prueba empieza de cero en la pantalla de quien la hace.
-        return view.put("step", "${view.getString("step")}${results[player].size}")
-    }
-
     override fun ScreenBuilder.show(player: Int) {
         val mine = results[player]
         if (pending.isEmpty()) {
             val best = standing().max()
-            big("Gana ${names.indices.filter { standing()[it] == best }.names()}")
+            val winners = names.indices.filter { standing()[it] == best }
+            big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
             val order = names.indices.sortedByDescending { standing()[it] }
             panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(results[it].sum()), !onePhone && it == player) })
             if (!spec.prize) hint("Cada fallo suma tiempo.")
@@ -205,7 +205,6 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             hint("${if (failed) "❌" else "✅"} La anterior: ${shown(mine.last())}")
         }
         challenges[mine.size].show(this)
-        tagged(mine.size)
     }
 }
 
@@ -235,6 +234,8 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
     override val step get() = "$burns-$passes-$burnt"
     override fun standing() = scores.map { it }
 
+    override val tickMs = MINI_TICK_MS
+
     override fun tick() {
         if (over || burnt) return
         ticks--
@@ -244,10 +245,18 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
     override fun play(player: Int, action: JSONObject) {
         if (burnt) {
             if (player != 0 || !action.has("next")) return
-            if (++burns == BURNS) finish() else ticks = fuse()
+            if (++burns == BURNS) {
+                finish()
+            } else {
+                ticks = fuse()
+                holder = names.indices.random(random)
+                missed = false
+                passes++
+                deal()
+            }
             return
         }
-        if (player != holder || action.optInt("pass", -1) != passes) return
+        if (player != holder || !action.has("right")) return
         missed = !action.optBoolean("right")
         if (!missed) holder = (names.indices - holder).random(random)
         passes++
@@ -280,7 +289,7 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
         sound(if (missed) "foul" else "tick", passes)
         big("Busca $target y pásala")
         if (missed) hint("¡Ese no era! Ahora busca este.")
-        grid(4, cells.map { Cell(it, act("right" to (it == target), "pass" to passes)) })
+        grid(4, cells.map { Cell(it, act("right" to (it == target))) })
     }
 
     private companion object {

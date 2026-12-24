@@ -68,6 +68,8 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     override val pending get() = if (done) emptyList() else inside.filter { it !in stays }.sorted()
     override val step get() = "$round-$turn-$done"
 
+    override val tickMs = MINI_TICK_MS
+
     override fun tick() {
         // Quien no decide a tiempo se queda.
         if (!over && !done && --ticks <= 0) resolve()
@@ -78,7 +80,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             if (player == 0 && action.has("next") && nextRound()) deal()
             return
         }
-        if (player in inside && player !in stays && action.optInt("turn") == turn && action.has("stay")) stays[player] = action.getBoolean("stay")
+        if (player in inside && player !in stays && action.has("stay")) stays[player] = action.getBoolean("stay")
         if (pending.isEmpty()) resolve()
     }
 
@@ -127,7 +129,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         sound(if (alarm) "foul" else "tick", step)
         card(
             if (alarm) "🚨 ¡Alarma!" else "💰 +$card monedas",
-            if (alarm) "$siren\n${if (alarms == MAX_ALARMS - 1) "¡A la próxima perdéis todo!" else "A la tercera os pillan."}" else "$siren\n${card / inside.size} para cada uno de los ${inside.size} de dentro",
+            if (alarm) "$siren\n${if (alarms == MAX_ALARMS - 1) "¡A la próxima perdéis todo!" else "A la tercera os pillan."}" else "$siren\n${if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${card / inside.size} para cada uno de los ${inside.size} de dentro"}",
             if (alarm) Color(0xFFFF7D6E) else Color(0xFFFFCB3D),
         )
         // Quienes siguen dentro desde el principio llevan lo mismo, así que basta con decir quiénes son.
@@ -146,8 +148,8 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             wait(if (stays[player] == true) "Te quedas. Esperando a ${pending.names()}" else "Te vas. Esperando a ${pending.names()}")
         } else {
             you("¿Te quedas o te vas?")
-            button("🏃 Me voy con ${bags[player]}", act("stay" to false, "turn" to turn))
-            main("🎒 Me quedo a por más", act("stay" to true, "turn" to turn))
+            button("🏃 Me voy con ${bags[player]}", act("stay" to false))
+            main("🎒 Me quedo a por más", act("stay" to true))
         }
     }
 }

@@ -158,6 +158,9 @@
         <item>Quienes estén en el grupo más grande ganan un punto. Si hay empate entre grupos, nadie puntúa.</item>
         <item>Si solo una persona se queda sola con su respuesta, se lleva la oveja negra. Mientras la tenga no puede ganar.</item>
         <item>Gana quien llegue antes a 8 puntos en solitario y sin la oveja negra.</item>
+        <item># En la misma onda</item>
+        <item>Se juega por parejas, que se forman al azar. Si sois impares, habrá un trío en el que basta con que coincidan dos.</item>
+        <item>Responded sin hablar lo que creáis que va a poner vuestra pareja. Si coincidís, ganáis un punto.</item>
     </string-array>
     <string name="aldea_name">La aldea</string>
     <string name="aldea_tagline">De noche se ataca. De día se vota.</string>
@@ -262,7 +265,7 @@
         <item>Sale una situación, como «Algo que llevarías a una isla desierta», y lo que significa un 1 y un 10.</item>
         <item>Por turnos, cada uno improvisa en voz alta una respuesta que valga su número. No se puede decir el número.</item>
         <item>El capitán escucha, puede preguntar y ordena a los demás de menos a más tocando sus nombres.</item>
-        <item>Quien queda en su sitio gana un punto, y el capitán gana uno por cada acierto. Después cambia el capitán.</item>
+        <item>Quien queda en su sitio gana un punto. El capitán gana uno si acierta la mitad o más, y dos si acierta todo. Después cambia el capitán.</item>
         <item># Con un móvil</item>
         <item>Os lo pasáis para ver los números a solas y después se queda con el capitán.</item>
         <item># Con un móvil por persona</item>
@@ -392,8 +395,66 @@
         <item>Cada uno tiene cuatro cartas: tres flores y una calavera. Al empezar la ronda, todos ponéis una boca abajo.</item>
         <item>Por turnos, pones otra carta encima o dices cuántas flores eres capaz de levantar.</item>
         <item>En cuanto alguien apuesta, los demás solo pueden subir o plantarse.</item>
-        <item>Quien haya dicho el número más alto levanta cartas. Primero se levantan todas las suyas y después elige las de los demás.</item>
+        <item>Quien haya dicho el número más alto levanta cartas. Empieza por las suyas, de arriba abajo, y si no le llegan elige las de los demás.</item>
         <item>Si levanta todas las flores que dijo, gana una estrella. Si sale una calavera, aunque sea la suya, pierde una de sus cartas para siempre.</item>
         <item>Gana quien consiga dos estrellas o sea el último con cartas.</item>
+    </string-array>
+    <string name="sueltala_name">¡Suéltala!</string>
+    <string name="sueltala_tagline">Una palabra, una letra menos.</string>
+    <string-array name="sueltala_steps">
+        <item>Cada uno tiene cinco letras. Gana la ronda quien antes se quede sin ninguna.</item>
+        <item>Todos jugáis a la vez. Sale una categoría, como «Frutas», y cambia cada 25 segundos.</item>
+        <item>Di en voz alta algo de esa categoría que empiece por una de tus letras y tócala para soltarla. No valen palabras que ya se hayan dicho.</item>
+        <item>Si crees que la última palabra no vale, toca «¡No vale!» y decididlo entre todos.</item>
+        <item>Si no valía, quien la dijo recupera la letra y se lleva otra. Si valía, la letra de más es para quien ha protestado.</item>
+        <item>Cuando alguien suelta la última, hay unos segundos para protestar.</item>
+    </string-array>
+    <string name="cuanto_name">¿Cuánto es?</string>
+    <string name="cuanto_tagline">No hace falta saberlo. Basta con acercarse.</string>
+    <string-array name="cuanto_steps">
+        <item>Sale una pregunta que se responde con un número, como «¿cuántos huesos tiene una persona adulta?».</item>
+        <item>Todos escribís el vuestro en secreto.</item>
+        <item>Se enseñan todos y puntúan los que más se han acercado: 3, 2 y 1 puntos. Si sois dos o tres se reparten menos, para que el último nunca se lleve nada.</item>
+        <item>Quien clava el número exacto se lleva 2 puntos más.</item>
+        <item># Precios</item>
+        <item>Solo salen preguntas de dinero: ventas de récord, fichajes o lo que costaban las cosas.</item>
+    </string-array>
+    <string name="orden_name">Orden en la sala</string>
+    <string name="orden_tagline">¿Qué fue antes, el velcro o el microondas?</string>
+    <string-array name="orden_steps">
+        <item>Cada ronda tiene un tema, como inventos por fecha o animales por su peso.</item>
+        <item>En la mesa hay una fila ordenada de tarjetas. Sale una nueva sin su dato y hay que tocar el hueco en el que va.</item>
+        <item>Con un móvil por persona, todos colocáis la misma tarjeta a la vez. Con uno solo, vais por turnos.</item>
+        <item>Cada tarjeta bien colocada vale 1 punto. Se quede donde se quede, entra en su sitio y la fila crece.</item>
+        <item>Gana quien más puntos tenga al final.</item>
+    </string-array>
+    <string name="rosco_name">De la A a la Z</string>
+    <string name="rosco_tagline">Pasapalabra y que corra el reloj.</string>
+    <string-array name="rosco_steps">
+        <item>Cada uno tiene su propio rosco, con una definición por letra, y su propio tiempo.</item>
+        <item>Otra persona te lee las definiciones, porque en su pantalla salen las respuestas. Si jugáis con un solo móvil, lo sujeta quien lee.</item>
+        <item>Responde en voz alta. Si aciertas, sigues con la letra siguiente. Quien lee toca «¡Bien!» o «Mal».</item>
+        <item>Si no la sabes, di «pasapalabra» y podrás volver a esa letra más tarde.</item>
+        <item>Al fallar o pasar palabra se para tu tiempo y le toca al siguiente.</item>
+        <item>Gana quien más aciertos tenga cuando todos hayan terminado. Si hay empate, quien menos haya fallado.</item>
+    </string-array>
+    <string name="ruleta_name">La ruleta</string>
+    <string name="ruleta_tagline">Gira, pide letras y resuelve.</string>
+    <string-array name="ruleta_steps">
+        <item>Hay un panel con una frase tapada y una pista de qué es.</item>
+        <item>En tu turno giras la ruleta y pides una consonante. Ganas lo que ha salido por cada vez que aparece, y sigues jugando.</item>
+        <item>Las vocales no dan dinero: cuestan 50 € cada una.</item>
+        <item>Pierdes el turno si la letra no está o si sale «Pierde turno». Con «Quiebra» pierdes además el dinero de ese panel.</item>
+        <item>Cuando sepas lo que pone, toca «Sé lo que pone» y escríbelo. Da igual si te olvidas de las tildes.</item>
+        <item>Solo se queda el dinero de ese panel quien lo resuelve, y como poco se lleva 100 €. Gana quien más tenga al final.</item>
+    </string-array>
+    <string name="detective_name">El detective</string>
+    <string name="detective_tagline">Todo tiene explicación… rara.</string>
+    <string-array name="detective_steps">
+        <item>Una persona hace de narrador: lee en voz alta un caso misterioso y es la única que ve la solución.</item>
+        <item>Los demás hacéis preguntas que se puedan responder con sí o no, como «¿estaba solo?».</item>
+        <item>El narrador solo dice «sí», «no» o «da igual».</item>
+        <item>Si os atascáis, puede dar hasta tres pistas. Cada caso vale 3 estrellas y se pierde una por pista, aunque resolverlo siempre da al menos una.</item>
+        <item>Jugáis todos juntos: se trata de reunir las máximas estrellas. En cada caso cambia el narrador.</item>
     </string-array>
 </resources>

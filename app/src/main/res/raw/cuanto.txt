@@ -1,0 +1,186 @@
+# De todo
+¿Cuántos huesos tiene una persona adulta?|206|huesos
+¿Cuántos huesos tiene un pie, contando el tobillo?|26|huesos
+¿Cuántos huesos tiene una mano, contando la muñeca?|27|huesos
+¿Cuántos dientes de leche llega a tener un niño?|20|dientes
+¿Cuántos dientes tiene un perro adulto?|42|dientes
+¿Cuántos dientes tiene un gato adulto?|30|dientes
+¿Cuántas costillas tiene una persona?|24|costillas
+¿Cuántos cromosomas tiene cada célula de nuestro cuerpo?|46|cromosomas
+¿Cuántas teclas tiene un piano normal?|88|teclas
+¿Cuántas cuerdas tiene un arpa de concierto?|47|cuerdas
+¿Cuántas casillas tiene un tablero de ajedrez?|64|casillas
+¿Cuántas fichas tiene un dominó normal?|28|fichas
+¿Cuántos puntos suman todas las fichas de un dominó?|168|puntos
+¿Cuántas casillas tiene el juego de la oca?|63|casillas
+¿Cuánto suman todos los números de una ruleta de casino?|666|
+¿Cuántos cuadraditos de color tiene por fuera un cubo de Rubik clásico?|54|cuadraditos
+¿Cuántos bloques de madera tiene una torre de Jenga?|54|bloques
+¿Cuántas casillas tiene un tablero de Monopoly?|40|casillas
+¿Cuántas fichas de letras tiene un Scrabble en español?|100|fichas
+¿Cuántas casillas tiene un sudoku?|81|casillas
+¿A cuántos centímetros del suelo está un aro de baloncesto?|305|cm
+¿Cuántos centímetros mide de ancho una portería de fútbol?|732|cm
+¿Cuántos centímetros mide de alto una portería de fútbol?|244|cm
+¿A cuántos centímetros está el borde de arriba de la red en el voleibol masculino?|243|cm
+¿Cuántos goles marcó Messi en todo el año 2012?|91|goles
+¿Cuántas veces ganó Rafa Nadal Roland Garros?|14|veces
+¿Cuántas medallas de oro olímpicas ganó Michael Phelps?|23|oros
+¿Cuántos puntos metió Wilt Chamberlain en un solo partido de la NBA, el récord de siempre?|100|puntos
+¿Cuántos años tenía Pelé cuando ganó su primer Mundial?|17|años
+¿Cuántos metros mide el Everest?|8849|m
+¿Cuántos metros mide el Teide?|3715|m
+¿Cuántos metros mide el Mulhacén, en Sierra Nevada?|3479|m
+¿Cuántos metros mide el Aneto, en los Pirineos?|3404|m
+¿Cuántos metros mide el Kilimanjaro?|5895|m
+¿Cuántos metros mide el Aconcagua?|6961|m
+¿Cuántos metros mide hoy la Torre Eiffel, contando las antenas?|330|m
+¿Cuántos metros mide el Burj Khalifa, el rascacielos de Dubái?|828|m
+¿Cuántos metros mide la torre más alta de la Sagrada Familia?|172|m
+¿Cuántos metros mide la Estatua de la Libertad, desde el suelo hasta la antorcha?|93|m
+¿Cuántos metros mide el Cristo Redentor de Río, sin contar el pedestal?|30|m
+¿Cuántos escalones hay hasta lo más alto de la Torre Eiffel?|1665|escalones
+¿Cuántos metros mide la Torre de Hércules, en A Coruña?|55|m
+¿Cuántos metros mide la Giralda, más o menos?|104|m
+¿Cuántos metros medía la Gran Pirámide recién terminada, más o menos?|146|m
+¿Cuántos países forman parte de la ONU?|193|países
+¿Cuántos países hay en África?|54|países
+¿Con cuántos países tiene frontera terrestre China?|14|países
+¿Cuántos kilómetros mide el Nilo, más o menos?|6650|km
+¿Cuántos kilómetros mide el Tajo, más o menos?|1007|km
+¿Cuántos kilómetros mide el Ebro, más o menos?|930|km
+¿Cuántos kilómetros mide el Danubio, más o menos?|2850|km
+¿Cuántos kilómetros suman todos los tramos de la Gran Muralla China, según el recuento oficial?|21196|km
+¿Cuántos kilómetros cuadrados tiene España, más o menos?|505990|km²
+¿Cuántos kilómetros cuadrados tiene Portugal, más o menos?|92212|km²
+¿Cuántas hectáreas tiene el Vaticano?|44|hectáreas
+¿Cuántos municipios hay en Galicia?|313|municipios
+¿Cuántos municipios hay en España, más o menos?|8132|municipios
+¿Cuántos kilómetros hay en línea recta de Madrid a Barcelona, más o menos?|505|km
+¿Cuántos kilómetros hay en línea recta de Madrid a Nueva York, más o menos?|5770|km
+¿Cuántos kilómetros mide la vuelta a la Tierra por el ecuador?|40075|km
+¿A cuántos kilómetros está la Luna, de media?|384400|km
+¿A cuántos millones de kilómetros está el Sol, más o menos?|150|millones de km
+¿Cuántos kilómetros mide de lado a lado la Luna?|3474|km
+¿Cuántos kilómetros mide de lado a lado la Tierra, más o menos?|12742|km
+¿Cuántos metros de profundidad tiene la fosa de las Marianas, más o menos?|10935|m
+¿Cuántos días tarda Mercurio en dar una vuelta al Sol?|88|días
+¿Cuántos días de los nuestros dura un año en Marte?|687|días
+¿Cuántos años tarda Neptuno en dar una vuelta al Sol?|165|años
+¿Cuántos kilómetros tiene el Camino Francés desde Saint-Jean-Pied-de-Port hasta Santiago, más o menos?|780|km
+¿Cuántos segundos tiene un día?|86400|segundos
+¿Cuántos minutos tiene una semana?|10080|minutos
+¿Cuántas horas tiene un año que no es bisiesto?|8760|horas
+¿Cuántos meses hay en un siglo?|1200|meses
+¿Cuánto da sumar todos los números del 1 al 100?|5050|
+¿Cuántas veces se escribe el 9 al apuntar todos los números del 1 al 100?|20|veces
+¿Cuántos números primos hay por debajo de 100?|25|primos
+¿Cuántos metros tiene una milla terrestre?|1609|m
+¿Cuántos metros tiene una milla marina?|1852|m
+¿Cuántos gramos tiene una libra inglesa?|454|g
+¿Cuánto es 111 por 111?|12321|
+¿Cuántos meses dura el embarazo de una elefanta?|22|meses
+¿Cuántos días dura el embarazo de una perra, más o menos?|63|días
+¿Cuántas vértebras tiene una jirafa en el cuello?|7|vértebras
+¿Cuántos kilos pesa un elefante africano macho, más o menos?|6000|kg
+¿Cuántas horas al día puede dormir un koala?|20|horas
+¿Cuántos metros mide Hyperion, el árbol más alto del mundo?|116|m
+¿Cuántos episodios tiene «Friends»?|236|episodios
+¿Cuántos episodios tiene «Juego de tronos»?|73|episodios
+¿Cuántos episodios tiene «Breaking Bad»?|62|episodios
+¿Cuántos episodios tiene «Verano azul»?|19|episodios
+¿Cuántos Pokémon había en la primera generación?|151|Pokémon
+¿Cuántos episodios tiene «Dragon Ball Z» en su versión japonesa?|291|episodios
+¿Cuántos capítulos tiene «Don Quijote de la Mancha», juntando las dos partes?|126|capítulos
+¿Cuántos Óscar ganó la película «Titanic»?|11|Óscar
+¿Cuántos Óscar ganó Walt Disney, contando los honoríficos?|26|Óscar
+¿Cuántas sinfonías numeradas tiene Mozart?|41|sinfonías
+¿Cuántos artículos tiene la Constitución española?|169|artículos
+¿Cuántos diputados hay en el Congreso de España?|350|diputados
+¿Cuántas letras tiene el abecedario español?|27|letras
+¿Cuántos mililitros tiene una botella de vino normal?|750|ml
+¿Cuántos gramos de azúcar tiene una lata de Coca-Cola de 33 cl?|35|g
+¿En qué año se hundió el Titanic?|1912|
+¿En qué año cayó el Muro de Berlín?|1989|
+¿En qué año salió a la venta el primer iPhone?|2007|
+¿En qué año se inauguró la Torre Eiffel?|1889|
+¿En qué año se envió el primer SMS?|1992|
+¿En qué año se creó YouTube?|2005|
+¿En qué año se creó WhatsApp?|2009|
+¿En qué año se jugó el primer Mundial de fútbol?|1930|
+¿En qué año fueron los primeros Juegos Olímpicos modernos?|1896|
+¿En qué año abrió el museo Guggenheim de Bilbao?|1997|
+¿En qué año empezamos a pagar con monedas y billetes de euro?|2002|
+¿En qué año se fundó el Real Madrid?|1902|
+¿En qué año se fundó el F. C. Barcelona?|1899|
+¿En qué año se fundó el Celta de Vigo?|1923|
+¿En qué año se fundó el Deportivo de La Coruña?|1906|
+¿En qué año se publicó la primera parte del Quijote?|1605|
+¿En qué año empezó la Revolución francesa?|1789|
+¿En qué año fue el accidente nuclear de Chernóbil?|1986|
+¿En qué año nació la oveja Dolly?|1996|
+¿En qué año se publicó el primer libro de Harry Potter?|1997|
+¿En qué año se estrenó «Toy Story»?|1995|
+¿En qué año se estrenó «El rey león»?|1994|
+¿En qué año se estrenó la primera película de «Star Wars»?|1977|
+¿En qué año apareció Mickey Mouse en «Steamboat Willie»?|1928|
+¿En qué año se presentó la muñeca Barbie?|1959|
+¿En qué año se creó el Tetris?|1984|
+¿En qué año salió «Super Mario Bros.»?|1985|
+¿En qué año salió «Pac-Man»?|1980|
+¿En qué año inventó Ernő Rubik su cubo?|1974|
+¿En qué año se inventó la Coca-Cola?|1886|
+¿En qué año se empezó a vender la Nutella?|1964|
+¿En qué año salió el Seat 600?|1957|
+¿En qué año se inauguró el metro de Madrid?|1919|
+¿En qué año empezó a emitir Televisión Española?|1956|
+¿En qué año ganó Massiel Eurovisión con el «La, la, la»?|1968|
+¿En qué año se estrenó la primera edición de «Operación Triunfo»?|2001|
+¿En qué año votaron las mujeres por primera vez en unas elecciones generales en España?|1933|
+¿En qué año llegó el ser humano a la Luna?|1969|
+¿En qué año viajó al espacio la perra Laika?|1957|
+¿En qué año sepultó el Vesubio la ciudad de Pompeya?|79|d. C.
+¿En qué año pintó Velázquez «Las meninas»?|1656|
+¿En qué año pintó Picasso el «Guernica»?|1937|
+¿En qué año llegó la población mundial a los 8000 millones?|2022|
+# Precios
+¿Cuántas pesetas valía un euro, sin decimales?|166|pesetas
+¿Cuántos euros cuesta un décimo de la Lotería de Navidad?|20|€
+¿Cuántos euros le tocan a un décimo con el Gordo de Navidad, antes de impuestos?|400000|€
+¿Cuántos dólares costaba el iPhone más barato cuando salió, en 2007?|499|dólares
+¿Cuántos dólares costaba la primera PlayStation al salir en Estados Unidos, en 1995?|299|dólares
+¿Cuántos euros costaba la PlayStation 5 con lector de discos al salir, en 2020?|499|€
+¿Cuántos euros costaba la Wii al salir en Europa, en 2006?|249|€
+¿Cuántos dólares costaba, sin céntimos, el primer ordenador de Apple, en 1976?|666|dólares
+¿Cuántos dólares costaba el primer móvil que se vendió, el Motorola DynaTAC, en 1983?|3995|dólares
+¿Cuántos centavos de dólar costaba el primer Big Mac, en 1967?|45|centavos
+¿Cuántos dólares pagó Estados Unidos a Rusia por Alaska, en 1867?|7200000|dólares
+¿Cuántos millones de dólares pagó Estados Unidos a Francia por Luisiana, en 1803?|15|millones
+¿Por cuántos millones de dólares se vendió el «Salvator Mundi», atribuido a Leonardo, en 2017?|450|millones
+¿Por cuántos dólares se vendió en 2019 un plátano pegado a la pared con cinta adhesiva?|120000|dólares
+¿Por cuántos millones de dólares se vendió «El grito» de Munch en 2012?|120|millones
+¿Por cuántos millones de dólares se vendió en 2013 el perro globo naranja de Jeff Koons?|58|millones
+¿Cuántos millones de euros pagó el PSG por Neymar en 2017?|222|millones
+¿Cuántos millones de euros pagó el Real Madrid por Figo en 2000?|60|millones
+¿Cuántos millones de dólares pagó Google por YouTube en 2006?|1650|millones
+¿Cuántos millones de dólares pagó Facebook por Instagram en 2012?|1000|millones
+¿Por cuántos millones de dólares anunció Facebook la compra de WhatsApp, en 2014?|19000|millones
+¿Cuántos millones de dólares pagó Elon Musk por Twitter en 2022?|44000|millones
+¿Cuántos millones de dólares pagó Disney por Marvel en 2009?|4000|millones
+¿Cuántos millones de dólares pagó Disney por Pixar en 2006?|7400|millones
+¿Cuántos millones de dólares pagó Microsoft por la empresa de «Minecraft», en 2014?|2500|millones
+¿Cuántos millones de dólares costó rodar «Titanic», más o menos?|200|millones
+¿Cuántos dólares costó rodar «Paranormal Activity», más o menos?|15000|dólares
+¿Cuántos dólares costó rodar «El mariachi», la primera película de Robert Rodriguez, más o menos?|7000|dólares
+¿Cuántos millones de dólares pagó el primer turista espacial, en 2001, más o menos?|20|millones
+¿Cuántos millones de dólares costó construir el Burj Khalifa, más o menos?|1500|millones
+¿Por cuántos millones de euros se vendió en 2022 el coche más caro de la historia, un Mercedes de 1955?|135|millones
+¿Por cuántos dólares se vendió en 2016 el vestido con el que Marilyn Monroe le cantó a Kennedy?|4800000|dólares
+¿Por cuántos dólares se vendió en 2009 el primer guante blanco de Michael Jackson?|350000|dólares
+¿Por cuántos dólares se vendió en 2024 un ejemplar del primer cómic de Superman?|6000000|dólares
+¿Cuántos bitcoins pagó un hombre por dos pizzas en 2010?|10000|bitcoins
+¿Por cuántos millones de dólares se vendió en 2020 la guitarra acústica de Kurt Cobain?|6|millones
+¿Por cuántas libras se subastó en 2024 la servilleta del primer contrato de Messi, más o menos?|762400|libras
+¿Por cuántas libras se vendió en 2022 la camiseta de Maradona del gol con la mano, más o menos?|7100000|libras
+¿Cuántos euros costó la primera hamburguesa hecha en un laboratorio, en 2013, más o menos?|250000|€
+¿Cuánto cuesta el Paseo del Prado en el Monopoly clásico en euros?|400|€

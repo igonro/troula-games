@@ -110,6 +110,8 @@ class BingoRoom(
         phase = Phase.DRAW
     }
 
+    override val tickMs = MINI_TICK_MS
+
     override fun tick() {
         if (over || phase != Phase.DRAW || --ticks > 0) return
         shout = ""
@@ -177,8 +179,11 @@ class BingoRoom(
     private fun ScreenBuilder.draw(player: Int) {
         val own = cards.getValue(player)
         val missing = own.minOf { card -> card.count { it != 0 && it !in marks[player] } }
-        if (missing == 1) soon("¡Te falta uno para el bingo!") else you("Marca los números que salgan")
         val last = balls.take(drawn).takeLast(atOnce)
+        // Con tres cartones hay que desplazarse, así que la bola se queda en la franja de arriba.
+        val fixed = own.size == MAX_CARDS && drawn > 0
+        val ball = if (fixed) "${last.joinToString(" y ")} · " else ""
+        if (missing == 1) soon("$ball¡Te falta uno para el bingo!") else you("${ball}Marca lo que salga")
         if (shout.isEmpty()) {
             sound("tick", drawn)
             say(last.joinToString(". "))
@@ -188,7 +193,7 @@ class BingoRoom(
         }
         if (drawn == 0) {
             big("¡Empezamos!")
-        } else {
+        } else if (!fixed) {
             val before = if (crazy) "" else balls.take(drawn - 1).takeLast(6).reversed().joinToString(" · ")
             card(last.joinToString("   "), if (before.isEmpty()) "Bola $drawn de 90" else "Antes: $before", BallColors[drawn / atOnce % BallColors.size])
         }

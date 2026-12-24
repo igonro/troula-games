@@ -15,6 +15,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
     private lateinit var card: String
     private lateinit var numbers: Map<Int, Int>
     private val seen = mutableSetOf<Int>()
+    private var changes = 0
 
     /** Cómo las ha ordenado el capitán, de menos a más. */
     private var guess = emptyList<Int>()
@@ -41,7 +42,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             Phase.RESULT -> emptyList()
         }
     override val secret get() = phase == Phase.NUMBERS
-    override val step get() = if (onePhone) "$phase$round${seen.size}" else if (phase == Phase.RESULT) "result$round" else "talk$round"
+    override val step get() = if (onePhone) "$phase$round-${seen.size}-$changes" else if (phase == Phase.RESULT) "result$round" else "talk$round-$changes"
 
     override fun play(player: Int, action: JSONObject) {
         if (phase == Phase.RESULT) {
@@ -51,12 +52,15 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             }
             return
         }
-        if (action.has("change") && player == captain && seen.isEmpty()) card = draw()
+        if (action.has("change") && (player == captain || onePhone) && seen.isEmpty()) {
+            card = draw()
+            changes++
+        }
         if (action.has("seen") && player in speakers) seen += player
         if (onePhone && seen.size == speakers.size) phase = Phase.TALK
         val picks = action.optJSONArray("picks")?.ints() ?: return
         // Por orden de mesa, para que la posición no dé pistas.
-        if (player == captain && picks.size == speakers.size) resolve(picks.map(speakers::get))
+        if (player == captain && picks.sorted() == speakers.indices.toList()) resolve(picks.map(speakers::get))
     }
 
     override fun force() {
@@ -66,7 +70,9 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
     private fun resolve(order: List<Int>) {
         guess = order
         val hits = speakers.filter { order.indexOf(it) == right.indexOf(it) }
-        gains = names.indices.map { if (it == captain) hits.size else if (it in hits) 1 else 0 }
+        // El capitán no puede ganar mucho más que los demás, porque no a todos les toca serlo las mismas veces.
+        val captainGain = if (hits.size == speakers.size) 2 else if (hits.size * 2 >= speakers.size) 1 else 0
+        gains = names.indices.map { if (it == captain) captainGain else if (it in hits) 1 else 0 }
         gains.forEachIndexed { player, it -> scores[player] += it }
         phase = Phase.RESULT
     }
@@ -89,6 +95,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             you("${names[player]}, este es tu número")
             card("$number", color = Game.DIEZ.color)
             hint("Piensa una respuesta que valga un $number. No digas el número.")
+            if (seen.isEmpty()) button("Otra situación", act("change" to true))
             main("Ya lo tengo", act("seen" to true))
             return
         }

@@ -5,7 +5,7 @@ import kotlin.random.Random
 import org.json.JSONObject
 
 private val FaceNames = listOf("uno" to "unos", "dos" to "doses", "tres" to "treses", "cuatro" to "cuatros", "cinco" to "cincos", "seis" to "seises")
-private val DieColor = Color(0xFFFFFFFF)
+private val DieColor = Color(0xFFFFE9A8)
 
 /** Cuántos dados de un número se dice que hay entre los de todos. */
 private class Bid(val player: Int, val count: Int, val face: Int) {
@@ -63,6 +63,8 @@ class DadosRoom(
     private fun next(player: Int) = orderFrom(player, alive).first { it != player }
 
     /** Cuántos hay como poco que decir con ese número para subir la apuesta. */
+    /** Los comodines no se pueden apostar, porque sería más difícil que con cualquier otro número. */
+    private val faces = if (wild) 2..6 else 1..6
     private fun least(face: Int) = bid?.let { if (face > it.face) it.count else it.count + 1 } ?: 1
 
     private fun suggest(newFace: Int) {
@@ -81,7 +83,7 @@ class DadosRoom(
             Phase.BID -> if (player == active) {
                 val chosen = action.optInt("face")
                 when {
-                    chosen in 1..6 -> suggest(chosen)
+                    chosen in faces -> suggest(chosen)
                     action.has("more") -> if (count < total) count++
                     action.has("less") -> if (count > least(face)) count--
                     action.has("bid") -> say()
@@ -176,15 +178,15 @@ class DadosRoom(
             return
         }
         val possible = least(face) <= total
-        if ((1..6).any { least(it) <= total }) {
+        if (faces.any { least(it) <= total }) {
             title("Tu apuesta")
-            grid(6, (1..6).map { Cell("$it", if (least(it) <= total) act("face" to it) else null, mark = if (it == face) Mark.CHOSEN else Mark.NONE, dim = least(it) > total) }, flat = true)
+            grid(6, faces.map { Cell("$it", if (least(it) <= total) act("face" to it) else null, mark = if (it == face) Mark.CHOSEN else Mark.NONE, dim = least(it) > total) }, flat = true)
             grid(
                 3,
                 listOf(
-                    Cell("−", act("less" to true), dim = count <= least(face), says = "Uno menos"),
+                    Cell("−", act("less" to true).takeIf { count > least(face) }, dim = count <= least(face), says = "Uno menos"),
                     Cell("$count", says = "$count dados"),
-                    Cell("+", act("more" to true), dim = count >= total, says = "Uno más"),
+                    Cell("+", act("more" to true).takeIf { count < total }, dim = count >= total, says = "Uno más"),
                 ),
                 flat = true,
             )

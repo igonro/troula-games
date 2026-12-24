@@ -91,8 +91,8 @@ class ScreenBuilder {
     /** Opciones grandes, una debajo de otra o en dos columnas. */
     fun options(cells: List<Cell>, columns: Int = 1) = add("options", "columns" to columns, "cells" to cells.json())
 
-    /** Cuadrícula de casillas cuadradas o, con [flat], más bajas. */
-    fun grid(columns: Int, cells: List<Cell>, flat: Boolean = false) = add("grid", "columns" to columns, "cells" to cells.json(), "flat" to flat)
+    /** Cuadrícula de casillas cuadradas o, con [flat], más bajas. Con [thin] son las más bajas, para muchas filas. */
+    fun grid(columns: Int, cells: List<Cell>, flat: Boolean = false, thin: Boolean = false) = add("grid", "columns" to columns, "cells" to cells.json(), "flat" to flat, "thin" to thin)
 
     /**
      * Cuadrícula en la que se tocan varias casillas antes de enviar nada. Al completar [count] manda «picks» en el orden en que se
@@ -133,14 +133,7 @@ class ScreenBuilder {
         json.put("auto", act)
     }
 
-    /** Añade a todo lo que se puede tocar el número de la prueba a la que pertenece. */
-    fun tagged(item: Int) {
-        tag = item
-    }
-    private var tag = -1
-
     fun build(): JSONObject {
-        if (tag >= 0) json.put("item", tag)
         if (frames.length() > 0) json.put("frames", frames)
         return json.put("ui", content).put("actions", actions)
     }
@@ -196,7 +189,8 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     final override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         when {
-            over -> Unit
+            // Un toque de más, o que llega tarde, no puede contar para lo siguiente.
+            over || action.has("step") && action.getString("step") != stepFor(player) -> Unit
             action.has("finish") -> if (isHost) finish()
             action.has("force") -> if (isHost) force()
             else -> play(player, action)
@@ -217,17 +211,15 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         return !over
     }
 
-    override val tickMs = MINI_TICK_MS
-
     override fun view(player: Int): JSONObject {
         val builder = ScreenBuilder()
         if (over) builder.end(player) else builder.show(player)
-        val step = if (over) "end" else step
-        return builder.build().put("phase", if (over) "END" else "PLAY").put("step", step).put("force", !over && player == 0 && pending.any { it != 0 } && 0 !in pending)
+        return builder.build().put("phase", if (over) "END" else "PLAY").put("step", if (over) "end" else stepFor(player)).put("force", !over && player == 0 && pending.any { it != 0 } && 0 !in pending)
     }
 
-    /** Al cambiar, la pantalla vuelve arriba y se olvida lo que se estaba escribiendo. */
+    /** Al cambiar, la pantalla vuelve arriba, se olvida lo que se estaba escribiendo y dejan de valer los toques de antes. */
     protected abstract val step: String
+    open fun stepFor(player: Int) = step
     protected abstract fun ScreenBuilder.show(player: Int)
 
     protected open fun ScreenBuilder.end(player: Int) {

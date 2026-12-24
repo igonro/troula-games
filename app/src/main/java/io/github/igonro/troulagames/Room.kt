@@ -59,6 +59,9 @@ interface RoomGame {
 
     /** Monedas que gana cada persona cuando se juega dentro del Modo Esmorga, o null si aún no ha terminado. */
     val coins: List<Int>? get() = null
+
+    /** Lo que ordena a cada persona en un torneo, si las monedas no bastan. */
+    val places: List<Int>? get() = coins
 }
 
 /** Sala a la que está unido este móvil. Todo se usa desde el hilo principal. */
@@ -226,7 +229,8 @@ class HostRoom(
     private fun act(member: Member, action: JSONObject) {
         val seat = seats.indexOf(member)
         if (seat < 0) return
-        engine?.act(seat, action)
+        // Un mensaje estropeado no puede cerrar la partida de todos.
+        runCatching { engine?.act(seat, action) }
         broadcast()
     }
 

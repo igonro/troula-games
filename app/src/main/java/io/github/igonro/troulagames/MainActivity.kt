@@ -148,6 +148,7 @@ private fun TroulaApp(party: Party) {
 
     fun accept(invitation: Invitation) {
         party.invited = null
+        party.table = null
         if (!party.isIn(invitation)) party.joinRoom(invitation)
         home()
         open(ROOM)

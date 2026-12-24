@@ -2,6 +2,30 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- ¡Suéltala!: di algo de la categoría, suelta su inicial y quédate sin letras antes que nadie.
+- ¿Cuánto es?: preguntas que se responden con un número. Puntúa quien más se acerca.
+- Orden en la sala: ¿qué fue antes, el velcro o el microondas? Coloca cada tarjeta en su sitio.
+- De la A a la Z: un rosco para cada uno, un minuto y pasapalabra.
+- La ruleta: gira, pide letras y resuelve el panel antes que los demás.
+- El detective: resolved entre todos casos misteriosos con preguntas de sí o no.
+- En Oveja negra puedes jugar por parejas a En la misma onda: ganáis si respondéis lo mismo.
+
+### 🚀 Mejoras
+
+- El capitán de Del 1 al 10 ya no gana muchos más puntos que los demás.
+- «Seguir sin esperar» tarda unos segundos en aparecer, para que nadie cierre una prueba sin querer.
+
+### 🐛 Correcciones
+
+- En Patata caliente y en los minijuegos de memoria se ve mejor cuándo has fallado.
+- En Colores tramposos, los botones ya no cambian de sitio mientras los tocas.
+- El espía vuelve a durar lo que hayáis elegido cuando jugáis varias partidas seguidas.
+- Un doble toque ya no juega el turno de la siguiente persona.
+- Tras un corte de conexión se puede volver a responder en los minijuegos.
+- Al volver atrás desde un resultado ya no aparece la partida anterior en otro juego.
+
 ## [0.35.0] - 2026-12-24
 
 ### ✨ Nuevo

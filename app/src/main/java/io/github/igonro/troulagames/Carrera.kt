@@ -59,7 +59,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     private val ranked get() = squares.reversed().flatMap { it.reversed() }
 
     override val unit get() = " monedas"
-    override val secret get() = false
+    override val secret get() = choosing
     override val pending get() = if (phase == Phase.TURN) listOf(active) else emptyList()
     override val step get() = "$phase$round-$turn-$choosing"
 

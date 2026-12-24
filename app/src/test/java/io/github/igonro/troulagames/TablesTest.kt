@@ -44,7 +44,7 @@ class TablesTest {
             if (action.has("finish") && random.nextBoolean()) continue
             found += action
         }
-        return found.map { choice -> JSONObject(choice.toString()).put("ms", random.nextInt(9000)).apply { if (view.has("item")) put("item", view.getInt("item")) } }
+        return found.map { choice -> JSONObject(choice.toString()).put("ms", random.nextInt(9000)).put("step", view.getString("step")) }
     }
 
     private fun playToTheEnd(label: String, names: List<String>, game: TableGame, random: Random) {
@@ -95,6 +95,11 @@ class TablesTest {
             val names = everyName.take(4)
             playToTheEnd("$game", names, createSolo(game, names).also { it.onePhone = onePhone }, Random(1))
         }
+    }
+
+    @Test
+    fun sheepInPairsEnds() = listOf(4, 5).forEach { players ->
+        playToTheEnd("Por parejas con $players", everyName.take(players), OndaRoom(everyName.take(players), 2, Random(1)) { "Di un color" }, Random(1))
     }
 
     @Test
@@ -160,5 +165,38 @@ class TablesTest {
         val bidder = room.pending.single()
         room.act(bidder, act("bid" to 3))
         assertTrue("💀 ¡Calavera de ${names[bidder]}!" in room.view(0).texts())
+    }
+
+    @Test
+    fun theNewDecksAreWellFormed() {
+        for ((letter, cards) in decks.sections(R.raw.rosco)) {
+            assertTrue(letter, cards.size >= Game.ROSCO.maxPlayers)
+            cards.forEach { assertTrue(it, letter.lowercase() in normalized(it.substringAfter('|'))) }
+        }
+        decks.cards(R.raw.cuanto).map { it.split('|') }.forEach { assertTrue("$it", it.size == 3 && it[1].toLong() >= 0) }
+        for ((theme, cards) in decks.sections(R.raw.orden)) {
+            assertEquals(theme, 2, theme.count { it == '|' })
+            assertTrue(theme, cards.map { it.substringAfter('|').replace(',', '.').toDouble() }.distinct().size >= 12)
+        }
+        // Las palabras más largas no caben en el panel.
+        decks.cards(R.raw.ruleta).forEach { panel -> assertTrue(panel, panel.split(' ').all { it.length <= 12 }) }
+        decks.cards(R.raw.detective).forEach { assertEquals(it, 6, it.split('|').size) }
+    }
+
+    @Test
+    fun theClosestAnswersScore() {
+        val room = CuantoRoom(everyName.take(4), 1) { "¿Cuántas son?|100|" }
+        listOf(100, 90, 120, 500).forEachIndexed { player, it -> room.act(player, act("answer" to "$it")) }
+        room.act(0, act("next" to true))
+        assertTrue(room.view(0).getJSONArray("ui").objects().last().getJSONArray("lines").objects().map { it.getString("value") }.containsAll(listOf("5 puntos", "2 puntos", "1 punto", "0 puntos")))
+    }
+
+    @Test
+    fun tapsFromAnEarlierStepAreIgnored() {
+        val room = CarreraRoom(listOf("Ana", "Leo"), 1, Random(1))
+        val step = room.view(0).getString("step")
+        val first = room.pending.single()
+        repeat(2) { room.act(room.pending.single(), act("roll" to true, "step" to step)) }
+        assertEquals(1 - first, room.pending.single())
     }
 }

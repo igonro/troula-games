@@ -242,6 +242,7 @@ class QuizRoom(
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = if (phase != Phase.END) null else if (race) scores.map { it * RACE_COINS } else scores.map(::prize)
+    override val places get() = scores.toList().takeIf { phase == Phase.END }
 
     /** Cobran los tres primeros, si han acertado algo. */
     private fun prize(score: Int) = if (score == 0) 0 else PRIZES.getOrElse(scores.count { it > score }) { 0 }

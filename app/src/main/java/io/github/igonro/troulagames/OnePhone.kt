@@ -90,7 +90,7 @@ fun OnePhonePlay(game: Game, party: Party, table: OnePhoneTable, onExit: () -> U
         return
     }
     val view = remember(table.version, player) { JSONObject(table.engine.view(player).toString()) }
-    RoomGameScreen(game, RoomPlay(party, view, player, isHost = true, table.name(0), table::act, onAgain, onExit, onBoard, onTick = table::tick))
+    RoomGameScreen(game, RoomPlay(party, view, player, isHost = true, table.name(0), table::act, onAgain, onExit, onBoard, onTick = (table::tick).takeIf { table.engine.tickMs > 0 }))
 }
 
 /** Libre o Competición y, en cada juego, lo que tenga que elegirse. */
@@ -102,7 +102,8 @@ fun TableSetup(game: Game, options: TableOptions, players: Int, onePhone: Boolea
         if (spec.variants.isNotEmpty()) {
             Choice(stringResource(R.string.variant), spec.variants.indices.toList(), options.variant, { onChange(options.copy(variant = it)) }) { spec.variants[it] }
         }
-        spec.extra?.let { label -> Toggle(label, options.extra) { onChange(options.copy(extra = it)) } }
+        // Sin una última ronda, no hay nada que doblar.
+        spec.extra?.takeIf { game != Game.BINGO || options.rounds > 1 }?.let { label -> Toggle(label, options.extra) { onChange(options.copy(extra = it)) } }
         if (spec.help.isNotEmpty()) Text(spec.help, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     spec.games?.invoke(players, onePhone)?.let { games -> GamesChoice(games, options.excluded) { onChange(options.copy(excluded = it)) } }
