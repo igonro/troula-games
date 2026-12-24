@@ -21,9 +21,12 @@
 - En Trazo sospechoso se ve de quién es cada color al votar y al final.
 - En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana el falso artista.
 - En La aldea se lee mejor quién ha votado a quién.
+- Al acabar un turno por equipos se distingue lo que has sumado del total.
 - La maleta recuerda al empezar qué arriesgas si te quedas dentro.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
 - Menuda trola enseña primero la respuesta verdadera.
+- El torneo dice quién ha ganado cada prueba, aparte de la clasificación general.
+- Si alguien tarda, el botón para continuar dice sin quién seguís.
 - Sintonía aclara dónde está el centro del objetivo, y De más a menos, qué hacer si el equipo falla en la ronda de una palabra.
 
 ### 🐛 Correcciones

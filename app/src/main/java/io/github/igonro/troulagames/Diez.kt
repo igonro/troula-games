@@ -64,7 +64,12 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
     }
 
     override fun force() {
-        if (phase == Phase.NUMBERS && onePhone) phase = Phase.TALK else if (phase != Phase.RESULT) resolve(speakers.shuffled(random))
+        if (phase == Phase.NUMBERS && onePhone) phase = Phase.TALK else if (phase != Phase.RESULT) {
+        // Sin capitán no hay orden que puntuar.
+        guess = emptyList()
+        gains = names.map { 0 }
+        phase = Phase.RESULT
+    }
     }
 
     private fun resolve(order: List<Int>) {
@@ -81,6 +86,13 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
         roundTitle()
         val scale = card.substringAfter(':').split('|')
         if (phase == Phase.RESULT) {
+            if (guess.isEmpty()) {
+                big("${names[captain]} no ha llegado a ordenar")
+                hint("Esta ronda no da puntos.")
+                ranking(player)
+                between(player)
+                return
+            }
             val hits = guess.indices.count { guess[it] == right[it] }
             sound(if (hits > 0) "hit" else "foul", "result$round")
             big(if (hits == speakers.size) "¡Orden perfecto!" else "$hits de ${speakers.size} en su sitio")

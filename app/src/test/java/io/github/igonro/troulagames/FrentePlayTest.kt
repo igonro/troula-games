@@ -40,7 +40,7 @@ class FrentePlayTest : PlayTest() {
         tilt(9f)
         shows("Pasar")
         wait(61)
-        shows("1 punto")
+        shows("1 punto en este turno")
         tap("Ver resultado")
         shows("1 acierto")
     }
@@ -55,6 +55,6 @@ class FrentePlayTest : PlayTest() {
         repeat(3) { tap("¡Acierto!") }
         tap("Pasar")
         wait(61)
-        shows("3 puntos")
+        shows("3 puntos en este turno")
     }
 }

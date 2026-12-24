@@ -461,7 +461,10 @@ fun ForceButton(play: RoomPlay) {
         delay(FORCE_WAIT_MS)
         waited = true
     }
-    if (waited) SecondaryButton(stringResource(R.string.room_force), { play.send(JSONObject().put("force", true)) })
+    val missing = play.view.optJSONArray("waiting")?.strings().orEmpty()
+    // Con muchos nombres no cabría en el botón.
+    val text = if (missing.size in 1..2) stringResource(R.string.room_force_names, missing.joined()) else stringResource(R.string.room_force)
+    if (waited) SecondaryButton(text, { play.send(JSONObject().put("force", true)) })
 }
 
 @Composable

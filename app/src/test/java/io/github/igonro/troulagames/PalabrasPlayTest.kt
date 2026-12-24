@@ -23,7 +23,7 @@ class PalabrasPlayTest : PlayTest() {
         rule.activityRule.scenario.recreate()
         shows("Pasar (2)")
         wait(61)
-        shows("2 puntos")
+        shows("2 puntos en este turno")
         tap("Siguiente turno")
 
         shows("Equipo rojo")
@@ -50,7 +50,7 @@ class PalabrasPlayTest : PlayTest() {
         tap("Empezar turno")
         tap("¡Acierto!")
         wait(6)
-        shows("1 punto")
+        shows("1 punto en este turno")
     }
 
     @Test

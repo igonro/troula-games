@@ -23,6 +23,6 @@ class DibujaPlayTest : PlayTest() {
         tap("¡Acierto!")
         shows("Ocultar y dibujar")
         wait(91)
-        shows("1 punto")
+        shows("1 punto en este turno")
     }
 }

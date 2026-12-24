@@ -95,8 +95,10 @@ class SeriesRoom(
             panel("Cómo se juega", current.steps.map { Line(it) })
             if (player == 0) main("Jugar", act("next" to true)) else note("Empezará cuando lo diga ${names[0]}.")
         } else {
+            val winners = names.indices.filter { gains[it] == gains.max() }
+            big(if (winners.size == names.size) "Empate en «${current.title}»" else "${if (winners.size == 1) "Gana" else "Ganan"} ${winners.names()}")
             hint("Así ha quedado «${current.title}». ${prizesHelp(gains)}")
-            ranking(player, gains = gains)
+            ranking(player, "Clasificación general", gains)
             between(player, "Siguiente $kind")
         }
     }

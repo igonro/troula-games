@@ -116,6 +116,7 @@
     <string name="room_full">La sala está llena.</string>
     <string name="room_wait_game">Hay una partida en curso. Entrarás en la siguiente.</string>
     <string name="room_waiting">Esperando a…</string>
+    <string name="room_force_names">Continuar sin %1$s</string>
     <string name="room_force">Continuar sin los que faltan</string>
     <string name="room_other_game">Elegir otro juego</string>
     <string name="host_continues">%1$s decide cuándo continuar.</string>

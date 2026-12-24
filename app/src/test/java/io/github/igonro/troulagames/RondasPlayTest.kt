@@ -19,7 +19,7 @@ class RondasPlayTest : PlayTest() {
             tap("Empezar turno")
             tap("Pasar")
             repeat(8) { tap("¡Acierto!") }
-            shows("8 puntos")
+            shows("8 puntos en este turno")
             tap("Continuar")
         }
         shows("¡Gana el equipo azul!")

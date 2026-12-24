@@ -68,6 +68,11 @@
         <item quantity="many">%1$d puntos</item>
         <item quantity="other">%1$d puntos</item>
     </plurals>
+    <plurals name="turn_points">
+        <item quantity="one">%1$d punto en este turno</item>
+        <item quantity="many">%1$d puntos en este turno</item>
+        <item quantity="other">%1$d puntos en este turno</item>
+    </plurals>
     <string name="hit">¡Acierto!</string>
     <string name="foul">Infracción</string>
     <string name="pass_left">Pasar (%1$d)</string>
@@ -169,7 +174,7 @@
     <string name="impostor_spy_was">El espía era %1$s.</string>
     <string name="impostor_was_innocent">Era inocente. Queda fuera: ya no da pistas ni vota.</string>
     <string name="impostor_was_undercover">¡Era un impostor! Tenía otra palabra.</string>
-    <string name="impostor_was_blank">¡Le habéis pillado! No sabía la palabra.</string>
+    <string name="impostor_was_blank">¡Le habéis pillado! No conocía el secreto.</string>
     <string name="impostor_guess_title">Última oportunidad</string>
     <string name="impostor_guess_hint">Que diga en voz alta qué cree que era. Si acierta, gana.</string>
     <string name="impostor_guess_right">Ha acertado</string>

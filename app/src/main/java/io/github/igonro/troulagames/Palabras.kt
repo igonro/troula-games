@@ -109,7 +109,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                 PalabrasCard(current.card)
             }
             TeamTurns.Phase.SUMMARY -> {
-                Headline(pluralStringResource(R.plurals.points, current.turnPoints, current.turnPoints))
+                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints))
                 Hint(stringResource(R.string.summary_hint))
                 PlayedCards(current.played) { state = current.correct(it, Outcome.entries) }
             }
