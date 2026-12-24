@@ -297,7 +297,7 @@ private val Prizes = listOf(5, 3, 2, 1)
 fun prizesHelp(gains: List<Int>) = when {
     gains.all { it == 1 } -> "Empate: 1 punto para cada uno."
     gains.all { it == Prizes.first() || it == 0 } -> "Quien gana suma 5 puntos."
-    else -> "El primero gana 5 puntos, el segundo 3, el tercero 2 y los demás 1. El último, nada."
+    else -> "El primero gana 5 puntos, ${listOf("el segundo 3", "el tercero 2", "los demás 1").take(gains.size - 2).joinToString(", ")} y el último, nada."
 }
 
 /** Puntos según el puesto. El último no se lleva nada y, si empatan todos, cada uno se lleva uno. */

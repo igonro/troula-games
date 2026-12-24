@@ -240,7 +240,7 @@ Aparato que da la hora|Reloj
 Color de la sangre|Rojo
 Hombre que lleva corona|Rey
 Flor con espinas|Rosa
-Animal pequeño que les gusta cazar a los gatos|Ratón
+Animal pequeño al que persiguen los gatos|Ratón
 Corriente de agua que llega al mar|Río
 Capital de Italia|Roma
 Dulce redondo que se come el 6 de enero|Roscón

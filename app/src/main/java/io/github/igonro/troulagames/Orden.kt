@@ -116,6 +116,7 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
             if (!onePhone) hint(if (right.isEmpty()) "No ha acertado nadie." else "${if (right.size == 1) "Acierta" else "Aciertan"} ${right.names()}.")
             grid(1, (line + card).sortedBy { it.value }.map { Cell(shown(it), color = CardColor, mark = if (it === card) Mark.RIGHT else Mark.NONE) }, thin = true)
             if (isLast) {
+                hint("Cada tarjeta bien colocada vale 1 punto.")
                 ranking(player)
                 between(player, "Siguiente tema")
             } else if (player == 0) {

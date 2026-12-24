@@ -5,6 +5,7 @@
 ### 🚀 Mejoras
 
 - En ¡Suéltala!, Dados mentirosos y el torneo se explica cuántos puntos vale cada puesto.
+- ¡Suéltala! deja claro que habláis todos a la vez, y Orden en la sala y ¿Cuánto es?, de dónde salen los puntos.
 - En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
 - Al final de Teléfono escacharrado ves por qué historia vais.
 - En ¡A la carrera! se explica qué da cada apuesta y se ve lo que ha ganado o perdido cada uno.
@@ -15,6 +16,10 @@
 - En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana el falso artista.
 - En La aldea se lee mejor quién ha votado a quién.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
+
+### 🐛 Correcciones
+
+- En ¿Cuánto es? algunas preguntas pedían un año cuando había que decir una cantidad.
 
 ## [0.37.0] - 2026-12-24
 

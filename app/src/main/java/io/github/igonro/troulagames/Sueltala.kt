@@ -129,11 +129,12 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         when {
             hand.isEmpty() -> wait("¡Te has quedado sin letras!")
             empty -> wait("${names[hands.indexOfFirst { it.isEmpty() }]} se queda sin letras. ¿Vale la última?")
-            else -> you("Di una palabra y toca su inicial")
+            else -> you("¡Todos a la vez! Di una palabra y toca su inicial")
         }
         if (moves > 0) sound(if (drop?.player == player) "hit" else "tick", moves)
         card(category, color = Game.SUELTALA.color)
         if (empty) progress("La ronda termina dentro de ${secondsIn(doubtTicks)} s", doubtTicks, ticksIn(DOUBT_SECONDS)) else progress("Otra categoría dentro de ${secondsIn(ticks)} s", ticks, ticksIn(CATEGORY_SECONDS))
+        if (hand.isNotEmpty()) title("Tus letras")
         if (hand.isNotEmpty()) grid(HAND, hand.map { Cell("$it", if (empty) null else act("letter" to "$it", "category" to category)) })
         if (news.isNotEmpty()) hint(news)
         panel("Les quedan", names.indices.sortedBy { hands[it].size }.map { Line(names[it], remaining(it), it == player) })

@@ -63,7 +63,7 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
             if (player in answers) {
                 card(worded(answers.getValue(player)), "Es lo que has dicho")
             } else {
-                field("answer", (if ("año" in card[0]) "Año" else card[2].ifEmpty { "Número" }).replaceFirstChar(Char::uppercase), 10, number = true)
+                field("answer", (if ("qué año" in card[0]) "Año" else card[2].ifEmpty { "Número" }).replaceFirstChar(Char::uppercase), 10, number = true)
                 main("Listo", act(), needs = "answer")
             }
             return
@@ -73,8 +73,10 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
         big(worded(solution))
         panel(
             "Quién se ha acercado más",
-            names.indices.sortedBy(::miss).map { Line(names[it] + if (miss(it) == 0L) " 🎯 ¡Clavado! +$EXACT" else "", answers[it]?.let(::spaced) ?: "sin respuesta", it == player && !onePhone) },
+            names.indices.sortedBy(::miss).map { Line(names[it] + if (miss(it) == 0L) " 🎯 ¡Clavado!" else "", answers[it]?.let(::spaced) ?: "sin respuesta", it == player && !onePhone) },
         )
+        val best = minOf(BEST, names.size - 1)
+        hint("Quien más se acerca gana ${if (best == 1) "1 punto" else "$best puntos"}. Clavarlo suma $EXACT más.")
         ranking(player, gains = gains)
         between(player, "Siguiente pregunta")
     }
