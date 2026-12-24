@@ -202,6 +202,7 @@ fun PreguntasGame(party: Party, onExit: () -> Unit) {
         }
         else -> PlayScreen(Game.PREGUNTAS, playing = false, onExit, step = null, actions = { EndActions({ names = emptyList() }, onExit) }) {
             val best = scores.max()
+            Cheer()
             Headline(if (scores.count { it == best } > 1) stringResource(R.string.tie) else stringResource(R.string.winner, names[scores.indexOf(best)]))
             Scoreboard(names.mapIndexed { i, name -> Score(name, scores[i]) })
         }
@@ -384,11 +385,11 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
             }
             race && winners.isEmpty() -> Headline(stringResource(R.string.quiz_race_nobody))
             race -> {
-                Headline(stringResource(R.string.quiz_race_point, winners.joinToString(", ")))
+                Headline(stringResource(R.string.quiz_race_point, winners.joinToString(", ")), pop = "race$round")
                 Hint(stringResource(R.string.quiz_race_time, view.getString("time")))
                 if (gain == 0 && yours == view.getInt("answer")) Hint(stringResource(R.string.quiz_race_late))
             }
-            gain > 0 -> Headline(stringResource(R.string.quiz_points, gain))
+            gain > 0 -> Headline(stringResource(R.string.quiz_points, gain), pop = "quiz$round")
             else -> Headline(stringResource(if (yours < 0) R.string.quiz_no_answer else R.string.quiz_wrong))
         }
         AllAtOnce {

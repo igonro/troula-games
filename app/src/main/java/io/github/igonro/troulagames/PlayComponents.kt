@@ -2,6 +2,8 @@ package io.github.igonro.troulagames
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -60,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -276,12 +279,16 @@ fun Clock(left: Int, effects: Effects, inMinutes: Boolean = false) {
     )
 }
 
-/** Texto principal de una pantalla de la partida. */
+/** Texto principal de una pantalla de la partida. Con [pop], salta una vez al aparecer, por ejemplo al ganar puntos. */
 @Composable
-fun Headline(text: String) {
+fun Headline(text: String, pop: String = "") {
+    val reduced = LocalReducedMotion.current
+    val seen = LocalSeen.current
+    val scale = remember(pop) { Animatable(if (pop.isNotEmpty() && !reduced && seen.first("pop:$pop")) 0.6f else 1f) }
+    LaunchedEffect(pop) { scale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
     Text(
         text,
-        Modifier.fillMaxWidth().padding(top = 8.dp).semantics { heading() },
+        Modifier.fillMaxWidth().padding(top = 8.dp).graphicsLayer { scaleX = scale.value; scaleY = scale.value }.semantics { heading() },
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.displaySmall,
     )

@@ -186,7 +186,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
             }
             Sintonia.Phase.REVEAL -> {
                 Dial(current, showTarget = true)
-                Headline(pluralStringResource(R.plurals.points, current.points, current.points))
+                Headline(pluralStringResource(R.plurals.points, current.points, current.points), pop = "dial${current.round}-${current.team}")
                 Hint(stringResource(R.string.sintonia_zones))
                 if (current.rivalPoints > 0) Hint(stringResource(R.string.sintonia_rival_point, teamInText(current.rival)))
             }

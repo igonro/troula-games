@@ -1713,7 +1713,7 @@ const screens = {
             ? h('div', { class: 'levels' }, [0, 1, 2, 3].map(n => h('button', { class: 'key' + (n === it.value ? ' lit' : ''), 'aria-label': `${label}: ${n}`, 'aria-pressed': String(n === it.value), onclick: set(n) }, n)))
             : it.kind === 'BUTTON'
               ? h('button', { class: 'round', 'aria-label': `${t.caos_button}: ${label}`, onclick: set(0) }, h('span'))
-              : h('button', { class: 'lever' + (it.value ? ' on' : ''), role: 'switch', 'aria-checked': String(!!it.value), 'aria-label': label, onclick: set(it.value ? 0 : 1) }, h('span'), h('i'))
+              : h('button', { class: 'lever' + (it.value ? ' on' : ''), role: 'switch', 'aria-checked': String(!!it.value), 'aria-label': label, title: it.value ? t.web_on : t.web_off, onclick: set(it.value ? 0 : 1) }, h('span'), h('i'))
           return h('div', { class: 'plate' }, h('b', null, label.toUpperCase()), control)
         })),
       ],

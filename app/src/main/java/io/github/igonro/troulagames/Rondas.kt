@@ -163,7 +163,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                 Hint(stringArrayResource(R.array.rondas_names)[current.round])
             }
             Rondas.Phase.SUMMARY -> {
-                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints))
+                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints), pop = "turn${current.turn}")
                 Hint(stringResource(R.string.summary_hint))
                 PlayedCards(current.played) { state = current.correct(it) }
             }
