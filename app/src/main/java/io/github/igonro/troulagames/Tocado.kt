@@ -79,9 +79,9 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val ship = enemy.ships.firstOrNull { cell in it }
         hit = ship != null
         news = when {
-            ship == null -> "💧 $name dispara a ${spot(cell)} y… ¡agua!"
+            ship == null -> "💧 $name dispara${at(" a", cell)} y… ¡agua!"
             enemy.shots.containsAll(ship) -> "🔥 ¡$name hunde un barco de ${ship.size}!"
-            else -> "💥 ¡Tocado en ${spot(cell)}! $name sigue disparando."
+            else -> "💥 ¡Tocado${at(" en", cell)}! $name sigue disparando."
         }
         // Alrededor de un barco hundido solo puede haber agua.
         if (ship != null && enemy.shots.containsAll(ship)) enemy.shots += around(ship)
@@ -100,6 +100,8 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         }
     }
 
+    /** Las casillas solo llevan escrita su letra y su número por equipos. */
+    private fun at(word: String, cell: Int) = if (names.size > 2) "$word ${spot(cell)}" else ""
     private fun spot(cell: Int) = "${"ABCDEFGH"[cell / SEA]}${cell % SEA + 1}"
 
     /** El mar de un bando. Con [own] se ven sus barcos y, si no, solo lo que ya se ha disparado. */
