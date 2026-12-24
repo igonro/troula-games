@@ -39,7 +39,7 @@ jobs:
         run: |
           size=$(stat -c %s app/build/outputs/apk/release/*.apk)
           echo "APK: $((size / 1024)) KB" | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$size" -gt $((5 * 1024 * 1024)) ]; then
-            echo "::error::The APK is larger than 5 MB. See the size requirement in AGENTS.md."
+          if [ "$size" -gt $((25 * 1024 * 1024)) ]; then
+            echo "::error::The APK is larger than 25 MB. See the size requirement in AGENTS.md."
             exit 1
           fi

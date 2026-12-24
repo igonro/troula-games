@@ -29,6 +29,11 @@ androidComponents.onVariants { variant ->
         history.set(published)
     }
     variant.sources.assets!!.addGeneratedSourceDirectory(task, WriteChangelog::directory)
+    // Otro número de versión, para que en una sala no se mezcle con la app normal.
+    if (variant.buildType == "experimental") variant.outputs.forEach {
+        it.versionCode.set(383001)
+        it.versionName.set("0.38.3-opus")
+    }
 }
 
 android {
@@ -44,6 +49,7 @@ android {
         versionCode = major * 10_000 + minor * 100 + patch
         versionName = appVersion
         buildConfigField("String", "LATEST_NEWS", "\"${latest.groupValues[1]}\"")
+        buildConfigField("boolean", "UPDATES", "true")
     }
 
     androidResources {
@@ -72,6 +78,14 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.findByName("release")
+        }
+        // Rediseño experimental para comparar en el móvil: se instala junto a la app normal y no busca actualizaciones.
+        create("experimental") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".opus"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            buildConfigField("boolean", "UPDATES", "false")
         }
     }
 

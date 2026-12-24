@@ -68,6 +68,8 @@ class Updater(private val context: Context, private val scope: CoroutineScope, p
 
     /** Al abrir la aplicación. No repite la búsqueda hasta que pasan unas horas. */
     fun checkIfDue(now: Long = System.currentTimeMillis()) {
+        // La versión experimental ofrecería instalar la app normal.
+        if (!BuildConfig.UPDATES) return
         val elapsed = now - prefs.getLong("checked", 0)
         // Si se ha atrasado el reloj del móvil, el tiempo sale negativo.
         if (automatic && elapsed !in 0 until CheckInterval.inWholeMilliseconds) check(now)

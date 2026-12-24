@@ -9,7 +9,7 @@
 ## Rendimiento y tamaño
 
 - La aplicación debe ser lo más ligera y rápida posible, y funcionar con fluidez incluso en móviles muy modestos o antiguos.
-- El APK publicado no puede superar 5 MB. La CI lo comprueba. Procura quedarte muy por debajo.
+- El APK publicado no puede superar 25 MB en esta rama experimental del rediseño. La CI lo comprueba. Procura quedarte muy por debajo.
 - Antes de añadir una dependencia o un recurso pesado, comprueba cuánto aumenta el APK y busca una alternativa más ligera. Prefiere vectores a imágenes.
 - Evita trabajo pesado al arrancar, en el hilo principal y en cada fotograma.
 

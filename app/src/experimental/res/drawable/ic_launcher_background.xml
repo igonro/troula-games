@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Naranja para distinguir la versión experimental. El confeti va en el fondo para que algunos lanzadores lo muevan por detrás del dado. -->
+    <path
+        android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="52" android:gradientRadius="46">
+                <item android:offset="0" android:color="#FFB347" />
+                <item android:offset="0.45" android:color="#F0582F" />
+                <item android:offset="1" android:color="#7A1230" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group
+        android:rotation="30"
+        android:translateX="34"
+        android:translateY="28">
+        <path
+            android:fillColor="#FF6F61"
+            android:pathData="M-2,-1.4h4a.6,.6 0 0 1 .6,.6v1.6a.6,.6 0 0 1 -.6,.6h-4a.6,.6 0 0 1 -.6,-.6v-1.6a.6,.6 0 0 1 .6,-.6z" />
+    </group>
+    <path
+        android:fillColor="#3FD3A5"
+        android:pathData="M44.1,23a1.9,1.9 0 1 1 3.8,0a1.9,1.9 0 1 1 -3.8,0z" />
+    <path
+        android:fillColor="#63BDFF"
+        android:pathData="M61.1,23a1.9,1.9 0 1 1 3.8,0a1.9,1.9 0 1 1 -3.8,0z" />
+    <group
+        android:rotation="60"
+        android:translateX="80"
+        android:translateY="64">
+        <path
+            android:fillColor="#FF94CB"
+            android:pathData="M-2,-1.4h4a.6,.6 0 0 1 .6,.6v1.6a.6,.6 0 0 1 -.6,.6h-4a.6,.6 0 0 1 -.6,-.6v-1.6a.6,.6 0 0 1 .6,-.6z" />
+    </group>
+    <path
+        android:fillColor="#FFCB3D"
+        android:pathData="M73.1,76a1.9,1.9 0 1 1 3.8,0a1.9,1.9 0 1 1 -3.8,0z" />
+    <group
+        android:rotation="10"
+        android:translateX="60"
+        android:translateY="85">
+        <path
+            android:fillColor="#3FD3A5"
+            android:pathData="M-2,-1.4h4a.6,.6 0 0 1 .6,.6v1.6a.6,.6 0 0 1 -.6,.6h-4a.6,.6 0 0 1 -.6,-.6v-1.6a.6,.6 0 0 1 .6,-.6z" />
+    </group>
+    <group
+        android:rotation="-30"
+        android:translateX="42"
+        android:translateY="83">
+        <path
+            android:fillColor="#B59BFF"
+            android:pathData="M-2,-1.4h4a.6,.6 0 0 1 .6,.6v1.6a.6,.6 0 0 1 -.6,.6h-4a.6,.6 0 0 1 -.6,-.6v-1.6a.6,.6 0 0 1 .6,-.6z" />
+    </group>
+    <path
+        android:fillColor="#63BDFF"
+        android:pathData="M27.1,75a1.9,1.9 0 1 1 3.8,0a1.9,1.9 0 1 1 -3.8,0z" />
+</vector>

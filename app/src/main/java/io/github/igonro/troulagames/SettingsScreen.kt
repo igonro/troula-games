@@ -64,7 +64,7 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
             Toggle(stringResource(R.string.settings_sound), settings.sound, settings::changeSound)
             Toggle(stringResource(R.string.settings_vibration), settings.vibration, settings::changeVibration)
         }
-        UpdateSettings(updater, roomOpen)
+        if (BuildConfig.UPDATES) UpdateSettings(updater, roomOpen)
         AdvancedSettings(settings)
         Panel {
             Row(
