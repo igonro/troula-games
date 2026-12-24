@@ -178,7 +178,7 @@ fun RaceScreen(game: Game, play: RoomPlay) {
                 val passes = view.getInt("passes")
                 TextButton({ send("undo") }, Modifier.weight(1f), enabled = hits + watched > 0) { Text(stringResource(R.string.undo)) }
                 TextButton({ send("pass") }, Modifier.weight(1f), enabled = passes > 0) {
-                    Text(if (watcher.isEmpty()) stringResource(R.string.pass) else stringResource(R.string.mini_pass_left, passes))
+                    Text(if (watcher.isEmpty()) stringResource(R.string.pass) else stringResource(R.string.pass_left, passes))
                 }
             }
         },

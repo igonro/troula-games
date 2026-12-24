@@ -105,7 +105,7 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
         when (current?.phase) {
             null -> {
                 Panel {
-                    Choice(stringResource(R.string.mode), BombaMode.entries, mode, { mode = it }) { stringResource(it.label) }
+                    Choice(stringResource(R.string.variant), BombaMode.entries, mode, { mode = it }) { stringResource(it.label) }
                     Text(stringResource(mode.help), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Choice(stringResource(R.string.bomba_fuse), Fuse.entries, fuse, { fuse = it }) { stringResource(it.label) }
                     Stepper(stringResource(R.string.bomba_lives), lives, 1..5) { lives = it }

@@ -191,8 +191,8 @@ fun RespuestasScreen(play: RoomPlay) {
                 }
             }
             else -> {
-                // Primero las mentiras, para terminar con la verdad.
-                view.getJSONArray("options").objects().sortedBy { it.getJSONArray("authors").length() == 0 }.forEach { RevealedOption(it) }
+                // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
+                view.getJSONArray("options").objects().sortedByDescending { it.getJSONArray("authors").length() == 0 }.forEach { RevealedOption(it) }
                 RoomScores(view)
             }
         }

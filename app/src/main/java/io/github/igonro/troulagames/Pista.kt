@@ -101,7 +101,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
                         text = ""
                     }, enabled = clueError(text, current.word) == null && text.isNotBlank())
                 } else {
-                    BigButton(stringResource(R.string.i_am, current.names[current.writer]), { state = current.copy(revealed = true) })
+                    BigButton(stringResource(R.string.pass_phone_ready, current.names[current.writer]), { state = current.copy(revealed = true) })
                 }
                 Pista.Phase.REVIEW -> BigButton(
                     stringResource(R.string.pista_show, current.names[current.guesser]),
@@ -117,7 +117,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
                         state = current.result(true)
                     })
                 } else {
-                    BigButton(stringResource(R.string.i_am, current.names[current.guesser]), { state = current.copy(revealed = true) })
+                    BigButton(stringResource(R.string.pass_phone_ready, current.names[current.guesser]), { state = current.copy(revealed = true) })
                 }
                 Pista.Phase.RESULT -> BigButton(
                     stringResource(if (current.isLastRound) R.string.see_result else R.string.next_round),

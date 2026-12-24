@@ -111,7 +111,7 @@ fun HomeScreen(
         block(R.string.home_competitions, Game.entries.filter { it.style == Style.COMPETITION }, people, onGame)
         block(R.string.home_games, games, people, onGame) {
             FilterRow(R.drawable.ic_style, R.string.filter_style) {
-                item { FilterChip(style == null, { style = null }, { Text(stringResource(R.string.style_all)) }) }
+                item { FilterChip(style == null, { style = null }, { Text(stringResource(R.string.filter_all)) }) }
                 items(Style.entries.filter { it.label != 0 }) {
                     FilterChip(style == it, { style = it }, { Text(stringResource(it.label)) })
                 }

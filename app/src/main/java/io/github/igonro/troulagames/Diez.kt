@@ -85,6 +85,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             sound(if (hits > 0) "hit" else "foul", "result$round")
             big(if (hits == speakers.size) "¡Orden perfecto!" else "$hits de ${speakers.size} en su sitio")
             panel("Así ha ordenado ${names[captain]}", guess.mapIndexed { place, it -> Line("${if (right[place] == it) "✅" else "❌"} ${names[it]}", "tenía un ${numbers[it]}") })
+            hint("Cada acierto vale 1 punto. ${names[captain]} suma 2 si acierta todos, y 1 si acierta al menos la mitad.")
             ranking(player, gains = gains)
             between(player)
             return

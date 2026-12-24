@@ -210,7 +210,7 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
     val watcher by rememberSaveable { mutableIntStateOf(if (game == Game.PALABRAS && !mini.teams) (mini.names.indices - mini.active).random() else -1) }
     var ready by rememberSaveable { mutableStateOf(watcher < 0) }
     if (!ready) {
-        MiniScreen(game, mini, step = null, actions = { BigButton(stringResource(R.string.duel_start), { ready = true }) }) {
+        MiniScreen(game, mini, step = null, actions = { BigButton(stringResource(R.string.start), { ready = true }) }) {
             Headline(stringResource(R.string.mini_watcher, mini.names[watcher]))
             Hint(stringResource(R.string.mini_watcher_help, mini.names[watcher], mini.names[mini.active]))
         }
@@ -258,7 +258,7 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
                     if (watcher >= 0) log = log + RACE_PASS
                     next()
                 }, Modifier.weight(1f), enabled = passes > 0) {
-                    Text(if (watcher >= 0) stringResource(R.string.mini_pass_left, passes) else stringResource(R.string.pass))
+                    Text(if (watcher >= 0) stringResource(R.string.pass_left, passes) else stringResource(R.string.pass))
                 }
                 if (watcher >= 0) {
                     TextButton({
@@ -402,7 +402,7 @@ fun ReflexDuel(names: List<String>, effects: Effects, onExit: () -> Unit, onWinn
                 if (winner < 0) {
                     Headline(stringResource(R.string.duel_versus, names[0], names[1]))
                     Hint(stringResource(R.string.duel_help))
-                    BigButton(stringResource(R.string.duel_start), { started = true })
+                    BigButton(stringResource(R.string.start), { started = true })
                 } else {
                     Headline(stringResource(R.string.winner, names[winner]))
                     if (early) Hint(stringResource(R.string.duel_early, names[1 - winner]))

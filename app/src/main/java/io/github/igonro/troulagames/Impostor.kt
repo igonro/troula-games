@@ -159,7 +159,7 @@ fun dealImpostor(names: List<String>, options: ImpostorOptions, decks: Decks): I
 fun ImpostorSetup(options: ImpostorOptions, players: Int, onChange: (ImpostorOptions) -> Unit) {
     val mode = options.mode
     Panel {
-        Choice(stringResource(R.string.mode), ImpostorMode.entries, mode, { onChange(options.copy(mode = it)) }) { stringResource(it.label) }
+        Choice(stringResource(R.string.variant), ImpostorMode.entries, mode, { onChange(options.copy(mode = it)) }) { stringResource(it.label) }
         Text(stringResource(mode.help), color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (mode == ImpostorMode.SPY) {
             Stepper(stringResource(R.string.impostor_spy_minutes), options.minutes, 3..15) { onChange(options.copy(minutes = it)) }
@@ -193,7 +193,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
                 Impostor.Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {
-                    BigButton(stringResource(R.string.i_am, current.names[current.player]), { state = current.copy(revealed = true) })
+                    BigButton(stringResource(R.string.pass_phone_ready, current.names[current.player]), { state = current.copy(revealed = true) })
                 }
                 Impostor.Phase.TALK -> {
                     if (current.mode == ImpostorMode.SPY) {

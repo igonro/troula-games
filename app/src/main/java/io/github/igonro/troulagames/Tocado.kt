@@ -36,6 +36,9 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val shots = mutableSetOf<Int>()
         var ready = false
         var next = 0
+
+        /** El último disparo que ha recibido. */
+        var latest = -1
         val sunk get() = ships.filter { shots.containsAll(it) }
         val lost get() = sunk.size == ships.size
     }
@@ -46,7 +49,6 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
     private var moves = 0
     private var news = ""
     private var hit = false
-    private var latest = -1
     private val shooter get() = sides[active].let { it.members[it.next % it.members.size] }
     private fun sideOf(player: Int) = sides.indexOfFirst { player in it.members }
 
@@ -74,7 +76,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val enemy = sides[1 - active]
         val name = names[shooter]
         if (!enemy.shots.add(cell)) return
-        latest = cell
+        enemy.latest = cell
         moves++
         val ship = enemy.ships.firstOrNull { cell in it }
         hit = ship != null
@@ -111,7 +113,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
             val ship = side.ships.firstOrNull { cell in it }
             when {
                 cell in side.shots && ship != null -> if (side.shots.containsAll(ship)) Cell("🔥", mark = Mark.WRONG, says = "${spot(cell)}, hundido") else Cell("💥", color = Hull, says = "${spot(cell)}, tocado")
-                cell in side.shots -> Cell("•", dim = cell != latest, mark = if (cell == latest) Mark.CHOSEN else Mark.NONE, says = "${spot(cell)}, agua")
+                cell in side.shots -> Cell("•", dim = cell != side.latest, mark = if (cell == side.latest) Mark.CHOSEN else Mark.NONE, says = "${spot(cell)}, agua")
                 own && ship != null -> Cell("", color = Hull, says = "${spot(cell)}, barco")
                 // Por equipos, los demás ayudan diciendo la casilla.
                 else -> Cell(if (!own && names.size > 2) spot(cell) else "", if (canShoot) act("cell" to cell) else null, Water, says = spot(cell))
@@ -143,6 +145,14 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
             return
         }
         if (moves > 0) sound(if (hit) "boom" else "tick", moves)
+        // Quien acaba de fallar ve dónde ha caído su disparo antes de pasar a su mar.
+        if (moves > 0 && !hit && side != active) {
+            frame(2000) {
+                hint(news)
+                title("El mar enemigo")
+                sea(enemy, own = false, canShoot = false)
+            }
+        }
         val shoots = player == shooter
         when {
             shoots -> you("Te toca: dispara")

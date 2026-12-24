@@ -51,7 +51,7 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
                 Phase.DEAL -> if (current.revealed) {
                     BigButton(stringResource(R.string.hide), { state = current.hideAndPass() })
                 } else {
-                    BigButton(stringResource(R.string.i_am, current.names[current.player]), { state = current.copy(revealed = true) })
+                    BigButton(stringResource(R.string.pass_phone_ready, current.names[current.player]), { state = current.copy(revealed = true) })
                 }
                 Phase.NIGHT -> if (!current.closing && current.actors.isNotEmpty()) {
                     BigButton(stringResource(R.string.done), { state = current.act() }, enabled = current.stepDone)
@@ -68,7 +68,7 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
         when (current?.phase) {
             null -> {
                 Panel {
-                    Choice(stringResource(R.string.mode), listOf(false, true), oneNight, { oneNight = it }) {
+                    Choice(stringResource(R.string.variant), listOf(false, true), oneNight, { oneNight = it }) {
                         stringResource(if (it) R.string.aldea_one_night else R.string.aldea_classic)
                     }
                     Text(

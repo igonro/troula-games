@@ -18,6 +18,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -184,7 +185,7 @@ fun RoomScreen(
                 },
                 onLeave = if (room is HostRoom) end else leave,
             )
-            saved.SaveableStateProvider(state.match) { RoomGameScreen(state.game, play) }
+            saved.SaveableStateProvider(state.match) { CompositionLocalProvider(LocalInRoom provides true) { RoomGameScreen(state.game, play) } }
         }
     }
 }

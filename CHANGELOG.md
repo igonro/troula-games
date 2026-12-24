@@ -4,7 +4,10 @@
 
 ### 🚀 Mejoras
 
-- En ¡Suéltala!, Dados mentirosos y el torneo se explica cuántos puntos vale cada puesto.
+- En el navegador ahora también suenan Caos cooperativo, La bomba, Sabelotodo y los duelos.
+- En Flores y calaveras eliges la apuesta y la confirmas, para que un toque sin querer no te cueste una carta.
+- En la frente se puede jugar con botones si el móvil no detecta bien la inclinación, también en Modo Esmorga.
+- En ¡Suéltala!, Dados mentirosos, Del 1 al 10 y el torneo se explica cuánto vale cada resultado.
 - ¡Suéltala! deja claro que habláis todos a la vez, y Orden en la sala y ¿Cuánto es?, de dónde salen los puntos.
 - En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
 - Al final de Teléfono escacharrado ves por qué historia vais.
@@ -20,11 +23,15 @@
 - En La aldea se lee mejor quién ha votado a quién.
 - La maleta recuerda al empezar qué arriesgas si te quedas dentro.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
+- Menuda trola enseña primero la respuesta verdadera.
 - Sintonía aclara dónde está el centro del objetivo, y De más a menos, qué hacer si el equipo falla en la ronda de una palabra.
 
 ### 🐛 Correcciones
 
 - En ¿Cuánto es? algunas preguntas pedían un año cuando había que decir una cantidad.
+- En ¡Tocado! ves dónde ha caído tu disparo cuando fallas, y ya no se marca una casilla equivocada en tu mar.
+- Garabato y Arriba España ya no se quedan parados si quien ha creado la sala abre las instrucciones durante la ronda.
+- En Ojo de lince sin límite de rondas se puede terminar la partida en cualquier momento.
 
 ## [0.37.0] - 2026-12-24
 

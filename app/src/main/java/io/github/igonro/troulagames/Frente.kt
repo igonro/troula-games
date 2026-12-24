@@ -96,7 +96,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
         LeaveGuard(playing = true, onExit) {
             Landscape()
             if (preparing) {
-                Prepare(current.turn, party.effects, tilt) { preparing = false }
+                Prepare(current.turn, party.effects, tilt, onButtons = { tilt = false }) { preparing = false }
             } else {
                 FrenteTurn(
                     current.card,
@@ -189,13 +189,14 @@ fun FrenteMini(mini: MiniPlay) {
 
     var state by rememberSaveable { mutableStateOf(TeamTurns(MINI_SECONDS, 1, listOf(0)).start(draw())) }
     var preparing by rememberSaveable { mutableStateOf(true) }
+    var tilt by rememberSaveable { mutableStateOf(accelerometer != null) }
     if (state.phase == TeamTurns.Phase.PLAY) {
         LeaveGuard(playing = true, mini.onExit) {
             Landscape()
             if (preparing) {
-                Prepare(0, effects, accelerometer != null) { preparing = false }
+                Prepare(0, effects, tilt, onButtons = { tilt = false }) { preparing = false }
             } else {
-                FrenteTurn(state.card, 0, state.seconds, "", effects, sensors, accelerometer, onOutcome = {
+                FrenteTurn(state.card, 0, state.seconds, "", effects, sensors, accelerometer.takeIf { tilt }, onOutcome = {
                     if (it == Outcome.HIT) effects.hit() else effects.pass()
                     state = state.resolve(it, draw())
                 }, onTimeUp = { state = state.timeUp() })
@@ -236,6 +237,7 @@ fun FrenteTurnsMini(mini: MiniPlay) {
     val word = rememberSaveable { cardTitle(mini.party.decks.draw("temas", mini.party.decks.themed(SimpleThemes))) }
     val givers = List(mini.names.size - 1) { (mini.active + 1 + it) % mini.names.size }
     var preparing by rememberSaveable { mutableStateOf(true) }
+    var tilt by rememberSaveable { mutableStateOf(accelerometer != null) }
     var clue by rememberSaveable { mutableIntStateOf(0) }
     var done by rememberSaveable { mutableStateOf(false) }
     /** Quien ha dado la pista buena, o -1. */
@@ -249,9 +251,9 @@ fun FrenteTurnsMini(mini: MiniPlay) {
         LeaveGuard(playing = true, mini.onExit) {
             Landscape()
             if (preparing) {
-                Prepare(0, effects, accelerometer != null) { preparing = false }
+                Prepare(0, effects, tilt, onButtons = { tilt = false }) { preparing = false }
             } else {
-                FrenteTurn(word, clue, CLUE_SECONDS, stringResource(R.string.frente_giver, mini.names[giver]), effects, sensors, accelerometer, onOutcome = {
+                FrenteTurn(word, clue, CLUE_SECONDS, stringResource(R.string.frente_giver, mini.names[giver]), effects, sensors, accelerometer.takeIf { tilt }, onOutcome = {
                     if (it == Outcome.HIT) {
                         effects.hit()
                         winner = giver
@@ -276,7 +278,7 @@ fun FrenteTurnsMini(mini: MiniPlay) {
         Hint(stringResource(R.string.frente_who))
         (givers.sorted() + -1).forEach { player ->
             OptionCard(if (player == winner) Mark.CHOSEN else Mark.NONE, enabled = true, { winner = player }) {
-                Text(if (player < 0) stringResource(R.string.frente_nobody) else mini.names[player], style = MaterialTheme.typography.titleLarge)
+                Text(if (player < 0) stringResource(R.string.frente_miss) else mini.names[player], style = MaterialTheme.typography.titleLarge)
             }
         }
     }
@@ -298,7 +300,7 @@ private fun Landscape() {
 }
 
 @Composable
-private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onReady: () -> Unit) {
+private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onButtons: () -> Unit, onReady: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = Game.FRENTE.color, contentColor = Ink) {
         Column(
             Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),
@@ -306,6 +308,8 @@ private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onReady: () -> U
         ) {
             Headline(stringResource(if (tilt) R.string.frente_prepare else R.string.frente_prepare_buttons))
             Countdown("prepare$turn", SECONDS_TO_PREPARE, effects, endSound = false, onEnd = onReady)
+            // Por si el móvil no detecta bien la inclinación o está apoyado en la mesa.
+            if (tilt) SecondaryButton(stringResource(R.string.frente_use_buttons), onButtons)
         }
     }
 }

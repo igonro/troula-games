@@ -250,7 +250,7 @@ private fun LandTitle(game: Esmorga) {
         if (shown != null) {
             Icon(painterResource(shown.icon), null, Modifier.size(80.dp))
         } else {
-            Die(game.dice.last(), 72.dp)
+            Die(game.dice.sum(), 72.dp)
         }
     }
     Text(

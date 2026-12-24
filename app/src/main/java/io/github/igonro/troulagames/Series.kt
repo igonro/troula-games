@@ -124,7 +124,7 @@ fun GamesChoice(games: List<Game>, excluded: Set<Game>, onChange: (Set<Game>) ->
     Text(stringResource(R.string.series_games), style = MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.series_games_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton({ onChange(excluded - games.toSet()) }) { Text(stringResource(R.string.series_all)) }
+        TextButton({ onChange(excluded - games.toSet()) }) { Text(stringResource(R.string.filter_all)) }
         TextButton({ onChange(excluded + games) }) { Text(stringResource(R.string.series_none)) }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

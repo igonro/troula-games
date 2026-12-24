@@ -57,7 +57,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
 
     override fun ScreenBuilder.show(player: Int) {
         val stars = won
-        if (rounds != 1) hint("Caso $round")
+        if (rounds != 1) hint(if (rounds == FREE_ROUNDS) "Caso $round" else "Caso $round de $rounds")
         if (stars != null) {
             sound(if (stars > 0) "hit" else "foul", "case$round")
             big(if (stars > 0) "¡Caso resuelto! ${"⭐".repeat(stars)}" else "Caso sin resolver")

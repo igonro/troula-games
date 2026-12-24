@@ -160,7 +160,7 @@ fun CaosScreen(play: RoomPlay) {
         pinned = if (phase == "PLAY") ({ CurrentOrder(view.getJSONObject("order")) }) else null,
         actions = {
             when (phase) {
-                "READY" -> HostNext(play, R.string.caos_start)
+                "READY" -> HostNext(play, R.string.start)
                 "END" -> RoomEndActions(play)
             }
         },

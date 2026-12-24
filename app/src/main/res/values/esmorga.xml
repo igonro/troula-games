@@ -96,7 +96,7 @@
 
     <!-- Premios finales. -->
     <string name="bonus_wins">Más minijuegos ganados</string>
-    <string name="bonus_unlucky">La peor suerte</string>
+    <string name="bonus_unlucky">Más casillas que quitan monedas</string>
     <string name="bonus_coins">Más monedas</string>
 
     <!-- Minijuegos: qué se hace y cuánto se gana. -->
@@ -146,7 +146,6 @@
     <string name="mini_watcher_score">%1$s vigila: %2$d</string>
     <string name="mini_watcher">Vigila %1$s</string>
     <string name="mini_watcher_help">%1$s, ponte al lado de %2$s para ver las palabras prohibidas. Si dice alguna, avisa en el momento. No adivines ni distraigas.</string>
-    <string name="mini_pass_left">Pasar (%1$d)</string>
     <string name="mini_foul_words">¡Ha dicho una prohibida!</string>
     <string name="mini_foul_mime">¡Ha hablado!</string>
     <string name="mini_mime">Sin hablar ni hacer sonidos.</string>
@@ -164,7 +163,6 @@
     <string name="frente_miss">No ha acertado</string>
     <string name="frente_hit">¡Acierto con la pista de %1$s!</string>
     <string name="frente_who">¿Con la pista de quién ha acertado?</string>
-    <string name="frente_nobody">No ha acertado</string>
     <string name="sintonia_tell">Di en voz alta algo que encaje justo en el centro, la franja roja.</string>
     <string name="sintonia_told">Ya la he dicho</string>
     <string name="sintonia_wait_clue">%1$s está pensando una pista.</string>
@@ -176,18 +174,17 @@
     <string name="duel_room_help">Tocad la pantalla de vuestro móvil en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
     <string name="duel_watch">A ver quién tiene mejores reflejos.</string>
     <string name="duel_time">%1$s: %2$d milésimas</string>
-    <string name="duel_start">Empezar</string>
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
-    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro. Que no os queme. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
-    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 monedas y los siguientes, 3, 2 y 1, menos el último.</string>
+    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro. Que no os queme. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 monedas y el último, ninguna.</string>
 </resources>

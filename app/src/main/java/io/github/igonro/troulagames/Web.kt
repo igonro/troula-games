@@ -181,7 +181,7 @@ val WebStrings = mapOf(
     "mini_foul_words" to R.string.mini_foul_words,
     "mini_mime" to R.string.mini_mime,
     "mini_mimes" to R.string.mini_mimes,
-    "mini_pass_left" to R.string.mini_pass_left,
+    "pass_left" to R.string.pass_left,
     "mini_prefieres_choose" to R.string.mini_prefieres_choose,
     "mini_prefieres_guess" to R.string.mini_prefieres_guess,
     "mini_prefieres_hits" to R.string.mini_prefieres_hits,

@@ -30,6 +30,9 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
     private var active = names.indices.random(random)
     private var first = active
     private var bid = 0
+
+    /** La apuesta que está eligiendo quien juega, antes de confirmarla. */
+    private var offer = 0
     private var bidder = -1
     private var passed = mutableSetOf<Int>()
     private var moves = 0
@@ -63,6 +66,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
         }
         if (player !in pending) return
         val amount = action.optInt("bid")
+        if (action.has("offer")) offer = action.getInt("offer")
         val flip = action.optInt("flip", -1)
         when {
             action.has("skull") && (phase == Phase.FIRST || phase == Phase.PLACE) -> {
@@ -80,6 +84,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             }
             amount in bid + 1..total && (phase == Phase.PLACE || phase == Phase.BID) -> {
                 bid = amount
+                offer = 0
                 bidder = player
                 news = ""
                 phase = Phase.BID
@@ -226,9 +231,9 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             }
             Phase.BID -> {
                 title("Sube la apuesta")
+                button("Me planto", act("pass" to true))
                 bids()
                 hint("Si te plantas, ya no apuestas más en esta ronda. Si nadie sube, ${names[bidder]} levanta las cartas.")
-                main("Me planto", act("pass" to true))
             }
             else -> {
                 title("¿De quién levantas una carta?")
@@ -237,5 +242,9 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
         }
     }
 
-    private fun ScreenBuilder.bids() = grid(6, (bid + 1..total).map { Cell("$it", act("bid" to it)) }, flat = true)
+    private fun ScreenBuilder.bids() {
+        val chosen = offer.coerceIn(bid + 1, total)
+        grid(6, (bid + 1..total).map { Cell("$it", act("offer" to it), mark = if (it == chosen) Mark.CHOSEN else Mark.NONE) }, flat = true)
+        main("Apuesto ${if (chosen == 1) "1 flor" else "$chosen flores"}", act("bid" to chosen))
+    }
 }

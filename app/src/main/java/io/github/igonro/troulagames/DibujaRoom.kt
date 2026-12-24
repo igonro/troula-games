@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
@@ -187,7 +188,7 @@ fun DibujaScreen(play: RoomPlay) {
                 if (!draws) Hint(stringResource(R.string.dibuja_draws, view.getString("drawer")))
                 Headline(word)
             }
-            Box(Modifier.width(88.dp)) {
+            Box(Modifier.width(IntrinsicSize.Max)) {
                 Countdown(turn, DIBUJA_SECONDS, play.party.effects) {
                     // Con el del anfitrión basta para terminar a la vez en todos los móviles.
                     if (play.isHost) play.send(JSONObject().put("timeUp", true))

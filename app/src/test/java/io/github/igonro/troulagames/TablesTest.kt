@@ -159,6 +159,21 @@ class TablesTest {
     }
 
     @Test
+    fun aMissedShotIsShownOnTheEnemySeaOnlyToTheShooter() {
+        val room = TocadoRoom(listOf("Ana", "Leo"), Random(3))
+        repeat(2) { room.act(it, act("ready" to true)) }
+        val shooter = room.pending.single()
+        // Dispara hasta fallar.
+        (0 until 64).first { cell ->
+            room.act(shooter, act("cell" to cell))
+            room.pending.single() != shooter
+        }
+        fun frames(player: Int) = room.view(player).optJSONArray("frames")?.length() ?: 0
+        assertEquals(1, frames(shooter))
+        assertEquals(0, frames(1 - shooter))
+    }
+
+    @Test
     fun aSkullOfYourOwnCostsACard() {
         val names = listOf("Ana", "Leo", "Sol")
         val room = FloresRoom(names, Random(2))

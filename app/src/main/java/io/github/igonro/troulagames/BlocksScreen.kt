@@ -118,8 +118,7 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
             if (over) RoomEndActions(play) else if (view.optBoolean("force")) key(step) { ForceButton(play) }
         },
     ) {
-        // En una sala los demás siguen jugando, así que leer las instrucciones no detiene nada.
-        val paused = LocalPaused.current && play.party.room == null
+        val paused = isPaused()
         LaunchedEffect(step, paused) {
             if (paused) {
                 pausedAt = SystemClock.elapsedRealtime()

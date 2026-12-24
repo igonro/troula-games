@@ -155,9 +155,12 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
 
     /** Quienes han fallado en su última prueba. */
     private val missed = mutableSetOf<Int>()
+
+    /** Con un solo móvil, quienes ya han visto cómo les ha ido. */
+    private val seen = mutableSetOf<Int>()
     private var closed = false
 
-    override val pending get() = if (closed) emptyList() else names.indices.filter { results[it].size < challenges.size }
+    override val pending get() = if (closed) emptyList() else names.indices.filter { results[it].size < challenges.size || onePhone && it !in seen }
     override val step get() = "solo"
 
     /** Cada prueba empieza de cero en la pantalla de quien la hace. */
@@ -170,6 +173,10 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             return
         }
         if (player !in pending) return
+        if (results[player].size == challenges.size) {
+            if (action.has("seen")) seen += player
+            return
+        }
         val result = challenges[results[player].size].judge(action)
         results[player] += result
         // Los fallos suman tiempo al que se ha tardado.
@@ -196,14 +203,16 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             return
         }
         together(player, "Ronda ${(mine.size + 1).coerceAtMost(challenges.size)} de ${challenges.size}")
-        if (player !in pending) {
+        val failed = player in missed || spec.prize && mine.lastOrNull() == 0
+        if (mine.size == challenges.size) {
+            hint("Última ronda: ${if (spec.aim) "" else if (failed) "❌ " else "✅ "}${shown(mine.last())}")
             card(shown(mine.sum()), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
+            if (onePhone) main("Listo", act("seen" to true))
             return
         }
         if (mine.isEmpty()) {
             listOf("3", "2", "1").forEach { frame(700) { big(it) } }
         } else {
-            val failed = player in missed || spec.prize && mine.last() == 0
             sound(if (failed) "foul" else "hit", "${mine.size}")
             // Antes de la siguiente prueba, para que nadie se quede sin saber cómo le ha ido.
             frame(if (spec.aim) 1500 else 900) {

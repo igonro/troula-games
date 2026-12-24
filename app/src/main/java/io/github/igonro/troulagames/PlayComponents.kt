@@ -79,6 +79,12 @@ import kotlinx.coroutines.delay
 /** Los temporizadores se detienen mientras se pregunta si salir de la partida. */
 val LocalPaused = compositionLocalOf { false }
 
+/** En una sala los demás siguen jugando, así que ahí no se detiene nada. */
+val LocalInRoom = compositionLocalOf { false }
+
+@Composable
+fun isPaused() = LocalPaused.current && !LocalInRoom.current
+
 /** Con [playing], pide confirmación antes de salir. [content] recibe cómo salir. */
 @Composable
 fun LeaveGuard(playing: Boolean, onExit: () -> Unit, content: @Composable (leave: () -> Unit) -> Unit) {
@@ -195,7 +201,7 @@ fun RulesDialog(game: Game, onClose: () -> Unit) {
 @Composable
 fun rememberTimer(key: Any, seconds: Int, onEnd: () -> Unit): Int {
     var left by rememberSaveable(key) { mutableIntStateOf(seconds) }
-    val paused = LocalPaused.current
+    val paused = isPaused()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val currentOnEnd by rememberUpdatedState(onEnd)
     LaunchedEffect(key, paused) {
@@ -283,7 +289,9 @@ fun OptionCard(
         Mark.RIGHT -> GoColor to Ink
         Mark.WRONG -> WaitColor to Ink
     }
-    Surface(onClick, Modifier.fillMaxWidth().alpha(if (dimmed) 0.6f else 1f), enabled, CardShape, color, contentColor) {
+    // Con borde si se puede tocar, para que no parezca un texto.
+    val border = BorderStroke(1.5.dp, colors.outline).takeIf { enabled && mark == Mark.NONE }
+    Surface(onClick, Modifier.fillMaxWidth().alpha(if (dimmed) 0.6f else 1f), enabled, CardShape, color, contentColor, border = border) {
         Box(modifier, Alignment.Center) {
             // Con el mismo hueco a los dos lados, para que el texto no se mueva al salir el icono.
             Column(Modifier.fillMaxWidth().padding(horizontal = if (narrow) 0.dp else 32.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content)

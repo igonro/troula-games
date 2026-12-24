@@ -37,7 +37,6 @@
     <string name="series_rounds">Pruebas</string>
     <string name="series_games">Qué puede salir</string>
     <string name="series_games_help">Toca un juego para quitarlo o volver a ponerlo.</string>
-    <string name="series_all">Todos</string>
     <string name="series_none">Ninguno</string>
     <string name="series_empty">Elige al menos un juego.</string>
     <string name="pass_phone_ready">Soy %1$s</string>
@@ -77,13 +76,11 @@
     <string name="outcome_foul">Infracción</string>
     <string name="summary_hint">Toca una palabra si hay que corregir su resultado.</string>
 
-    <string name="mode">Modalidad</string>
     <string name="players">Jugadores</string>
     <string name="player_number">Jugador %1$d</string>
     <string name="edit_names">Escribir nombres</string>
     <string name="pass_phone">Pasa el móvil a</string>
     <string name="pass_phone_secret">Que nadie más mire la pantalla.</string>
-    <string name="i_am">Soy %1$s</string>
     <string name="hide">Ocultar</string>
     <string name="next">Continuar</string>
     <string name="starts">Empieza %1$s</string>
@@ -243,6 +240,7 @@
     <string name="frente_tilt_help">Quien adivina se pone el móvil en la frente. Al acertar, lo inclina hacia el suelo. Para pasar, hacia el techo. Después, vuelve a la frente.</string>
     <string name="frente_buttons_help">Quien adivina no puede ver la pantalla. Otra persona sujeta el móvil y marca los aciertos.</string>
     <string name="frente_prepare">¡Móvil a la frente!</string>
+    <string name="frente_use_buttons">Mejor con botones</string>
     <string name="frente_prepare_buttons">¡Preparados!</string>
 
     <!-- Sintonía -->
@@ -513,7 +511,7 @@
 
     <!-- Caos cooperativo -->
     <string name="caos_level">Nivel %1$d</string>
-    <string name="caos_start">Empezar</string>
+    <string name="start">Empezar</string>
     <string name="caos_hull">Nave</string>
     <string name="caos_ready">Lee tu orden en voz alta y cumple las que oigas con los mandos de tu móvil. Cada orden sin cumplir daña la nave.</string>
     <string name="caos_next_level">¡Nivel superado! La nave está algo mejor, pero los mandos han cambiado y hay menos tiempo.</string>

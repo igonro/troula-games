@@ -109,6 +109,7 @@ button.duel { flex: 1; min-height: 60vh; border: 0; background: #E8857F; color: 
 button.duel.go { background: #3FD3A5; }
 /* Solo tienen color la opción elegida y, al resolver, la correcta y la fallada. */
 .option { position: relative; border: 0; border-radius: 20px; padding: 14px 44px; text-align: center; background: var(--strong-panel); color: var(--text); }
+button.option:not(:disabled) { border: 1.5px solid var(--soft); }
 .option:disabled { opacity: 1; }
 .option.dim { opacity: .6; }
 .option.chosen { background: var(--primary); color: var(--on-primary); }
@@ -356,7 +357,18 @@ const write = (key, value) => {
 }
 
 /** Segundos que quedan de una cuenta atrás. El anfitrión lleva la de verdad. */
-const seconds = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, `⏳ ${left}`)
+const seconds = left => {
+  if (before('left', left) !== left && left > 0 && left <= 5) play('tick')
+  return h('div', { class: left <= 5 ? 'time error' : 'time' }, `⏳ ${left}`)
+}
+/** Lo que valía algo la última vez que se pintó, para que suene cuando cambia. */
+const before = (name, value) => {
+  const key = room.match + scope + name
+  const old = seen[key]
+  seen[key] = value
+  return old
+}
+const seen = {}
 function countdown(key, total) {
   const start = read('time' + key, 0) || Date.now()
   boxes[scope + 'time' + key] = start
@@ -601,7 +613,7 @@ function landing(game, view) {
     GIFT: () => `${party.items[side.item].title}. ${party.items[side.item].help}`, QUIZ: () => texts.help,
   }[tile]()
   return {
-    center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice[game.dice.length - 1]), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
+    center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice.reduce((sum, it) => sum + it, 0)), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
     content: [
       game.bought > 0 && h('div', { class: 'card', style: 'background:#FFCB3D;padding:12px;display:flex;justify-content:center;align-items:center;gap:12px' }, icon('STAR', 32), big(plural(t.esmorga_star_bought, game.bought))),
       panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
@@ -625,7 +637,7 @@ function race(view, content, text, watch, foul) {
       !view.guessers.length ? mainButton(t.mini_team_hit, () => act({ hit: view.active })) : hint(t.mini_who_guessed),
       h('div', { class: 'two' }, view.guessers.map(hit => mainButton(view.names[hit], () => act({ hit })))),
       h('div', { class: 'pair' }, button(t.undo, () => act({ undo: true }), { class: 'text', disabled: !(view.hits + view.watched) }),
-        button(view.watcher ? f(t.mini_pass_left, view.passes) : t.pass, () => act({ pass: true }), { class: 'text', disabled: !view.passes })),
+        button(view.watcher ? f(t.pass_left, view.passes) : t.pass, () => act({ pass: true }), { class: 'text', disabled: !view.passes })),
     ],
   }
 }
@@ -647,6 +659,7 @@ let greenAt = 0
 function duel(view) {
   const { phase, names, plays, done } = view
   const go = phase === 'GO'
+  if (before('duel', phase) !== phase && (go || phase === 'END')) play('hit')
   greenAt = go ? greenAt || performance.now() : 0
   const versus = f(t.duel_versus, ...names)
   if (plays && !done && (go || phase === 'WAIT')) {
@@ -721,6 +734,7 @@ function quiz(view, isRace) {
     }
   }
   const { winners, gain } = view
+  if (before('result', round) !== round) play(gain > 0 ? 'hit' : 'foul')
   return {
     step: round,
     content: [
@@ -767,7 +781,6 @@ function play(name) {
 let local = {}
 let lastSound = ''
 let lastTurn = ''
-let lastLeft = 0
 let frameTimer = 0
 function blocks(view) {
   const key = room.match + scope + view.step
@@ -797,8 +810,6 @@ function blocks(view) {
   lastTurn = kind
   if (view.sound && view.sound !== lastSound) play(view.sound.split(':')[0])
   lastSound = view.sound || ''
-  if (view.left !== lastLeft && view.left > 0 && view.left <= 5) play('tick')
-  lastLeft = view.left
   const paint = (it, i) => ({ ...drawn[it.t](it, act, state), key: i })
   return {
     step: view.step,
@@ -936,6 +947,8 @@ const screens = {
   },
 
   BOMBA(view) {
+    if (before('boom', view.phase) !== 'BOOM' && view.phase === 'BOOM') play('boom')
+    if (before('holds', view.holds) === false && view.holds) play('turn')
     if (view.phase === 'BOOM') return { content: [big(t.bomba_boom), hint(f(t.mini_bomba_had, view.name))], actions: hostContinues() }
     return {
       step: view.holds,
@@ -1061,8 +1074,8 @@ const screens = {
         content: [top, hint(t.respuestas_vote), view.options.map((it, i) => button(it.text, () => send({ vote: i }), { disabled: it.mine }))],
       }
     }
-    // Primero las mentiras, para terminar con la verdad.
-    const options = [...view.options.filter(it => it.authors.length), ...view.options.filter(it => !it.authors.length)]
+    // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
+    const options = [...view.options.filter(it => !it.authors.length), ...view.options.filter(it => it.authors.length)]
     return {
       content: [top, options.map(it => option(!it.authors.length ? 'right' : it.yours ? 'wrong' : '', {},
         title(it.text),
@@ -1205,6 +1218,9 @@ const screens = {
   },
 
   CAOS(view) {
+    const [hullBefore, doneBefore] = [before('hull', view.hull), before('fulfilled', view.fulfilled)]
+    if (view.hull < hullBefore) play('foul')
+    else if (view.fulfilled > doneBefore) play('hit')
     const hull = [h('p', null, t.caos_hull), bar(view.hull, 100)]
     if (view.phase === 'READY') {
       return { content: [big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
