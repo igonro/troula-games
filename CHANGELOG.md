@@ -16,7 +16,7 @@
 - En El detective, con un solo móvil, la solución no se ve hasta que la pides.
 - En el Bingo se ve cuánto queda para repasar los cartones tras la última bola.
 - En Cronómetro ciego sabes si te has pasado o te has quedado corto.
-- En los minijuegos ves cómo te ha ido nada más terminar cada ronda, Cuenta y calla da más tiempo para mirar, y Modo Esmorga explica mejor el tablero y las estrellas del final.
+- En los minijuegos ves cómo te ha ido nada más terminar cada ronda, Cuenta y calla da más tiempo para mirar, y Modo Esmorga explica mejor el tablero, los duelos, lo que cuesta cada estrella y las del final.
 - En la última ronda de Modo Esmorga, los regalos dan monedas en vez de un objeto que ya no podías usar.
 - En Caos cooperativo tu orden se queda siempre a la vista, aunque bajes a buscar un mando.
 - El impostor explica por qué ha terminado la partida, y Arriba España y Garabato, de dónde salen los puntos.

@@ -915,7 +915,7 @@ const screens = {
     }
     if (phase === 'END') {
       const order = game.sides.map((_, i) => i).sort((a, b) => game.sides[b].stars - game.sides[a].stars || game.sides[b].coins - game.sides[a].coins)
-      return { step, content: [big(f(view.winners.length > 1 ? t.esmorga_tie : t.winner, winners)), standings(game, order)], actions: hostContinues() }
+      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, order)], actions: hostContinues() }
     }
     if (phase === 'MOVE') {
       const roll = rolling(game, view.acts)

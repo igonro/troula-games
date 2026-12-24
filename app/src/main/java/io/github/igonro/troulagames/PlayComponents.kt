@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -336,7 +337,7 @@ fun SecondaryButton(
     // El color del texto se adapta al fondo, que a veces es el del juego.
     val colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current)
     val border = BorderStroke(1.dp, LocalContentColor.current.copy(alpha = if (enabled) 0.4f else 0.15f))
-    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape, colors, border = border) {
+    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape, colors, border = border, contentPadding = PaddingValues(12.dp, 8.dp)) {
         Text(text, textAlign = TextAlign.Center, textDecoration = textDecoration, style = MaterialTheme.typography.titleMedium)
     }
 }

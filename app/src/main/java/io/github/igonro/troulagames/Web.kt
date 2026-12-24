@@ -272,6 +272,7 @@ val WebStrings = mapOf(
     "telefono_step" to R.string.telefono_step,
     "telefono_what" to R.string.telefono_what,
     "telefono_write" to R.string.telefono_write,
+    "team_winner" to R.string.team_winner,
     "tie" to R.string.tie,
     "undo" to R.string.undo,
     "vote_title" to R.string.vote_title,

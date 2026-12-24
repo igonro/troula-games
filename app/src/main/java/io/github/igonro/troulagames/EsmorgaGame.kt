@@ -182,7 +182,11 @@ fun EsmorgaScreen(
                 val leaders = game.leaders
                 val winners = leaders.map { game.sideName(it) }
                 Headline(
-                    if (leaders.size > 1) stringResource(R.string.esmorga_tie, winners.joinToString(", ")) else stringResource(R.string.winner, winners.single()),
+                    when {
+                        leaders.size > 1 -> stringResource(R.string.esmorga_tie, winners.joinToString(", "))
+                        game.teams -> stringResource(R.string.team_winner, teamInText(leaders.single()))
+                        else -> stringResource(R.string.winner, winners.single())
+                    },
                 )
                 Standings(game, game.sides.indices.sortedWith(compareBy({ -game.sides[it].stars }, { -game.sides[it].coins })))
             }

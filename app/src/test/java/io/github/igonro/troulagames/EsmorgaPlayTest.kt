@@ -85,7 +85,7 @@ class EsmorgaPlayTest : PlayTest() {
                     tap("Ver la solución")
                     tap("Ha acertado")
                 }
-                has("Quien gane se queda hasta 5 monedas del otro.") -> {
+                has("Quien gane se queda hasta 5 monedas del otro, y siempre se lleva al menos 3.") -> {
                     rule.onNode(hasText("Retar a", substring = true)).performClick()
                     tap("Empezar")
                     wait(7)

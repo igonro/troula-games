@@ -42,9 +42,9 @@
     <string name="esmorga_last_round">¡Última ronda! Monedas dobles</string>
     <string name="esmorga_roll">Tirar el dado</string>
     <plurals name="esmorga_star_bought">
-        <item quantity="one">¡Estrella comprada!</item>
-        <item quantity="many">¡%1$d estrellas compradas!</item>
-        <item quantity="other">¡%1$d estrellas compradas!</item>
+        <item quantity="one">¡Estrella por 10 monedas!</item>
+        <item quantity="many">¡%1$d estrellas por 10 monedas cada una!</item>
+        <item quantity="other">¡%1$d estrellas por 10 monedas cada una!</item>
     </plurals>
     <string name="esmorga_star_price">Las casillas de colores son minijuegos, y las oscuras, premios y sorpresas. Pasa por una estrella con %1$d monedas para comprarla.</string>
     <string name="esmorga_game">Minijuego</string>
@@ -55,7 +55,7 @@
     <string name="esmorga_lose_help">Pierdes %1$d monedas.</string>
     <string name="esmorga_surprise">Sorpresa</string>
     <string name="esmorga_duel">Duelo de reflejos</string>
-    <string name="esmorga_duel_help">Quien gane se queda hasta %1$d monedas del otro.</string>
+    <string name="esmorga_duel_help">Quien gane se queda hasta %1$d monedas del otro, y siempre se lleva al menos 3.</string>
     <string name="esmorga_duel_choose">Elige a quién retas.</string>
     <string name="esmorga_duel_start">Retar a %1$s</string>
     <string name="esmorga_gift">¡Un regalo!</string>
@@ -65,7 +65,7 @@
     <string name="esmorga_quiz_star">¡Estrella para %1$s!</string>
     <string name="esmorga_quiz_none">Esta vez no hay estrella</string>
     <string name="esmorga_reward">Reparto de monedas</string>
-    <string name="esmorga_stars_coins">%1$d estrellas y %2$d monedas</string>
+    <string name="esmorga_stars_coins">Estrellas: %1$d. Monedas: %2$d</string>
     <string name="esmorga_final">Premios finales</string>
     <string name="esmorga_bonus_star">Una estrella más para %1$s</string>
     <string name="esmorga_tie">Empatan %1$s</string>
@@ -179,7 +179,7 @@
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
     <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 monedas y el último, ninguna.</string>
     <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro. Que no os queme. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro, y le quema a quien la tenga cuando se acabe el tiempo. Son tres patatas. El mejor gana 5 monedas y el último, ninguna.</string>
     <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 monedas y el último, ninguna.</string>
     <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 monedas y el último, ninguna.</string>
     <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 monedas y el último, ninguna.</string>
