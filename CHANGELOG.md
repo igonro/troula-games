@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.36.0] - 2026-12-24
+
 ### ✨ Nuevo
 
 - ¡Suéltala!: di algo de la categoría, suelta su inicial y quédate sin letras antes que nadie.
