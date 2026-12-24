@@ -179,6 +179,7 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
                 ArtistaNames(current.names)
             }
             Artista.Phase.END -> {
+                Cheer()
                 ArtistaResult(current.fakesWin, current.names[current.accused!!], current.word, current.fakeNames)
                 DrawingPad(current.strokes)
                 ArtistaNames(current.names)

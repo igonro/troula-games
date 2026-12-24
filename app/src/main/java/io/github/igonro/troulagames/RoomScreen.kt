@@ -538,6 +538,7 @@ fun RoomResult(view: JSONObject) {
     val scores = scoresOf(view)
     val best = scores.maxOf { it.points }
     val winner = scores.singleOrNull { it.points == best }
+    Cheer()
     Headline(if (winner == null) stringResource(R.string.tie) else stringResource(R.string.winner, winner.name))
     RoomScores(view)
 }

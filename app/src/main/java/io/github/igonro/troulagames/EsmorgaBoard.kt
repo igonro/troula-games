@@ -23,7 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -146,12 +149,24 @@ fun Token(game: Esmorga, side: Int, size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
+/** Dado numerado de marfil. Mientras [rolling], cada cara sale algo torcida, como al rodar. */
 @Composable
-fun Die(value: Int, size: Dp) {
+fun Die(value: Int, size: Dp, rolling: Boolean = false) {
     val font = with(LocalDensity.current) { (size * 0.55f).toSp() }
-    val shape = RoundedCornerShape(20)
-    Box(Modifier.size(size).background(Color.White, shape).border(3.dp, Ink, shape), Alignment.Center) {
-        Text("$value", color = Ink, fontSize = font, lineHeight = font, fontWeight = FontWeight.Bold)
+    val shape = RoundedCornerShape(22)
+    val tilt = if (rolling) (value * 37 % 50 - 25).toFloat() else 0f
+    Box(
+        Modifier
+            .size(size)
+            .graphicsLayer { rotationZ = tilt }
+            .shadow(4.dp, shape)
+            .background(Color(0xFFD9CFB8), shape)
+            .padding(bottom = size * 0.06f)
+            .background(Brush.verticalGradient(listOf(Color.White, Color(0xFFF4EEDF))), shape)
+            .border(1.dp, Color(0xFFBDB29A), shape),
+        Alignment.Center,
+    ) {
+        Text("$value", color = Ink, fontSize = font, lineHeight = font, fontFamily = Lilita)
     }
 }
 

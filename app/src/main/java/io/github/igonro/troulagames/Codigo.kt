@@ -206,6 +206,7 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
                 }
             }
             Codigo.Phase.END -> {
+                Cheer()
                 Headline(stringResource(R.string.codigo_winner, current.winner!!.nameInText))
                 current.opened?.let { OpenedWord(current.words[it], current.key.colors[it]) }
                 CodeBoard(current.words, current.open) { current.key.colors[it] }

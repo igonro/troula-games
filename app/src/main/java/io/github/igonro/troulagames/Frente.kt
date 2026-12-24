@@ -162,6 +162,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
             TeamTurns.Phase.END -> if (current.scores.size > 1) {
                 TeamResult(current.scores)
             } else {
+                Cheer()
                 Headline(pluralStringResource(R.plurals.hits, current.scores[0], current.scores[0]))
                 Hint(stringResource(R.string.cooperative_end))
             }

@@ -218,7 +218,7 @@ fun AldeaScreen(play: RoomPlay) {
                 Waiting(view.getJSONArray("waiting").strings())
             } else {
                 Hint(stringResource(R.string.room_secret))
-                WordCard(roleName(role), Game.ALDEA.color)
+                RoleCard(role, "room")
                 Hint(stringArrayResource(R.array.aldea_role_help)[role.ordinal])
                 Mates(view)
             }
@@ -284,6 +284,7 @@ fun AldeaScreen(play: RoomPlay) {
             }
             Phase.VOTE -> Unit
             Phase.END -> {
+                Cheer()
                 Headline(stringResource(if (view.getBoolean("villageWins")) R.string.aldea_village_wins else R.string.aldea_wolves_win))
                 Hint(stringResource(if (view.getBoolean("villageWins")) R.string.aldea_village_why else R.string.aldea_wolves_why))
                 Panel {

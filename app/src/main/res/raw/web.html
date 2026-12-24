@@ -97,7 +97,7 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .piece { position: absolute; transition: left .25s, top .25s; }
 .token { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); font: bold 13px system-ui, sans-serif; flex: none; }
 .dice { display: flex; gap: 12px; }
-.die { width: 80px; height: 80px; border-radius: 16px; background: #fff; border: 3px solid var(--ink); color: var(--ink); font: 44px/74px Lilita, sans-serif; }
+.die { width: 80px; height: 80px; border-radius: 18px; background: linear-gradient(#fff, #F4EEDF); border: 1px solid #BDB29A; box-shadow: 0 5px 0 #D9CFB8, 0 7px 10px rgba(0,0,0,.25); color: var(--ink); font: 44px/76px Lilita, sans-serif; }
 .score { display: flex; align-items: center; gap: 10px; }
 .score > .who { flex: 1; min-width: 0; }
 .score small { display: block; color: var(--soft); }
@@ -251,6 +251,11 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .ring::before { content: ''; display: block; padding-top: 100%; }
 .ring span { position: absolute; width: var(--dot); height: var(--dot); border-radius: 50%; display: flex; align-items: center; justify-content: center; font: bold var(--font) system-ui, sans-serif; box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.3); transition: transform .25s; }
 .ring .now { transform: scale(1.18); z-index: 1; }
+.flip { animation: flip .56s .15s ease-out backwards; }
+@keyframes flip { from { transform: perspective(800px) rotateY(180deg); background: var(--game); } 50% { background: var(--game); } 51% { background: #FFFCF3; } }
+.flip > * { animation: face .56s .15s backwards; }
+@keyframes face { from, 50% { visibility: hidden; } 51% { visibility: visible; } }
+.card .role { font-size: 64px; line-height: 1; }
 .zones { animation: zones .5s ease-out; }
 @keyframes zones { from { opacity: 0; } }
 .lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 10px var(--lamp-glow); margin: 10px; }
@@ -604,6 +609,7 @@ const scores = view => panel([...view.scores].sort((a, b) => b.points - a.points
 function result(view) {
   const best = Math.max(...view.scores.map(it => it.points))
   const winners = view.scores.filter(it => it.points === best)
+  celebrate()
   return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view)]
 }
 
@@ -613,7 +619,7 @@ const judge = view => !view.caught && [
   button(t.impostor_guess_wrong, () => send({ hit: false })), mainButton(t.impostor_guess_right, () => send({ hit: true })),
 ]
 const clock = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`)
-const secretCard = (text, theme) => h('div', { class: 'card' }, big(text), theme && h('p', { class: 'center' }, f(t.impostor_hint, theme)))
+const secretCard = (text, theme) => h('div', { class: 'card flip' }, big(text), theme && h('p', { class: 'center' }, f(t.impostor_hint, theme)))
 
 function board(view, faded, onSelect) {
   return h('div', { class: 'board' }, view.words.map((word, i) => {
@@ -700,7 +706,8 @@ function rolling(game, acts) {
   const steps = Math.floor((elapsed - FACE_MS) / WALK_MS) - 1
   if (acts && !arrived && steps > total) { arrived = true; send({ arrived }) }
   return {
-    faces: elapsed < FACE_MS ? game.dice.map(() => 1 + Math.floor(Math.random() * 10)) : game.dice,
+    faces: elapsed < FACE_MS && !reduced() ? game.dice.map(() => 1 + Math.floor(Math.random() * 10)) : game.dice,
+    spinning: elapsed < FACE_MS && !reduced(),
     walked: Math.min(total, Math.max(0, steps)),
   }
 }
@@ -1141,6 +1148,12 @@ function confetti() {
   requestAnimationFrame(frame)
 }
 let lastCheer = ''
+/** Confeti una vez por partida y celebración, aunque la pantalla se pinte muchas veces. */
+function celebrate(id = 'end') {
+  if (room.match + id === lastCheer) return
+  lastCheer = room.match + id
+  setTimeout(confetti)
+}
 
 /** Lo que se está haciendo en la pantalla actual: casillas tocadas, textos y cuánto lleva a la vista. */
 let local = {}
@@ -1176,7 +1189,7 @@ function blocks(view) {
   if (view.sound && view.sound !== lastSound) play(view.sound.split(':')[0])
   lastSound = view.sound || ''
   const paint = (it, i) => ({ ...drawn[it.t](it, act, state), key: i })
-  if (view.cheer && room.match + view.cheer !== lastCheer) { lastCheer = room.match + view.cheer; setTimeout(confetti) }
+  if (view.cheer) celebrate(view.cheer)
   return {
     step: view.step,
     turn: view.turn,
@@ -1336,11 +1349,12 @@ const screens = {
     }
     if (phase === 'END') {
       const order = game.sides.map((_, i) => i).sort((a, b) => game.sides[b].stars - game.sides[a].stars || game.sides[b].coins - game.sides[a].coins)
+      celebrate()
       return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, order)], actions: hostContinues() }
     }
     if (phase === 'MOVE') {
       const roll = rolling(game, view.acts)
-      return { step: game.turn, content: [track(game, roll.walked, h('div', { class: 'dice' }, roll.faces.map(it => h('div', { class: 'die' }, it)))), standings(game)] }
+      return { step: game.turn, content: [track(game, roll.walked, h('div', { class: 'dice' }, roll.faces.map(it => h('div', { class: 'die', style: roll.spinning ? `transform:rotate(${it * 37 % 50 - 25}deg)` : '' }, it)))), standings(game)] }
     }
     const current = game.turn % game.sides.length
     const round = Math.floor(game.turn / game.sides.length) + 1
@@ -1509,7 +1523,7 @@ const screens = {
   },
 
   REBANO(view) {
-    if (view.phase === 'END') return { content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view)], actions: hostContinues() }
+    if (view.phase === 'END') return celebrate(), { content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view)], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
     // Sin meta es una sola pregunta del Modo Esmorga.
@@ -1534,6 +1548,7 @@ const screens = {
   PISTA(view) {
     const { phase, guesses, word } = view
     if (phase === 'END') {
+      celebrate()
       return { content: [big(plural(t.hits, view.hits)), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
     }
     if (phase === 'RESULT') {
@@ -1716,7 +1731,7 @@ const screens = {
     const { impostors } = view
     return {
       content: [
-        big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
+        celebrate(), big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
         card(view.answer),
         panel(view.decoy && h('p', null, f(t.impostor_decoy, view.decoy)),
           h('p', null, spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors))),
@@ -1753,7 +1768,7 @@ const screens = {
     if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes), names()], actions: judge(view) }
     return {
       content: [
-        big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
+        celebrate(), big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
         hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), card(view.answer),
         hint(list(t.artista_were, view.fakes)), pad(strokes), names(),
       ],
@@ -1779,7 +1794,7 @@ const screens = {
     }
     const color = view.opened >= 0 && view.colors[view.opened]
     const opened = color && hint(f(color === 'TRAP' ? t.codigo_opened_trap : color === 'NEUTRAL' ? t.codigo_opened_neutral : t.codigo_opened, view.words[view.opened], inText(color)))
-    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), opened, board(view, true), legend()], actions: hostContinues() }
+    if (phase === 'END') return celebrate(), { content: [big(f(t.codigo_winner, inText(view.winner))), opened, board(view, true), legend()], actions: hostContinues() }
     const plays = view.team === view.yourTeam
     const clues = phase === 'PASS' && plays && isGuide
     const guesses = phase === 'GUESS' && plays && !isGuide
@@ -1815,7 +1830,7 @@ const screens = {
     if (phase === 'DEAL') {
       if (view.done) return { content: waiting(view.waiting) }
       return {
-        content: [hint(t.room_secret), card(role(view.role)), hint(t.aldea_role_help[view.role]), mates()],
+        content: [hint(t.room_secret), h('div', { class: 'card flip' }, big(role(view.role)), h('div', { class: 'role', 'aria-hidden': 'true' }, { WOLF: '🐺', SEER: '🔮', DOCTOR: '💊', HUNTER: '🏹', ROBBER: '💰', TROUBLEMAKER: '📢', VILLAGER: '🏡' }[view.role])), hint(t.aldea_role_help[view.role]), mates()],
         actions: mainButton(t.done, () => send({ done: true })),
       }
     }
@@ -1868,7 +1883,7 @@ const screens = {
     }
     return {
       content: [
-        big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
+        celebrate(), big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
         hint(view.villageWins ? t.aldea_village_why : t.aldea_wolves_why),
         panel(view.roles.map(it => h('p', null, f(t.aldea_role_of, it.name, role(it.role))))),
       ],

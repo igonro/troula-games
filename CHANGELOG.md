@@ -7,12 +7,13 @@
 - Las cartas parecen cartas de verdad: en ¡Al abordaje!, La sexta pringa y Flores y calaveras tienes tu mano en abanico, la ordenas arrastrando o con las flechas y juegas la que elijas.
 - Los dados ruedan de verdad en Dados mentirosos y en ¡A la carrera!.
 - En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.
-- En El impostor, tu carta secreta se da la vuelta al mirarla.
+- En El impostor y La aldea, tu carta secreta se da la vuelta al mirarla. En La aldea cada papel tiene su dibujo.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
 - La ruleta tiene un panel de concurso y cada letra se da la vuelta al salir.
 - En De la A a la Z las letras forman un rosco y se ponen verdes o rojas según aciertas o fallas.
 - En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
+- Los dados del Modo Esmorga parecen de marfil y ruedan torcidos antes de pararse.
 
 ### 🚀 Mejoras
 

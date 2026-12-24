@@ -197,6 +197,7 @@ fun PistaRoundResult(hit: Boolean, word: String, hits: Int) {
 
 @Composable
 fun PistaTotal(hits: Int, rounds: Int) {
+    Cheer()
     Headline(pluralStringResource(R.plurals.hits, hits, hits))
     Hint(stringResource(R.string.sintonia_max, rounds))
     Hint(stringResource(R.string.cooperative_end))

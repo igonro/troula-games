@@ -179,6 +179,7 @@ fun EsmorgaScreen(
             }
             Phase.BONUS -> BonusReveal(game)
             Phase.END -> {
+                Cheer()
                 val leaders = game.leaders
                 val winners = leaders.map { game.sideName(it) }
                 Headline(
@@ -195,7 +196,7 @@ fun EsmorgaScreen(
                     when (game.phase) {
                         Phase.TURN -> TurnTitle(game)
                         Phase.MOVE -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            roll.faces.forEach { Die(it, if (roll.faces.size > 1) 72.dp else 96.dp) }
+                            roll.faces.forEach { Die(it, if (roll.faces.size > 1) 72.dp else 96.dp, rolling = roll.rolling) }
                         }
                         else -> LandTitle(game)
                     }
@@ -208,22 +209,26 @@ fun EsmorgaScreen(
     }
 }
 
-private class Roll(val faces: List<Int>, val walked: Int)
+private class Roll(val faces: List<Int>, val walked: Int, val rolling: Boolean)
 
 /** Anima la tirada: primero giran los dados y después avanza la ficha casilla a casilla. */
 @Composable
 private fun rememberRoll(game: Esmorga, effects: Effects, onArrived: () -> Unit): Roll {
     var faces by remember(game.phase, game.turn) { mutableStateOf(game.dice) }
     var walked by remember(game.phase, game.turn) { mutableIntStateOf(0) }
+    var rolling by remember(game.phase, game.turn) { mutableStateOf(game.phase == Phase.MOVE) }
     val currentOnArrived by rememberUpdatedState(onArrived)
+    val reduced = LocalReducedMotion.current
     LaunchedEffect(game.phase, game.turn) {
         if (game.phase != Phase.MOVE) return@LaunchedEffect
-        repeat(ROLL_FRAMES) {
+        // Sin animaciones, los dados salen ya quietos.
+        repeat(if (reduced) 0 else ROLL_FRAMES) {
             faces = game.dice.map { DieFaces.random() }
             effects.tick()
             delay(ROLL_FRAME_MS)
         }
         faces = game.dice
+        rolling = false
         delay(STEP_MS * 2)
         repeat(game.dice.sum()) {
             walked++
@@ -232,7 +237,7 @@ private fun rememberRoll(game: Esmorga, effects: Effects, onArrived: () -> Unit)
         }
         currentOnArrived()
     }
-    return Roll(faces, walked)
+    return Roll(faces, walked, rolling)
 }
 
 @Composable
