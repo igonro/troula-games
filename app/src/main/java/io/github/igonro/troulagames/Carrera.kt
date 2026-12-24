@@ -60,6 +60,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
 
     private val active get() = turn % names.size
     private val ranked get() = squares.reversed().flatMap { it.reversed() }
+    private val order get() = ranked.joinToString("") { Racers[it].icon }
 
     override val unit get() = " monedas"
     override val secret get() = choosing
@@ -179,7 +180,10 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
             sound("hit", "$phase$turn")
             big(if (phase == Phase.LEG) "Fin del tramo: va primero ${winner.icon}" else "🏁 ¡Gana ${winner.name} ${winner.icon}!")
             hint(news)
-            if (phase == Phase.LEG) track()
+            if (phase == Phase.LEG) {
+                track()
+                hint("Orden: $order\nEn la misma casilla va delante el de encima.")
+            }
             val bets = names.indices.filter { paid[it].isNotEmpty() }
             if (bets.isNotEmpty()) panel("Apuestas", bets.map { Line("${names[it]}: ${paid[it].joinToString(" · ")}", strong = it == player && !onePhone) })
             if (phase == Phase.END && isLastRound) hint("Gana la partida quien tenga más monedas.")
@@ -197,7 +201,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         if (moves > 0) sound("tick", moves)
         hint(news)
         track()
-        hint("Va primero ${Racers[ranked.first()].icon}. ${if (waiting.size == 1) "Falta" else "Faltan"} por tirar: ${waiting.joinToString("") { Racers[it].icon }}")
+        hint("Orden: $order\nPor tirar: ${waiting.joinToString("") { Racers[it].icon }}")
         if (plays && choosing) {
             title("¿Quién ganará la carrera?")
             grid(Racers.size, Racers.indices.map { Cell(Racers[it].icon, act("final" to it), Racers[it].color, says = Racers[it].name) })

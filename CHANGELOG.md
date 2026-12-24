@@ -8,7 +8,7 @@
 - ¡Suéltala! deja claro que habláis todos a la vez, y Orden en la sala y ¿Cuánto es?, de dónde salen los puntos.
 - En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
 - Al final de Teléfono escacharrado ves por qué historia vais.
-- En ¡A la carrera! se explica qué da cada apuesta y se ve lo que ha ganado o perdido cada uno.
+- En ¡A la carrera! se ve siempre el orden de los animales, qué da cada apuesta y lo que ha ganado o perdido cada uno.
 - La sexta pringa dice qué cartas te llevas, y ¡Al abordaje! avisa de que robar acaba el turno.
 - En El detective, con un solo móvil, la solución no se ve hasta que la pides.
 - En los minijuegos ves cómo te ha ido nada más terminar cada ronda, Cuenta y calla da más tiempo para mirar, y Modo Esmorga explica mejor el tablero y las estrellas del final.
