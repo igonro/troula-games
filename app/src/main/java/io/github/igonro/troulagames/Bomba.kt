@@ -216,7 +216,7 @@ private fun Letters(used: String, onUse: (Char) -> Unit) {
     ) {
         LETTERS.forEach { letter ->
             val enabled = letter !in used
-            Keycap("$letter", if (enabled) "$letter" else "$letter, ya dicha", Modifier.size(52.dp), enabled) { onUse(letter) }
+            Keycap("$letter", "$letter", Modifier.size(52.dp), enabled) { onUse(letter) }
         }
     }
 }

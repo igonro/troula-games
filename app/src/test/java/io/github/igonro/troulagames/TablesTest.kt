@@ -126,7 +126,7 @@ class TablesTest {
         val room = DiezRoom(everyName.take(4), 1, Random(3)) { "Una excusa: mala|buena" }
         val captain = room.pending.single()
         val speakers = (0..3).map { (captain + it) % 4 }.drop(1)
-        val numbers = speakers.map { player -> room.view(player).getJSONArray("ui").objects().first { it.optString("sub").startsWith("Tu número") }.getString("text").toInt() }
+        val numbers = speakers.map { player -> room.view(player).getJSONArray("ui").objects().first { it.getString("t") == "cards" }.getJSONArray("cards").getJSONObject(0).getString("title").toInt() }
         room.act(captain, JSONObject().put("picks", JSONArray(speakers.indices.sortedBy { numbers[it] })))
         room.act(0, act("next" to true))
         val coins = room.coins!!

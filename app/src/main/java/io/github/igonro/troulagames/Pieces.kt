@@ -74,10 +74,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -793,10 +796,12 @@ fun Keycap(text: String, says: String, modifier: Modifier, enabled: Boolean = tr
         modifier
             .alpha(if (enabled) 1f else 0.5f)
             .clearAndSetSemantics {
-                contentDescription = says + if (lit) ", encendida" else ""
-                if (onPress != null && enabled) {
+                this.text = AnnotatedString(text)
+                if (says != text || lit) contentDescription = says + if (lit) ", encendida" else ""
+                if (onPress != null) {
                     role = Role.Button
                     onClick { onPress(); true }
+                    if (!enabled) disabled()
                 }
             }
             .then(if (onPress != null) Modifier.clickable(source, null, enabled) { onPress() } else Modifier)
