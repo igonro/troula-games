@@ -4,44 +4,28 @@
 
 ### 🚀 Mejoras
 
-- En el navegador ahora también suenan Caos cooperativo, La bomba, Sabelotodo y los duelos.
+- Todos los juegos explican mejor qué ha pasado: de dónde salen los puntos, por qué gana cada uno y a quién le toca.
+- En los minijuegos ves cómo te ha ido en cuanto acaba cada ronda. En Cronómetro ciego, también si te has pasado o te has quedado corto.
+- Modo Esmorga explica mejor el tablero, los duelos y las estrellas. En la última ronda, los regalos dan monedas en vez de un objeto que ya no podías usar.
+- El torneo dice quién ha ganado cada prueba, aparte de la clasificación general.
 - En Flores y calaveras eliges la apuesta y la confirmas, para que un toque sin querer no te cueste una carta.
 - En la frente se puede jugar con botones si el móvil no detecta bien la inclinación, también en Modo Esmorga.
-- En ¡Suéltala!, Dados mentirosos, Del 1 al 10 y el torneo se explica cuánto vale cada resultado.
-- ¡Suéltala! deja claro que habláis todos a la vez, y Orden en la sala y ¿Cuánto es?, de dónde salen los puntos.
-- En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
-- Al final de Teléfono escacharrado ves por qué historia vais.
-- En ¡A la carrera! se ve siempre el orden de los animales, qué da cada apuesta y lo que ha ganado o perdido cada uno.
-- La sexta pringa dice qué cartas te llevas, y ¡Al abordaje! avisa de que robar acaba el turno.
+- ¡A la carrera! enseña siempre el orden de los animales y lo que da cada apuesta.
 - En El detective, con un solo móvil, la solución no se ve hasta que la pides.
-- En el Bingo se ve cuánto queda para repasar los cartones tras la última bola.
-- En Cronómetro ciego sabes si te has pasado o te has quedado corto.
-- En los minijuegos ves cómo te ha ido nada más terminar cada ronda, Cuenta y calla da más tiempo para mirar, y Modo Esmorga explica mejor el tablero, los duelos, lo que cuesta cada estrella y las del final.
-- En la última ronda de Modo Esmorga, los regalos dan monedas en vez de un objeto que ya no podías usar.
-- En Caos cooperativo tu orden se queda siempre a la vista, aunque bajes a buscar un mando.
-- El impostor explica por qué ha terminado la partida, y Arriba España y Garabato, de dónde salen los puntos.
-- En Trazo sospechoso se ve de quién es cada color al votar y al final.
-- En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana cada bando.
-- En La aldea se lee mejor quién ha votado a quién, quién queda fuera y por qué gana cada bando. Al prepararla se explica qué papeles hay siempre.
-- Al acabar un turno por equipos se distingue lo que has sumado del total.
-- La maleta recuerda al empezar qué arriesgas si te quedas dentro.
-- Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
-- Menuda trola enseña primero la respuesta verdadera.
-- El torneo dice quién ha ganado cada prueba, aparte de la clasificación general.
-- Si alguien tarda, el botón para continuar dice sin quién seguís. En Trazo sospechoso y En clave, el de saltar turno ya no sale enseguida.
-- Sintonía aclara dónde está el centro del objetivo, y De más a menos, qué hacer si el equipo falla en la ronda de una palabra.
+- En Caos cooperativo tu orden se queda siempre a la vista, y en el Bingo se ve cuánto queda para repasar los cartones tras la última bola.
+- Si alguien tarda, el botón para continuar dice sin quién seguís.
+- En el navegador ahora también suenan Caos cooperativo, La bomba, Sabelotodo y los duelos.
 
 ### 🐛 Correcciones
 
-- En ¿Cuánto es? algunas preguntas pedían un año cuando había que decir una cantidad.
-- Al volver a tocar «Competición» ya no se pierde el número de rondas que habías elegido.
+- La aldea y los duelos de Modo Esmorga ya no se quedan parados si a alguien se le va la conexión.
+- En el torneo y en las competiciones, volver atrás al acabar una partida pregunta antes de salir.
 - En ¡Tocado! ves dónde ha caído tu disparo cuando fallas, y ya no se marca una casilla equivocada en tu mar.
 - Garabato y Arriba España ya no se quedan parados si quien ha creado la sala abre las instrucciones durante la ronda.
 - En Ojo de lince sin límite de rondas se puede terminar la partida en cualquier momento.
-- La aldea y los duelos de Modo Esmorga ya no se quedan parados si a alguien se le va la conexión.
-- En el torneo y en las competiciones, volver atrás al acabar una partida pregunta antes de salir.
 - En el torneo se ve la última respuesta y el resultado de De la A a la Z.
-- En clave, desde el navegador, el número de la pista vuelve a empezar en cada turno.
+- Al volver a tocar «Competición» ya no se pierde el número de rondas que habías elegido.
+- En ¿Cuánto es? algunas preguntas pedían un año cuando había que decir una cantidad.
 
 ## [0.37.0] - 2026-12-24
 
