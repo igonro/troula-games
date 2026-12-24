@@ -240,7 +240,7 @@
     <string name="frente_mime_help">El grupo solo puede hacer gestos, sin hablar.</string>
     <string name="frente_sounds">Sonidos</string>
     <string name="frente_sounds_help">El grupo solo puede hacer sonidos, sin decir palabras.</string>
-    <string name="frente_tilt">Marcar inclinando el móvil</string>
+    <string name="frente_tilt">Inclinar el móvil en vez de usar botones</string>
     <string name="frente_tilt_help">Quien adivina se pone el móvil en la frente. Al acertar, lo inclina hacia el suelo. Para pasar, hacia el techo. Después, vuelve a la frente.</string>
     <string name="frente_buttons_help">Quien adivina no puede ver la pantalla. Otra persona sujeta el móvil y marca los aciertos.</string>
     <string name="frente_prepare">¡Móvil a la frente!</string>
@@ -258,6 +258,7 @@
     <string name="sintonia_left">Izquierda</string>
     <string name="sintonia_right">Derecha</string>
     <string name="sintonia_rival_point">El %1$s se lleva un punto.</string>
+    <string name="sintonia_zones">4 puntos en el centro, 3 cerca y 2 un poco más lejos.</string>
     <string name="sintonia_max">De %1$d posibles.</string>
     <string name="sintonia_dial">Posición de la aguja</string>
 

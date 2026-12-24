@@ -48,7 +48,7 @@ class FrentePlayTest : PlayTest() {
     @Test
     fun marksCardsWithButtons() {
         open("En la frente")
-        scrollTo("Marcar inclinando el móvil").performClick()
+        scrollTo("Inclinar el móvil en vez de usar botones").performClick()
         tap("Empezar partida")
         tap("Empezar turno")
         wait(5)
