@@ -90,9 +90,13 @@ class RebanoRoom(
             val best = names.indices.filter { it != blackSheep }.maxOf(scores::get)
             return names.indices.singleOrNull { it != blackSheep && scores[it] == best }
         }
+        return leaders().singleOrNull()
+    }
+
+    /** Quienes van primeros y ya han llegado a la meta. */
+    private fun leaders(): List<Int> {
         val best = scores.max()
-        val leaders = names.indices.filter { scores[it] == best && it != blackSheep }
-        return leaders.singleOrNull()?.takeIf { best >= goal }
+        return names.indices.filter { scores[it] == best && best >= goal && it != blackSheep }
     }
 
     private fun nextRound(finish: Boolean) {
@@ -130,6 +134,7 @@ class RebanoRoom(
             .put("blackSheep", blackSheep?.let(names::get).orEmpty())
             .put("scores", scoresToJson(names, scores))
             .put("winner", winner()?.let(names::get).orEmpty())
+            .put("tied", goal != FREE_ROUNDS && leaders().size > 1)
     }
 }
 
@@ -193,6 +198,7 @@ fun RebanoScreen(play: RoomPlay) {
                 if (phase == "RESULT") {
                     val blackSheep = view.getString("blackSheep")
                     if (blackSheep.isNotEmpty()) Hint(stringResource(R.string.rebano_black_sheep, blackSheep))
+                    if (view.getBoolean("tied")) Hint(stringResource(R.string.rebano_tied))
                     RoomScores(view)
                 }
             }

@@ -33,7 +33,11 @@ abstract class PlayTest {
 
     fun tap(text: String) = rule.onNodeWithText(text).performClick()
     fun scrollTo(text: String) = rule.onNodeWithText(text).performScrollTo()
-    fun tapIcon(description: String) = rule.onNodeWithContentDescription(description).performClick()
+    fun tapIcon(description: String) = rule.onNodeWithContentDescription(description).run {
+        // Los de la barra de arriba no están en nada que se desplace.
+        runCatching { performScrollTo() }
+        performClick()
+    }
     fun shows(text: String) = rule.onAllNodesWithText(text).onFirst().assertIsDisplayed()
     fun wait(seconds: Int) = rule.mainClock.advanceTimeBy(seconds * 1000L)
 }

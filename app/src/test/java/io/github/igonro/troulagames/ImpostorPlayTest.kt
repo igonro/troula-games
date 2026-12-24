@@ -25,7 +25,7 @@ class ImpostorPlayTest : PlayTest() {
         // La cuenta atrás se detiene y no se pierde.
         wait(600)
         tap("Seguir hablando")
-        shows("4:59")
+        shows("⏳ 4:59")
         tap("El espía se arriesga a decir el lugar")
         tap("Ha acertado")
         shows("¡Gana el espía!")

@@ -216,6 +216,7 @@ val WebStrings = mapOf(
     "quiz_your_turn" to R.string.quiz_your_turn,
     "rebano_answer" to R.string.rebano_answer,
     "rebano_black_sheep" to R.string.rebano_black_sheep,
+    "rebano_tied" to R.string.rebano_tied,
     "rebano_help" to R.string.rebano_help,
     "rebano_help_once" to R.string.rebano_help_once,
     "respuestas_lie" to R.string.respuestas_lie,

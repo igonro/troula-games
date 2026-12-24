@@ -1088,7 +1088,7 @@ const screens = {
       content: [
         top,
         view.groups.map(it => option(it.wins ? 'right' : '', {}, title(it.text), h('p', null, it.names.join(', ')))),
-        view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), scores(view)],
+        view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), view.tied && hint(t.rebano_tied), scores(view)],
       ],
       actions: hostContinues(),
     }
