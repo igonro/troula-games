@@ -4,9 +4,11 @@ Colección de juegos de fiesta para Android para jugar con amigos y familia, jun
 
 **Sin servidor central:** la partida la lleva el móvil que crea la sala. [Así funciona por internet](docs/online.md).
 
-**Modo tablero:** el Modo Esmorga junta versiones cortas de los juegos en un tablero con dado, monedas y estrellas, todos contra todos o por equipos.
+**Competiciones:** el Modo Esmorga junta versiones cortas de los juegos en un tablero con dado, monedas y estrellas, todos contra todos o por equipos. El Torneo Troula encadena pruebas al azar con una sola clasificación.
 
-**Juegos:** Censurados, El impostor, De más a menos, En la frente, Teléfono escacharrado, Sintonía, La bomba, Trazo sospechoso, Sabelotodo, Pista única, Menuda trola, Oveja negra, Gatillo rápido, La aldea, En clave, Arriba España, Caos cooperativo, Garabato y ¿Qué prefieres?
+**Minijuegos:** diez piques de reflejos, memoria y puntería de menos de un minuto.
+
+**Juegos:** Censurados, El impostor, De más a menos, En la frente, Teléfono escacharrado, Del 1 al 10, Sintonía, La bomba, Trazo sospechoso, Sabelotodo (también con Gatillo rápido), Pista única, Menuda trola, Oveja negra, La aldea, En clave, Arriba España, Caos cooperativo, Garabato y ¿Qué prefieres?
 
 [Novedades de cada versión](CHANGELOG.md) · También disponibles sin conexión en **Ajustes → Novedades**.
 

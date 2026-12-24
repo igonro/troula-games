@@ -60,6 +60,8 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -106,6 +108,8 @@ fun PlayScreen(
     step: Any?,
     /** Equipo al que le toca, que se ve debajo de la cabecera. */
     team: Int? = null,
+    /** De quién es el turno, en el mismo sitio. */
+    turn: Turn? = null,
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) = LeaveGuard(playing, onExit) { leave ->
@@ -113,7 +117,7 @@ fun PlayScreen(
     if (reading) RulesDialog(game) { reading = false }
     // Leer las instrucciones también detiene el tiempo.
     CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading)) {
-        PlayFrame(game, step, team, leave, onHelp = { reading = true }, actions, content)
+        PlayFrame(game, step, team, turn, leave, onHelp = { reading = true }, actions, content)
     }
 }
 
@@ -122,6 +126,7 @@ private fun PlayFrame(
     game: Game,
     step: Any?,
     team: Int?,
+    turn: Turn?,
     leave: () -> Unit,
     onHelp: () -> Unit,
     actions: @Composable ColumnScope.() -> Unit,
@@ -149,6 +154,7 @@ private fun PlayFrame(
             }
         }
         if (team != null) TeamBar(team)
+        if (turn != null) TurnStrip(turn)
         Column(
             Modifier
                 .weight(1f)
@@ -249,6 +255,7 @@ fun Hint(text: String) {
 
 val GoColor = Color(0xFF3FD3A5)
 val WaitColor = Color(0xFFE8857F)
+private val SoonColor = Color(0xFFFFCB3D)
 
 /** Cómo se ve una opción. Solo tienen color la elegida y, al resolver, la correcta y la fallada. */
 enum class Mark { NONE, CHOSEN, RIGHT, WRONG }
@@ -416,6 +423,24 @@ fun TurnBar(name: String, color: Color) {
         Text(
             name,
             Modifier.padding(vertical = 6.dp),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+/** Verde si hay que hacer algo ya, amarilla si queda poco y apagada si solo hay que esperar. */
+@Composable
+private fun TurnStrip(turn: Turn) {
+    val (color, content) = when (turn.kind) {
+        "YOU" -> GoColor to Ink
+        "SOON" -> SoonColor to Ink
+        else -> MaterialTheme.colorScheme.surfaceContainerHighest to MaterialTheme.colorScheme.onSurface
+    }
+    Surface(Modifier.fillMaxWidth(), color = color, contentColor = content) {
+        Text(
+            turn.text,
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleMedium,
         )

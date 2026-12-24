@@ -48,7 +48,7 @@ val RoomMinis = mapOf(
     Game.CATEGORIAS to Mini(R.string.mini_categorias),
     Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3, R.string.mini_team_room_dibuja),
     Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
-)
+) + SoloMinis
 
 fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
     val names = esmorga.names
@@ -77,7 +77,7 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
             decks.draw("basta", decks.cards(R.raw.basta), count)
         }
         Game.DIBUJA -> DibujaRoom(names, 1, turns = 1, active, onBoard = true, team = if (teams) team else emptyList()) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
-        else -> error("$game no está en el tablero")
+        else -> createSolo(game!!, names)
     }
 }
 

@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -94,6 +95,20 @@ class Mini(
     fun help(teams: Boolean) = if (teams) teamHelp else help
 }
 
+/** Las monedas dependen del puesto, como los puntos de un torneo. */
+val SoloMinis = mapOf(
+    Game.SALIDA to Mini(R.string.mini_salida),
+    Game.TRAMPOSOS to Mini(R.string.mini_tramposos),
+    Game.PATATA to Mini(R.string.mini_patata),
+    Game.DIFERENTE to Mini(R.string.mini_diferente),
+    Game.CUENTA to Mini(R.string.mini_cuenta),
+    Game.EXPRES to Mini(R.string.mini_expres),
+    Game.MEMORIA to Mini(R.string.mini_memoria),
+    Game.ECO to Mini(R.string.mini_eco),
+    Game.CRONO to Mini(R.string.mini_crono),
+    Game.TRITURADORA to Mini(R.string.mini_trituradora),
+)
+
 /** Los juegos que se pueden meter en el tablero cuando hay un solo móvil. */
 val OnePhoneMinis = mapOf(
     Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras),
@@ -106,7 +121,7 @@ val OnePhoneMinis = mapOf(
     Game.PREGUNTAS to Mini(R.string.mini_spoken_preguntas),
     Game.DIBUJA to Mini(R.string.mini_dibuja, 3, R.string.mini_team_dibuja),
     Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
-)
+) + SoloMinis
 
 @Composable
 fun MiniGame(game: Game, mini: MiniPlay) {
@@ -130,7 +145,12 @@ fun MiniGame(game: Game, mini: MiniPlay) {
             start = rememberSaveable { dealArtista(mini.names, ArtistaOptions(laps = 1), decks) },
             onEnd = { end -> mini.finish { player -> hiddenCoins(player in end.fakes, !end.fakesWin) } },
         )
-        else -> error("$game no está en el tablero")
+        else -> {
+            val table = remember { OnePhoneTable(mini.names, createSolo(game, mini.names)) }
+            val coins = remember(table.version) { table.engine.coins }
+            LaunchedEffect(coins) { if (coins != null) mini.finish(coins::get) }
+            OnePhonePlay(game, mini.party, table, mini.onExit, onBoard = true)
+        }
     }
 }
 

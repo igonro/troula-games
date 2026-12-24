@@ -44,10 +44,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Juegos de sala en los que se elige cuántas rondas se juegan. */
-private val GamesWithRounds = setOf(Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJA)
+private val GamesWithRounds = setOf(Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJA)
+
+/** Se resuelven en una sola partida. Para competir se juegan varias. */
+private val GamesWithMatches = setOf(Game.IMPOSTOR, Game.ARTISTA, Game.ALDEA, Game.CODIGO)
 
 /** Juegos de sala que tienen algo que elegir antes de empezar. */
-val GamesWithSetup = GamesWithRounds + setOf(Game.ESMORGA, Game.IMPOSTOR, Game.ARTISTA, Game.PREGUNTAS, Game.GATILLO)
+val GamesWithSetup = GamesWithRounds + GamesWithMatches + Tables.keys + setOf(Game.ESMORGA, Game.PREGUNTAS, Game.PISTA, Game.REBANO)
 
 /** Lo que se espera a que haya internet antes de proponer jugar sin él. */
 private const val ONLINE_WAIT_MS = 6_000L
@@ -56,14 +59,21 @@ private const val ADDRESSES_REFRESH_MS = 3_000L
 /** Último juego de la sala y cómo se juega. Se conserva para la siguiente partida. */
 data class RoomOptions(
     val game: Game? = null,
-    val rounds: Int = 5,
+    val table: TableOptions = TableOptions(rounds = 5),
     val impostor: ImpostorOptions = ImpostorOptions(),
     val artista: ArtistaOptions = ArtistaOptions(),
     val esmorga: EsmorgaOptions = EsmorgaOptions(),
     val quiz: QuizOptions = QuizOptions(),
 ) {
-    // En Garabato, en cada ronda dibujan todos.
-    fun choose(game: Game) = if (game == this.game) this else copy(game = game, rounds = if (game == Game.DIBUJA) 2 else 5)
+    fun choose(game: Game) = if (game == this.game) this else copy(game = game, table = Tables[game]?.defaults ?: TableOptions(defaultRounds(game)))
+}
+
+private fun defaultRounds(game: Game) = when (game) {
+    // En cada ronda dibujan todos.
+    Game.DIBUJA -> 2
+    Game.REBANO -> REBANO_GOAL
+    in GamesWithMatches -> FREE_ROUNDS
+    else -> 5
 }
 
 /** Lo que necesita la pantalla de una partida de varios móviles. */
@@ -80,6 +90,8 @@ data class RoomPlay(
     val onLeave: () -> Unit,
     /** Si es un minijuego del Modo Esmorga. Al terminar se vuelve al tablero. */
     val onBoard: Boolean = false,
+    /** Con un solo móvil, hace avanzar el tiempo. En una sala ya lo hace el anfitrión. */
+    val onTick: (() -> Unit)? = null,
 )
 
 /**
@@ -177,7 +189,17 @@ fun RoomScreen(
 }
 
 @Composable
-fun RoomGameScreen(game: Game, play: RoomPlay) = when (game) {
+fun RoomGameScreen(game: Game, play: RoomPlay) {
+    when {
+        play.view.has("ui") -> BlocksScreen(game, play)
+        play.view.optString("phase") == "SERIES" -> SeriesScreen(play)
+        else -> OwnRoomScreen(game, play)
+    }
+}
+
+/** Los juegos que tienen su propia pantalla. */
+@Composable
+private fun OwnRoomScreen(game: Game, play: RoomPlay) = when (game) {
     Game.ESMORGA -> EsmorgaRoomScreen(play)
     Game.TELEFONO -> TelefonoScreen(play)
     Game.RESPUESTAS -> RespuestasScreen(play)
@@ -197,12 +219,13 @@ fun RoomGameScreen(game: Game, play: RoomPlay) = when (game) {
     Game.PREFIERES -> PrefieresScreen(play)
     Game.FRENTE -> FrenteRoomScreen(play)
     Game.SINTONIA -> SintoniaRoomScreen(play)
+    else -> error("$game describe su pantalla con ScreenBuilder")
 }
 
 fun canPlay(options: RoomOptions, state: RoomState?): Boolean {
     val game = options.game ?: return false
     val players = state?.players?.size ?: return false
-    return players in game.minPlayers..game.maxPlayers && (game != Game.ESMORGA || esmorgaGames(RoomMinis, options.esmorga, players).isNotEmpty())
+    return players in game.minPlayers..game.maxPlayers && Tables[game]?.canStart(options.table, players, false) != false && (game != Game.ESMORGA || esmorgaGames(RoomMinis, options.esmorga, players).isNotEmpty())
 }
 
 fun HostRoom.play(party: Party) {
@@ -211,22 +234,30 @@ fun HostRoom.play(party: Party) {
     start(game) { names -> createRoomGame(game, names, options, party.decks) }
 }
 
-private fun createRoomGame(game: Game, names: List<String>, options: RoomOptions, decks: Decks): RoomGame = when (game) {
+/** Con [short] es una prueba de un torneo. */
+fun createRoomGame(game: Game, names: List<String>, options: RoomOptions, decks: Decks, short: Boolean = false): RoomGame {
+    val rounds = options.table.rounds
+    Tables[game]?.let { return it.create(names, options.table, decks, false) }
+    if (!short && game in GamesWithMatches && rounds != FREE_ROUNDS) return matches(game, names, rounds, decks) { createOwnRoom(game, names, options, decks, short) }
+    return createOwnRoom(game, names, options, decks, short)
+}
+
+private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions, decks: Decks, short: Boolean): RoomGame = when (game) {
     Game.ESMORGA -> {
         val games = esmorgaGames(RoomMinis, options.esmorga, names.size)
         val start = startEsmorga(names, options.esmorga.copy(teams = esmorgaTeams(options.esmorga, names.size)), games)
         EsmorgaRoom(start, games, { StarQuizRoom(names, it.active, it.side.members, drawQuestion(decks)) }) { createRoomMini(it, decks) }
     }
     Game.TELEFONO -> TelefonoRoom(names)
-    Game.RESPUESTAS -> RespuestasRoom(names, options.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
-    Game.REBANO -> RebanoRoom(names) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
-    Game.DIBUJA -> DibujaRoom(names, options.rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+    Game.RESPUESTAS -> RespuestasRoom(names, options.table.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
+    Game.REBANO -> RebanoRoom(names, single = short, goal = options.table.rounds) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
+    Game.DIBUJA -> DibujaRoom(names, options.table.rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
     Game.ALDEA -> AldeaRoom(names, roomRoles(names.size).shuffled())
-    Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, options.quiz.count, options.quiz.seconds) {
+    Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO || options.quiz.race, options.quiz.count, options.quiz.seconds) {
         drawQuestion(decks, options.quiz.categories)
     }
-    Game.PISTA -> PistaRoom(names, options.rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
-    Game.CATEGORIAS -> CategoriasRoom(names, options.rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
+    Game.PISTA -> PistaRoom(names, options.table.rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
+    Game.CATEGORIAS -> CategoriasRoom(names, options.table.rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
     Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, options.impostor, decks))
     Game.ARTISTA -> ArtistaRoom(dealArtista(names, options.artista, decks))
@@ -368,12 +399,18 @@ fun RoomSetup(party: Party, game: Game, names: List<String>, onBack: () -> Unit,
             }, enabled = canPlay(options, party.room?.state))
         },
     ) {
-        if (game in GamesWithRounds) Panel { Stepper(stringResource(R.string.rounds), options.rounds, 1..15) { change(options.copy(rounds = it)) } }
+        val rounds = options.table.rounds
+        fun changeRounds(value: Int) = change(options.copy(table = options.table.copy(rounds = value)))
+        if (game in GamesWithRounds) Panel { RoundsChoice(rounds, 1..15, defaultRounds(game), onChange = ::changeRounds) }
+        if (game in GamesWithMatches) Panel { RoundsChoice(rounds, 2..15, 5, R.string.matches, ::changeRounds) }
+        if (game == Game.REBANO) Panel { RoundsChoice(rounds, 3..15, REBANO_GOAL, R.string.goal_points, ::changeRounds) }
+        if (game == Game.PISTA) Panel { Stepper(stringResource(R.string.rounds), rounds, 1..15, ::changeRounds) }
+        if (game in Tables) TableSetup(game, options.table, names.size, onePhone = false) { change(options.copy(table = it)) }
         when (game) {
             Game.IMPOSTOR -> ImpostorSetup(options.impostor, names.size) { change(options.copy(impostor = it)) }
             Game.ESMORGA -> EsmorgaSetup(options.esmorga, names, RoomMinis) { change(options.copy(esmorga = it)) }
             Game.ARTISTA -> ArtistaSetup(options.artista, names.size) { change(options.copy(artista = it)) }
-            Game.PREGUNTAS, Game.GATILLO -> QuizSetup(options.quiz) { change(options.copy(quiz = it)) }
+            Game.PREGUNTAS -> QuizSetup(options.quiz) { change(options.copy(quiz = it)) }
             else -> Unit
         }
     }
@@ -395,6 +432,12 @@ fun peopleNeeded(game: Game, people: Int): String {
 fun Waiting(names: List<String>) {
     Headline(stringResource(R.string.room_waiting))
     Hint(names.joinToString(", "))
+}
+
+/** Sin límite de rondas no se dice cuántas quedan y, si solo hay una, no se dice nada. */
+@Composable
+fun RoundHint(round: Int, rounds: Int) {
+    if (rounds == FREE_ROUNDS) Hint(stringResource(R.string.round, round)) else if (rounds > 1) Hint(stringResource(R.string.round_of, round, rounds))
 }
 
 /** Permite al anfitrión seguir si alguien se ha ido o tarda demasiado. */
@@ -419,6 +462,8 @@ fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
 @Composable
 fun HostNext(play: RoomPlay, label: Int = R.string.next) {
     if (play.isHost) {
+        // Sin límite de rondas, el final lo decide el anfitrión.
+        if (play.view.optInt("rounds", 1) == FREE_ROUNDS) SecondaryButton(stringResource(R.string.end_match), { play.send(JSONObject().put("finish", true)) })
         // En el tablero no hay pantalla final: se vuelve directamente a él.
         val shown = if (play.onBoard && label == R.string.see_result) R.string.next else label
         BigButton(stringResource(shown), { play.send(JSONObject().put("next", true)) })

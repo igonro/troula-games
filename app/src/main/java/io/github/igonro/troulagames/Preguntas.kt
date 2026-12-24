@@ -73,6 +73,8 @@ data class QuizOptions(
     val seconds: Int = 15,
     /** Categorías elegidas, o ninguna si valen todas. */
     val categories: Set<QuizCategory> = emptySet(),
+    /** Gatillo rápido: solo puntúa quien acierta primero. */
+    val race: Boolean = false,
 ) : Serializable
 
 private val QuizSeconds = listOf(10, 15, 20, 30)
@@ -80,7 +82,13 @@ private const val SPOKEN_SECONDS = 30
 
 @Composable
 fun QuizSetup(options: QuizOptions, spoken: Boolean = false, onChange: (QuizOptions) -> Unit) = Panel {
-    Stepper(stringResource(if (spoken) R.string.quiz_count_each else R.string.quiz_count), options.count, 1..30) { onChange(options.copy(count = it)) }
+    if (!spoken) {
+        Choice(stringResource(R.string.variant), listOf(false, true), options.race, { onChange(options.copy(race = it)) }) {
+            stringResource(if (it) R.string.gatillo_name else R.string.quiz_by_points)
+        }
+        Text(stringResource(if (options.race) R.string.gatillo_tagline else R.string.quiz_by_points_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    RoundsChoice(options.count, 1..30, if (spoken) 5 else 10, if (spoken) R.string.quiz_count_each else R.string.quiz_count) { onChange(options.copy(count = it)) }
     if (!spoken) {
         Choice(stringResource(R.string.quiz_seconds), QuizSeconds, options.seconds, { onChange(options.copy(seconds = it)) }) {
             stringResource(R.string.quiz_seconds_short, it)
@@ -112,7 +120,7 @@ private fun QuestionCard(category: QuizCategory, text: String, fontSize: TextUni
 
 /** Pregunta que se responde en voz alta y sin opciones. Después se enseña la solución y el grupo decide si vale. */
 @Composable
-fun SpokenQuestion(party: Party, name: String, question: Question, onExit: () -> Unit, onResult: (hit: Boolean) -> Unit) {
+fun SpokenQuestion(party: Party, name: String, question: Question, onExit: () -> Unit, onFinish: (() -> Unit)? = null, onResult: (hit: Boolean) -> Unit) {
     var revealed by rememberSaveable(question) { mutableStateOf(false) }
     PlayScreen(
         Game.PREGUNTAS,
@@ -132,6 +140,7 @@ fun SpokenQuestion(party: Party, name: String, question: Question, onExit: () ->
                     }, Modifier.weight(1f))
                 }
             } else {
+                if (onFinish != null) SecondaryButton(stringResource(R.string.end_match), onFinish)
                 BigButton(stringResource(R.string.quiz_show_answer), { revealed = true })
             }
         },
@@ -179,10 +188,17 @@ fun PreguntasGame(party: Party, onExit: () -> Unit) {
             PlayersPanel(party.settings, players)
             QuizSetup(options, spoken = true) { options = it }
         }
-        asked != null -> SpokenQuestion(party, names[turn % names.size], asked, onExit) { hit ->
+        asked != null -> SpokenQuestion(
+            party,
+            names[turn % names.size],
+            asked,
+            onExit,
+            // Se para cuando todos han respondido las mismas.
+            onFinish = { question = null }.takeIf { options.count == FREE_ROUNDS && turn > 0 && turn % names.size == 0 },
+        ) { hit ->
             if (hit) scores = scores.mapIndexed { i, it -> if (i == turn % names.size) it + 1 else it }
             turn++
-            question = if (turn < options.count * names.size) drawQuestion(party.decks, options.categories) else null
+            question = if (options.count == FREE_ROUNDS || turn < options.count * names.size) drawQuestion(party.decks, options.categories) else null
         }
         else -> PlayScreen(Game.PREGUNTAS, playing = false, onExit, step = null, actions = { EndActions({ names = emptyList() }, onExit) }) {
             val best = scores.max()
@@ -265,8 +281,8 @@ class QuizRoom(
                 }
                 if (answers.size == names.size || (isHost && action.has("force"))) finish()
             }
-            Phase.RESULT -> if (isHost && action.has("next")) {
-                if (round == count) {
+            Phase.RESULT -> if (isHost && (action.has("next") || action.has("finish"))) {
+                if (round == count || action.has("finish")) {
                     phase = Phase.END
                 } else {
                     round++
@@ -288,7 +304,7 @@ class QuizRoom(
     }
 
     override fun view(player: Int): JSONObject {
-        val view = JSONObject().put("phase", phase.name).put("round", round).put("rounds", count).put("seconds", seconds)
+        val view = JSONObject().put("phase", phase.name).put("round", round).put("rounds", count).put("seconds", seconds).put("race", race)
         if (phase == Phase.END) return view.put("scores", scoresToJson(names, scores))
         view.put("category", question.category.name).put("question", question.text).put("choices", JSONArray(choices)).put("yours", answers[player]?.choice ?: -1)
         if (phase == Phase.ASK) {
@@ -346,7 +362,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
             left--
         }
     }
-    val race = game == Game.GATILLO
+    val race = view.getBoolean("race")
     val winners = if (asking) emptyList() else view.getJSONArray("winners").strings()
     val gain = view.optInt("gain")
     LaunchedEffect(asking) { if (!asking) if (gain > 0) effects.hit() else effects.foul() }
@@ -358,12 +374,12 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
         play.onLeave,
         step = listOf(round, phase),
         actions = {
-            if (!asking) HostNext(play, if (round < rounds) R.string.next else R.string.see_result) else if (yours >= 0) ForceButton(play)
+            if (!asking) HostNext(play, if (round != rounds) R.string.next else R.string.see_result) else if (yours >= 0) ForceButton(play)
         },
     ) {
         when {
             asking -> {
-                if (shownAt > 0) Clock(left, effects) else if (rounds > 1) Hint(stringResource(R.string.quiz_number, round, rounds))
+                if (shownAt > 0) Clock(left, effects) else if (rounds > 1) Hint(stringResource(R.string.quiz_number, round, rounds)) else if (rounds == FREE_ROUNDS) Hint(stringResource(R.string.round, round))
             }
             race && winners.isEmpty() -> Headline(stringResource(R.string.quiz_race_nobody))
             race -> {

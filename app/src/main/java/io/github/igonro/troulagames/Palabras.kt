@@ -66,8 +66,10 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                     { state = TeamTurns(seconds, rounds, List(teams) { 0 }) },
                     enabled = seconds in TurnSeconds,
                 )
-                TeamTurns.Phase.READY ->
+                TeamTurns.Phase.READY -> {
+                    if (current.canFinish) SecondaryButton(stringResource(R.string.end_match), { state = current.finish() })
                     BigButton(stringResource(R.string.start_turn), { state = current.start(draw()) })
+                }
                 TeamTurns.Phase.PLAY -> PlayActions(MAX_PASSES - current.played.count { it.outcome == Outcome.PASS }) { outcome ->
                     when (outcome) {
                         Outcome.HIT -> party.effects.hit()
@@ -92,13 +94,13 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                 }
                 Panel {
                     TeamsStepper(teams) { teams = it }
-                    Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
+                    RoundsChoice(rounds, 1..10, 3) { rounds = it }
                     SecondsChoice(seconds) { seconds = it }
                 }
             }
             TeamTurns.Phase.READY -> {
                 NextTeam(current.team)
-                Hint(stringResource(R.string.round_of, current.round, current.rounds))
+                RoundHint(current.round, current.rounds)
                 Hint(stringResource(R.string.palabras_ready))
                 TeamScores(current.scores)
             }

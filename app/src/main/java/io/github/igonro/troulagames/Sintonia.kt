@@ -116,7 +116,12 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.start_match), { state = Sintonia(rounds, List(teams) { 0 }) })
-                Sintonia.Phase.READY -> BigButton(stringResource(R.string.sintonia_see_target), { state = newClue(current) })
+                Sintonia.Phase.READY -> {
+                    if (current.rounds == FREE_ROUNDS && current.turn > 0 && current.team == 0) {
+                        SecondaryButton(stringResource(R.string.end_match), { state = current.copy(phase = Sintonia.Phase.END) })
+                    }
+                    BigButton(stringResource(R.string.sintonia_see_target), { state = newClue(current) })
+                }
                 Sintonia.Phase.CLUE -> {
                     SecondaryButton(stringResource(R.string.sintonia_change), { state = newClue(current) })
                     BigButton(stringResource(R.string.hide), { state = current.copy(phase = Sintonia.Phase.GUESS) })
@@ -144,12 +149,16 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
     ) {
         when (current?.phase) {
             null -> Panel {
-                TeamsStepper(teams, 1..TeamCounts.last) { teams = it }
-                Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
+                TeamsStepper(teams, 1..TeamCounts.last) {
+                    teams = it
+                    // En cooperativo se juega contra una puntuación máxima, así que hace falta un final.
+                    if (it == 1 && rounds == FREE_ROUNDS) rounds = 5
+                }
+                if (teams == 1) Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it } else RoundsChoice(rounds, 1..10, 3) { rounds = it }
             }
             Sintonia.Phase.READY -> {
                 if (current.teams > 1) NextTeam(current.team) else Headline(stringResource(R.string.your_turn))
-                Hint(stringResource(R.string.round_of, current.round, current.rounds))
+                RoundHint(current.round, current.rounds)
                 Hint(stringResource(R.string.sintonia_ready))
                 if (current.teams > 1) {
                     TeamScores(current.scores)

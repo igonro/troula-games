@@ -115,6 +115,30 @@ button.duel.go { background: #3FD3A5; }
 .option.wrong { background: #E8857F; color: var(--ink); }
 .option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
+.strip { background: var(--strong-panel); text-align: center; font: 19px/1.3 Lilita, sans-serif; padding: 8px 16px; position: sticky; top: 0; z-index: 1; }
+.strip.you { background: #3FD3A5; color: var(--ink); }
+.strip.soon { background: #FFCB3D; color: var(--ink); }
+/* Piezas de los juegos que describe el anfitrión. */
+.card .big, .panel h2 { white-space: pre-line; }
+.card .sub { text-align: center; white-space: pre-line; margin-top: 8px; }
+.meter { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.meter div { height: 100%; background: var(--primary); transition: width .4s; }
+.meter .low { background: var(--error); }
+.grid { display: grid; }
+.cell { min-width: 0; min-height: 0; aspect-ratio: 1; padding: 1px; border: 0; border-radius: 10px; overflow: hidden; background: var(--strong-panel); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font: bold 16px/1.1 system-ui, sans-serif; white-space: normal; overflow-wrap: normal; }
+.cell.flat { aspect-ratio: auto; height: 52px; }
+.cell small { font-size: 12px; font-weight: normal; }
+button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
+.cell.dim { opacity: .45; }
+.cell.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.right { background: #3FD3A5; color: var(--ink); }
+.cell.wrong { background: #E8857F; color: var(--ink); }
+.option small { display: block; font: 15px/1.3 system-ui, sans-serif; }
+.option { white-space: pre-line; }
+.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; }
+.letters > div { display: flex; gap: 3px; }
+.letters span { width: var(--size); height: calc(var(--size) * 1.25); border-radius: 5px; background: var(--strong-panel); display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; }
+.letters .hidden { background: var(--primary); }
 .option.reply { min-height: 52px; padding-top: 6px; padding-bottom: 6px; font-size: 18px; margin-top: -6px; }
 .word { font: 21px/1.3 Lilita, sans-serif; text-align: center; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
@@ -425,7 +449,8 @@ function clueError(clue, word) {
 const hostName = () => room.players[0].name
 const hostContinues = () => hint(f(t.host_continues, hostName()))
 const waiting = names => [big(t.room_waiting), hint(names.join(', '))]
-const roundOf = view => view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
+/** Sin límite de rondas no se dice cuántas quedan. */
+const roundOf = view => view.rounds === 0 ? hint(f(t.round, view.round)) : view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
 const scores = view => panel([...view.scores].sort((a, b) => b.points - a.points)
   .map(it => h('div', { class: 'row' }, h('span', null, it.name), h('strong', null, it.points))))
 function result(view) {
@@ -658,7 +683,7 @@ function quiz(view, isRace) {
   const { phase, round, rounds, choices } = view
   if (phase === 'END') return { content: result(view), actions: hostContinues() }
   const asking = phase === 'ASK'
-  const top = rounds > 1 && hint(f(t.quiz_number, round, rounds))
+  const top = rounds > 1 ? hint(f(t.quiz_number, round, rounds)) : roundOf(view)
   // No se usa write() porque ya se está pintando la pantalla.
   const arrived = boxes[scope + 'arrived' + round] = read('arrived' + round, Date.now())
   const wait = arrived + view.read - Date.now()
@@ -699,14 +724,151 @@ function quiz(view, isRace) {
   }
 }
 
+// ——— Juegos que describen su pantalla en el anfitrión (ScreenBuilder). Aquí solo se pintan sus piezas. ———
+
+let audio = null
+/** El navegador solo deja sonar después de tocar la pantalla. */
+addEventListener('pointerdown', () => {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)()
+    if (audio.state === 'suspended') audio.resume()
+  } catch (_) { /* Sin sonido. */ }
+}, true)
+const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], boom: [700, 90, 120, 60, 200, 45, 500] }
+function play(name) {
+  if (!tunes[name] || document.visibilityState !== 'visible') return
+  const [vibration, ...notes] = tunes[name]
+  if (vibration && navigator.vibrate) navigator.vibrate(vibration)
+  if (!audio || audio.state !== 'running') return
+  let at = audio.currentTime
+  for (let i = 0; i < notes.length; i += 2) {
+    const wave = audio.createOscillator()
+    const volume = audio.createGain()
+    const end = at + notes[i + 1] / 1000
+    wave.frequency.value = notes[i]
+    volume.gain.setValueAtTime(0.2, at)
+    volume.gain.linearRampToValueAtTime(0, end)
+    wave.connect(volume).connect(audio.destination)
+    wave.start(at)
+    wave.stop(end)
+    at = end
+  }
+}
+
+/** Lo que se está haciendo en la pantalla actual: casillas tocadas, textos y cuánto lleva a la vista. */
+let local = {}
+let lastSound = ''
+let lastTurn = ''
+let lastLeft = 0
+let frameTimer = 0
+function blocks(view) {
+  const key = scope + view.step
+  if (local.key !== key) local = { key, start: performance.now(), picks: [], errors: 0, last: -1, fields: {}, sent: false }
+  const state = local
+  const frames = view.frames || []
+  let wait = frames.reduce((sum, it) => sum + it.ms, 0)
+  const elapsed = performance.now() - state.start
+  let shown = view
+  let passed = 0
+  clearTimeout(frameTimer)
+  for (const frame of frames) {
+    passed += frame.ms
+    if (elapsed < passed) {
+      shown = frame
+      frameTimer = setTimeout(render, passed - elapsed)
+      break
+    }
+  }
+  const act = action => send({ ...action, ms: Math.max(0, Math.round(performance.now() - state.start - wait)), ...('item' in view && { item: view.item }) })
+  if (shown === view && view.auto && !state.sent) {
+    state.sent = true
+    act(view.auto)
+  }
+  const kind = view.turn ? view.turn.kind : ''
+  if (kind === 'YOU' && lastTurn !== 'YOU') play('turn')
+  lastTurn = kind
+  if (view.sound && view.sound !== lastSound) play(view.sound.split(':')[0])
+  lastSound = view.sound || ''
+  if (view.left !== lastLeft && view.left > 0 && view.left <= 5) play('tick')
+  lastLeft = view.left
+  const paint = (it, i) => ({ ...drawn[it.t](it, act, state), key: i })
+  return {
+    step: view.step,
+    turn: view.turn,
+    content: ['left' in view && seconds(view.left), shown.ui.map(paint)],
+    actions: [
+      shown.actions.map(it => it.t === 'hint' ? hint(it.text) : button(it.text,
+        () => act({ ...it.act, ...(it.needs && { [it.needs]: (state.fields[it.needs] || '').trim() }) }),
+        { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || it.needs && !(state.fields[it.needs] || '').trim() })),
+      view.phase === 'END' && hostContinues(),
+    ],
+  }
+}
+const dressed = (it, name) => [name, it.mark && it.mark.toLowerCase(), it.dim && 'dim'].filter(Boolean).join(' ')
+const colored = it => it.color ? `;background:${it.color};color:var(--ink)` : ''
+const drawn = {
+  big: it => big(it.text),
+  title: it => h('h2', { class: 'center' }, it.text),
+  hint: it => hint(it.text),
+  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `background:${it.color}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
+  panel: it => panel(it.title && title(it.title), it.lines.map(line => {
+    const tag = line.strong ? 'strong' : 'span'
+    return h('div', { class: 'row' }, h(tag, null, line.text), h(tag, null, line.value))
+  })),
+  progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
+  options: (it, act) => h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
+    option((cell.mark || '').toLowerCase(), { class: cell.dim ? 'dim' : '', onclick: cell.act && (() => act(cell.act)) }, cell.text, cell.sub && h('small', null, cell.sub)))),
+  grid(it, act, state) {
+    const gap = it.columns > 6 ? 3 : 6
+    const order = it.order || []
+    const pick = i => {
+      if (state.picks.length === it.pick) return
+      state.last = i
+      if (order.length && order[state.picks.length] !== i) state.errors++
+      else if (state.picks.includes(i) && !it.repeats) { if (!order.length) state.picks = state.picks.filter(other => other !== i) }
+      else {
+        state.picks = [...state.picks, i]
+        if (state.picks.length === it.pick) act({ picks: state.picks, errors: state.errors })
+      }
+      render()
+    }
+    return h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:${gap}px` }, it.cells.map((cell, i) => {
+      const picked = state.picks.includes(i)
+      const mark = picked && it.pick && (!it.repeats || state.last === i) ? 'CHOSEN' : picked && it.pick ? '' : cell.mark
+      const onclick = it.pick ? () => pick(i) : cell.act && (() => act(cell.act))
+      const sub = picked && it.numbered ? state.picks.indexOf(i) + 1 : cell.sub
+      const length = Math.max(1, [...cell.text].length)
+      // La letra se calcula para que quepa siempre.
+      const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
+      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, it.flat ? 'cell flat' : 'cell'), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
+        cell.text && h('span', { style: `font-size:max(9px, min(${it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.55 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
+    }))
+  },
+  letters(it) {
+    const longest = Math.max(9, ...it.words.map(word => word.length))
+    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 32px - ${3 * longest}px) / ${longest}))` },
+      it.words.map(word => h('div', null, [...word].map(letter => h('span', { class: letter === '_' ? 'hidden' : '' }, letter === '_' ? '' : letter)))))
+  },
+  field: (it, act, state) => field(it.label, state.fields[it.id] || '', it.max, value => { state.fields[it.id] = it.number ? value.replace(/\D/g, '') : value }, it.number ? { inputmode: 'numeric' } : {}),
+}
+
+/** Los juegos comunes traen su pantalla descrita, y en un torneo dentro va la de cada prueba. */
+function draw(name, view) {
+  if (view.ui) return blocks(view)
+  if (view.phase !== 'SERIES') return screens[name](view)
+  scope += view.step + '-'
+  const screen = draw(view.game, view.mini)
+  return { ...screen, game: view.game, step: [view.step, view.mini.phase, !!view.mini.done, screen.step].join() }
+}
+
 /** Cada juego recibe lo que ve este jugador y devuelve el contenido y los botones de abajo. */
 const screens = {
   ESMORGA(view) {
     const game = view.state
     if (view.mini) {
       scope = `mini${game.played}-`
-      const [name, draw] = { DUEL: ['ESMORGA', duel], QUIZ: ['PREGUNTAS', starQuiz] }[game.phase] || [game.game, screens[game.game]]
-      const screen = draw(view.mini)
+      const [name, paint] = { DUEL: ['ESMORGA', duel], QUIZ: ['PREGUNTAS', starQuiz] }[game.phase] || [game.game, mini => draw(game.game, mini)]
+      const screen = paint(view.mini)
       return { ...screen, game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
     }
     const { phase } = game
@@ -864,7 +1026,7 @@ const screens = {
     }
   },
 
-  PREGUNTAS(view) { return quiz(view, false) },
+  PREGUNTAS(view) { return quiz(view, view.race) },
   GATILLO(view) { return quiz(view, true) },
 
   RESPUESTAS(view) {
@@ -900,11 +1062,11 @@ const screens = {
   },
 
   REBANO(view) {
-    if (view.phase === 'END') return { content: [big(f(t.winner, view.winner)), scores(view)], actions: hostContinues() }
+    if (view.phase === 'END') return { content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view)], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
     // Sin meta es una sola pregunta del Modo Esmorga.
-    const top = [view.goal > 0 && hint(f(t.round, view.round)), title(view.question)]
+    const top = [view.rounds !== 1 && hint(f(t.round, view.round)), title(view.question)]
     if (view.done) return { content: [top, waiting(view.waiting)] }
     if (view.phase === 'WRITE') {
       return {
@@ -998,7 +1160,7 @@ const screens = {
 
   CATEGORIAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
-    if (view.phase === 'RESULT') return { content: [view.rounds > 1 && big(f(t.round_of, view.round, view.rounds)), scores(view)], actions: hostContinues() }
+    if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view)], actions: hostContinues() }
     if (view.phase === 'WRITE') {
       const key = 'draft' + view.round
       const draft = read(key, view.categories.map(() => ''))
@@ -1302,7 +1464,7 @@ function render() {
   const inside = status === 'CONNECTED' && room
   const playing = inside && room.game && room.view
   if (!playing || !room.view.state || room.view.state.phase !== 'MOVE') rollStart = 0
-  const screen = !inside ? outside() : !room.game ? lobby() : playing ? screens[room.game](room.view) : { content: hint(t.room_wait_game) }
+  const screen = !inside ? outside() : !room.game ? lobby() : playing ? draw(room.game, room.view) : { content: hint(t.room_wait_game) }
   // En el Modo Esmorga, la cabecera y las instrucciones son las del minijuego.
   const game = inside && room.game && games[screen.game || room.game]
   const view = game && room.view || {}
@@ -1310,6 +1472,7 @@ function render() {
   patch(document.getElementById('app'), [
     h('header', null, game && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
+    screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),
     game && reading && h('div', { class: 'dialog', key: 'rules' },

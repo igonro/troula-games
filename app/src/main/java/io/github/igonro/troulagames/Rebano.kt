@@ -16,7 +16,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 private const val MAX_ANSWER = 40
-private const val REBANO_GOAL = 8
+const val REBANO_GOAL = 8
 
 /** Monedas en el Modo Esmorga por acertar con la mayoría y las que pierde quien responde lo más raro. */
 private const val HERD_COINS = 3
@@ -27,6 +27,8 @@ class RebanoRoom(
     private val names: List<String>,
     /** Una sola pregunta, en lugar de seguir hasta que alguien llegue a la meta. */
     private val single: Boolean = false,
+    /** Puntos para ganar, o [FREE_ROUNDS] si se juega hasta que el anfitrión quiera. */
+    private val goal: Int = REBANO_GOAL,
     private val draw: () -> String,
 ) : RoomGame {
     private enum class Phase { WRITE, REVIEW, RESULT, END }
@@ -56,7 +58,7 @@ class RebanoRoom(
                 action.optJSONArray("merge")?.let { merge(it.optInt(0, -1), it.optInt(1, -1)) }
                 if (action.has("next")) score()
             }
-            Phase.RESULT -> if (isHost && action.has("next")) nextRound()
+            Phase.RESULT -> if (isHost && (action.has("next") || action.has("finish"))) nextRound(action.has("finish"))
             Phase.END -> Unit
         }
     }
@@ -83,13 +85,18 @@ class RebanoRoom(
     }
 
     private fun winner(): Int? {
+        if (goal == FREE_ROUNDS) {
+            if (phase != Phase.END) return null
+            val best = names.indices.filter { it != blackSheep }.maxOf(scores::get)
+            return names.indices.singleOrNull { it != blackSheep && scores[it] == best }
+        }
         val best = scores.max()
         val leaders = names.indices.filter { scores[it] == best && it != blackSheep }
-        return leaders.singleOrNull()?.takeIf { best >= REBANO_GOAL }
+        return leaders.singleOrNull()?.takeIf { best >= goal }
     }
 
-    private fun nextRound() {
-        if (single || winner() != null) {
+    private fun nextRound(finish: Boolean) {
+        if (single || finish || winner() != null) {
             phase = Phase.END
             return
         }
@@ -101,7 +108,7 @@ class RebanoRoom(
 
     override fun view(player: Int): JSONObject {
         val view = JSONObject().put("phase", phase.name).put("round", round).put("question", question)
-            .put("goal", if (single) 0 else REBANO_GOAL)
+            .put("goal", if (single) 0 else goal).put("rounds", if (single) 1 else goal)
         if (phase == Phase.WRITE) {
             return view
                 .put("done", player in answers)
@@ -155,7 +162,8 @@ fun RebanoScreen(play: RoomPlay) {
         },
     ) {
         if (phase == "END") {
-            Headline(stringResource(R.string.winner, view.getString("winner")))
+            val winner = view.getString("winner")
+            Headline(if (winner.isEmpty()) stringResource(R.string.tie) else stringResource(R.string.winner, winner))
             RoomScores(view)
             return@PlayScreen
         }

@@ -2,6 +2,19 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Torneo Troula: pruebas cortas de distintos juegos, elegidas al azar, y un solo campeón. Con un móvil o con uno por persona.
+- Minijuegos: diez piques de menos de un minuto, como Salida nula, Patata caliente o La trituradora. También salen en el Modo Esmorga.
+- Del 1 al 10: improvisa una respuesta que valga tu número secreto y deja que el capitán adivine el orden.
+- En casi todos los juegos puedes elegir entre Libre, para jugar hasta que os canséis, y Competición, con rondas y un ganador.
+
+### 🚀 Mejoras
+
+- La pantalla de inicio está ordenada en competiciones, juegos y minijuegos, y puedes filtrar por tipo de juego. En cada tarjeta se ve cuánto dura una partida.
+- Gatillo rápido es ahora una modalidad de Sabelotodo.
+- Al preparar el Modo Esmorga puedes quitar todos los juegos de una vez y elegir solo los que quieras.
+
 ## [0.33.0] - 2026-12-23
 
 ### 🚀 Mejoras

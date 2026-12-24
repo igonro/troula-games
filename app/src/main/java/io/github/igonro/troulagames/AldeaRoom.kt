@@ -33,6 +33,10 @@ class AldeaRoom(private val names: List<String>, roles: List<AldeaRole>) : RoomG
 
     /** A quién ha disparado el cazador, hasta el siguiente amanecer. */
     private var shot: Int? = null
+    private var closed = false
+
+    /** El pueblo o los lobos, que ganan todos a la vez, vivos o no. */
+    override val coins get() = if (closed) names.indices.map { if ((role(it) != AldeaRole.WOLF) == game.villageWins) 1 else 0 } else null
 
     private fun role(player: Int) = game.roles[player]
     private val wolves get() = game.alive.filter { role(it) == AldeaRole.WOLF }
@@ -66,7 +70,8 @@ class AldeaRoom(private val names: List<String>, roles: List<AldeaRole>) : RoomG
                 if (choices.keys.containsAll(game.alive) || force) endVote()
             }
             Phase.OUT -> if (next) advance(game.afterVote())
-            Phase.VOTE, Phase.END -> Unit
+            Phase.VOTE -> Unit
+            Phase.END -> closed = next
         }
     }
 

@@ -82,7 +82,7 @@ class DibujaRoom(
                 }
                 if (winners.size == (if (team.isEmpty()) guessers.size else 1) || (isHost && action.has("timeUp"))) finishTurn()
             }
-            Phase.RESULT -> if (isHost && action.has("next")) nextTurn()
+            Phase.RESULT -> if (isHost && (action.has("next") || action.has("finish"))) nextTurn(action.has("finish"))
             Phase.END -> Unit
         }
     }
@@ -106,8 +106,8 @@ class DibujaRoom(
         phase = Phase.RESULT
     }
 
-    private fun nextTurn() {
-        if (++turn == turns) {
+    private fun nextTurn(finish: Boolean) {
+        if (++turn == turns || finish) {
             phase = Phase.END
             return
         }
@@ -173,8 +173,7 @@ fun DibujaScreen(play: RoomPlay) {
         }
         val word = view.getString("word")
         if (phase == "RESULT") {
-            val rounds = view.getInt("rounds")
-            if (rounds > 1) Hint(stringResource(R.string.round_of, view.getInt("round"), rounds))
+            RoundHint(view.getInt("round"), view.getInt("rounds"))
             WordCard(word, Game.DIBUJA.color)
             RoomScores(view)
             WatchedDrawing(view)

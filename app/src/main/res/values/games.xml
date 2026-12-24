@@ -232,4 +232,110 @@
         <item>Que empiece a defenderse la minoría. Si convence a alguien, volved a votar.</item>
         <item>No hay puntos ni ganadores: lo divertido es discutir.</item>
     </string-array>
+    <string name="torneo_name">Torneo Troula</string>
+    <string name="torneo_tagline">Varias pruebas y un solo campeón.</string>
+    <string-array name="torneo_steps">
+        <item>Es una competición con pruebas cortas de distintos juegos, elegidas al azar entre las que se pueden jugar siendo los que sois.</item>
+        <item>Antes de cada prueba se explica qué hay que hacer.</item>
+        <item>Al terminar cada una se reparten puntos según el puesto: 5 para el primero, 3 para el segundo, 2 para el tercero y 1 para los siguientes. El último no se lleva nada.</item>
+        <item>Si varias personas empatan, se llevan todas los mismos puntos.</item>
+        <item>Gana quien más puntos tenga después de la última prueba.</item>
+        <item># Libre y competición</item>
+        <item>En una competición elegís cuántas pruebas hay. En el modo libre seguís hasta que queráis parar.</item>
+    </string-array>
+    <string name="minis_name">Minijuegos</string>
+    <string name="minis_tagline">Diez piques de menos de un minuto.</string>
+    <string-array name="minis_steps">
+        <item>Son pruebas rápidas de reflejos, memoria y puntería. Salen al azar y todos hacéis exactamente la misma.</item>
+        <item>Antes de cada una se explica qué hay que hacer.</item>
+        <item>Al terminar se reparten puntos según el puesto: 5, 3, 2 y 1. El último no se lleva nada.</item>
+        <item>En la preparación puedes quitar los que no os gusten.</item>
+        <item># Con un móvil</item>
+        <item>Os lo vais pasando y cada uno hace la prueba cuando le toca.</item>
+        <item># Con un móvil por persona</item>
+        <item>Jugáis todos a la vez, cada uno en su pantalla.</item>
+    </string-array>
+    <string name="diez_name">Del 1 al 10</string>
+    <string name="diez_tagline">Respuestas de menos a más locas.</string>
+    <string-array name="diez_steps">
+        <item>En cada ronda hay un capitán. Los demás reciben un número secreto del 1 al 10, todos distintos.</item>
+        <item>Sale una situación, como «Algo que llevarías a una isla desierta», y lo que significa un 1 y un 10.</item>
+        <item>Por turnos, cada uno improvisa en voz alta una respuesta que valga su número. No se puede decir el número.</item>
+        <item>El capitán escucha, puede preguntar y ordena a los demás de menos a más tocando sus nombres.</item>
+        <item>Quien queda en su sitio gana un punto, y el capitán gana uno por cada acierto. Después cambia el capitán.</item>
+        <item># Con un móvil</item>
+        <item>Os lo pasáis para ver los números a solas y después se queda con el capitán.</item>
+        <item># Con un móvil por persona</item>
+        <item>Cada uno ve su número en su pantalla.</item>
+    </string-array>
+    <string name="salida_name">Salida nula</string>
+    <string name="salida_tagline">Toca en cuanto se ponga verde.</string>
+    <string-array name="salida_steps">
+        <item>Espera a que la pantalla cambie a verde y tócala lo más rápido que puedas.</item>
+        <item>Si tocas antes de tiempo, sumas 2 segundos.</item>
+        <item>Son 3 intentos. Gana quien menos tiempo sume.</item>
+    </string-array>
+    <string name="tramposos_name">Colores tramposos</string>
+    <string name="tramposos_tagline">No hagas lo primero que piensas.</string>
+    <string-array name="tramposos_steps">
+        <item>Lee bien qué se pide: unas veces hay que tocar lo contrario y otras, el color de la tarjeta en lugar de lo que pone.</item>
+        <item>Cada fallo suma 2 segundos.</item>
+        <item>Gana quien menos tiempo sume en 8 pruebas.</item>
+    </string-array>
+    <string name="patata_name">Patata caliente</string>
+    <string name="patata_tagline">Que no te queme a ti.</string>
+    <string-array name="patata_steps">
+        <item>Quien tiene la patata busca el dibujo que se le pide y la pasa a otra persona al azar.</item>
+        <item>Nadie sabe cuándo quema. Quien la tenga en ese momento se lleva una quemadura.</item>
+        <item>Se juegan 3 patatas. Gana quien menos se queme.</item>
+    </string-array>
+    <string name="diferente_name">El diferente</string>
+    <string name="diferente_tagline">Encuentra al que no encaja.</string>
+    <string-array name="diferente_steps">
+        <item>Todos los dibujos son iguales menos uno. Tócalo.</item>
+        <item>Cada fallo suma 2 segundos y cada vez hay más dibujos.</item>
+        <item>Gana quien menos tiempo sume.</item>
+    </string-array>
+    <string name="cuenta_name">Cuenta y calla</string>
+    <string name="cuenta_tagline">¿Cuántos había?</string>
+    <string-array name="cuenta_steps">
+        <item>Verás un montón de dibujos durante un momento.</item>
+        <item>Después se pregunta cuántos había de uno de ellos.</item>
+        <item>Cada fallo suma 4 segundos. Gana quien menos tiempo sume.</item>
+    </string-array>
+    <string name="expres_name">Orden exprés</string>
+    <string name="expres_tagline">Del 1 al 12, sin perder un segundo.</string>
+    <string-array name="expres_steps">
+        <item>Toca los números en orden, del 1 al 12. Después, las letras de la A a la L.</item>
+        <item>Cada fallo suma 1 segundo.</item>
+        <item>Gana quien menos tarde.</item>
+    </string-array>
+    <string name="memoria_name">Memoria flash</string>
+    <string name="memoria_tagline">Mira, recuerda y toca.</string>
+    <string-array name="memoria_steps">
+        <item>Se iluminan varias casillas durante un momento.</item>
+        <item>Cuando se apaguen, toca las mismas.</item>
+        <item>Cada fallo suma 2 segundos. Gana quien menos tiempo sume.</item>
+    </string-array>
+    <string name="eco_name">Eco de colores</string>
+    <string name="eco_tagline">Repite la secuencia.</string>
+    <string-array name="eco_steps">
+        <item>Los colores se encienden uno detrás de otro.</item>
+        <item>Repítelos en el mismo orden. Cada vez hay uno más.</item>
+        <item>Cada fallo suma 2 segundos. Gana quien menos tiempo sume.</item>
+    </string-array>
+    <string name="crono_name">Cronómetro ciego</string>
+    <string name="crono_tagline">Cuenta los segundos en la cabeza.</string>
+    <string-array name="crono_steps">
+        <item>Hay que parar el reloj en un segundo exacto, pero solo se ve al principio.</item>
+        <item>Sigue contando en la cabeza y toca «¡Parar!».</item>
+        <item>Son 3 intentos. Gana quien menos se equivoque en total.</item>
+    </string-array>
+    <string name="trituradora_name">La trituradora</string>
+    <string name="trituradora_tagline">Cobra antes de que lo destroce.</string>
+    <string-array name="trituradora_steps">
+        <item>El premio va subiendo, pero en cualquier momento la máquina lo tritura.</item>
+        <item>Toca «¡Cobrar ya!» para llevártelo. Si esperas demasiado, no te llevas nada.</item>
+        <item>Son 3 premios. Gana quien más monedas junte.</item>
+    </string-array>
 </resources>

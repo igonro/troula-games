@@ -36,6 +36,8 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
 
     private fun members(team: CodeColor) = names.indices.filter { teams[it] == team }
     private fun guide(team: CodeColor) = members(team).let { all -> chosenGuides[team]?.takeIf { it in all } ?: all.firstOrNull() }
+    private var closed = false
+    override val coins get() = if (closed) teams.map { if (it == game?.winner) 1 else 0 } else null
     private val ready get() = Teams.all { members(it).size >= 2 }
 
     override fun act(player: Int, action: JSONObject) {
@@ -67,7 +69,10 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
                 }
             }
             // Los equipos se conservan para la revancha.
-            Phase.END -> if (isHost && action.has("again")) null else current
+            Phase.END -> {
+                closed = isHost && action.has("next")
+                if (isHost && action.has("again")) null else current
+            }
         }
     }
 

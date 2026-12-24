@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import android.app.Application
 import android.content.Context
 import androidx.annotation.RawRes
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,6 +22,9 @@ class Party(private val application: Application) : ViewModel() {
     var room by mutableStateOf<Room?>(null)
         private set
     var roomOptions by mutableStateOf(RoomOptions())
+
+    /** Partida que se juega pasando este móvil, si es de uno de los juegos de [Tables]. */
+    var table by mutableStateOf<OnePhoneTable?>(null)
     private var announcement: RoomAnnouncement? = null
 
     /** Entrada por internet a la sala de este móvil. */
@@ -85,6 +89,11 @@ class Party(private val application: Application) : ViewModel() {
 class Decks(private val context: Context) {
     private val seen = context.getSharedPreferences("decks", Context.MODE_PRIVATE)
     private val loaded = HashMap<Int, Map<String, List<String>>>()
+
+    fun text(@StringRes id: Int) = context.getString(id)
+
+    /** Las instrucciones básicas, sin los apartados de cada modalidad. */
+    fun steps(game: Game) = rulesSections(context.resources.getStringArray(game.steps).toList()).first().steps
 
     fun sections(@RawRes file: Int): Map<String, List<String>> = loaded.getOrPut(file) {
         context.resources.openRawResource(file).bufferedReader().useLines(::parseDeck)

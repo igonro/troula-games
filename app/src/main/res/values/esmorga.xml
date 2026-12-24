@@ -28,9 +28,6 @@
     <string name="esmorga_everyone">Todos contra todos</string>
     <string name="esmorga_by_teams">Por equipos</string>
     <string name="esmorga_teams_need">Para jugar por equipos hacen falta al menos 4 personas.</string>
-    <string name="esmorga_games">Juegos del tablero</string>
-    <string name="esmorga_games_help">Tocad los que no queráis para quitarlos.</string>
-    <string name="esmorga_no_games">Elegid al menos un juego.</string>
     <string name="esmorga_bonus">Estrellas de premio al final</string>
     <plurals name="esmorga_minutes">
         <item quantity="one">Durará más o menos %1$d minuto.</item>
@@ -182,4 +179,14 @@
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
+    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro. Que no os queme. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
+    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 monedas y los siguientes, 3, 2 y 1.</string>
 </resources>

@@ -7,7 +7,6 @@ import android.util.Base64
 import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import org.json.JSONArray
 import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
@@ -320,20 +319,20 @@ private fun webData(resources: Resources): JSONObject {
         .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
         .put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close))
     // Los demás se pintan de un solo color.
-    val dieColors = JSONArray(listOf(Ink.toCss(), Color.White.toCss()))
+    val dieColors = JSONArray(listOf(Ink.css(), Color.White.css()))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
         icons.put(it.name, vectorIcon(resources, it.icon).apply { if (it == Game.ESMORGA) put("colors", dieColors) })
         games.put(
             it.name,
-            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.toCss())
+            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css())
                 .put("steps", JSONArray(resources.getStringArray(it.steps))),
         )
     }
     val penNames = resources.getStringArray(R.array.pen_colors)
-    val pens = PenColors.mapIndexed { pen, color -> JSONObject().put("color", color.toCss()).put("name", penNames.getOrNull(pen)) }
+    val pens = PenColors.mapIndexed { pen, color -> JSONObject().put("color", color.css()).put("name", penNames.getOrNull(pen)) }
     val codes = JSONObject()
     CodeColor.entries.forEach {
-        codes.put(it.name, JSONObject().put("label", resources.getString(it.label)).put("color", it.color.toCss()).put("text", it.contentColor.toCss()))
+        codes.put(it.name, JSONObject().put("label", resources.getString(it.label)).put("color", it.color.css()).put("text", it.contentColor.css()))
     }
     return JSONObject()
         .put("version", BuildConfig.VERSION_CODE)
@@ -349,7 +348,7 @@ private fun webData(resources: Resources): JSONObject {
             JSONObject().put("dibujaSeconds", DIBUJA_SECONDS)
                 .put("clueNumbers", ClueNumbers.last)
                 .put("starPrice", STAR_PRICE).put("tileCoins", TILE_COINS).put("duelCoins", DUEL_COINS)
-                .put("zones", JSONArray(SintoniaZones.map { (distance, color) -> JSONObject().put("distance", distance).put("color", color.toCss()) })),
+                .put("zones", JSONArray(SintoniaZones.map { (distance, color) -> JSONObject().put("distance", distance).put("color", color.css()) })),
         )
 }
 
@@ -364,9 +363,9 @@ private fun partyData(resources: Resources): JSONObject {
         .put("bonuses", JSONObject(Bonus.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("icon", bonusIcons[it]) }))
         .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to JSONArray(listOf(false, true).map { resources.getString(mini.help(it)) }) }))
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
-        .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).toCss() }))
+        .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).css() }))
         .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to resources.getString(it.title) }))
-        .put("quizColor", QuizColor.toCss())
+        .put("quizColor", QuizColor.css())
 }
 
 /** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */
@@ -381,5 +380,3 @@ private fun vectorIcon(resources: Resources, @DrawableRes id: Int): JSONObject =
     }
     JSONObject().put("size", size.toInt()).put("paths", paths)
 }
-
-private fun Color.toCss() = "#%06X".format(toArgb() and 0xFFFFFF)

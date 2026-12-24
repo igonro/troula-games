@@ -218,8 +218,8 @@ class EsmorgaTest {
     /** Siendo dos no sirven los que consisten en ayudar a otra persona, porque solo se ayudaría al rival. */
     @Test
     fun twoPeopleOnlyCompete() {
-        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS), esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 2))
-        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS), esmorgaGames(RoomMinis, EsmorgaOptions(), 2))
+        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS) + SoloGames, esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 2))
+        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS) + SoloGames, esmorgaGames(RoomMinis, EsmorgaOptions(), 2))
         assertTrue(Game.PALABRAS in esmorgaGames(RoomMinis, EsmorgaOptions(), 3))
         assertEquals(1, startEsmorga(listOf("Ana", "Leo"), EsmorgaOptions(), listOf(Game.BOMBA)).onlyRival)
         assertNull(startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions(), listOf(Game.BOMBA)).onlyRival)

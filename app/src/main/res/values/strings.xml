@@ -10,21 +10,31 @@
         <item quantity="other">Sala abierta · %1$d personas</item>
     </plurals>
     <string name="home_room_open">Toca para invitar a más gente o cerrarla</string>
-    <string name="home_room_ready">Cada persona con su móvil</string>
-    <string name="home_room_others">Con más o menos gente</string>
-    <string name="home_room_one_phone">Pasando un solo móvil</string>
+    <string name="home_competitions">Competiciones</string>
+    <string name="home_games">Juegos</string>
+    <string name="home_minis">Minijuegos</string>
+    <string name="home_one_phone_only">Solo con un móvil para todos</string>
+    <string name="home_none">No hay juegos con estos filtros. Prueba a quitar alguno.</string>
+    <string name="style_all">Todos</string>
+    <string name="style_words">Palabras y creatividad</string>
+    <string name="style_quiz">Preguntas</string>
+    <string name="style_bluff">Engaño y faroles</string>
+    <string name="style_risk">Mesa y riesgo</string>
+    <string name="style_team">Cooperativos</string>
     <plurals name="people_missing">
         <item quantity="one">Falta %1$d persona</item>
         <item quantity="many">Faltan %1$d personas</item>
         <item quantity="other">Faltan %1$d personas</item>
     </plurals>
     <string name="people_too_many">Hasta %1$d personas</string>
+    <string name="filter_style">Filtrar por tipo de juego</string>
     <string name="filter_devices">Filtrar por móviles</string>
     <string name="filter_players">Filtrar por número de jugadores</string>
     <string name="filter_all">Todos</string>
     <string name="filter_one">Uno</string>
     <string name="filter_several">Varios</string>
 
+    <string name="minutes">≈ %1$d min</string>
     <string name="players_range">%1$d–%2$d</string>
     <string name="players_or_more">%1$d o más</string>
     <string name="players_description">%1$s jugadores</string>

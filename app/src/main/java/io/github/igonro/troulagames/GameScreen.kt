@@ -140,6 +140,7 @@ private fun Hero(game: Game, onBack: () -> Unit) {
                 ) {
                     PlayersFact(game)
                     DevicesFact(game.devices)
+                    MinutesFact(game)
                 }
             }
         }

@@ -87,7 +87,7 @@ class CategoriasRoom(
                 objections.getOrNull(action.optInt("object", -1))?.let { if (!it.remove(player)) it += player }
                 if (isHost && action.has("next")) closeCategory()
             }
-            Phase.RESULT -> if (isHost && action.has("next")) nextRound()
+            Phase.RESULT -> if (isHost && (action.has("next") || action.has("finish"))) nextRound(action.has("finish"))
             Phase.END -> Unit
         }
     }
@@ -115,8 +115,8 @@ class CategoriasRoom(
         if (category < size - 1) category++ else phase = Phase.RESULT
     }
 
-    private fun nextRound() {
-        if (++round == rounds) {
+    private fun nextRound(finish: Boolean) {
+        if (++round == rounds || finish) {
             phase = Phase.END
             return
         }
@@ -127,7 +127,7 @@ class CategoriasRoom(
     }
 
     override fun view(player: Int): JSONObject {
-        val view = JSONObject().put("phase", phase.name).put("round", (round + 1).coerceAtMost(rounds)).put("rounds", rounds)
+        val view = JSONObject().put("phase", phase.name).put("round", round + 1).put("rounds", rounds)
         when (phase) {
             Phase.WRITE -> view.put("letter", "$letter").put("categories", JSONArray(categories)).put("seconds", seconds)
             Phase.REVIEW -> view
@@ -224,8 +224,7 @@ fun CategoriasScreen(play: RoomPlay) {
                 }
             }
             "RESULT" -> {
-                val rounds = view.getInt("rounds")
-                if (rounds > 1) Headline(stringResource(R.string.round_of, round, rounds))
+                RoundHint(round, view.getInt("rounds"))
                 RoomScores(view)
             }
             else -> RoomResult(view)

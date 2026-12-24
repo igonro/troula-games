@@ -1,0 +1,320 @@
+package io.github.igonro.troulagames
+
+import android.os.SystemClock
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.core.graphics.toColorInt
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** De quién es el turno, en una franja que siempre está en el mismo sitio. */
+class Turn(val kind: String, val text: String)
+
+private val CellShape = RoundedCornerShape(10.dp)
+
+/** Pinta lo que describe un [ScreenBuilder]. */
+@Composable
+fun BlocksScreen(game: Game, play: RoomPlay) {
+    val view = play.view
+    val effects = play.party.effects
+    val step = view.getString("step")
+    val over = view.getString("phase") == "END"
+    val frames = view.optJSONArray("frames")?.objects().orEmpty()
+    var frame by rememberSaveable(step) { mutableIntStateOf(0) }
+    var since by rememberSaveable(step) { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    var fields by rememberSaveable(step) { mutableStateOf(emptyMap<String, String>()) }
+
+    fun send(action: JSONObject) {
+        // Una copia, porque la acción forma parte de la pantalla y se puede volver a tocar.
+        val sent = JSONObject(action.toString()).put("ms", SystemClock.elapsedRealtime() - since)
+        if (view.has("item")) sent.put("item", view.getInt("item"))
+        play.send(sent)
+    }
+
+    val turn = view.optJSONObject("turn")?.let { Turn(it.getString("kind"), it.getString("text")) }
+    val yours = turn?.kind == "YOU"
+    LaunchedEffect(yours) { if (yours && !over) effects.turn() }
+    val sound = view.optString("sound")
+    LaunchedEffect(sound) { effects.named(sound.substringBefore(':')) }
+    if (play.isHost && view.has("say")) {
+        val narrator = rememberNarrator()
+        val text = view.getString("say")
+        LaunchedEffect(text) { if (play.party.settings.sound) narrator.say(text) }
+    }
+
+    val shown = frames.getOrNull(frame) ?: view
+    PlayScreen(
+        game,
+        playing = !over || play.onBoard,
+        play.onLeave,
+        step = step,
+        turn = turn,
+        actions = {
+            shown.getJSONArray("actions").objects().forEach { block ->
+                val text = block.getString("text")
+                val needs = block.optString("needs")
+                val onClick = {
+                    val action = JSONObject(block.getJSONObject("act").toString())
+                    if (needs.isNotEmpty()) action.put(needs, fields[needs].orEmpty().trim())
+                    send(action)
+                }
+                val enabled = block.optBoolean("enabled", true) && (needs.isEmpty() || fields[needs].orEmpty().isNotBlank())
+                when (block.getString("t")) {
+                    "main" -> BigButton(text, onClick, enabled = enabled)
+                    "button" -> SecondaryButton(text, onClick, enabled = enabled)
+                    else -> Hint(text)
+                }
+            }
+            if (over) RoomEndActions(play) else if (view.optBoolean("force")) ForceButton(play)
+        },
+    ) {
+        val paused = LocalPaused.current
+        LaunchedEffect(step, paused) {
+            if (paused || frames.isEmpty() || frame == frames.size) return@LaunchedEffect
+            while (frame < frames.size) {
+                delay(frames[frame].getLong("ms"))
+                frame++
+            }
+            since = SystemClock.elapsedRealtime()
+            view.optJSONObject("auto")?.let(::send)
+        }
+        play.onTick?.let { tick ->
+            val lifecycle = LocalLifecycleOwner.current.lifecycle
+            LaunchedEffect(paused, over) {
+                if (!paused && !over) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                    while (true) {
+                        delay(MINI_TICK_MS)
+                        tick()
+                    }
+                }
+            }
+        }
+        if (view.has("left")) Clock(view.getInt("left"), effects)
+        shown.getJSONArray("ui").objects().forEach { Block(it, step, fields, { id, value -> fields = fields + (id to value) }, ::send) }
+    }
+}
+
+@Composable
+private fun Block(block: JSONObject, step: String, fields: Map<String, String>, onField: (String, String) -> Unit, send: (JSONObject) -> Unit) {
+    val text = block.optString("text")
+    when (block.getString("t")) {
+        "big" -> Headline(text)
+        "title" -> Text(text, Modifier.fillMaxWidth().semantics { heading() }, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+        "hint" -> Hint(text)
+        "card" -> WordCard(text, block.color() ?: MaterialTheme.colorScheme.surfaceContainerHighest, if (block.color() == null) MaterialTheme.colorScheme.onSurface else Ink) {
+            val sub = block.getString("sub")
+            if (sub.isNotEmpty()) Text(sub, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+        }
+        "panel" -> Panel {
+            val title = block.getString("title")
+            if (title.isNotEmpty()) Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            block.getJSONArray("lines").objects().forEach { line ->
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                    val weight = if (line.getBoolean("strong")) FontWeight.Bold else null
+                    Text(line.getString("text"), Modifier.weight(1f), fontWeight = weight, style = MaterialTheme.typography.bodyLarge)
+                    Text(line.getString("value"), fontWeight = weight, style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+        "progress" -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            val value = block.getInt("value")
+            val max = block.getInt("max")
+            Text(block.getString("label"), style = MaterialTheme.typography.titleMedium)
+            LinearProgressIndicator(
+                { value / max.toFloat() },
+                Modifier.fillMaxWidth().height(10.dp),
+                color = if (value * 4 <= max) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                drawStopIndicator = {},
+            )
+        }
+        "options" -> block.getJSONArray("cells").objects().chunked(block.getInt("columns")).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { cell -> Box(Modifier.weight(1f)) { Option(cell, send) } }
+            }
+        }
+        "grid" -> Grid(block, step, send)
+        "letters" -> Letters(block.getJSONArray("words").strings())
+        "field" -> {
+            val id = block.getString("id")
+            val number = block.getBoolean("number")
+            OutlinedTextField(
+                fields[id].orEmpty(),
+                { value -> onField(id, (if (number) value.filter(Char::isDigit) else value.replace("\n", " ")).take(block.getInt("max"))) },
+                Modifier.fillMaxWidth(),
+                label = { Text(block.getString("label")) },
+                keyboardOptions = if (number) KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done) else KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                singleLine = true,
+                shape = CardShape,
+            )
+        }
+    }
+}
+
+private fun JSONObject.color() = optString("color").takeIf(String::isNotEmpty)?.let { Color(it.toColorInt()) }
+private fun JSONObject.mark() = optString("mark").takeIf(String::isNotEmpty)?.let(Mark::valueOf) ?: Mark.NONE
+
+@Composable
+private fun Option(cell: JSONObject, send: (JSONObject) -> Unit) {
+    val action = cell.optJSONObject("act")
+    OptionCard(cell.mark(), enabled = action != null, { action?.let(send) }, Modifier.heightIn(min = 56.dp).padding(12.dp, 10.dp), dimmed = cell.optBoolean("dim")) {
+        Text(cell.getString("text"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+        val sub = cell.optString("sub")
+        if (sub.isNotEmpty()) Text(sub, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun Grid(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
+    val columns = block.getInt("columns")
+    val cells = block.getJSONArray("cells").objects()
+    val count = block.optInt("pick")
+    val order = block.optJSONArray("order")?.ints().orEmpty()
+    val repeats = block.optBoolean("repeats")
+    var picks by rememberSaveable(step) { mutableStateOf(emptyList<Int>()) }
+    var errors by rememberSaveable(step) { mutableIntStateOf(0) }
+    var last by remember(step) { mutableIntStateOf(-1) }
+
+    fun pick(index: Int) {
+        if (picks.size == count) return
+        last = index
+        if (order.isNotEmpty() && order[picks.size] != index) {
+            errors++
+            return
+        }
+        if (index in picks && !repeats) {
+            // Tocar otra vez la quita, salvo si hay que seguir un orden.
+            if (order.isEmpty()) picks = picks - index
+            return
+        }
+        picks = picks + index
+        if (picks.size == count) send(JSONObject().put("picks", JSONArray(picks)).put("errors", errors))
+    }
+
+    val gap = if (columns > 6) 3.dp else 6.dp
+    BoxWithConstraints {
+        val width = (maxWidth - gap * (columns - 1)) / columns
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            cells.chunked(columns).forEachIndexed { row, line ->
+                Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    line.forEachIndexed { column, cell ->
+                        val index = row * columns + column
+                        val action = cell.optJSONObject("act")
+                        val picked = index in picks
+                        val mark = if (!picked) cell.mark() else if (repeats) (if (index == last) Mark.CHOSEN else Mark.NONE) else Mark.CHOSEN
+                        val onClick = if (count > 0) ({ pick(index) }) else action?.let { { send(it) } }
+                        val number = if (picked && block.optBoolean("numbered")) "${picks.indexOf(index) + 1}" else ""
+                        GridCell(cell, mark, number, width, block.getBoolean("flat"), onClick, Modifier.size(width, if (block.getBoolean("flat")) 52.dp else width))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, flat: Boolean, onClick: (() -> Unit)?, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val own = cell.color()
+    val (background, content) = when (mark) {
+        Mark.CHOSEN -> colors.primary to colors.onPrimary
+        Mark.RIGHT -> GoColor to Ink
+        Mark.WRONG -> WaitColor to Ink
+        Mark.NONE -> if (own != null) own to Ink else colors.surfaceContainerHighest to colors.onSurface
+    }
+    val text = cell.getString("text")
+    val sub = number.ifEmpty { cell.optString("sub") }
+    val says = cell.optString("says")
+    Column(
+        modifier
+            .alpha(if (cell.optBoolean("dim")) 0.45f else 1f)
+            .clip(CellShape)
+            .background(background)
+            .then(if (onClick != null && mark == Mark.NONE) Modifier.border(1.5.dp, colors.outline, CellShape) else Modifier)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(if (says.isNotEmpty()) Modifier.semantics { contentDescription = says } else Modifier),
+        Arrangement.Center,
+        Alignment.CenterHorizontally,
+    ) {
+        val length = text.codePointCount(0, text.length).coerceAtLeast(1)
+        val largest = (if (flat) 24.dp else width * 0.55f).coerceAtMost(40.dp)
+        // La letra se calcula para que quepa siempre, aunque en Android se haya elegido más grande.
+        val size = with(LocalDensity.current) { minOf(largest, width * 1.55f / length).coerceAtLeast(9.dp).toSp() }
+        if (text.isNotEmpty()) Text(text, color = content, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
+        if (sub.isNotEmpty()) Text(sub, color = content, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
+    }
+}
+
+/** Las palabras del panel, sin partir ninguna entre dos líneas. */
+@Composable
+private fun Letters(words: List<String>) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(36.dp)
+    FlowRow(
+        Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = words.joinToString(" ") { it.replace('_', '·') } },
+        horizontalArrangement = Arrangement.spacedBy(size * 0.7f, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        words.forEach { word ->
+            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                word.forEach {
+                    val hidden = it == '_'
+                    Box(
+                        Modifier.size(size, size * 1.25f).background(if (hidden) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(5.dp)),
+                        Alignment.Center,
+                    ) {
+                        if (!hidden) Text("$it", fontSize = with(LocalDensity.current) { (size * 0.7f).toSp() }, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+    }
+}

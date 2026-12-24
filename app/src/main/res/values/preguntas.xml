@@ -9,6 +9,8 @@
         <item>Solo se puede responder una vez. Acertar da entre 500 y 1000 puntos: cuanto antes respondas, más. Fallar no da nada.</item>
         <item>Cada móvil mide lo que tardas desde que ves las respuestas, así que da igual tener peor wifi.</item>
         <item>Gana quien tenga más puntos al final.</item>
+        <item># Gatillo rápido</item>
+        <item>Solo puntúa el primero que acierte. Si fallas, te quedas fuera hasta la siguiente pregunta. Se juega con un móvil por persona.</item>
         <item># Con un solo móvil</item>
         <item>Se responde por turnos. Otra persona lee la pregunta en voz alta y no hay respuestas para elegir.</item>
         <item>Cuando respondas, o al acabarse el tiempo, enseñad la solución y marcad si has acertado. Cada acierto es un punto.</item>
@@ -34,6 +36,8 @@
 
     <string name="quiz_categories">Categorías</string>
     <string name="quiz_all">Todas</string>
+    <string name="quiz_by_points">Por puntos</string>
+    <string name="quiz_by_points_help">Acertar da puntos, y más cuanto antes respondas.</string>
     <string name="quiz_count">Preguntas</string>
     <string name="quiz_count_each">Preguntas por persona</string>
     <string name="quiz_seconds">Tiempo para responder</string>

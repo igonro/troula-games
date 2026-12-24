@@ -5,6 +5,7 @@ import java.io.Serializable
 /** Partida por equipos en la que cada turno consiste en acertar cartas a contrarreloj. */
 data class TeamTurns(
     val seconds: Int,
+    /** O [FREE_ROUNDS], y entonces se para con [finish]. */
     val rounds: Int,
     val scores: List<Int>,
     val turn: Int = 0,
@@ -33,4 +34,8 @@ data class TeamTurns(
         turn = if (isLastTurn) turn else turn + 1,
         phase = if (isLastTurn) Phase.END else Phase.READY,
     )
+
+    /** Termina sin límite de rondas, y solo cuando todos los equipos han jugado las mismas. */
+    fun finish() = copy(phase = Phase.END)
+    val canFinish get() = rounds == FREE_ROUNDS && turn > 0 && team == 0
 }

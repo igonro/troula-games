@@ -25,6 +25,19 @@ class Effects(context: Context, private val settings: Settings) {
     fun tick() = play(0, 880 to 40)
     fun timeUp() = play(500, 520 to 160, 390 to 160, 260 to 380)
 
+    /** Avisa de que hay que hacer algo ya. */
+    fun turn() = play(70, 590 to 90, 880 to 130)
+
+    /** El sonido que pide un juego desde el móvil del anfitrión. */
+    fun named(name: String) = when (name) {
+        "hit" -> hit()
+        "foul" -> foul()
+        "pass" -> pass()
+        "tick" -> tick()
+        "boom" -> boom()
+        else -> Unit
+    }
+
     fun boom() = play(900, 90 to 120, 60 to 200, 45 to 500)
 
     private fun play(vibrationMs: Long, vararg notes: Pair<Int, Int>) {

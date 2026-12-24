@@ -128,7 +128,7 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 ### 13. Gatillo rápido
 
-**2–20.** Usa las mismas preguntas y respuestas que el juego Sabelotodo, pero solo puntúa el primero que acierte. Quien falla se queda fuera hasta la siguiente, así que correr demasiado también se paga.
+**2–20 · Modalidad de Sabelotodo.** Usa las mismas preguntas y respuestas que el juego Sabelotodo, pero solo puntúa el primero que acierte. Quien falla se queda fuera hasta la siguiente, así que correr demasiado también se paga.
 
 ### 14. La aldea
 
@@ -159,24 +159,32 @@ Para simplificar el menú, algunas propuestas pueden presentarse como modalidade
 | En la frente | Descripción, mímica y sonidos |
 | La bomba | Sílabas, categorías y letras |
 | Sintonía | Cooperativo o por equipos |
+| Sabelotodo | Por puntos o Gatillo rápido |
 | Trazo sospechoso | Uno o varios impostores |
 | La aldea | Clásica o una noche |
-| Juegos conectados | Acceso a los juegos con varios dispositivos |
 
-## Estimaciones de desarrollo
+## Bloques de la portada
 
-Esfuerzo relativo estimado con componentes compartidos.
+- **Competiciones.** Modo Esmorga y Torneo Troula, que juntan otros juegos.
+- **Juegos.** Se filtran por tipo (palabras y creatividad, preguntas, engaño y faroles, mesa y riesgo, y cooperativos), por móviles y por número de jugadores.
+- **Minijuegos.** Una sola tarjeta con todas las pruebas de menos de un minuto.
 
-| Juego | Esfuerzo | Móviles |
-|---|---|---|
-| Trazo sospechoso | Medio | 1 |
-| El impostor | Bajo | 1 |
-| En la frente | Bajo | 1 |
-| La bomba | Muy bajo | 1 |
-| Censurados | Medio | 1 |
-| Pista única | Medio | 1 inicialmente |
-| Sintonía | Medio | 1 |
-| Teléfono escacharrado | Alto | Varios |
-| De más a menos | Bajo | 1 |
+Con una sala abierta se ven los mismos bloques. Lo que no se puede jugar con quienes hay va al final y dice por qué.
 
-**Modo Troula.** Más adelante, combinar distintos juegos al azar en una misma competición. Se mantienen los equipos y la clasificación global durante toda la fiesta, con una ronda de desempate si hace falta.
+En los juegos con ganador se elige entre **Libre**, sin límite hasta que se quiera parar, y **Competición**, con un número de rondas o de partidas y un ganador. Los que se resuelven en una sola partida, como El impostor, se juegan varias veces seguidas y puntúa el puesto. Los cooperativos no tienen esa opción.
+
+## Juegos añadidos después
+
+Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pintan igual la aplicación y el navegador. Por eso casi todos se pueden jugar pasando un móvil o con uno por persona.
+
+### Torneo Troula
+
+**2–20 · 1 o varios móviles.** Pruebas cortas de distintos juegos, elegidas al azar entre los que se pueden jugar siendo esa gente. En cada una cuenta el puesto (5, 3, 2 y 1 puntos, y nada para el último), para poder mezclar segundos, monedas y aciertos. Quedan fuera los cooperativos y los que no tienen ganador.
+
+### Minijuegos
+
+**2–20 · 1 o varios móviles.** Diez pruebas de reflejos, memoria y puntería que también salen en el Modo Esmorga: Salida nula, Colores tramposos, Patata caliente, El diferente, Cuenta y calla, Orden exprés, Memoria flash, Eco de colores, Cronómetro ciego y La trituradora. Todos hacen la misma y cada móvil mide su propio tiempo, así que la conexión no da ventaja a nadie.
+
+### Del 1 al 10 · 9,2
+
+**4–11 · 1 o varios móviles · Referencia: Top Ten.** Cada persona recibe un número secreto e improvisa una respuesta de esa intensidad para una situación. El capitán las ordena de menos a más. Puntúan él, por cada una en su sitio, y quienes han quedado bien colocados.

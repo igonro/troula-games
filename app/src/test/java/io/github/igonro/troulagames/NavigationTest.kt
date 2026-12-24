@@ -45,13 +45,15 @@ class NavigationTest {
 
     private fun tap(text: String) = rule.onNodeWithText(text).performClick()
     private fun scrollTo(text: String) = rule.onNodeWithText(text).performScrollTo()
+    /** En la portada solo existe lo que se ve. */
+    private fun find(text: String) = rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(text))
     private fun back() = rule.onNodeWithContentDescription("Volver").performClick()
     private fun systemBack() = rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
     private fun shows(text: String) = rule.onNodeWithText(text).assertIsDisplayed()
 
     @Test
     fun opensAGameAndComesBack() {
-        tap("El impostor")
+        tap("Torneo Troula")
         shows("Cómo se juega")
         back()
         shows("¿A qué jugamos?")
@@ -59,16 +61,26 @@ class NavigationTest {
 
     @Test
     fun filtersGamesByDevices() {
+        find("Varios")
         tap("Varios")
         rule.onNodeWithText("Censurados").assertDoesNotExist()
-        shows("Teléfono escacharrado")
+        find("Teléfono escacharrado")
     }
 
     @Test
     fun filtersGamesByPlayers() {
+        find("2")
         tap("2")
         rule.onNodeWithText("El impostor").assertDoesNotExist()
-        shows("En la frente")
+        find("En la frente")
+    }
+
+    @Test
+    fun filtersGamesByStyle() {
+        find("Preguntas")
+        tap("Preguntas")
+        rule.onNodeWithText("Censurados").assertDoesNotExist()
+        find("Sabelotodo")
     }
 
     @Test

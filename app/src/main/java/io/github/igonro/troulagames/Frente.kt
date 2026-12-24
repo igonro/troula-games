@@ -131,10 +131,13 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                     { state = current.endTurn() },
                 )
                 TeamTurns.Phase.END -> EndActions({ state = null }, onExit)
-                else -> BigButton(stringResource(R.string.start_turn), {
-                    preparing = true
-                    state = current.start(draw())
-                })
+                else -> {
+                    if (current.canFinish) SecondaryButton(stringResource(R.string.end_match), { state = current.finish() })
+                    BigButton(stringResource(R.string.start_turn), {
+                        preparing = true
+                        state = current.start(draw())
+                    })
+                }
             }
         },
     ) {
@@ -146,7 +149,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                 }
                 Panel {
                     TeamsStepper(teams, 1..TeamCounts.last) { teams = it }
-                    Stepper(stringResource(R.string.rounds), rounds, 1..10) { rounds = it }
+                    RoundsChoice(rounds, 1..10, 3) { rounds = it }
                     SecondsChoice(seconds) { seconds = it }
                     if (accelerometer != null) Toggle(stringResource(R.string.frente_tilt), tilt) { tilt = it }
                 }
@@ -164,7 +167,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
             }
             else -> {
                 if (current.scores.size > 1) NextTeam(current.team) else Headline(stringResource(R.string.your_turn))
-                Hint(stringResource(R.string.round_of, current.round, current.rounds))
+                RoundHint(current.round, current.rounds)
                 Panel {
                     Text(stringResource(style.help))
                     Text(stringResource(if (tilt) R.string.frente_tilt_help else R.string.frente_buttons_help))

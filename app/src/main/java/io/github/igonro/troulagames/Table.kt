@@ -1,0 +1,306 @@
+package io.github.igonro.troulagames
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Sin límite de rondas: se juega hasta que el anfitrión quiera parar. */
+const val FREE_ROUNDS = 0
+
+/** Lo que se elige antes de jugar a uno de los juegos de [Tables]. */
+data class TableOptions(
+    /** Rondas, o [FREE_ROUNDS]. */
+    val rounds: Int = FREE_ROUNDS,
+    /** Posición de la modalidad elegida en [TableSpec.variants]. */
+    val variant: Int = 0,
+    val extra: Boolean = false,
+    /** Juegos que se han quitado del torneo o de los minijuegos. */
+    val excluded: Set<Game> = emptySet(),
+)
+
+fun act(vararg values: Pair<String, Any>) = JSONObject(mapOf(*values))
+
+/** Casilla de una cuadrícula o respuesta para elegir. Con [act] se puede tocar. */
+class Cell(
+    val text: String,
+    val act: JSONObject? = null,
+    val color: Color? = null,
+    val mark: Mark = Mark.NONE,
+    val sub: String = "",
+    val dim: Boolean = false,
+    /** Lo que lee un lector de pantalla, si no basta con el texto. */
+    val says: String = "",
+)
+
+/** Una línea de un panel: lo de la izquierda, lo de la derecha y si es la de quien mira. */
+class Line(val text: String, val value: String = "", val strong: Boolean = false)
+
+/**
+ * Describe una pantalla con piezas que pintan igual la aplicación (BlocksScreen.kt) y el navegador (web.html). Así cada juego se
+ * escribe una sola vez, con sus textos, en el móvil del anfitrión.
+ */
+class ScreenBuilder {
+    private var content = JSONArray()
+    private val actions = JSONArray()
+    private val frames = JSONArray()
+    val json = JSONObject()
+
+    private fun add(type: String, vararg values: Pair<String, Any>) {
+        content.put(act("t" to type, *values))
+    }
+
+    /** Franja de arriba: verde si hay que hacer algo ya. */
+    fun you(text: String) = bar("YOU", text)
+    /** Hay que estar atento, porque es el siguiente. */
+    fun soon(text: String) = bar("SOON", text)
+    fun wait(text: String) = bar("WAIT", text)
+    private fun bar(kind: String, text: String) {
+        json.put("turn", act("kind" to kind, "text" to text))
+    }
+
+    /** Segundos que quedan. */
+    fun time(left: Int) {
+        json.put("left", left)
+    }
+
+    /** Suena una vez al cambiar [id]. [name] es un sonido de Effects: hit, foul, pass, boom o tick. */
+    fun sound(name: String, id: Any) {
+        json.put("sound", "$name:$id")
+    }
+
+    /** Lo lee en voz alta el móvil del anfitrión. */
+    fun say(text: String) {
+        json.put("say", text)
+    }
+
+    fun big(text: String) = add("big", "text" to text)
+    fun title(text: String) = add("title", "text" to text)
+    fun hint(text: String) = add("hint", "text" to text)
+    fun card(text: String, sub: String = "", color: Color? = null) = add("card", "text" to text, "sub" to sub, "color" to color.css())
+    fun panel(title: String, lines: List<Line>) = add(
+        "panel",
+        "title" to title,
+        "lines" to JSONArray(lines.map { act("text" to it.text, "value" to it.value, "strong" to it.strong) }),
+    )
+
+    fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
+
+    /** Opciones grandes, una debajo de otra o en dos columnas. */
+    fun options(cells: List<Cell>, columns: Int = 1) = add("options", "columns" to columns, "cells" to cells.json())
+
+    /** Cuadrícula de casillas cuadradas o, con [flat], más bajas. */
+    fun grid(columns: Int, cells: List<Cell>, flat: Boolean = false) = add("grid", "columns" to columns, "cells" to cells.json(), "flat" to flat)
+
+    /**
+     * Cuadrícula en la que se tocan varias casillas antes de enviar nada. Al completar [count] manda «picks» en el orden en que se
+     * han tocado. Con [order] solo vale tocarlas en ese orden, y los fallos se cuentan en «errors».
+     */
+    fun picker(columns: Int, cells: List<Cell>, count: Int, repeats: Boolean = false, numbered: Boolean = false, order: List<Int>? = null, flat: Boolean = false) = add(
+        "grid", "columns" to columns, "cells" to cells.json(), "flat" to flat, "pick" to count, "repeats" to repeats, "numbered" to numbered,
+        "order" to JSONArray(order.orEmpty()),
+    )
+
+    /** Panel de letras de La Ruleta. Las ocultas son «_». */
+    fun letters(words: List<String>) = add("letters", "words" to JSONArray(words))
+
+    /** Texto o número que se escribe. Se envía con el nombre [id] al tocar el botón que lo pide. */
+    fun field(id: String, label: String, max: Int, number: Boolean = false) = add("field", "id" to id, "label" to label, "max" to max, "number" to number)
+
+    fun main(text: String, act: JSONObject, needs: String = "", enabled: Boolean = true) = button("main", text, act, needs, enabled)
+    fun button(text: String, act: JSONObject, enabled: Boolean = true) = button("button", text, act, "", enabled)
+    private fun button(type: String, text: String, act: JSONObject, needs: String, enabled: Boolean) {
+        actions.put(act("t" to type, "text" to text, "act" to act, "needs" to needs, "enabled" to enabled))
+    }
+
+    /** Indicación junto a los botones. */
+    fun note(text: String) {
+        actions.put(act("t" to "hint", "text" to text))
+    }
+
+    /**
+     * Lo que se ve durante [ms] antes que lo demás. Cada móvil lleva su propio tiempo, así que la conexión no da ventaja a nadie.
+     */
+    fun frame(ms: Int, build: ScreenBuilder.() -> Unit) {
+        val inner = ScreenBuilder().apply(build)
+        frames.put(act("ms" to ms, "ui" to inner.content, "actions" to inner.actions))
+    }
+
+    /** Se envía solo cuando terminan los [frame]. */
+    fun auto(act: JSONObject) {
+        json.put("auto", act)
+    }
+
+    /** Añade a todo lo que se puede tocar el número de la prueba a la que pertenece. */
+    fun tagged(item: Int) {
+        tag = item
+    }
+    private var tag = -1
+
+    fun build(): JSONObject {
+        if (tag >= 0) json.put("item", tag)
+        if (frames.length() > 0) json.put("frames", frames)
+        return json.put("ui", content).put("actions", actions)
+    }
+
+    private fun List<Cell>.json() = JSONArray(
+        map {
+            act("text" to it.text).apply {
+                it.act?.let { act -> put("act", act) }
+                it.color?.let { color -> put("color", color.css()) }
+                if (it.mark != Mark.NONE) put("mark", it.mark.name)
+                if (it.sub.isNotEmpty()) put("sub", it.sub)
+                if (it.dim) put("dim", true)
+                if (it.says.isNotEmpty()) put("says", it.says)
+            }
+        },
+    )
+}
+
+fun Color?.css() = if (this == null) "" else "#%06X".format(toArgb() and 0xFFFFFF)
+
+/**
+ * Juego cuya pantalla se describe con [ScreenBuilder]. Funciona igual con un móvil por persona que pasando uno solo.
+ * Una partida son rondas, y entre una y otra el anfitrión decide cuándo seguir.
+ */
+abstract class TableGame(protected val names: List<String>, protected val rounds: Int = 1) : RoomGame {
+    /** Todos miran el mismo móvil, así que hay que decir los nombres en lugar de «te toca». */
+    open var onePhone = false
+
+    protected var round = 1
+    protected val scores = IntArray(names.size)
+    var over = false
+        private set
+
+    /** Quienes tienen algo que hacer ahora mismo. Con un solo móvil, se le pasa al primero. */
+    abstract val pending: List<Int>
+
+    /** Si lo que ve cada uno no lo pueden ver los demás. Con un solo móvil, antes de enseñarlo se pide pasarlo. */
+    open val secret: Boolean get() = true
+
+    /** Gana quien menos puntos tenga. */
+    protected open val lowWins get() = false
+    protected open val unit get() = ""
+
+    protected val isLastRound get() = rounds != FREE_ROUNDS && round >= rounds
+    protected fun everyone() = names.indices.toList()
+
+    /** Resultado de cada persona, de forma que siempre sea mejor el más alto. */
+    protected open fun standing(): List<Int> = scores.map { if (lowWins) -it else it }
+
+    override val coins: List<Int>? get() = if (over) prizes(standing()) else null
+
+    final override fun act(player: Int, action: JSONObject) {
+        val isHost = player == 0
+        when {
+            over -> Unit
+            action.has("finish") -> if (isHost) finish()
+            action.has("force") -> if (isHost) force()
+            else -> play(player, action)
+        }
+    }
+
+    protected abstract fun play(player: Int, action: JSONObject)
+
+    /** Juega de cualquier manera por quienes faltan, porque se han ido o tardan demasiado. */
+    protected abstract fun force()
+    protected fun finish() {
+        over = true
+    }
+
+    /** Pasa de ronda o termina. Devuelve si hay otra. */
+    protected fun nextRound(): Boolean {
+        if (isLastRound) finish() else round++
+        return !over
+    }
+
+    override val tickMs = MINI_TICK_MS
+
+    override fun view(player: Int): JSONObject {
+        val builder = ScreenBuilder()
+        if (over) builder.end(player) else builder.show(player)
+        val step = if (over) "end" else step
+        return builder.build().put("phase", if (over) "END" else "PLAY").put("step", step).put("force", !over && player == 0 && pending.any { it != 0 } && 0 !in pending)
+    }
+
+    /** Al cambiar, la pantalla vuelve arriba y se olvida lo que se estaba escribiendo. */
+    protected abstract val step: String
+    protected abstract fun ScreenBuilder.show(player: Int)
+
+    protected open fun ScreenBuilder.end(player: Int) {
+        val best = standing().max()
+        val winners = names.indices.filter { standing()[it] == best }
+        sound("hit", "end")
+        big(if (winners.size == names.size && winners.size > 1) "¡Empate!" else if (winners.size > 1) "Ganan ${winners.names()}" else "Gana ${names[winners.single()]}")
+        ranking(player)
+    }
+
+    // Piezas que se repiten en casi todos los juegos.
+
+    protected fun List<Int>.names() = map(this@TableGame.names::get).joined()
+
+    /** Clasificación, del primero al último. */
+    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null) {
+        val standing = standing()
+        panel(
+            title,
+            names.indices.sortedByDescending { standing[it] }.map {
+                val gain = gains?.get(it) ?: 0
+                val change = if (gain == 0) "" else if (gain > 0) " (+$gain)" else " (−${-gain})"
+                Line("${standing.count { other -> other > standing[it] } + 1}. ${names[it]}", "${scores[it]}$unit$change".replace('-', '−'), strong = !onePhone && it == player)
+            },
+        )
+    }
+
+    /** De quién es el turno y cuánto falta para el de [player]. [order] son los siguientes turnos, empezando por el actual. */
+    protected fun ScreenBuilder.turn(player: Int, order: List<Int>, todo: String = "") {
+        val active = names[order.first()]
+        val place = order.indexOf(player)
+        val details = if (todo.isEmpty()) "" else ": $todo"
+        when {
+            onePhone -> you("Turno de $active$details")
+            place == 0 -> you("Te toca$details")
+            place == 1 -> soon("Juega $active. ¡Después vas tú!")
+            place > 1 -> wait("Juega $active. Te toca dentro de $place turnos")
+            else -> wait("Turno de $active")
+        }
+    }
+
+    /** Todos hacen algo a la vez. Quien ya ha terminado ve a quién se espera. */
+    protected fun ScreenBuilder.together(player: Int, todo: String) {
+        when {
+            onePhone -> you("${names[player]}: ${todo.replaceFirstChar(Char::lowercase)}")
+            player in pending -> you(todo)
+            else -> wait("Esperando a ${if (pending.size > 3) "${pending.size} personas" else pending.names()}")
+        }
+    }
+
+    /** Botones entre rondas. Solo los tiene el anfitrión. */
+    protected fun ScreenBuilder.between(player: Int, next: String = "Siguiente ronda") {
+        if (player != 0) {
+            note("${names[0]} continúa cuando estéis listos.")
+            return
+        }
+        if (rounds == FREE_ROUNDS) button("Terminar partida", act("finish" to true))
+        main(if (isLastRound) "Ver resultado" else next, act("next" to true))
+    }
+
+    protected fun ScreenBuilder.roundTitle() {
+        if (rounds != 1) hint(if (rounds == FREE_ROUNDS) "Ronda $round" else "Ronda $round de $rounds")
+    }
+
+    /** Quienes van detrás de [first], en el orden en que se sientan. */
+    protected fun orderFrom(first: Int, among: List<Int> = everyone()) = names.indices.map { (first + it) % names.size }.filter { it in among }
+}
+
+/** «Ana, Leo y Sol». */
+fun List<String>.joined() = if (size < 2) joinToString() else dropLast(1).joinToString(", ") + (if (last().startsWith("I") || last().startsWith("Hi")) " e " else " y ") + last()
+
+private val Prizes = listOf(5, 3, 2, 1)
+
+/** Puntos según el puesto. El último no se lleva nada y, si empatan todos, cada uno se lleva uno. */
+fun prizes(standing: List<Int>): List<Int> {
+    val worst = standing.min()
+    if (standing.all { it == worst }) return standing.map { 1 }
+    return standing.map { score -> if (score == worst) 0 else Prizes.getOrElse(standing.count { it > score }) { 1 } }
+}

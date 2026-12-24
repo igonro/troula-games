@@ -3,11 +3,9 @@ package io.github.igonro.troulagames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -77,23 +75,7 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
         Text(pluralStringResource(R.plurals.esmorga_minutes, minutes, minutes), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Toggle(stringResource(R.string.esmorga_bonus), options.bonus) { onChange(options.copy(bonus = it)) }
     }
-    Panel {
-        Text(stringResource(R.string.esmorga_games), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.esmorga_games_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            availableMinis(minis, options, names.size).forEach { game ->
-                val included = game !in options.excluded
-                FilterChip(
-                    included,
-                    { onChange(options.copy(excluded = if (included) options.excluded + game else options.excluded - game)) },
-                    { Text(stringResource(game.title)) },
-                )
-            }
-        }
-        if (esmorgaGames(minis, options, names.size).isEmpty()) {
-            Text(stringResource(R.string.esmorga_no_games), color = MaterialTheme.colorScheme.error)
-        }
-    }
+    GamesChoice(availableMinis(minis, options, names.size), options.excluded) { onChange(options.copy(excluded = it)) }
 }
 
 @Composable

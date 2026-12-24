@@ -247,6 +247,6 @@ private fun PlayGame(game: Game, party: Party, onExit: () -> Unit) {
         Game.CODIGO -> CodigoGame(party, onExit)
         Game.DIBUJA -> DibujaGame(party, onExit)
         Game.PREFIERES -> PrefieresGame(party, onExit)
-        else -> error("$game todavía no se puede jugar")
+        else -> OnePhoneGame(game, party, onExit)
     }
 }

@@ -57,7 +57,7 @@ class RespuestasRoom(
                 if (option != null && player !in votes && player !in option.authors) votes[player] = options.indexOf(option)
                 if (force || names.indices.none(::mustVote)) finishRound()
             }
-            Phase.RESULT -> if (player == 0 && action.has("next")) nextRound()
+            Phase.RESULT -> if (player == 0 && (action.has("next") || action.has("finish"))) nextRound(action.has("finish"))
             Phase.END -> Unit
         }
     }
@@ -94,8 +94,8 @@ class RespuestasRoom(
         phase = Phase.RESULT
     }
 
-    private fun nextRound() {
-        if (++round == rounds) {
+    private fun nextRound(finish: Boolean) {
+        if (++round == rounds || finish) {
             phase = Phase.END
             return
         }
@@ -168,8 +168,7 @@ fun RespuestasScreen(play: RoomPlay) {
             RoomResult(view)
             return@PlayScreen
         }
-        val rounds = view.getInt("rounds")
-        if (rounds > 1) Hint(stringResource(R.string.round_of, round, rounds))
+        RoundHint(round, view.getInt("rounds"))
         Text(view.getString("question"), style = MaterialTheme.typography.headlineMedium)
         when {
             done -> Waiting(view.getJSONArray("waiting").strings())

@@ -109,6 +109,12 @@ fun DevicesFact(devices: Devices, short: Boolean = false) {
 }
 
 @Composable
+fun MinutesFact(game: Game) {
+    val minutes = stringResource(R.string.minutes, game.minutes)
+    Fact(R.drawable.ic_time, minutes, minutes)
+}
+
+@Composable
 private fun Fact(icon: Int, text: String, description: String) {
     Row(
         Modifier.clearAndSetSemantics { contentDescription = description },
