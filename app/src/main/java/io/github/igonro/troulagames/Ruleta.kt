@@ -116,6 +116,7 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     private fun solve() {
+        news = if (money[active] < LEAST_PRIZE) "Quien resuelve se lleva $LEAST_PRIZE € como mínimo." else "Se queda el dinero que llevaba en este panel."
         money[active] = maxOf(money[active], LEAST_PRIZE)
         scores[active] += money[active]
         phase = Phase.RESULT
@@ -132,6 +133,7 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             sound("hit", moves)
             big("¡${names[active]} resuelve el panel!")
             letters(words)
+            hint(news)
             ranking(player, "Dinero", names.indices.map { if (it == active) money[it] else 0 })
             between(player, "Siguiente panel")
             return
