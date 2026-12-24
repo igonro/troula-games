@@ -234,7 +234,13 @@ fun ArtistaResult(fakesWin: Boolean, accused: String, word: String, fakes: List<
     Headline(
         if (fakesWin) pluralStringResource(R.plurals.artista_fakes_win, fakes.size) else stringResource(R.string.impostor_group_wins),
     )
-    if (fakesWin) Hint(if (accused in fakes) stringResource(R.string.artista_guessed) else stringResource(R.string.artista_wrong, accused))
+    Hint(
+        when {
+            !fakesWin -> stringResource(R.string.artista_missed)
+            accused in fakes -> stringResource(R.string.artista_guessed)
+            else -> stringResource(R.string.artista_wrong, accused)
+        },
+    )
     WordCard(word, Game.ARTISTA.color)
     Hint(pluralStringResource(R.plurals.artista_were, fakes.size, fakes.joinToString(", ")))
 }

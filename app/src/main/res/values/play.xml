@@ -305,6 +305,7 @@
     </plurals>
     <string name="artista_wrong">Habéis señalado a %1$s, que no lo era.</string>
     <string name="artista_guessed">Le habéis pillado, pero ha adivinado qué era.</string>
+    <string name="artista_missed">Le habéis pillado y no ha adivinado qué era.</string>
     <plurals name="artista_were">
         <item quantity="one">El falso artista era %1$s.</item>
         <item quantity="many">Los falsos artistas eran %1$s.</item>
@@ -329,9 +330,9 @@
 
     <!-- La aldea. Las listas siguen el orden de AldeaRole y NightStep. -->
     <string name="aldea_classic">Clásica</string>
-    <string name="aldea_classic_help">Cada noche los lobos eliminan a alguien. De día, la aldea vota a quién echar.</string>
+    <string name="aldea_classic_help">Cada noche los lobos eliminan a alguien. De día, la aldea vota a quién echar. Siempre hay lobos y una vidente, que cada noche investiga a alguien.</string>
     <string name="aldea_one_night">Una noche</string>
-    <string name="aldea_one_night_help">Una sola noche, un debate y una votación. Nadie queda eliminado antes de tiempo y puede que tu papel cambie sin que lo sepas.</string>
+    <string name="aldea_one_night_help">Una sola noche, un debate y una votación. Nadie queda eliminado antes de tiempo y puede que tu papel cambie sin que lo sepas. Quedan tres papeles en el centro: el móvil también los llama, aunque nadie los tenga.</string>
     <string name="aldea_wolves">Lobos</string>
     <string name="aldea_doctor">Médico</string>
     <string name="aldea_hunter">Cazador</string>
@@ -413,6 +414,7 @@
     <string name="aldea_wolves_win">¡Ganan los lobos!</string>
     <string name="aldea_village_why">No queda ningún lobo.</string>
     <string name="aldea_wolves_why">Los lobos ya son tantos como los demás.</string>
+    <string name="aldea_no_wolf_out">No habéis echado a ningún lobo.</string>
     <string name="aldea_night">Noche %1$d</string>
     <string name="aldea_wolf_alone">Elige a tu víctima.</string>
     <string-array name="aldea_room_night">

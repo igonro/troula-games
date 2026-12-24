@@ -1332,7 +1332,7 @@ const screens = {
     return {
       content: [
         big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
-        view.fakesWin && hint(view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), card(view.answer),
+        hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), card(view.answer),
         hint(list(t.artista_were, view.fakes)), pad(strokes), names(),
       ],
       actions: hostContinues(),

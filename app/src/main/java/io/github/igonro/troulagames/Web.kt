@@ -51,6 +51,7 @@ val WebStrings = mapOf(
     "artista_secret_fake" to R.string.artista_secret_fake,
     "artista_watch" to R.string.artista_watch,
     "artista_guessed" to R.string.artista_guessed,
+    "artista_missed" to R.string.artista_missed,
     "artista_wrong" to R.string.artista_wrong,
     "artista_you" to R.string.artista_you,
     "back" to R.string.back,

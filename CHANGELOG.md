@@ -21,8 +21,8 @@
 - En Caos cooperativo tu orden se queda siempre a la vista, aunque bajes a buscar un mando.
 - El impostor explica por qué ha terminado la partida, y Arriba España y Garabato, de dónde salen los puntos.
 - En Trazo sospechoso se ve de quién es cada color al votar y al final.
-- En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana el falso artista.
-- En La aldea se lee mejor quién ha votado a quién, quién queda fuera y por qué gana cada bando.
+- En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana cada bando.
+- En La aldea se lee mejor quién ha votado a quién, quién queda fuera y por qué gana cada bando. Al prepararla se explica qué papeles hay siempre.
 - Al acabar un turno por equipos se distingue lo que has sumado del total.
 - La maleta recuerda al empezar qué arriesgas si te quedas dentro.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
