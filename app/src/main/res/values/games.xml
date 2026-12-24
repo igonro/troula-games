@@ -460,10 +460,10 @@
     <string name="houston_name">Houston</string>
     <string name="houston_tagline">Uno ve la avería. Los demás, el manual.</string>
     <string-array name="houston_steps">
-        <item>Uno es el astronauta y ve en su móvil las averías de la nave, pero no sabe arreglarlas.</item>
-        <item>Los demás tienen el manual, repartido por páginas, pero no ven las averías.</item>
-        <item>El astronauta cuenta lo que ve, quien tenga esa página le dice qué hacer y él lo toca.</item>
-        <item>Nadie puede enseñar su móvil. Tenéis que entenderos hablando.</item>
+        <item>Uno es el astronauta y ve en su móvil una avería de la nave, pero no sabe arreglarla.</item>
+        <item>Los demás ven la página del manual que explica cómo se arregla, pero no ven la avería.</item>
+        <item>Hablad. Por ejemplo, el astronauta dice «el botón es rojo», los demás miran el manual y contestan «púlsalo tres veces».</item>
+        <item>Al arreglarla sale la siguiente. Nadie puede enseñar su móvil.</item>
         <item>Si tenéis tres fallos o se acaba el tiempo, la nave explota y lo volvéis a intentar.</item>
         <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambia el astronauta y cada vez es más difícil.</item>
     </string-array>

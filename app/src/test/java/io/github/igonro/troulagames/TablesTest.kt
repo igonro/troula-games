@@ -242,9 +242,10 @@ class TablesTest {
         for (module in houstonModules(random)) {
             fun screen() = with(module) { ScreenBuilder().apply { this.panel() }.build() }.getJSONArray("ui").objects()
             val fixed = if (screen().any { it.getString("t") == "field" }) {
-                (0..999).any { module.touch(act("code" to "%03d".format(it)), 0) == true }
+                (0..999).any { module.touch(act("code" to "%03d".format(it))) == true }
             } else {
-                (0..3000).any { module.touch(screen().flatMap { block -> block.optJSONArray("cells")?.objects().orEmpty() }.mapNotNull { it.optJSONObject("act") }.random(random), it % 60) == true }
+                val ready = act("ready" to true)
+                (0..3000).any { module.touch((screen().flatMap { block -> block.optJSONArray("cells")?.objects().orEmpty() }.mapNotNull { it.optJSONObject("act") } + ready).random(random)) == true }
             }
             assertTrue(module.name, fixed)
         }

@@ -2,6 +2,11 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- Houston es mucho más fácil de entender: las averías salen de una en una, los demás veis todos la misma página del manual y cada pantalla dice qué hay que contar o preguntar.
+- En Houston, el botón ya no depende del reloj: según su color, se pulsa unas cuantas veces. Los cables, los signos, las palabras y el código también son más sencillos.
+
 ## [0.38.0] - 2026-12-24
 
 ### 🚀 Mejoras

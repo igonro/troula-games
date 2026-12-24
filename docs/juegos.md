@@ -252,7 +252,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Houston · 9,8
 
-**2–8 · Un móvil por persona · Referencia: Keep Talking and Nobody Explodes.** Cooperativo. El astronauta ve las averías y los demás tienen el manual, que cambia en cada misión para que no se pueda aprender de memoria. Hay seis averías: cables, signos, asteroides, palabras, botón y código. Se empieza con dos y se añade una en cada misión superada.
+**2–8 · Un móvil por persona · Referencia: Keep Talking and Nobody Explodes.** Cooperativo. El astronauta ve las averías de una en una y los demás ven todos la misma página del manual, que cambia en cada misión para que no se pueda aprender de memoria. Cada pantalla dice qué hay que contar o preguntar. Hay seis averías: cables, signos, asteroides, palabras, botón y código. Se empieza con dos de las fáciles y se añade una en cada misión superada.
 
 ### La sexta pringa · 8,4
 
