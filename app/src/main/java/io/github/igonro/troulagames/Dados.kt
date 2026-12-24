@@ -186,7 +186,7 @@ class DadosRoom(
                 3,
                 listOf(
                     Cell("−", act("less" to true).takeIf { count > least(face) }, dim = count <= least(face), says = "Uno menos"),
-                    Cell("$count", says = "$count dados"),
+                    Cell("$count", says = if (count == 1) "1 dado" else "$count dados"),
                     Cell("+", act("more" to true).takeIf { count < total }, dim = count >= total, says = "Uno más"),
                 ),
                 flat = true,

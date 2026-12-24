@@ -18,6 +18,7 @@
 - En Trazo sospechoso se ve de quién es cada color al votar y al final.
 - En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana el falso artista.
 - En La aldea se lee mejor quién ha votado a quién.
+- La maleta recuerda al empezar qué arriesgas si te quedas dentro.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
 - Sintonía aclara dónde está el centro del objetivo, y De más a menos, qué hacer si el equipo falla en la ronda de una palabra.
 

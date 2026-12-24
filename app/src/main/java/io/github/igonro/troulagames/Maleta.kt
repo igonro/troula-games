@@ -125,10 +125,11 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             return
         }
         time(secondsIn(ticks))
+        if (round == 1 && turn == 1) hint("Si te vas, pones a salvo lo que llevas. A la tercera alarma, quien siga dentro lo pierde todo.")
         val alarm = card == ALARM
         sound(if (alarm) "foul" else "tick", step)
         card(
-            if (alarm) "🚨 ¡Alarma!" else "💰 +$card monedas",
+            if (alarm) "🚨 ¡Alarma!" else if (card == 1) "💰 +1 moneda" else "💰 +$card monedas",
             if (alarm) "$siren\n${if (alarms == MAX_ALARMS - 1) "¡A la próxima perdéis todo!" else "A la tercera os pillan."}" else "$siren\n${if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${card / inside.size} para cada uno de los ${inside.size} de dentro"}",
             if (alarm) Color(0xFFFF7D6E) else Color(0xFFFFCB3D),
         )
