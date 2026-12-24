@@ -285,7 +285,8 @@ private fun Players(state: RoomState, onAddBot: (() -> Unit)? = null, onRemoveBo
     state.players.forEachIndexed { index, player ->
         Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Icon(painterResource(if (player.bot) R.drawable.ic_bot else R.drawable.ic_phone), null)
-            Text(player.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            // El icono ya dice que es un bot.
+            Text(if (player.bot) player.name.removePrefix("🤖 ") else player.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             if (index == 0) Text(stringResource(R.string.lobby_host), color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (index == lastBot && onAddBot != null) IconButton(onRemoveBot) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.lobby_remove_bot, player.name)) }
         }

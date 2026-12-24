@@ -23,6 +23,9 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
     /** Lo que ya ha hecho y no debe repetir. */
     private val done = mutableSetOf<String>()
 
+    /** Su sitio en la mesa, para no elegirse a sí mismo. */
+    var seat = -1
+
     /**
      * Qué hacer con [view], o nada. [again] si ya ha hecho algo en este paso de la partida. [heard] es lo que le dicen en voz alta
      * los demás, en los juegos en los que unos ven lo que otros tienen que hacer.
@@ -202,7 +205,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         Game.REBANO -> rebano(view)
         Game.RESPUESTAS -> respuestas(view)
         Game.CATEGORIAS -> categorias(view)
-        Game.CAOS -> caos(view)
+        Game.CAOS -> caos(view, heard)
         Game.CODIGO -> codigo(view)
         Game.PALABRAS, Game.RONDAS -> race(view)
         Game.BOMBA -> if (view.getString("phase") == "PLAY" && view.getBoolean("holds")) send(pause(2.0, 5.0), "pass" to true) else null
@@ -285,7 +288,8 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
                     else -> null
                 }
             }
-            phase == "DAY" -> if (!view.optBoolean("voted")) target(null) else null
+            // Echarse a uno mismo no tiene sentido.
+            phase == "DAY" -> if (!view.optBoolean("voted")) target(targets.filter { it.getInt("id") != seat }.randomOrNull(random)) else null
             else -> null
         }
     }
@@ -383,8 +387,10 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
     }
 
     /** Cumple su orden si el mando es suyo. Si no, toca mandos al azar, porque no oye lo que piden los demás. */
-    private fun caos(view: JSONObject): BotMove? {
+    private fun caos(view: JSONObject, heard: JSONObject?): BotMove? {
         if (view.getString("phase") != "PLAY") return null
+        // A veces no se entera de lo que le piden.
+        if (heard != null && chance(0.75)) return send(pause(1.5, 4.0), "control" to heard.getInt("control"), "value" to heard.getInt("value"))
         val panel = view.getJSONArray("panel").objects()
         val order = view.getJSONObject("order")
         val own = panel.indexOfFirst { it.getString("name") == order.getString("name") }
@@ -461,6 +467,10 @@ class BotTable(
     }
 
     private val plans = mutableMapOf<Int, Plan>()
+
+    init {
+        bots.forEach { (seat, bot) -> bot.seat = seat }
+    }
     private val seen = mutableMapOf<Int, Seen>()
     private var stopped = false
 

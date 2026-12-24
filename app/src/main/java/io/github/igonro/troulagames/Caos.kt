@@ -162,6 +162,13 @@ class CaosRoom(private val players: Int, private val drawNames: (Int) -> List<St
         return view
     }
 
+    /** Lo que alguien está gritando para los mandos de [player]: como lo oiría en la mesa. */
+    override fun botHint(player: Int): JSONObject? {
+        if (phase != Phase.PLAY) return null
+        val order = orders.firstOrNull { it.control.owner == player } ?: return null
+        return JSONObject().put("control", controls.filter { it.owner == player }.indexOf(order.control)).put("value", order.value)
+    }
+
     private fun Control.toJson(value: Int) = JSONObject().put("name", name).put("kind", kind.name).put("value", value)
 }
 
