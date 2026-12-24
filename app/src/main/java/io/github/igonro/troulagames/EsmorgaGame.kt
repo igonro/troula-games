@@ -74,6 +74,7 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
         val minutes = ((if (teams > 0) teams else names.size) * options.rounds * TURN_MINUTES).roundToInt()
         Text(pluralStringResource(R.plurals.esmorga_minutes, minutes, minutes), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Toggle(stringResource(R.string.esmorga_bonus), options.bonus) { onChange(options.copy(bonus = it)) }
+        if (options.bonus) Text(stringResource(R.string.esmorga_bonus_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     GamesChoice(availableMinis(minis, options, names.size), options.excluded) { onChange(options.copy(excluded = it)) }
 }

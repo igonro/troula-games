@@ -203,7 +203,11 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         } else {
             val failed = player in missed || spec.prize && mine.last() == 0
             sound(if (failed) "foul" else "hit", "${mine.size}")
-            hint(if (spec.aim) "En la anterior te desviaste ${shown(mine.last())}" else "${if (failed) "❌" else "✅"} La anterior: ${shown(mine.last())}")
+            // Antes de la siguiente prueba, para que nadie se quede sin saber cómo le ha ido.
+            frame(if (spec.aim) 1500 else 900) {
+                if (spec.aim) hint("Te has desviado")
+                big(if (spec.aim) shown(mine.last()) else "${if (failed) "❌" else "✅"} ${shown(mine.last())}")
+            }
         }
         challenges[mine.size].show(this)
     }
