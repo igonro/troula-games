@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.38.2] - 2026-12-24
+
 ### 🚀 Mejoras
 
 - En el Bingo eliges cuántos segundos pasan entre bolas, de 3 a 20. Si no lo cambias, ahora son 7 en vez de 3.
