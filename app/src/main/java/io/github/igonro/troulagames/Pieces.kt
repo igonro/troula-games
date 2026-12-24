@@ -162,7 +162,7 @@ fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted
             .clip(shape)
             .background(if (face.optBoolean("back")) accent else CardPaper),
     ) {
-        if (face.optBoolean("back")) CardBack(width) else CardFront(face, width, accent)
+        if (face.optBoolean("back")) CardBack(face, width) else CardFront(face, width, accent)
         if (face.optBoolean("dim")) Box(Modifier.fillMaxSize().background(Color(0x8CFFFFFF)))
         if (mark == Mark.RIGHT || mark == Mark.WRONG) {
             Box(
@@ -223,7 +223,7 @@ private fun BoxScope.CardFront(face: JSONObject, width: Dp, accent: Color) {
 }
 
 @Composable
-private fun CardBack(width: Dp) {
+private fun BoxScope.CardBack(face: JSONObject, width: Dp) {
     Canvas(Modifier.fillMaxSize()) {
         val inset = width.toPx() * 0.07f
         val line = Color.White.copy(alpha = 0.22f)
@@ -236,6 +236,16 @@ private fun CardBack(width: Dp) {
         }
         drawRoundRect(Color.White.copy(alpha = 0.85f), Offset(inset, inset), Size(size.width - 2 * inset, size.height - 2 * inset), CornerRadius(inset), style = Stroke(3f))
         drawCircle(Color.White.copy(alpha = 0.9f), size.width * 0.17f, center, style = Stroke(4f))
+        if (face.optString("title").isNotEmpty()) drawCircle(Color.White, size.width * 0.3f, center)
+    }
+    // Lo que se sabe del mazo, como cuántas cartas quedan.
+    val title = face.optString("title")
+    if (title.isNotEmpty()) {
+        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, color = Ink, fontSize = sp(width * 0.2f), fontFamily = Lilita, lineHeight = 1.em)
+            val sub = face.optString("sub")
+            if (sub.isNotEmpty()) Text(sub, color = Ink, fontSize = sp(width * 0.11f), lineHeight = 1.em)
+        }
     }
 }
 
@@ -324,7 +334,8 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
         val count = shown.size.coerceAtLeast(1)
         // Si no caben bien en una fila, van en dos, como cuando se sujetan con las dos manos.
         val perRow = if (count > 6 && (maxWidth - 96.dp) / (count - 1) < 40.dp) (count + 1) / 2 else count
-        val width = minOf(96.dp, maxWidth / perRow.coerceAtMost(3).coerceAtLeast(1) - 8.dp).coerceAtLeast(56.dp)
+        // Más pequeñas cuantas más haya, para que de cada una se vea bastante.
+        val width = minOf(96.dp, maxWidth / perRow.coerceAtMost(3).coerceAtLeast(1) - 8.dp, maxWidth / (1 + 0.8f * (perRow - 1))).coerceAtLeast(56.dp)
         val step2 = if (perRow == 1) 0.dp else minOf(width + 6.dp, (maxWidth - width) / (perRow - 1))
         val rowWidth = width + step2 * (perRow - 1)
         val rows = (count + perRow - 1) / perRow
@@ -461,7 +472,7 @@ fun Die(value: Int, size: Dp, color: Color, modifier: Modifier = Modifier, mark:
 
 /** Dados en fila. Si la tirada es nueva, ruedan un momento antes de quedarse quietos. */
 @Composable
-fun DiceRow(block: JSONObject) {
+fun DiceRow(block: JSONObject, send: (JSONObject) -> Unit) {
     val values = block.getJSONArray("values").ints()
     val marks = block.optJSONArray("marks")?.strings()?.map { if (it.isEmpty()) Mark.NONE else Mark.valueOf(it) }
     val color = block.colorOr(Color(0xFFFFF3D0))
@@ -483,24 +494,45 @@ fun DiceRow(block: JSONObject) {
         }
         faces = values
     }
-    val label = block.optString("says").ifEmpty { values.joinToString(", ") { if (it == 0) "tapado" else "$it" } }
-    BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = label }) {
-        val big = block.optBoolean("big")
-        val gap = 10.dp
-        val size = minOf(if (big) 84.dp else 56.dp, (maxWidth - gap * (values.size - 1)) / values.size.coerceAtLeast(1))
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
-            faces.forEachIndexed { index, value ->
-                val wobble = if (index % 2 == 0) 1 else -1
-                Die(
-                    value,
-                    size,
-                    color,
-                    Modifier.graphicsLayer {
-                        rotationZ = spin.value * 340f * wobble
-                        translationY = -abs(kotlin.math.sin(spin.value * 9.4f)) * 60f * spin.value
-                    },
-                    marks?.getOrNull(index) ?: Mark.NONE,
-                )
+    val name = block.optString("label")
+    val acts = block.optJSONArray("acts")?.let { list -> List(list.length()) { list.optJSONObject(it) } }.orEmpty()
+    val says = listOf(name, block.optString("says").ifEmpty { values.joinToString(", ") { if (it == 0) "tapado" else "$it" } }).filter(String::isNotEmpty).joinToString(": ")
+    Row(Modifier.fillMaxWidth().then(if (acts.isEmpty()) Modifier.clearAndSetSemantics { contentDescription = says } else Modifier), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+        if (name.isNotEmpty()) Text(name, Modifier.width(88.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        BoxWithConstraints(Modifier.weight(1f)) {
+            val big = block.optBoolean("big")
+            val gap = if (acts.isEmpty()) 10.dp else 6.dp
+            val size = minOf(if (big) 84.dp else 56.dp, (maxWidth - gap * (values.size - 1)) / values.size.coerceAtLeast(1))
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(gap, if (name.isEmpty()) Alignment.CenterHorizontally else Alignment.Start)) {
+                faces.forEachIndexed { index, value ->
+                    val wobble = if (index % 2 == 0) 1 else -1
+                    val action = acts.getOrNull(index)
+                    Die(
+                        value,
+                        size,
+                        color,
+                        Modifier
+                            .graphicsLayer {
+                                rotationZ = spin.value * 340f * wobble
+                                translationY = -abs(kotlin.math.sin(spin.value * 9.4f)) * 60f * spin.value
+                            }
+                            .then(
+                                if (acts.isEmpty()) {
+                                    Modifier
+                                } else {
+                                    Modifier.alpha(if (action == null) 0.4f else 1f).clearAndSetSemantics {
+                                        contentDescription = if (value == 1) "Unos" else "${value}s"
+                                        if ((marks?.getOrNull(index) ?: Mark.NONE) == Mark.CHOSEN) this.selected = true
+                                        if (action != null) {
+                                            role = Role.Button
+                                            onClick { send(action); true }
+                                        }
+                                    }.then(if (action != null) Modifier.clickable { send(action) } else Modifier)
+                                },
+                            ),
+                        marks?.getOrNull(index) ?: Mark.NONE,
+                    )
+                }
             }
         }
     }
@@ -554,8 +586,8 @@ fun Wires(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                     val left = 34.dp.toPx()
                     val right = size.width - 34.dp.toPx()
                     val y = size.height / 2
-                    val sag = 7.dp.toPx() * (if (index % 2 == 0) 1 else -1)
-                    val thick = 11.dp.toPx()
+                    val sag = 10.dp.toPx() * (if (index % 2 == 0) 1 else -1)
+                    val thick = 15.dp.toPx()
                     val middle = (left + right) / 2
                     val gap = 20.dp.toPx() * opening
                     val dark = lerp(color, Color.Black, 0.35f)
@@ -578,11 +610,21 @@ fun Wires(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                     // Las regletas, con un tornillo por cable.
                     listOf(0f, right).forEach { x ->
                         drawRoundRect(Color(0xFF8E97A5), Offset(x, 4.dp.toPx()), Size(34.dp.toPx(), size.height - 8.dp.toPx()), CornerRadius(6.dp.toPx()))
-                        drawCircle(Color(0xFF59616E), 7.dp.toPx(), Offset(x + 17.dp.toPx(), y))
-                        drawLine(Color(0xFFC4CAD3), Offset(x + 12.dp.toPx(), y - 4.dp.toPx()), Offset(x + 22.dp.toPx(), y + 4.dp.toPx()), 2.dp.toPx())
+                        if (x > 0) {
+                            drawCircle(Color(0xFF59616E), 7.dp.toPx(), Offset(x + 17.dp.toPx(), y))
+                            drawLine(Color(0xFFC4CAD3), Offset(x + 12.dp.toPx(), y - 4.dp.toPx()), Offset(x + 22.dp.toPx(), y + 4.dp.toPx()), 2.dp.toPx())
+                        }
                     }
                 }
-                Text("${index + 1}", Modifier.align(Alignment.CenterStart).width(34.dp), color = Ink, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+                Text("${index + 1}", Modifier.align(Alignment.CenterStart).width(34.dp), color = Ink, textAlign = TextAlign.Center, fontWeight = FontWeight.Black, fontSize = sp(20.dp))
+                // Etiqueta con el color, para quien no los distinga bien.
+                Text(
+                    wire.optString("name"),
+                    Modifier.align(Alignment.TopStart).padding(start = 46.dp).background(Color.White, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp),
+                    color = Ink,
+                    fontSize = sp(11.dp),
+                    fontWeight = FontWeight.Bold,
+                )
             }
         }
     }

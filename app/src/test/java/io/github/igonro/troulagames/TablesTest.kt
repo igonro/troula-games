@@ -167,7 +167,7 @@ class TablesTest {
     fun liarDiceTakesADieFromWhoeverIsWrong() {
         val room = DadosRoom(listOf("Ana", "Leo"), 1, 3, wild = false, Random(5))
         val bidder = room.pending.single()
-        val own = room.view(bidder).getJSONArray("ui").objects().first { it.getString("t") == "grid" }.getJSONArray("cells").objects().first().getString("text").toInt()
+        val own = room.view(bidder).getJSONArray("ui").objects().first { it.getString("t") == "dice" }.getJSONArray("values").getInt(0)
         room.act(bidder, act("face" to own))
         room.act(bidder, act("bid" to true))
         room.act(1 - bidder, act("doubt" to true))

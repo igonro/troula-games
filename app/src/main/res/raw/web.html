@@ -157,6 +157,109 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
 .dialog footer { margin-top: 0; }
 ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+/* ——— Piezas que parecen lo que son ——— */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Fondos de mesa, iguales con los dos temas. El sombreado lateral los lleva hasta los bordes. */
+main.felt, main.sea, main.console, main.paper { clip-path: inset(0 -100vmax); }
+main.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B); box-shadow: 0 0 0 100vmax #164b34; }
+main.sea { background: linear-gradient(#1D5A8A, #0F2E4D); box-shadow: 0 0 0 100vmax #143f63; }
+main.felt, main.sea { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+main.sea { --soft: #CADDF0; }
+main.console { background: linear-gradient(#242A32, #14181D); box-shadow: 0 0 0 100vmax #1b1f25; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+main.paper { background: linear-gradient(#FBF6EA, #F4ECD8); box-shadow: 0 0 0 100vmax #f7f0df; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
+/* Carta con una palabra: papel con el marco del color del juego. */
+.card { background: #FFFCF3; color: var(--ink); border: 7px solid var(--game); box-shadow: 0 3px 10px #0003; }
+.card.quiet { background: #FFFCF3; color: var(--ink); border-color: var(--strong-panel); }
+.card .sub, .card p { color: #5E5646; }
+/* Cartas de baraja. --w es el ancho. */
+.cards { display: flex; justify-content: center; gap: 6px; }
+.pc { --w: 96px; position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.4); border-radius: calc(var(--w) * .09); background: #FFFCF3; color: var(--ink);
+  box-shadow: 0 2px 5px #0004; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--w) * .03);
+  padding: calc(var(--w) * .2) calc(var(--w) * .1); text-align: center; overflow: hidden; border: 0; font: inherit; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pc::before { content: ''; position: absolute; inset: calc(var(--w) * .05); border: 1.5px solid var(--accent); opacity: .55; border-radius: calc(var(--w) * .06); pointer-events: none; }
+.pc .corner { position: absolute; font: 900 calc(var(--w) * .15)/1 system-ui, sans-serif; color: var(--accent-ink); }
+.pc .corner:first-child { left: calc(var(--w) * .08); top: calc(var(--w) * .06); }
+.pc .corner.low { right: calc(var(--w) * .08); bottom: calc(var(--w) * .06); transform: rotate(180deg); }
+.pc .icon { font-size: calc(var(--w) * .34); line-height: 1.1; }
+.pc .icon.alone { font-size: calc(var(--w) * .5); }
+.pc .name { font: calc(var(--w) * .135)/1.05 Lilita, sans-serif; overflow-wrap: anywhere; }
+.pc .name.number { font-size: calc(var(--w) * .34); }
+.pc .name.only { font-size: calc(var(--w) * .18); }
+.pc small { color: #6B6386; font-size: calc(var(--w) * .13); line-height: 1.1; }
+.pc.big small { font-size: calc(var(--w) * .075); }
+.pc.back { background: repeating-linear-gradient(45deg, #ffffff38 0 2px, transparent 2px 16px), repeating-linear-gradient(-45deg, #ffffff38 0 2px, transparent 2px 16px), var(--accent); }
+.pc.back::before { border: 3px solid #fff; opacity: .85; }
+.pc.back .count { width: calc(var(--w) * .6); height: calc(var(--w) * .6); border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font: calc(var(--w) * .2)/1 Lilita, sans-serif; }
+.pc.back .count small { font: calc(var(--w) * .11)/1 system-ui, sans-serif; color: var(--ink); }
+.pc.slot { background: none; box-shadow: none; border: 1.5px solid var(--soft); color: var(--soft); opacity: .7; }
+.pc.slot::before { display: none; }
+.pc.dim::after { content: ''; position: absolute; inset: 0; background: #ffffff8c; }
+.pc.chosen, .pc.lifted { box-shadow: 0 0 0 3px var(--primary), 0 8px 16px #0006; }
+.pc.right { box-shadow: 0 0 0 3px #3FD3A5, 0 2px 5px #0004; }
+.pc.wrong { box-shadow: 0 0 0 3px #E8857F, 0 2px 5px #0004; }
+.pc .tick { position: absolute; top: 4px; right: 4px; width: calc(var(--w) * .24); height: calc(var(--w) * .24); border-radius: 50%; background: #3FD3A5; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.pc.wrong .tick { background: #E8857F; }
+button.pc:not(:disabled) { cursor: pointer; }
+.pc.dealt { animation: deal .42s ease-out; }
+@keyframes deal { from { transform: translateY(-160px) rotate(-14deg); opacity: 0; } 50% { opacity: 1; } }
+.hand { position: relative; margin-top: 6px; }
+.hand .pc { position: absolute; top: 22px; transition: left .25s, transform .16s; }
+.hand .pc.dragging { transition: none; }
+.chosen-card { display: flex; align-items: center; gap: 8px; text-align: center; }
+.chosen-card > div { flex: 1; }
+.chosen-card button { width: 48px; min-height: 48px; padding: 0; border-radius: 50%; background: var(--strong-panel); border: 0; color: var(--text); }
+button.play { background: var(--strong-panel); border: 0; color: var(--text); }
+/* Dados. */
+.pdice { display: flex; align-items: center; gap: 10px; }
+.pdice .who { width: 88px; font-weight: 600; overflow-wrap: anywhere; }
+.pdice .row-of { flex: 1; display: flex; gap: 10px; justify-content: center; }
+.pdice .who + .row-of { justify-content: flex-start; }
+.pdie { --s: 56px; flex: none; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .2); background: linear-gradient(135deg, var(--die-light), var(--die) 55%, var(--die-dark)); box-shadow: 0 2px 5px #0005; color: var(--ink); display: flex; align-items: center; justify-content: center; font: calc(var(--s) * .5) Lilita, sans-serif; padding: 0; border: 0; min-height: 0; }
+.pdie.big { --s: 84px; }
+.pdie svg { width: 100%; height: 100%; }
+.pdie.right { box-shadow: 0 0 0 3px #3FD3A5, 0 2px 5px #0005; }
+.pdie.chosen { box-shadow: 0 0 0 3px var(--primary), 0 2px 5px #0005; }
+.pdie:disabled { opacity: .4; }
+.pdie.rolling { animation: tumble .76s cubic-bezier(.2,.7,.3,1); }
+.pdie.rolling:nth-child(even) { animation-direction: reverse; }
+@keyframes tumble { 0% { transform: translateY(-50px) rotate(-340deg); } 30% { transform: translateY(0) rotate(-200deg); } 50% { transform: translateY(-22px) rotate(-90deg); } 70% { transform: translateY(0) rotate(-20deg); } 85% { transform: translateY(-6px); } }
+/* Cuadro de mandos de Houston. */
+.metal { background: linear-gradient(#39414D, #262B33); border-radius: 16px; padding: 10px 0; }
+.wire { display: block; width: 100%; height: 54px; padding: 0; border: 0; min-height: 0; background: none; border-radius: 0; touch-action: manipulation; }
+.wire { position: relative; }
+.wire svg { display: block; width: 100%; height: 100%; }
+.wire .tag { position: absolute; left: 46px; top: 0; background: #fff; color: var(--ink); border-radius: 4px; padding: 0 5px; font: bold 11px/1.4 system-ui, sans-serif; }
+.wire .end { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.push { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.push button { width: 150px; height: 150px; border-radius: 50%; border: 0; padding: 14px; background: radial-gradient(#6B7380, #2E333B); min-height: 0; }
+.push button span { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, var(--btn-light), var(--btn) 55%, var(--btn-dark)); box-shadow: 0 6px 0 var(--btn-edge); transition: transform .07s, box-shadow .07s; }
+.push button:active span { transform: translateY(5px); box-shadow: 0 1px 0 var(--btn-edge); }
+.lcd { background: #2C323A; border-radius: 14px; padding: 6px; }
+.lcd div { background: linear-gradient(#173024, #0E1C14); border-radius: 10px; padding: 10px 12px; color: #8CFFB9; font: bold 38px/1.1 ui-monospace, monospace; text-align: center; letter-spacing: .08em; overflow-wrap: anywhere; }
+.lcd div.long { font-size: 26px; }
+.lcd small { display: block; font: 13px ui-monospace, monospace; opacity: .7; letter-spacing: 0; }
+.push .lcd { width: 110px; }
+.lamps { display: flex; justify-content: space-evenly; padding: 16px 0; }
+.lamps div { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-weight: bold; }
+.lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 10px var(--lamp-glow); margin: 10px; }
+.keypad { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.keypad .keys3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.key, .cell.keys { background: linear-gradient(#FBFBFD, #DCDDE3); color: var(--ink); border: 0; border-radius: 10px; box-shadow: 0 4px 0 #9EA4AE; min-height: 52px; font: bold 24px system-ui, sans-serif; touch-action: manipulation; position: relative; margin-bottom: 4px; }
+.key:active, button.cell.keys:active { transform: translateY(3px); box-shadow: 0 1px 0 #9EA4AE; }
+.key:disabled { opacity: .5; }
+.cell.keys.right { background: #3FD3A5; box-shadow: 0 4px 0 #2a9473; }
+.cell.keys.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.radar { background: #072A1B; color: #8CFFB9; border: 1px solid #2E8F5E; }
+button.cell.radar { border: 2px solid #8CFFB9; }
+.cell.radar.chosen { background: #14663F; color: #fff; }
+.cell.sea { background: linear-gradient(#3E8FC7, #256A9E); color: #fff; }
+button.cell.sea { border: 1px solid #ffffff80; }
+.cell.tile { background: linear-gradient(#F5DDAE, #E0B676); color: var(--ink); border: 0; box-shadow: 0 4px 0 #A9783A; margin-bottom: 4px; }
+/* Lo que se acaba de ganar. */
+.gain { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #3FD3A5; color: var(--ink); font-weight: bold; animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+.gain.lose { background: #E8857F; }
+@keyframes pop { from { transform: scale(0); } }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; aspect-ratio: auto; background: none; border-radius: 0; }
 </style>
 </head>
 <body>
@@ -191,7 +294,7 @@ function patch(parent, children) {
       return
     }
     if (!el || el.tag !== child.tag || el.key !== child.props.key) {
-      const created = child.tag === 'svg' || child.tag === 'path' ? document.createElementNS('http://www.w3.org/2000/svg', child.tag) : document.createElement(child.tag)
+      const created = SVG_TAGS.includes(child.tag) ? document.createElementNS('http://www.w3.org/2000/svg', child.tag) : document.createElement(child.tag)
       created.tag = child.tag
       created.key = child.props.key
       created.props = {}
@@ -207,6 +310,7 @@ function patch(parent, children) {
   while (parent.childNodes.length > children.length) parent.lastChild.remove()
 }
 
+const SVG_TAGS = ['svg', 'path', 'circle', 'rect', 'text', 'g']
 const place = (parent, el, old) => old ? parent.replaceChild(el, old) : parent.appendChild(el)
 
 /** Rellena los huecos de los textos de Android, como %1$s. */
@@ -784,6 +888,210 @@ function play(name) {
   }
 }
 
+
+// ——— Piezas que parecen lo que son: cartas, dados, cables… Las mismas que pinta Pieces.kt en la aplicación. ———
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+/** Mezcla dos colores #RRGGBB. */
+const mix = (from, to, amount) => '#' + [1, 3, 5].map(i => Math.round(parseInt(from.substr(i, 2), 16) * (1 - amount) + parseInt(to.substr(i, 2), 16) * amount).toString(16).padStart(2, '0')).join('')
+const alpha = (color, value) => color + Math.round(value * 255).toString(16).padStart(2, '0')
+/** Lo que ya se ha animado en esta partida, para hacerlo una sola vez. */
+const animated = new Set()
+const firstTime = id => !animated.has(room.match + id) && !!animated.add(room.match + id)
+
+const cardSays = card => card.says || (card.back ? 'Carta boca abajo' : [card.title, card.sub].filter(Boolean).join('. '))
+function paperCard(card, width, props) {
+  const accent = card.color || '#7D769A'
+  const number = /^\d{1,3}$/.test(card.title || '')
+  const corner = card.corner || card.icon
+  const mark = (card.mark || '').toLowerCase()
+  const classes = ['pc', card.back && 'back', card.slot && 'slot', card.dim && 'dim', mark, width >= 120 && 'big', props.class].filter(Boolean).join(' ')
+  const style = `--w:${width}px;--accent:${accent};--accent-ink:${mix(accent, '#1B1240', 0.55)};${props.style || ''}`
+  const inside = card.slot ? [card.title && h('span', { style: `font-size:${width * 0.3}px` }, card.title)]
+    : card.back ? [card.title && h('span', { class: 'count' }, card.title, card.sub && h('small', null, card.sub))]
+      : [corner && h('span', { class: 'corner' }, corner), corner && h('span', { class: 'corner low' }, corner),
+        card.icon && h('span', { class: card.title ? 'icon' : 'icon alone' }, card.icon),
+        card.title && h('span', { class: 'name' + (number ? ' number' : card.icon ? '' : ' only') }, card.title),
+        card.sub && (width >= 120 || card.sub.length <= 6) && h('small', null, card.sub),
+        (mark === 'right' || mark === 'wrong') && h('span', { class: 'tick' }, mark === 'right' ? '✓' : '✕')]
+  return h(props.onclick || props.onpointerdown ? 'button' : 'div', { ...props, class: classes, style, 'aria-label': cardSays(card) }, inside)
+}
+const cardIds = cards => cards.map((card, i) => card.id || `${card.title}#${cards.slice(0, i).filter(it => it.title === card.title).length}`)
+/** Orden que ha elegido cada uno para su mano. */
+const handOrders = {}
+
+function handPiece(it, act, state) {
+  const ids = cardIds(it.cards)
+  const byId = Object.fromEntries(ids.map((id, i) => [id, it.cards[i]]))
+  const key = room.match + it.hand
+  const kept = (handOrders[key] || []).filter(id => id in byId)
+  const order = [...kept, ...ids.filter(id => !kept.includes(id))]
+  const move = (id, to) => {
+    const list = order.filter(other => other !== id)
+    list.splice(Math.max(0, Math.min(list.length, to)), 0, id)
+    handOrders[key] = list
+    order.splice(0, order.length, ...list)
+  }
+  const full = Math.min(innerWidth, 600) - 32
+  const count = Math.max(1, order.length)
+  const perRow = count > 6 && (full - 96) / (count - 1) < 40 ? Math.ceil(count / 2) : count
+  const width = Math.max(56, Math.min(96, full / Math.min(3, perRow) - 8, full / (1 + 0.8 * (perRow - 1))))
+  const step = perRow === 1 ? 0 : Math.min(width + 6, (full - width) / (perRow - 1))
+  const rows = Math.ceil(count / perRow)
+  const height = width * 1.4
+  const drag = state.drag
+  const cards = ids.map(id => {
+    const index = order.indexOf(id)
+    const row = Math.floor(index / perRow)
+    const column = index % perRow
+    const inRow = row === rows - 1 ? count - perRow * row : perRow
+    const middle = (inRow - 1) / 2
+    const tilt = inRow > 1 ? (column - middle) * Math.min(4, 20 / inRow) : 0
+    const selected = state.selected === id
+    const dragging = drag && drag.id === id && drag.moved
+    const left = (full - (width + step * (perRow - 1))) / 2 + step * column + (dragging ? drag.dx : 0)
+    const top = (height + 12) * row + 2 * (column - middle) ** 2 * 4 / inRow + (selected ? -20 : 0)
+    const card = byId[id]
+    return paperCard(card, width, {
+      key: id, class: [selected && 'lifted', dragging && 'dragging', card.new && dealing(state, id) && 'dealt'].filter(Boolean).join(' '), 'aria-pressed': String(selected),
+      onclick: e => { if (e.detail === 0) { state.selected = selected ? null : id; render() } },
+      style: `left:${left}px;margin-top:${top}px;z-index:${dragging ? 200 : selected ? 100 : index};transform:rotate(${dragging || selected ? 0 : tilt}deg)`,
+      onpointerdown: e => {
+        e.currentTarget.setPointerCapture(e.pointerId)
+        state.drag = { id, x: e.clientX, dx: 0, moved: false }
+      },
+      onpointermove: e => {
+        const now = state.drag
+        if (!now || now.id !== id) return
+        now.dx = e.clientX - now.x
+        if (Math.abs(now.dx) > 8) now.moved = true
+        if (!now.moved) return
+        const at = order.indexOf(id)
+        if (step > 0 && Math.abs(now.dx) > step * 0.6) {
+          const to = at + Math.sign(now.dx)
+          if (to >= 0 && to < order.length) { move(id, to); now.x += Math.sign(now.dx) * step; now.dx = e.clientX - now.x }
+        }
+        render()
+      },
+      onpointerup: () => {
+        const now = state.drag
+        state.drag = null
+        if (now && !now.moved) state.selected = state.selected === id ? null : id
+        render()
+      },
+      onpointercancel: () => { state.drag = null; render() },
+    })
+  })
+  const chosen = state.selected && byId[state.selected]
+  const index = chosen ? order.indexOf(state.selected) : -1
+  return h('div', null,
+    h('div', { class: 'hand', style: `height:${height * rows + 36 + 12 * (rows - 1)}px` }, cards),
+    chosen && h('div', { class: 'chosen-card' },
+      h('button', { 'aria-label': 'Mover a la izquierda', disabled: index === 0, onclick: () => { move(state.selected, index - 1); render() } }, '◀'),
+      h('div', null, h('h2', null, [chosen.icon, chosen.title].filter(Boolean).join(' ')), chosen.sub && h('p', { class: 'soft' }, chosen.sub)),
+      h('button', { 'aria-label': 'Mover a la derecha', disabled: index === order.length - 1, onclick: () => { move(state.selected, index + 1); render() } }, '▶')),
+    chosen && chosen.act && it.play && h('button', { class: 'play', onclick: () => act(chosen.act) }, `${it.play} ${chosen.title}`))
+}
+/** Si una carta nueva aún está entrando en la mesa. */
+function dealing(state, id) {
+  state.dealt = state.dealt || {}
+  if (!reduced() && firstTime('deal' + state.key + id)) { state.dealt[id] = performance.now(); setTimeout(render, 450) }
+  return state.dealt[id] && performance.now() - state.dealt[id] < 430
+}
+
+const PIPS = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] }
+const pips = value => h('svg', { viewBox: '0 0 4 4', 'aria-hidden': 'true' }, PIPS[value].map(([x, y]) => h('circle', { cx: x + 1, cy: y + 1, r: 0.36, fill: '#1B1240' })))
+function dicePiece(it, act, state) {
+  const color = it.color || '#FFF3D0'
+  const rolls = it.roll && !reduced() && firstTime('roll' + it.roll)
+  if (rolls) state.rolling = performance.now()
+  const spinning = state.rolling && performance.now() - state.rolling < 640 && it.roll
+  if (spinning) setTimeout(render, 90)
+  const label = [it.label, it.says || it.values.map(v => v || 'tapado').join(', ')].filter(Boolean).join(': ')
+  const gap = it.acts && it.acts.length ? 6 : 10
+  const room_ = Math.min(innerWidth, 600) - 32 - (it.label ? 98 : 0)
+  const size = Math.min(it.big ? 84 : 56, (room_ - gap * (it.values.length - 1)) / Math.max(1, it.values.length))
+  const dice = it.values.map((value, i) => {
+    const shown = spinning && value ? 1 + Math.floor(Math.random() * 6) : value
+    const action = it.acts && it.acts[i]
+    const mark = ((it.marks && it.marks[i]) || '').toLowerCase()
+    return h(it.acts && it.acts.length ? 'button' : 'div', {
+      class: ['pdie', it.big && 'big', mark, spinning && 'rolling'].filter(Boolean).join(' '),
+      style: `--s:${size}px;--die:${color};--die-light:${mix(color, '#ffffff', 0.55)};--die-dark:${mix(color, '#000000', 0.12)}`,
+      disabled: it.acts && it.acts.length ? !action : null, onclick: action ? () => act(action) : null,
+      'aria-label': it.acts && it.acts.length ? (value === 1 ? 'Unos' : value + 's') : null, 'aria-pressed': mark === 'chosen' ? 'true' : null,
+    }, PIPS[shown] ? pips(shown) : shown || '?')
+  })
+  return h('div', { class: 'pdice', role: it.acts && it.acts.length ? null : 'img', 'aria-label': it.acts && it.acts.length ? null : label },
+    it.label && h('span', { class: 'who' }, it.label), h('div', { class: 'row-of', style: `gap:${gap}px` }, dice))
+}
+
+function wiresPiece(it, act, state) {
+  state.cut = state.cut || []
+  return h('div', { class: 'metal' }, it.wires.map((wire, i) => {
+    const cut = wire.cut || state.cut.includes(i)
+    const gap = cut ? 20 : 0
+    const droop = cut ? 12 : 0
+    const sag = i % 2 ? -10 : 10
+    const half = (from, end) => `M${from} 27 C${from + (180 - from) / 3} ${27 + sag} ${from + (180 - from) * 2 / 3} ${27 + sag + droop} ${end} ${27 + sag * 0.6 + droop}`
+    const dark = mix(wire.color, '#000000', 0.35)
+    const paths = [half(34, 180 - gap), half(326, 180 + gap)].flatMap(d => [
+      h('path', { d, stroke: dark, 'stroke-width': 18, fill: 'none', 'stroke-linecap': 'round' }),
+      h('path', { d, stroke: wire.color, 'stroke-width': 15, fill: 'none', 'stroke-linecap': 'round' }),
+      h('path', { d, stroke: '#ffffff59', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }),
+    ])
+    const ends = [0, 326].flatMap(x => [h('rect', { x, y: 4, width: 34, height: 46, rx: 6, fill: '#8E97A5' }), x > 0 && h('circle', { cx: x + 17, cy: 27, r: 7, fill: '#59616E' })])
+    const copper = cut ? [h('circle', { cx: 180 - gap, cy: 27 + sag * 0.6 + droop, r: 3.5, fill: '#E3A35A' }), h('circle', { cx: 180 + gap, cy: 27 + sag * 0.6 + droop, r: 3.5, fill: '#E3A35A' })] : []
+    return h('button', {
+      class: 'wire', disabled: cut || !wire.act, 'aria-label': wire.says + (cut ? ', cortado' : ''),
+      onclick: () => { state.cut.push(i); act(wire.act) },
+    }, h('svg', { viewBox: '0 0 360 54', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, paths, ends, copper,
+      h('text', { x: 17, y: 34, 'text-anchor': 'middle', 'font-weight': 900, 'font-size': 20, fill: '#1B1240' }, i + 1)),
+      h('span', { class: 'tag', 'aria-hidden': 'true' }, wire.name))
+  }))
+}
+
+const lcd = (text, sub) => h('div', { class: 'lcd', role: 'status' }, h('div', { class: String(text).length > 8 ? 'long' : '' }, text, sub && h('small', null, sub)))
+
+function keypadPiece(it, act, state) {
+  const value = state.fields[it.id] || ''
+  const type = key => { state.fields[it.id] = key === '⌫' ? value.slice(0, -1) : value + key; render() }
+  return h('div', { class: 'metal keypad' }, lcd(value.padEnd(it.max, '_').split('').join(' '), it.label),
+    h('div', { class: 'keys3' }, [...'123456789⌫0'].map(key => h('button', {
+      class: 'key', 'aria-label': key === '⌫' ? 'Borrar' : key, disabled: key === '⌫' ? !value : value.length >= it.max, onclick: () => type(key),
+    }, key))))
+}
+
+/** Confeti que cae una vez al ganar. */
+function confetti() {
+  if (reduced()) return
+  const canvas = document.createElement('canvas')
+  canvas.className = 'confetti'
+  canvas.width = innerWidth
+  canvas.height = innerHeight
+  document.body.appendChild(canvas)
+  const c = canvas.getContext('2d')
+  const colors = ['#FFCB3D', '#FF7D6E', '#3FD3A5', '#63BDFF', '#B59BFF', '#FF94CB']
+  const pieces = Array.from({ length: 70 }, () => [Math.random(), -Math.random() * 0.4, 0.6 + Math.random() * 0.8, Math.random() * 6.28, (Math.random() - 0.5) * 0.3, colors[Math.floor(Math.random() * colors.length)]])
+  const start = performance.now()
+  const frame = now => {
+    const t = (now - start) / 1800
+    c.clearRect(0, 0, canvas.width, canvas.height)
+    if (t >= 1) return canvas.remove()
+    for (const [x, y, speed, angle, drift, color] of pieces) {
+      const top = (y + t * speed * 1.3) * canvas.height
+      const left = (x + drift * t + Math.sin(angle + t * 8) * 0.02) * canvas.width
+      const w = Math.max(2, 9 * Math.abs(Math.cos(angle + t * 10 * speed)))
+      c.globalAlpha = Math.min(1, Math.max(0, 1.3 - t))
+      c.fillStyle = color
+      c.fillRect(left - w / 2, top, w, 8)
+    }
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+}
+let lastCheer = ''
+
 /** Lo que se está haciendo en la pantalla actual: casillas tocadas, textos y cuánto lleva a la vista. */
 let local = {}
 let lastSound = ''
@@ -818,9 +1126,11 @@ function blocks(view) {
   if (view.sound && view.sound !== lastSound) play(view.sound.split(':')[0])
   lastSound = view.sound || ''
   const paint = (it, i) => ({ ...drawn[it.t](it, act, state), key: i })
+  if (view.cheer && room.match + view.cheer !== lastCheer) { lastCheer = room.match + view.cheer; setTimeout(confetti) }
   return {
     step: view.step,
     turn: view.turn,
+    look: view.look,
     content: ['left' in view && seconds(view.left), shown.ui.map(paint)],
     actions: [
       shown.actions.map(it => it.t === 'hint' ? hint(it.text) : button(it.text,
@@ -836,10 +1146,10 @@ const drawn = {
   big: it => big(it.text),
   title: it => h('h2', { class: 'center' }, it.text),
   hint: it => hint(it.text),
-  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `background:${it.color}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
+  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `border-color:${it.color}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
   panel: it => panel(it.title && title(it.title), it.lines.map(line => {
     const tag = line.strong ? 'strong' : 'span'
-    return h('div', { class: 'row' }, h(tag, null, line.text), h(tag, null, line.value))
+    return h('div', { class: 'row' }, h(tag, null, line.text), line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null, h(tag, null, line.value))
   })),
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
   options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
@@ -870,7 +1180,7 @@ const drawn = {
       const length = Math.max(1, [...cell.text].length)
       // La letra se calcula para que quepa siempre.
       const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
-      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell'), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
+      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, (it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell') + (it.look ? ' ' + it.look : '')), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
         cell.text && h('span', { style: `font-size:max(${it.thin ? 12 : 9}px, min(${it.thin ? 18 : it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
@@ -884,6 +1194,27 @@ const drawn = {
     return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 32px - ${3 * longest}px) / ${longest}))` },
       it.words.map(word => h('div', null, [...word].map(letter => h('span', { class: letter === '_' ? 'hidden' : '' }, letter === '_' ? '' : letter)))))
   },
+  cards: (it, act, state) => {
+    if (it.hand) return handPiece(it, act, state)
+    const full = Math.min(innerWidth, 600) - 32
+    const size = it.size === 0 ? 64 : it.size === 2 ? Math.max(150, Math.min(230, full * 0.58)) : 96
+    const width = Math.min(size, (full - 6 * (it.cards.length - 1)) / Math.max(1, it.cards.length))
+    const ids = cardIds(it.cards)
+    return h('div', { class: 'cards' }, it.cards.map((card, i) => paperCard(card, width, {
+      key: ids[i], class: card.new && dealing(state, ids[i]) ? 'dealt' : '', onclick: card.act && (() => act(card.act)),
+    })))
+  },
+  dice: dicePiece,
+  wires: wiresPiece,
+  push: (it, act) => h('div', { class: 'push' },
+    h('button', {
+      'aria-label': it.label, onclick: it.act && (() => act(it.act)), disabled: !it.act,
+      style: `--btn:${it.color};--btn-light:${mix(it.color, '#ffffff', 0.45)};--btn-dark:${mix(it.color, '#000000', 0.2)};--btn-edge:${mix(it.color, '#000000', 0.5)}`,
+    }, h('span')), it.count && lcd(it.count, it.sub)),
+  lamps: it => h('div', { class: 'metal lamps' }, it.lamps.map((lamp, i) => h('div', { role: 'img', 'aria-label': `Luz ${i + 1}: ${lamp.text}` },
+    h('i', { style: `--lamp:${lamp.color};--lamp-light:${mix(lamp.color, '#ffffff', 0.3)};--lamp-glow:${alpha(lamp.color, 0.28)}` }), lamp.text))),
+  display: it => lcd(it.text, it.sub),
+  keypad: keypadPiece,
   field: (it, act, state) => field(it.label, state.fields[it.id] || '', it.max, value => { state.fields[it.id] = it.number ? value.replace(/\D/g, '') : value }, it.number ? { inputmode: 'numeric' } : {}),
 }
 
@@ -1520,7 +1851,7 @@ function render() {
     h('header', null, game && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
-    h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
+    h('main', { class: screen.look || '', key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),
     game && reading && h('div', { class: 'dialog', key: 'rules' },
       h('main', null, h('h2', { class: 'big' }, t.game_how_to_play), rules(game)),

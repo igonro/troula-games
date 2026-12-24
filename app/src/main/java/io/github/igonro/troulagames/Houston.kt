@@ -76,8 +76,8 @@ private class Cables(random: Random) : HoustonModule("✂️", "Cables") {
 
     override fun ScreenBuilder.panel() {
         title("Hay que cortar un cable")
-        hint("Contesta a lo que te pregunten y corta solo el que te digan.")
-        grid(1, wires.mapIndexed { index, it -> Cell("${index + 1}. Cable ${it.title}", act("wire" to index), it.color) }, flat = true)
+        hint("Contesta a lo que te pregunten. Toca solo el cable que te digan y se cortará.")
+        wires(wires.mapIndexed { index, it -> Wire(it.color, it.title, "Cable ${index + 1}, ${it.title}", if (index in cut) null else act("wire" to index), index in cut) })
     }
 
     override fun ScreenBuilder.manual() {
@@ -119,7 +119,7 @@ private class Signals(random: Random) : HoustonModule("Ω", "Signos", hard = tru
     override fun ScreenBuilder.panel() {
         title("Describe estos cuatro signos")
         hint("Los demás te dirán en qué orden hay que tocarlos.")
-        grid(2, shown.map { sign -> (sign in order.take(done)).let { Cell(sign, if (it) null else act("sign" to sign), mark = if (it) Mark.RIGHT else Mark.NONE) } }, flat = true)
+        grid(2, shown.map { sign -> (sign in order.take(done)).let { Cell(sign, if (it) null else act("sign" to sign), mark = if (it) Mark.RIGHT else Mark.NONE, says = if (it) "$sign, ya tocado" else "") } }, look = "keys")
     }
 
     override fun ScreenBuilder.manual() {
@@ -184,7 +184,7 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
                 goal -> Cell("🏁", if (cell in beside(ship)) act("to" to cell) else null, says = "${spot(cell)}, la meta")
                 else -> Cell(spot(cell), if (cell in beside(ship)) act("to" to cell) else null, dim = cell !in beside(ship))
             }
-        }, thin = true)
+        }, look = "radar")
     }
 
     override fun ScreenBuilder.manual() {
@@ -207,10 +207,10 @@ private class Words(random: Random) : HoustonModule("💬", "Palabras", hard = t
     override fun touch(action: JSONObject) = action.optString("word").takeIf { it in buttons }?.let { it == answer }
 
     override fun ScreenBuilder.panel() {
-        card(shown, "Di esta palabra y cómo se escribe")
+        display(shown, "Di esta palabra y cómo se escribe")
         title("Toca la que te digan")
         hint("Pregunta también cómo se escribe: hay palabras que suenan igual.")
-        options(buttons.map { Cell(it, act("word" to it)) }, 2)
+        grid(2, buttons.map { Cell(it, act("word" to it)) }, flat = true, look = "keys")
     }
 
     override fun ScreenBuilder.manual() {
@@ -240,8 +240,7 @@ private class BigButton(random: Random) : HoustonModule("🔴", "Botón") {
     override fun ScreenBuilder.panel() {
         title("Di de qué color es el botón")
         hint("Los demás te dirán cuántas veces hay que pulsarlo. Después, toca «Listo».")
-        grid(1, listOf(Cell("Botón ${paint.title}", act("push" to true), paint.color)), flat = true)
-        big(if (pushes == 1) "Pulsado 1 vez" else "Pulsado $pushes veces")
+        push(paint.color, "Botón ${paint.title}. Pulsado $pushes ${if (pushes == 1) "vez" else "veces"}", act("push" to true), "%02d".format(pushes), if (pushes == 1) "vez" else "veces")
         main("Listo", act("ready" to true), enabled = pushes > 0)
         button("Volver a contar desde cero", act("reset" to true), enabled = pushes > 0)
     }
@@ -264,8 +263,8 @@ private class Code(random: Random) : HoustonModule("🔢", "Código") {
     override fun ScreenBuilder.panel() {
         title("Di los tres colores en orden")
         hint("Los demás te dirán qué número es cada uno.")
-        grid(3, lights.map { Cell(it.title, color = it.color) }, flat = true)
-        field("code", "Los tres números", 3, number = true)
+        lamps(lights.map { it.title to it.color })
+        keypad("code", "Los tres números", 3)
         main("Probar el código", act(), needs = "code")
     }
 
@@ -365,10 +364,10 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         val name = names[astronaut]
         if (phase == Phase.RESULT) {
             sound(if (success) "hit" else "boom", "end$round")
+            if (success) cheer("mission$round")
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")
             hint(if (success) "Os sobraban $seconds segundos." + if (missions < KINDS - 1) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
-            panel("Averías", modules.mapIndexed { index, it -> Line("${it.icon} ${it.name}", if (index < fixed) "✅" else "sin arreglar") })
-            panel("", listOf(Line("Misiones superadas", "$missions", strong = true)))
+            panel("Misiones superadas: $missions", modules.mapIndexed { index, it -> Line("${it.icon} ${it.name}", if (index < fixed) "✅" else "sin arreglar") })
             if (player == 0 && !success) hint("¿Se ha ido alguien? Sal con la flecha de arriba y empezad otra partida sin él.")
             between(player, if (success) "Siguiente misión" else "Volver a intentarlo")
             return
@@ -377,15 +376,16 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             hint("Misión ${missions + 1} · ${modules.size} averías · ${duration(seconds)}")
             if (isAstronaut) {
                 you("Eres el astronauta")
+                look("console")
                 card("🧑‍🚀 Tu nave tiene averías", "Tú las ves, pero no sabes arreglarlas", Game.HOUSTON.color)
-                hint("Los demás tienen el manual. Las averías salen de una en una: cuéntales lo que ves y haz lo que te digan. A los tres fallos, explota.")
+                hint("Los demás tienen el manual. Las averías salen de una en una: cuéntales lo que ves y haz lo que te digan. A los tres fallos, explota. Que nadie enseñe su móvil.")
                 main("¡Empezar la misión!", act("start" to true))
             } else {
                 soon("Tienes el manual")
+                look("paper")
                 card("📖 $name está en la nave", "Tú sabes arreglarla, pero no la ves", Game.HOUSTON.color)
-                hint("Las averías salen de una en una, y todos los que estáis en tierra veis la misma página. Preguntadle qué ve y decidle qué tiene que hacer. A los tres fallos, explota.")
+                hint("Las averías salen de una en una y en tierra veis todos la misma página. Preguntadle qué ve y decidle qué hacer. A los tres fallos, explota. Que nadie enseñe su móvil.")
             }
-            hint("Que nadie enseñe su móvil.")
             return
         }
         time(seconds)
@@ -393,7 +393,10 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         val left = MAX_ERRORS - errors
         if (noise == "foul") soon("❌ $news ${if (left == 1) "¡Al próximo, explota!" else "Quedan $left."}") else you((if (noise == "hit") "✅ ¡Arreglado! " else "") + if (isAstronaut) "Cuenta lo que ves" else "Ayuda a $name")
         val module = modules[fixed]
+        look(if (isAstronaut) "console" else "paper")
         hint("Avería ${fixed + 1} de ${modules.size}: ${module.icon} ${module.name} · Fallos: ${"❌".repeat(errors)}${"⚪".repeat(left)}")
+        // Antes de la siguiente avería, un momento para ver la que se acaba de arreglar: el cable cortado, la nave en la meta…
+        if (isAstronaut && noise == "hit" && fixed > 0) frame(700) { with(modules[fixed - 1]) { panel() } }
         with(module) { if (isAstronaut) panel() else manual() }
     }
 

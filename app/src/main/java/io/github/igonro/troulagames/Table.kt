@@ -64,8 +64,8 @@ class Face(
     val corner: String = "",
 )
 
-/** Cable de una avería. */
-class Wire(val color: Color, val says: String, val act: JSONObject?, val cut: Boolean = false)
+/** Cable de una avería, con su color escrito en una etiqueta. */
+class Wire(val color: Color, val name: String, val says: String, val act: JSONObject?, val cut: Boolean = false)
 
 /**
  * Describe una pantalla con piezas que pintan igual la aplicación (BlocksScreen.kt) y el navegador (web.html). Así cada juego se
@@ -170,14 +170,26 @@ class ScreenBuilder {
     )
 
     /** Dados. Con 0, tapado. Cada [roll] distinto rueda una vez antes de enseñar los números. */
-    fun dice(values: List<Int>, roll: String = "", color: Color? = null, marks: List<Mark>? = null, big: Boolean = false, says: String = "") = add(
-        "dice", "values" to JSONArray(values), "roll" to roll, "color" to color.css(), "big" to big, "says" to says,
+    fun dice(
+        values: List<Int>,
+        roll: String = "",
+        color: Color? = null,
+        marks: List<Mark>? = null,
+        big: Boolean = false,
+        says: String = "",
+        /** Lo que se envía al tocar cada dado. */
+        acts: List<JSONObject?>? = null,
+        /** Nombre de quien los tiene, a la izquierda. */
+        label: String = "",
+    ) = add(
+        "dice", "values" to JSONArray(values), "roll" to roll, "color" to color.css(), "big" to big, "says" to says, "label" to label,
         "marks" to JSONArray(marks.orEmpty().map { if (it == Mark.NONE) "" else it.name }),
+        "acts" to JSONArray(acts.orEmpty().map { it ?: JSONObject.NULL }),
     )
 
     fun wires(wires: List<Wire>) = add(
         "wires",
-        "wires" to JSONArray(wires.map { act("color" to it.color.css(), "says" to it.says, "cut" to it.cut).apply { it.act?.let { action -> put("act", action) } } }),
+        "wires" to JSONArray(wires.map { act("color" to it.color.css(), "name" to it.name, "says" to it.says, "cut" to it.cut).apply { it.act?.let { action -> put("act", action) } } }),
     )
 
     /** Botón grande de los que se aprietan, con una pantallita que dice [count]. */
