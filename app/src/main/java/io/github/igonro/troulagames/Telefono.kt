@@ -102,6 +102,7 @@ class TelefonoRoom(private val names: List<String>) : RoomGame {
                 .put("owner", names[chain])
                 .put("entries", JSONArray(entries))
                 .put("chain", chain)
+                .put("chains", names.size)
                 .put("last", chain == chains.lastIndex && shown == steps)
         }
         view.put("waiting", JSONArray(names.filterIndexed { index, _ -> index !in done }))
@@ -189,6 +190,7 @@ private fun TelefonoReveal(play: RoomPlay) {
             if (last) RoomEndActions(play) else HostNext(play)
         },
     ) {
+        Hint(stringResource(R.string.telefono_count, view.getInt("chain") + 1, view.getInt("chains")))
         Headline(stringResource(R.string.telefono_chain, view.getString("owner")))
         // Lo último va arriba para que no haya que desplazarse a buscarlo.
         entries.asReversed().forEach { entry ->

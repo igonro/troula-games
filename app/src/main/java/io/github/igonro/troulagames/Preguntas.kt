@@ -317,7 +317,7 @@ class QuizRoom(
         return view.put("answer", choices.indexOf(question.answer)).put("gain", gains[player])
             .put("picks", JSONArray(choices.indices.map { choice -> JSONArray(answers.filterValues { it.choice == choice }.keys.sorted().map(names::get)) }))
             .put("winners", JSONArray(winners.map(names::get)))
-            .put("time", winners.firstOrNull()?.let { "%.2f".format(answers.getValue(it).time / 1000f) }.orEmpty())
+            .put("time", winners.firstOrNull()?.let { "%.2f".format(answers.getValue(it).time / 1000f).replace('.', ',') }.orEmpty())
             .put("scores", scoresToJson(names, scores))
     }
 
@@ -386,6 +386,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
             race -> {
                 Headline(stringResource(R.string.quiz_race_point, winners.joinToString(", ")))
                 Hint(stringResource(R.string.quiz_race_time, view.getString("time")))
+                if (gain == 0 && yours == view.getInt("answer")) Hint(stringResource(R.string.quiz_race_late))
             }
             gain > 0 -> Headline(stringResource(R.string.quiz_points, gain))
             else -> Headline(stringResource(if (yours < 0) R.string.quiz_no_answer else R.string.quiz_wrong))

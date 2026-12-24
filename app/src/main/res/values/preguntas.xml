@@ -51,6 +51,7 @@
     <string name="quiz_no_answer">No has respondido</string>
     <string name="quiz_race_point">¡Punto para %1$s!</string>
     <string name="quiz_race_time">Ha tardado %1$s segundos.</string>
+    <string name="quiz_race_late">Tú también has acertado, pero has tardado más.</string>
     <string name="quiz_race_nobody">No ha acertado nadie</string>
     <string name="quiz_your_turn">Responde %1$s</string>
     <string name="quiz_aloud">Que la lea otra persona. Responde en voz alta antes de ver la solución.</string>

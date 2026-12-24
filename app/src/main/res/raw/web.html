@@ -723,7 +723,7 @@ function quiz(view, isRace) {
     step: round,
     content: [
       !isRace ? big(gain > 0 ? f(t.quiz_points, gain) : chosen < 0 ? t.quiz_no_answer : t.quiz_wrong)
-        : winners.length ? [big(f(t.quiz_race_point, winners.join(', '))), hint(f(t.quiz_race_time, view.time))] : big(t.quiz_race_nobody),
+        : winners.length ? [big(f(t.quiz_race_point, winners.join(', '))), hint(f(t.quiz_race_time, view.time)), !gain && chosen === view.answer && hint(t.quiz_race_late)] : big(t.quiz_race_nobody),
       question(view, 20), answers(false), scores(view),
     ],
     actions: hostContinues(),
@@ -1004,7 +1004,7 @@ const screens = {
     if (step === steps) {
       return {
         step: 'end' + view.chain,
-        content: [big(f(t.telefono_chain, view.owner)), [...view.entries].reverse().map(it =>
+        content: [hint(f(t.telefono_count, view.chain + 1, view.chains)), big(f(t.telefono_chain, view.owner)), [...view.entries].reverse().map(it =>
           panel(h('p', { class: 'soft' }, it.author), it.strokes ? pad(it.strokes) : title(it.text)))],
         actions: hostContinues(),
       }

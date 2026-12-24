@@ -2,6 +2,13 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- En ¡Suéltala!, Dados mentirosos y el torneo se explica cuántos puntos vale cada puesto.
+- En las carreras de Sabelotodo sabes si habías acertado, aunque otro fuera más rápido.
+- Al final de Teléfono escacharrado ves por qué historia vais.
+- Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
+
 ## [0.37.0] - 2026-12-24
 
 ### ✨ Nuevo
