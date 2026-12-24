@@ -179,7 +179,7 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
                 ArtistaNames(current.names)
             }
             Artista.Phase.END -> {
-                ArtistaResult(current.fakesWin, current.word, current.fakeNames)
+                ArtistaResult(current.fakesWin, current.names[current.accused!!], current.word, current.fakeNames)
                 DrawingPad(current.strokes)
                 ArtistaNames(current.names)
             }
@@ -230,10 +230,11 @@ fun ArtistaNames(names: List<String>, onPick: ((Int) -> Unit)? = null) {
 }
 
 @Composable
-fun ArtistaResult(fakesWin: Boolean, word: String, fakes: List<String>) {
+fun ArtistaResult(fakesWin: Boolean, accused: String, word: String, fakes: List<String>) {
     Headline(
         if (fakesWin) pluralStringResource(R.plurals.artista_fakes_win, fakes.size) else stringResource(R.string.impostor_group_wins),
     )
+    if (fakesWin) Hint(if (accused in fakes) stringResource(R.string.artista_guessed) else stringResource(R.string.artista_wrong, accused))
     WordCard(word, Game.ARTISTA.color)
     Hint(pluralStringResource(R.plurals.artista_were, fakes.size, fakes.joinToString(", ")))
 }

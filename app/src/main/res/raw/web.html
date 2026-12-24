@@ -1315,7 +1315,8 @@ const screens = {
     if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes), names()], actions: judge(view) }
     return {
       content: [
-        big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins), card(view.answer),
+        big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
+        view.fakesWin && hint(view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), card(view.answer),
         hint(list(t.artista_were, view.fakes)), pad(strokes), names(),
       ],
       actions: hostContinues(),
@@ -1338,9 +1339,9 @@ const screens = {
         actions: hostContinues(),
       }
     }
-    const color = view.missed >= 0 && view.colors[view.missed]
-    const missed = color && hint(f(color === 'TRAP' ? t.codigo_missed_trap : color === 'NEUTRAL' ? t.codigo_missed_neutral : t.codigo_missed, view.words[view.missed], inText(color)))
-    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), missed, board(view, true), legend()], actions: hostContinues() }
+    const color = view.opened >= 0 && view.colors[view.opened]
+    const opened = color && hint(f(color === 'TRAP' ? t.codigo_opened_trap : color === 'NEUTRAL' ? t.codigo_opened_neutral : t.codigo_opened, view.words[view.opened], inText(color)))
+    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), opened, board(view, true), legend()], actions: hostContinues() }
     const plays = view.team === view.yourTeam
     const clues = phase === 'PASS' && plays && isGuide
     const guesses = phase === 'GUESS' && plays && !isGuide
@@ -1349,7 +1350,7 @@ const screens = {
     return {
       step: view.team,
       content: [
-        missed, team(codes[view.team], h('div', { class: 'row' }, title(codes[view.team].label), h('span', null, f(t.codigo_left, view.left)))),
+        opened, team(codes[view.team], h('div', { class: 'row' }, title(codes[view.team].label), h('span', null, f(t.codigo_left, view.left)))),
         hint(clues ? t.codigo_clue : guesses ? plural(t.codigo_guesses, view.guessesLeft)
           : phase === 'GUESS' ? f(t.codigo_guessing, inText(view.team)) : f(t.codigo_thinking, view.guide)),
         board(view, isGuide, guesses && (i => send({ select: i }))),

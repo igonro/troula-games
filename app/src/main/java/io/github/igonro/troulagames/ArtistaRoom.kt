@@ -60,7 +60,7 @@ class ArtistaRoom(private var game: Artista) : RoomGame {
                 .put("draws", player == game.player).put("draft", strokesToJson(listOfNotNull(game.draft)))
             Phase.VOTE -> Unit
             Phase.GUESS -> view.put("name", names[game.accused!!]).put("caught", player == game.accused)
-            else -> view.put("fakesWin", game.fakesWin).put("answer", game.word).put("fakes", JSONArray(game.fakeNames))
+            else -> view.put("fakesWin", game.fakesWin).put("accused", names[game.accused!!]).put("answer", game.word).put("fakes", JSONArray(game.fakeNames))
         }
         return view
     }
@@ -149,7 +149,7 @@ fun ArtistaScreen(play: RoomPlay) {
                 ArtistaNames(names)
             }
             else -> {
-                ArtistaResult(view.getBoolean("fakesWin"), view.getString("answer"), view.getJSONArray("fakes").strings())
+                ArtistaResult(view.getBoolean("fakesWin"), view.getString("accused"), view.getString("answer"), view.getJSONArray("fakes").strings())
                 DrawingPad(strokes)
                 ArtistaNames(names)
             }

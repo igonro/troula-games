@@ -24,7 +24,7 @@ class CodigoPlayTest : PlayTest() {
     @Test
     fun showsTheKeyOnAnotherPhone() {
         open("En clave")
-        tap("Ver una clave")
+        tap("Ver la clave de otro móvil")
         rule.onNodeWithText("Código de la partida").performTextInput("1234")
         rule.onNode(hasText("Empieza el equipo", substring = true)).assertExists()
         tap("Cerrar la clave")

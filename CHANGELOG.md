@@ -12,7 +12,7 @@
 - En Caos cooperativo tu orden se queda siempre a la vista, aunque bajes a buscar un mando.
 - El impostor explica por qué ha terminado la partida, y Arriba España, cuánto vale cada respuesta.
 - En Trazo sospechoso se ve de quién es cada color al votar y al final.
-- En clave cuenta qué palabra ha acabado con el turno o con la partida.
+- En clave dice de quién era cada palabra que descubrís, y Trazo sospechoso, por qué gana el falso artista.
 - En La aldea se lee mejor quién ha votado a quién.
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
 
