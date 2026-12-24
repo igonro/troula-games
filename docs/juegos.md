@@ -36,29 +36,46 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 |---:|---|---|:---:|---:|
 | 1 | Censurados | Tabú | 1 | 9,8 |
 | 2 | El impostor | Undercover | 1 o varios | 9,8 |
-| 3 | De más a menos | Time’s Up! / Monikers / El papelito | 1 | 9,7 |
-| 4 | En la frente | Heads Up! | 1 | 9,5 |
-| 5 | Teléfono escacharrado | Gartic Phone / Telestrations | Varios | 9,5 |
-| 6 | Sintonía | Wavelength | 1 | 9,4 |
-| 7 | La bomba | Pass the Bomb / Tapple | 1 | 9,2 |
-| 8 | Trazo sospechoso | A Fake Artist Goes to New York | 1 o varios | 9,1 |
-| 9 | Sabelotodo | Trivial / Kahoot! | 1 o varios | 9,1 |
-| 10 | Pista única | Just One | 1 o varios | 9,0 |
-| 11 | Menuda trola | Psych! | Varios | 9,0 |
-| 12 | Oveja negra | Herd Mentality | Varios | 8,9 |
-| 13 | Gatillo rápido | Kahoot! / Jeopardy! | Varios | 8,8 |
-| 14 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
-| 15 | En clave | Codenames | 1 o varios | 8,6 |
-| 16 | Arriba España | Stop / Basta / Scattergories | Varios | 8,4 |
-| 17 | Caos cooperativo | Spaceteam | Varios | 8,4 |
-| 18 | Garabato | Pictionary / Pinturillo | 1 o varios | 8,3 |
-| 19 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
+| 3 | Houston | Keep Talking and Nobody Explodes | Varios | 9,8 |
+| 4 | De más a menos | Time’s Up! / Monikers / El papelito | 1 | 9,7 |
+| 5 | Bingo | Bingo español | Varios | 9,7 |
+| 6 | En la frente | Heads Up! | 1 | 9,5 |
+| 7 | Teléfono escacharrado | Gartic Phone / Telestrations | Varios | 9,5 |
+| 8 | Sintonía | Wavelength | 1 | 9,4 |
+| 9 | Dados mentirosos | Perudo | Varios | 9,4 |
+| 10 | La bomba | Pass the Bomb / Tapple | 1 | 9,2 |
+| 11 | Del 1 al 10 | Top Ten | 1 o varios | 9,2 |
+| 12 | Trazo sospechoso | A Fake Artist Goes to New York | 1 o varios | 9,1 |
+| 13 | Sabelotodo | Trivial / Kahoot! | 1 o varios | 9,1 |
+| 14 | Pista única | Just One | 1 o varios | 9,0 |
+| 15 | Menuda trola | Psych! | Varios | 9,0 |
+| 16 | ¡Suéltala! | Tapple | Varios | 9,0 |
+| 17 | ¿Cuánto es? | Wits & Wagers | 1 o varios | 9,0 |
+| 18 | La maleta | Diamant | Varios | 9,0 |
+| 19 | Oveja negra | Herd Mentality | Varios | 8,9 |
+| 20 | ¡A la carrera! | Camel Up | 1 o varios | 8,9 |
+| 21 | Gatillo rápido | Kahoot! / Jeopardy! | Varios | 8,8 |
+| 22 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
+| 23 | En clave | Codenames | 1 o varios | 8,6 |
+| 24 | De la A a la Z | Pasapalabra | 1 o varios | 8,5 |
+| 25 | Arriba España | Stop / Basta / Scattergories | Varios | 8,4 |
+| 26 | Caos cooperativo | Spaceteam | Varios | 8,4 |
+| 27 | La sexta pringa | 6 nimmt! | Varios | 8,4 |
+| 28 | Garabato | Pictionary / Pinturillo | 1 o varios | 8,3 |
+| 29 | Ojo de lince | Dobble | Varios | 8,3 |
+| 30 | Flores y calaveras | Skull | Varios | 8,3 |
+| 31 | La ruleta | La ruleta de la suerte | 1 o varios | 8,1 |
+| 32 | Orden en la sala | Timeline | 1 o varios | 8,0 |
+| 33 | El detective | Black Stories | 1 o varios | 7,9 |
+| 34 | ¡Al abordaje! | Exploding Kittens | Varios | 7,8 |
+| 35 | ¿Qué prefieres? | Would You Rather | 1 | 7,7 |
+| 36 | ¡Tocado! | Hundir la flota | Varios | 7,7 |
 
 ## S · Imprescindibles
 
 Los tamaños de grupo son orientativos para las adaptaciones de Troula Games.
 
-### 1. Censurados
+### Censurados
 
 **4 o más · Equipos.** Una persona explica palabras a su equipo a contrarreloj. Un rival vigila que no diga ninguna palabra prohibida. Cada carta tiene 10, y en cada partida salen al azar 5 en el mazo clásico y 8 en el difícil. Las contrarias, como «pesimismo» para «optimismo», salen siempre. El móvil permite marcar aciertos, pases e infracciones y lleva el marcador entre turnos.
 
@@ -66,7 +83,7 @@ Los tamaños de grupo son orientativos para las adaptaciones de Troula Games.
 
 Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones serán claves para que apetezca volver a jugar.
 
-### 2. El impostor
+### El impostor
 
 **3–20 · Roles secretos.** Cada persona consulta el móvil en privado. Después, todos dan una pista por turnos, debaten y votan a quien creen que está fingiendo.
 
@@ -76,17 +93,17 @@ Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones
 
 Con un móvil por persona, cada uno recibe su carta a la vez y puede volver a mirarla. Se sigue hablando y votando en persona.
 
-### 3. De más a menos
+### De más a menos
 
 **4 o más · Equipos.** Se reutiliza el mismo mazo en cada ronda. Primero se describe libremente, luego solo se permite una palabra y finalmente se hace mímica. Una cuarta ronda opcional admite un sonido o una postura estática.
 
 La gracia está en recordar las asociaciones que surgieron antes. El grupo también puede crear el mazo escribiendo sus propias palabras al empezar.
 
-### 4. En la frente
+### En la frente
 
 **2 o más · Cooperativo o por equipos.** Una persona se coloca el móvil en la frente con la pantalla hacia el grupo. Los demás dan pistas mediante descripciones, gestos o sonidos. Quien adivina inclina el móvil hacia abajo para marcar un acierto o hacia arriba para pasar.
 
-### 5. Teléfono escacharrado
+### Teléfono escacharrado
 
 **4–16 · Creatividad.** Todos escriben una frase a la vez. Cada teléfono recibe la frase de otra persona para dibujarla. El siguiente participante solo ve el dibujo y escribe su interpretación. Se alternan dibujos y frases hasta revelar las cadenas completas.
 
@@ -94,7 +111,7 @@ La gracia está en recordar las asociaciones que surgieron antes. El grupo tambi
 
 La revelación final es el momento fuerte. Usar varios móviles permite que todo el mundo participe en paralelo.
 
-### 6. Sintonía
+### Sintonía
 
 **2 o más · Intuición y debate.** Una persona ve una posición secreta en una escala y da una pista. El grupo debate dónde situar el indicador y puntúa según la cercanía al objetivo.
 
@@ -102,39 +119,39 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 ## A · Excelentes incorporaciones
 
-### 7. La bomba
+### La bomba
 
 **2 o más.** Cada persona da una respuesta válida y pasa el teléfono. Pierde quien lo tenga cuando se agote el tiempo aleatorio y oculto. Se puede jugar con sílabas como «tra», categorías como «países de Europa» o letras disponibles, sin repetir respuestas.
 
-### 8. Trazo sospechoso
+### Trazo sospechoso
 
 **4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía. Con un móvil por persona, cada uno dibuja en el suyo y el dibujo crece en todos.
 
-### 9. Sabelotodo
+### Sabelotodo
 
 **2–20.** Hay 4000 preguntas, 500 de cada una de sus ocho categorías. Con un móvil por persona sale la misma para todos con cuatro respuestas, y acertar da más puntos cuanto antes se haga. Cada móvil mide lo que se tarda desde que enseña las respuestas, así que la conexión no da ventaja a nadie. Con un solo móvil se responde por turnos, en voz alta y sin opciones.
 
-### 10. Pista única
+### Pista única
 
 **3–10 · Cooperativo.** Una persona intenta adivinar una palabra. Los demás escriben en secreto una pista de una sola palabra. Se eliminan todas las copias de las pistas repetidas. Si para «castillo» dos personas escriben «rey», solo se muestran las pistas únicas, como «muralla» o «princesa».
 
-### 11. Menuda trola
+### Menuda trola
 
 **3–16.** La aplicación plantea una pregunta curiosa. Cada participante inventa una respuesta creíble y la aplicación mezcla las propuestas con la verdadera. Se puntúa por acertar y por conseguir que otros voten la mentira propia.
 
-### 12. Oveja negra
+### Oveja negra
 
 **4–20.** Cada persona responde en secreto a una pregunta abierta. Gana puntos quien coincida con la respuesta mayoritaria. Por ejemplo, ante «¿Qué comida pedirías a domicilio?», si cinco eligen pizza, tres hamburguesa y dos sushi, puntúan quienes eligieron pizza. También se puede jugar con un móvil y papel.
 
-### 13. Gatillo rápido
+### Gatillo rápido
 
 **2–20 · Modalidad de Sabelotodo.** Usa las mismas preguntas y respuestas que el juego Sabelotodo, pero solo puntúa el primero que acierte. Quien falla se queda fuera hasta la siguiente, así que correr demasiado también se paga.
 
-### 14. La aldea
+### La aldea
 
 **5–20.** La aplicación reparte roles secretos y narra las fases de la partida por voz. Por la noche se usan habilidades y durante el día se debate y se vota. La modalidad clásica dura varias noches. La variante de una noche evita eliminaciones intermedias.
 
-### 15. En clave
+### En clave
 
 **4 o más · Equipos.** Dos equipos comparten un tablero de palabras. Cada guía ve una clave privada y da una pista de una palabra y un número para relacionar varios objetivos. El equipo debe encontrarlos evitando la palabra que provoca la derrota. Con un móvil por persona, el tablero está en todos y solo los guías ven la clave. También se puede jugar con uno y consultar la clave en otro.
 
@@ -142,10 +159,10 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 | Juego | Jugadores | Cómo se juega | Principal dificultad |
 |---|---|---|---|
-| 16. Arriba España | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
-| 17. Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
-| 18. Garabato | 3 o más (4 con un solo móvil) | Dibujar un concepto para que lo adivinen a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
-| 19. ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
+| Arriba España | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
+| Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
+| Garabato | 3 o más (4 con un solo móvil) | Dibujar un concepto para que lo adivinen a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
+| ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |
 
 ## Organización del catálogo
 
@@ -165,7 +182,7 @@ Para simplificar el menú, algunas propuestas pueden presentarse como modalidade
 
 ## Bloques de la portada
 
-- **Competiciones.** Modo Esmorga y Torneo Troula, que juntan otros juegos.
+- **Competiciones.** Modo Esmorga y Torneo Troula, que juntan otros juegos, y Bingo.
 - **Juegos.** Se filtran por tipo (palabras y creatividad, preguntas, engaño y faroles, mesa y riesgo, y cooperativos), por móviles y por número de jugadores.
 - **Minijuegos.** Una sola tarjeta con todas las pruebas de menos de un minuto.
 
@@ -179,7 +196,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Torneo Troula
 
-**2–20 · 1 o varios móviles.** Pruebas cortas de distintos juegos, elegidas al azar entre los que se pueden jugar siendo esa gente. En cada una cuenta el puesto (5, 3, 2 y 1 puntos, y nada para el último), para poder mezclar segundos, monedas y aciertos. Quedan fuera los cooperativos, los que no tienen ganador y los que duran demasiado, como Dados mentirosos y Flores y calaveras.
+**2–20 · 1 o varios móviles.** Pruebas cortas de distintos juegos, elegidas al azar entre los que se pueden jugar siendo esa gente. En cada una cuenta el puesto (5, 3, 2 y 1 puntos, y nada para el último), para poder mezclar segundos, monedas y aciertos. Quedan fuera los cooperativos, los que no tienen ganador y los que duran demasiado, como Dados mentirosos o Flores y calaveras.
 
 ### Minijuegos
 
@@ -232,6 +249,26 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 ### El detective · 7,9
 
 **2–20 · 1 o varios móviles · Referencia: Black Stories.** Casos con una explicación inesperada, aptos para toda la familia. Se juega en equipo y cada pista cuesta una estrella.
+
+### Houston · 9,8
+
+**2–8 · Un móvil por persona · Referencia: Keep Talking and Nobody Explodes.** Cooperativo. El astronauta ve las averías y los demás tienen el manual, que cambia en cada misión para que no se pueda aprender de memoria. Hay seis averías: cables, signos, asteroides, palabras, botón y código. Se empieza con dos y se añade una en cada misión superada.
+
+### La sexta pringa · 8,4
+
+**2–10 · Un móvil por persona · Referencia: 6 nimmt!** Todos eligen carta a la vez y se colocan solas en cuatro filas. Quien pone la sexta se lleva la fila, y gana quien menos puntos malos tenga.
+
+### Ojo de lince · 8,3
+
+**2–8 · Un móvil por persona · Referencia: Dobble.** Cartas de ocho símbolos en las que dos cualesquiera comparten siempre uno. Cada móvil mide lo que se ha tardado, para que la conexión no dé ventaja.
+
+### ¡Al abordaje! · 7,8
+
+**2–8 · Un móvil por persona · Referencia: Exploding Kittens.** Se roba de un mazo con tantos naufragios como jugadores menos uno. Las demás cartas sirven para esquivarlos.
+
+### ¡Tocado! · 7,7
+
+**2–8 en dos bandos · Un móvil por persona · Referencia: Hundir la flota.** Mar de 8 × 8 y cuatro barcos, para que dure unos 10 minutos. Quien acierta repite y, por equipos, se dispara por turnos.
 
 ### En la misma onda
 

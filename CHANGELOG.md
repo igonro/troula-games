@@ -6,6 +6,11 @@
 
 ### ✨ Nuevo
 
+- Houston: uno ve las averías de la nave y los demás tienen el manual. Arregladla hablando, sin enseñar el móvil y antes de que explote.
+- La sexta pringa: todos sacáis carta a la vez. Quien pone la sexta de una fila se la lleva.
+- Ojo de lince: encuentra antes que nadie el símbolo que se repite.
+- ¡Al abordaje!: roba cartas, mira el mazo y esquiva los naufragios. Gana quien quede a flote.
+- ¡Tocado!: hundid la flota del otro bando, uno contra uno o por equipos.
 - ¡Suéltala!: di algo de la categoría, suelta su inicial y quédate sin letras antes que nadie.
 - ¿Cuánto es?: preguntas que se responden con un número. Puntúa quien más se acerca.
 - Orden en la sala: ¿qué fue antes, el velcro o el microondas? Coloca cada tarjeta en su sitio.

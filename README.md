@@ -8,7 +8,7 @@ Colección de juegos de fiesta para Android para jugar con amigos y familia, jun
 
 **Minijuegos:** diez piques de reflejos, memoria y puntería de menos de un minuto.
 
-**Juegos:** Censurados, El impostor, De más a menos, En la frente, Teléfono escacharrado, Del 1 al 10, Sintonía, La bomba, Trazo sospechoso, Bingo, Dados mentirosos, La maleta, ¡Suéltala!, ¿Cuánto es?, ¡A la carrera!, Flores y calaveras, Sabelotodo (también con Gatillo rápido), Pista única, Menuda trola, Oveja negra, La aldea, En clave, De la A a la Z, Arriba España, Caos cooperativo, Garabato, La ruleta, Orden en la sala, El detective y ¿Qué prefieres?
+**Juegos:** Censurados, El impostor, De más a menos, En la frente, Teléfono escacharrado, Del 1 al 10, Sintonía, La bomba, Trazo sospechoso, Houston, Bingo, Dados mentirosos, La maleta, ¡Suéltala!, ¿Cuánto es?, ¡A la carrera!, Flores y calaveras, Sabelotodo (también con Gatillo rápido), Pista única, Menuda trola, Oveja negra, La aldea, En clave, De la A a la Z, Arriba España, Caos cooperativo, Garabato, La ruleta, La sexta pringa, Ojo de lince, ¡Al abordaje!, ¡Tocado!, Orden en la sala, El detective y ¿Qué prefieres?
 
 [Novedades de cada versión](CHANGELOG.md) · También disponibles sin conexión en **Ajustes → Novedades**.
 

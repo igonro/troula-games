@@ -199,4 +199,56 @@ class TablesTest {
         repeat(2) { room.act(room.pending.single(), act("roll" to true, "step" to step)) }
         assertEquals(1 - first, room.pending.single())
     }
+
+    @Test
+    fun anyTwoLynxCardsShareOneSymbol() {
+        val cards = linceDeck()
+        assertEquals(57, cards.size)
+        cards.forEachIndexed { index, card ->
+            assertEquals(8, card.distinct().size)
+            for (other in cards.drop(index + 1)) assertEquals(1, card.count(other::contains))
+        }
+    }
+
+    @Test
+    fun shipsNeverTouch() = repeat(200) { seed ->
+        val fleet = randomFleet(Random(seed))
+        assertEquals(listOf(4, 3, 3, 2), fleet.map { it.size })
+        for (ship in fleet) for (other in fleet) if (ship != other) {
+            assertTrue(ship.none { a -> other.any { b -> kotlin.math.abs(a / 8 - b / 8) <= 1 && kotlin.math.abs(a % 8 - b % 8) <= 1 } })
+        }
+    }
+
+    /** Alguna de las formas de tocar cada avería la arregla, y las que lo hacen no son todas. */
+    @Test
+    fun everyBreakdownCanBeFixed() = repeat(100) { seed ->
+        for (index in houstonModules(Random(seed)).indices) {
+            fun fresh() = houstonModules(Random(seed))[index]
+            fun touches(module: HoustonModule): List<JSONObject> {
+                val view = with(module) { ScreenBuilder().apply { panel() }.build() }
+                val cells = view.getJSONArray("ui").objects().flatMap { it.optJSONArray("cells")?.objects().orEmpty() }
+                val picks = view.getJSONArray("ui").objects().any { it.optInt("pick") > 0 }
+                return if (picks) (0..999).map { act("picks" to JSONArray(listOf(it / 100, it / 10 % 10, it % 10))) } else cells.mapNotNull { it.optJSONObject("act") }
+            }
+            // Se prueba a ciegas, quedándose con lo que no falla, hasta arreglarla.
+            val module = fresh()
+            var wrong = 0
+            val random = Random(seed)
+            for (step in 0 until 5000) {
+                if (step == 4999) error("${module.name} no se arregla")
+                when (module.touch(touches(module).random(random), step % 60)) {
+                    true -> break
+                    false -> wrong++
+                    null -> Unit
+                }
+            }
+            if (module.name == "Código") assertTrue(wrong > 0)
+        }
+    }
+
+    @Test
+    fun theRowIsTakenWithTheSixthCard() {
+        assertEquals(listOf(1, 2, 3, 5, 7), listOf(1, 5, 10, 11, 55).map(::stickiness))
+        assertEquals(171, (1..104).sumOf(::stickiness))
+    }
 }

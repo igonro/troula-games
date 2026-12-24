@@ -1,0 +1,108 @@
+package io.github.igonro.troulagames
+
+import kotlin.random.Random
+import org.json.JSONObject
+
+private const val ORDER = 7
+private const val BLOCK_SECONDS = 2
+private const val SHOW_SECONDS = 2
+
+// Todos existen en Android 7 y se distinguen bien entre sí.
+private val Symbols = listOf(
+    "🐶", "🐱", "🐸", "🐵", "🐔", "🐧", "🐙", "🐢", "🐟", "🐝", "🦋", "🐌", "🐘", "🐪", "🌵", "🌲", "🍄", "🌻", "🍁", "🌈", "⚡", "❄️", "🔥", "🌙", "⭐", "☂️", "🍎", "🍌", "🍇",
+    "🍓", "🍋", "🍕", "🍦", "🍩", "🎂", "⚽", "🏀", "🎲", "🎈", "🎁", "🎸", "🎺", "🎨", "🚗", "🚲", "✈️", "🚀", "⛵", "⏰", "🔑", "💡", "✂️", "🔔", "👻", "👑", "👓", "❤️",
+)
+
+/** Cartas de ocho símbolos en las que dos cualesquiera tienen siempre uno en común, y solo uno. */
+fun linceDeck(): List<List<Int>> {
+    // Son las rectas de un plano proyectivo de orden 7.
+    val first = List(ORDER + 1) { line -> listOf(0) + List(ORDER) { 1 + line * ORDER + it } }
+    val rest = (0 until ORDER).flatMap { slope ->
+        List(ORDER) { start -> listOf(1 + slope) + List(ORDER) { column -> 1 + ORDER * (column + 1) + (slope * column + start) % ORDER } }
+    }
+    return first + rest
+}
+
+/** Cada uno busca el símbolo que su carta comparte con la del centro. Quien antes lo toca se queda la del centro. */
+class LinceRoom(names: List<String>, rounds: Int, private val random: Random = Random) : TableGame(names, rounds) {
+    private val deck = linceDeck().map { it.shuffled(random) }
+    private val hands: MutableList<List<Int>>
+    private var center: List<Int>
+
+    /** Lo que ha tardado cada uno de los que han acertado, según su propio móvil. */
+    private val found = mutableMapOf<Int, Int>()
+    private val blocked = IntArray(names.size)
+    private val misses = IntArray(names.size)
+
+    /** Quien se ha llevado la carta y qué símbolo era, mientras se enseña. */
+    private var winner = -1
+    private var symbol = 0
+    private var ticks = 0
+
+    init {
+        val cards = deck.shuffled(random)
+        hands = cards.take(names.size).toMutableList()
+        center = cards[names.size]
+    }
+
+    override val unit get() = " cartas"
+    override val pending get() = emptyList<Int>()
+    override val step get() = "$round-${winner >= 0}"
+    override val tickMs = MINI_TICK_MS
+
+    override fun play(player: Int, action: JSONObject) {
+        val choice = action.optInt("symbol", -1)
+        if (winner >= 0 || player in found || blocked[player] > 0 || choice !in hands[player]) return
+        if (choice !in center) {
+            blocked[player] = ticksIn(BLOCK_SECONDS)
+            misses[player]++
+            return
+        }
+        // Se espera un poco por si a otro le ha llegado antes y su mensaje viene de camino.
+        if (found.isEmpty()) ticks = 1
+        found[player] = action.optInt("ms", Int.MAX_VALUE)
+    }
+
+    override fun tick() {
+        if (over) return
+        names.indices.forEach { if (blocked[it] > 0) blocked[it]-- }
+        if (found.isEmpty() || ticks-- > 0) return
+        if (winner < 0) {
+            winner = found.keys.minBy(found::getValue)
+            symbol = hands[winner].first(center::contains)
+            scores[winner]++
+            ticks = ticksIn(SHOW_SECONDS)
+        } else {
+            hands[winner] = center
+            winner = -1
+            found.clear()
+            blocked.fill(0)
+            center = deck.filter { it !in hands }.random(random)
+            nextRound()
+        }
+    }
+
+    override fun force() = Unit
+
+    override fun ScreenBuilder.show(player: Int) {
+        if (winner >= 0) {
+            sound(if (player == winner) "hit" else "pass", "$round")
+            if (player == winner) you("¡Te la llevas!") else wait("Se la lleva ${names[winner]}")
+            card(Symbols[symbol], "El símbolo que compartían las dos cartas", Game.LINCE.color)
+            ranking(player, "Cartas")
+            return
+        }
+        val waits = blocked[player] > 0
+        if (waits) {
+            sound("foul", misses[player])
+            wait("¡Ese no! Espera un momento")
+        } else {
+            you("Toca en tu carta el símbolo que se repite")
+        }
+        hint(if (rounds == FREE_ROUNDS) "Carta $round del centro" else "Carta $round de $rounds")
+        grid(4, center.map { Cell(Symbols[it], color = Game.LINCE.color) })
+        title("Tu carta")
+        grid(4, hands[player].map { Cell(Symbols[it], if (waits || player in found) null else act("symbol" to it), dim = waits, mark = if (player in found && it in center) Mark.RIGHT else Mark.NONE) })
+        if (rounds == FREE_ROUNDS && player == 0) button("Terminar partida", act("finish" to true))
+    }
+}

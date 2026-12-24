@@ -119,6 +119,11 @@ val Tables: Map<Game, TableSpec> = mapOf(
     Game.DETECTIVE to TableSpec(TableOptions(rounds = 3), 1..15, R.string.cases, short = null) { names, options, decks, _ ->
         DetectiveRoom(names, options.rounds) { decks.draw("detective", decks.cards(R.raw.detective), 1) { it.substringBefore('|') }.first() }
     },
+    Game.HOUSTON to TableSpec(variants = listOf("Normal", "Con calma"), help = "Con calma tenéis la mitad más de tiempo.", short = null) { names, options, _, _ -> HoustonRoom(names, calm = options.variant == 1) },
+    Game.PRINGA to TableSpec(TableOptions(rounds = 3), 1..10) { names, options, _, _ -> PringaRoom(names, options.rounds) },
+    Game.LINCE to TableSpec(TableOptions(rounds = 15), 5..30, R.string.cards, short = TableOptions(rounds = 10)) { names, options, _, _ -> LinceRoom(names, options.rounds) },
+    Game.ABORDAJE to TableSpec(short = null) { names, _, _, _ -> AbordajeRoom(names) },
+    Game.TOCADO to TableSpec(short = null) { names, _, _, _ -> TocadoRoom(names) },
 )
 
 /** Jugar sin límite o hasta un final. */

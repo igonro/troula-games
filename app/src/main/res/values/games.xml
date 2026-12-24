@@ -457,4 +457,51 @@
         <item>Si os atascáis, puede dar hasta tres pistas. Cada caso vale 3 estrellas y se pierde una por pista, aunque resolverlo siempre da al menos una.</item>
         <item>Jugáis todos juntos: se trata de reunir las máximas estrellas. En cada caso cambia el narrador.</item>
     </string-array>
+    <string name="houston_name">Houston</string>
+    <string name="houston_tagline">Uno ve la avería. Los demás, el manual.</string>
+    <string-array name="houston_steps">
+        <item>Uno es el astronauta y ve en su móvil las averías de la nave, pero no sabe arreglarlas.</item>
+        <item>Los demás tienen el manual, repartido por páginas, pero no ven las averías.</item>
+        <item>El astronauta cuenta lo que ve, quien tenga esa página le dice qué hacer y él lo toca.</item>
+        <item>Nadie puede enseñar su móvil. Tenéis que entenderos hablando.</item>
+        <item>Si tenéis tres fallos o se acaba el tiempo, la nave explota y lo volvéis a intentar.</item>
+        <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambia el astronauta y cada vez hay más averías.</item>
+    </string-array>
+    <string name="pringa_name">La sexta pringa</string>
+    <string name="pringa_tagline">Coloca tus cartas sin llevarte la fila.</string>
+    <string-array name="pringa_steps">
+        <item>Hay cuatro filas de cartas en la mesa y cada uno tiene diez cartas en la mano.</item>
+        <item>Todos elegís una carta a la vez. Después se colocan solas, de la más baja a la más alta.</item>
+        <item>Cada carta va detrás de la que más se le acerque por debajo. El 25, por ejemplo, va antes detrás del 22 que del 14.</item>
+        <item>Quien pone la sexta carta de una fila se lleva las cinco anteriores, y la suya empieza la fila de nuevo.</item>
+        <item>Si tu carta es más baja que todas las filas, eliges qué fila te llevas.</item>
+        <item>Las gotas de cada carta que te llevas son puntos malos. Gana quien menos tenga.</item>
+    </string-array>
+    <string name="lince_name">Ojo de lince</string>
+    <string name="lince_tagline">Encuentra el símbolo repetido antes que nadie.</string>
+    <string-array name="lince_steps">
+        <item>En el centro hay una carta que veis todos, y cada uno tiene la suya.</item>
+        <item>Tu carta y la del centro tienen siempre un símbolo en común, y solo uno.</item>
+        <item>Búscalo y tócalo en tu carta. El más rápido se lleva la del centro, que pasa a ser su carta.</item>
+        <item>Si te equivocas, no puedes tocar nada durante dos segundos.</item>
+        <item>Gana quien más cartas se lleve.</item>
+    </string-array>
+    <string name="abordaje_name">¡Al abordaje!</string>
+    <string name="abordaje_tagline">Roba del mazo sin naufragar.</string>
+    <string-array name="abordaje_steps">
+        <item>En tu turno puedes usar las cartas que quieras. Al final tienes que robar una del mazo.</item>
+        <item>Si robas un naufragio, te hundes y quedas fuera, a no ser que tengas un salvavidas. Todos empezáis con uno.</item>
+        <item>Si te salvas, gastas el salvavidas y escondes el naufragio en el mazo, donde quieras.</item>
+        <item>Las demás cartas ayudan: mirar el mazo, barajarlo, no robar o quitarle una carta a alguien. En cada una pone para qué sirve.</item>
+        <item>Gana el último que siga a flote.</item>
+    </string-array>
+    <string name="tocado_name">¡Tocado!</string>
+    <string name="tocado_tagline">Hunde su flota antes que la tuya.</string>
+    <string-array name="tocado_steps">
+        <item>Jugáis en dos bandos, y cada uno tiene cuatro barcos escondidos en su mar.</item>
+        <item>Si sois más de dos, os repartís en dos equipos y en cada uno disparáis por turnos.</item>
+        <item>En tu turno toca una casilla del mar enemigo. Si le das a un barco, tu bando sigue disparando.</item>
+        <item>Los barcos nunca se tocan entre sí. Al hundir uno, se marca solo el agua que lo rodea.</item>
+        <item>Gana el bando que hunda los cuatro barcos del otro.</item>
+    </string-array>
 </resources>

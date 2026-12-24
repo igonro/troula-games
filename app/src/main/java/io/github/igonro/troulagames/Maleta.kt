@@ -6,7 +6,7 @@ import org.json.JSONObject
 
 private const val MAX_ALARMS = 3
 private const val CHOICE_SECONDS = 15
-private val Loot = listOf(1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17)
+private val Coins = listOf(1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17)
 private const val ALARM = 0
 private const val ALARM_CARDS = 8
 
@@ -34,7 +34,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     private fun deal() {
-        deck = (Loot + List(ALARM_CARDS) { ALARM }).shuffled(random)
+        deck = (Coins + List(ALARM_CARDS) { ALARM }).shuffled(random)
         inside = names.indices.toSet()
         bags.fill(0)
         scores.copyInto(before)
