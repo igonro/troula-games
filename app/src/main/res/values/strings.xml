@@ -67,6 +67,13 @@
     <string name="lobby_players">En la sala</string>
     <string name="lobby_host">Anfitrión</string>
     <string name="lobby_waiting">Aquí aparecerán los demás cuando entren.</string>
+    <string name="lobby_add_bot">Añadir bot</string>
+    <string name="lobby_remove_bot">Quitar a %1$s</string>
+    <string name="lobby_bots_help">¿No hay nadie más? Añade bots para ver cómo es cada juego. Juegan solos en este móvil.</string>
+    <string name="view_as">Mirar otra pantalla</string>
+    <string name="view_as_own">La tuya</string>
+    <string name="view_as_bot">Ves la pantalla de %1$s y juegas por él</string>
+    <string name="view_as_back">Volver a la tuya</string>
     <string name="lobby_choose_game">Elegir juego</string>
     <string name="lobby_guest">Estás en la sala de %1$s. La partida empezará aquí sola cuando elija un juego.</string>
     <string name="lobby_address">Si la sala no aparece en la aplicación, se puede entrar con esta dirección: %1$s</string>

@@ -4,6 +4,8 @@
 
 ### ✨ Nuevo
 
+- ¿No hay nadie más? En la sala puedes añadir bots que juegan contigo a todos los juegos de varios móviles. Si entra una persona y no cabe, un bot le deja su sitio.
+- Con bots en la partida, el botón del robot te deja mirar la pantalla de cualquiera de ellos y jugar por él, para ver todos los papeles.
 - Las cartas parecen cartas de verdad: en ¡Al abordaje!, La sexta pringa y Flores y calaveras tienes tu mano en abanico, la ordenas arrastrando o con las flechas y juegas la que elijas.
 - Los dados ruedan de verdad en Dados mentirosos y en ¡A la carrera!.
 - En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.

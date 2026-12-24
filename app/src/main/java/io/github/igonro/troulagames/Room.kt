@@ -2,6 +2,7 @@ package io.github.igonro.troulagames
 
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -20,7 +21,7 @@ const val MAX_ROOM_PLAYERS = 20
 private const val CONNECT_TIMEOUT_MS = 4_000
 const val RETRY_MS = 1_500L
 
-data class RoomPlayer(val name: String, val online: Boolean)
+data class RoomPlayer(val name: String, val online: Boolean, val bot: Boolean = false)
 
 /** Lo que un móvil sabe de la sala. Sin [view], la partida en curso empezó antes de que entrara. */
 class RoomState(
@@ -32,7 +33,7 @@ class RoomState(
     val view: JSONObject?,
 ) {
     constructor(json: JSONObject) : this(
-        json.getJSONArray("players").objects().map { RoomPlayer(it.getString("name"), it.getBoolean("online")) },
+        json.getJSONArray("players").objects().map { RoomPlayer(it.getString("name"), it.getBoolean("online"), it.optBoolean("bot")) },
         json.getInt("you"),
         json.getInt("match"),
         json.optString("game").takeIf(String::isNotEmpty)?.let(Game::valueOf),
@@ -62,6 +63,9 @@ interface RoomGame {
 
     /** Lo que ordena a cada persona en un torneo, si las monedas no bastan. */
     val places: List<Int>? get() = coins
+
+    /** Lo que los demás le dirían en voz alta a un bot sobre qué hacer, en los juegos en los que unos ven lo que hacen otros. */
+    fun botHint(player: Int): JSONObject? = null
 }
 
 /** Sala a la que está unido este móvil. Todo se usa desde el hilo principal. */
@@ -79,6 +83,13 @@ abstract class Room {
         handler.postDelayed(block, delayMs)
     }
 
+    /** Como [onMain], pero se puede cancelar. */
+    protected fun later(delayMs: Long, block: () -> Unit): () -> Unit {
+        val runnable = Runnable(block)
+        handler.postDelayed(runnable, delayMs)
+        return { handler.removeCallbacks(runnable) }
+    }
+
     abstract fun act(action: JSONObject)
     abstract fun close()
 }
@@ -89,7 +100,7 @@ class HostRoom(
     /** Archivos para quien entra desde el navegador. */
     private val webFile: (path: String) -> WebFile? = { null },
 ) : Room() {
-    private class Member(val id: String, var name: String, var connection: Link?) {
+    private class Member(val id: String, var name: String, var connection: Link?, val bot: Boolean = false) {
         var lastSent = ""
     }
 
@@ -104,6 +115,13 @@ class HostRoom(
     private var seats = emptyList<Member>()
     private val server = ServerSocket()
     private var closed = false
+
+    /** Los bots solo existen en este móvil. Juegan mientras dura la partida. */
+    private var bots: BotTable? = null
+    private var botCount = 0
+
+    /** Persona de la sala cuya pantalla ve el anfitrión: él mismo o un bot por el que juega un rato. */
+    private var shown = host
 
     init {
         thread(name = "room-server") { accept() }
@@ -165,6 +183,8 @@ class HostRoom(
         waiting -= connection
         val id = message.optString("id")
         val known = members.find { it !== host && it.id == id }
+        // Si la llenan los bots, uno deja su sitio a la persona.
+        if (known == null && members.size == MAX_ROOM_PLAYERS) members.lastOrNull { it.bot && it !in seats }?.let { members -= it }
         val refusal = when {
             message.optInt("version") != BuildConfig.VERSION_CODE || id.isEmpty() -> Status.OTHER_VERSION
             known == null && members.size == MAX_ROOM_PLAYERS -> Status.FULL
@@ -199,12 +219,44 @@ class HostRoom(
         broadcast()
     }
 
+    /** Añade un bot, si cabe. [words] le da palabras para escribir. */
+    fun addBot(words: () -> List<String>) {
+        if (closed || members.size >= MAX_ROOM_PLAYERS) return
+        botWords = words
+        members += Member("bot${++botCount}", botName(members.map { it.name }), null, bot = true)
+        broadcast()
+    }
+
+    /** Quita el último bot que no esté jugando. */
+    fun removeBot() {
+        members.lastOrNull { it.bot && it !in seats }?.let {
+            members -= it
+            broadcast()
+        }
+    }
+
+    private var botWords: () -> List<String> = { emptyList() }
+
+    /** Juega por un bot, o vuelve a jugar por sí mismo con 0. [player] es su sitio en la sala. */
+    fun viewAs(player: Int) {
+        val member = members.getOrNull(player)?.takeIf { it === host || it.bot && it in seats } ?: return
+        shown = member
+        bots?.puppet = if (member === host) -1 else seats.indexOf(member)
+        broadcast()
+    }
+
     fun start(game: Game, create: (names: List<String>) -> RoomGame) {
         seats = members.toList()
         this.game = game
         match++
         val started = create(seats.map { it.name })
         engine = started
+        val robots = seats.withIndex().filter { it.value.bot }.associate { it.index to Bot(words = botWords) }
+        bots = if (robots.isEmpty()) {
+            null
+        } else {
+            BotTable(game, started, robots, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }) { seat, action -> act(seats[seat], action) }
+        }
         broadcast()
         if (started.tickMs > 0) scheduleTick(started)
     }
@@ -217,14 +269,21 @@ class HostRoom(
     }
 
     fun endGame() {
+        stopBots()
         game = null
         engine = null
         seats = emptyList()
-        members.removeAll { it !== host && it.connection == null }
+        members.removeAll { it !== host && it.connection == null && !it.bot }
         broadcast()
     }
 
-    override fun act(action: JSONObject) = act(host, action)
+    private fun stopBots() {
+        bots?.stop()
+        bots = null
+        shown = host
+    }
+
+    override fun act(action: JSONObject) = act(shown, action)
 
     private fun act(member: Member, action: JSONObject) {
         val seat = seats.indexOf(member)
@@ -236,11 +295,14 @@ class HostRoom(
 
     /** Envía a cada móvil lo que tiene que ver, si ha cambiado. */
     private fun broadcast() {
-        val players = JSONArray(members.map { JSONObject().put("name", it.name).put("online", it === host || it.connection != null) })
+        val players = JSONArray(members.map { JSONObject().put("name", it.name).put("online", it === host || it.bot || it.connection != null).put("bot", it.bot) })
         members.forEachIndexed { index, member ->
-            val message = JSONObject().put("players", players).put("you", index)
+            if (member.bot) return@forEachIndexed
+            // El anfitrión puede estar mirando la pantalla de un bot.
+            val looks = if (member === host) shown else member
+            val message = JSONObject().put("players", players).put("you", members.indexOf(looks))
                 .put("match", match).put("game", game?.name.orEmpty())
-            val seat = seats.indexOf(member)
+            val seat = seats.indexOf(looks)
             if (seat >= 0) message.put("view", engine?.view(seat))
             val text = message.toString()
             if (text == member.lastSent) return@forEachIndexed
@@ -248,11 +310,13 @@ class HostRoom(
             // El anfitrión pasa por el mismo formato que los demás para que no haya diferencias.
             if (member === host) state = RoomState(JSONObject(text)) else member.connection?.send(text)
         }
+        bots?.update()
     }
 
     override fun close() {
         if (closed) return
         closed = true
+        stopBots()
         status = Status.CLOSED
         val bye = JSONObject().put("closed", true)
         members.mapNotNull { it.connection }.forEach {

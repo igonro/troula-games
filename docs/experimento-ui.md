@@ -70,3 +70,7 @@ Rediseño para que cada juego parezca lo que es: cartas que son cartas, dados qu
 | Bingo | La bola llega rodando y las marcas son de rotulador. |
 | Modo Esmorga | Dados de marfil que ruedan. |
 | Todos | Confeti al acabar la partida y puntos que saltan al ganarlos. |
+
+## Bots para probar sin más gente
+
+En el vestíbulo, el anfitrión puede pulsar «🤖 Añadir bot» (también sale en la preparación de un juego si falta gente). Cada bot es un jugador más con nombre de robot, como «🤖 Lola». Solo existe en el móvil del anfitrión y nunca pasa por la red. Si la sala está llena de bots y entra una persona, el último bot le deja el sitio. En la partida, cada bot mira solo su propia vista (`RoomGame.view`) y manda una acción válida tras una pausa de 1 a 3 segundos, más larga en los juegos en los que se habla (`Bots.kt`). En los juegos de `ScreenBuilder` elige entre lo que la pantalla deja tocar. Las salas propias (El impostor, La aldea, Teléfono, Garabato, Pista única, En clave, Caos…) tienen una regla sencilla cada una: palabras de los mazos, garabatos al azar y votos al azar. En Houston, el bot astronauta «oye» la solución con `botHint` y a veces se equivoca. Desde el icono del robot de la cabecera, el anfitrión puede mirar la pantalla de un bot y jugar por él mientras el bot se queda quieto. `BotsTest` juega partidas enteras de todos los juegos de sala, con sus variantes, el Torneo, el Modo Esmorga y los minijuegos, con un reloj simulado.

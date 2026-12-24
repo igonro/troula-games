@@ -27,6 +27,9 @@ abstract class HoustonModule(val icon: String, val name: String, val hard: Boole
     abstract fun touch(action: JSONObject): Boolean?
     abstract fun ScreenBuilder.panel()
     abstract fun ScreenBuilder.manual()
+
+    /** Lo siguiente que hay que tocar, como lo diría quien tiene el manual. Lo usan los bots. */
+    abstract fun answer(): JSONObject
 }
 
 /** Hay que cortar un cable, y cuál depende de los que haya. */
@@ -73,6 +76,7 @@ private class Cables(random: Random) : HoustonModule("✂️", "Cables") {
     }
 
     override fun touch(action: JSONObject) = action.optInt("wire", -1).takeIf { it in wires.indices && cut.add(it) }?.let { it == answer }
+    override fun answer() = act("wire" to answer)
 
     override fun ScreenBuilder.panel() {
         title("Hay que cortar un cable")
@@ -115,6 +119,8 @@ private class Signals(random: Random) : HoustonModule("Ω", "Signos", hard = tru
         if (sign != order[done]) return false
         return if (++done == order.size) true else null
     }
+
+    override fun answer() = act("sign" to order[done])
 
     override fun ScreenBuilder.panel() {
         title("Describe estos cuatro signos")
@@ -173,6 +179,12 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
         return if (ship == goal) true else null
     }
 
+    /** La casilla de al lado que más acerca a la meta sin chocar. */
+    override fun answer(): JSONObject {
+        val steps = distances(goal, rocks)
+        return act("to" to beside(ship).filter { it in steps }.minBy(steps::getValue))
+    }
+
     private fun spot(cell: Int) = "${"ABCDE"[cell / SPACE]}${cell % SPACE + 1}"
 
     override fun ScreenBuilder.panel() {
@@ -205,6 +217,7 @@ private class Words(random: Random) : HoustonModule("💬", "Palabras", hard = t
     private val buttons = (Keys.shuffled(random) - answer).take(5).plus(answer).shuffled(random)
 
     override fun touch(action: JSONObject) = action.optString("word").takeIf { it in buttons }?.let { it == answer }
+    override fun answer() = act("word" to answer)
 
     override fun ScreenBuilder.panel() {
         display(shown, "Di esta palabra y cómo se escribe")
@@ -237,6 +250,8 @@ private class BigButton(random: Random) : HoustonModule("🔴", "Botón") {
         return (pushes == times[paint.ordinal]).also { pushes = 0 }
     }
 
+    override fun answer() = times[paint.ordinal].let { act((if (pushes < it) "push" else if (pushes == it) "ready" else "reset") to true) }
+
     override fun ScreenBuilder.panel() {
         title("Di de qué color es el botón")
         hint("Los demás te dirán cuántas veces hay que pulsarlo. Después, toca «Listo».")
@@ -259,6 +274,7 @@ private class Code(random: Random) : HoustonModule("🔢", "Código") {
     private val answer = lights.joinToString("") { "${digits[it.ordinal]}" }
 
     override fun touch(action: JSONObject) = action.optString("code").takeIf(String::isNotEmpty)?.let { it == answer }
+    override fun answer() = act("code" to answer)
 
     override fun ScreenBuilder.panel() {
         title("Di los tres colores en orden")
@@ -352,6 +368,8 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             if (success) end()
         }
     }
+
+    override fun botHint(player: Int) = if (phase == Phase.PLAY && player == astronaut && !over) modules[fixed].answer() else null
 
     /** Si el astronauta se ha ido, le toca al siguiente. */
     override fun force() {

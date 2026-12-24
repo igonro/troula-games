@@ -142,7 +142,7 @@ private fun Piece(game: Esmorga, side: Int, square: Int, place: Int, cell: Dp) {
 fun Token(game: Esmorga, side: Int, size: Dp, modifier: Modifier = Modifier) {
     val name = game.names[game.sides[side].members.first()]
     // De «Jugador 3» interesa el 3.
-    val initial = name.last().takeIf(Char::isDigit) ?: name.first().uppercaseChar()
+    val initial = name.last().takeIf(Char::isDigit) ?: (name.firstOrNull(Char::isLetter) ?: name.first()).uppercaseChar()
     val font = with(LocalDensity.current) { (size * 0.55f).toSp() }
     Box(modifier.size(size).background(sideColor(side), CircleShape).border(1.5.dp, Ink, CircleShape), Alignment.Center) {
         if (!game.teams) Text("$initial", color = Ink, fontSize = font, lineHeight = font, fontWeight = FontWeight.Bold)

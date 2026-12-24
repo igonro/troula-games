@@ -33,6 +33,8 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -72,6 +74,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -90,6 +93,11 @@ val LocalPaused = compositionLocalOf { false }
 
 /** En una sala los demás siguen jugando, así que ahí no se detiene nada. */
 val LocalInRoom = compositionLocalOf { false }
+
+/** Con bots en la sala, el anfitrión puede mirar la pantalla de uno y jugar por él. [current] es quién se ve: 0, la suya. */
+class ViewAs(val bots: List<Pair<Int, String>>, val current: Int, val onChange: (Int) -> Unit)
+
+val LocalViewAs = compositionLocalOf<ViewAs?> { null }
 
 @Composable
 fun isPaused() = LocalPaused.current && !LocalInRoom.current
@@ -150,6 +158,32 @@ fun PlayScreen(
     }
 }
 
+@Composable
+private fun ViewAsButton(viewAs: ViewAs) = Box {
+    var open by remember { mutableStateOf(false) }
+    IconButton({ open = true }) { Icon(painterResource(R.drawable.ic_bot), stringResource(R.string.view_as)) }
+    DropdownMenu(open, { open = false }) {
+        (listOf(0 to stringResource(R.string.view_as_own)) + viewAs.bots).forEach { (index, name) ->
+            DropdownMenuItem(
+                { Text(name, fontWeight = if (index == viewAs.current) FontWeight.Bold else null) },
+                {
+                    open = false
+                    viewAs.onChange(index)
+                },
+            )
+        }
+    }
+}
+
+/** Para no olvidar que se está jugando por un bot. */
+@Composable
+private fun ViewAsStrip(viewAs: ViewAs) = Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.tertiaryContainer) {
+    Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.view_as_bot, viewAs.bots.find { it.first == viewAs.current }?.second.orEmpty()), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        TextButton({ viewAs.onChange(0) }) { Text(stringResource(R.string.view_as_back)) }
+    }
+}
+
 private val LocalCheer = staticCompositionLocalOf<(String) -> Unit> { {} }
 
 /** Echa confeti una vez al aparecer, para celebrar el final de una partida. Con otro [id], otra vez. */
@@ -190,9 +224,11 @@ private fun PlayFrame(
                     Modifier.weight(1f).padding(start = 12.dp).semantics { heading() },
                     style = MaterialTheme.typography.titleLarge,
                 )
+                LocalViewAs.current?.let { ViewAsButton(it) }
                 IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
             }
         }
+        LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
         if (team != null) TeamBar(team)
         if (turn != null) TurnStrip(turn)
         // La mesa ocupa también lo fijo de arriba, para que no quede una franja de otro color.

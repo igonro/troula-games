@@ -23,7 +23,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Fase en la que se reparten los equipos, antes de la partida. */
-private const val TEAMS = "TEAMS"
+const val TEAMS = "TEAMS"
 private val Teams = listOf(CodeColor.BLUE, CodeColor.RED)
 val ClueNumbers = 1..8
 

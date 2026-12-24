@@ -73,6 +73,39 @@ class RoomTest {
     }
 
     @Test
+    fun botsPlayAlongsidePeople() {
+        openHost()
+        val leo = join("Leo")
+        waitFor("entra Leo") { names(host) == listOf("Ana", "Leo") }
+        host.addBot { listOf("Tortilla") }
+        host.addBot { listOf("Tortilla") }
+        host.removeBot()
+        waitFor("Leo ve al bot") { names(leo) == listOf("Ana", "Leo", "🤖 Lola") }
+        assertTrue(leo.state!!.players.last().bot && leo.state!!.players.last().online)
+
+        host.start(Game.TELEFONO) { TelefonoRoom(it) }
+        waitFor("el bot escribe su frase") { host.state?.view?.optJSONArray("waiting")?.strings() == listOf("Ana", "Leo") }
+        // Mientras se juega por el bot, se ve su pantalla y él no hace nada.
+        host.viewAs(2)
+        waitFor("se ve la pantalla del bot") { host.state?.you == 2 && host.state?.view?.optBoolean("done") == true }
+        host.viewAs(0)
+        waitFor("vuelve a la suya") { host.state?.you == 0 }
+
+        host.endGame()
+        waitFor("el bot sigue en la sala") { names(leo) == listOf("Ana", "Leo", "🤖 Lola") && leo.state?.game == null }
+    }
+
+    @Test
+    fun aBotLeavesItsPlaceToAPerson() {
+        openHost()
+        repeat(MAX_ROOM_PLAYERS) { host.addBot { emptyList() } }
+        waitFor("se llena de bots") { names(host)?.size == MAX_ROOM_PLAYERS }
+        join("Leo")
+        waitFor("entra Leo") { names(host)?.last() == "Leo" }
+        assertEquals(MAX_ROOM_PLAYERS, names(host)!!.size)
+    }
+
+    @Test
     fun aPlayerCanComeBackToTheSameSeat() {
         openHost()
         val leo = join("Leo")
