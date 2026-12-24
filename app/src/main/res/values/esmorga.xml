@@ -6,7 +6,7 @@
         <item>Tirad el dado por turnos y avanzad por el tablero. Gana quien tenga más estrellas al terminar las rondas. Si hay empate, cuentan las monedas.</item>
         <item>Siempre hay dos estrellas en el tablero y cuestan 10 monedas cada una. Si pasas por una y te llega el dinero, la compras sin tener que parar. Después aparece en otra casilla.</item>
         <item>Las monedas se consiguen sobre todo en los minijuegos, que son versiones cortas de los juegos que elijáis al empezar.</item>
-        <item>En la última ronda, las casillas y los minijuegos dan el doble de monedas.</item>
+        <item>En la última ronda, las casillas y los minijuegos dan el doble de monedas, y los regalos también son monedas.</item>
         <item># Las casillas</item>
         <item>Las que tienen el dibujo de un juego son minijuegos. Son la mitad del tablero.</item>
         <item>Las de +3 y −3 dan o quitan monedas.</item>
@@ -20,7 +20,7 @@
         <item>Cada equipo comparte ficha, monedas y estrellas, y en cada ronda tira una persona distinta.</item>
         <item>En los minijuegos se suman las monedas de cada equipo. Si uno tiene más gente, solo cuentan sus mejores resultados.</item>
         <item># Premios finales</item>
-        <item>Al terminar se reparten tres estrellas más: para quien haya ganado más minijuegos, para quien haya tenido peor suerte y para quien tenga más monedas. Podéis quitarlas en los ajustes.</item>
+        <item>Al terminar se reparten tres estrellas más: para quien haya ganado más minijuegos, para quien haya caído más veces en casillas que quitan monedas y para quien tenga más monedas. Podéis quitarlas en los ajustes.</item>
     </string-array>
 
     <!-- Preparación. -->
@@ -29,7 +29,7 @@
     <string name="esmorga_by_teams">Por equipos</string>
     <string name="esmorga_teams_need">Para jugar por equipos hacen falta al menos 4 personas.</string>
     <string name="esmorga_bonus">Estrellas de premio al final</string>
-    <string name="esmorga_bonus_help">Una más para quien gane más minijuegos, otra para quien tenga más monedas y otra para quien haya tenido peor suerte.</string>
+    <string name="esmorga_bonus_help">Una más para quien gane más minijuegos, otra para quien tenga más monedas y otra para quien haya caído más veces en casillas que quitan monedas.</string>
     <plurals name="esmorga_minutes">
         <item quantity="one">Durará más o menos %1$d minuto.</item>
         <item quantity="many">Durará más o menos %1$d minutos.</item>

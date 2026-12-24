@@ -603,7 +603,7 @@ function landing(game, view) {
   return {
     center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice[game.dice.length - 1]), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
     content: [
-      game.bought > 0 && h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(plural(t.esmorga_star_bought, game.bought)), icon('STAR', 48)),
+      game.bought > 0 && h('div', { class: 'card', style: 'background:#FFCB3D;padding:12px;display:flex;justify-content:center;align-items:center;gap:12px' }, icon('STAR', 32), big(plural(t.esmorga_star_bought, game.bought))),
       panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
     ],
     actions: isGame ? h('div', { class: 'pair' }, view.canChange && button(t.esmorga_other_game, () => send({ other: true })), mainButton(t.play, () => send({ play: true })))

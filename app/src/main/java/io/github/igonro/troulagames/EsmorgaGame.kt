@@ -5,9 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -263,7 +265,13 @@ private fun LandTitle(game: Esmorga) {
 @Composable
 private fun LandHelp(game: Esmorga, minis: Map<Game, Mini>) {
     if (game.bought > 0) {
-        WordCard(pluralStringResource(R.plurals.esmorga_star_bought, game.bought, game.bought), Gold) { Icon(painterResource(R.drawable.ic_star), null, Modifier.size(48.dp)) }
+        // Baja, para que debajo quepa lo que pasa en la casilla.
+        Surface(Modifier.fillMaxWidth(), CardShape, Gold, Ink) {
+            Row(Modifier.padding(12.dp), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_star), null, Modifier.size(32.dp))
+                Text(pluralStringResource(R.plurals.esmorga_star_bought, game.bought, game.bought), style = MaterialTheme.typography.headlineSmall)
+            }
+        }
     }
     val item = game.side.item
     Panel {

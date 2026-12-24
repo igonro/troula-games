@@ -178,7 +178,7 @@ data class Esmorga(
             else -> if (action.has("next")) endTurn(again = surprise == Surprise.AGAIN) else this
         }
         Phase.REWARD -> if (action.has("next")) endTurn() else this
-        Phase.BONUS -> if (action.has("next")) nextBonus() else this
+        Phase.BONUS -> if (action.has("next")) award(bonuses.drop(1)) else this
         // Los minijuegos terminan con finishGame, finishDuel y finishQuiz.
         Phase.MINI, Phase.DUEL, Phase.QUIZ, Phase.END -> this
     }
@@ -214,8 +214,10 @@ data class Esmorga(
 
     private fun land(random: Random): Esmorga {
         val square = board[side.square]
-        val landed = copy(phase = Phase.LAND, tile = square.tile, game = square.game, changed = false, surprise = null, rival = -1, gains = emptyList(), starWon = false)
-        return when (square.tile) {
+        // En la última ronda ya no hay turnos para usar un objeto, así que el regalo son monedas.
+        val tile = if (square.tile == Tile.GIFT && isLastRound) Tile.COINS else square.tile
+        val landed = copy(phase = Phase.LAND, tile = tile, game = square.game, changed = false, surprise = null, rival = -1, gains = emptyList(), starWon = false)
+        return when (tile) {
             Tile.COINS -> landed.change(current) { earn(tileCoins) }
             Tile.LOSE -> landed.change(current) { earn(-tileCoins).copy(badLuck = badLuck + 1) }
             Tile.GIFT -> landed.change(current) { copy(item = Item.entries.random(random)) }
@@ -285,15 +287,16 @@ data class Esmorga(
         if (again) return next
         if (turn + 1 < rounds * sides.size) return next.copy(turn = turn + 1)
         val earned = if (bonus) Bonus.entries.filter { winnersOf(it).isNotEmpty() } else emptyList()
-        return next.copy(phase = if (earned.isEmpty()) Phase.END else Phase.BONUS, bonuses = earned)
+        return next.award(earned)
     }
 
-    private fun nextBonus(): Esmorga {
-        val winners = winnersOf(bonuses.first())
+    /** Reparte el primero de los premios finales que quedan en [left], que es el que se enseña. */
+    private fun award(left: List<Bonus>): Esmorga {
+        val winners = left.firstOrNull()?.let(::winnersOf).orEmpty()
         return copy(
             sides = sides.mapIndexed { i, it -> if (i in winners) it.copy(stars = it.stars + 1) else it },
-            bonuses = bonuses.drop(1),
-            phase = if (bonuses.size == 1) Phase.END else Phase.BONUS,
+            bonuses = left,
+            phase = if (left.isEmpty()) Phase.END else Phase.BONUS,
         )
     }
 }

@@ -12,6 +12,7 @@
 - La sexta pringa dice qué cartas te llevas, y ¡Al abordaje! avisa de que robar acaba el turno.
 - En El detective, con un solo móvil, la solución no se ve hasta que la pides.
 - En los minijuegos ves cómo te ha ido nada más terminar cada prueba, y Modo Esmorga explica mejor el tablero y las estrellas del final.
+- En la última ronda de Modo Esmorga, los regalos dan monedas en vez de un objeto que ya no podías usar.
 - En Caos cooperativo tu orden se queda siempre a la vista, aunque bajes a buscar un mando.
 - El impostor explica por qué ha terminado la partida, y Arriba España y Garabato, de dónde salen los puntos.
 - En Trazo sospechoso se ve de quién es cada color al votar y al final.

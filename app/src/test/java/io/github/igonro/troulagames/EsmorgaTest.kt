@@ -167,6 +167,13 @@ class EsmorgaTest {
         assertEquals(listOf(1, 2), end.sides.map { it.stars })
     }
 
+    @Test
+    fun giftsAreCoinsWhenThereIsNoTurnLeftToUseThem() {
+        assertEquals(null, board(Tile.GIFT, ana, leo, rounds = 1).walk(3).side.item)
+        assertEquals(Tile.COINS, board(Tile.GIFT, ana, leo, rounds = 1).walk(3).tile)
+        assertEquals(Tile.GIFT, board(Tile.GIFT, ana, leo, rounds = 2).walk(3).tile)
+    }
+
     /** Juega partidas enteras al azar y comprueba que ni se atascan ni se rompen al mandarlas a otro móvil. */
     @Test
     fun randomGamesAlwaysEnd() = repeat(300) { seed ->
