@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.34.0] - 2026-12-24
+
 ### ✨ Nuevo
 
 - Torneo Troula: pruebas cortas de distintos juegos, elegidas al azar, y un solo campeón. Con un móvil o con uno por persona.
