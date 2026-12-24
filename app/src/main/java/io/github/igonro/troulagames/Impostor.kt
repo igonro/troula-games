@@ -76,6 +76,9 @@ data class Impostor(
     val alive get() = names.indices - out.toSet()
     val impostors get() = names.filterIndexed { player, _ -> roles[player] != ImpostorRole.INNOCENT }
 
+    /** El impostor ha ganado porque quedan pocos inocentes, no por adivinar la palabra. */
+    val outnumbered get() = !groupWins && mode != ImpostorMode.SPY && roles[out.last()] == ImpostorRole.INNOCENT
+
     /** Si quien empezaba está eliminado, empieza la siguiente persona. */
     val nextToTalk get() = names.indices.map { (starter + it) % names.size }.first { it in alive }
 
@@ -264,7 +267,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
                 Hint(stringResource(if (spy) R.string.impostor_spy_guess_hint else R.string.impostor_guess_hint))
                 if (spy) ImpostorPlaces(current.places)
             }
-            Impostor.Phase.END -> ImpostorResult(current.mode, current.groupWins, current.word, current.decoy, current.impostors)
+            Impostor.Phase.END -> ImpostorResult(current.mode, current.groupWins, current.outnumbered, current.word, current.decoy, current.impostors)
         }
     }
 }
@@ -318,7 +321,7 @@ fun ImpostorOut(name: String, role: ImpostorRole) {
 }
 
 @Composable
-fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, word: String, decoy: String, impostors: List<String>) {
+fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, outnumbered: Boolean, word: String, decoy: String, impostors: List<String>) {
     Headline(
         when {
             groupWins -> stringResource(R.string.impostor_group_wins)
@@ -326,6 +329,7 @@ fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, word: String, decoy: 
             else -> pluralStringResource(R.plurals.impostor_impostors_win, impostors.size)
         },
     )
+    if (outnumbered) Hint(stringResource(R.string.impostor_outnumbered))
     WordCard(word, Game.IMPOSTOR.color)
     Panel {
         if (decoy.isNotEmpty()) Text(stringResource(R.string.impostor_decoy, decoy), style = MaterialTheme.typography.bodyLarge)

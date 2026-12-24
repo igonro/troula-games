@@ -83,7 +83,7 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
                 .put("targets", JSONArray(game.alive.map { JSONObject().put("id", it).put("name", names[it]) }))
             Phase.OUT -> view.put("name", names[game.out.last()]).put("role", game.roles[game.out.last()].name)
             Phase.GUESS -> view.put("name", names[game.out.last()]).put("caught", player == game.out.last())
-            Phase.END -> view.put("groupWins", game.groupWins).put("answer", game.word).put("decoy", game.decoy)
+            Phase.END -> view.put("groupWins", game.groupWins).put("outnumbered", game.outnumbered).put("answer", game.word).put("decoy", game.decoy)
                 .put("impostors", JSONArray(game.impostors)).put("said", said)
         }
         return view
@@ -182,6 +182,7 @@ fun ImpostorScreen(play: RoomPlay) {
                 ImpostorResult(
                     mode,
                     view.getBoolean("groupWins"),
+                    view.getBoolean("outnumbered"),
                     view.getString("answer"),
                     view.getString("decoy"),
                     view.getJSONArray("impostors").strings(),

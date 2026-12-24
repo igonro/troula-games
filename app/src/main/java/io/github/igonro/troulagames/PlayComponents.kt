@@ -110,6 +110,8 @@ fun PlayScreen(
     team: Int? = null,
     /** De quién es el turno, en el mismo sitio. */
     turn: Turn? = null,
+    /** Lo que sigue a la vista aunque se deslice el resto. */
+    pinned: (@Composable ColumnScope.() -> Unit)? = null,
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) = LeaveGuard(playing, onExit) { leave ->
@@ -117,7 +119,7 @@ fun PlayScreen(
     if (reading) RulesDialog(game) { reading = false }
     // Leer las instrucciones también detiene el tiempo.
     CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading)) {
-        PlayFrame(game, step, team, turn, leave, onHelp = { reading = true }, actions, content)
+        PlayFrame(game, step, team, turn, pinned, leave, onHelp = { reading = true }, actions, content)
     }
 }
 
@@ -127,6 +129,7 @@ private fun PlayFrame(
     step: Any?,
     team: Int?,
     turn: Turn?,
+    pinned: (@Composable ColumnScope.() -> Unit)?,
     leave: () -> Unit,
     onHelp: () -> Unit,
     actions: @Composable ColumnScope.() -> Unit,
@@ -155,6 +158,7 @@ private fun PlayFrame(
         }
         if (team != null) TeamBar(team)
         if (turn != null) TurnStrip(turn)
+        if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
         Column(
             Modifier
                 .weight(1f)

@@ -183,6 +183,7 @@
         <item quantity="many">¡Ganan los impostores!</item>
         <item quantity="other">¡Ganan los impostores!</item>
     </plurals>
+    <string name="impostor_outnumbered">Habéis echado a un inocente y ya no quedáis suficientes para seguir.</string>
     <plurals name="impostor_were">
         <item quantity="one">El impostor era %1$s.</item>
         <item quantity="many">Los impostores eran %1$s.</item>
@@ -500,8 +501,8 @@
     <string name="categorias_stop">¡Arriba España!</string>
     <string name="categorias_stopped">%1$s ha dicho «¡Arriba España!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
-    <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría.</string>
-    <string name="categorias_review_two">Si una respuesta no vale, tocadla las dos partes para anularla.</string>
+    <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría. Las que nadie más ha puesto valen 10 puntos, y las repetidas, 5.</string>
+    <string name="categorias_review_two">Si una respuesta no vale, tocadla las dos partes para anularla. Si coincidís, vale 5 puntos, y si no, 10.</string>
     <plurals name="categorias_objections">
         <item quantity="one">%1$d protesta</item>
         <item quantity="many">%1$d protestas</item>
@@ -514,6 +515,7 @@
     <string name="caos_hull">Nave</string>
     <string name="caos_ready">Lee tu orden en voz alta y cumple las que oigas con los mandos de tu móvil. Cada orden sin cumplir daña la nave.</string>
     <string name="caos_next_level">¡Nivel superado! La nave está algo mejor, pero los mandos han cambiado y hay menos tiempo.</string>
+    <string name="caos_say">Dilo en voz alta. El mando puede estar en cualquier móvil.</string>
     <string name="caos_press">¡Pulsa %1$s!</string>
     <string name="caos_turn_on">¡Enciende %1$s!</string>
     <string name="caos_turn_off">¡Apaga %1$s!</string>

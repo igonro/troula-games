@@ -157,6 +157,7 @@ fun CaosScreen(play: RoomPlay) {
         playing = phase != "END",
         play.onLeave,
         step = listOf(phase, level),
+        pinned = if (phase == "PLAY") ({ CurrentOrder(view.getJSONObject("order")) }) else null,
         actions = {
             when (phase) {
                 "READY" -> HostNext(play, R.string.caos_start)
@@ -171,7 +172,7 @@ fun CaosScreen(play: RoomPlay) {
                 Gauge(stringResource(R.string.caos_hull), hull, FULL_HULL)
             }
             "PLAY" -> {
-                CurrentOrder(view.getJSONObject("order"))
+                if (level == 1) Hint(stringResource(R.string.caos_say))
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Gauge(stringResource(R.string.caos_hull), hull, FULL_HULL, Modifier.weight(1f))
                     Gauge(stringResource(R.string.caos_level, level), view.getInt("done"), view.getInt("goal"), Modifier.weight(1f))

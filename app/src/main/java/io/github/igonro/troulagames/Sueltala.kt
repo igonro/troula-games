@@ -111,7 +111,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
             val winners = names.indices.filter { hands[it].isEmpty() }
             sound(if (player in winners) "hit" else "timeUp", "end$round")
             big("¡${winners.names()} se ha quedado sin letras!")
-            hint(PRIZES_HELP)
+            hint(prizesHelp(gains))
             ranking(player, gains = gains)
             between(player)
             return

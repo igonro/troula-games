@@ -137,7 +137,7 @@ class DadosRoom(
         if (phase == Phase.END) {
             sound("hit", "end$hand")
             big("Gana ${names[alive.single()]}")
-            if (rounds != 1) hint(PRIZES_HELP)
+            if (rounds != 1) hint(prizesHelp(gains))
             ranking(player, gains = gains)
             between(player, "Siguiente partida")
             return
