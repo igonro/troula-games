@@ -84,7 +84,6 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             }
             amount in bid + 1..total && (phase == Phase.PLACE || phase == Phase.BID) -> {
                 bid = amount
-                offer = 0
                 bidder = player
                 news = ""
                 phase = Phase.BID
@@ -102,6 +101,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
 
     private fun advance(player: Int) {
         active = player
+        offer = 0
         moves++
     }
 

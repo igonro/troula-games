@@ -213,7 +213,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
-        together(player, "Ronda ${(mine.size + 1).coerceAtMost(challenges.size)} de ${challenges.size}")
+        together(player, if (mine.size == challenges.size) "Resultado" else "Ronda ${mine.size + 1} de ${challenges.size}")
         val failed = failed(player)
         if (mine.size == challenges.size) {
             hint(lastRound(player))
