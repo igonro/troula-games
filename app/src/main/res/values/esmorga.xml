@@ -52,7 +52,7 @@
     <string name="esmorga_coins">¡Monedas!</string>
     <string name="esmorga_coins_help">Ganas %1$d monedas.</string>
     <string name="esmorga_lose">¡Mala suerte!</string>
-    <string name="esmorga_lose_help">Pierdes %1$d monedas.</string>
+    <string name="esmorga_lose_help">Pierdes hasta %1$d monedas.</string>
     <string name="esmorga_surprise">Sorpresa</string>
     <string name="esmorga_duel">Duelo de reflejos</string>
     <string name="esmorga_duel_help">Quien gane se queda hasta %1$d monedas del otro, y siempre se lleva al menos 3.</string>
@@ -103,7 +103,7 @@
     <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Cada acierto da 1 moneda a ti y otra a quien lo adivine. Una persona al azar vigila en vez de adivinar y gana 1 moneda si dices una prohibida o pasas. Solo puedes pasar 3 veces.</string>
     <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad una sola vez. Si le pilláis y no adivina la palabra, 3 monedas para cada uno. Si no, 5 para él.</string>
     <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Cada acierto os da 1 moneda a ti y a quien lo adivine.</string>
-    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan una pista cada uno, de una sola palabra, y respondes después de cada pista. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 3 monedas.</string>
+    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 3 monedas.</string>
     <string name="mini_bomba">Responded por turnos y pasad el móvil. Explota dos veces. Cada vez, a quien le explote pierde 2 monedas y los demás ganan 2.</string>
     <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si le pilláis y no lo adivina, 3 monedas para cada uno. Si no, 5 para él.</string>
     <string name="mini_dibuja">Dibuja durante 60 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 monedas a ti y a quien lo adivine.</string>
@@ -111,7 +111,7 @@
     <!-- Lo mismo, pero con un móvil por persona. -->
     <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Explota dos veces. Cada vez, a quien le explote pierde 2 monedas y los demás ganan 2.</string>
     <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. Ganan 3 monedas por acertar en primer lugar, 2 en segundo y 1 después. Tú ganas hasta 4, según cuánta gente acierte.</string>
-    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan una pista cada uno, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 monedas.</string>
+    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 monedas.</string>
     <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Los demás ponen su aguja a la vez y ganan de 1 a 3 monedas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
     <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
@@ -165,7 +165,6 @@
     <string name="frente_who">¿Con la pista de quién ha acertado?</string>
     <string name="sintonia_tell">Di en voz alta algo que encaje justo en el centro, la franja roja.</string>
     <string name="sintonia_told">Ya la he dicho</string>
-    <string name="sintonia_wait_clue">%1$s está pensando una pista.</string>
     <string name="sintonia_place">Arrastra la aguja hasta donde encaje la pista de %1$s.</string>
 
     <!-- Duelo de reflejos. -->

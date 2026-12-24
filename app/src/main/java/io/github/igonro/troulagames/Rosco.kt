@@ -34,6 +34,9 @@ class RoscoRoom(
     private val roscos: List<Rosco>
     private var active = names.indices.random(random)
     private var running = false
+
+    /** Ya no queda nada que leer, pero falta ver la última respuesta. */
+    private var closing = false
     private var moves = 0
     private var news = ""
 
@@ -50,8 +53,8 @@ class RoscoRoom(
     private fun misses(player: Int) = roscos[player].marks.count { it == Mark.WRONG }
 
     override val secret get() = false
-    override val pending get() = listOf(reader)
-    override val step get() = "$active-$running-${roscos[active].at}"
+    override val pending get() = if (closing) emptyList() else listOf(reader)
+    override val step get() = "$active-$running-${roscos[active].at}-$closing"
     override fun standing() = names.indices.map { hits(it) * 100 - misses(it) }
 
     override val tickMs = MINI_TICK_MS
@@ -65,6 +68,10 @@ class RoscoRoom(
     }
 
     override fun play(player: Int, action: JSONObject) {
+        if (closing) {
+            if (player == 0 && action.has("next")) finish()
+            return
+        }
         // Con un solo móvil siempre lo tiene quien lee.
         if (player != reader) return
         val rosco = roscos[active]
@@ -105,7 +112,7 @@ class RoscoRoom(
         running = false
         moves++
         val next = orderFrom(active + 1).firstOrNull { !roscos[it].done }
-        if (next == null) finish() else active = next
+        if (next == null) closing = true else active = next
     }
 
     override fun ScreenBuilder.show(player: Int) {
@@ -115,6 +122,12 @@ class RoscoRoom(
         if (!running) {
             if (moves > 0) sound(if (news.contains("era «")) "foul" else "pass", moves)
             if (news.isNotEmpty()) hint(news)
+            if (closing) {
+                big("¡Se acabó!")
+                others()
+                between(player)
+                return
+            }
             when {
                 reads -> you(if (onePhone) "${names[reader]} lee y juega $name" else "Vas a leerle las definiciones a $name")
                 player == active -> you("Te toca. Te las lee ${names[reader]}")
@@ -157,7 +170,6 @@ class RoscoRoom(
         val best = standing().max()
         val winners = names.indices.filter { standing()[it] == best }
         sound("hit", "end")
-        if (news.isNotEmpty()) hint(news)
         big(if (winners.size > 1) "¡Empate entre ${winners.names()}!" else "Gana ${names[winners.single()]}")
         panel("Clasificación", names.indices.sortedByDescending { standing()[it] }.map { Line(names[it], "✅ ${hits(it)}   ❌ ${misses(it)}", it == player && !onePhone) })
     }

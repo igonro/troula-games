@@ -103,7 +103,7 @@ fun PistaScreen(play: RoomPlay) {
     fun send(key: String, value: Any) = play.send(JSONObject().put(key, value))
     PlayScreen(
         Game.PISTA,
-        playing = phase != "END",
+        playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
         actions = {

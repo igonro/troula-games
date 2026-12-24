@@ -148,7 +148,7 @@ fun RespuestasScreen(play: RoomPlay) {
     var answer by rememberSaveable(round) { mutableStateOf("") }
     PlayScreen(
         Game.RESPUESTAS,
-        playing = phase != "END",
+        playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
         actions = {

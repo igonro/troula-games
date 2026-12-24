@@ -130,7 +130,7 @@ fun SintoniaRoomScreen(play: RoomPlay) {
         )
         when {
             phase == "RESULT" -> RoomScores(view)
-            phase == "CLUE" -> Hint(if (guides) stringResource(R.string.sintonia_tell) else stringResource(R.string.sintonia_wait_clue, name))
+            phase == "CLUE" -> Hint(if (guides) stringResource(R.string.sintonia_tell) else stringResource(R.string.codigo_thinking, name))
             done -> Waiting(view.getJSONArray("waiting").strings())
             else -> Hint(stringResource(R.string.sintonia_place, name))
         }

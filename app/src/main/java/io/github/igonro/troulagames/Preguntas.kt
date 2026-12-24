@@ -91,7 +91,7 @@ fun QuizSetup(options: QuizOptions, spoken: Boolean = false, onChange: (QuizOpti
     RoundsChoice(options.count, 1..30, if (spoken) 5 else 10, if (spoken) R.string.quiz_count_each else R.string.quiz_count) { onChange(options.copy(count = it)) }
     if (!spoken) {
         Choice(stringResource(R.string.quiz_seconds), QuizSeconds, options.seconds, { onChange(options.copy(seconds = it)) }) {
-            stringResource(R.string.quiz_seconds_short, it)
+            stringResource(R.string.seconds, it)
         }
     }
     val selected = options.categories
@@ -340,7 +340,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
     val round = view.getInt("round")
     val rounds = view.getInt("rounds")
     if (phase == "END") {
-        PlayScreen(game, playing = false, play.onLeave, step = phase, actions = { RoomEndActions(play) }) { RoomResult(view) }
+        PlayScreen(game, playing = play.onBoard, play.onLeave, step = phase, actions = { RoomEndActions(play) }) { RoomResult(view) }
         return
     }
     val asking = phase == "ASK"

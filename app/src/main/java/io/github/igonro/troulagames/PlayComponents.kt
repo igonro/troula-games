@@ -552,7 +552,7 @@ fun PassPhone(name: String) {
 enum class Outcome(@param:StringRes val label: Int, val points: Int) {
     HIT(R.string.outcome_hit, 1),
     PASS(R.string.outcome_pass, 0),
-    FOUL(R.string.outcome_foul, -1),
+    FOUL(R.string.foul, -1),
 }
 
 /** Carta que ha salido en un turno. */

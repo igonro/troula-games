@@ -122,6 +122,7 @@ class EsmorgaTest {
         assertSame(duel, duel.send("rival", 0))
         assertEquals(listOf(8, 0), duel.send("rival", 1).finishDuel(rivalWins = false).sides.map { it.coins })
         assertEquals(listOf(0, 7), duel.send("rival", 1).finishDuel(rivalWins = true).sides.map { it.coins })
+        assertEquals(duel.sides.map { it.coins }, duel.send("rival", 1).finishDuel(rivalWins = null).sides.map { it.coins })
     }
 
     @Test

@@ -78,7 +78,6 @@
     <string name="pass_left">Pasar (%1$d)</string>
     <string name="outcome_hit">Acierto</string>
     <string name="outcome_pass">Sin acertar</string>
-    <string name="outcome_foul">Infracción</string>
     <string name="summary_hint">Toca una palabra si hay que corregir su resultado.</string>
 
     <string name="players">Jugadores</string>
@@ -185,7 +184,7 @@
         <item quantity="many">¡Ganan los impostores!</item>
         <item quantity="other">¡Ganan los impostores!</item>
     </plurals>
-    <string name="impostor_outnumbered">Habéis echado a un inocente y ya no quedáis suficientes para seguir.</string>
+    <string name="impostor_outnumbered">Habéis echado a un inocente y ya no podéis votar más.</string>
     <plurals name="impostor_were">
         <item quantity="one">El impostor era %1$s.</item>
         <item quantity="many">Los impostores eran %1$s.</item>

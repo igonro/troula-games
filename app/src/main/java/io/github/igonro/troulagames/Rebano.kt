@@ -149,7 +149,7 @@ fun RebanoScreen(play: RoomPlay) {
     var merging by rememberSaveable(round) { mutableStateOf<Int?>(null) }
     PlayScreen(
         Game.REBANO,
-        playing = phase != "END",
+        playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
         actions = {

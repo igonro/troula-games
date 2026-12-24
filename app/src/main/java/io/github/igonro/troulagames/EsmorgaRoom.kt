@@ -55,7 +55,7 @@ class EsmorgaRoom(
     private fun finishMini() {
         val coins = mini?.coins ?: return
         game = when (game.phase) {
-            Phase.DUEL -> game.finishDuel(rivalWins = coins[game.rivalPlayer] > 0)
+            Phase.DUEL -> game.finishDuel(rivalWins = if (coins.all { it == 0 }) null else coins[game.rivalPlayer] > 0)
             Phase.QUIZ -> game.finishQuiz(hit = coins[game.active] > 0)
             else -> game.finishGame(coins)
         }

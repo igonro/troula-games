@@ -451,20 +451,25 @@ fun RoundHint(round: Int, rounds: Int) {
     if (rounds == FREE_ROUNDS) Hint(stringResource(R.string.round, round)) else if (rounds > 1) Hint(stringResource(R.string.round_of, round, rounds))
 }
 
-/** Permite al anfitrión seguir si alguien se ha ido o tarda demasiado. */
+/** Lo que sirve para seguir sin alguien no sale enseguida, porque lo normal es que siga pensando. */
 @Composable
-fun ForceButton(play: RoomPlay) {
-    if (!play.isHost) return
-    // Al principio lo normal es que los demás sigan pensando.
+fun AfterWait(content: @Composable () -> Unit) {
     var waited by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(FORCE_WAIT_MS)
         waited = true
     }
+    if (waited) content()
+}
+
+/** Permite al anfitrión seguir si alguien se ha ido o tarda demasiado. */
+@Composable
+fun ForceButton(play: RoomPlay) {
+    if (!play.isHost) return
     val missing = play.view.optJSONArray("waiting")?.strings().orEmpty()
     // Con muchos nombres no cabría en el botón.
     val text = if (missing.size in 1..2) stringResource(R.string.room_force_names, missing.joined()) else stringResource(R.string.room_force)
-    if (waited) SecondaryButton(text, { play.send(JSONObject().put("force", true)) })
+    AfterWait { SecondaryButton(text, { play.send(JSONObject().put("force", true)) }) }
 }
 
 @Composable

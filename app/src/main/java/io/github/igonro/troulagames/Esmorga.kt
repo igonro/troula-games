@@ -258,8 +258,10 @@ data class Esmorga(
         )
     }
 
-    fun finishDuel(rivalWins: Boolean): Esmorga {
+    /** Sin [rivalWins], nadie ha llegado a jugarlo. */
+    fun finishDuel(rivalWins: Boolean?): Esmorga {
         if (phase != Phase.DUEL) return this
+        if (rivalWins == null) return reward(sides.map { 0 })
         val (winner, loser) = if (rivalWins) rival to current else current to rival
         val bet = DUEL_COINS.coerceAtMost(sides[loser].coins)
         // Si quien pierde no tiene nada, el premio lo pone la banca.

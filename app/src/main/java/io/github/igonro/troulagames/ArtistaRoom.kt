@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -99,7 +100,7 @@ fun ArtistaScreen(play: RoomPlay) {
                         )
                     }
                 } else if (play.isHost) {
-                    SecondaryButton(stringResource(R.string.room_skip, view.getString("name")), { send("skip", turn) })
+                    key(turn) { AfterWait { SecondaryButton(stringResource(R.string.room_skip, view.getString("name")), { send("skip", turn) }) } }
                 }
                 Phase.VOTE -> Unit
                 Phase.GUESS -> if (!view.getBoolean("caught")) {

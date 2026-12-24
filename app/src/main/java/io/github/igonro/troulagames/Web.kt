@@ -264,7 +264,6 @@ val WebStrings = mapOf(
     "sintonia_place" to R.string.sintonia_place,
     "sintonia_tell" to R.string.sintonia_tell,
     "sintonia_told" to R.string.sintonia_told,
-    "sintonia_wait_clue" to R.string.sintonia_wait_clue,
     "starts" to R.string.starts,
     "telefono_chain" to R.string.telefono_chain,
     "telefono_count" to R.string.telefono_count,

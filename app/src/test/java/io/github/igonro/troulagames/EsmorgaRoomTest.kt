@@ -241,6 +241,14 @@ class EsmorgaRoomTest {
         alone.send(3, "touch", 900)
         alone.wait(5)
         assertEquals("Uxía", alone.view(0).getString("winner"))
+
+        // Ni aunque no quede nadie: se anula sin que cobre ninguno.
+        val nobody = duel()
+        while (nobody.phase() == "WAIT") nobody.tick()
+        nobody.wait(11)
+        assertEquals("", nobody.view(0).getString("winner"))
+        nobody.send(0, "next")
+        assertEquals(listOf(0, 0, 0, 0), nobody.coins)
     }
 
     @Test

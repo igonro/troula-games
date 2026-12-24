@@ -158,7 +158,7 @@ fun DibujaScreen(play: RoomPlay) {
     }
     PlayScreen(
         Game.DIBUJA,
-        playing = phase != "END",
+        playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, turn),
         actions = {

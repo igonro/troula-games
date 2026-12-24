@@ -10,6 +10,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -37,6 +38,9 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
     private fun members(team: CodeColor) = names.indices.filter { teams[it] == team }
     private fun guide(team: CodeColor) = members(team).let { all -> chosenGuides[team]?.takeIf { it in all } ?: all.firstOrNull() }
     private var closed = false
+
+    /** Pistas dadas, para que en el navegador el número vuelva a empezar en cada turno. */
+    private var clues = 0
     override val coins get() = if (closed) teams.map { if (it == game?.winner) 1 else 0 } else null
     private val ready get() = Teams.all { members(it).size >= 2 }
 
@@ -55,7 +59,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
             // El guía mira la clave en su móvil, así que no hace falta pasar el de la partida.
             Phase.PASS, Phase.CLUE -> {
                 val number = action.optInt("clue")
-                if (plays && isGuide && number in ClueNumbers) current.clue(number) else skipped(current, isHost, action)
+                if (plays && isGuide && number in ClueNumbers) current.clue(number).also { clues++ } else skipped(current, isHost, action)
             }
             Phase.GUESS -> {
                 val word = action.optInt("select", -1)
@@ -100,7 +104,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
             .put("guide", guide(current.team)?.let(names::get)).put("words", JSONArray(current.words)).put("colors", JSONArray(colors))
             .put("open", JSONArray(current.open.sorted())).put("selected", current.selected ?: -1).put("guessesLeft", current.guessesLeft)
             .put("winner", current.winner?.name.orEmpty())
-            .put("opened", current.opened ?: -1)
+            .put("opened", current.opened ?: -1).put("clues", clues)
     }
 }
 
@@ -129,7 +133,7 @@ fun CodigoScreen(play: RoomPlay) {
     val guesses = phase == Phase.GUESS.name && plays && !isGuide
     PlayScreen(
         Game.CODIGO,
-        playing = phase != Phase.END.name,
+        playing = play.onBoard || phase != Phase.END.name,
         play.onLeave,
         step = listOf(phase, team),
         actions = {
@@ -144,7 +148,7 @@ fun CodigoScreen(play: RoomPlay) {
                     SecondaryButton(stringResource(R.string.codigo_end_turn), { send("stop") }, Modifier.weight(1f))
                     BigButton(stringResource(R.string.codigo_reveal), { send("reveal", selected) }, Modifier.weight(1f), enabled = selected >= 0)
                 }
-                play.isHost -> SecondaryButton(stringResource(R.string.codigo_skip, team.nameInText), { send("skip", team.name) })
+                play.isHost -> key(phase, team) { AfterWait { SecondaryButton(stringResource(R.string.codigo_skip, team.nameInText), { send("skip", team.name) }) } }
             }
         },
     ) {

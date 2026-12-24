@@ -28,7 +28,7 @@
 - Los fallos de Houston, los barcos de ¡Tocado! y las cartas de Ojo de lince se entienden mejor.
 - Menuda trola enseña primero la respuesta verdadera.
 - El torneo dice quién ha ganado cada prueba, aparte de la clasificación general.
-- Si alguien tarda, el botón para continuar dice sin quién seguís.
+- Si alguien tarda, el botón para continuar dice sin quién seguís. En Trazo sospechoso y En clave, el de saltar turno ya no sale enseguida.
 - Sintonía aclara dónde está el centro del objetivo, y De más a menos, qué hacer si el equipo falla en la ronda de una palabra.
 
 ### 🐛 Correcciones
@@ -38,6 +38,10 @@
 - En ¡Tocado! ves dónde ha caído tu disparo cuando fallas, y ya no se marca una casilla equivocada en tu mar.
 - Garabato y Arriba España ya no se quedan parados si quien ha creado la sala abre las instrucciones durante la ronda.
 - En Ojo de lince sin límite de rondas se puede terminar la partida en cualquier momento.
+- La aldea y los duelos de Modo Esmorga ya no se quedan parados si a alguien se le va la conexión.
+- En el torneo y en las competiciones, volver atrás al acabar una partida pregunta antes de salir.
+- En el torneo se ve la última respuesta y el resultado de De la A a la Z.
+- En clave, desde el navegador, el número de la pista vuelve a empezar en cada turno.
 
 ## [0.37.0] - 2026-12-24
 

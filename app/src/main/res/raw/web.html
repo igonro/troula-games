@@ -678,7 +678,7 @@ function duel(view) {
   }
   return {
     content: [
-      big(f(t.winner, view.winner)), view.early && hint(f(t.duel_early, view.early)),
+      big(view.winner ? f(t.winner, view.winner) : t.tie), view.early && hint(f(t.duel_early, view.early)),
       names.map((name, i) => view.times[i] >= 0 && hint(f(t.duel_time, name, view.times[i]))),
     ],
     actions: hostContinues(),
@@ -1006,7 +1006,7 @@ const screens = {
           oninput: e => write('needle', +e.target.value), onchange: e => send({ needle: +e.target.value }),
         }),
         h('div', { class: 'row', style: 'align-items:flex-start' }, title(left), h('h2', { style: 'text-align:right' }, right)),
-        phase === 'RESULT' ? scores(view) : phase === 'CLUE' ? hint(view.guides ? t.sintonia_tell : f(t.sintonia_wait_clue, view.name))
+        phase === 'RESULT' ? scores(view) : phase === 'CLUE' ? hint(view.guides ? t.sintonia_tell : f(t.codigo_thinking, view.name))
           : view.done ? waiting(view.waiting) : hint(f(t.sintonia_place, view.name)),
       ],
       actions: phase === 'RESULT' ? hostContinues() : places ? mainButton(t.sintonia_lock, () => send({ needle: read('needle', 50), lock: true }))
@@ -1361,7 +1361,7 @@ const screens = {
     const plays = view.team === view.yourTeam
     const clues = phase === 'PASS' && plays && isGuide
     const guesses = phase === 'GUESS' && plays && !isGuide
-    const key = 'number' + view.team + view.left
+    const key = 'number' + view.clues
     const number = read(key, 1)
     return {
       step: view.team,

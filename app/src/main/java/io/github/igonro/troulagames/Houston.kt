@@ -369,6 +369,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             hint(if (success) "Os sobraban $seconds segundos." + if (missions < KINDS - 1) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
             panel("Averías", modules.map { Line("${it.icon} ${it.name}", if (it.solved) "✅" else "sin arreglar") })
             panel("", listOf(Line("Misiones superadas", "$missions", strong = true)))
+            if (player == 0 && !success) hint("¿Se ha ido alguien? Sal con la flecha de arriba y empezad otra partida sin él.")
             between(player, if (success) "Siguiente misión" else "Volver a intentarlo")
             return
         }

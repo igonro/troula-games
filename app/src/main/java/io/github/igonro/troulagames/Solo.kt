@@ -191,6 +191,14 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
 
     private fun shown(value: Int) = if (spec.prize) "$value monedas" else "%.2f s".format(abs(value) / 1000f).replace('.', ',')
 
+    private fun failed(player: Int) = player in missed || spec.prize && results[player].lastOrNull() == 0
+
+    private fun lastRound(player: Int): String {
+        val last = results[player].last()
+        val how = if (!spec.aim) (if (failed(player)) "❌" else "✅") else if (last < 0) "te has quedado corto" else "te has pasado"
+        return "Tu última ronda: $how ${shown(last)}"
+    }
+
     override fun ScreenBuilder.show(player: Int) {
         val mine = results[player]
         if (pending.isEmpty()) {
@@ -199,15 +207,16 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
             val order = names.indices.sortedByDescending { standing()[it] }
             panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(total(results[it])), !onePhone && it == player) })
+            if (!onePhone && mine.size == challenges.size) hint(lastRound(player))
             if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Gana el tiempo más corto. Cada fallo suma segundos.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
         together(player, "Ronda ${(mine.size + 1).coerceAtMost(challenges.size)} de ${challenges.size}")
-        val failed = player in missed || spec.prize && mine.lastOrNull() == 0
+        val failed = failed(player)
         if (mine.size == challenges.size) {
-            hint("Última ronda: ${if (spec.aim) (if (mine.last() < 0) "te has quedado corto " else "te has pasado ") else if (failed) "❌ " else "✅ "}${shown(mine.last())}")
+            hint(lastRound(player))
             card(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
             if (onePhone) main("Listo", act("seen" to true))
             return

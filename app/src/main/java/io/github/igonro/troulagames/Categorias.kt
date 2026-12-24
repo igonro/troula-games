@@ -163,7 +163,7 @@ fun CategoriasScreen(play: RoomPlay) {
     var answers by rememberSaveable(round) { mutableStateOf(List(view.optJSONArray("categories")?.length() ?: 0) { "" }) }
     PlayScreen(
         Game.CATEGORIAS,
-        playing = phase != "END",
+        playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, view.optString("category")),
         actions = {

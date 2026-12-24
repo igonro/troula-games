@@ -189,7 +189,7 @@ fun AldeaScreen(play: RoomPlay) {
     fun send(key: String, value: Any = true) = play.send(JSONObject().put(key, value))
     PlayScreen(
         Game.ALDEA,
-        playing = phase != Phase.END,
+        playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, night, done),
         actions = {
@@ -197,7 +197,9 @@ fun AldeaScreen(play: RoomPlay) {
                 Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })
                 Phase.NIGHT -> {
                     if (view.has("seen") && !done) BigButton(stringResource(R.string.done), { send("done") })
-                    if (done || !alive) ForceButton(play)
+                    // Si falta otro lobo, el que ya ha elegido no puede terminar su noche solo.
+                    val chosen = role == AldeaRole.WOLF && view.getJSONArray("targets").objects().any { it.getBoolean("chosen") }
+                    if (done || !alive || chosen) ForceButton(play)
                 }
                 Phase.HUNTER -> if (!view.getBoolean("shoots")) ForceButton(play)
                 Phase.DAY -> {

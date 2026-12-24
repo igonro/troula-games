@@ -369,8 +369,8 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
     private val times = mutableMapOf<Int, Int>()
     private var closed = false
 
-    /** Quien no ha tocado todavía gana a quien se ha adelantado. */
-    private val winner get() = duelists.minBy { times[it] ?: (EARLY - 1) }
+    /** Quien no ha tocado todavía gana a quien se ha adelantado. Es null si no ha tocado nadie. */
+    private val winner get() = if (times.isEmpty()) null else duelists.minBy { times[it] ?: (EARLY - 1) }
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = if (closed) names.indices.map { if (it == winner) 1 else 0 } else null
@@ -381,7 +381,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
         if (phase == Phase.WAIT && ticks == 0) {
             phase = Phase.GO
             ticks = ticksIn(MAX_GO_SECONDS)
-        } else if (ticks <= 0 && times.isNotEmpty()) {
+        } else if (ticks <= 0 && times.isNotEmpty() || ticks <= -ticksIn(NOBODY_SECONDS)) {
             phase = Phase.END
         }
     }
@@ -411,7 +411,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
             .put("done", if (phase == Phase.READY) player in ready else player in times)
         if (phase == Phase.READY) view.put("waiting", JSONArray((duelists - ready).map(names::get)))
         if (phase == Phase.END) {
-            view.put("winner", names[winner]).put("early", duelists.find { times[it] == EARLY }?.let(names::get).orEmpty())
+            view.put("winner", winner?.let(names::get).orEmpty()).put("early", duelists.find { times[it] == EARLY }?.let(names::get).orEmpty())
                 .put("times", JSONArray(duelists.map { times[it]?.takeIf { time -> time < EARLY } ?: -1 }))
         }
         return view
@@ -420,6 +420,9 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
     private companion object {
         const val EARLY = Int.MAX_VALUE
         const val MAX_GO_SECONDS = 4
+
+        /** Lo que se espera de más si no ha tocado nadie. */
+        const val NOBODY_SECONDS = 6
     }
 }
 
@@ -464,7 +467,8 @@ fun DuelScreen(play: RoomPlay) {
             if (phase == "READY" && (done || !plays)) Waiting(view.getJSONArray("waiting").strings())
             return@PlayScreen
         }
-        Headline(stringResource(R.string.winner, view.getString("winner")))
+        val winner = view.getString("winner")
+        Headline(if (winner.isEmpty()) stringResource(R.string.tie) else stringResource(R.string.winner, winner))
         val early = view.getString("early")
         if (early.isNotEmpty()) Hint(stringResource(R.string.duel_early, early))
         val times = view.getJSONArray("times").ints()

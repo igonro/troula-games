@@ -41,7 +41,6 @@
     <string name="quiz_count">Preguntas</string>
     <string name="quiz_count_each">Preguntas por persona</string>
     <string name="quiz_seconds">Tiempo para responder</string>
-    <string name="quiz_seconds_short">%1$d s</string>
     <string name="quiz_number">Pregunta %1$d de %2$d</string>
     <string name="quiz_read">Lee la pregunta. Ahora salen las respuestas…</string>
     <string name="quiz_time_up">¡Tiempo!</string>
