@@ -8,6 +8,8 @@
 - Los dados ruedan de verdad en Dados mentirosos y en ¡A la carrera!.
 - En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.
 - En El impostor, tu carta secreta se da la vuelta al mirarla.
+- Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
+- En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
 
 ### 🚀 Mejoras
 

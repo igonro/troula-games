@@ -241,6 +241,13 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .push .lcd { width: 110px; }
 .lamps { display: flex; justify-content: space-evenly; padding: 16px 0; }
 .lamps div { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-weight: bold; }
+.bomb { display: block; width: 150px; height: 150px; margin: 0 auto; }
+.blast { position: relative; display: grid; place-items: center; height: 170px; }
+.blast svg { position: absolute; width: 170px; height: 170px; animation: blast .5s cubic-bezier(.3, 1.6, .5, 1); }
+.blast h2 { position: relative; color: #1B1530; margin: 0; }
+@keyframes blast { from { transform: scale(.2); } }
+.zones { animation: zones .5s ease-out; }
+@keyframes zones { from { opacity: 0; } }
 .lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 10px var(--lamp-glow); margin: 10px; }
 .keypad { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .keypad .keys3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -758,16 +765,41 @@ function race(view, content, text, watch, foul) {
   }
 }
 
-/** Semicírculo de Sintonía, de 0 a la izquierda a 100 a la derecha. */
+/** Bomba con la mecha encendida, como en la app. */
+const bomb = () => h('svg', { viewBox: '0 0 100 100', class: 'bomb', role: 'img', 'aria-label': 'Bomba encendida' },
+  h('path', { d: 'M62 30 C70 12 78 30 84 14', stroke: '#8A6A48', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }),
+  h('circle', { cx: 44, cy: 60, r: 33, fill: '#24232E' }), h('circle', { cx: 30, cy: 46, r: 7, fill: 'rgba(255,255,255,.28)' }),
+  h('rect', { x: 55, y: 28, width: 14, height: 10, rx: 2, fill: '#8E87A8', transform: 'rotate(40 62 33)' }),
+  h('circle', { cx: 84, cy: 14, r: 12, fill: 'rgba(255,203,61,.4)' }), h('circle', { cx: 84, cy: 14, r: 7, fill: '#FF8A3D' }), h('circle', { cx: 84, cy: 14, r: 3, fill: '#FFF3B0' }))
+
+/** Estallido de la bomba, que se abre una vez. */
+function blast() {
+  const star = (points, outer, inner, fill) => h('path', {
+    fill,
+    d: Array.from({ length: points * 2 }, (_, i) => {
+      const angle = Math.PI * i / points - Math.PI / 2, radius = i % 2 ? inner : outer
+      return `${i ? 'L' : 'M'}${(50 + radius * Math.cos(angle)).toFixed(1)} ${(50 + radius * Math.sin(angle)).toFixed(1)}`
+    }).join(' ') + 'Z',
+  })
+  return h('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, star(12, 50, 31, '#D9433B'), star(12, 39, 24, '#FF8A3D'), star(10, 26, 16, '#FFCB3D'))
+}
+
+/** Semicírculo de Sintonía, de 0 a la izquierda a 100 a la derecha: esfera de papel, borde oscuro y aguja roja con su eje. */
 function dial(target, needles) {
   const at = (value, radius) => {
     const angle = Math.PI * (1 - Math.min(100, Math.max(0, value)) / 100)
     return `${(100 + radius * Math.cos(angle)).toFixed(1)} ${(100 - radius * Math.sin(angle)).toFixed(1)}`
   }
-  const sector = (from, to, fill) => h('path', { d: `M100 100 L${at(from, 98)} A98 98 0 0 1 ${at(to, 98)} Z`, style: `fill:${fill}` })
+  const sector = (from, to, fill, radius = 93) => h('path', { d: `M100 100 L${at(from, radius)} A${radius} ${radius} 0 0 1 ${at(to, radius)} Z`, style: `fill:${fill}` })
+  const ticks = []
+  for (let value = 0; value <= 100; value += 5) ticks.push(h('path', { d: `M${at(value, 93)} L${at(value, value % 25 ? 89 : 85)}`, stroke: 'rgba(43,36,64,.55)', 'stroke-width': 1, 'stroke-linecap': 'round' }))
+  const last = needles.length - 1
   return h('svg', { viewBox: '0 0 200 106', style: 'display:block;width:100%', role: 'img', 'aria-label': t.sintonia_dial },
-    sector(0, 100, 'var(--strong-panel)'), target != null && limits.zones.map(it => sector(target - it.distance, target + it.distance, it.color)).reverse(),
-    needles.map(it => h('path', { d: `M100 100 L${at(it, 92)}`, stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round' })), needles.length > 0 && h('path', { d: 'M94 100 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0', fill: 'currentColor' }))
+    sector(0, 100, '#2B2440', 99), sector(0, 100, '#FFFCF3'),
+    target != null && h('g', { class: 'zones' }, limits.zones.map(it => sector(target - it.distance, target + it.distance, it.color)).reverse()),
+    ticks,
+    needles.map((it, index) => h('path', { d: `M100 100 L${at(it, 88)}`, stroke: index === last ? '#D9433B' : '#2B2440', 'stroke-width': index === last ? 3.5 : 2, 'stroke-linecap': 'round' })),
+    h('circle', { cx: 100, cy: 100, r: 10, fill: '#2B2440' }), h('circle', { cx: 100, cy: 100, r: 6, fill: '#8E87A8' }))
 }
 
 /** Cuándo se puso verde en esta pantalla. */
@@ -1323,12 +1355,13 @@ const screens = {
   BOMBA(view) {
     if (before('boom', view.phase) !== 'BOOM' && view.phase === 'BOOM') play('boom')
     if (before('holds', view.holds) === false && view.holds) play('turn')
-    if (view.phase === 'BOOM') return { content: [big(t.bomba_boom), hint(f(t.mini_bomba_had, view.name))], actions: hostContinues() }
+    if (view.phase === 'BOOM') return { content: [h('div', { class: 'blast' }, blast(), big(t.bomba_boom)), hint(f(t.mini_bomba_had, view.name))], actions: hostContinues() }
     return {
       step: view.holds,
       content: [
         big(view.holds ? t.mini_bomba_yours : f(t.mini_bomba_has, view.name)),
-        h('div', { class: 'card center' }, big(view.prompt), view.holds && icon('BOMBA', 96)),
+        h('div', { class: 'card center' }, big(view.prompt)),
+        view.holds && bomb(),
         hint(view.syllable ? t.mini_bomba_syllables : t.mini_bomba_categories),
       ],
       actions: view.holds && [

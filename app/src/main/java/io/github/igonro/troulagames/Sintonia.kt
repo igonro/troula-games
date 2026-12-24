@@ -1,5 +1,8 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -12,9 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -188,6 +193,7 @@ fun SintoniaGame(party: Party, onExit: () -> Unit) {
             Sintonia.Phase.END -> if (current.teams > 1) {
                 TeamResult(current.scores)
             } else {
+                Cheer()
                 Headline(pluralStringResource(R.plurals.points, current.scores[0], current.scores[0]))
                 Hint(stringResource(R.string.sintonia_max, current.rounds * Zones.first().second))
                 Hint(stringResource(R.string.cooperative_end))
@@ -249,9 +255,11 @@ fun Dial(
     onMove: ((Int) -> Unit)? = null,
 ) {
     val currentOnMove by rememberUpdatedState(onMove)
-    val background = MaterialTheme.colorScheme.surfaceContainerHighest
-    val needleColor = MaterialTheme.colorScheme.onBackground
     val description = stringResource(R.string.sintonia_dial)
+    // Las zonas se abren una vez al descubrirlas, como si se levantara la tapa.
+    val reduced = LocalReducedMotion.current
+    val open = remember(showTarget, game.target) { Animatable(if (showTarget && !reduced) 0f else 1f) }
+    LaunchedEffect(showTarget, game.target) { open.animateTo(1f, tween(600, easing = FastOutSlowInEasing)) }
     val drag = if (onMove == null) {
         Modifier
     } else {
@@ -280,20 +288,36 @@ fun Dial(
             }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Un aparato de verdad: esfera de papel con marcas, borde oscuro y una aguja roja con su eje.
         Canvas(Modifier.fillMaxWidth().aspectRatio(2f).then(drag)) {
-            sector(0f, 100f, background)
+            val center = Offset(size.width / 2, size.height)
+            val rim = 10.dp.toPx()
+            sector(0f, 100f, DialRim)
+            sector(0f, 100f, CardPaper, inset = rim)
             if (showTarget) {
                 Zones.zip(ZoneColors).asReversed().forEach { (zone, color) ->
-                    sector((game.target - zone.first).coerceAtLeast(0).toFloat(), (game.target + zone.first).coerceAtMost(100).toFloat(), color)
+                    val half = zone.first * open.value
+                    sector((game.target - half).coerceAtLeast(0f), (game.target + half).coerceAtMost(100f), color, inset = rim)
                 }
             }
-            (if (needle) others + game.guess else others).forEach { value ->
+            for (value in 0..100 step 5) {
                 val angle = PI * (1 - value / 100.0)
-                val center = Offset(size.width / 2, size.height)
-                val tip = center + Offset(cos(angle).toFloat(), -sin(angle).toFloat()) * (size.height * 0.94f)
-                drawLine(needleColor, center, tip, 6.dp.toPx(), StrokeCap.Round)
-                drawCircle(needleColor, 16.dp.toPx(), center)
+                val direction = Offset(cos(angle).toFloat(), -sin(angle).toFloat())
+                val outer = size.height - rim
+                val length = if (value % 25 == 0) 16.dp.toPx() else 8.dp.toPx()
+                drawLine(DialRim.copy(alpha = 0.55f), center + direction * outer, center + direction * (outer - length), 2.dp.toPx(), StrokeCap.Round)
             }
+            (if (needle) others + game.guess else others).forEachIndexed { index, value ->
+                val angle = PI * (1 - value / 100.0)
+                val tip = center + Offset(cos(angle).toFloat(), -sin(angle).toFloat()) * (size.height * 0.9f)
+                // Las agujas de los demás, más finas; la de quien mueve, roja.
+                val main = needle && index == others.size
+                drawLine(Color.Black.copy(alpha = 0.18f), center + Offset(3f, 3f), tip + Offset(3f, 3f), 7.dp.toPx(), StrokeCap.Round)
+                drawLine(if (main) NeedleRed else DialRim, center, tip, if (main) 7.dp.toPx() else 4.dp.toPx(), StrokeCap.Round)
+            }
+            drawCircle(DialRim, 20.dp.toPx(), center)
+            drawCircle(Color(0xFF8E87A8), 12.dp.toPx(), center)
+            drawCircle(Color.White.copy(alpha = 0.5f), 5.dp.toPx(), center + Offset(-4.dp.toPx(), -4.dp.toPx()))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(cardTitle(game.scale), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
@@ -313,11 +337,14 @@ fun dialValue(x: Float, y: Float): Int {
     return ((1 - angle / PI) * 100).roundToInt()
 }
 
-private fun DrawScope.sector(from: Float, to: Float, color: Color) = drawArc(
+private val DialRim = Color(0xFF2B2440)
+private val NeedleRed = Color(0xFFD9433B)
+
+private fun DrawScope.sector(from: Float, to: Float, color: Color, inset: Float = 0f) = drawArc(
     color,
     startAngle = 180 + from * 1.8f,
     sweepAngle = (to - from) * 1.8f,
     useCenter = true,
-    topLeft = Offset.Zero,
-    size = Size(size.width, size.height * 2),
+    topLeft = Offset(inset, inset),
+    size = Size(size.width - 2 * inset, size.height * 2 - 2 * inset),
 )

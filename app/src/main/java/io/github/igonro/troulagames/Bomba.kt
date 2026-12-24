@@ -2,13 +2,12 @@ package io.github.igonro.troulagames
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,9 +18,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.io.Serializable
 
@@ -51,6 +53,8 @@ data class Bomba(
     val prompt: String = "",
     val fuse: Int = 0,
     val usedLetters: String = "",
+    /** Vidas con las que se empieza, para pintar las perdidas. */
+    val startLives: Int = lives.maxOrNull() ?: 0,
 ) : Serializable {
     enum class Phase { READY, PLAY, BOOM, END }
 
@@ -124,10 +128,9 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
                     state = state?.explode()
                 }
                 LaunchedEffect(left) { party.effects.tick() }
-                WordCard(cardTitle(current.prompt), Game.BOMBA.color) {
-                    // Con letras no hay sitio en los móviles pequeños.
-                    if (current.mode != BombaMode.LETTERS) Icon(painterResource(R.drawable.game_bomba), null, Modifier.size(96.dp))
-                }
+                WordCard(cardTitle(current.prompt), Game.BOMBA.color)
+                // Con letras no hay sitio en los móviles pequeños.
+                if (current.mode != BombaMode.LETTERS) Bomb(left, Modifier.size(150.dp).align(Alignment.CenterHorizontally))
                 if (current.mode == BombaMode.LETTERS) {
                     Letters(current.usedLetters) {
                         party.effects.pass()
@@ -138,13 +141,14 @@ fun BombaGame(party: Party, onExit: () -> Unit) {
                 }
             }
             Bomba.Phase.BOOM -> {
-                Headline(stringResource(R.string.bomba_boom))
+                BoomHeadline()
                 Hint(stringResource(R.string.bomba_who))
                 current.alive.forEach { player ->
                     SecondaryButton(current.names[player], { state = current.loseLife(player) })
                 }
             }
             Bomba.Phase.END -> {
+                Cheer()
                 Headline(stringResource(R.string.winner, current.names[current.alive.single()]))
                 Lives(current)
             }
@@ -177,7 +181,7 @@ fun BombaMini(mini: MiniPlay) {
         },
     ) {
         if (boom) {
-            Headline(stringResource(R.string.bomba_boom))
+            BoomHeadline()
             Hint(stringResource(R.string.bomba_who))
             mini.names.forEachIndexed { loser, name ->
                 SecondaryButton(name, {
@@ -197,7 +201,8 @@ fun BombaMini(mini: MiniPlay) {
             boom = true
         }
         LaunchedEffect(left) { effects.tick() }
-        WordCard(prompt, Game.BOMBA.color) { Icon(painterResource(R.drawable.game_bomba), null, Modifier.size(96.dp)) }
+        WordCard(prompt, Game.BOMBA.color)
+        Bomb(left, Modifier.size(150.dp).align(Alignment.CenterHorizontally))
         Hint(stringResource(if (syllable) R.string.bomba_syllables_help else R.string.bomba_categories_help))
     }
 }
@@ -211,17 +216,17 @@ private fun Letters(used: String, onUse: (Char) -> Unit) {
     ) {
         LETTERS.forEach { letter ->
             val enabled = letter !in used
-            Surface(
-                { onUse(letter) },
-                enabled = enabled,
-                shape = CardShape,
-                color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest,
-            ) {
-                Row(Modifier.size(52.dp), Arrangement.Center, Alignment.CenterVertically) {
-                    Text("$letter", style = MaterialTheme.typography.titleLarge)
-                }
-            }
+            Keycap("$letter", if (enabled) "$letter" else "$letter, ya dicha", Modifier.size(52.dp), enabled) { onUse(letter) }
         }
+    }
+}
+
+/** ¡BUM! con su estallido detrás. */
+@Composable
+fun BoomHeadline() {
+    Box(Modifier.fillMaxWidth(), Alignment.Center) {
+        Blast()
+        Text(stringResource(R.string.bomba_boom), color = Ink, style = MaterialTheme.typography.displaySmall, modifier = Modifier.semantics { heading() })
     }
 }
 
@@ -232,8 +237,11 @@ private fun Lives(game: Bomba) {
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
                 Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 val lives = game.lives[player]
+                val says = if (lives > 0) pluralStringResource(R.plurals.bomba_lives_left, lives, lives) else stringResource(R.string.bomba_out)
+                // Corazones: los que quedan, llenos; los perdidos, vacíos.
                 Text(
-                    if (lives > 0) pluralStringResource(R.plurals.bomba_lives_left, lives, lives) else stringResource(R.string.bomba_out),
+                    if (lives > 0) "❤️".repeat(lives) + "🤍".repeat(game.startLives - lives) else says,
+                    Modifier.clearAndSetSemantics { contentDescription = says },
                     color = if (lives > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
                 )
             }

@@ -18,8 +18,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,6 +31,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalButton
@@ -43,10 +43,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -85,8 +86,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.zIndex
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.roundToInt
+import kotlin.math.sin
 import kotlin.random.Random
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -804,6 +808,67 @@ fun Keycap(text: String, says: String, modifier: Modifier, enabled: Boolean = tr
     ) {
         Text(text, color = Ink, fontWeight = FontWeight.Bold, fontSize = sp(if (text.length > 3) 17.dp else 24.dp), textAlign = TextAlign.Center, maxLines = 1)
         if (lit) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(10.dp).background(GoColor, CircleShape).border(1.dp, Color(0xFF1E7A5A), CircleShape))
+    }
+}
+
+// ——— La bomba ———
+
+/** Bomba con la mecha encendida. La chispa salta con cada [tick], sin decir cuánto queda. */
+@Composable
+fun Bomb(tick: Int, modifier: Modifier = Modifier.size(150.dp)) {
+    val reduced = LocalReducedMotion.current
+    val spark = remember { Animatable(1f) }
+    LaunchedEffect(tick) {
+        if (reduced) return@LaunchedEffect
+        spark.snapTo(1.5f)
+        spark.animateTo(1f, tween(260))
+    }
+    Canvas(modifier.clearAndSetSemantics { contentDescription = "Bomba encendida" }) {
+        val w = size.minDimension
+        val body = Offset(w * 0.44f, w * 0.6f)
+        val radius = w * 0.33f
+        // Mecha, de la boquilla a la chispa.
+        val end = Offset(w * 0.84f, w * 0.14f)
+        val fuse = Path().apply {
+            moveTo(w * 0.62f, w * 0.3f)
+            cubicTo(w * 0.7f, w * 0.12f, w * 0.78f, w * 0.3f, end.x, end.y)
+        }
+        drawPath(fuse, Color(0xFF8A6A48), style = Stroke(w * 0.035f, cap = StrokeCap.Round))
+        drawCircle(Brush.radialGradient(listOf(Color(0xFF5A5868), Color(0xFF17161F)), body - Offset(radius * 0.4f, radius * 0.4f), radius * 1.4f), radius, body)
+        drawCircle(Color.White.copy(alpha = 0.28f), radius * 0.22f, body - Offset(radius * 0.42f, radius * 0.42f))
+        // Boquilla de metal, girada hacia la mecha.
+        rotate(40f, Offset(w * 0.62f, w * 0.33f)) {
+            drawRoundRect(Color(0xFF8E87A8), Offset(w * 0.55f, w * 0.28f), Size(w * 0.14f, w * 0.1f), CornerRadius(w * 0.02f))
+        }
+        val glow = w * 0.07f * spark.value
+        drawCircle(Color(0x66FFCB3D), glow * 1.8f, end)
+        drawCircle(Color(0xFFFF8A3D), glow, end)
+        drawCircle(Color(0xFFFFF3B0), glow * 0.45f, end)
+    }
+}
+
+/** Estallido que se abre una vez. */
+@Composable
+fun Blast(modifier: Modifier = Modifier.size(170.dp)) {
+    val reduced = LocalReducedMotion.current
+    val open = remember { Animatable(if (reduced) 1f else 0.2f) }
+    LaunchedEffect(Unit) { open.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
+    Canvas(modifier.graphicsLayer { scaleX = open.value; scaleY = open.value }) {
+        fun star(points: Int, outer: Float, inner: Float, color: Color) {
+            val path = Path()
+            repeat(points * 2) { index ->
+                val angle = PI * index / points - PI / 2
+                val radius = if (index % 2 == 0) outer else inner
+                val point = center + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * radius
+                if (index == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+            }
+            path.close()
+            drawPath(path, color)
+        }
+        val w = size.minDimension / 2
+        star(12, w, w * 0.62f, Color(0xFFD9433B))
+        star(12, w * 0.78f, w * 0.48f, Color(0xFFFF8A3D))
+        star(10, w * 0.52f, w * 0.32f, Color(0xFFFFCB3D))
     }
 }
 

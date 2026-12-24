@@ -12,6 +12,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -273,15 +274,14 @@ fun BombaScreen(play: RoomPlay) {
         },
     ) {
         if (boom) {
-            Headline(stringResource(R.string.bomba_boom))
+            BoomHeadline()
             Hint(stringResource(R.string.mini_bomba_had, name))
             return@PlayScreen
         }
         Headline(if (holds) stringResource(R.string.mini_bomba_yours) else stringResource(R.string.mini_bomba_has, name))
         // Quien no la tiene también ve lo que hay que decir, para ir pensando.
-        WordCard(view.getString("prompt"), Game.BOMBA.color) {
-            if (holds) Icon(painterResource(R.drawable.game_bomba), null, Modifier.size(96.dp))
-        }
+        WordCard(view.getString("prompt"), Game.BOMBA.color)
+        if (holds) Bomb(0, Modifier.size(150.dp).align(Alignment.CenterHorizontally))
         Hint(stringResource(if (syllable) R.string.mini_bomba_syllables else R.string.mini_bomba_categories))
     }
 }
