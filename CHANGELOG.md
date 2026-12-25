@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.40.0] - 2026-12-25
+
 ### ✨ Nuevo
 
 - Todos los juegos estrenan aspecto. Cada uno tiene su ambiente y se ve lo que es: la ruleta gira, el Bingo tiene bombo, La aldea es un pueblo que pasa de noche a día y el Modo Esmorga es una verbena.
