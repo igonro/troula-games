@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -232,6 +233,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
                 { value / max.toFloat() },
                 Modifier.fillMaxWidth().height(10.dp),
                 color = if (value * 4 <= max) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                trackColor = LocalContentColor.current.copy(alpha = 0.2f),
                 drawStopIndicator = {},
             )
         }
@@ -428,14 +430,22 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
     }
 }
 
+/** El bombo y la última bola. En las pantallas altas el bombo va encima y crece hasta llenar el hueco. */
 @Composable
-private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+private fun Balls(block: JSONObject) {
+    val small = block.optBoolean("small")
+    val tall = !small && LocalStage.current.height > 640.dp
+    if (tall) Box(Modifier.fillMaxWidth(), Alignment.Center) { Drum(block.getJSONArray("numbers").ints().hashCode(), rememberFill(104.dp, 280.dp)) }
+    BallsRow(block, small, drum = !tall)
+}
+
+@Composable
+private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
     val color = block.color()!!
     val numbers = block.getJSONArray("numbers").ints()
     val reduced = LocalReducedMotion.current
-    val small = block.optBoolean("small")
     val large = if (small) 56.dp else 84.dp
-    Drum(numbers.hashCode(), if (small) 64.dp else 104.dp)
+    if (drum) Drum(numbers.hashCode(), if (small) 64.dp else 104.dp)
     numbers.forEachIndexed { index, number ->
         key(number) {
             // La bola nueva llega rodando desde la izquierda, una vez.

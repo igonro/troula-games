@@ -160,7 +160,7 @@ class TablesTest {
             waited++
         }
         assertEquals(10_000L, waited * room.tickMs)
-        assertEquals("Bola 2 de 90", ball()!!.getString("text"))
+        assertEquals("Bola 2 de 90", ball()!!.getString("text").lines().first())
         assertEquals(if (history) listOf(first) else emptyList<Int>(), ball()!!.getJSONArray("before").ints())
     }
 

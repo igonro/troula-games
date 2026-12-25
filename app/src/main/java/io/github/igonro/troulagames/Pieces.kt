@@ -658,11 +658,11 @@ fun Wires(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                         cubicTo(from + (to - from) / 3, y + sag, from + (to - from) * 2 / 3, y + sag + droop, end, y + sag * 0.6f + droop)
                     }
                     val droop = 12.dp.toPx() * opening
-                    listOf(half(left, middle, middle - gap, droop), half(right, middle, middle + gap, droop)).forEach {
-                        drawPath(it, dark, style = Stroke(thick + 3f, cap = StrokeCap.Round))
-                        drawPath(it, color, style = Stroke(thick, cap = StrokeCap.Round))
-                        drawPath(it, Color.White.copy(alpha = 0.35f), style = Stroke(thick * 0.25f, cap = StrokeCap.Round))
-                    }
+                    // Capa a capa, para que el cable entero no tenga una junta en medio.
+                    val halves = listOf(half(left, middle, middle - gap, droop), half(right, middle, middle + gap, droop))
+                    halves.forEach { drawPath(it, dark, style = Stroke(thick + 3f, cap = StrokeCap.Round)) }
+                    halves.forEach { drawPath(it, color, style = Stroke(thick, cap = StrokeCap.Round)) }
+                    halves.forEach { drawPath(it, Color.White.copy(alpha = 0.35f), style = Stroke(thick * 0.25f)) }
                     if (opening > 0.05f) {
                         // El cobre que asoma al cortar.
                         val copper = Color(0xFFE3A35A)

@@ -228,19 +228,20 @@ class BingoRoom(
             sound("hit", shout)
             say(shout)
         }
+        // Con tres cartones, el bote va junto a la bola para que quepan enteros.
+        val full = own.size == MAX_CARDS && drawn > 0
+        val prizeLine = shout.ifEmpty {
+            prizes.keys.joinToString(" · ") { prize -> prize.shout.trim('¡', '!') + ": " + (won[prize]?.let { names[it.first] } ?: "${pot * prizes.getValue(prize) / 100}${if (full) "" else " monedas"}") }
+        }
         if (drawn == 0) {
             big("¡Empezamos!")
             hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo. Si te equivocas, tócalo otra vez para quitarlo.")
         } else {
             val before = if (history) balls.take(drawn - atOnce).takeLast(6).reversed() else emptyList()
-            balls(last, "Bola $drawn de ${balls.size}", BallColors[drawn / atOnce % BallColors.size], before, small = own.size == MAX_CARDS)
+            balls(last, "Bola $drawn de ${balls.size}" + if (full) "\n$prizeLine" else "", BallColors[drawn / atOnce % BallColors.size], before, small = own.size == MAX_CARDS)
         }
         if (drawn == balls.size) progress("Han salido todas. ¡Repasa tus cartones! ${secondsIn(ticks)} s", ticks, ticksIn(LAST_BALL_SECONDS))
-        hint(
-            shout.ifEmpty {
-                prizes.keys.joinToString(" · ") { prize -> prize.shout.trim('¡', '!') + ": " + (won[prize]?.let { names[it.first] } ?: "${pot * prizes.getValue(prize) / 100} monedas") }
-            },
-        )
+        if (!full) hint(prizeLine)
         own.forEachIndexed { index, card ->
             val left = card.count { it != 0 && it !in marks[player] }
             ticket(

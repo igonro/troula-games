@@ -1,8 +1,5 @@
 package io.github.igonro.troulagames
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
@@ -11,6 +8,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
@@ -18,7 +16,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -51,11 +48,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -70,13 +66,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -86,9 +87,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -471,13 +474,16 @@ fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentCo
         MaterialTheme(PaperColors, typography = MaterialTheme.typography) {
             CompositionLocalProvider(LocalContentColor provides Ink) {
                 Column(Modifier.fillMaxWidth().padding(if (small) 8.dp else 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
+                    // Las preguntas largas, en más líneas y no en letra diminuta.
+                    val long = word.length > 40
                     Text(
                         word,
                         Modifier.padding(vertical = if (small) 0.dp else 8.dp),
-                        autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = if (small) 22.sp else 40.sp, stepSize = 2.sp),
+                        autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = when { small -> 22.sp; long -> 26.sp; word.length > 24 -> 32.sp; else -> 40.sp }, stepSize = 2.sp),
                         textAlign = TextAlign.Center,
-                        maxLines = if (' ' in word) 3 else 1,
-                        style = MaterialTheme.typography.displaySmall,
+                        maxLines = if (long) 6 else if (' ' in word) 3 else 1,
+                        // Sin la altura de línea del estilo, que es fija y no encoge con la letra.
+                        style = MaterialTheme.typography.displaySmall.copy(lineHeight = 1.15.em),
                     )
                     details()
                 }
@@ -706,7 +712,16 @@ fun PlayersPanel(settings: Settings, range: IntRange) {
 
 /** Pide pasar el móvil antes de enseñar algo secreto. */
 @Composable
-fun PassPhone(name: String) {
+fun PassPhone(name: String, seat: Int) {
+    val color = sideColor(seat % SideCount)
+    // Un móvil con la ficha de quien tiene que cogerlo.
+    Box(Modifier.fillMaxWidth(), Alignment.Center) {
+        Box(
+            Modifier.padding(vertical = 12.dp).size(104.dp, 172.dp).graphicsLayer { rotationZ = -8f }.shadow(10.dp, RoundedCornerShape(18.dp)).background(Ink, RoundedCornerShape(18.dp))
+                .padding(horizontal = 5.dp, vertical = 12.dp).background(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.65f), color)), RoundedCornerShape(8.dp)),
+            Alignment.Center,
+        ) { PlayerToken(initialOf(name), Color.White, 60.dp) }
+    }
     Hint(stringResource(R.string.pass_phone))
     Headline(name)
     Hint(stringResource(R.string.pass_phone_secret))

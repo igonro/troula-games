@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -119,6 +120,8 @@ fun SpinWheel(block: JSONObject, effects: Effects, send: (JSONObject) -> Unit) =
     val density = LocalDensity.current
     Box(
         Modifier
+            // La flecha asoma por arriba.
+            .padding(top = 12.dp)
             .size(diameter)
             .clearAndSetSemantics {
                 contentDescription = says

@@ -241,7 +241,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
             Impostor.Phase.DEAL -> if (current.revealed) {
                 ImpostorSecret(current.mode, current.secretOf(current.player), current.hint, "${current.player}")
             } else {
-                PassPhone(current.names[current.player])
+                PassPhone(current.names[current.player], current.player)
             }
             Impostor.Phase.TALK -> {
                 Headline(stringResource(R.string.starts, current.names[current.nextToTalk]))

@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -163,7 +164,7 @@ fun TelefonoScreen(play: RoomPlay) {
                 Text(prompt?.optString("text").orEmpty(), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
                 DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
                 PenPicker(pen) { pen = it }
-                TextButton({ strokes = strokes.dropLast(1) }, enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
+                TextButton({ strokes = strokes.dropLast(1) }, Modifier.align(Alignment.CenterHorizontally), enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
             }
             else -> {
                 if (prompt == null) {
@@ -176,7 +177,7 @@ fun TelefonoScreen(play: RoomPlay) {
                 AnswerField(label, text, MAX_TEXT) { text = it }
                 if (prompt == null) {
                     val decks = play.party.decks
-                    TextButton({ text = decks.draw("frases", decks.cards(R.raw.frases)) }) { Text(stringResource(R.string.telefono_idea)) }
+                    TextButton({ text = decks.draw("frases", decks.cards(R.raw.frases)) }, Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.telefono_idea)) }
                 }
             }
         }

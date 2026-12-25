@@ -1,6 +1,6 @@
 # Experimento de interfaz (rama `t3/rediseno-experimental-opus-5-5`)
 
-Rediseño para que cada juego parezca lo que es: cartas que son cartas, dados que ruedan, cables que se cortan. Hay menos texto y más cosas que se ven. Se instala aparte como «Troula Opus» (`io.github.igonro.troulagames.opus`, versión 0.38.3-opus), sin buscar actualizaciones.
+Rediseño para que cada juego parezca lo que es: cartas que son cartas, dados que ruedan, cables que se cortan. Hay menos texto y más cosas que se ven. Se instala aparte como «Troula Opus» (`io.github.igonro.troulagames.opus`, versión 0.39.0-opus-3), sin buscar actualizaciones.
 
 ## Qué dicen las fuentes
 
@@ -33,43 +33,61 @@ Rediseño para que cada juego parezca lo que es: cartas que son cartas, dados qu
 9. **Todo lo que se arrastra también se hace tocando**, y todo lo dibujado tiene texto para el lector de pantalla.
 10. **El papel, el tapete y el metal se ven igual en tema claro y oscuro.** El resto sigue el tema.
 
+## La prueba del título
+
+En la segunda vuelta, cada juego tuvo que pasar una prueba: **si se tapa el título, ¿se sabe a qué se está jugando?** El objeto que da sentido al juego tiene que verse, ser lo más grande de la pantalla y reaccionar a lo que pasa.
+
+- **Lo principal crece o encoge** para llenar el hueco que queda (`rememberFill` en la app, `flex` con topes en la web). Se ha mirado en 360×640, también con letra al 130 %, y en 411×891.
+- **Las mesas llegan a los bordes** y cada juego tiene su ambiente.
+- **Esperas, resultados y finales con fichas**, no con tablas. Al acabar, podio.
+- **El tiempo va siempre en la cabecera.**
+
 ## Piezas nuevas
 
-`Pieces.kt` (app) y `web.html` (web) pintan las mismas piezas:
+La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y la web con SVG y CSS (`web.html`), sin imágenes ni dependencias nuevas. Los juegos que usan `ScreenBuilder` describen la pantalla una vez en `Table.kt` y cada lado la dibuja.
 
-- Cartas de papel y mano en abanico: se ordena arrastrando o con flechas, y se juega con un botón.
-- Mazo, carta que se voltea, dados con puntos y tirada, cables que se cortan, pulsador, luces, teclado, pantalla LCD y bomba con su estallido.
-- Tarjeta redonda de símbolos, rosco, confeti, puntos que saltan y fondos de mesa (tapete, mar, consola y papel).
+## Cómo se ve cada juego
 
-## Qué cambia en cada juego
-
-| Juego | Cambio |
+| Juego | Qué se ve |
 |---|---|
-| ¡Al abordaje! | Mano en abanico ordenable, mazo boca abajo con las cartas que quedan y cartas vistas con el catalejo. |
-| Dados mentirosos | Dados de verdad que ruedan, apuesta tocando el dado y las tiradas de todos al descubrir. |
-| Houston | Cables que se cortan, pulsador con contador, luces con teclado, pantalla de palabras y radar. El manual va en papel. |
-| La sexta pringa | Filas de cartas en el tapete, mano en abanico y carta «Coger» para llevarse una fila. |
-| Flores y calaveras | Montones de cartas por persona, que se levantan tocándolos. Mano para poner. |
-| Ojo de lince | Tarjetas redondas con los símbolos repartidos. |
-| ¡Tocado! | Mar de verdad para la flota. |
-| La maleta | La carta robada llega a la mesa. |
-| ¡A la carrera! | El dado de la tirada, del color del corredor. |
-| Censurados | Carta con las prohibidas en rojo, que llega a la mesa. |
-| El impostor, La aldea | La carta secreta se voltea. Cada papel de La aldea tiene su dibujo. |
-| De más a menos | Mazo con las cartas que quedan. |
-| Sintonía | Dial con esfera, marcas y aguja roja. Las zonas aparecen al descubrirse. |
-| La bomba | Bomba encendida (la chispa salta con cada tic sin revelar el tiempo), ¡BUM! con estallido, vidas con corazones y letras como teclas. |
-| La ruleta | Panel de concurso con casillas que se voltean. |
-| De la A a la Z | Rosco de letras. |
-| ¡Suéltala! | Fichas de madera. |
+| ¡A la carrera! | Pista de ida y vuelta con los animales apilados, papeletas de apuesta y el dado del color del corredor. |
+| ¡Al abordaje! | Un barco por persona en el mar. Se roba tocando el barco, y se va a pique quien pierde. Mano en abanico y mazo. |
+| Arriba España | Hoja de cuaderno con la letra rodeada en rojo. Se corrige en rojo y lo anulado se tacha. |
+| Bingo | Bombo grande que gira con cada bola, cartones de papel y marcas de rotulador. |
+| Caos cooperativo | Consola de nave con palancas, pulsadores y teclas. El cohete vuela o acaba mal. |
+| Censurados | La carta con las prohibidas en rojo. Quien adivina ve a quien habla o hace mímica. |
+| ¿Cuánto es? | Una recta con la respuesta clavada y cada persona en su número. |
+| Dados mentirosos | Un cubilete por persona, apuestas en bocadillos y dados que ruedan. |
+| De la A a la Z | El rosco de letras, que se pone verde o rojo. |
+| De más a menos | Tarjetas sobre tapete, con un dibujo por ronda. |
 | Del 1 al 10 | El número secreto en una carta. |
-| El detective | El caso, en papel. |
-| En clave | Cartas de palabra en el tapete, que se voltean al descubrirse. |
-| Caos cooperativo | Consola de nave: orden en pantalla verde, palancas, pulsadores y teclas. |
-| Teléfono escacharrado, Garabato, Trazo sospechoso | Hoja de papel y rotuladores. |
-| Bingo | La bola llega rodando y las marcas son de rotulador. |
-| Modo Esmorga | Dados de marfil que ruedan. |
-| Todos | Confeti al acabar la partida y puntos que saltan al ganarlos. |
+| El detective | La carpeta del caso, con notas pegadas y un sello al cerrarlo. |
+| El impostor | La mesa con todos sentados y la carta boca abajo en el centro. |
+| En clave | Cartas de palabras en el tapete, que se dan la vuelta. |
+| En la frente | Una cabeza con el móvil en la frente. |
+| Flores y calaveras | Un tapete por persona con su montón, que se levanta tocándolo. |
+| Garabato | Cuaderno de espiral, rotuladores y un hueco por letra. |
+| Gatillo rápido, Sabelotodo | Concurso de la tele: respuestas con forma y color, y la barra del tiempo. |
+| Houston | Manual de papel con índice; en la nave, cada avería es un aparato y hay una placa con sus datos. |
+| La aldea | El pueblo desde arriba, con una casa por persona. De noche se encienden las ventanas. |
+| La bomba | La bomba con la mecha encendida, un ¡BUM! a toda pantalla y vidas en corazones. |
+| La maleta | La maleta en el suelo, las cartas del camino, la sirena y el chivatazo en una nota. |
+| La ruleta | La ruleta girando en un plató y el panel de letras que se dan la vuelta. |
+| La sexta pringa | Las cuatro filas en el tapete y la mano en abanico. |
+| Menuda trola | El dato y las respuestas en cartas, con el sello de la verdadera y la firma de cada trola. |
+| Minijuegos | Un juguete por prueba: semáforo, botones de colores, cronómetro, trituradora, patata… |
+| Modo Esmorga | Una verbena de noche alrededor de una plaza, con dados de marfil y duelos cara a cara. |
+| Ojo de lince | Tarjetas redondas con el símbolo repetido marcado al acertar. |
+| Orden en la sala | Tarjetas colgadas de una línea, con huecos donde soltarlas. |
+| Oveja negra | Un prado con corrales. Las respuestas iguales se juntan y la oveja negra se tiñe. |
+| Pista única | Carteles de mesa que se levantan. Los repetidos caen tachados y cada acierto enciende una bombilla. |
+| ¿Qué prefieres? | Un pulso entre una mitad roja y otra azul, que empujan los votos. |
+| Sintonía | El dial con su aguja y las zonas que se abren. |
+| ¡Suéltala! | Fichas de madera con las letras. |
+| Teléfono escacharrado | Cuaderno para dibujar y dos latas unidas por un hilo para describir. |
+| ¡Tocado! | El mar visto desde arriba, con los barcos y la flota que queda a flote. |
+| Torneo | Podio después de cada prueba y la clasificación debajo. |
+| Trazo sospechoso | Un mismo dibujo en el cuaderno, con el color de cada persona a la vista. |
 
 ## Bots para probar sin más gente
 

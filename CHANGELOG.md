@@ -34,7 +34,7 @@
 - Caos cooperativo es una consola de nave: la orden sale en una pantalla verde y los mandos son palancas, pulsadores y teclas. Al empezar ves vuestro cohete y, si perdéis, cómo ha quedado.
 - En Teléfono escacharrado, Garabato y Trazo sospechoso se dibuja con rotuladores en un cuaderno de espiral.
 - En Garabato la palabra que buscas tiene un hueco por letra y las respuestas de los demás van saliendo debajo. En Trazo sospechoso se ve siempre de quién es cada color. En Teléfono escacharrado, hablas por dos latas unidas con un hilo.
-- En el Bingo hay un bombo que da una vuelta con cada bola, las anteriores quedan a la vista, tus marcas salen como un sello de rotulador y, al cantar, se ve el cartón que ha ganado.
+- En el Bingo hay un bombo grande que da una vuelta con cada bola, las anteriores quedan a la vista, tus marcas salen como un sello de rotulador y, al cantar, se ve el cartón que ha ganado.
 - ¡Tocado! se juega en un mar visto desde arriba, con barcos de verdad: agua, tocado y hundido se distinguen de un vistazo y debajo ves la flota que queda a flote.
 - ¡A la carrera! tiene su pista de ida y vuelta: los animales corren por ella, se suben unos encima de otros y apuestas con papeletas.
 - En Ojo de lince se ven las dos cartas con el símbolo repetido marcado, para comprobar quién tenía razón.
@@ -46,10 +46,13 @@
 - Cada juego tiene su ambiente: tapete verde para las cartas, mesa de madera, mar, prado, sala de bingo, plató de concurso, pizarra, noche o consola de nave.
 - El tiempo que queda va siempre arriba, a la vista, y se pone rojo al final.
 - Mientras se espera a los demás se ven sus fichas, con las de quienes ya han acabado marcadas.
+- Al jugar con un solo móvil, cuando toca pasarlo se ve un móvil con la ficha de quien va ahora.
 - En Ojo de lince las tarjetas son redondas, con los dibujos repartidos como en la mesa.
 - En Censurados, las palabras prohibidas salen en rojo y cada carta nueva llega a la mesa.
 - Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
 - Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
+- En el Bingo, con tres cartones, el bote va junto a la bola para que quepan mejor en un móvil pequeño.
+- En La maleta, tu chivatazo queda siempre a la vista, también cuando aparece la maleta.
 - La mesa de cada juego llega hasta los bordes y lo principal crece para aprovechar la pantalla, o encoge para que quepa todo en un móvil pequeño.
 - Los marcadores enseñan la ficha de color de cada uno, también en los juegos de varios móviles, y al acabar los tres primeros suben al podio.
 - Houston es más difícil y variado: el manual tiene muchas más páginas, hay que buscarlas y están repartidas, así que nadie lo tiene todo. A veces también hay que preguntar datos de la nave.

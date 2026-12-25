@@ -128,7 +128,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         }
         news = when {
             takesCase -> "💼 ¡${names[leaving.single()]} sale solo y se lleva la maleta! En total, ${bags[leaving.single()]}."
-            leaving.isEmpty() -> if (turn > 1) "Nadie se ha ido." else ""
+            leaving.isEmpty() -> ""
             else -> leaving.joinToString(" · ") { "🏃 ${names[it]} se va con ${bags[it]}" } + if (caseHere) ". Han salido a la vez y la maleta sigue ahí." else ""
         }
         if (takesCase) caseHere = false
@@ -172,13 +172,14 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         title(if (found == 1) "💰 +1 moneda" else "💰 +$found monedas")
         hint(if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${found / inside.size} para cada uno de los ${inside.size} de dentro")
         if (caseHere) suitcase("¡$CASE_PRIZE monedas más para quien salga solo!")
-        hint(
-            when {
-                turn == CARDS - 1 -> "¡La siguiente es la alarma, seguro!"
-                round == 1 && turn == 1 -> "La alarma está entre la 2 y la $CARDS. Quien siga dentro cuando salga lo pierde todo."
-                else -> "La alarma está entre la ${turn + 1} y la $CARDS."
-            },
-        )
+        // Dónde puede estar la alarma ya lo dicen las cartas que siguen boca abajo.
+        if (turn == CARDS - 1) {
+            hint("¡La siguiente es la alarma, seguro!")
+        } else if (round == 1 && turn == 1) {
+            hint("La alarma está entre la 2 y la $CARDS. Quien siga dentro cuando salga lo pierde todo.")
+        }
+        secret(tips[player])
+        if (round == 1 && turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")
         // Quién sigue dentro, quién ya ha decidido y quién se ha ido. Lo que lleva cada uno solo lo ve él.
         scores("", names.indices.map {
             val mine = it == player && !onePhone
@@ -190,8 +191,6 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             Standing(names[it], value + if (it in stays) " ✔" else "", 0, it, mine)
         })
         if (floor > 0) hint("👣 En el suelo hay $floor para quien salga.")
-        secret(tips[player])
-        if (round == 1 && turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")
         if (player !in inside) {
             wait("Estás fuera. Mira si pillan a los demás")
         } else if (player in stays) {

@@ -1,6 +1,7 @@
 package io.github.igonro.troulagames
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -374,5 +375,7 @@ fun VoteButton(text: String, chosen: Boolean, onClick: () -> Unit) =
 @Composable
 private fun OwnRole(night: Int, role: AldeaRole) {
     var shown by remember(night) { mutableStateOf(false) }
-    TextButton({ shown = !shown }) { Text(if (shown) roleName(role) else stringResource(R.string.aldea_see_role)) }
+    Box(Modifier.fillMaxWidth(), Alignment.Center) {
+        TextButton({ shown = !shown }) { Text(if (shown) roleName(role) else stringResource(R.string.aldea_see_role)) }
+    }
 }

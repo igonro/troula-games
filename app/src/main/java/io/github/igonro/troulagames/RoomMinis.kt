@@ -284,7 +284,7 @@ fun BombaScreen(play: RoomPlay) {
         Headline(if (holds) stringResource(R.string.mini_bomba_yours) else stringResource(R.string.mini_bomba_has, name))
         // Quien no la tiene también ve lo que hay que decir, para ir pensando.
         WordCard(view.getString("prompt"), Game.BOMBA.color)
-        if (holds) Bomb(0, Modifier.size(150.dp).align(Alignment.CenterHorizontally))
+        Bomb(0, Modifier.size(if (holds) 150.dp else 104.dp).align(Alignment.CenterHorizontally))
         Hint(stringResource(if (syllable) R.string.mini_bomba_syllables else R.string.mini_bomba_categories))
     }
 }

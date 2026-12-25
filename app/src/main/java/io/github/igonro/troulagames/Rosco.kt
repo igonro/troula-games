@@ -149,7 +149,7 @@ class RoscoRoom(
             else -> wait("Juega $name")
         }
         if (moves > 0 && news.isEmpty()) sound("hit", moves)
-        wheel(rosco, if (normalized(answer).startsWith(letter.lowercase())) "Empieza por $letter" else "Contiene la $letter", definition)
+        wheel(rosco, if (normalized(answer).startsWith(letter.lowercase())) "Empieza por\u00A0$letter" else "Contiene la\u00A0$letter", definition)
         if (player != active || onePhone) card(answer, color = Game.ROSCO.color)
         if (!reads) return
         button("Mal", act("miss" to true))

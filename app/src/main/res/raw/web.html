@@ -214,6 +214,7 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .balls b + b { width: calc(var(--ball) * .72); height: calc(var(--ball) * .72); border-width: calc(var(--ball) * .1); font-size: calc(var(--ball) * .29); }
 .balls.small { --ball: 56px; }
 .drum { flex: none; }
+.bigdrum { flex: 1 1 0; min-height: 104px; max-height: 280px; display: flex; justify-content: center; }
 .drum .turning { transform-origin: 53px 42px; animation: spin .9s ease-in-out; }
 @keyframes spin { from { transform: rotate(-360deg); } }
 .before { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
@@ -393,7 +394,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .corro .name { font-size: 12px; max-width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .corro .me .name { font-weight: 900; color: var(--primary); }
 .corro .chair .shape b { position: absolute; color: var(--ink); font-size: 18px; }
-.wheel { position: relative; align-self: center; flex: 1 1 0; min-height: 130px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wheel { position: relative; align-self: center; margin-top: 12px; flex: 1 1 0; min-height: 130px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
 .wheel .disc { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 6px 18px #0006; display: block; }
 .wheel .disc text { font-family: system-ui, sans-serif; }
 .wheel .hub { position: absolute; left: 37%; top: 37%; width: 26%; height: 26%; border-radius: 50%; background: radial-gradient(#FFF1C2, #E0B04A); border: 3px solid #3A2A12; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1B1240; font-size: clamp(12px, 4.5vw, 26px); }
@@ -464,7 +465,7 @@ button.pc:not(:disabled) { cursor: pointer; }
 .cards.squat .name.number { font-size: calc(var(--w) * .42); }
 .cards.squat small { font-size: calc(var(--w) * .24); }
 .hand { position: relative; margin-top: 6px; }
-.hand .pc { position: absolute; top: 22px; transition: left .25s, transform .16s; }
+.hand .pc { position: absolute; top: var(--lift); transition: left .25s, transform .16s; }
 .hand .pc.dragging { transition: none; }
 .chosen-card { display: flex; align-items: center; gap: 8px; text-align: center; }
 .chosen-card > div { flex: 1; }
@@ -517,7 +518,7 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 @keyframes flip { from { transform: perspective(800px) rotateY(180deg); background: var(--game); } 50% { background: var(--game); } 51% { background: #FFFCF3; } }
 .flip > * { animation: face .56s .15s backwards; }
 @keyframes face { from, 50% { visibility: hidden; } 51% { visibility: visible; } }
-.card .role { font-size: 64px; line-height: 1; }
+.card .role { font-size: 64px; line-height: 1; text-align: center; }
 .lcd .order { font-size: 20px; min-height: 64px; display: flex; align-items: center; justify-content: center; letter-spacing: 0; }
 .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .plate { background: linear-gradient(#4A535F, #2E343D); border: 1px solid #59636F; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
@@ -553,9 +554,9 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .cell.deck.chosen { background: var(--primary); color: var(--on-primary); }
 .cell.deck.missed, .cell.deck.wrong { background: #E8857F; }
 .suitcase { display: flex; align-items: center; justify-content: center; gap: 16px; }
-.suitcase i { position: relative; width: 112px; height: 64px; margin-top: 26px; border-radius: 9px; background: linear-gradient(#A8733D, #8A5A2B); box-shadow: 0 10px 8px -6px #0008, inset 26px 0 0 -21px #5E3B19, inset -26px 0 0 -21px #5E3B19; }
-.suitcase i::before { content: ''; position: absolute; left: 36%; top: -22px; width: 28%; height: 22px; border: 5px solid #4A2E14; border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; }
-.suitcase i::after { content: ''; position: absolute; left: 0; right: 0; top: 18%; border-top: 3px solid #5E3B19; }
+.suitcase i { position: relative; flex: none; width: 96px; height: 54px; margin-top: 18px; border-radius: 8px; box-shadow: 0 10px 8px -6px #0008; --strap: linear-gradient(#5E3B19 16%, #E8C04A 16% 32%, #5E3B19 32%); background: var(--strap) 20px 0 / 9px 100% no-repeat, var(--strap) 67px 0 / 9px 100% no-repeat, linear-gradient(#A8733D, #8A5A2B); }
+.suitcase i::before { content: ''; position: absolute; left: 36%; top: -17px; width: 28%; height: 17px; border: 5px solid #4A2E14; border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; }
+.suitcase i::after { content: ''; position: absolute; left: 0; right: 0; top: 24%; border-top: 2px solid #5E3B19; }
 .suitcase b { font-size: 18px; }
 .siren { display: flex; justify-content: center; padding: 8px 0 0; }
 .siren i { width: 84px; height: 42px; border-radius: 42px 42px 0 0; background: radial-gradient(circle at 50% 100%, #FFB3AD, #FF3B30 70%); border-bottom: 12px solid #3A3F48; box-shadow: 0 0 40px 18px #FF3B3066; animation: siren .38s ease-in-out infinite alternate; }
@@ -565,7 +566,7 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .secret.mine { transform: rotate(-1.5deg); }
 .secret small { display: block; color: #7A5A00; font-weight: bold; font-size: 13px; }
 .secret span { font: italic bold 20px 'Comic Sans MS', 'Segoe Print', cursive; }
-.cell.plate { background: linear-gradient(#E4E8ED, #AEB6C0); color: var(--ink); border: 0; }
+.cell.plate { background: linear-gradient(#E4E8ED, #AEB6C0); color: var(--ink); border: 0; padding: 4px; gap: 0; line-height: 1.2; }
 .cell.radar { background: #072A1B; color: #8CFFB9; border: 1px solid #2E8F5E; }
 button.cell.radar { border: 2px solid #8CFFB9; }
 .cell.radar.chosen { background: #14663F; color: #fff; }
@@ -1169,7 +1170,7 @@ function race(view, content, text, watch, foul) {
 }
 
 /** Bomba con la mecha encendida, como en la app. */
-const bomb = () => h('svg', { viewBox: '0 0 100 100', class: 'bomb', role: 'img', 'aria-label': 'Bomba encendida' },
+const bomb = small => h('svg', { viewBox: '0 0 100 100', class: 'bomb', style: small ? 'width:104px;height:104px' : null, role: 'img', 'aria-label': 'Bomba encendida' },
   h('path', { d: 'M62 30 C70 12 78 30 84 14', stroke: '#8A6A48', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }),
   h('circle', { cx: 44, cy: 60, r: 33, fill: '#24232E' }), h('circle', { cx: 30, cy: 46, r: 7, fill: 'rgba(255,255,255,.28)' }),
   h('rect', { x: 55, y: 28, width: 14, height: 10, rx: 2, fill: '#8E87A8', transform: 'rotate(40 62 33)' }),
@@ -1234,7 +1235,7 @@ function rocket(broken) {
   const stars = Array.from({ length: 28 }, (_, i) => h('circle', { cx: i * 61 % 100 * 3 - 100, cy: i * 37 % 97, r: 0.5 + i % 3 * 0.35, fill: '#fff', opacity: 0.35 + i % 3 * 0.25 }))
   const nose = [h('path', { d: 'M50 2C65 14 68.5 31 67.5 47H32.5C31.5 31 35 14 50 2Z', fill: '#EEF2F6' }), h('path', { d: 'M50 2C57 8 61.6 14 64.4 20H35.6C38.4 14 43 8 50 2Z', fill: '#D9433B' }), h('circle', { cx: 50, cy: 33, r: 8.5, fill: '#59636F' }), h('circle', { cx: 50, cy: 33, r: 6.4, fill: '#2B4A6B' }), h('circle', { cx: 47.6, cy: 31, r: 2.4, fill: '#BFE6FFA0' })]
   const tail = [h('path', { d: 'M64 53L86 90L62 82ZM36 53L14 90L38 82Z', fill: '#D9433B' }), h('rect', { x: 39, y: 80, width: 22, height: 6, rx: 1, fill: '#59636F' }), h('path', { d: 'M32.5 47H67.5C66.8 60 65 74 62 82H38C35 74 33.2 60 32.5 47Z', fill: '#DDE3EA' }), h('path', { d: 'M33.6 62H66.4L65.6 66.5H34.4Z', fill: '#7FD6FF' })]
-  return h('svg', { class: 'rocket', viewBox: '0 0 100 104', style: 'overflow:visible', 'aria-hidden': 'true' }, stars,
+  return h('svg', { class: 'rocket', viewBox: `0 0 100 ${broken ? 104 : 116}`, style: 'overflow:visible', 'aria-hidden': 'true' }, stars,
     broken ? [h('g', { transform: 'translate(50 52)' }, h('path', { d: starPath(12, 50, 31), fill: '#D9433B' }), h('path', { d: starPath(12, 39, 24), fill: '#FF8A3D' }), h('path', { d: starPath(10, 26, 16), fill: '#FFCB3D' })),
       h('g', { class: 'half', style: 'transform:translate(-28px,-4px) rotate(-28deg) scale(.8);transform-origin:50px 50px' }, nose), h('g', { class: 'half', style: 'transform:translate(28px,6px) rotate(24deg) scale(.8);transform-origin:50px 50px' }, tail)]
       : [h('g', { class: 'flame' }, h('path', { d: 'M38 84Q40 98 50 112Q60 98 62 84Z', fill: '#FF8A3D' }), h('path', { d: 'M44 84Q45 93 50 101Q55 93 56 84Z', fill: '#FFE27A' })), tail, nose])
@@ -1542,7 +1543,9 @@ function handPiece(it, act, state) {
   }
   const full = Math.min(innerWidth, 600) - 32
   const count = Math.max(1, order.length)
-  const largest = it.size === 0 ? 70 : 96
+  // En un móvil bajito, la mano ocupa menos para que quepa lo de debajo.
+  const short = innerHeight < 700, lift = short ? 10 : 20
+  const largest = it.size === 0 ? (short ? 62 : 70) : 96
   const perRow = count > 6 && (full - largest) / (count - 1) < 40 ? Math.ceil(count / 2) : count
   const width = Math.max(56, Math.min(largest, full / Math.min(3, perRow) - 8, full / (1 + 0.8 * (perRow - 1))))
   const step = perRow === 1 ? 0 : Math.min(width + 6, (full - width) / (perRow - 1))
@@ -1561,7 +1564,7 @@ function handPiece(it, act, state) {
     const selected = state.selected === id
     const dragging = drag && drag.id === id && drag.moved
     const left = (full - (width + step * (perRow - 1))) / 2 + step * column + (dragging ? drag.dx : 0)
-    const top = rowStep * row + 2 * (column - middle) ** 2 * 4 / inRow + (selected ? -20 : 0)
+    const top = rowStep * row + 2 * (column - middle) ** 2 * 4 / inRow + (selected ? -lift : 0)
     const card = byId[id]
     return paperCard(card, width, {
       key: id, class: [selected && 'lifted', dragging && 'dragging', card.new && dealing(state, id) && 'dealt'].filter(Boolean).join(' '), 'aria-pressed': String(selected),
@@ -1597,7 +1600,7 @@ function handPiece(it, act, state) {
   const chosen = state.selected && byId[state.selected]
   const index = chosen ? order.indexOf(state.selected) : -1
   return h('div', null,
-    h('div', { class: 'hand', style: `height:${height + rowStep * (rows - 1) + 36}px` }, cards),
+    h('div', { class: 'hand', style: `height:${height + rowStep * (rows - 1) + lift + 16}px;--lift:${lift + 2}px` }, cards),
     chosen && h('div', { class: 'chosen-card' },
       h('button', { 'aria-label': 'Mover a la izquierda', disabled: index === 0, onclick: () => { move(state.selected, index - 1); render() } }, '◀'),
       h('div', null, h('h2', null, [chosen.icon, chosen.title].filter(Boolean).join(' ')), chosen.sub && h('p', { class: 'soft' }, chosen.sub)),
@@ -1746,7 +1749,7 @@ function drumPiece(turn, height) {
   const colors = ['#FFCB3D', '#FF7D6E', '#3FD3A5', '#63BDFF', '#B59BFF', '#FF94CB']
   const spots = [[-0.52, 0.42], [-0.22, 0.62], [0.12, 0.66], [0.45, 0.5], [-0.36, 0.12], [0, 0.3], [0.34, 0.16], [0.62, 0.14], [-0.64, 0.06], [-0.12, -0.06]]
   const cage = [-0.5, 0, 0.5].map(y => { const half = 40 * Math.sqrt(1 - y * y); return `M${53 - half} ${42 + y * 40}h${half * 2}` }).join('')
-  return h('svg', { class: 'drum', viewBox: '0 0 106 100', style: `height:${height}px`, 'aria-hidden': 'true' },
+  return h('svg', { class: 'drum', viewBox: '0 0 106 100', style: `height:${height}`, 'aria-hidden': 'true' },
     h('path', { d: 'M43 42L15 100M63 42L91 100M7 97H99', stroke: '#7A4B26', 'stroke-width': 6, fill: 'none' }), h('circle', { cx: 53, cy: 42, r: 40, fill: '#ffffff55' }),
     h('g', { key: 'turn' + turn, class: 'turning' },
       spots.map(([x, y], i) => [h('circle', { cx: 53 + x * 40, cy: 42 + y * 40, r: 7.2, fill: colors[i % 6], stroke: '#1B1240', 'stroke-width': 0.8 }), h('circle', { cx: 53 + x * 40, cy: 42 + y * 40, r: 3.6, fill: '#fff' })]),
@@ -1783,7 +1786,7 @@ function seatsPiece(it, act) {
   const count = it.people.length, perRow = count <= 4 ? Math.max(3, count) : count <= 10 ? Math.ceil(count / 2) : 6
   return h('div', { class: 'seats', style: `--per:${perRow}` }, it.people.map(p => {
     const mark = p.mark.toLowerCase()
-    return h(p.act ? 'button' : 'div', { onclick: p.act && (() => act(p.act)), class: ['seated', it.kind, (p.active || p.act) && 'active', p.out && 'out', p.me && 'me', mark].filter(Boolean).join(' '), role: p.act ? null : 'img', 'aria-label': [p.name, p.value, mark === 'right' ? 'bien' : mark === 'wrong' ? 'mal' : ''].filter(Boolean).join(', ') },
+    return h(p.act ? 'button' : 'div', { onclick: p.act && (() => act(p.act)), class: ['seated', it.kind !== 'card' && it.kind, (p.active || p.act) && 'active', p.out && 'out', p.me && 'me', mark].filter(Boolean).join(' '), role: p.act ? null : 'img', 'aria-label': [p.name, p.value, mark === 'right' ? 'bien' : mark === 'wrong' ? 'mal' : ''].filter(Boolean).join(', ') },
       it.kind === 'card' ? h('b', { class: 'numbered', style: `border-color:${mark === 'right' ? '#3FD3A5' : mark === 'wrong' ? '#E8857F' : p.color}` }, p.value, mark && h('i', null, mark === 'right' ? '✓' : '✗'))
         : h('span', { class: 'thing' }, placeDrawing(it.kind, p), h('span', { class: 'ptoken', style: `background:${p.color}` }, p.initial)),
       h('span', { class: 'name' }, p.name), it.kind !== 'card' && p.value && h('small', null, p.value))
@@ -1820,11 +1823,10 @@ function wiresPiece(it, act, state) {
     const sag = i % 2 ? -10 : 10
     const half = (from, end) => `M${from} 27 C${from + (180 - from) / 3} ${27 + sag} ${from + (180 - from) * 2 / 3} ${27 + sag + droop} ${end} ${27 + sag * 0.6 + droop}`
     const dark = mix(wire.color, '#000000', 0.35)
-    const paths = [half(34, 180 - gap), half(326, 180 + gap)].flatMap(d => [
-      h('path', { d, stroke: dark, 'stroke-width': 18, fill: 'none', 'stroke-linecap': 'round' }),
-      h('path', { d, stroke: wire.color, 'stroke-width': 15, fill: 'none', 'stroke-linecap': 'round' }),
-      h('path', { d, stroke: '#ffffff59', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }),
-    ])
+    // Capa a capa, para que el cable entero no tenga una junta en medio.
+    const halves = [half(34, 180 - gap), half(326, 180 + gap)]
+    const paths = [[dark, 18, 'round'], [wire.color, 15, 'round'], ['#ffffff59', 4, 'butt']].flatMap(([stroke, width, cap]) =>
+      halves.map(d => h('path', { d, stroke, 'stroke-width': width, fill: 'none', 'stroke-linecap': cap })))
     const ends = [0, 326].flatMap(x => [h('rect', { x, y: 4, width: 34, height: 46, rx: 6, fill: '#8E97A5' }), x > 0 && h('circle', { cx: x + 17, cy: 27, r: 7, fill: '#59616E' })])
     const copper = cut ? [h('circle', { cx: 180 - gap, cy: 27 + sag * 0.6 + droop, r: 3.5, fill: '#E3A35A' }), h('circle', { cx: 180 + gap, cy: 27 + sag * 0.6 + droop, r: 3.5, fill: '#E3A35A' })] : []
     return h('button', {
@@ -2065,8 +2067,12 @@ const drawn = {
         cell.text && h('span', { style: `font-size:max(${it.thin ? 12 : 9}px, min(${it.thin ? 18 : it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
-  balls: it => h('div', { class: 'balls' + (it.small ? ' small' : '') }, drumPiece(it.numbers.join('-'), it.small ? 64 : 104), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
-    h('div', null, h('strong', null, it.text), it.before.length ? h('div', { class: 'before', role: 'img', 'aria-label': 'Antes: ' + it.before.join(', ') }, it.before.map(number => h('i', null, number))) : null)),
+  balls: it => {
+    // En las pantallas altas el bombo va encima y crece hasta llenar el hueco.
+    const tall = !it.small && innerHeight > 760, drum = height => drumPiece(it.numbers.join('-'), height)
+    return [tall && h('div', { class: 'bigdrum' }, drum('100%')), h('div', { class: 'balls' + (it.small ? ' small' : '') }, !tall && drum(it.small ? '64px' : '104px'), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
+      h('div', null, h('strong', null, it.text), it.before.length ? h('div', { class: 'before', role: 'img', 'aria-label': 'Antes: ' + it.before.join(', ') }, it.before.map(number => h('i', null, number))) : null))].filter(Boolean)
+  },
   // Cartón de papel, igual en el tema claro y en el oscuro.
   ticket: (it, act) => h('div', { class: 'ticket' + (it.small ? ' small' : ''), style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
     h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:1px` }, it.cells.map(cell =>
@@ -2241,7 +2247,7 @@ const screens = {
       content: [
         big(view.holds ? t.mini_bomba_yours : f(t.mini_bomba_has, view.name)),
         h('div', { class: 'card center' }, big(view.prompt)),
-        view.holds && bomb(),
+        bomb(!view.holds),
         hint(view.syllable ? t.mini_bomba_syllables : t.mini_bomba_categories),
       ],
       actions: view.holds && [
@@ -2316,7 +2322,7 @@ const screens = {
       return {
         step,
         content: [
-          hint(f(t.telefono_step, step + 1, steps)), title(view.prompt.text),
+          hint(f(t.telefono_step, step + 1, steps)), h('div', { class: 'center' }, title(view.prompt.text)),
           pad(strokes, read('pen', 0), it => write(key, [...read(key, NO_STROKES), it])), penPicker(),
           button(t.undo, () => write(key, strokes.slice(0, -1)), { class: 'text', disabled: !strokes.length }),
         ],

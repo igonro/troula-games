@@ -176,7 +176,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
                 if (current.names.size == 3) Hint(stringResource(R.string.pista_which, current.clues.size % 2 + 1))
                 ClueField(text, current.word) { text = it }
             } else {
-                PassPhone(current.names[current.writer])
+                PassPhone(current.names[current.writer], current.writer)
             }
             Pista.Phase.REVIEW -> {
                 Headline(stringResource(R.string.pista_review))
@@ -187,7 +187,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
             Pista.Phase.GUESS -> if (current.revealed) {
                 ValidClues(current.clues.filter { it.valid }.map { it.text })
             } else {
-                PassPhone(current.names[current.guesser])
+                PassPhone(current.names[current.guesser], current.guesser)
             }
             Pista.Phase.RESULT -> PistaRoundResult(current.lastHit, current.word, current.hits)
             Pista.Phase.END -> PistaTotal(current.hits, current.rounds)

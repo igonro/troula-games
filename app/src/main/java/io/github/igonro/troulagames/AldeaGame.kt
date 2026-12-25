@@ -103,7 +103,7 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
                 RoleCard(role, "${current.player}")
                 Hint(stringArrayResource(if (current.oneNight) R.array.aldea_one_night_role_help else R.array.aldea_role_help)[role.ordinal])
             } else {
-                PassPhone(current.names[current.player])
+                PassPhone(current.names[current.player], current.player)
             }
             Phase.NIGHT -> Night(
                 current,

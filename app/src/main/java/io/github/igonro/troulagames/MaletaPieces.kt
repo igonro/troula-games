@@ -43,7 +43,7 @@ fun Suitcase(block: JSONObject) = Row(
     Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
     Alignment.CenterVertically,
 ) {
-    Canvas(Modifier.size(112.dp, 92.dp)) {
+    Canvas(Modifier.size(96.dp, 76.dp)) {
         val w = size.width
         val h = size.height
         val leather = Color(0xFF8A5A2B)

@@ -160,7 +160,7 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
             Artista.Phase.DEAL -> if (current.revealed) {
                 ArtistaSecret(current.secretOf(current.player), current.theme)
             } else {
-                PassPhone(current.names[current.player])
+                PassPhone(current.names[current.player], current.player)
             }
             Artista.Phase.DRAW -> {
                 ArtistaTurn(current.player, current.names[current.player])
