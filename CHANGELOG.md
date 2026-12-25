@@ -12,7 +12,7 @@
 - En El impostor y La aldea, tu carta secreta se da la vuelta al mirarla. En La aldea cada papel tiene su dibujo.
 - En El impostor estáis sentados alrededor de una mesa: tu carta está boca abajo en el centro, quien empieza lleva el micro, se señala tocando a la persona y hay redoble antes de saber qué era.
 - Oveja negra pasa en un prado: la pregunta está en un cartel, cada uno tiene su oveja con su lazo, las respuestas iguales se juntan en el mismo corral y la oveja negra se queda negra mientras la tengas.
-- En Pista única cada pista va en un cartel de mesa: quien adivina los ve levantarse de uno en uno y las repetidas se caen tachadas.
+- En Pista única cada pista va en un cartel de mesa: quien adivina los ve levantarse de uno en uno y las repetidas se caen tachadas. Cada acierto enciende una bombilla.
 - Arriba España se juega en una hoja de cuaderno: la letra sale rodeada a rotulador rojo, escribes en los renglones y al corregir los puntos se apuntan en rojo y las respuestas anuladas se tachan.
 - En Menuda trola el dato y las respuestas son cartas. Al descubrirlas, la verdadera lleva un sello verde, cada trola el nombre de quien la escribió y encima las fichas de quienes picaron.
 - En ¿Cuánto es? se ve una recta con la respuesta buena clavada con una chincheta y lo que ha dicho cada uno en su sitio.
@@ -28,10 +28,11 @@
 - Houston tiene su manual de papel, con índice y páginas numeradas que se pasan, y en la nave cada avería es un aparato: panel de cables, radar, radio, teclas con signos, luces del código y una placa con los datos de la nave.
 - En La maleta la maleta está en el suelo, a la vista, las cartas del camino se van descubriendo, salta la sirena si toca la alarma y el chivatazo es una nota secreta. Al acabar se ve qué sabía cada uno.
 - En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
-- Los dados del Modo Esmorga parecen de marfil y ruedan torcidos antes de pararse.
+- El Modo Esmorga es una verbena de noche: el tablero rodea una plaza con bombillas, cada casilla especial tiene su color, los dados parecen de marfil y los duelos se ven cara a cara.
 - En En clave las palabras son cartas sobre el tapete y se dan la vuelta al descubrir su color.
-- Caos cooperativo es una consola de nave: la orden sale en una pantalla verde y los mandos son palancas, pulsadores y teclas.
-- En Teléfono escacharrado, Garabato y Trazo sospechoso se dibuja en una hoja de papel con rotuladores de colores.
+- Caos cooperativo es una consola de nave: la orden sale en una pantalla verde y los mandos son palancas, pulsadores y teclas. Al empezar ves vuestro cohete y, si perdéis, cómo ha quedado.
+- En Teléfono escacharrado, Garabato y Trazo sospechoso se dibuja con rotuladores en un cuaderno de espiral.
+- En Garabato la palabra que buscas tiene un hueco por letra y las respuestas de los demás van saliendo debajo. En Trazo sospechoso se ve siempre de quién es cada color. En Teléfono escacharrado, dos latas unidas por un hilo te dicen a quién le toca.
 - En el Bingo hay un bombo que da una vuelta con cada bola, las anteriores quedan a la vista, tus marcas salen como un sello de rotulador y, al cantar, se ve el cartón que ha ganado.
 - ¡Tocado! se juega en un mar visto desde arriba, con barcos de verdad: agua, tocado y hundido se distinguen de un vistazo y debajo ves la flota que queda a flote.
 - ¡A la carrera! tiene su pista de ida y vuelta: los animales corren por ella, se suben unos encima de otros y apuestas con papeletas.
@@ -48,7 +49,7 @@
 - En Censurados, las palabras prohibidas salen en rojo y cada carta nueva llega a la mesa.
 - Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
 - Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
-- La mesa de cada juego llega hasta los bordes y lo principal crece para aprovechar la pantalla.
+- La mesa de cada juego llega hasta los bordes y lo principal crece para aprovechar la pantalla, o encoge para que quepa todo en un móvil pequeño.
 - Los marcadores enseñan la ficha de color de cada uno, también en los juegos de varios móviles, y al acabar los tres primeros suben al podio.
 - Houston es más difícil y variado: el manual tiene muchas más páginas, hay que buscarlas y están repartidas, así que nadie lo tiene todo. A veces también hay que preguntar datos de la nave.
 - En Houston hay dos averías nuevas, un mensaje en morse y una prueba de memoria. Los cables, el botón, los signos, los asteroides y el código ya no se resuelven de un vistazo, y las palabras desaparecen.

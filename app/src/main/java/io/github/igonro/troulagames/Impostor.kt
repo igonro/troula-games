@@ -338,17 +338,13 @@ fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, outnumbered: Boolean,
         },
     )
     if (outnumbered) Hint(stringResource(R.string.impostor_outnumbered))
-    WordCard(word, Game.IMPOSTOR.color)
-    Panel {
-        if (decoy.isNotEmpty()) Text(stringResource(R.string.impostor_decoy, decoy), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            if (mode == ImpostorMode.SPY) {
-                stringResource(R.string.impostor_spy_was, impostors.single())
-            } else {
-                pluralStringResource(R.plurals.impostor_were, impostors.size, impostors.joinToString(", "))
-            },
-            Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-    }
+    Answer(word)
+    if (decoy.isNotEmpty()) Hint(stringResource(R.string.impostor_decoy, decoy))
+    Hint(
+        if (mode == ImpostorMode.SPY) {
+            stringResource(R.string.impostor_spy_was, impostors.single())
+        } else {
+            pluralStringResource(R.plurals.impostor_were, impostors.size, impostors.joinToString(", "))
+        },
+    )
 }

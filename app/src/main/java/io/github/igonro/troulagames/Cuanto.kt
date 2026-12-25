@@ -76,7 +76,7 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
         numberLine(solution, worded(solution), names.indices.filter { it in answers }.sortedBy(::miss).map { Triple(it, names[it], answers.getValue(it)) })
         if (names.indices.any { miss(it) == 0L }) hint("🎯 ¡Clavado! " + names.indices.filter { miss(it) == 0L }.joinToString(", ") { names[it] })
         val best = minOf(BEST, names.size - 1)
-        hint("Quien más se acerca gana ${if (best == 1) "1 punto" else "$best puntos"}. Clavarlo suma $EXACT más.")
+        if (round == 1) hint("Quien más se acerca gana ${if (best == 1) "1 punto" else "$best puntos"}. Clavarlo suma $EXACT más.")
         ranking(player, gains = gains)
         between(player, "Siguiente pregunta")
     }

@@ -177,7 +177,9 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
         }
         if (view.has("left")) Clock(view.getInt("left"), effects)
         CompositionLocalProvider(LocalSeen provides seen) {
-            shown.getJSONArray("ui").objects().forEach { Block(it, step, effects, fields, orders, { id, value -> fields = fields + (id to value) }, ::send) }
+            // Mientras llega la pantalla siguiente se queda la última, en vez de una vacía.
+            val ui = shown.getJSONArray("ui").objects().ifEmpty { frames.lastOrNull()?.getJSONArray("ui")?.objects().orEmpty() }
+            ui.forEach { Block(it, step, effects, fields, orders, { id, value -> fields = fields + (id to value) }, ::send) }
         }
     }
 }
@@ -519,7 +521,7 @@ private fun Letters(words: List<String>) = BoxWithConstraints(
     // El panel del concurso: un marco oscuro con casillas que se dan la vuelta al salir su letra.
     Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(14.dp)).background(BoardFrame, RoundedCornerShape(14.dp)).padding(10.dp),
 ) {
-    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(32.dp)
+    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(if (LocalStage.current.height < 540.dp) 25.dp else 32.dp)
     val reduced = LocalReducedMotion.current
     FlowRow(
         Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = words.joinToString(" ") { it.replace('_', '·') } },

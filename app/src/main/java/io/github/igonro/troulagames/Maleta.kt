@@ -175,7 +175,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         hint(
             when {
                 turn == CARDS - 1 -> "¡La siguiente es la alarma, seguro!"
-                round == 1 && turn == 1 -> "La alarma puede ser cualquier carta de la 2 a la $CARDS. Cuando salga, quien siga dentro lo pierde todo."
+                round == 1 && turn == 1 -> "La alarma está entre la 2 y la $CARDS. Quien siga dentro cuando salga lo pierde todo."
                 else -> "La alarma está entre la ${turn + 1} y la $CARDS."
             },
         )
@@ -191,7 +191,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         })
         if (floor > 0) hint("👣 En el suelo hay $floor para quien salga.")
         secret(tips[player])
-        if (turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")
+        if (round == 1 && turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")
         if (player !in inside) {
             wait("Estás fuera. Mira si pillan a los demás")
         } else if (player in stays) {

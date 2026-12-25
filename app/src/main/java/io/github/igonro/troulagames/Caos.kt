@@ -184,7 +184,6 @@ fun CaosScreen(play: RoomPlay) {
         playing = phase != "END",
         play.onLeave,
         step = listOf(phase, level),
-        look = if (phase == "PLAY") "console" else "",
         pinned = if (phase == "PLAY") ({ CurrentOrder(view.getJSONObject("order")) }) else null,
         actions = {
             when (phase) {
@@ -195,6 +194,7 @@ fun CaosScreen(play: RoomPlay) {
     ) {
         when (phase) {
             "READY" -> {
+                Rocket(broken = false, rememberFill(170.dp, 380.dp))
                 Headline(stringResource(R.string.caos_level, level))
                 Hint(stringResource(if (level == 1) R.string.caos_ready else R.string.caos_next_level))
                 Gauge(stringResource(R.string.caos_hull), hull, FULL_HULL)
@@ -217,6 +217,7 @@ fun CaosScreen(play: RoomPlay) {
             }
             else -> {
                 val total = view.getInt("total")
+                Rocket(broken = true, rememberFill(170.dp, 380.dp))
                 Headline(stringResource(R.string.caos_end))
                 Hint(stringResource(R.string.caos_reached, level))
                 Hint(pluralStringResource(R.plurals.caos_total, total, total))

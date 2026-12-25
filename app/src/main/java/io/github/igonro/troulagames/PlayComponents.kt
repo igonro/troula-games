@@ -210,7 +210,8 @@ val LocalStage = compositionLocalOf { Stage(600.dp, 0.dp) }
 
 /**
  * Tamaño de lo principal de la pantalla: crece con lo que sobra y encoge si no cabe, entre [min] y [max]. Solo una pieza por
- * pantalla, porque se lleva todo el hueco.
+ * pantalla, porque se lleva todo el hueco. Si es tan ancho como alto, [max] no debe pasar del ancho que hay: al crecer sin que se
+ * note, luego no sabría encoger.
  */
 @Composable
 fun rememberFill(min: Dp, max: Dp): Dp {
@@ -218,7 +219,7 @@ fun rememberFill(min: Dp, max: Dp): Dp {
     // Empieza con el tamaño de la pantalla anterior, que suele ser el bueno, para no dar un salto.
     var size by remember { mutableStateOf(lastFill[min to max] ?: min) }
     LaunchedEffect(spare) {
-        if (spare > 2.dp || spare < (-2).dp) size = (size + spare).coerceIn(min, max)
+        if (spare > 2.dp || spare < (-2).dp) size = (size + spare).coerceAtLeast(min).coerceAtMost(max)
         lastFill[min to max] = size
     }
     return size
@@ -387,6 +388,10 @@ private fun ClockPill() {
     }
 }
 
+/** Lo que era: la palabra o el dibujo que se buscaba, en dorado. */
+@Composable
+fun Answer(text: String) = Text(text, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = SoonColor, style = MaterialTheme.typography.headlineMedium)
+
 /** Texto principal de una pantalla de la partida. Con [pop], salta una vez al aparecer, por ejemplo al ganar puntos. */
 @Composable
 fun Headline(text: String, pop: String = "") {
@@ -459,16 +464,16 @@ fun OptionCard(
 
 /** Carta con una palabra grande, que encoge si no cabe. */
 @Composable
-fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, deal: Boolean = true, details: @Composable ColumnScope.() -> Unit = {}) {
+fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, deal: Boolean = true, small: Boolean = false, details: @Composable ColumnScope.() -> Unit = {}) {
     // Una carta de papel con el marco del color del juego, igual con los dos temas. Cada carta nueva llega a la mesa.
     Box(Modifier.dealt("word:$word", deal).fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(CardPaper, RoundedCornerShape(14.dp))) {
         MaterialTheme(PaperColors, typography = MaterialTheme.typography) {
             CompositionLocalProvider(LocalContentColor provides Ink) {
-                Column(Modifier.fillMaxWidth().padding(18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth().padding(if (small) 8.dp else 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
                     Text(
                         word,
-                        Modifier.padding(vertical = 8.dp),
-                        autoSize = TextAutoSize.StepBased(minFontSize = 18.sp, maxFontSize = 40.sp, stepSize = 2.sp),
+                        Modifier.padding(vertical = if (small) 0.dp else 8.dp),
+                        autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = if (small) 22.sp else 40.sp, stepSize = 2.sp),
                         textAlign = TextAlign.Center,
                         maxLines = if (' ' in word) 3 else 1,
                         style = MaterialTheme.typography.displaySmall,

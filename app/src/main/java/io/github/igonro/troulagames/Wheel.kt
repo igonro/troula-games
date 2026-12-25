@@ -80,7 +80,7 @@ fun SpinWheel(block: JSONObject, effects: Effects, send: (JSONObject) -> Unit) =
     val action = block.optJSONObject("act")
     val reduced = LocalReducedMotion.current
     val seen = LocalSeen.current
-    val diameter = minOf(maxWidth * 0.94f, rememberFill(190.dp, 440.dp))
+    val diameter = rememberFill(130.dp, minOf(maxWidth * 0.94f, 440.dp))
     val turning = remember(spin) { !reduced && spin > 0 && seen.first("wheel:$spin") }
     val angle = remember(spin) { Animatable(if (turning && !seen.wheel.isNaN()) seen.wheel else rest) }
     LaunchedEffect(spin) {

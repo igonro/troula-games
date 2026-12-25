@@ -207,7 +207,7 @@ fun AldeaScreen(play: RoomPlay) {
         playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, night, done),
-        look = if (phase == Phase.DEAL || phase == Phase.NIGHT) "night" else "meadow",
+        look = if (phase == Phase.DEAL || phase == Phase.NIGHT || phase == Phase.END && !view.getBoolean("villageWins")) "night" else "meadow",
         actions = {
             when (phase) {
                 Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })

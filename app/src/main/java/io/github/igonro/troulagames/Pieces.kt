@@ -758,14 +758,15 @@ fun Display(text: String, modifier: Modifier = Modifier, sub: String = "") {
 @Composable
 fun Lamps(block: JSONObject) {
     val lamps = block.getJSONArray("lamps").objects()
+    val low = LocalStage.current.height < 540.dp
     Row(
-        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF39414D), Color(0xFF262B33))), RoundedCornerShape(16.dp)).padding(vertical = 16.dp),
+        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF39414D), Color(0xFF262B33))), RoundedCornerShape(16.dp)).padding(vertical = if (low) 8.dp else 16.dp),
         Arrangement.SpaceEvenly,
     ) {
         lamps.forEachIndexed { index, lamp ->
             val color = lamp.colorOr(Color.White)
             Column(Modifier.clearAndSetSemantics { contentDescription = "Luz ${index + 1}: ${lamp.optString("text")}" }, horizontalAlignment = Alignment.CenterHorizontally) {
-                Canvas(Modifier.size(76.dp)) {
+                Canvas(Modifier.size(if (low) 58.dp else 76.dp)) {
                     drawCircle(color.copy(alpha = 0.28f), size.minDimension / 2)
                     drawCircle(Brush.radialGradient(listOf(Color.White, lerp(color, Color.White, 0.3f), color), center = center - Offset(8f, 10f), radius = size.minDimension * 0.36f), size.minDimension * 0.34f)
                     drawCircle(Color(0xFF1A1E24), size.minDimension * 0.34f, style = Stroke(4f))
@@ -780,22 +781,24 @@ fun Lamps(block: JSONObject) {
 @Composable
 fun Keypad(block: JSONObject, value: String, onChange: (String) -> Unit) {
     val max = block.optInt("max", 4)
+    // En las pantallas bajas, dos filas para que quepan todas las teclas.
+    val low = LocalStage.current.height < 540.dp
     Column(
-        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF39414D), Color(0xFF262B33))), RoundedCornerShape(16.dp)).padding(12.dp),
+        Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xFF39414D), Color(0xFF262B33))), RoundedCornerShape(16.dp)).padding(if (low) 8.dp else 12.dp),
         Arrangement.spacedBy(8.dp),
     ) {
-        Display(value.padEnd(max, '_').toList().joinToString(" "), sub = block.optString("label"))
-        listOf("123", "456", "789", "⌫0").forEach { row ->
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        Display(value.padEnd(max, '_').toList().joinToString(" "), sub = if (low) "" else block.optString("label"))
+        (if (low) listOf("12345⌫", "67890") else listOf("123", "456", "789", "⌫0")).forEach { row ->
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(if (low) 6.dp else 8.dp)) {
                 row.forEach { key ->
                     Keycap(
                         "$key",
                         if (key == '⌫') "Borrar" else "$key",
-                        Modifier.weight(1f).height(52.dp),
+                        Modifier.weight(1f).height(if (low) 48.dp else 52.dp),
                         enabled = if (key == '⌫') value.isNotEmpty() else value.length < max,
                     ) { onChange(if (key == '⌫') value.dropLast(1) else value + key) }
                 }
-                if (row.length == 2) Box(Modifier.weight(1f))
+                if (row.last() == '0') Box(Modifier.weight(1f))
             }
         }
     }
@@ -841,7 +844,7 @@ fun Ring(block: JSONObject) {
     val title = block.optString("title")
     val text = block.optString("text")
     BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = listOf(title, text, says).filter(String::isNotEmpty).joinToString(". ") }, Alignment.Center) {
-        val side = minOf(maxWidth, rememberFill(250.dp, 460.dp))
+        val side = rememberFill(230.dp, minOf(maxWidth, 460.dp))
         val count = cells.size.coerceAtLeast(1)
         // Lo más grandes posible sin que se toquen.
         val dot = side * (PI.toFloat() / (1.1f * count + PI.toFloat()))

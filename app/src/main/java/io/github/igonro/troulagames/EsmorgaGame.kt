@@ -189,7 +189,7 @@ fun EsmorgaScreen(
                         else -> stringResource(R.string.winner, winners.single())
                     },
                 )
-                Standings(game, game.sides.indices.sortedWith(compareBy({ -game.sides[it].stars }, { -game.sides[it].coins })))
+                Standings(game, game.sides.indices.sortedWith(compareBy({ -game.sides[it].stars }, { -game.sides[it].coins })), podium = true)
             }
             else -> {
                 Board(game, roll.walked) {
@@ -202,7 +202,6 @@ fun EsmorgaScreen(
                     }
                 }
                 if (game.phase == Phase.LAND) LandHelp(game, minis)
-                if (game.phase == Phase.TURN) Hint(stringResource(R.string.esmorga_star_price, STAR_PRICE))
                 Standings(game)
             }
         }
@@ -246,6 +245,7 @@ private fun TurnTitle(game: Esmorga) {
     Token(game, game.current, 48.dp)
     CenterText(stringResource(R.string.esmorga_turn))
     Text(game.names[game.active], textAlign = TextAlign.Center, maxLines = 2, style = MaterialTheme.typography.headlineMedium)
+    if (game.round <= 2) CenterText(stringResource(R.string.esmorga_star_price, STAR_PRICE))
 }
 
 @Composable

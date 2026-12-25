@@ -484,7 +484,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
 
     protected fun List<Int>.names() = map(this@TableGame.names::get).joined()
 
-    /** Clasificación, del primero al último. */
+    /** Clasificación, del primero al último. Con [gains], lo que acaba de sumar cada uno, sobran los «puntos» o las «monedas». */
     protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false) {
         val standing = standing()
         // Sin puntos todavía, nadie va primero.
@@ -492,7 +492,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         scores(
             title,
             names.indices.sortedByDescending { standing[it] }.map {
-                Standing(names[it], "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), if (blank) 0 else standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
+                Standing(names[it], "${scores[it]}${if (gains != null && " €" !in unit) "" else if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), if (blank) 0 else standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
             },
             podium,
         )

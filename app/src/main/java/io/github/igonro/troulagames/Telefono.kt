@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import kotlin.math.roundToInt
+import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -150,6 +151,7 @@ fun TelefonoScreen(play: RoomPlay) {
         },
     ) {
         if (done) {
+            Cans(96.dp)
             Waiting(view.getJSONArray("waiting").strings())
             return@PlayScreen
         }
@@ -165,6 +167,7 @@ fun TelefonoScreen(play: RoomPlay) {
             }
             else -> {
                 if (prompt == null) {
+                    Cans(120.dp)
                     Headline(stringResource(R.string.telefono_write))
                 } else {
                     DrawingPad(strokesFromJson(prompt.getJSONArray("strokes")))
@@ -198,7 +201,7 @@ private fun TelefonoReveal(play: RoomPlay) {
         Headline(stringResource(R.string.telefono_chain, view.getString("owner")))
         // Lo último va arriba para que no haya que desplazarse a buscarlo.
         entries.asReversed().forEach { entry ->
-            Text(entry.getString("author"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Author(entry.getString("author"))
             val strokes = entry.optJSONArray("strokes")
             // Cada paso, en su hoja o en su tarjeta, como si se fueran pasando papeles.
             if (strokes == null) WordCard(entry.getString("text"), Game.TELEFONO.color) else DrawingPad(strokesFromJson(strokes))

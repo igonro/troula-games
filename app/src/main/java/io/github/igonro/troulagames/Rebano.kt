@@ -197,8 +197,10 @@ fun RebanoScreen(play: RoomPlay) {
         if (phase == "END") {
             val winner = view.getString("winner")
             Headline(if (winner.isEmpty()) stringResource(R.string.tie) else stringResource(R.string.winner, winner))
-            Flock(names, me, black)
             RoomScores(view, podium = true)
+            FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+                names.forEachIndexed { index, name -> SheepTag(Seat(name, sideColor(index % SideCount), name, me = index == me, black = index == black)) }
+            }
             return@PlayScreen
         }
         if (!play.onBoard) Hint(stringResource(R.string.round, round))
@@ -253,6 +255,7 @@ private fun Sign(text: String) = Box(Modifier.fillMaxWidth(), Alignment.Center) 
             .semantics { heading() },
         color = Ink,
         textAlign = TextAlign.Center,
+        fontFamily = Lilita,
         style = MaterialTheme.typography.headlineSmall,
     )
 }

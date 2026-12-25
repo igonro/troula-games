@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -14,7 +13,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
@@ -462,7 +460,7 @@ fun DuelScreen(play: RoomPlay) {
         },
     ) {
         if (phase != "END") {
-            Headline(stringResource(R.string.duel_versus, names[0], names[1]))
+            Versus(names)
             Hint(stringResource(if (plays) R.string.duel_room_help else R.string.duel_watch))
             if (phase == "READY" && (done || !plays)) Waiting(view.getJSONArray("waiting").strings())
             return@PlayScreen
@@ -472,8 +470,6 @@ fun DuelScreen(play: RoomPlay) {
         val early = view.getString("early")
         if (early.isNotEmpty()) Hint(stringResource(R.string.duel_early, early))
         val times = view.getJSONArray("times").ints()
-        names.forEachIndexed { index, name ->
-            if (times[index] >= 0) Hint(stringResource(R.string.duel_time, name, times[index]))
-        }
+        Versus(names, times.map { if (it >= 0) stringResource(R.string.duel_time, it) else "" }, winner)
     }
 }

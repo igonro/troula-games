@@ -87,7 +87,7 @@ enum class SeatShape { HOUSE, CHAIR, SHEEP }
 @Composable
 fun Ring(seats: List<Seat>, shape: SeatShape, lit: Boolean = true, center: @Composable BoxScope.() -> Unit = {}) {
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val side = minOf(maxWidth, rememberFill(250.dp, 460.dp))
+        val side = rememberFill(180.dp, minOf(maxWidth, 460.dp))
         val count = seats.size.coerceAtLeast(1)
         val seat = minOf(side * 0.2f, side * 0.62f * sin(PI / count).toFloat())
         val radius = side / 2 - seat * 0.78f

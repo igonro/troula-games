@@ -198,7 +198,7 @@ fun RespuestasScreen(play: RoomPlay) {
             return@PlayScreen
         }
         RoundHint(round, view.getInt("rounds"))
-        WordCard(view.getString("question"), Game.RESPUESTAS.color)
+        WordCard(view.getString("question"), Game.RESPUESTAS.color, small = !done && phase != "WRITE")
         when {
             done -> Waiting(view.getJSONArray("waiting").strings())
             phase == "WRITE" -> {

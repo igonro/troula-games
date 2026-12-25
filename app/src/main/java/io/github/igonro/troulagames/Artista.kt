@@ -1,18 +1,20 @@
 package io.github.igonro.troulagames
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,8 +23,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import java.io.Serializable
 
@@ -168,21 +173,21 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
             }
             Artista.Phase.VOTE -> {
                 Headline(stringResource(R.string.vote_title))
-                DrawingPad(current.strokes)
                 Hint(stringResource(R.string.vote_hint))
+                Sketch(current.strokes)
                 ArtistaNames(current.names) { state = current.accuse(it) }
             }
             Artista.Phase.GUESS -> {
                 Headline(stringResource(R.string.artista_caught, current.names[current.accused!!]))
                 Hint(stringResource(R.string.impostor_guess_hint))
-                DrawingPad(current.strokes)
+                Sketch(current.strokes)
                 ArtistaNames(current.names)
             }
             Artista.Phase.END -> {
                 Cheer()
                 ArtistaResult(current.fakesWin, current.names[current.accused!!], current.word, current.fakeNames)
-                DrawingPad(current.strokes)
-                ArtistaNames(current.names)
+                Sketch(current.strokes)
+                ArtistaNames(current.names, fakes = current.fakeNames)
             }
         }
     }
@@ -209,26 +214,32 @@ fun ArtistaTurn(player: Int, name: String) {
 @Composable
 private fun PenDot(player: Int) = Box(Modifier.size(24.dp).background(PenColors[player], CircleShape))
 
-/** De quién es cada color. Con [onPick], además se puede elegir a alguien. */
+/** El dibujo de todos, más pequeño, para que quepa lo demás. */
 @Composable
-fun ArtistaNames(names: List<String>, onPick: ((Int) -> Unit)? = null) {
-    names.indices.chunked(2).forEach { pair ->
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-            pair.forEach { player ->
-                val content: @Composable RowScope.() -> Unit = {
-                    PenDot(player)
-                    Text(names[player], Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
-                }
-                if (onPick == null) {
-                    Row(Modifier.weight(1f), Arrangement.Center, Alignment.CenterVertically, content)
-                } else {
-                    OutlinedButton({ onPick(player) }, Modifier.weight(1f).heightIn(min = 56.dp), shape = CardShape, content = content)
-                }
+fun Sketch(strokes: List<PenStroke>) = BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) { DrawingPad(strokes, Modifier.width(rememberFill(160.dp, minOf(maxWidth, 420.dp)))) }
+
+/** De quién es cada color. [now] es quien dibuja y [fakes], los falsos artistas. Con [onPick], además se puede elegir a alguien. */
+@Composable
+fun ArtistaNames(names: List<String>, now: Int = -1, fakes: List<String> = emptyList(), onPick: ((Int) -> Unit)? = null) =
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(8.dp)) {
+        names.forEachIndexed { player, name ->
+            val fake = name in fakes
+            Row(
+                Modifier
+                    .clip(CircleShape)
+                    .background(if (fake) WaitColor else CardPaper)
+                    .then(if (player == now) Modifier.border(3.dp, Gold, CircleShape) else Modifier)
+                    .then(if (onPick != null) Modifier.clickable(role = Role.Button) { onPick(player) } else Modifier)
+                    .heightIn(min = if (onPick != null) 48.dp else 36.dp)
+                    .padding(start = 8.dp, end = 14.dp),
+                Arrangement.spacedBy(8.dp),
+                Alignment.CenterVertically,
+            ) {
+                PenDot(player)
+                Text(if (fake) "🎭 $name" else name, color = Ink, style = MaterialTheme.typography.titleMedium)
             }
-            if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
-}
 
 @Composable
 fun ArtistaResult(fakesWin: Boolean, accused: String, word: String, fakes: List<String>) {
@@ -242,6 +253,6 @@ fun ArtistaResult(fakesWin: Boolean, accused: String, word: String, fakes: List<
             else -> stringResource(R.string.artista_wrong, accused)
         },
     )
-    WordCard(word, Game.ARTISTA.color)
+    Answer(word)
     Hint(pluralStringResource(R.plurals.artista_were, fakes.size, fakes.joinToString(", ")))
 }

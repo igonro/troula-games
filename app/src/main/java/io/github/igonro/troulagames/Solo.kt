@@ -235,7 +235,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         val failed = failed(player)
         if (mine.size == challenges.size) {
             hint(lastRound(player))
-            card(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
+            display(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
             if (onePhone) main("Listo", act("seen" to true))
             return
         }

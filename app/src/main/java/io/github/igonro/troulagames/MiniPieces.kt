@@ -82,11 +82,10 @@ fun Signal(block: JSONObject, send: (JSONObject) -> Unit) {
 fun Stopwatch(block: JSONObject, send: (JSONObject) -> Unit) {
     val second = block.getInt("second")
     val target = block.getInt("target")
-    val side = rememberFill(200.dp, 360.dp)
     val measurer = rememberTextMeasurer()
     val ink = Ink
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val size = minOf(maxWidth * 0.8f, side)
+        val size = rememberFill(200.dp, minOf(maxWidth * 0.8f, 360.dp))
         Canvas(Modifier.size(size).tap(block.optJSONObject("act"), if (second >= 0) "Segundo $second de $target" else "¿En qué segundo vas? Para en el $target", send)) {
             val r = this.size.minDimension / 2 * 0.86f
             val c = center + Offset(0f, this.size.minDimension * 0.06f)

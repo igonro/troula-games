@@ -548,7 +548,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")
             hint(if (success) "Os sobraban $seconds segundos." + if (missions + 1 < MOST_MODULES) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
             grid(modules.size, modules.mapIndexed { index, it -> Cell(it.icon, sub = it.name, mark = if (index < fixed) Mark.RIGHT else Mark.WRONG, says = "${it.name}, " + if (index < fixed) "arreglada" else "sin arreglar") }, look = "keys")
-            card("$missions", if (missions == 1) "misión superada" else "misiones superadas")
+            display("$missions", if (missions == 1) "misión superada" else "misiones superadas")
             if (player == 0 && !success) hint("¿Se ha ido alguien? Sal con la flecha de arriba y empezad otra partida sin él.")
             between(player, if (success) "Siguiente misión" else "Volver a intentarlo")
             return

@@ -74,7 +74,42 @@ input[type=text] {
 }
 input[type=text]:focus { outline: 2px solid var(--primary); }
 input.wrong { border-color: var(--error); }
-canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; border-radius: 20px; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; border-radius: 20px; }
+.sketch { border-radius: 20px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,.25); flex: none; }
+.sketch::before { content: ''; display: block; height: 16px; background: linear-gradient(#8E97A3, #8E97A3) center top / 100% 0 no-repeat, radial-gradient(circle at 11px 10.5px, #4A3A2A 3px, transparent 3.5px) 0 0 / 22px 16px, linear-gradient(90deg, transparent 9.7px, #8E97A3 9.7px 12.3px, transparent 12.3px) 0 0 / 22px 10px repeat-x, #EDE3CB; }
+.sketch canvas { border-radius: 0; }
+.sketch.fit { align-self: center; width: min(100%, max(230px, calc(100dvh - 350px))); }
+.sketch.small { align-self: center; width: min(68%, max(190px, calc(100dvh - 440px))); }
+/* Un hueco de papel por letra. */
+.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+.slots > span { display: flex; gap: 4px; font: 22px Lilita, sans-serif; }
+.slots i { width: var(--slot); height: calc(var(--slot) * 1.15); border-radius: 5px; background: #FFFCF3; box-shadow: inset 0 -3px 0 #D9CFB8; }
+.guesses { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.guesses > span { display: flex; align-items: center; gap: 6px; padding: 3px 12px 3px 3px; border-radius: 99px; background: #FFFCF3; color: var(--ink); font-weight: 500; max-width: 100%; }
+.guesses > .hit { background: #3FD3A5; }
+.guesses .ptoken { width: 26px; height: 26px; font-size: 13px; }
+.author { display: flex; align-items: center; gap: 8px; font: 18px Lilita, sans-serif; }
+.author .ptoken { width: 30px; height: 30px; font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.legend > span { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border-radius: 99px; background: #FFFCF3; color: var(--ink); font: 17px Lilita, sans-serif; }
+.legend > .now { box-shadow: 0 0 0 3px #FFCB3D; }
+.legend > .fake { background: #E8857F; }
+.answer { color: #FFCB3D; text-align: center; font: 27px/1.1 Lilita, sans-serif; margin: 0; }
+.bulbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+.bulbs svg { height: var(--b); }
+.cans { display: block; align-self: center; height: 110px; flex: none; }
+.rocket { display: block; align-self: center; flex: 1 1 0; min-height: 170px; max-height: 380px; width: 100%; }
+.rocket .flame { transform-origin: 50px 84px; animation: burning .42s ease-in-out infinite alternate; }
+@keyframes burning { from { transform: scaleY(.85); } to { transform: scaleY(1.15); } }
+.rocket .half { animation: apart .45s ease-out; }
+@keyframes apart { from { transform: none; } }
+.versus { display: flex; align-items: center; justify-content: space-evenly; }
+.versus > div { width: 112px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.versus .crown { height: 36px; font-size: 26px; }
+.versus .ptoken { width: 92px; height: 92px; font-size: 46px; }
+.versus .lost .ptoken { opacity: .4; }
+.versus b { font: 21px Lilita, sans-serif; margin-top: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.versus > span { color: #FFCB3D; display: flex; }
 canvas.draws { touch-action: none; cursor: crosshair; }
 .pens { display: flex; justify-content: space-between; }
 .pens { align-items: flex-end; }
@@ -105,13 +140,20 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .person.missing .ptoken::after { content: '…'; background: #fff; line-height: 16px; }
 .person > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes beat { to { transform: translateY(-5px); } }
-.track { position: relative; display: grid; grid-template: repeat(7, 1fr) / repeat(7, 1fr); aspect-ratio: 1; }
-.tile { margin: 2px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; color: var(--ink); min-width: 0; font: bold min(20px, 5vw) system-ui, sans-serif; }
-.tile.star { box-shadow: 0 0 0 3px #FFCB3D; }
-.tile .mark { position: absolute; top: -3px; right: -3px; background: #FFCB3D; border-radius: 50%; display: flex; }
-.center-area { grid-area: 2 / 2 / 7 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 6px; overflow: hidden; }
+.track { position: relative; display: grid; grid-template: repeat(8, 1fr) / repeat(6, 1fr); flex: none; height: clamp(304px, calc(100dvh - 300px), min(calc((100vw - 32px) * 1.4), 795px)); }
+.fair { position: absolute; left: 8.33%; right: 8.33%; top: 6.25%; bottom: 6.25%; background: radial-gradient(#6A3FA8, #3A2378 60%, #241552); }
+.fair svg { position: absolute; left: 10%; top: 7.14%; width: 80%; overflow: visible; }
+.bulb { animation: glow .9s ease-in-out infinite alternate; }
+.bulb:nth-of-type(even) { animation-direction: alternate-reverse; }
+@keyframes glow { from { opacity: .15; } to { opacity: .45; } }
+.square { margin: 1.5px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; color: #fff; min-width: 0; min-height: 0; font: bold min(20px, 5vw) system-ui, sans-serif; box-shadow: inset 0 -4px 0 #0006, inset 0 10px 14px #ffffff38; }
+.square > svg { height: 62%; width: auto; }
+.square.star { box-shadow: 0 0 0 3px #FFCB3D, inset 0 -4px 0 #0006; z-index: 1; }
+.square .mark { position: absolute; top: -5px; right: -5px; background: #FFCB3D; border: 1.5px solid var(--ink); border-radius: 50%; display: flex; color: var(--ink); padding: 1px; }
+.center-area { grid-area: 2 / 2 / 8 / 6; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 30px 8px 6px; overflow: hidden; }
 .center-area .big { font-size: 27px; }
-.piece { position: absolute; transition: left .25s, top .25s; }
+.center-area .hint, .center-area p { font-size: 14px; line-height: 1.2; }
+.piece { position: absolute; transition: left .25s, top .25s; filter: drop-shadow(0 3px 3px #0008); }
 .token { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); font: bold 13px system-ui, sans-serif; flex: none; }
 .dice { display: flex; gap: 12px; }
 .die { width: 80px; height: 80px; border-radius: 18px; background: linear-gradient(#fff, #F4EEDF); border: 1px solid #BDB29A; box-shadow: 0 5px 0 #D9CFB8, 0 7px 10px rgba(0,0,0,.25); color: var(--ink); font: 44px/76px Lilita, sans-serif; }
@@ -209,11 +251,12 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 #app.console { background: linear-gradient(#242A32, #14181D) fixed; --edge: #14181D; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
 #app.paper { background: linear-gradient(#FBF6EA, #F4ECD8) fixed; --edge: #F4ECD8; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
 #app[class] header { background: transparent; }
-#app[class] footer { background: linear-gradient(#0000, var(--edge) 24px); }
+#app[class] footer { background: var(--edge); }
+#app[class] footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(#0000, var(--edge)); pointer-events: none; }
 #app[class] .strip.wait { background: var(--strong-panel); color: var(--text); }
 #app[class] .dialog { background: var(--edge); }
 /* La ruleta: gajos, clavijas, buje y puntero. */
-.corro { position: relative; align-self: center; flex: 1 1 0; min-height: 250px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; }
+.corro { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; }
 .corro .ground { position: absolute; border-radius: 50%; }
 .corro.house .ground { background: #E8D3A033; }
 .corro.chair .ground { background: radial-gradient(#B07A48, #7A4B26); border: 3px solid #5A3418; box-shadow: 0 6px 12px #0006; }
@@ -228,7 +271,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .sign { align-self: center; background: linear-gradient(#D9A86C, #B98144); border: 3px solid #6B4226; border-radius: 8px; padding: 12px 16px; color: var(--ink); text-align: center; box-shadow: 0 4px 8px #0005; margin: 0; }
 .pen { background: #ffffff22; border: 5px solid #8B5A2B; border-radius: 16px; padding: 12px; text-align: center; }
 .pen.wins { border-color: #FFD36B; }
-.pen h3 { margin: 0 0 6px; font-size: 20px; }
+.pen h3 { margin: 0 0 6px; font: 20px Lilita, sans-serif; }
 .flock { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
 .lamb { width: 64px; display: flex; flex-direction: column; align-items: center; font-size: 12px; }
 .lamb svg { width: 48px; height: 48px; }
@@ -249,7 +292,9 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .row.center { justify-content: center; gap: 16px; }
 .sheet { border-left: 2px solid #D32F2F99; padding-left: 8px; display: flex; flex-direction: column; gap: 6px; }
 .sheet label, .sheet .field { background: transparent; }
-.sheet input { background: transparent; border: 0; border-bottom: 1.5px solid #3D7BD9aa; border-radius: 0; color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
+.sheet label { gap: 0; font-size: 14px; }
+.sheet .line:disabled { opacity: 1; }
+.sheet input { min-height: 40px; padding: 2px 6px; background: transparent; border: 0; border-bottom: 1.5px solid #3D7BD9aa; border-radius: 0; color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
 .sheet .line { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-bottom: 1.5px solid #3D7BD955; border-radius: 0; padding: 0 4px; color: var(--text); text-align: left; }
 .sheet .line .ptoken { width: 28px; height: 28px; font-size: 14px; }
 .sheet .line .said { flex: 1; display: flex; flex-direction: column; }
@@ -272,19 +317,20 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .nline .pin { position: absolute; top: 8px; width: 24px; height: 38px; transform: translateX(-50%); background: radial-gradient(circle at 50% 9px, #FFCB3D 8px, #1B1240 8px 10px, transparent 10px), linear-gradient(#0000 16px, #0000 16px); }
 .nline .pin::after { content: ''; position: absolute; left: 0; top: 16px; width: 24px; height: 22px; background: #FFCB3D; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .nline .stem { position: absolute; top: 46px; width: 1.5px; background: var(--text); opacity: .35; }
-.nline .mark { position: absolute; width: 56px; margin-left: -28px; display: flex; flex-direction: column; align-items: center; }
+.nline .mark { position: absolute; margin-left: -14px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.nline .mark.end { transform: translateX(calc(-100% + 28px)); flex-direction: row-reverse; }
 .nline .mark .ptoken { width: 28px; height: 28px; font-size: 14px; }
-.nline .mark small { font-size: 11px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.nline .mark small { font-size: 14px; font-weight: bold; }
 .tiles { display: flex; flex-direction: column; gap: 8px; }
 .tile { min-height: 56px; padding: 8px 12px; border: 0; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #fff; text-align: left; font: inherit; box-shadow: 0 4px 8px #0005; }
 .tile.q0 { background: #E5484D; } .tile.q1 { background: #3E7BFA; } .tile.q2 { background: #F5B82E; color: var(--ink); } .tile.q3 { background: #2EB67D; }
-.tile:disabled { cursor: default; }
+.tile:disabled { cursor: default; opacity: 1; }
 .tile i { font-style: normal; font-size: 24px; }
 .tile > span { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .tile b { font-size: 18px; }
 .tile em { font-style: normal; font-size: 26px; font-weight: 900; }
 .tile.right { box-shadow: 0 0 0 4px #8CFFB9; } .tile.wrong { box-shadow: 0 0 0 4px var(--ink); } .tile.chosen { box-shadow: 0 0 0 4px #fff; }
-.tile.dim { opacity: .35; box-shadow: none; }
+.tile.dim, .tile.dim:disabled { opacity: .35; box-shadow: none; }
 .tile .fell { display: flex; flex-wrap: wrap; gap: 3px; }
 .tile .fell .ptoken { width: 22px; height: 22px; font-size: 11px; }
 .timebar { height: 10px; border-radius: 5px; background: #ffffff33; overflow: hidden; }
@@ -335,7 +381,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .corro .name { font-size: 12px; max-width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .corro .me .name { font-weight: 900; color: var(--primary); }
 .corro .chair .shape b { position: absolute; color: var(--ink); font-size: 18px; }
-.wheel { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wheel { position: relative; align-self: center; flex: 1 1 0; min-height: 130px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
 .wheel .disc { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 6px 18px #0006; display: block; }
 .wheel .disc text { font-family: system-ui, sans-serif; }
 .wheel .hub { position: absolute; left: 37%; top: 37%; width: 26%; height: 26%; border-radius: 50%; background: radial-gradient(#FFF1C2, #E0B04A); border: 3px solid #3A2A12; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1B1240; font-size: clamp(12px, 4.5vw, 26px); }
@@ -344,10 +390,11 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 /* Marcador: la ficha de cada persona con lo que lleva; al final, un podio. */
 .scores { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .scores h3 { margin: 0; font-size: 16px; color: var(--soft); }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chip { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
 .chip.me { box-shadow: inset 0 0 0 2px var(--primary); }
 .chip > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.15; }
+.chip b { font-size: 15px; }
 .chip small { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ptoken { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
 .ptoken.me { border: 3px solid var(--primary); }
@@ -366,6 +413,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 @keyframes rise { from { transform: scaleY(0); } }
 /* Carta con una palabra: papel con el marco del color del juego. */
 .card { background: #FFFCF3; color: var(--ink); border: 7px solid var(--game); box-shadow: 0 3px 10px #0003; }
+.card.small { padding: 10px 12px; } .card.small .big { font-size: 21px; }
 .card.quiet { background: #FFFCF3; color: var(--ink); border-color: var(--strong-panel); }
 .card .sub, .card p { color: #5E5646; }
 /* Cartas de baraja. --w es el ancho. */
@@ -427,7 +475,7 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 /* Cuadro de mandos de Houston. */
 .metal { background: linear-gradient(#39414D, #262B33); border-radius: 16px; padding: 10px 0; }
 .wire { display: block; width: 100%; height: 54px; padding: 0; border: 0; min-height: 0; background: none; border-radius: 0; touch-action: manipulation; }
-.wire { position: relative; }
+.wire { position: relative; } .wire:disabled { opacity: 1; }
 .wire svg { display: block; width: 100%; height: 100%; }
 .wire .tag { position: absolute; left: 58px; top: 50%; transform: translateY(-50%); background: #fff; color: var(--ink); border-radius: 6px; padding: 1px 6px; font: bold 15px/1.4 system-ui, sans-serif; }
 .wire .end { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
@@ -447,7 +495,7 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .blast svg { position: absolute; width: 170px; height: 170px; animation: blast .5s cubic-bezier(.3, 1.6, .5, 1); }
 .blast h2 { position: relative; color: #1B1530; margin: 0; }
 @keyframes blast { from { transform: scale(.2); } }
-.ring { position: relative; align-self: center; flex: 1 1 0; min-height: 250px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; container-type: inline-size; }
+.ring { position: relative; align-self: center; flex: 1 1 0; min-height: 230px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; container-type: inline-size; }
 .ring .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
 .ring .middle b { color: #FFCB3D; font: 20px/1.1 Lilita, sans-serif; }
 .ring .middle p { margin: 0; line-height: 1.2; font-weight: 500; }
@@ -480,6 +528,7 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .keypad { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 .keypad .key { min-height: 42px; font-size: 20px; }
 .keypad .keys3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+@media (max-height: 700px) { .keypad .lcd small { display: none; } .lamps { padding: 0; } .lamps div { gap: 0; } .keypad .keys3 { grid-template-columns: repeat(6, 1fr); } .keypad .keys3 .key { min-height: 48px; } .keypad .keys3 :nth-child(10) { grid-area: 1 / 6; } }
 .key, .cell.keys { background: linear-gradient(#FBFBFD, #DCDDE3); color: var(--ink); border: 0; border-radius: 10px; box-shadow: 0 4px 0 #9EA4AE; min-height: 52px; font: bold 24px system-ui, sans-serif; touch-action: manipulation; position: relative; margin-bottom: 4px; }
 .cell.flat.keys { font-size: 15px; line-height: 1.15; padding: 2px 4px; }
 .key:active, button.cell.keys:active { transform: translateY(3px); box-shadow: 0 1px 0 #9EA4AE; }
@@ -549,10 +598,10 @@ button.cell.sea { border: 1px solid #ffffff80; }
 .speech > div:first-child { display: flex; flex-direction: column; align-items: center; width: 76px; flex: none; }
 .speech .ptoken { width: 48px; height: 48px; font-size: 24px; }
 .speech > div:first-child small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
-.said { position: relative; margin-left: 13px; padding: 10px 18px; border-radius: 18px; background: #FFFCF3; color: var(--ink); text-align: center; box-shadow: 0 3px 7px #0004; }
-.said::before { content: ''; position: absolute; left: -13px; top: calc(50% - 11px); border: 11px solid transparent; border-left: 0; border-right: 14px solid #FFFCF3; }
-.said b { font: 26px/1.15 Lilita, sans-serif; display: block; }
-.said small { color: #5E5646; font-size: 14px; }
+.bubble { position: relative; margin-left: 13px; padding: 10px 18px; border-radius: 18px; background: #FFFCF3; color: var(--ink); text-align: center; box-shadow: 0 3px 7px #0004; }
+.bubble::before { content: ''; position: absolute; left: -13px; top: calc(50% - 11px); border: 11px solid transparent; border-left: 0; border-right: 14px solid #FFFCF3; }
+.bubble b { font: 26px/1.15 Lilita, sans-serif; display: block; }
+.bubble small { color: #5E5646; font-size: 14px; }
 /* El tapete y el montón de cada uno. */
 .piles { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: 8px; }
 .pile { display: flex; flex-direction: column; gap: 6px; padding: 7px; min-height: 0; border-radius: 12px; border: 1.5px solid var(--mat); background: color-mix(in srgb, var(--mat) 34%, #10261Cd0); color: var(--text); font: inherit; text-align: left; }
@@ -567,8 +616,8 @@ button.cell.sea { border: 1px solid #ffffff80; }
 /* La carpeta de El detective. */
 .casefile .tab { display: inline-block; margin-left: 14px; padding: 5px 16px; border-radius: 10px 10px 0 0; background: #E0B878; color: var(--ink); font-weight: 900; }
 .folder { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; border-radius: 10px; background: linear-gradient(#E0B878, #CB9F5C); box-shadow: 0 4px 9px #0005; color: var(--ink); }
-.sheet { padding: 18px 16px 14px; background: #FFFCF3; box-shadow: 0 1px 4px #0005; display: flex; flex-direction: column; gap: 8px; }
-.sheet h2 { margin: 0 26px 0 0; font: 26px/1.1 Lilita, sans-serif; color: var(--ink); }
+.casepage { padding: 18px 16px 14px; background: #FFFCF3; box-shadow: 0 1px 4px #0005; display: flex; flex-direction: column; gap: 8px; }
+.casepage h2 { margin: 0 26px 0 0; font: 26px/1.1 Lilita, sans-serif; color: var(--ink); }
 .folder p { margin: 0; line-height: 1.35; white-space: pre-line; }
 .secretly { border: 2px solid #B3261E; border-radius: 4px; padding: 8px 10px; }
 .secretly b { color: #B3261E; font-size: 14px; }
@@ -840,7 +889,7 @@ function paint(canvas, strokes) {
 }
 
 /** Lienzo. Con onStroke se puede dibujar con el color pen. */
-function pad(strokes, pen, onStroke) {
+function pad(strokes, pen, onStroke, small) {
   const props = {
     width: 800, height: 800, key: onStroke ? 'draw' : 'watch', class: onStroke ? 'draws' : '', role: 'img', 'aria-label': t.drawing,
     after: canvas => {
@@ -882,7 +931,8 @@ function pad(strokes, pen, onStroke) {
     }
     props.onpointerup = props.onpointercancel = finish
   }
-  return h('canvas', props)
+  // La hoja de un cuaderno con su espiral.
+  return h('div', { class: 'sketch' + (small ? small === true ? ' small' : ' ' + small : ''), key: small ? 'small' : 'full' }, h('canvas', props))
 }
 
 const penPicker = () => h('div', { class: 'pens' }, pens.filter(it => it.name).map((it, i) => h('button', {
@@ -960,15 +1010,11 @@ const team = (code, ...children) => h('div', { class: 'team', style: `background
 
 // ——— Modo Esmorga: el tablero y los minijuegos que solo existen dentro de él ———
 
-const SPECIAL = '#3B2A85'
 const FACE_MS = 640
 const WALK_MS = 260
 const teamNames = game => game.sides.some(it => it.members.length > 1)
 const sideName = (game, side) => teamNames(game) ? party.teams[side] : game.names[game.sides[side].members[0]]
-const cellOf = square => {
-  const along = square % 6
-  return [[along, 0], [6, along], [6 - along, 6], [0, 6 - along]][Math.floor(square / 6)]
-}
+const cellOf = square => square < 5 ? [square, 0] : square < 12 ? [5, square - 5] : square < 17 ? [17 - square, 7] : [0, 24 - square]
 
 function token(game, side, size) {
   const name = game.names[game.sides[side].members[0]]
@@ -976,19 +1022,27 @@ function token(game, side, size) {
   return h('div', { class: 'token', style: `width:${size}px;height:${size}px;background:${party.sides[side]}` }, !teamNames(game) && initial)
 }
 
+/** Los colores de las casillas que no son un minijuego. */
+const TILES = { COINS: '#1F8A5B', LOSE: '#9C2B3B', SURPRISE: '#7A4DE0', DUEL: '#2B2440', GIFT: '#B0357E', QUIZ: '#1F5FB8' }
 function tile(square, index, game) {
   const [column, row] = cellOf(index)
-  const paint = games[square] ? games[square].color : SPECIAL
+  const paint = games[square] ? games[square].color : TILES[square]
   const content = games[square] ? icon(square, '58%') : {
-    COINS: h('span', { style: 'color:#FFCB3D' }, '+' + limits.tileCoins), LOSE: h('span', { style: 'color:#E8857F' }, '−' + limits.tileCoins),
-    SURPRISE: h('span', { style: 'color:#fff' }, '?'), DUEL: h('span', { style: 'color:#FFCB3D;display:flex' }, icon('DUEL', 24)),
-    GIFT: h('span', { style: 'color:#FF94CB;display:flex' }, icon('GIFT', 24)),
-    QUIZ: h('span', { style: `color:${party.quizColor};display:flex` }, icon('PREGUNTAS', 24)),
+    COINS: h('span', null, '+' + limits.tileCoins), LOSE: h('span', null, '−' + limits.tileCoins), SURPRISE: h('span', { style: 'font-size:26px' }, '?'),
+    DUEL: h('span', { style: 'color:#FFCB3D;display:flex' }, icon('DUEL', 26)), GIFT: icon('GIFT', 26), QUIZ: icon('PREGUNTAS', 26),
   }[square]
   const star = game.stars.includes(index)
-  return h('div', { class: star ? 'tile star' : 'tile', style: `grid-area:${row + 1}/${column + 1};background:${paint}` },
-    content, star && h('span', { class: 'mark' }, icon('STAR', 20)))
+  return h('div', { class: star ? 'square star' : 'square', style: `grid-area:${row + 1}/${column + 1};background:${paint}${games[square] ? ';color:var(--ink)' : ''}` },
+    content, star && h('span', { class: 'mark' }, icon('STAR', 18)))
 }
+
+/** La plaza en fiestas, en medio del tablero, con sus tiras de bombillas. */
+const fair = () => h('div', { class: 'fair', 'aria-hidden': 'true' }, h('svg', { viewBox: '0 0 200 40' }, [0, 100].map((from, half) => [
+  h('path', { d: `M${from} 2Q${from + 50} 44 ${from + 100} 2`, stroke: '#120A2E', 'stroke-width': 1.4, fill: 'none' }),
+  [0.1, 0.3, 0.5, 0.7, 0.9].map((at, i) => {
+    const color = ['#FFCB3D', '#FF7D6E', '#63BDFF', '#3FD3A5', '#FF94CB'][(i + half * 2) % 5], x = from + at * 100, y = 6 + 84 * at * (1 - at)
+    return [h('circle', { class: 'bulb', cx: x, cy: y, r: 9, fill: color }), h('circle', { cx: x, cy: y, r: 3.6, fill: mix(color, '#ffffff', 0.25) })]
+  })])))
 
 function track(game, walked, center) {
   const current = game.turn % game.sides.length
@@ -996,20 +1050,24 @@ function track(game, walked, center) {
     const [column, row] = cellOf((side.square + (i === current ? walked : 0)) % game.board.length)
     // Las fichas que coinciden se reparten por la casilla.
     const place = game.sides.slice(0, i).filter(it => it.square === side.square).length
-    const left = (column + 0.04 + 0.23 * (place % 3)) / 7
-    const bottom = (row + 0.96 - 0.24 * Math.floor(place / 3)) / 7
-    return h('div', { class: 'piece', style: `left:${100 * left}%;top:calc(${100 * bottom}% - ${i === current ? 28 : 22}px);z-index:${i === current ? 1 : 0}` }, token(game, i, i === current ? 28 : 22))
+    const left = (column + 0.05 + 0.2 * (place % 3)) / 6
+    const bottom = (row + 0.9 - 0.24 * Math.floor(place / 3)) / 8
+    const size = i === current ? 30 : 23
+    return h('div', { class: 'piece', style: `left:${100 * left}%;top:calc(${100 * bottom}% - ${size}px);z-index:${i === current ? 3 : 2}` }, token(game, i, size))
   })
-  return h('div', { class: 'track' }, game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
+  return h('div', { class: 'track' }, fair(), game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
 }
 
-const standings = (game, order, gains) => panel((order || game.sides.map((_, i) => i)).map(i => {
-  const side = game.sides[i]
-  const details = [teamNames(game) && side.members.map(it => game.names[it]).join(', '), side.item && party.items[side.item].title].filter(Boolean)
-  return h('div', { class: 'score' }, token(game, i, 28), h('div', { class: 'who' }, h('strong', null, sideName(game, i)), h('small', null, details.join(' · '))),
-    gains && h('span', { class: gains[i] < 0 ? 'count error' : 'count accent' }, gains[i] < 0 ? '−' + -gains[i] : '+' + gains[i]),
-    h('span', { class: 'count' }, icon('STAR', 20), side.stars), h('span', { class: 'count' }, icon('COIN', 18), side.coins))
-}))
+/** Marcador con la ficha de cada bando: sus estrellas, sus monedas y si guarda un regalo. */
+function standings(game, order, gains, podium) {
+  const ahead = side => game.sides.filter(it => it.stars > side.stars || it.stars === side.stars && it.coins > side.coins).length
+  return drawn.scores({
+    podium, lines: (order || game.sides.map((_, i) => i)).map(i => {
+      const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
+      return { text: name, value: `⭐${side.stars} 💰${side.coins}${side.item ? ' 🎁' : ''}`, place: podium ? 1 + ahead(side) : 0, gain: gains ? gains[i] : 0, color: party.sides[i], initial: initialOf(name) }
+    }),
+  })
+}
 
 const otherSides = game => game.sides.map((_, i) => i).filter(i => i !== game.turn % game.sides.length)
 const rivals = (game, onSelect) => h('div', { class: 'two' }, otherSides(game)
@@ -1134,6 +1192,50 @@ function dial(target, needles) {
     h('circle', { cx: 100, cy: 100, r: 10, fill: '#2B2440' }), h('circle', { cx: 100, cy: 100, r: 6, fill: '#8E87A8' }))
 }
 
+const colorOf = name => party.sides[Math.max(0, room.players.findIndex(it => it.name === name)) % party.sides.length]
+/** Dos personas frente a frente, con el rayo entre las dos. */
+const versusPiece = (names, notes = [], winner = null) => h('div', { class: 'versus' }, names.flatMap((name, i) => [
+  i === 1 && h('span', null, icon('DUEL', 64)),
+  h('div', { class: winner !== null && winner !== name ? 'lost' : '' }, h('span', { class: 'crown' }, winner === name ? '👑' : ''),
+    h('span', { class: 'ptoken', style: `background:${colorOf(name)}` }, initialOf(name)), h('b', null, name), notes[i] && h('span', null, notes[i])),
+]))
+const author = name => h('div', { class: 'author' }, h('span', { class: 'ptoken', style: `background:${colorOf(name)}` }, initialOf(name)), name)
+/** Un hueco de papel por cada letra de una palabra tapada, que llega como «_ _   _ _ _». */
+function letterSlots(masked) {
+  const words = [...masked].filter((_, i) => i % 2 === 0).join('').split(' ').filter(Boolean)
+  const slot = Math.min(28, (Math.min(innerWidth, 600) - 40) / Math.max(...words.map(it => it.length)) - 4)
+  return h('div', { class: 'slots', role: 'img', 'aria-label': 'Palabra de ' + words.map(it => `${[...it].filter(c => c === '_').length} letras`).join(' y '), style: `--slot:${slot}px` },
+    words.map(word => h('span', null, [...word].map(letter => letter === '_' ? h('i') : letter))))
+}
+const guessChips = guesses => h('div', { class: 'guesses' }, guesses.map(it => h('span', { class: it.hit ? 'hit' : '', role: 'img', 'aria-label': it.hit ? f(t.dibuja_guessed, it.name) : `${it.name}: ${it.text}` },
+  h('span', { class: 'ptoken', style: `background:${colorOf(it.name)}` }, initialOf(it.name)), it.hit ? '✓' : it.text)))
+/** Dos botes unidos por una cuerda. */
+const cans = () => h('svg', { class: 'cans', viewBox: '0 0 300 100', 'aria-hidden': 'true' },
+  h('path', { d: 'M35 42C110 125 190 125 265 42', stroke: '#F3E6C2', 'stroke-width': 3.5, fill: 'none' }),
+  [[24, -14, '#E5484D'], [276, 14, '#3E7BFA']].map(([x, tilt, label]) => h('g', { transform: `translate(${x} 42) rotate(${tilt})` },
+    h('path', { d: 'M-22 -31V31A22 7 0 0 0 22 31V-31Z', fill: '#A9B3BF' }), h('path', { d: 'M-12 -31V37H-2V-31Z', fill: '#E6EBF0' }), h('rect', { x: -22, y: -16, width: 44, height: 31, fill: label }), h('rect', { x: -14, y: -16, width: 6, height: 31, fill: '#ffffff59' }),
+    h('ellipse', { cx: 0, cy: -31, rx: 22, ry: 7, fill: '#59626E', stroke: '#DDE3E9', 'stroke-width': 2.5 }))))
+/** La nave en el espacio o, si ha explotado, partida entre llamas. */
+function rocket(broken) {
+  const body = 'M50 2C75 21.5 70 62 62 82H38C30 62 25 21.5 50 2Z', w = 34
+  const stars = Array.from({ length: 28 }, (_, i) => h('circle', { cx: i * 61 % 100 * 3 - 100, cy: i * 37 % 97, r: 0.5 + i % 3 * 0.35, fill: '#fff', opacity: 0.35 + i % 3 * 0.25 }))
+  const nose = [h('path', { d: 'M50 2C65 14 68.5 31 67.5 47H32.5C31.5 31 35 14 50 2Z', fill: '#EEF2F6' }), h('path', { d: 'M50 2C57 8 61.6 14 64.4 20H35.6C38.4 14 43 8 50 2Z', fill: '#D9433B' }), h('circle', { cx: 50, cy: 33, r: 8.5, fill: '#59636F' }), h('circle', { cx: 50, cy: 33, r: 6.4, fill: '#2B4A6B' }), h('circle', { cx: 47.6, cy: 31, r: 2.4, fill: '#BFE6FFA0' })]
+  const tail = [h('path', { d: 'M64 53L86 90L62 82ZM36 53L14 90L38 82Z', fill: '#D9433B' }), h('rect', { x: 39, y: 80, width: 22, height: 6, rx: 1, fill: '#59636F' }), h('path', { d: 'M32.5 47H67.5C66.8 60 65 74 62 82H38C35 74 33.2 60 32.5 47Z', fill: '#DDE3EA' }), h('path', { d: 'M33.6 62H66.4L65.6 66.5H34.4Z', fill: '#7FD6FF' })]
+  return h('svg', { class: 'rocket', viewBox: '0 0 100 104', style: 'overflow:visible', 'aria-hidden': 'true' }, stars,
+    broken ? [h('g', { transform: 'translate(50 52)' }, h('path', { d: starPath(12, 50, 31), fill: '#D9433B' }), h('path', { d: starPath(12, 39, 24), fill: '#FF8A3D' }), h('path', { d: starPath(10, 26, 16), fill: '#FFCB3D' })),
+      h('g', { class: 'half', style: 'transform:translate(-28px,-4px) rotate(-28deg) scale(.8);transform-origin:50px 50px' }, nose), h('g', { class: 'half', style: 'transform:translate(28px,6px) rotate(24deg) scale(.8);transform-origin:50px 50px' }, tail)]
+      : [h('g', { class: 'flame' }, h('path', { d: 'M38 84Q40 98 50 112Q60 98 62 84Z', fill: '#FF8A3D' }), h('path', { d: 'M44 84Q45 93 50 101Q55 93 56 84Z', fill: '#FFE27A' })), tail, nose])
+}
+
+/** Bombillas en fila: las primeras, encendidas. Una sola se ve grande. */
+const bulbs = (lit, total) => h('div', { class: 'bulbs', 'aria-hidden': 'true', style: `--b:${total === 1 ? 170 : total <= 5 ? 84 : 60}px` }, Array.from({ length: total }, (_, i) => {
+  const on = i < lit
+  return h('svg', { viewBox: '0 0 78 100', style: 'overflow:visible' }, on && [44, 36].map(r => h('circle', { cx: 39, cy: 40, r, fill: '#FFE27A33' })),
+    h('path', { d: 'M27 76C26 66 11 57 11 40C11 3 67 3 67 40C67 57 52 66 51 76Z', fill: on ? '#FFD95E' : '#74877E', stroke: '#1B124080', 'stroke-width': 1.4 }), on && h('ellipse', { cx: 39, cy: 38, rx: 16, ry: 17, fill: '#FFF7D0B0' }),
+    h('path', { d: 'M32 74L29 43L39 51L49 43L46 74', fill: 'none', stroke: on ? '#E07B1A' : '#3F4F47', 'stroke-width': 2 }), !on && h('path', { d: 'M45 15L52 30L43 37', fill: 'none', stroke: '#3F4F47', 'stroke-width': 1.4 }),
+    [0, 1, 2].map(k => h('rect', { x: 26 + k * 1.4, y: 77 + k * 7, width: 26 - k * 2.8, height: 6, rx: 1.7, fill: k % 2 ? '#8E97A3' : '#B9C2CC' })))
+}))
+
 /** Cuándo se puso verde en esta pantalla. */
 let greenAt = 0
 function duel(view) {
@@ -1152,14 +1254,14 @@ function duel(view) {
   }
   if (phase !== 'END') {
     return {
-      content: [big(versus), hint(plays ? t.duel_room_help : t.duel_watch), phase === 'READY' && (done || !plays) && waiting(view.waiting)],
+      content: [versusPiece(names), hint(plays ? t.duel_room_help : t.duel_watch), phase === 'READY' && (done || !plays) && waiting(view.waiting)],
       actions: phase === 'READY' && plays && !done && mainButton(t.done, () => send({ done: true })),
     }
   }
   return {
     content: [
       big(view.winner ? f(t.winner, view.winner) : t.tie), view.early && hint(f(t.duel_early, view.early)),
-      names.map((name, i) => view.times[i] >= 0 && hint(f(t.duel_time, name, view.times[i]))),
+      versusPiece(names, view.times.map(time => time >= 0 ? f(t.duel_time, time) : ''), view.winner),
     ],
     actions: hostContinues(),
   }
@@ -1676,7 +1778,7 @@ function seatsPiece(it) {
 }
 const speechPiece = it => h('div', { class: 'speech', role: 'img', 'aria-label': `${it.name}: ${it.text}. ${it.sub}` },
   h('div', null, h('span', { class: 'ptoken', style: `background:${it.color}` }, it.initial), h('small', null, it.name)),
-  h('div', { class: 'said' }, h('b', null, it.text), it.sub && h('small', null, it.sub)))
+  h('div', { class: 'bubble' }, h('b', null, it.text), it.sub && h('small', null, it.sub)))
 function pilesPiece(it, act, state) {
   return h('div', { class: 'piles', style: `--per:${it.people.length > 4 ? 3 : 2}` }, it.people.map(p => {
     const action = (p.cards.find(card => card.act) || {}).act
@@ -1690,7 +1792,7 @@ function pilesPiece(it, act, state) {
 }
 const casePiece = it => h('div', { class: 'casefile' }, h('b', { class: 'tab' }, it.number),
   h('div', { class: 'folder' + (it.stamp ? ' closed' : '') },
-    h('div', { class: 'sheet' }, h('h2', null, it.title), h('p', null, it.text),
+    h('div', { class: 'casepage' }, h('h2', null, it.title), h('p', null, it.text),
       it.solution && h('div', { class: 'secretly' }, h('b', null, it.stamp ? 'Lo que pasó' : '🤫 CONFIDENCIAL. Solo para ti'), h('p', null, it.solution))),
     it.clues.map(clue => h('p', { class: 'clue' }, '🔎 ' + clue)),
     h('svg', { class: 'clip', viewBox: '0 0 14 40', 'aria-hidden': 'true' }, h('rect', { x: 1.5, y: 1.5, width: 11, height: 37, rx: 5.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 3 }), h('rect', { x: 4.5, y: 8, width: 5, height: 24, rx: 2.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 2.4 })),
@@ -1810,7 +1912,7 @@ function blocks(view) {
     step: view.step,
     turn,
     look: view.look,
-    content: ['left' in view && seconds(view.left), shown.ui.map(paint)],
+    content: ['left' in view && seconds(view.left), (shown.ui.length || !frames.length ? shown : frames[frames.length - 1]).ui.map(paint)],
     actions: [
       pairButtons(shown.actions).map(row => {
         const one = it => it.t === 'hint' ? hint(it.text) : button(it.text,
@@ -1849,16 +1951,16 @@ const drawn = {
     const rows = []
     const placed = it.guesses.map(guess => {
       const at = x(guess.value)
-      let row = rows.findIndex(last => at - last >= 15)
+      let row = rows.findIndex(last => at - last >= 25)
       if (row < 0) { row = rows.length; rows.push(0) }
       rows[row] = at
       return { guess, at, row }
     })
     const says = [it.label, ...it.guesses.map(g => `${g.name}: ${g.text}`)].join('. ')
-    return h('div', { class: 'nline', role: 'img', 'aria-label': says, style: `height:${58 + 50 * Math.max(1, rows.length)}px` },
+    return h('div', { class: 'nline', role: 'img', 'aria-label': says, style: `height:${58 + 34 * Math.max(1, rows.length)}px` },
       h('i', { class: 'axis' }), h('i', { class: 'pin', style: `left:${x(it.answer)}%` }),
-      placed.map(({ guess, at, row }) => [h('i', { class: 'stem', style: `left:${at}%;height:${12 + 50 * row}px` }),
-        h('span', { class: 'mark', style: `left:${at}%;top:${58 + 50 * row}px` }, h('span', { class: 'ptoken', style: `background:${guess.color}` }, guess.initial), h('small', null, guess.text))]))
+      placed.map(({ guess, at, row }) => [h('i', { class: 'stem', style: `left:${at}%;height:${12 + 34 * row}px` }),
+        h('span', { class: at > 70 ? 'mark end' : 'mark', style: `left:${at}%;top:${58 + 34 * row}px` }, h('span', { class: 'ptoken', style: `background:${guess.color}` }, guess.initial), h('small', null, guess.text))]))
   },
   // Tarjetas colgadas de una línea, con huecos redondos entre ellas. Igual que Timeline en la app.
   timeline: (it, act) => h('div', { class: 'timeline' },
@@ -1941,7 +2043,9 @@ const drawn = {
       const mark = picked && it.pick && !it.repeats ? 'CHOSEN' : cell.mark
       const onclick = it.pick ? () => pick(i) : cell.act && (() => act(cell.act))
       const sub = picked && it.numbered ? state.picks.indexOf(i) + 1 : it.repeats && state.last === i ? `${state.picks.length} de ${it.pick}` : cell.sub
-      const length = Math.max(1, [...cell.text].length)
+      // Lo que tiene varias palabras se reparte en dos líneas si la casilla es apaisada.
+      const words = cell.text.split(' ').map(word => [...word].length)
+      const length = Math.max(1, it.flat && words.length > 1 ? Math.max(...words, [...cell.text].length / 1.7) : [...cell.text].length)
       // La letra se calcula para que quepa siempre.
       const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
       return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, (it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell') + (it.look ? ' ' + it.look : '') + (it.look === 'deck' && !cell.text ? ' back' : '')), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : it.look === 'slip' ? `--slip:${cell.color}` : colored(cell).slice(1) },
@@ -1971,7 +2075,7 @@ const drawn = {
   wheel: wheelPiece,
   letters(it) {
     const longest = Math.max(9, ...it.words.map(word => word.length))
-    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(32px, calc((100vw - 52px - ${3 * longest}px) / ${longest}))` },
+    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(${innerHeight < 700 ? 25 : 32}px, calc((100vw - 52px - ${3 * longest}px) / ${longest}))` },
       it.words.map(word => h('div', null, [...word].map(letter => h('span', { class: letter === '_' ? 'hidden' : '' }, letter === '_' ? '' : letter)))))
   },
   cards: (it, act, state) => {
@@ -2068,7 +2172,7 @@ const screens = {
     if (phase === 'END') {
       const order = game.sides.map((_, i) => i).sort((a, b) => game.sides[b].stars - game.sides[a].stars || game.sides[b].coins - game.sides[a].coins)
       celebrate()
-      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, order)], actions: hostContinues() }
+      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, order, null, true)], actions: hostContinues() }
     }
     if (phase === 'MOVE') {
       const roll = rolling(game, view.acts)
@@ -2081,9 +2185,9 @@ const screens = {
       step: game.turn,
       content: [
         track(game, 0, land ? land.center : [
-          hint(round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), token(game, current, 48), hint(t.esmorga_turn), big(view.name),
+          hint(round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), token(game, current, 48), hint(t.esmorga_turn), big(view.name), round <= 2 && hint(f(t.esmorga_star_price, limits.starPrice)),
         ]),
-        land ? land.content : hint(f(t.esmorga_star_price, limits.starPrice)), standings(game),
+        land && land.content, standings(game),
       ],
       actions: !view.acts ? hint(f(t.esmorga_waiting, view.name)) : land ? land.actions : turnActions(game),
     }
@@ -2174,11 +2278,11 @@ const screens = {
       return {
         step: 'end' + view.chain,
         content: [hint(f(t.telefono_count, view.chain + 1, view.chains)), big(f(t.telefono_chain, view.owner)), [...view.entries].reverse().map(it =>
-          [h('p', { class: 'soft' }, it.author), it.strokes ? pad(it.strokes) : card(it.text)])],
+          [author(it.author), it.strokes ? pad(it.strokes) : card(it.text)])],
         actions: hostContinues(),
       }
     }
-    if (view.done) return { content: waiting(view.waiting) }
+    if (view.done) return { content: [cans(), waiting(view.waiting)] }
     const key = 'step' + step
     if (step % 2 === 1) {
       const strokes = read(key, NO_STROKES)
@@ -2197,7 +2301,7 @@ const screens = {
       step,
       content: [
         hint(f(t.telefono_step, step + 1, steps)),
-        view.prompt ? pad(view.prompt.strokes) : big(t.telefono_write),
+        view.prompt ? pad(view.prompt.strokes) : [cans(), big(t.telefono_write)],
         field(view.prompt ? t.telefono_what : t.telefono_phrase, text, 100, it => write(key, it)),
         !view.prompt && button(t.telefono_idea, () => write(key, ideas[Math.floor(Math.random() * ideas.length)]), { class: 'text' }),
       ],
@@ -2212,7 +2316,7 @@ const screens = {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
-    const top = [roundOf(view), card(view.question)]
+    const top = [roundOf(view), !view.done && view.phase !== 'WRITE' ? h('div', { class: 'card small' }, big(view.question)) : card(view.question)]
     if (view.done) return { content: [top, waiting(view.waiting)] }
     if (view.phase === 'WRITE') {
       return {
@@ -2247,8 +2351,9 @@ const screens = {
     // El rebaño, como en la app: la oveja de cada uno con su lazo, y la negra con quien la tiene.
     const sheep = (i, extra) => ({ name: view.names[i], color: party.sides[i % party.sides.length], me: i === view.me, black: i === view.blackId, says: view.names[i], ...extra })
     const flock = answered => corro(view.names.map((_, i) => sheep(i, { check: answered && answered.includes(i) })), 'SHEEP', false, null)
+    const lamb = i => h('div', { class: 'lamb' + (i === view.me ? ' me' : '') }, seatDrawing('SHEEP', sheep(i)), h('span', null, view.names[i]))
     const sign = h('h2', { class: 'sign' }, view.question)
-    if (view.phase === 'END') return celebrate(), { look: 'meadow', content: [big(view.winner ? f(t.winner, view.winner) : t.tie), flock(), scores(view, true)], actions: hostContinues() }
+    if (view.phase === 'END') return celebrate(), { look: 'meadow', content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view, true), h('div', { class: 'flock' }, view.names.map((_, i) => lamb(i)))], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
     // Sin meta es una sola pregunta del Modo Esmorga.
@@ -2265,7 +2370,7 @@ const screens = {
       content: [
         top,
         view.groups.map(it => h('div', { class: 'pen' + (it.wins ? ' wins' : '') }, h('h3', null, (it.wins ? '✓ ' : '') + it.text),
-          h('div', { class: 'flock' }, it.ids.map(i => h('div', { class: 'lamb' + (i === view.me ? ' me' : '') }, seatDrawing('SHEEP', sheep(i)), h('span', null, view.names[i])))))),
+          h('div', { class: 'flock' }, it.ids.map(lamb)))),
         view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), view.tied && hint(t.rebano_tied), scores(view)],
       ],
       actions: hostContinues(),
@@ -2283,10 +2388,10 @@ const screens = {
       }, h('b', null, it.text))))
     if (phase === 'END') {
       celebrate()
-      return { content: [big(plural(t.hits, view.hits)), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
+      return { content: [big(plural(t.hits, view.hits)), bulbs(view.hits, view.rounds), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
     }
     if (phase === 'RESULT') {
-      return { content: [roundOf(view), big(view.lastHit ? t.hit : t.miss), card(word), hint(f(t.hits_so_far, plural(t.hits, view.hits)))], actions: hostContinues() }
+      return { content: [roundOf(view), bulbs(+view.lastHit, 1), big(view.lastHit ? t.hit : t.miss), h('p', { class: 'answer' }, word), hint(f(t.hits_so_far, plural(t.hits, view.hits)))], actions: hostContinues() }
     }
     const top = [roundOf(view), guesses ? big(t.pista_you_guess) : hint(f(t.pista_guesser, view.guesser))]
     if (phase === 'WRITE') {
@@ -2320,7 +2425,7 @@ const screens = {
   DIBUJA(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     if (view.phase === 'RESULT') {
-      return { content: [roundOf(view), card(view.word), scores(view), view.scored && hint(f(t.dibuja_points, view.drawer)), pad(view.strokes)], actions: hostContinues() }
+      return { content: [roundOf(view), big(view.word), pad(view.strokes, 0, null, true), scores(view), view.scored && hint(f(t.dibuja_points, view.drawer))], actions: hostContinues() }
     }
     const key = 'strokes' + view.turn
     const strokes = read(key, NO_STROKES)
@@ -2334,15 +2439,16 @@ const screens = {
     }
     return {
       step: 'turn' + view.turn,
+      turn: view.draws ? { kind: 'YOU', text: t.dibuja_you } : { kind: 'WAIT', text: f(t.dibuja_draws, view.drawer) },
       content: [
-        h('div', { class: 'row' }, h('div', null, !view.draws && hint(f(t.dibuja_draws, view.drawer)), big(view.word)), countdown(view.turn, limits.dibujaSeconds)),
+        countdown(view.turn, limits.dibujaSeconds), view.knows ? big(view.word) : letterSlots(view.word),
         view.draws ? [
           pad(strokes, read('pen', 0), it => update([...read(key, NO_STROKES), it])), penPicker(),
           h('div', { class: 'row' },
             button(t.dibuja_change, () => send({ change: true }), { class: 'text', disabled: strokes.length > 0 }),
             button(t.undo, () => update(strokes.slice(0, -1)), { class: 'text small', disabled: !strokes.length })),
-        ] : pad(view.strokes),
-        view.guesses.map(it => hint(it.hit ? f(t.dibuja_guessed, it.name) : `${it.name}: ${it.text}`)),
+        ] : pad(view.strokes, 0, null, 'fit'),
+        guessChips(view.guesses),
       ],
       actions: !view.knows && h('form', { class: 'row', onsubmit: guess },
         h('input', {
@@ -2355,7 +2461,7 @@ const screens = {
 
   CATEGORIAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
-    if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view)], actions: hostContinues() }
+    if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view, true)], actions: hostContinues() }
     // La letra dibujada a rotulador y una hoja de cuaderno, como en la app.
     const letter = big => h('div', { class: 'drawn' + (big ? '' : ' small'), role: 'heading', 'aria-level': 2 }, view.letter)
     if (view.phase === 'WRITE') {
@@ -2364,7 +2470,7 @@ const screens = {
       const fits = it => normalized(it).startsWith(view.letter.toLowerCase())
       return {
         content: [
-          h('div', { class: 'row' }, letter(true), countdown(view.round, view.seconds)),
+          letter(true), countdown(view.round, view.seconds),
           h('div', { class: 'sheet' }, view.categories.map((category, i) => field(category, draft[i], 30, value => {
             const next = draft.map((it, j) => j === i ? value : it)
             send({ draft: next })
@@ -2378,7 +2484,7 @@ const screens = {
       step: view.category,
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
-        h('div', { class: 'row center' }, letter(false), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
+        h('div', { class: 'row center' }, h('span', { style: 'flex:none' }, letter(false)), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
         h('div', { class: 'sheet' }, view.answers.map((it, i) => h('button', { class: 'line' + (it.objections > 0 ? ' struck' : ''), disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
           h('span', { class: 'ptoken', style: `background:${party.sides[i % party.sides.length]}` }, initialOf(it.name)),
           h('span', { class: 'said' }, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
@@ -2394,10 +2500,10 @@ const screens = {
     else if (view.fulfilled > doneBefore) play('hit')
     const hull = [h('p', null, t.caos_hull), bar(view.hull, 100)]
     if (view.phase === 'READY') {
-      return { content: [big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
+      return { content: [rocket(false), big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
     }
     if (view.phase === 'END') {
-      return { content: [big(t.caos_end), hint(f(t.caos_reached, view.level)), hint(plural(t.caos_total, view.total))], actions: hostContinues() }
+      return { content: [rocket(true), big(t.caos_end), hint(f(t.caos_reached, view.level)), hint(plural(t.caos_total, view.total))], actions: hostContinues() }
     }
     const { name, kind, value, id, ms } = view.order
     const order = kind === 'BUTTON' ? f(t.caos_press, name) : kind === 'LEVEL' ? f(t.caos_set, name, value) : f(value ? t.caos_turn_on : t.caos_turn_off, name)
@@ -2486,10 +2592,8 @@ const screens = {
     return {
       content: [
         celebrate(), big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
+        h('p', { class: 'answer' }, view.answer), view.decoy && hint(f(t.impostor_decoy, view.decoy)), hint(spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors)),
         table(face(view.groupWins ? '🎉' : '🕵️'), { impostors: view.impostorIds }),
-        card(view.answer),
-        panel(view.decoy && h('p', null, f(t.impostor_decoy, view.decoy)),
-          h('p', null, spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors))),
         view.said && hint(f(t.impostor_spy_said, view.said)),
       ],
       actions: hostContinues(),
@@ -2499,7 +2603,7 @@ const screens = {
   ARTISTA(view) {
     const { phase, word, strokes } = view
     const dot = player => h('span', { class: 'dot', style: `background:${pens[player].color}` })
-    const names = () => h('div', { class: 'grid2' }, view.names.map((it, i) => h('div', { class: 'turn' }, dot(i), it)))
+    const names = (now, fakes = []) => h('div', { class: 'legend' }, view.names.map((it, i) => h('span', { class: i === now ? 'now' : fakes.includes(it) ? 'fake' : '' }, dot(i), fakes.includes(it) ? '🎭 ' + it : it)))
     const secret = () => [secretCard(word || t.artista_you, view.theme), hint(word ? t.artista_secret : t.artista_secret_fake)]
     if (phase === 'DEAL') {
       if (view.done) return { content: waiting(view.waiting) }
@@ -2510,22 +2614,22 @@ const screens = {
       const draft = view.draws ? read(key, NO_STROKES) : view.draft
       const change = it => { send({ draft: it }); write(key, it) }
       return {
+        turn: view.draws ? { kind: 'YOU', text: t.artista_room_draw } : { kind: 'WAIT', text: f(t.dibuja_draws, view.name) },
         content: [
-          h('div', { class: 'turn' }, dot(view.player), big(view.name)),
           pad([...strokes, ...draft], view.player, view.draws && !draft.length ? it => change([it]) : null),
-          hint(view.draws ? t.artista_room_draw : t.artista_watch), peek('peek', secret()),
+          names(view.player), peek('peek', secret()),
         ],
         actions: view.draws && h('div', { class: 'pair' },
           button(t.undo, () => change(NO_STROKES), { disabled: !draft.length }), mainButton(t.done, () => send({ done: draft }), !draft.length)),
       }
     }
-    if (phase === 'VOTE') return { content: [big(t.vote_title), pad(strokes), names(), hint(f(t.room_vote_hint, hostName()))] }
-    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes), names()], actions: judge(view) }
+    if (phase === 'VOTE') return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), pad(strokes, 0, null, true), names()] }
+    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes, 0, null, true), names()], actions: judge(view) }
     return {
       content: [
         celebrate(), big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
-        hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), card(view.answer),
-        hint(list(t.artista_were, view.fakes)), pad(strokes), names(),
+        hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), h('p', { class: 'answer' }, view.answer),
+        hint(list(t.artista_were, view.fakes)), pad(strokes, 0, null, true), names(-1, view.fakes),
       ],
       actions: hostContinues(),
     }

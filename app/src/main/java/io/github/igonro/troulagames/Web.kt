@@ -48,7 +48,6 @@ val WebStrings = mapOf(
     "artista_room_draw" to R.string.artista_room_draw,
     "artista_secret" to R.string.artista_secret,
     "artista_secret_fake" to R.string.artista_secret_fake,
-    "artista_watch" to R.string.artista_watch,
     "artista_guessed" to R.string.artista_guessed,
     "artista_missed" to R.string.artista_missed,
     "artista_wrong" to R.string.artista_wrong,
@@ -98,6 +97,7 @@ val WebStrings = mapOf(
     "cooperative_end" to R.string.cooperative_end,
     "dibuja_change" to R.string.dibuja_change,
     "dibuja_draws" to R.string.dibuja_draws,
+    "dibuja_you" to R.string.dibuja_you,
     "dibuja_guess" to R.string.dibuja_guess,
     "dibuja_guessed" to R.string.dibuja_guessed,
     "dibuja_points" to R.string.dibuja_points,
@@ -385,7 +385,6 @@ private fun partyData(resources: Resources): JSONObject {
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
         .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).css() }))
         .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to resources.getString(it.title) }))
-        .put("quizColor", QuizColor.css())
 }
 
 /** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */

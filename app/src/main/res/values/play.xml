@@ -295,8 +295,7 @@
     <string name="artista_secret">Dibujadlo entre todos. Hay alguien que no sabe qué es: no se lo pongas fácil.</string>
     <string name="artista_secret_fake">Solo sabes el tema. Disimula al dibujar e intenta averiguar qué es.</string>
     <string name="artista_draw">Dibuja un solo trazo sin levantar el dedo y pasa el móvil.</string>
-    <string name="artista_room_draw">Te toca. Dibuja un solo trazo sin levantar el dedo.</string>
-    <string name="artista_watch">Está dibujando. Fíjate bien en su trazo.</string>
+    <string name="artista_room_draw">Te toca: un trazo sin levantar el dedo</string>
     <string name="artista_caught">¡Habéis pillado a %1$s!</string>
     <plurals name="artista_fakes_win">
         <item quantity="one">¡Gana el falso artista!</item>
@@ -543,6 +542,7 @@
 
     <!-- Garabato -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
+    <string name="dibuja_you">Te toca: dibuja</string>
     <string name="dibuja_draws">Dibuja %1$s</string>
     <string name="dibuja_change">Cambiar palabra</string>
     <string name="dibuja_guess">¿Qué es?</string>

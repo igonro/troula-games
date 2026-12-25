@@ -253,7 +253,7 @@ fun CategoriasScreen(play: RoomPlay) {
             }
             "RESULT" -> {
                 RoundHint(round, view.getInt("rounds"))
-                RoomScores(view)
+                RoomScores(view, podium = true)
             }
             else -> RoomResult(view)
         }

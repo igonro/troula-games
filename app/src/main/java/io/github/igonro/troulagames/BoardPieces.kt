@@ -78,7 +78,7 @@ fun Sea(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modifier.fillMax
     LaunchedEffect(latest, fresh) { splash.animateTo(1f, tween(650, easing = FastOutSlowInEasing)) }
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val edge = 18.dp
-        val side = minOf(maxWidth, rememberFill(250.dp, 520.dp))
+        val side = rememberFill(250.dp, minOf(maxWidth, 520.dp))
         val cell = (side - edge) / count
         Box(Modifier.size(side)) {
             for (at in 0 until count) {

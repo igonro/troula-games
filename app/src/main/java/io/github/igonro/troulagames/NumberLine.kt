@@ -1,9 +1,10 @@
 package io.github.igonro.troulagames
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -20,7 +21,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,7 +28,10 @@ import androidx.core.graphics.toColorInt
 import org.json.JSONObject
 
 private val TokenWidth = 56.dp
-private val RowHeight = 50.dp
+private val RowHeight = 34.dp
+
+/** Lo que ocupa una ficha con su número al lado. */
+private val MarkWidth = 84.dp
 private val PinHeight = 46.dp
 
 /** Dónde cae cada respuesta en una recta, con la de verdad clavada con una chincheta dorada. */
@@ -44,13 +47,14 @@ fun NumberLine(block: JSONObject) {
     val to = from + span * 1.12
     val says = block.getString("label") + ". " + guesses.joinToString(". ") { "${it.getString("name")}: ${it.getString("text")}" }
     BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }) {
-        val usable = maxWidth - TokenWidth
+        val full = maxWidth
+        val usable = full - TokenWidth
         fun x(value: Long) = TokenWidth / 2 + usable * ((value - from) / (to - from)).toFloat()
         // Cada ficha baja a la primera fila en la que no pisa a otra.
         val rows = mutableListOf<Float>()
         val placed = guesses.map { guess ->
             val at = x(guess.getLong("value"))
-            val row = rows.indexOfFirst { at.value - it >= TokenWidth.value }.takeIf { it >= 0 } ?: rows.size.also { rows += -1000f }
+            val row = rows.indexOfFirst { at.value - it >= MarkWidth.value }.takeIf { it >= 0 } ?: rows.size.also { rows += -1000f }
             rows[row] = at.value
             Triple(guess, at, row)
         }
@@ -68,12 +72,17 @@ fun NumberLine(block: JSONObject) {
                 drawCircle(Ink, 9.dp.toPx(), Offset(tip.x, tip.y - 20.dp.toPx()), style = Stroke(2.dp.toPx()))
             }
             placed.forEach { (guess, at, row) ->
-                Column(
-                    Modifier.width(TokenWidth).offset(at - TokenWidth / 2, PinHeight + 12.dp + RowHeight * row),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                // El número va a la derecha de su ficha o, junto al borde, a la izquierda.
+                val end = at > full * 0.7f
+                Row(
+                    Modifier.width(140.dp).offset(if (end) at + 14.dp - 140.dp else at - 14.dp, PinHeight + 12.dp + RowHeight * row),
+                    Arrangement.spacedBy(5.dp, if (end) Alignment.End else Alignment.Start),
+                    Alignment.CenterVertically,
                 ) {
-                    PlayerToken(guess.getString("initial"), Color(guess.getString("color").toColorInt()), 28.dp)
-                    Text(guess.getString("text"), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    val token = @Composable { PlayerToken(guess.getString("initial"), Color(guess.getString("color").toColorInt()), 28.dp) }
+                    if (!end) token()
+                    Text(guess.getString("text"), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    if (end) token()
                 }
             }
         }

@@ -7,10 +7,12 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -92,14 +94,20 @@ fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int
             }
         }
     }
+    // Una hoja de cuaderno sobre la mesa, con su espiral.
+    Column(modifier.fillMaxWidth().shadow(3.dp, CardShape).clip(CardShape).background(CardPaper)) {
+    Canvas(Modifier.fillMaxWidth().height(16.dp).background(Color(0xFFEDE3CB))) {
+        val count = (size.width / 22.dp.toPx()).toInt()
+        repeat(count) { index ->
+            val x = size.width * (index + 0.5f) / count
+            drawCircle(Color(0xFF4A3A2A), 3.dp.toPx(), Offset(x, size.height * 0.66f))
+            drawLine(Color(0xFF8E97A3), Offset(x, 0f), Offset(x, size.height * 0.66f), 2.5.dp.toPx(), StrokeCap.Round)
+        }
+    }
     Box(
-        modifier
+        Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            // Una hoja de papel sobre la mesa.
-            .shadow(3.dp, CardShape)
-            .clip(CardShape)
-            .background(CardPaper)
             .semantics { contentDescription = description }
             .then(input)
             // Los trazos terminados se calculan una sola vez, no en cada punto nuevo.
@@ -109,6 +117,7 @@ fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int
             },
     ) {
         Canvas(Modifier.fillMaxSize()) { current?.let { drawPen(it.color, it.path(size)) } }
+    }
     }
 }
 

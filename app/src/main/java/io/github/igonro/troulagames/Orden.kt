@@ -120,7 +120,6 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
             // La tarjeta nueva viaja a su sitio de la línea.
             timeline((line + card).sortedBy { it.value }.map { Cell(shown(it), color = CardColor, mark = if (it === card) Mark.RIGHT else Mark.NONE, says = if (it === card) "${shown(it)}, la nueva" else "") }, ends.first, ends.second)
             if (isLast) {
-                hint("Cada tarjeta bien colocada vale 1 punto.")
                 ranking(player)
                 between(player, "Siguiente tema")
             } else if (player == 0) {
