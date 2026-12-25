@@ -11,6 +11,7 @@
 - En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.
 - En El impostor y La aldea, tu carta secreta se da la vuelta al mirarla. En La aldea cada papel tiene su dibujo.
 - En El impostor estáis sentados alrededor de una mesa: tu carta está boca abajo en el centro, quien empieza lleva el micro, se señala tocando a la persona y hay redoble antes de saber qué era.
+- Oveja negra pasa en un prado: la pregunta está en un cartel, cada uno tiene su oveja con su lazo, las respuestas iguales se juntan en el mismo corral y la oveja negra se queda negra mientras la tengas.
 - La aldea se ve desde arriba, con una casa por persona: de noche se encienden las ventanas y de día se vota tocando la casa. Se ve quién ha votado ya, a quién ha votado cada uno y qué papel tenía quien cae.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
@@ -31,7 +32,7 @@
 - Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
 - Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
 - La mesa de cada juego llega hasta los bordes y lo principal crece para aprovechar la pantalla.
-- Los marcadores enseñan la ficha de color de cada uno y, al acabar, los tres primeros suben al podio.
+- Los marcadores enseñan la ficha de color de cada uno, también en los juegos de varios móviles, y al acabar los tres primeros suben al podio.
 - Houston es más difícil y variado: el manual tiene muchas más páginas, hay que buscarlas y están repartidas, así que nadie lo tiene todo. A veces también hay que preguntar datos de la nave.
 - En Houston hay dos averías nuevas, un mensaje en morse y una prueba de memoria. Los cables, el botón, los signos, los asteroides y el código ya no se resuelven de un vistazo, y las palabras desaparecen.
 - La maleta ya no es siempre igual: hay una sola alarma y puede saltar casi en cualquier momento.

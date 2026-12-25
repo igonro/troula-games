@@ -203,6 +203,15 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .tcard.shown { background: #FFFCF3; }
 .tcard.shown b { font-size: 16px; line-height: 1.1; }
 .tcard small { font-size: 11px; line-height: 1.2; }
+.sign { align-self: center; background: linear-gradient(#D9A86C, #B98144); border: 3px solid #6B4226; border-radius: 8px; padding: 12px 16px; color: var(--ink); text-align: center; box-shadow: 0 4px 8px #0005; margin: 0; }
+.pen { background: #ffffff22; border: 5px solid #8B5A2B; border-radius: 16px; padding: 12px; text-align: center; }
+.pen.wins { border-color: #FFD36B; }
+.pen h3 { margin: 0 0 6px; font-size: 20px; }
+.flock { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+.lamb { width: 64px; display: flex; flex-direction: column; align-items: center; font-size: 12px; }
+.lamb svg { width: 48px; height: 48px; }
+.lamb span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lamb.me span { font-weight: 900; }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -698,13 +707,18 @@ const hostContinues = () => hint(f(t.host_continues, hostName()))
 const waiting = names => [big(t.room_waiting), hint(names.join(', '))]
 /** Sin límite de rondas no se dice cuántas quedan. */
 const roundOf = view => view.rounds === 0 ? hint(f(t.round, view.round)) : view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
-const scores = view => panel([...view.scores].sort((a, b) => b.points - a.points)
-  .map(it => h('div', { class: 'row' }, h('span', null, it.name), h('strong', null, it.points))))
+/** El marcador de una sala con la ficha de cada uno, como en la app. */
+const scores = (view, podium) => drawn.scores({
+  podium, lines: view.scores.map((it, seat) => ({ ...it, seat })).sort((a, b) => b.points - a.points).map(it => ({
+    text: it.name, value: String(it.points), place: it.points > 0 ? 1 + view.scores.filter(other => other.points > it.points).length : 0,
+    color: party.sides[it.seat % party.sides.length], initial: initialOf(it.name),
+  })),
+})
 function result(view) {
   const best = Math.max(...view.scores.map(it => it.points))
   const winners = view.scores.filter(it => it.points === best)
   celebrate()
-  return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view)]
+  return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view, true)]
 }
 
 /** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
@@ -1764,22 +1778,28 @@ const screens = {
   },
 
   REBANO(view) {
-    if (view.phase === 'END') return celebrate(), { content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view)], actions: hostContinues() }
+    // El rebaño, como en la app: la oveja de cada uno con su lazo, y la negra con quien la tiene.
+    const sheep = (i, extra) => ({ name: view.names[i], color: party.sides[i % party.sides.length], me: i === view.me, black: i === view.blackId, says: view.names[i], ...extra })
+    const flock = answered => corro(view.names.map((_, i) => sheep(i, { check: answered && answered.includes(i) })), 'SHEEP', false, null)
+    const sign = h('h2', { class: 'sign' }, view.question)
+    if (view.phase === 'END') return celebrate(), { look: 'meadow', content: [big(view.winner ? f(t.winner, view.winner) : t.tie), flock(), scores(view, true)], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
     // Sin meta es una sola pregunta del Modo Esmorga.
-    const top = [view.rounds !== 1 && hint(f(t.round, view.round)), title(view.question)]
-    if (view.done) return { content: [top, waiting(view.waiting)] }
+    const top = [view.rounds !== 1 && hint(f(t.round, view.round)), sign]
     if (view.phase === 'WRITE') {
       return {
-        content: [top, field(t.rebano_answer, answer, 40, it => write(key, it)), hint(view.goal > 0 ? f(t.rebano_help, view.goal) : t.rebano_help_once)],
-        actions: mainButton(t.done, () => send({ answer }), !answer.trim()),
+        look: 'meadow',
+        content: [top, !view.done && [field(t.rebano_answer, answer, 40, it => write(key, it)), hint(view.goal > 0 ? f(t.rebano_help, view.goal) : t.rebano_help_once)], flock(view.answered)],
+        actions: !view.done && mainButton(t.done, () => send({ answer }), !answer.trim()),
       }
     }
     return {
+      look: 'meadow',
       content: [
         top,
-        view.groups.map(it => option(it.wins ? 'right' : '', {}, title(it.text), h('p', null, it.names.join(', ')))),
+        view.groups.map(it => h('div', { class: 'pen' + (it.wins ? ' wins' : '') }, h('h3', null, (it.wins ? '✓ ' : '') + it.text),
+          h('div', { class: 'flock' }, it.ids.map(i => h('div', { class: 'lamb' + (i === view.me ? ' me' : '') }, seatDrawing('SHEEP', sheep(i)), h('span', null, view.names[i])))))),
         view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), view.tied && hint(t.rebano_tied), scores(view)],
       ],
       actions: hostContinues(),

@@ -546,7 +546,14 @@ fun scoresToJson(names: List<String>, scores: IntArray) =
 private fun scoresOf(view: JSONObject) = view.getJSONArray("scores").objects().map { Score(it.getString("name"), it.getInt("points")) }
 
 @Composable
-fun RoomScores(view: JSONObject) = Scoreboard(scoresOf(view))
+fun RoomScores(view: JSONObject, podium: Boolean = false) = Scores(roomScores(view, podium), "room")
+
+/** El marcador de una sala con la ficha de cada uno, de más a menos puntos. */
+fun roomScores(view: JSONObject, podium: Boolean = false): JSONObject {
+    val scores = view.getJSONArray("scores").objects().mapIndexed { seat, it -> Triple(seat, it.getString("name"), it.getInt("points")) }
+    val people = scores.sortedByDescending { it.third }.map { (seat, name, points) -> Standing(name, "$points", if (points > 0) 1 + scores.count { it.third > points } else 0, seat) }
+    return ScreenBuilder().apply { scores("", people, podium) }.build().getJSONArray("ui").getJSONObject(0)
+}
 
 /** Marcador final con quien gana, o el empate. */
 @Composable
@@ -556,5 +563,5 @@ fun RoomResult(view: JSONObject) {
     val winner = scores.singleOrNull { it.points == best }
     Cheer()
     Headline(if (winner == null) stringResource(R.string.tie) else stringResource(R.string.winner, winner.name))
-    RoomScores(view)
+    RoomScores(view, podium = true)
 }

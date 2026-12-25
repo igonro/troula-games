@@ -274,3 +274,7 @@ fun TableCard(front: String, back: Color, sub: String = "") {
         }
     }
 }
+
+/** Una oveja suelta, con el lazo de su dueño. */
+@Composable
+fun SheepDrawing(seat: Seat, modifier: Modifier) = Canvas(modifier.clearAndSetSemantics {}) { sheep(seat.color, seat.black) }
