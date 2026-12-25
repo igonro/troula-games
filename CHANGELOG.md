@@ -25,6 +25,8 @@
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
 - La ruleta es una ruleta de verdad, en un plató de concurso: la giras tocándola, arrastrándola o con el botón, todos la veis frenar con su tictac y no se sabe qué ha salido hasta que se para. Cada letra del panel se da la vuelta al salir.
 - En De la A a la Z las letras forman un rosco y se ponen verdes o rojas según aciertas o fallas.
+- Houston tiene su manual de papel, con índice y páginas numeradas que se pasan, y en la nave cada avería es un aparato: panel de cables, radar, radio, teclas con signos, luces del código y una placa con los datos de la nave.
+- En La maleta la maleta está en el suelo, a la vista, las cartas del camino se van descubriendo, salta la sirena si toca la alarma y el chivatazo es una nota secreta. Al acabar se ve qué sabía cada uno.
 - En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
 - Los dados del Modo Esmorga parecen de marfil y ruedan torcidos antes de pararse.
 - En En clave las palabras son cartas sobre el tapete y se dan la vuelta al descubrir su color.

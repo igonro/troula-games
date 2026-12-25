@@ -71,7 +71,7 @@ fun Scores(block: JSONObject, step: String) {
     val entries = block.getJSONArray("lines").objects().map(::Entry)
     val title = block.optString("title")
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
-        val podium = block.optBoolean("podium") && entries.size > 1
+        val podium = block.optBoolean("podium") && entries.size > 1 && entries.any { it.place > 0 }
         if (title.isNotEmpty() && !podium) Text(title, Modifier.semantics { heading() }, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
         if (podium) Podium(entries.take(3), step)
         val rest = if (podium) entries.drop(3) else entries

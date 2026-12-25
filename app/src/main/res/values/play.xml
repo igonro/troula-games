@@ -392,7 +392,6 @@
     <string name="aldea_lone_wolf">No hay más lobos. En el centro hay una carta de %1$s.</string>
     <string name="aldea_not_wolf">No es un lobo</string>
     <string name="aldea_role_of">%1$s: %2$s</string>
-    <string name="aldea_vote_of">%1$s votó: %2$s</string>
     <string name="aldea_role_changed">%1$s: %2$s → %3$s</string>
     <string name="aldea_stolen">Ahora eres: %1$s</string>
     <string name="aldea_dawn">Se hace de día.</string>
@@ -432,7 +431,6 @@
     <string name="aldea_room_shoot">Antes de caer te llevas a alguien. ¿A quién disparas?</string>
     <string name="aldea_shot">El cazador se ha llevado a %1$s. Su papel era: %2$s.</string>
     <string name="aldea_see_role">Ver mi papel</string>
-    <string name="aldea_votes_missing">Faltan por votar: %1$s</string>
     <string name="aldea_nobody_out">No sale nadie</string>
     <string name="respuestas_truth_stamp">VERDAD</string>
     <string name="pista_repeated">repetida, no vale</string>

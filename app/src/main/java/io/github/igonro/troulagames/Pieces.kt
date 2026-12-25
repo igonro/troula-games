@@ -677,9 +677,9 @@ fun Wires(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                 // Etiqueta con el color, para quien no los distinga bien.
                 Text(
                     wire.optString("name"),
-                    Modifier.align(Alignment.TopStart).padding(start = 46.dp).background(Color.White, RoundedCornerShape(4.dp)).padding(horizontal = 5.dp),
+                    Modifier.align(Alignment.CenterStart).padding(start = 58.dp).background(Color.White, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
                     color = Ink,
-                    fontSize = sp(11.dp),
+                    fontSize = sp(15.dp),
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -717,7 +717,11 @@ fun PushButton(block: JSONObject, send: (JSONObject) -> Unit) {
                     .fillMaxSize()
                     .offset { IntOffset(0, (5 * depth).dp.roundToPx()) }
                     .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.45f), color, lerp(color, Color.Black, 0.2f)), center = Offset(150f, 120f)), CircleShape),
-            )
+                Alignment.Center,
+            ) {
+                // Lo que lleva escrito, que también cuenta.
+                Text(label, color = Ink, fontWeight = FontWeight.Black, fontSize = sp(20.dp), lineHeight = 1.05.em, textAlign = TextAlign.Center, modifier = Modifier.padding(10.dp))
+            }
         }
         val count = block.optString("count")
         if (count.isNotEmpty()) Display(count, Modifier.width(110.dp), block.optString("sub"))

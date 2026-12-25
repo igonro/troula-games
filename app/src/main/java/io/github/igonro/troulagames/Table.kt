@@ -258,6 +258,15 @@ class ScreenBuilder {
     /** Teclado de números que escribe en el campo [id], como [field]. */
     fun keypad(id: String, label: String, max: Int) = add("keypad", "id" to id, "label" to label, "max" to max)
 
+    /** La maleta de La maleta, en el suelo, con [text] al lado. */
+    fun suitcase(text: String) = add("suitcase", "text" to text)
+
+    /** Sirena que destella. */
+    fun siren() = add("siren")
+
+    /** Nota secreta escrita a mano. Con [name], la de otra persona. */
+    fun secret(text: String, name: String = "") = add("secret", "text" to text, "name" to name)
+
     /** Pantalla de cristal oscuro con letras verdes. */
     fun display(text: String, sub: String = "") = add("display", "text" to text, "sub" to sub)
 
@@ -416,10 +425,12 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     /** Clasificación, del primero al último. */
     protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false) {
         val standing = standing()
+        // Sin puntos todavía, nadie va primero.
+        val blank = scores.all { it == 0 }
         scores(
             title,
             names.indices.sortedByDescending { standing[it] }.map {
-                Standing(names[it], "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
+                Standing(names[it], "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), if (blank) 0 else standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
             },
             podium,
         )

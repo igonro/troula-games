@@ -51,6 +51,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -213,6 +214,9 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "stopwatch" -> Stopwatch(block, send)
         "shredder" -> Shredder(block)
         "corro" -> BlockRing(block)
+        "suitcase" -> Suitcase(block)
+        "siren" -> Siren()
+        "secret" -> Secret(block)
         "progress" -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val value = block.getInt("value")
             val max = block.getInt("max")
@@ -340,6 +344,8 @@ private fun Grid(block: JSONObject, step: String, effects: Effects, send: (JSONO
 
 private val KeyFace = Brush.verticalGradient(listOf(Color(0xFFFBFBFD), Color(0xFFDCDDE3)))
 private val RadarGlass = Color(0xFF072A1B)
+private val CardBack = Brush.linearGradient(listOf(Color(0xFFC8423C), Color(0xFF9E2B27), Color(0xFFC8423C), Color(0xFF9E2B27)), end = Offset(40f, 40f), tileMode = TileMode.Repeated)
+private val Plate = Brush.verticalGradient(listOf(Color(0xFFE4E8ED), Color(0xFFAEB6C0)))
 private val RadarLine = Color(0xFF2E8F5E)
 private val RadarText = Color(0xFF8CFFB9)
 private val Water = Brush.verticalGradient(listOf(Color(0xFF3E8FC7), Color(0xFF256A9E)))
@@ -347,7 +353,7 @@ private val Wood = Brush.verticalGradient(listOf(Color(0xFFF5DDAE), Color(0xFFE0
 
 /**
  * Casilla de una cuadrícula. Con [look] parece otra cosa: «keys» son teclas, «radar» una pantalla de radar, «sea» agua, «tile» fichas
- * de madera y «pads» botones de juguete que se encienden.
+ * de madera, «pads» botones de juguete que se encienden y «plate» una placa de metal.
  */
 @Composable
 private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, height: Dp, largest: Dp, onClick: (() -> Unit)?, modifier: Modifier, look: String) {
@@ -369,6 +375,10 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         look == "keys" -> Triple(SolidColor(background), Ink, lerp(background, Color.Black, 0.3f))
         look == "radar" && mark == Mark.CHOSEN -> Triple(SolidColor(Color(0xFF14663F)), Color.White, null)
         look == "radar" -> Triple(SolidColor(own ?: RadarGlass), if (own != null) Ink else RadarText, null)
+        look == "plate" -> Triple(Plate, Ink, null)
+        // Cartas: boca abajo si no llevan nada escrito.
+        look == "deck" && text.isEmpty() -> Triple(CardBack, Color.White, Color(0xFF6E1A1A))
+        look == "deck" && mark == Mark.NONE -> Triple(SolidColor(Color(0xFFFFFBF0)), Ink, Color(0xFFB9B2A0))
         look == "sea" && mark == Mark.NONE && own == null -> Triple(Water, Color.White, null)
         look == "tile" && mark == Mark.NONE && own == null -> Triple(Wood, Ink, Color(0xFFA9783A))
         look == "tile" -> Triple(SolidColor(background), content, lerp(background, Color.Black, 0.3f))
@@ -401,7 +411,9 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
     ) {
         val length = text.codePointCount(0, text.length).coerceAtLeast(1)
         // La letra se calcula para que quepa siempre, aunque en Android se haya elegido más grande.
-        val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / length).coerceAtLeast(if (height < 48.dp) 12.dp else 9.dp).toSp() }
+        // Si cabe en dos renglones, se reparte entre los dos.
+        val lines = if (' ' in text && sub.isEmpty() && height >= 52.dp) length / 2 + 3 else length
+        val size = with(LocalDensity.current) { minOf(largest, width * 1.4f / lines).coerceAtLeast(if (height < 48.dp) 12.dp else 9.dp).toSp() }
         if (text.isNotEmpty()) Text(text, color = ink, fontSize = size, lineHeight = 1.1.em, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = if (' ' in text) 2 else 1)
         if (sub.isNotEmpty()) Text(sub, color = ink, fontSize = with(LocalDensity.current) { 12.dp.toSp() }, lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 2)
     }

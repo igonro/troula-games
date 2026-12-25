@@ -403,18 +403,18 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .wire { display: block; width: 100%; height: 54px; padding: 0; border: 0; min-height: 0; background: none; border-radius: 0; touch-action: manipulation; }
 .wire { position: relative; }
 .wire svg { display: block; width: 100%; height: 100%; }
-.wire .tag { position: absolute; left: 46px; top: 0; background: #fff; color: var(--ink); border-radius: 4px; padding: 0 5px; font: bold 11px/1.4 system-ui, sans-serif; }
+.wire .tag { position: absolute; left: 58px; top: 50%; transform: translateY(-50%); background: #fff; color: var(--ink); border-radius: 6px; padding: 1px 6px; font: bold 15px/1.4 system-ui, sans-serif; }
 .wire .end { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .push { display: flex; align-items: center; justify-content: center; gap: 20px; }
 .push button { width: 150px; height: 150px; border-radius: 50%; border: 0; padding: 14px; background: radial-gradient(#6B7380, #2E333B); min-height: 0; }
-.push button span { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, var(--btn-light), var(--btn) 55%, var(--btn-dark)); box-shadow: 0 6px 0 var(--btn-edge); transition: transform .07s, box-shadow .07s; }
+.push button span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; box-sizing: border-box; color: var(--ink); font: 900 20px/1.05 system-ui, sans-serif; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, var(--btn-light), var(--btn) 55%, var(--btn-dark)); box-shadow: 0 6px 0 var(--btn-edge); transition: transform .07s, box-shadow .07s; }
 .push button:active span { transform: translateY(5px); box-shadow: 0 1px 0 var(--btn-edge); }
 .lcd { background: #2C323A; border-radius: 14px; padding: 6px; }
 .lcd div { background: linear-gradient(#173024, #0E1C14); border-radius: 10px; padding: 10px 12px; color: #8CFFB9; font: bold 38px/1.1 ui-monospace, monospace; text-align: center; letter-spacing: .08em; overflow-wrap: anywhere; }
 .lcd div.long { font-size: 26px; }
 .lcd small { display: block; font: 13px ui-monospace, monospace; opacity: .7; letter-spacing: 0; }
 .push .lcd { width: 110px; }
-.lamps { display: flex; justify-content: space-evenly; padding: 16px 0; }
+.lamps { display: flex; justify-content: space-evenly; padding: 6px 0; }
 .lamps div { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-weight: bold; }
 .bomb { display: block; width: 150px; height: 150px; margin: 0 auto; }
 .blast { position: relative; display: grid; place-items: center; height: 170px; }
@@ -448,14 +448,35 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .lever.on i { background: #3FD3A5; }
 .zones { animation: zones .5s ease-out; }
 @keyframes zones { from { opacity: 0; } }
-.lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 10px var(--lamp-glow); margin: 10px; }
-.keypad { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.keypad .keys3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 7px var(--lamp-glow); margin: 8px; width: 40px; height: 40px; }
+.keypad { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.keypad .key { min-height: 42px; font-size: 20px; }
+.keypad .keys3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .key, .cell.keys { background: linear-gradient(#FBFBFD, #DCDDE3); color: var(--ink); border: 0; border-radius: 10px; box-shadow: 0 4px 0 #9EA4AE; min-height: 52px; font: bold 24px system-ui, sans-serif; touch-action: manipulation; position: relative; margin-bottom: 4px; }
+.cell.flat.keys { font-size: 15px; line-height: 1.15; padding: 2px 4px; }
 .key:active, button.cell.keys:active { transform: translateY(3px); box-shadow: 0 1px 0 #9EA4AE; }
 .key:disabled { opacity: .5; }
 .cell.keys.right { background: #3FD3A5; box-shadow: 0 4px 0 #2a9473; }
+.cell.keys.wrong { background: #E8857F; box-shadow: 0 4px 0 #A85C57; }
 .cell.keys.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.deck { background: #FFFBF0; color: var(--ink); border: 0; box-shadow: 0 3px 0 #B9B2A0; border-radius: 6px; }
+.cell.deck.back { background: repeating-linear-gradient(45deg, #C8423C 0 6px, #9E2B27 6px 12px); color: #fff; box-shadow: 0 3px 0 #6E1A1A; }
+.cell.deck.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.deck.missed, .cell.deck.wrong { background: #E8857F; }
+.suitcase { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.suitcase i { position: relative; width: 112px; height: 64px; margin-top: 26px; border-radius: 9px; background: linear-gradient(#A8733D, #8A5A2B); box-shadow: 0 10px 8px -6px #0008, inset 26px 0 0 -21px #5E3B19, inset -26px 0 0 -21px #5E3B19; }
+.suitcase i::before { content: ''; position: absolute; left: 36%; top: -22px; width: 28%; height: 22px; border: 5px solid #4A2E14; border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; }
+.suitcase i::after { content: ''; position: absolute; left: 0; right: 0; top: 18%; border-top: 3px solid #5E3B19; }
+.suitcase b { font-size: 18px; }
+.siren { display: flex; justify-content: center; padding: 8px 0 0; }
+.siren i { width: 84px; height: 42px; border-radius: 42px 42px 0 0; background: radial-gradient(circle at 50% 100%, #FFB3AD, #FF3B30 70%); border-bottom: 12px solid #3A3F48; box-shadow: 0 0 40px 18px #FF3B3066; animation: siren .38s ease-in-out infinite alternate; }
+@keyframes siren { from { opacity: .55; box-shadow: 0 0 10px 4px #FF3B3033; } to { opacity: 1; box-shadow: 0 0 44px 20px #FF3B3077; } }
+@media (prefers-reduced-motion: reduce) { .siren i { animation: none; } }
+.secret { margin: 4px 12px; padding: 10px 14px; background: #FFF1A8; border-radius: 3px; color: #1F2A6B; box-shadow: 0 3px 6px #0004; text-align: left; }
+.secret.mine { transform: rotate(-1.5deg); }
+.secret small { display: block; color: #7A5A00; font-weight: bold; font-size: 13px; }
+.secret span { font: italic bold 20px 'Comic Sans MS', 'Segoe Print', cursive; }
+.cell.plate { background: linear-gradient(#E4E8ED, #AEB6C0); color: var(--ink); border: 0; }
 .cell.radar { background: #072A1B; color: #8CFFB9; border: 1px solid #2E8F5E; }
 button.cell.radar { border: 2px solid #8CFFB9; }
 .cell.radar.chosen { background: #14663F; color: #fff; }
@@ -1592,11 +1613,14 @@ const drawn = {
           : h('text', { x: 50, y: 56, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-weight': 900, fill: '#1B124040' }, '?'),
         h('circle', { cx: 50, cy: 54, r: 2.5, fill: '#1B1240' })))
   },
+  suitcase: it => h('div', { class: 'suitcase', role: 'img', 'aria-label': 'La maleta. ' + it.text }, h('i', { 'aria-hidden': 'true' }), h('b', null, it.text)),
+  siren: () => h('div', { class: 'siren', role: 'img', 'aria-label': 'Suena la alarma' }, h('i')),
+  secret: it => h('div', { class: 'secret' + (it.name ? '' : ' mine'), role: 'note', 'aria-label': (it.name ? it.name + ' sabía: ' : 'Tu chivatazo: ') + it.text }, h('small', null, it.name || '🤫 Tu chivatazo'), h('span', null, it.text)),
   shredder: it => h('div', { class: 'shredder' + (it.shredded ? ' done' : ''), role: 'img', 'aria-label': it.shredded ? 'Triturado' : it.prize + ' monedas', style: `--shake:${(it.step % 2 ? -1 : 1) * Math.min(it.step, 30) * 0.35}px;--sink:${Math.min(it.step, 30) * 0.4}px` },
     !it.shredded && h('span', { class: 'prize' }, it.prize + ' 🪙'), h('span', { class: 'machine' }, h('i')), it.shredded && h('span', { class: 'strips' })),
   corro: it => corro(it.people.map(p => ({ ...p, says: [p.name, p.tag].filter(Boolean).join(', ') })), 'CHAIR', false, h('span', { class: 'sky', 'aria-hidden': 'true' }, it.center)),
   scores: it => {
-    const podium = it.podium && it.lines.length > 1
+    const podium = it.podium && it.lines.length > 1 && it.lines.some(line => line.place > 0)
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
     const gain = line => line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null
     const chip = line => h('div', { class: 'chip' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
@@ -1641,7 +1665,7 @@ const drawn = {
       const length = Math.max(1, [...cell.text].length)
       // La letra se calcula para que quepa siempre.
       const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
-      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, (it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell') + (it.look ? ' ' + it.look : '')), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
+      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, (it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell') + (it.look ? ' ' + it.look : '') + (it.look === 'deck' && !cell.text ? ' back' : '')), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
         cell.text && h('span', { style: `font-size:max(${it.thin ? 12 : 9}px, min(${it.thin ? 18 : it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
@@ -1700,7 +1724,7 @@ const drawn = {
     h('button', {
       'aria-label': it.label, onclick: it.act && (() => act(it.act)), disabled: !it.act,
       style: `--btn:${it.color};--btn-light:${mix(it.color, '#ffffff', 0.45)};--btn-dark:${mix(it.color, '#000000', 0.2)};--btn-edge:${mix(it.color, '#000000', 0.5)}`,
-    }, h('span')), it.count && lcd(it.count, it.sub)),
+    }, h('span', null, it.label)), it.count && lcd(it.count, it.sub)),
   lamps: it => h('div', { class: 'metal lamps' }, it.lamps.map((lamp, i) => h('div', { role: 'img', 'aria-label': `Luz ${i + 1}: ${lamp.text}` },
     h('i', { style: `--lamp:${lamp.color};--lamp-light:${mix(lamp.color, '#ffffff', 0.3)};--lamp-glow:${alpha(lamp.color, 0.28)}` }), lamp.text))),
   display: it => lcd(it.text, it.sub),

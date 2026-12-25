@@ -300,7 +300,7 @@ class TablesTest {
         val random = Random(seed)
         for (module in houstonModules(random, Ship(random))) {
             fun offered() = with(module) { ScreenBuilder().apply { panel() }.build() }.let { screen ->
-                (screen.getJSONArray("ui").objects().flatMap { (it.optJSONArray("cells") ?: it.optJSONArray("wires"))?.objects().orEmpty() } + screen.getJSONArray("actions").objects()).mapNotNull { it.optJSONObject("act")?.toString() }
+                (screen.getJSONArray("ui").objects().flatMap { (it.optJSONArray("cells") ?: it.optJSONArray("wires"))?.objects() ?: listOf(it) } + screen.getJSONArray("actions").objects()).mapNotNull { it.optJSONObject("act")?.toString() }
             }
             var touches = 0
             do {
