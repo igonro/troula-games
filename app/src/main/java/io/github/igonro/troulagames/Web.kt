@@ -106,6 +106,7 @@ val WebStrings = mapOf(
     "duel_early" to R.string.duel_early,
     "duel_now" to R.string.duel_now,
     "duel_room_help" to R.string.duel_room_help,
+    "duel_tied" to R.string.duel_tied,
     "duel_time" to R.string.duel_time,
     "duel_versus" to R.string.duel_versus,
     "duel_wait" to R.string.duel_wait,

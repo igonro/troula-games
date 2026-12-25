@@ -214,6 +214,30 @@ class EsmorgaRoomTest {
     }
 
     @Test
+    fun aTiedDuelIsPlayedAgain() {
+        val duel = duel()
+        while (duel.phase() == "WAIT") duel.tick()
+        duel.send(1, "touch", 279)
+        duel.send(3, "touch", 279)
+        assertEquals("END", duel.phase())
+        assertEquals("", duel.view(0).getString("winner"))
+        assertTrue(duel.view(0).getBoolean("tied"))
+        duel.send(0, "next")
+        assertEquals(null, duel.coins)
+        assertEquals("READY", duel.phase())
+        // Hay que volver a prepararse y tocar.
+        duel.send(1, "done")
+        assertEquals("READY", duel.phase())
+        duel.send(3, "done")
+        while (duel.phase() == "WAIT") duel.tick()
+        duel.send(1, "touch", 279)
+        duel.send(3, "touch", 280)
+        assertEquals("Leo", duel.view(0).getString("winner"))
+        duel.send(0, "next")
+        assertEquals(listOf(0, 1, 0, 0), duel.coins)
+    }
+
+    @Test
     fun onlyTheTeamGuessesAndRivalsWatch() {
         val race = RaceRoom(names, 1, team = listOf(1, 3)) { "Carta" }
         assertEquals(listOf(true, true, true, false), names.indices.map { race.view(it).has("card") })

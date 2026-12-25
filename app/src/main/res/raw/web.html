@@ -1288,8 +1288,8 @@ function duel(view) {
   }
   return {
     content: [
-      big(view.winner ? f(t.winner, view.winner) : t.tie), view.early && hint(f(t.duel_early, view.early)),
-      versusPiece(names, view.times.map(time => time >= 0 ? f(t.duel_time, time) : ''), view.winner),
+      big(view.winner ? f(t.winner, view.winner) : t.tie), view.early && hint(f(t.duel_early, view.early)), view.tied && hint(t.duel_tied),
+      versusPiece(names, view.times.map(time => time >= 0 ? f(t.duel_time, time) : ''), view.winner || null),
     ],
     actions: hostContinues(),
   }

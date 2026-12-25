@@ -373,8 +373,11 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
     private val times = mutableMapOf<Int, Int>()
     private var closed = false
 
-    /** Quien no ha tocado todavía gana a quien se ha adelantado. Es null si no ha tocado nadie. */
-    private val winner get() = if (times.isEmpty()) null else duelists.minBy { times[it] ?: (EARLY - 1) }
+    /** Los dos han tardado lo mismo: se repite. */
+    private val tied get() = times.size == duelists.size && times.values.distinct().size == 1
+
+    /** Quien no ha tocado todavía gana a quien se ha adelantado. Es null si no ha tocado nadie o si hay empate. */
+    private val winner get() = if (times.isEmpty() || tied) null else duelists.minBy { times[it] ?: (EARLY - 1) }
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = if (closed) names.indices.map { if (it == winner) 1 else 0 } else null
@@ -406,7 +409,15 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
                 times[player] = if (time < 0) EARLY else time.coerceAtMost(EARLY - 2)
                 if (time < 0 || times.size == duelists.size) phase = Phase.END
             }
-            Phase.END -> closed = isHost && action.has("next")
+            Phase.END -> if (isHost && action.has("next")) {
+                if (tied) {
+                    ready.clear()
+                    times.clear()
+                    phase = Phase.READY
+                } else {
+                    closed = true
+                }
+            }
         }
     }
 
@@ -415,7 +426,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
             .put("done", if (phase == Phase.READY) player in ready else player in times)
         if (phase == Phase.READY) view.put("waiting", JSONArray((duelists - ready).map(names::get)))
         if (phase == Phase.END) {
-            view.put("winner", winner?.let(names::get).orEmpty()).put("early", duelists.find { times[it] == EARLY }?.let(names::get).orEmpty())
+            view.put("winner", winner?.let(names::get).orEmpty()).put("tied", tied).put("early", duelists.find { times[it] == EARLY }?.let(names::get).orEmpty())
                 .put("times", JSONArray(duelists.map { times[it]?.takeIf { time -> time < EARLY } ?: -1 }))
         }
         return view
@@ -461,7 +472,7 @@ fun DuelScreen(play: RoomPlay) {
                 } else {
                     ForceButton(play)
                 }
-                "END" -> HostNext(play)
+                "END" -> HostNext(play, if (view.getBoolean("tied")) R.string.duel_repeat else R.string.next)
             }
         },
     ) {
@@ -475,7 +486,8 @@ fun DuelScreen(play: RoomPlay) {
         Headline(if (winner.isEmpty()) stringResource(R.string.tie) else stringResource(R.string.winner, winner))
         val early = view.getString("early")
         if (early.isNotEmpty()) Hint(stringResource(R.string.duel_early, early))
+        if (view.getBoolean("tied")) Hint(stringResource(R.string.duel_tied))
         val times = view.getJSONArray("times").ints()
-        Versus(names, times.map { if (it >= 0) stringResource(R.string.duel_time, it) else "" }, winner)
+        Versus(names, times.map { if (it >= 0) stringResource(R.string.duel_time, it) else "" }, winner.ifEmpty { null })
     }
 }

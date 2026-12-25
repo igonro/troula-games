@@ -173,6 +173,8 @@
     <string name="duel_room_help">Tocad la pantalla de vuestro móvil en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
     <string name="duel_watch">A ver quién tiene mejores reflejos.</string>
     <string name="duel_time">%1$d milésimas</string>
+    <string name="duel_tied">Habéis tardado exactamente lo mismo, así que se repite.</string>
+    <string name="duel_repeat">Repetir el duelo</string>
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
