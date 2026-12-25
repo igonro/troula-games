@@ -1,6 +1,22 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -8,8 +24,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
@@ -117,6 +142,7 @@ class RespuestasRoom(
                 .put("done", !mustVote(player))
                 .put("waiting", JSONArray(names.filterIndexed { i, _ -> mustVote(i) }))
                 .put("options", JSONArray(options.map { JSONObject().put("text", it.text).put("mine", player in it.authors) }))
+                .put("vote", votes[player] ?: -1)
             Phase.RESULT -> view.put(
                 "options",
                 JSONArray(
@@ -126,6 +152,8 @@ class RespuestasRoom(
                             .put("yours", votes[player] == index)
                             .put("authors", JSONArray(option.authors.map { names[it] }))
                             .put("voters", JSONArray(votes.filterValues { it == index }.keys.sorted().map { names[it] }))
+                            .put("authorIds", JSONArray(option.authors.sorted()))
+                            .put("voterIds", JSONArray(votes.filterValues { it == index }.keys.sorted()))
                     },
                 ),
             )
@@ -151,6 +179,7 @@ fun RespuestasScreen(play: RoomPlay) {
         playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
+        look = "felt",
         actions = {
             when {
                 phase == "END" -> RoomEndActions(play)
@@ -169,7 +198,7 @@ fun RespuestasScreen(play: RoomPlay) {
             return@PlayScreen
         }
         RoundHint(round, view.getInt("rounds"))
-        Text(view.getString("question"), style = MaterialTheme.typography.headlineMedium)
+        WordCard(view.getString("question"), Game.RESPUESTAS.color)
         when {
             done -> Waiting(view.getJSONArray("waiting").strings())
             phase == "WRITE" -> {
@@ -182,34 +211,90 @@ fun RespuestasScreen(play: RoomPlay) {
             }
             phase == "VOTE" -> {
                 Hint(stringResource(R.string.respuestas_vote))
-                view.getJSONArray("options").objects().forEachIndexed { index, option ->
-                    SecondaryButton(
-                        option.getString("text"),
-                        { play.send(JSONObject().put("vote", index)) },
-                        enabled = !option.getBoolean("mine"),
-                    )
-                }
+                Answers(view.getJSONArray("options").objects().mapIndexed { index, option ->
+                    {
+                        AnswerCard(option.getString("text"), dim = option.getBoolean("mine"), onClick = if (option.getBoolean("mine")) null else ({ play.send(JSONObject().put("vote", index)) }))
+                    }
+                })
             }
             else -> {
                 // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
-                view.getJSONArray("options").objects().sortedByDescending { it.getJSONArray("authors").length() == 0 }.forEach { RevealedOption(it) }
+                Answers(view.getJSONArray("options").objects().sortedByDescending { it.getJSONArray("authors").length() == 0 }.map { { RevealedOption(it) } })
                 RoomScores(view)
             }
         }
     }
 }
 
+/** Las respuestas como cartas sobre la mesa, de dos en dos. */
+@Composable
+private fun Answers(cards: List<@Composable () -> Unit>) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+    cards.chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp)) {
+            pair.forEach { Box(Modifier.weight(1f).fillMaxHeight()) { it() } }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
+        }
+    }
+}
+
+/** Una respuesta en su carta. Al descubrirlas, la verdadera lleva un sello verde y cada trola el de quien la escribió. */
+@Composable
+private fun AnswerCard(text: String, says: String = text, dim: Boolean = false, onClick: (() -> Unit)? = null, stamp: String = "", stampColor: Color = Color.Unspecified, footer: @Composable () -> Unit = {}) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        Modifier
+            .fillMaxSize()
+            .heightIn(min = 96.dp)
+            .shadow(if (dim) 0.dp else 4.dp, shape)
+            .background(if (dim) CardPaper.copy(alpha = 0.45f) else CardPaper, shape)
+            .border(2.dp, if (stamp.isNotEmpty()) stampColor else Ink.copy(alpha = 0.3f), shape)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .clearAndSetSemantics {
+                contentDescription = says
+                if (onClick != null) onClick { onClick(); true }
+                if (dim) disabled()
+            }
+            .padding(12.dp),
+        Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        Alignment.CenterHorizontally,
+    ) {
+        if (stamp.isNotEmpty()) {
+            Text(
+                stamp,
+                Modifier.rotate(-6f).border(2.5.dp, stampColor, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 2.dp),
+                color = stampColor,
+                fontWeight = FontWeight.Black,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        Text(text, color = Ink, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+        footer()
+    }
+}
+
 @Composable
 private fun RevealedOption(option: JSONObject) {
     val authors = option.getJSONArray("authors").strings()
+    val authorIds = option.getJSONArray("authorIds").ints()
     val voters = option.getJSONArray("voters").strings()
-    val mark = if (authors.isEmpty()) Mark.RIGHT else if (option.getBoolean("yours")) Mark.WRONG else Mark.NONE
-    OptionCard(mark, enabled = false, {}, Modifier.padding(12.dp)) {
-        Text(option.getString("text"), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
-        Text(
-            if (authors.isEmpty()) stringResource(R.string.respuestas_truth) else stringResource(R.string.respuestas_lie, authors.joinToString(", ")),
-            textAlign = TextAlign.Center,
-        )
-        if (voters.isNotEmpty()) Text(stringResource(R.string.respuestas_voters, voters.joinToString(", ")), textAlign = TextAlign.Center)
+    val voterIds = option.getJSONArray("voterIds").ints()
+    val truth = authors.isEmpty()
+    val says = listOfNotNull(
+        option.getString("text"),
+        if (truth) stringResource(R.string.respuestas_truth) else stringResource(R.string.respuestas_lie, authors.joinToString(", ")),
+        voters.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.respuestas_voters, it.joinToString(", ")) },
+    ).joinToString(". ")
+    AnswerCard(
+        option.getString("text"),
+        says = says,
+        stamp = if (truth) "✓ " + stringResource(R.string.respuestas_truth).uppercase() else "🤥 " + authors.joinToString(", "),
+        stampColor = if (truth) Color(0xFF1E8E5A) else Color(0xFFD32F2F),
+    ) {
+        // Las fichas de quienes la han elegido, pegadas a la carta.
+        if (voterIds.isNotEmpty()) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
+                voterIds.forEachIndexed { i, it -> PlayerToken(initialOf(voters[i]), sideColor(it % SideCount), 26.dp) }
+            }
+        }
     }
 }

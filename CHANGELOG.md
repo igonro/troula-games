@@ -13,6 +13,9 @@
 - En El impostor estáis sentados alrededor de una mesa: tu carta está boca abajo en el centro, quien empieza lleva el micro, se señala tocando a la persona y hay redoble antes de saber qué era.
 - Oveja negra pasa en un prado: la pregunta está en un cartel, cada uno tiene su oveja con su lazo, las respuestas iguales se juntan en el mismo corral y la oveja negra se queda negra mientras la tengas.
 - En Pista única cada pista va en un cartel de mesa: quien adivina los ve levantarse de uno en uno y las repetidas se caen tachadas.
+- Arriba España se juega en una hoja de cuaderno: la letra sale rodeada a rotulador rojo, escribes en los renglones y al corregir los puntos se apuntan en rojo y las respuestas anuladas se tachan.
+- En Menuda trola el dato y las respuestas son cartas. Al descubrirlas, la verdadera lleva un sello verde, cada trola el nombre de quien la escribió y encima las fichas de quienes picaron.
+- En ¿Cuánto es? se ve una recta con la respuesta buena clavada con una chincheta y lo que ha dicho cada uno en su sitio.
 - La aldea se ve desde arriba, con una casa por persona: de noche se encienden las ventanas y de día se vota tocando la casa. Se ve quién ha votado ya, a quién ha votado cada uno y qué papel tenía quien cae.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.

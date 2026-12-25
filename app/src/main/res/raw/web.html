@@ -222,6 +222,37 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .tent.struck::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 5px; background: #E53935; transform: rotate(-22deg); }
 .tents.lift .tent { animation: tentup .45s ease-out backwards; }
 @keyframes tentup { from { transform: rotateX(85deg); opacity: .3; } }
+.drawn { width: 96px; height: 96px; flex: 0 0 96px; border: 4px solid #D32F2F; border-radius: 50%; color: #D32F2F; display: flex; align-items: center; justify-content: center; font: 900 60px 'Comic Sans MS', 'Segoe Print', cursive; }
+.drawn.small { width: 64px; height: 64px; flex-basis: 64px; font-size: 40px; }
+.row.center { justify-content: center; gap: 16px; }
+.sheet { border-left: 2px solid #D32F2F99; padding-left: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sheet label, .sheet .field { background: transparent; }
+.sheet input { background: transparent; border: 0; border-bottom: 1.5px solid #3D7BD9aa; border-radius: 0; color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
+.sheet .line { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-bottom: 1.5px solid #3D7BD955; border-radius: 0; padding: 0 4px; color: var(--text); text-align: left; }
+.sheet .line .ptoken { width: 28px; height: 28px; font-size: 14px; }
+.sheet .line .said { flex: 1; display: flex; flex-direction: column; }
+.sheet .line b { color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
+.sheet .line small { color: var(--soft); }
+.sheet .line.struck b { text-decoration: line-through; text-decoration-color: #D32F2F; }
+.sheet .line.struck small { color: #D32F2F; }
+.sheet .line i { width: 44px; height: 44px; border: 2.5px solid #D32F2F; border-radius: 50%; color: #D32F2F; font: 900 22px 'Comic Sans MS', cursive; font-style: normal; display: flex; align-items: center; justify-content: center; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acard { min-height: 96px; padding: 12px; background: #FFFCF3; color: var(--ink); border: 2px solid #1B12404d; border-radius: 14px; box-shadow: 0 4px 8px #0005; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: inherit; }
+.acard:disabled { opacity: .45; box-shadow: none; }
+.acard b { font-size: 16px; }
+.acard .stamp { font-style: normal; font-weight: 900; font-size: 13px; padding: 2px 8px; border: 2.5px solid; border-radius: 6px; transform: rotate(-6deg); }
+.acard.truth { border-color: #1E8E5A; } .acard.truth .stamp { color: #1E8E5A; }
+.acard.lie { border-color: #D32F2F; } .acard.lie .stamp { color: #D32F2F; }
+.acard .fell { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.acard .fell .ptoken { width: 26px; height: 26px; font-size: 13px; }
+.nline { position: relative; margin: 0 28px; }
+.nline .axis { position: absolute; left: -14px; right: -14px; top: 44px; height: 4px; background: var(--text); border-radius: 2px; }
+.nline .pin { position: absolute; top: 8px; width: 24px; height: 38px; transform: translateX(-50%); background: radial-gradient(circle at 50% 9px, #FFCB3D 8px, #1B1240 8px 10px, transparent 10px), linear-gradient(#0000 16px, #0000 16px); }
+.nline .pin::after { content: ''; position: absolute; left: 0; top: 16px; width: 24px; height: 22px; background: #FFCB3D; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.nline .stem { position: absolute; top: 46px; width: 1.5px; background: var(--text); opacity: .35; }
+.nline .mark { position: absolute; width: 56px; margin-left: -28px; display: flex; flex-direction: column; align-items: center; }
+.nline .mark .ptoken { width: 28px; height: 28px; font-size: 14px; }
+.nline .mark small { font-size: 11px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -1456,6 +1487,25 @@ const drawn = {
     const tag = line.strong ? 'strong' : 'span'
     return h('div', { class: 'row' }, h(tag, null, line.text), line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null, h(tag, null, line.value))
   })),
+  // Dónde cae cada respuesta en una recta, con la de verdad clavada con una chincheta dorada. Igual que NumberLine en la app.
+  line: it => {
+    const values = [...it.guesses.map(g => g.value), it.answer]
+    const low = Math.min(...values), span = (Math.max(...values) - low) || 2, from = low - span * 0.06, to = from + span * 1.12
+    const x = value => (value - from) / (to - from) * 100
+    const rows = []
+    const placed = it.guesses.map(guess => {
+      const at = x(guess.value)
+      let row = rows.findIndex(last => at - last >= 15)
+      if (row < 0) { row = rows.length; rows.push(0) }
+      rows[row] = at
+      return { guess, at, row }
+    })
+    const says = [it.label, ...it.guesses.map(g => `${g.name}: ${g.text}`)].join('. ')
+    return h('div', { class: 'nline', role: 'img', 'aria-label': says, style: `height:${58 + 50 * Math.max(1, rows.length)}px` },
+      h('i', { class: 'axis' }), h('i', { class: 'pin', style: `left:${x(it.answer)}%` }),
+      placed.map(({ guess, at, row }) => [h('i', { class: 'stem', style: `left:${at}%;height:${12 + 50 * row}px` }),
+        h('span', { class: 'mark', style: `left:${at}%;top:${58 + 50 * row}px` }, h('span', { class: 'ptoken', style: `background:${guess.color}` }, guess.initial), h('small', null, guess.text))]))
+  },
   scores: it => {
     const podium = it.podium && it.lines.length > 1
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
@@ -1570,7 +1620,7 @@ const drawn = {
 }
 
 /** Mesa de los juegos con su propia pantalla, como en la app. */
-const LOOKS = { CODIGO: 'felt', IMPOSTOR: 'felt', PISTA: 'felt' }
+const LOOKS = { CODIGO: 'felt', IMPOSTOR: 'felt', PISTA: 'felt', CATEGORIAS: 'paper', RESPUESTAS: 'felt' }
 /** Fases con su propia mesa. */
 const PHASE_LOOKS = { CAOS: { PLAY: 'console' } }
 
@@ -1759,7 +1809,7 @@ const screens = {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
-    const top = [roundOf(view), title(view.question)]
+    const top = [roundOf(view), card(view.question)]
     if (view.done) return { content: [top, waiting(view.waiting)] }
     if (view.phase === 'WRITE') {
       return {
@@ -1772,17 +1822,20 @@ const screens = {
     }
     if (view.phase === 'VOTE') {
       return {
-        content: [top, hint(t.respuestas_vote), view.options.map((it, i) => button(it.text, () => send({ vote: i }), { disabled: it.mine }))],
+        content: [top, hint(t.respuestas_vote), h('div', { class: 'answers' }, view.options.map((it, i) => h('button', { class: 'acard', onclick: () => send({ vote: i }), disabled: it.mine }, h('b', null, it.text))))],
       }
     }
     // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
     const options = [...view.options.filter(it => !it.authors.length), ...view.options.filter(it => it.authors.length)]
     return {
-      content: [top, options.map(it => option(!it.authors.length ? 'right' : it.yours ? 'wrong' : '', {},
-        title(it.text),
-        h('p', null, it.authors.length ? f(t.respuestas_lie, it.authors.join(', ')) : t.respuestas_truth),
-        it.voters.length > 0 && h('p', null, f(t.respuestas_voters, it.voters.join(', '))),
-      )), scores(view)],
+      content: [top, h('div', { class: 'answers' }, options.map(it => {
+        const truth = !it.authors.length
+        const says = [it.text, truth ? t.respuestas_truth : f(t.respuestas_lie, it.authors.join(', ')), it.voters.length && f(t.respuestas_voters, it.voters.join(', '))].filter(Boolean).join('. ')
+        // La verdadera lleva un sello verde y cada trola el de quien la escribió, con las fichas de quienes picaron.
+        return h('div', { class: 'acard ' + (truth ? 'truth' : 'lie'), role: 'img', 'aria-label': says },
+          h('i', { class: 'stamp' }, truth ? '✓ ' + t.respuestas_truth.toUpperCase() : '🤥 ' + it.authors.join(', ')), h('b', null, it.text),
+          it.voterIds.length > 0 && h('span', { class: 'fell' }, it.voterIds.map((seat, j) => h('span', { class: 'ptoken', style: `background:${party.sides[seat % party.sides.length]}` }, initialOf(it.voters[j])))))
+      })), scores(view)],
       actions: hostContinues(),
     }
   },
@@ -1900,18 +1953,20 @@ const screens = {
   CATEGORIAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view)], actions: hostContinues() }
+    // La letra dibujada a rotulador y una hoja de cuaderno, como en la app.
+    const letter = big => h('div', { class: 'drawn' + (big ? '' : ' small'), role: 'heading', 'aria-level': 2 }, view.letter)
     if (view.phase === 'WRITE') {
       const key = 'draft' + view.round
       const draft = read(key, view.categories.map(() => ''))
       const fits = it => normalized(it).startsWith(view.letter.toLowerCase())
       return {
         content: [
-          h('div', { class: 'row' }, big(view.letter), countdown(view.round, view.seconds)),
-          view.categories.map((category, i) => field(category, draft[i], 30, value => {
+          h('div', { class: 'row' }, letter(true), countdown(view.round, view.seconds)),
+          h('div', { class: 'sheet' }, view.categories.map((category, i) => field(category, draft[i], 30, value => {
             const next = draft.map((it, j) => j === i ? value : it)
             send({ draft: next })
             write(key, next)
-          }, { class: draft[i].trim() && !fits(draft[i]) ? 'wrong' : '', enterkeyhint: 'next' })),
+          }, { class: draft[i].trim() && !fits(draft[i]) ? 'wrong' : '', enterkeyhint: 'next' }))),
         ],
         actions: mainButton(t.categorias_stop, () => send({ draft, stop: true }), !draft.every(fits)),
       }
@@ -1920,12 +1975,11 @@ const screens = {
       step: view.category,
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
-        big(view.category), hint(view.two ? t.categorias_review_two : t.categorias_review),
-        view.answers.map((it, i) => h('button', { class: 'answer', disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
-          h('div', { class: 'row' },
-            h('div', null, title(it.text || '—'), h('p', { class: 'soft' }, it.name),
-              it.objections > 0 && h('p', { class: 'error' }, plural(t.categorias_objections, it.objections))),
-            title(String(it.points))))),
+        h('div', { class: 'row center' }, letter(false), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
+        h('div', { class: 'sheet' }, view.answers.map((it, i) => h('button', { class: 'line' + (it.objections > 0 ? ' struck' : ''), disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
+          h('span', { class: 'ptoken', style: `background:${party.sides[i % party.sides.length]}` }, initialOf(it.name)),
+          h('span', { class: 'said' }, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
+          h('i', null, it.points)))),
       ],
       actions: hostContinues(),
     }

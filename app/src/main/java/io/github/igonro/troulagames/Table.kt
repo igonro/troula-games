@@ -145,6 +145,18 @@ class ScreenBuilder {
         ),
     )
 
+    /** Una recta con el número de verdad clavado con una chincheta y lo que ha dicho cada uno, con su ficha. */
+    fun numberLine(answer: Long, label: String, guesses: List<Triple<Int, String, Long>>) = add(
+        "line",
+        "answer" to answer,
+        "label" to label,
+        "guesses" to JSONArray(
+            guesses.map { (seat, name, value) ->
+                act("name" to name, "value" to value, "text" to spaced(value), "color" to sideColor(seat % SideCount).css(), "initial" to initialOf(name))
+            },
+        ),
+    )
+
     fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
 
     /** Opciones grandes, una debajo de otra o en dos columnas. */
