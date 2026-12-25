@@ -121,6 +121,7 @@ class Seen {
 
     /** Dónde se quedó la ruleta, para que el siguiente giro salga de ahí. */
     var wheel = Float.NaN
+    var wheelSize = 0.dp
 }
 
 /** Cada partida lleva la cuenta de lo que ya se ha animado. */

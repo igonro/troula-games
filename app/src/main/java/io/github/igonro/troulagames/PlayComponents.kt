@@ -70,8 +70,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -97,6 +96,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import java.io.Serializable
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 
 /** Los temporizadores se detienen mientras se pregunta si salir de la partida. */
@@ -206,10 +206,19 @@ fun Cheer(id: String = "end") {
     LaunchedEffect(id) { cheer(id) }
 }
 
-/** Alto del hueco de la partida y cuánto sobra o falta con lo que hay ahora, para que lo principal crezca hasta llenarlo. */
-class Stage(val height: Dp, val spare: Dp)
+/** Alto del hueco de la partida y lo que ocupa en él todo menos lo principal, para que lo principal llene el resto. */
+class Stage(val height: Dp, val fill: Fill)
 
-val LocalStage = compositionLocalOf { Stage(600.dp, 0.dp) }
+/**
+ * [size] es lo que mide lo principal en la última composición y [others], lo que ocupa el resto medido con ese mismo tamaño.
+ * Así el hueco no depende de cuándo llegue cada medida: si se sumara lo que sobra, una medida atrasada haría crecer y encoger sin fin.
+ */
+class Fill {
+    var size: Dp? = null
+    var others by mutableStateOf<Dp?>(null)
+}
+
+val LocalStage = compositionLocalOf { Stage(600.dp, Fill()) }
 
 /**
  * Tamaño de lo principal de la pantalla: crece con lo que sobra y encoge si no cabe, entre [min] y [max]. Solo una pieza por
@@ -218,12 +227,23 @@ val LocalStage = compositionLocalOf { Stage(600.dp, 0.dp) }
  */
 @Composable
 fun rememberFill(min: Dp, max: Dp): Dp {
-    val spare = LocalStage.current.spare
+    val stage = LocalStage.current
+    val fill = stage.fill
     // Empieza con el tamaño de la pantalla anterior, que suele ser el bueno, para no dar un salto.
     var size by remember { mutableStateOf(lastFill[min to max] ?: min) }
-    LaunchedEffect(spare) {
-        if (spare > 2.dp || spare < (-2).dp) size = (size + spare).coerceAtLeast(min).coerceAtMost(max)
+    val others = fill.others
+    LaunchedEffect(stage.height, others, min, max) {
+        if (others == null) return@LaunchedEffect
+        val room = (stage.height - others).coerceAtLeast(min).coerceAtMost(max)
+        if (abs((room - size).value) > 2) size = room
         lastFill[min to max] = size
+    }
+    SideEffect { fill.size = size }
+    DisposableEffect(fill) {
+        onDispose {
+            fill.size = null
+            fill.others = null
+        }
     }
     return size
 }
@@ -282,8 +302,7 @@ private fun PlayFrame(
                     val stage = maxHeight
                     // En las pantallas bajas se aprietan los huecos para que quepa todo.
                     val low = stage < 540.dp
-                    val density = LocalDensity.current
-                    var natural by remember { mutableIntStateOf(0) }
+                    val fill = remember { Fill() }
                     Column(
                         Modifier
                             .fillMaxSize()
@@ -293,11 +312,14 @@ private fun PlayFrame(
                     ) {
                         // Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba.
                         Box(Modifier.heightIn(min = stage), Alignment.Center) {
-                            val spare = if (natural == 0) 0.dp else stage - with(density) { natural.toDp() }
-                            CompositionLocalProvider(LocalStage provides Stage(stage, spare)) {
+                            CompositionLocalProvider(LocalStage provides Stage(stage, fill)) {
                                 Column(
                                     Modifier
-                                        .onSizeChanged { natural = it.height }
+                                        .layout { measurable, constraints ->
+                                            val all = measurable.measure(constraints)
+                                            fill.size?.let { fill.others = all.height.toDp() - it }
+                                            layout(all.width, all.height) { all.place(0, 0) }
+                                        }
                                         .widthIn(max = 600.dp)
                                         .fillMaxWidth()
                                         .padding(horizontal = 16.dp, vertical = if (low) 8.dp else 16.dp),

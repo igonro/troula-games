@@ -82,6 +82,12 @@ fun SpinWheel(block: JSONObject, effects: Effects, send: (JSONObject) -> Unit) =
     val reduced = LocalReducedMotion.current
     val seen = LocalSeen.current
     val diameter = rememberFill(130.dp, minOf(maxWidth * 0.94f, 440.dp))
+    // Al girar hay más sitio y crece: poco a poco, sin volver a colocar la pantalla en cada fotograma.
+    val scale = remember(diameter) { Animatable(if (reduced || seen.wheelSize == 0.dp) 1f else seen.wheelSize / diameter) }
+    LaunchedEffect(diameter) {
+        seen.wheelSize = diameter
+        scale.animateTo(1f, tween(300))
+    }
     val turning = remember(spin) { !reduced && spin > 0 && seen.first("wheel:$spin") }
     val angle = remember(spin) { Animatable(if (turning && !seen.wheel.isNaN()) seen.wheel else rest) }
     LaunchedEffect(spin) {
@@ -123,6 +129,7 @@ fun SpinWheel(block: JSONObject, effects: Effects, send: (JSONObject) -> Unit) =
             // La flecha asoma por arriba.
             .padding(top = 12.dp)
             .size(diameter)
+            .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .clearAndSetSemantics {
                 contentDescription = says
                 if (action != null) {
