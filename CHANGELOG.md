@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🐛 Correcciones
+
+- En ¿Cuánto es?, las unidades cortas como «m» o «km» ya se escriben bien.
+
 ## [0.39.0] - 2026-12-25
 
 ### 🚀 Mejoras
