@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.41.1] - 2026-12-25
+
 ### 🐛 Correcciones
 
 - En el duelo de reflejos del Modo Esmorga, si los dos tardáis exactamente lo mismo, hay empate y se repite. Antes ganaba siempre el mismo.
