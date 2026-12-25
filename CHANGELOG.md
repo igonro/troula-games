@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.40.1] - 2026-12-25
+
 ### 🐛 Correcciones
 
 - La ruleta ya no se agranda y se encoge sin parar al elegir una letra. Podía pasar también con los dibujos grandes de otros juegos.
