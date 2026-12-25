@@ -24,7 +24,7 @@ private const val DEBATE_SECONDS = 300
 fun roleName(role: AldeaRole) = stringArrayResource(R.array.aldea_roles)[role.ordinal]
 
 /** Dibujo de cada papel en su carta. */
-private val RoleIcons = listOf("🐺", "🔮", "💊", "🏹", "💰", "📢", "🏡")
+val RoleIcons = listOf("🐺", "🔮", "💊", "🏹", "💰", "📢", "🏡")
 
 /** Carta del papel, que se da la vuelta al mirarla. */
 @Composable

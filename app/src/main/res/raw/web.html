@@ -191,6 +191,27 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 #app[class] .strip.wait { background: var(--strong-panel); color: var(--text); }
 #app[class] .dialog { background: var(--edge); }
 /* La ruleta: gajos, clavijas, buje y puntero. */
+.corro { position: relative; align-self: center; flex: 1 1 0; min-height: 250px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; }
+.corro .ground { position: absolute; border-radius: 50%; }
+.corro.house .ground { background: #E8D3A033; }
+.corro.chair .ground { background: radial-gradient(#B07A48, #7A4B26); border: 3px solid #5A3418; box-shadow: 0 6px 12px #0006; }
+.corro.sheep .ground { background: #ffffff1f; }
+.corro .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; font-weight: bold; }
+.corro .middle .sky { font-size: 52px; line-height: 1; }
+.corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
+.corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
+.corro button.seat { cursor: pointer; }
+.corro .shape { position: relative; width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.corro .shape svg { width: 86%; height: 86%; display: block; }
+.corro .chosen .shape { background: #FFD36B66; box-shadow: 0 0 0 3px #FFD36B; }
+.corro .out svg { opacity: .45; }
+.corro .tag { position: absolute; right: -10%; top: -8%; font-size: 18px; line-height: 1; }
+.corro .check { position: absolute; left: 0; top: 0; width: 30%; aspect-ratio: 1; border-radius: 50%; background: #3FCF9B; color: var(--ink); font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.corro .marks { position: absolute; top: -10%; display: flex; }
+.corro .marks i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin: 0 -1px; }
+.corro .name { font-size: 12px; max-width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.corro .me .name { font-weight: 900; color: var(--primary); }
+.corro .chair .shape b { position: absolute; color: var(--ink); font-size: 18px; }
 .wheel { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
 .wheel .disc { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 6px 18px #0006; display: block; }
 .wheel .disc text { font-family: system-ui, sans-serif; }
@@ -400,7 +421,7 @@ function patch(parent, children) {
   while (parent.childNodes.length > children.length) parent.lastChild.remove()
 }
 
-const SVG_TAGS = ['svg', 'path', 'circle', 'rect', 'text', 'g']
+const SVG_TAGS = ['svg', 'path', 'circle', 'rect', 'text', 'g', 'ellipse']
 const place = (parent, el, old) => old ? parent.replaceChild(el, old) : parent.appendChild(el)
 
 /** Rellena los huecos de los textos de Android, como %1$s. */
@@ -1074,6 +1095,50 @@ function turnWheel(el, it, rest, sweep) {
     wheelAngle = rest
     disc.style.transform = `rotate(${rest}deg)`
   }
+}
+
+/** Todos en corro alrededor de [center]: casas, sillas alrededor de una mesa u ovejas. Igual que Ring en la app. */
+function corro(seats, shape, lit, center) {
+  const count = Math.max(1, seats.length)
+  const seat = Math.min(20, 62 * Math.sin(Math.PI / count))
+  const radius = 50 - seat * 0.78
+  const ground = { HOUSE: radius + seat * 0.15, CHAIR: radius - seat * 0.55, SHEEP: radius - seat * 0.6 }[shape]
+  const middle = (radius - seat * 0.7) * 2
+  return h('div', { class: 'corro ' + shape.toLowerCase() },
+    h('div', { class: 'ground', style: `left:${50 - ground}%;top:${50 - ground}%;width:${ground * 2}%;height:${ground * 2}%` }),
+    h('div', { class: 'middle', style: `width:${middle}%;height:${middle}%` }, center),
+    seats.map((it, i) => {
+      const angle = -Math.PI / 2 + 2 * Math.PI * i / count
+      const style = `left:${50 + radius * Math.cos(angle)}%;top:${50 + radius * Math.sin(angle)}%;width:${seat}%`
+      return h(it.onclick ? 'button' : 'div', { key: i, class: ['seat', shape.toLowerCase(), it.out && 'out', it.me && 'me', it.chosen && 'chosen'].filter(Boolean).join(' '), style, onclick: it.onclick, role: it.onclick ? null : 'img', 'aria-label': it.says, 'aria-pressed': it.onclick ? String(!!it.chosen) : null },
+        h('span', { class: 'shape', 'aria-hidden': 'true' }, seatDrawing(shape, it, lit), shape === 'CHAIR' && h('b', null, initialOf(it.name)),
+          it.tag && h('span', { class: 'tag' }, it.tag), it.check && h('span', { class: 'check' }, '✓'),
+          it.marks && it.marks.length > 0 && h('span', { class: 'marks' }, it.marks.map(color => h('i', { style: `background:${color}` })))),
+        h('span', { class: 'name', 'aria-hidden': 'true' }, it.name))
+    }))
+}
+/** Luna con estrellas o sol con rayos, como Moon y Sun en la app. */
+const skyDrawing = night => h('svg', { class: 'sky', viewBox: '-50 -50 100 100', 'aria-hidden': 'true' }, night
+  ? [h('circle', { r: 45, fill: '#FFF2B833' }), h('path', { d: 'M8 -28A30 30 0 1 0 22 18A26 26 0 1 1 8 -28Z', fill: '#FFF2B8' }), [[-39, -36], [41, 30], [-30, 41], [35, -44]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 2, fill: '#FFF2B8' }))]
+  : [Array.from({ length: 12 }, (_, i) => h('path', { d: 'M0 -29V-39', stroke: '#FFCB3D', 'stroke-width': 3.5, transform: `rotate(${i * 30})` })), h('circle', { r: 27, fill: '#FFE08A44' }), h('circle', { r: 22, fill: '#FFCB3D' })])
+const initialOf = name => (name.match(/\d+$/) || [name.replace(/^\P{L}+/u, '')[0] || '?'])[0].toUpperCase()
+function seatDrawing(shape, it, lit) {
+  const svg = (...children) => h('svg', { viewBox: '0 0 100 100' }, children)
+  if (shape === 'CHAIR') return svg(h('circle', { cx: 50, cy: 53, r: 46, fill: '#0005' }), h('circle', { cx: 50, cy: 50, r: 46, fill: it.color, stroke: '#1B1240', 'stroke-width': 4 }))
+  if (shape === 'SHEEP') {
+    const wool = it.black ? '#2A2730' : '#F7F4EE', edge = it.black ? '#55505E' : '#CFC8BC'
+    return svg([32, 44, 58, 70].map(x => h('rect', { x: x - 3, y: 70, width: 6, height: 22, fill: '#2A2730' })),
+      [[30, 50], [45, 40], [62, 42], [72, 56], [52, 62], [34, 64]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 17, fill: wool, stroke: edge, 'stroke-width': 2 })),
+      h('ellipse', { cx: 19, cy: 46, rx: 13, ry: 12, fill: '#3A3540' }), h('circle', { cx: 14, cy: 43, r: 3, fill: '#fff' }),
+      h('circle', { cx: 30, cy: 60, r: 8, fill: it.color, stroke: '#1B1240', 'stroke-width': 2 }))
+  }
+  const paint = it.out ? '#9AA0AA' : it.color
+  return svg(h('rect', { x: 64, y: 12, width: 10, height: 22, fill: '#5A3A22' }),
+    h('rect', { x: 17, y: 44, width: 66, height: 52, fill: mix(paint, '#ffffff', 0.45), stroke: '#1B1240', 'stroke-width': 3.5 }),
+    h('path', { d: 'M4 48L50 8L96 48Z', fill: mix(paint, '#000000', 0.2), stroke: '#1B1240', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }),
+    h('rect', { x: 26, y: 56, width: 20, height: 18, fill: lit && !it.out ? '#FFD36B' : '#2B3350' }),
+    h('rect', { x: 56, y: 64, width: 18, height: 32, fill: '#6B4226' }),
+    it.out && h('path', { d: 'M24 55L48 76M48 55L24 76', stroke: '#6B4226', 'stroke-width': 5 }))
 }
 
 const cardSays = card => card.says || (card.back ? 'Carta boca abajo' : [card.title, card.sub].filter(Boolean).join('. '))
@@ -1990,69 +2055,92 @@ const screens = {
   ALDEA(view) {
     const { phase, alive } = view
     const role = it => t.aldea_roles[it]
+    const icons = { WOLF: '🐺', SEER: '🔮', DOCTOR: '💊', HUNTER: '🏹', ROBBER: '💰', TROUBLEMAKER: '📢', VILLAGER: '🏡' }
     const target = it => send({ target: it })
-    const targets = () => view.targets.map(it => choice(it.by && it.by.length ? `${it.name}\n← ${it.by.join(', ')}` : it.name, () => target(it.id), it.chosen))
     const mates = () => view.wolves.length > 0 && hint(f(t.aldea_mates, view.wolves.join(', ')))
     const shot = view.shot.map(it => hint(f(t.aldea_shot, it.name, role(it.role))))
+    const sky = (night, text) => [skyDrawing(night), text && h('span', null, text)]
+    // La aldea vista desde arriba, como en la app: una casa por persona.
+    const village = (night, center, { choose, votes, roles } = {}) => {
+      const targets = Object.fromEntries((view.targets || []).map(it => [it.id, it]))
+      const known = roles ? Object.fromEntries(view.roles.map(it => [it.id, it.role])) : {}
+      const ballots = votes ? view.votes : []
+      return corro(view.people.map((person, i) => {
+        const aim = targets[i]
+        const by = [...((aim && aim.byIds) || []), ...ballots.filter(it => it.target === i).map(it => it.voter)]
+        const shown = known[i] || person.role || ((view.mates || []).includes(i) ? 'WOLF' : i === view.me && night && phase === 'NIGHT' ? view.role : '')
+        return {
+          name: person.name, color: party.sides[i % party.sides.length], out: person.out, me: i === view.me, chosen: aim && aim.chosen,
+          tag: shown && icons[shown], marks: by.map(it => party.sides[it % party.sides.length]), check: (view.voters || []).includes(i),
+          says: [person.name, shown && role(shown), by.length && f(t.aldea_voted_by, by.map(it => view.people[it].name).join(', '))].filter(Boolean).join('. '),
+          onclick: aim && choose ? () => target(i) : null,
+        }
+      }), 'HOUSE', night, center)
+    }
     if (phase === 'DEAL') {
-      if (view.done) return { content: waiting(view.waiting) }
+      if (view.done) return { look: 'night', content: waiting(view.waiting) }
       return {
-        content: [hint(t.room_secret), h('div', { class: 'card flip' }, big(role(view.role)), h('div', { class: 'role', 'aria-hidden': 'true' }, { WOLF: '🐺', SEER: '🔮', DOCTOR: '💊', HUNTER: '🏹', ROBBER: '💰', TROUBLEMAKER: '📢', VILLAGER: '🏡' }[view.role])), hint(t.aldea_role_help[view.role]), mates()],
+        look: 'night',
+        content: [hint(t.room_secret), h('div', { class: 'card flip' }, big(role(view.role)), h('div', { class: 'role', 'aria-hidden': 'true' }, icons[view.role])), hint(t.aldea_role_help[view.role]), mates()],
         actions: mainButton(t.done, () => send({ done: true })),
       }
     }
     if (phase === 'NIGHT') {
       const seen = view.seen
       return {
+        look: 'night',
         step: 'night' + view.night + view.done,
         content: [
-          big(f(t.aldea_night, view.night)), shot,
+          shot,
           !alive ? hint(t.aldea_you_are_out) : view.done ? hint(t.aldea_sleeping)
             : seen ? card(f(t.aldea_role_of, seen.name, seen.wolf ? role('WOLF') : t.aldea_not_wolf))
-              : [hint(view.role === 'WOLF' && !view.wolves.length ? t.aldea_wolf_alone : t.aldea_room_night[view.role]), mates(), targets()],
+              : hint(view.role === 'WOLF' && !view.wolves.length ? t.aldea_wolf_alone : t.aldea_room_night[view.role]),
+          (!seen || view.done) && village(true, sky(true, f(t.aldea_night, view.night)), { choose: alive && !view.done }),
         ],
         actions: seen && !view.done && mainButton(t.done, () => send({ done: true })),
       }
     }
     if (phase === 'DAWN') {
       return {
+        look: 'meadow',
         content: [
-          big(t.aldea_dawn), !view.fallen.length && hint(t.aldea_nobody_died),
-          view.fallen.map(it => [hint(f(t.aldea_died, it.name)), hint(f(t.aldea_was, role(it.role)))]),
+          village(false, sky(false, t.aldea_dawn)), !view.fallen.length && hint(t.aldea_nobody_died),
+          view.fallen.map(it => hint(f(t.aldea_died, it.name) + ' ' + f(t.aldea_was, role(it.role)))),
         ],
         actions: hostContinues(),
       }
     }
     if (phase === 'HUNTER') {
-      return { content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), view.shoots && targets()] }
+      return { look: 'meadow', content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), village(false, h('span', { class: 'sky', 'aria-hidden': 'true' }, '🏹'), { choose: view.shoots })] }
     }
     if (phase === 'DAY') {
       const key = 'role' + view.night
       return {
+        look: 'meadow',
         content: [
-          big(t.aldea_day), shot, hint(t.aldea_debate),
-          alive ? [title(t.aldea_vote), targets(), button(read(key) ? role(view.role) : t.aldea_see_role, () => write(key, !read(key)), { class: 'text' })]
-            : hint(t.aldea_you_are_out),
-          hint(f(t.aldea_votes_missing, view.waiting.join(', '))),
+          shot, hint(alive ? t.aldea_vote : t.aldea_you_are_out), village(false, sky(false, t.aldea_day), { choose: alive }), hint(t.aldea_debate),
+          alive && button(read(key) ? role(view.role) : t.aldea_see_role, () => write(key, !read(key)), { class: 'text' }),
         ],
         actions: alive && choice(t.aldea_nobody, () => target(-1), view.nobody),
       }
     }
     if (phase === 'OUT') {
       return {
+        look: 'meadow',
         content: [
           !view.fallen.length && big(t.aldea_nobody_out),
           view.fallen.map(it => [big(it.name), hint(f(t.aldea_voted_out, role(it.role)))]),
-          panel(view.votes.map(it => h('p', null, f(t.aldea_vote_of, it.name, it.voted || t.aldea_nobody)))),
+          village(false, h('span', { class: 'sky', 'aria-hidden': 'true' }, '🗳️'), { votes: true }),
         ],
         actions: hostContinues(),
       }
     }
     return {
+      look: view.villageWins ? 'meadow' : 'night',
       content: [
         celebrate(), big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
+        village(!view.villageWins, h('span', { class: 'sky', 'aria-hidden': 'true' }, view.villageWins ? '🏡' : '🐺'), { roles: true }),
         hint(view.villageWins ? t.aldea_village_why : t.aldea_wolves_why),
-        panel(view.roles.map(it => h('p', null, f(t.aldea_role_of, it.name, role(it.role))))),
       ],
       actions: hostContinues(),
     }
