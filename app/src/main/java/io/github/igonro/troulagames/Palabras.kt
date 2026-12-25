@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,6 +22,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.random.Random
 
 const val MAX_PASSES = 3
@@ -130,7 +132,7 @@ fun PalabrasCard(card: String) = WordCard(cardTitle(card), Game.PALABRAS.color) 
     // En dos columnas para que quepan todas sin desplazar la pantalla.
     cardDetails(card).chunked(2).forEach { pair ->
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            pair.forEach { Text(it, Modifier.weight(1f), Forbidden, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
+            pair.forEach { Text(it, Modifier.weight(1f), Forbidden, autoSize = TextAutoSize.StepBased(12.sp, 22.sp, 1.sp), maxLines = if (' ' in it) 2 else 1, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
         }
     }
 }

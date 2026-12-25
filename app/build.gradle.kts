@@ -31,8 +31,8 @@ androidComponents.onVariants { variant ->
     variant.sources.assets!!.addGeneratedSourceDirectory(task, WriteChangelog::directory)
     // Otro número de versión, para que en una sala no se mezcle con la app normal.
     if (variant.buildType == "experimental") variant.outputs.forEach {
-        it.versionCode.set(383011)
-        it.versionName.set("0.38.3-opus-2")
+        it.versionCode.set(390001)
+        it.versionName.set("0.39.0-opus-3")
     }
 }
 

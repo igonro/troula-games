@@ -167,6 +167,7 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                 Hint(stringResource(R.string.cooperative_end))
             }
             else -> {
+                Forehead(rememberFill(130.dp, 260.dp))
                 if (current.scores.size > 1) NextTeam(current.team) else Headline(stringResource(R.string.your_turn))
                 RoundHint(current.round, current.rounds)
                 Panel {

@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -224,9 +226,10 @@ private fun Letters(used: String, onUse: (Char) -> Unit) {
 /** ¡BUM! con su estallido detrás. */
 @Composable
 fun BoomHeadline() {
-    Box(Modifier.fillMaxWidth(), Alignment.Center) {
-        Blast()
-        Text(stringResource(R.string.bomba_boom), color = Ink, style = MaterialTheme.typography.displaySmall, modifier = Modifier.semantics { heading() })
+    BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) {
+        val size = rememberFill(170.dp, minOf(maxWidth, 380.dp))
+        Blast(size = size)
+        Text(stringResource(R.string.bomba_boom), color = Ink, fontSize = with(LocalDensity.current) { (size / 6).toSp() }, style = MaterialTheme.typography.displaySmall, modifier = Modifier.semantics { heading() })
     }
 }
 

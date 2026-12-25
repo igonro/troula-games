@@ -918,11 +918,11 @@ fun Bomb(tick: Int, modifier: Modifier = Modifier) {
 
 /** Estallido que se abre una vez. */
 @Composable
-fun Blast(modifier: Modifier = Modifier) {
+fun Blast(modifier: Modifier = Modifier, size: Dp = 170.dp) {
     val reduced = LocalReducedMotion.current
     val open = remember { Animatable(if (reduced) 1f else 0.2f) }
     LaunchedEffect(Unit) { open.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
-    Canvas(modifier.size(170.dp).graphicsLayer { scaleX = open.value; scaleY = open.value }) {
+    Canvas(modifier.size(size).graphicsLayer { scaleX = open.value; scaleY = open.value }) {
         fun star(points: Int, outer: Float, inner: Float, color: Color) {
             val path = Path()
             repeat(points * 2) { index ->
@@ -934,7 +934,7 @@ fun Blast(modifier: Modifier = Modifier) {
             path.close()
             drawPath(path, color)
         }
-        val w = size.minDimension / 2
+        val w = this.size.minDimension / 2
         star(12, w, w * 0.62f, Color(0xFFD9433B))
         star(12, w * 0.78f, w * 0.48f, Color(0xFFFF8A3D))
         star(10, w * 0.52f, w * 0.32f, Color(0xFFFFCB3D))

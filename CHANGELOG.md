@@ -22,7 +22,8 @@
 - En Orden en la sala las tarjetas cuelgan de una línea, de lo primero a lo último. Los huecos son círculos entre ellas y, al resolver, la tarjeta nueva baja hasta su sitio.
 - La aldea se ve desde arriba, con una casa por persona: de noche se encienden las ventanas y de día se vota tocando la casa. Se ve quién ha votado ya, a quién ha votado cada uno y qué papel tenía quien cae.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
-- En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
+- En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! que llena la pantalla y las vidas son corazones.
+- ¿Qué prefieres? es un pulso entre dos mitades, roja y azul: cada voto empuja la línea hacia la otra.
 - La ruleta es una ruleta de verdad, en un plató de concurso: la giras tocándola, arrastrándola o con el botón, todos la veis frenar con su tictac y no se sabe qué ha salido hasta que se para. Cada letra del panel se da la vuelta al salir.
 - En De la A a la Z las letras forman un rosco y se ponen verdes o rojas según aciertas o fallas.
 - Houston tiene su manual de papel, con índice y páginas numeradas que se pasan, y en la nave cada avería es un aparato: panel de cables, radar, radio, teclas con signos, luces del código y una placa con los datos de la nave.

@@ -36,6 +36,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -44,7 +45,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -230,4 +234,36 @@ private fun DrawScope.bulb(on: Boolean) {
     drawPath(wire, if (on) Color(0xFFE07B1A) else Color(0xFF3F4F47), style = Stroke(r * 0.07f))
     if (!on) drawPath(Path().apply { moveTo(center.x + r * 0.2f, center.y - r * 0.9f); lineTo(center.x + r * 0.45f, center.y - r * 0.35f); lineTo(center.x + r * 0.15f, center.y - r * 0.1f) }, Color(0xFF3F4F47), style = Stroke(r * 0.05f))
     repeat(3) { drawRoundRect(if (it % 2 == 0) Color(0xFFB9C2CC) else Color(0xFF8E97A3), Offset(center.x - r * (0.46f - it * 0.05f), size.height * (0.77f + 0.07f * it)), Size(r * (0.92f - it * 0.1f), size.height * 0.06f), CornerRadius(r * 0.06f)) }
+}
+
+/** Alguien con el móvil en la frente: todos ven la palabra menos esa persona. */
+@Composable
+fun Forehead(size: Dp) {
+    val measurer = rememberTextMeasurer()
+    Box(Modifier.fillMaxWidth(), Alignment.Center) {
+        Canvas(Modifier.size(size)) {
+            val w = this.size.minDimension
+            val face = Offset(w / 2, w * 0.58f)
+            drawCircle(Color.Black.copy(alpha = 0.2f), w * 0.39f, face + Offset(0f, w * 0.025f))
+            drawCircle(Brush.radialGradient(listOf(Color(0xFFFFE08A), Color(0xFFFFC63D)), face - Offset(w * 0.1f, w * 0.12f), w * 0.5f), w * 0.38f, face)
+            for (side in listOf(-1, 1)) {
+                // Los ojos miran hacia arriba, a ver si pillan algo.
+                val eye = Offset(face.x + side * w * 0.13f, face.y + w * 0.04f)
+                drawCircle(Color.White, w * 0.075f, eye)
+                drawCircle(Ink, w * 0.036f, eye - Offset(0f, w * 0.035f))
+                drawCircle(Color(0x55FF7D6E), w * 0.05f, face + Offset(side * w * 0.24f, w * 0.15f))
+            }
+            drawArc(Ink, 20f, 140f, false, face + Offset(-w * 0.12f, w * 0.06f), Size(w * 0.24f, w * 0.18f), style = Stroke(w * 0.028f, cap = StrokeCap.Round))
+            // El móvil, apaisado y con la palabra hacia fuera.
+            rotate(-4f, Offset(w / 2, w * 0.33f)) {
+                val phone = Size(w * 0.62f, w * 0.31f)
+                val at = Offset((w - phone.width) / 2, w * 0.17f)
+                val round = CornerRadius(w * 0.045f)
+                drawRoundRect(Ink, at, phone, round)
+                drawRoundRect(Color(0xFF63BDFF), at + Offset(w * 0.02f, w * 0.02f), Size(phone.width - w * 0.04f, phone.height - w * 0.04f), CornerRadius(w * 0.03f))
+                val mark = measurer.measure("¿?", TextStyle(fontFamily = Lilita, fontSize = (w * 0.19f).toSp(), color = Ink))
+                drawText(mark, topLeft = at + Offset((phone.width - mark.size.width) / 2, (phone.height - mark.size.height) / 2))
+            }
+        }
+    }
 }

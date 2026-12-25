@@ -109,7 +109,7 @@ fun gameLook(game: Game) = when (game) {
     Game.ORDEN -> "slate"
     Game.HOUSTON, Game.CAOS -> "console"
     Game.DADOS, Game.SUELTALA, Game.DETECTIVE, Game.DIBUJA, Game.TELEFONO, Game.ARTISTA -> "wood"
-    Game.TORNEO, Game.MINIS, Game.RULETA, Game.ROSCO, Game.CUANTO, Game.DIEZ, Game.PREGUNTAS, Game.GATILLO, Game.FRENTE, Game.RONDAS, Game.PREFIERES, Game.SINTONIA -> "show"
+    Game.TORNEO, Game.MINIS, Game.RULETA, Game.ROSCO, Game.CUANTO, Game.DIEZ, Game.PREGUNTAS, Game.GATILLO, Game.FRENTE, Game.PREFIERES, Game.SINTONIA -> "show"
     else -> if (game.style == Style.MINI) "console" else "felt"
 }
 

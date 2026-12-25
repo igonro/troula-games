@@ -218,10 +218,10 @@
         <item quantity="other">Quedan %1$d cartas.</item>
     </plurals>
     <string-array name="rondas_names">
-        <item>Descripción libre</item>
-        <item>Una sola palabra</item>
-        <item>Solo mímica</item>
-        <item>Un sonido o una postura</item>
+        <item>🗣️ Descripción libre</item>
+        <item>☝️ Una sola palabra</item>
+        <item>🎭 Solo mímica</item>
+        <item>🔊 Un sonido o una postura</item>
     </string-array>
     <string-array name="rondas_rules">
         <item>Descripción libre: di lo que quieras menos la palabra o parte de ella.</item>

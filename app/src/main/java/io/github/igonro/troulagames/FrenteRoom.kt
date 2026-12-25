@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import org.json.JSONObject
 
 /**
@@ -90,6 +91,7 @@ fun FrenteRoomScreen(play: RoomPlay) {
         }
         Clock(view.getInt("left"), effects)
         if (view.getBoolean("guesses")) {
+            Forehead(rememberFill(160.dp, 320.dp))
             Headline(stringResource(R.string.frente_giver, giver))
             Hint(stringResource(R.string.frente_answer))
         } else {
