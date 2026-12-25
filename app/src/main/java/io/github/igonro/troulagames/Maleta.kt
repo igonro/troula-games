@@ -4,15 +4,40 @@ import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
 import org.json.JSONObject
 
-private const val MAX_ALARMS = 3
-private const val CHOICE_SECONDS = 15
-private val Coins = listOf(1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17)
-private const val ALARM = 0
-private const val ALARM_CARDS = 8
+private const val CHOICE_SECONDS = 20
 
-/** Cada carta reparte monedas entre quienes siguen dentro. A la tercera alarma pierden lo que no hayan puesto a salvo. */
+/** La alarma está entre la segunda carta y esta, con la misma probabilidad en todas. */
+private const val CARDS = 10
+
+/** Lo que vale la maleta para quien salga solo. */
+private const val CASE_PRIZE = 8
+
+/**
+ * Pistas ciertas y distintas sobre la carta en la que está la [alarm]. Hay al menos ocho, una para cada persona, y ninguna la
+ * descubre del todo.
+ */
+fun maletaTips(alarm: Int, random: Random): List<String> {
+    val others = (2..CARDS).filter { it != alarm }
+    val safe = generateSequence { others.shuffled(random).take(3).sorted() }.distinct().take(6).map { (a, b, c) -> "No está en las cartas $a, $b ni $c" }
+    return (
+        safe + listOfNotNull(
+            "Está en una carta ${if (alarm % 2 == 0) "par" else "impar"}",
+            if (alarm > 3) "No está antes de la carta ${random.nextInt(3, minOf(alarm, CARDS - 1) + 1)}" else null,
+            if (alarm < CARDS - 1) "No está después de la carta ${random.nextInt(alarm + 1, CARDS)}" else null,
+        )
+        ).toList().shuffled(random)
+}
+
+/**
+ * Cada carta reparte monedas entre quienes siguen dentro, hasta que sale la única alarma. Cada uno sabe algo sobre dónde está, y la
+ * maleta solo se la lleva quien sale sin nadie más.
+ */
 class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = Random) : TableGame(names, rounds) {
-    private var deck = emptyList<Int>()
+    /** Cartas en las que salen la alarma y la maleta. */
+    private var alarm = 0
+    private var caseTurn = 0
+    private var caseHere = false
+    private var tips = emptyList<String>()
     private var inside = emptySet<Int>()
     private val stays = mutableMapOf<Int, Boolean>()
 
@@ -21,8 +46,8 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
 
     /** Monedas que no se han podido repartir. Se las quedan quienes salgan. */
     private var floor = 0
-    private var alarms = 0
-    private var card = 0
+    /** Monedas de la carta de ahora. */
+    private var found = 0
     private var turn = 0
     private var ticks = 0
     private var news = ""
@@ -34,34 +59,37 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     private fun deal() {
-        deck = (Coins + List(ALARM_CARDS) { ALARM }).shuffled(random)
+        alarm = random.nextInt(2, CARDS + 1)
+        caseTurn = random.nextInt(3, 6)
+        caseHere = false
+        val some = maletaTips(alarm, random)
+        tips = names.indices.map { some[it % some.size] }
         inside = names.indices.toSet()
         bags.fill(0)
         scores.copyInto(before)
         floor = 0
-        alarms = 0
         turn = 0
         done = false
         news = ""
         draw()
     }
 
+    private val caught get() = turn == alarm
+
     private fun draw() {
-        card = deck.first()
-        deck = deck.drop(1)
         turn++
         stays.clear()
         ticks = ticksIn(CHOICE_SECONDS)
-        if (card == ALARM) {
-            alarms++
-            if (alarms == MAX_ALARMS) {
-                inside.forEach { bags[it] = 0 }
-                done = true
-            }
-        } else {
-            inside.forEach { bags[it] += card / inside.size }
-            floor += card % inside.size
+        if (caught) {
+            inside.forEach { bags[it] = 0 }
+            done = true
+            return
         }
+        if (turn == caseTurn) caseHere = true
+        // Al principio sale a unas pocas por cabeza, y cada vez a más.
+        found = names.size * (random.nextInt(1, 4) + turn / 4)
+        inside.forEach { bags[it] += found / inside.size }
+        floor += found % inside.size
     }
 
     override val unit get() = " monedas"
@@ -90,61 +118,68 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
 
     private fun resolve() {
         val leaving = inside.filter { stays[it] == false }.sorted()
+        val takesCase = caseHere && leaving.size == 1
         if (leaving.isNotEmpty()) {
             leaving.forEach {
-                bags[it] += floor / leaving.size
+                bags[it] += floor / leaving.size + if (takesCase) CASE_PRIZE else 0
                 scores[it] += bags[it]
             }
             floor %= leaving.size
             inside = inside - leaving.toSet()
         }
-        news = leaving.joinToString(" · ") { "🏃 ${names[it]} se va con ${bags[it]}" }
-        if (inside.isEmpty()) {
-            done = true
-            card = -1
-        } else {
-            draw()
+        news = when {
+            takesCase -> "💼 ¡${names[leaving.single()]} sale solo y se lleva la maleta! En total, ${bags[leaving.single()]}."
+            leaving.isEmpty() -> if (turn > 1) "Nadie se ha ido." else ""
+            else -> leaving.joinToString(" · ") { "🏃 ${names[it]} se va con ${bags[it]}" } + if (caseHere) ". Han salido a la vez y la maleta sigue ahí." else ""
         }
+        if (takesCase) caseHere = false
+        if (inside.isEmpty()) done = true else draw()
     }
 
+    /** Las cartas que han salido y las que quedan. */
+    private fun ScreenBuilder.track() = grid(CARDS, (1..CARDS).map {
+        when {
+            it == turn && caught -> Cell("🚨", mark = Mark.WRONG, says = "Carta $it, alarma")
+            it < turn -> Cell("$it", dim = true, says = "Carta $it, ya ha salido")
+            it == turn -> Cell("$it", mark = Mark.CHOSEN, says = "Carta $it, la de ahora")
+            else -> Cell("$it")
+        }
+    }, thin = true)
+
     override fun ScreenBuilder.show(player: Int) {
-        look("felt")
         roundTitle()
         if (news.isNotEmpty()) hint(news)
-        val siren = "🚨".repeat(alarms) + "⚪".repeat(MAX_ALARMS - alarms)
         if (done) {
-            val caught = alarms == MAX_ALARMS
             sound(if (caught && player in inside) "boom" else "hit", step)
             if (caught) {
                 big("🚨 ¡Os han pillado!")
-                hint("Tercera alarma. ${inside.sorted().names()} ${if (inside.size == 1) "pierde" else "pierden"} lo que llevaba${if (inside.size == 1) "" else "n"} encima.")
+                hint("${inside.sorted().names()} ${if (inside.size == 1) "pierde" else "pierden"} lo que llevaba${if (inside.size == 1) "" else "n"} encima. La alarma era la carta $alarm.")
             } else {
                 big("No queda nadie dentro")
+                hint("La alarma era la carta $alarm.")
             }
             ranking(player, "Monedas a salvo", names.indices.map { scores[it] - before[it] })
+            panel("Lo que sabía cada uno", names.indices.flatMap { listOf(Line(names[it], strong = true), Line("🤫 ${tips[it]}")) })
             between(player, "Siguiente maleta")
             return
         }
         time(secondsIn(ticks))
-        if (round == 1 && turn == 1) hint("Si te vas, pones a salvo lo que llevas. A la tercera alarma, quien siga dentro lo pierde todo.")
-        val alarm = card == ALARM
-        sound(if (alarm) "foul" else "tick", step)
-        // La carta que acaba de salir de la maleta, como si se robara del mazo.
-        cards(
-            listOf(
-                Face(
-                    if (alarm) "¡Alarma!" else if (card == 1) "+1 moneda" else "+$card monedas",
-                    if (alarm) "🚨" else "💰",
-                    if (alarm) (if (alarms == MAX_ALARMS - 1) "¡A la próxima perdéis todo!" else "A la tercera os pillan") else if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${card / inside.size} para cada uno de los ${inside.size} de dentro",
-                    if (alarm) Color(0xFFFF7D6E) else Color(0xFFFFCB3D),
-                    id = step,
-                    fresh = true,
-                    corner = if (alarm) "🚨" else "$card",
-                ),
-            ),
-            size = 2,
+        sound("tick", step)
+        track()
+        card(
+            if (found == 1) "💰 +1 moneda" else "💰 +$found monedas",
+            if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${found / inside.size} para cada uno de los ${inside.size} de dentro",
+            Color(0xFFFFCB3D),
         )
-        hint("Alarmas: $siren")
+        if (caseHere) hint("💼 ¡La maleta! $CASE_PRIZE monedas más para quien salga solo.")
+        hint(
+            when {
+                turn == CARDS - 1 -> "¡La siguiente es la alarma, seguro!"
+                round == 1 && turn == 1 -> "La alarma puede ser cualquier carta de la 2 a la $CARDS. Cuando salga, quien siga dentro lo pierde todo."
+                else -> "La alarma está entre la ${turn + 1} y la $CARDS."
+            },
+        )
+        panel("🤫 Tu chivatazo", listOfNotNull(Line(tips[player], strong = true), Line("Es verdad. Puedes contarlo, callártelo o mentir.").takeIf { turn == 1 }))
         // Quienes siguen dentro desde el principio llevan lo mismo, así que basta con decir quiénes son.
         panel(
             "",
@@ -152,9 +187,9 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
                 Line("🎒 Llevas encima", "${bags[player]}", true).takeIf { player in inside },
                 Line("🏦 Tienes a salvo", "${scores[player]}", player !in inside),
                 Line("👣 En el suelo, para quien salga", "$floor").takeIf { floor > 0 },
-                Line("Dentro: ${inside.sorted().joinToString(", ") { names[it] + if (it in stays) " ✔" else "" }}"),
             ),
         )
+        hint("Dentro: ${inside.sorted().joinToString(", ") { names[it] + if (it in stays) " ✔" else "" }}")
         if (player !in inside) {
             wait("Estás fuera. Mira si pillan a los demás")
         } else if (player in stays) {
