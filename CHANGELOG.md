@@ -2,6 +2,13 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- Houston es más difícil y variado: el manual tiene muchas más páginas, hay que buscarlas y están repartidas, así que nadie lo tiene todo. A veces también hay que preguntar datos de la nave.
+- En Houston hay dos averías nuevas, un mensaje en morse y una prueba de memoria. Los cables, el botón, los signos, los asteroides y el código ya no se resuelven de un vistazo, y las palabras desaparecen.
+- La maleta ya no es siempre igual: hay una sola alarma y puede saltar casi en cualquier momento.
+- En La maleta cada uno recibe un chivatazo secreto sobre dónde está la alarma, para contarlo o para mentir. Y la maleta existe: se la lleva quien sale sin nadie más.
+
 ## [0.38.3] - 2026-12-24
 
 ### 🐛 Correcciones

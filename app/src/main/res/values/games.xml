@@ -372,11 +372,11 @@
     <string name="maleta_name">La maleta</string>
     <string name="maleta_tagline">Un poco más… ¿o te vas ya?</string>
     <string-array name="maleta_steps">
-        <item>Habéis entrado a por una maleta llena de monedas. Cada vez que sale una carta con monedas, se reparten entre los que siguen dentro.</item>
-        <item>Después de cada carta, todos elegís a la vez si os quedáis o si os vais.</item>
-        <item>Quien se va pone a salvo lo que lleva encima y también recoge las monedas que hayan quedado en el suelo. Ya no juega hasta la siguiente maleta.</item>
-        <item>Quien se queda puede ganar más, y cuanta menos gente quede dentro, a más toca cada uno.</item>
-        <item>También salen alarmas. Con la tercera, quienes sigan dentro pierden todo lo que llevaban encima en esa maleta.</item>
+        <item>Habéis entrado a por monedas. Cada carta que sale trae unas cuantas, y se reparten entre los que siguen dentro.</item>
+        <item>Después de cada carta, todos elegís a la vez si os quedáis o si os vais. Quien se va pone a salvo lo que lleva.</item>
+        <item>Solo hay una alarma, y puede ser cualquier carta de la 2 a la 10. Cuando sale, quienes siguen dentro pierden lo que llevaban.</item>
+        <item>Cada uno recibe un chivatazo secreto sobre dónde está la alarma. Siempre es verdad, pero nadie te obliga a contarlo tal cual.</item>
+        <item>En algún momento aparece la maleta, que vale 8 monedas. Solo se la lleva quien sale sin nadie más. Si salís varios a la vez, se queda allí.</item>
         <item>Gana quien más monedas tenga a salvo al final.</item>
     </string-array>
     <string name="carrera_name">¡A la carrera!</string>
@@ -460,14 +460,14 @@
         <item>Jugáis todos juntos: se trata de reunir las máximas estrellas. En cada caso cambia el narrador.</item>
     </string-array>
     <string name="houston_name">Houston</string>
-    <string name="houston_tagline">Uno ve la avería. Los demás, el manual.</string>
+    <string name="houston_tagline">Uno ve la avería. Los demás se reparten el manual.</string>
     <string-array name="houston_steps">
-        <item>Uno es el astronauta y ve en su móvil una avería de la nave, pero no sabe arreglarla.</item>
-        <item>Los demás ven la página del manual que explica cómo se arregla, pero no ven la avería.</item>
-        <item>Hablad. Por ejemplo, el astronauta dice «el botón es rojo», los demás miran el manual y contestan «púlsalo tres veces».</item>
-        <item>Al arreglarla sale la siguiente. Nadie puede enseñar su móvil.</item>
-        <item>Si tenéis tres fallos o se acaba el tiempo, la nave explota y lo volvéis a intentar.</item>
-        <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambia el astronauta y cada vez es más difícil.</item>
+        <item>Uno es el astronauta y ve en su móvil las averías de la nave, de una en una, pero no sabe arreglarlas.</item>
+        <item>Los demás tenéis el manual, pero no veis la avería. Sus páginas están repartidas: cada uno tiene unas distintas y puede pasarlas o ir al índice.</item>
+        <item>El astronauta dice de qué es la avería y qué ve. Los demás buscáis la página que toca. Casi siempre hay que juntar varias, y a veces preguntar datos de la nave.</item>
+        <item>Por ejemplo: «Es un cable verde con estrella». «Córtalo solo si la serie es par. ¿Qué serie tienes?».</item>
+        <item>Nadie puede enseñar su móvil. Si tenéis tres fallos o se acaba el tiempo, la nave explota y lo volvéis a intentar.</item>
+        <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambian el astronauta y el manual, y cada vez es más difícil.</item>
     </string-array>
     <string name="pringa_name">La sexta pringa</string>
     <string name="pringa_tagline">Coloca tus cartas sin llevarte la fila.</string>

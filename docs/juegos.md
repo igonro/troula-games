@@ -216,7 +216,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### La maleta · 9,0
 
-**3–8 · Un móvil por persona · Referencia: Diamant.** Todos deciden a la vez si se van con lo que llevan o se quedan a por más. A la tercera alarma, quienes siguen dentro lo pierden. Quien no decide a tiempo se queda.
+**3–8 · Un móvil por persona · Referencia: Diamant.** Todos deciden a la vez si se van con lo que llevan o se quedan a por más. Hay una sola alarma, entre las cartas 2 y 10, y quien siga dentro cuando sale lo pierde todo. Cada uno sabe algo cierto y distinto sobre dónde está, así que se puede informar, callar o mentir. La maleta vale 8 monedas y solo se la lleva quien sale sin nadie más. Quien no decide a tiempo se queda.
 
 ### ¡A la carrera! · 8,9
 
@@ -252,7 +252,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Houston · 9,8
 
-**2–8 · Un móvil por persona · Referencia: Keep Talking and Nobody Explodes.** Cooperativo. El astronauta ve las averías de una en una y los demás ven todos la misma página del manual, que cambia en cada misión para que no se pueda aprender de memoria. Cada pantalla dice qué hay que contar o preguntar. Hay seis averías: cables, signos, asteroides, palabras, botón y código. Se empieza con dos de las fáciles y se añade una en cada misión superada.
+**2–8 · Un móvil por persona · Referencia: Keep Talking and Nobody Explodes.** Cooperativo. El astronauta ve las averías de una en una y los demás se reparten las páginas del manual, que cambian en cada misión: nadie tiene un capítulo entero, y solo se repiten páginas si hay más gente que páginas. Cada página se entiende sola; lo difícil es encontrarla, juntarla con las de los demás y preguntar los datos de la nave. Hay siete averías: cables, signos, asteroides, botón, código, radio (morse) y memoria. Se empieza con dos y se añade una en cada misión superada, hasta cinco. Radio y memoria no salen en la primera.
 
 ### La sexta pringa · 8,4
 

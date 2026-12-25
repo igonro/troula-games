@@ -76,7 +76,8 @@ class TablesTest {
             for (variant in variants) for (rounds in listOfNotNull(spec.rounds?.first ?: 1, 2, FREE_ROUNDS.takeIf { spec.rounds != null }).distinct()) {
                 val label = "$game con $players, modalidad $variant, $rounds rondas y ${if (onePhone) "un móvil" else "varios"}"
                 val names = everyName.take(players)
-                val options = spec.defaults.copy(rounds = if (spec.rounds == null) spec.defaults.rounds else rounds, variant = variant, extra = rounds == 2, excluded = excluded)
+                // Con menos segundos entre bolas, un Bingo sin límite de rondas acaba siempre dentro de los pasos que se dan.
+                val options = spec.defaults.copy(seconds = 3, rounds = if (spec.rounds == null) spec.defaults.rounds else rounds, variant = variant, extra = rounds == 2, excluded = excluded)
                 if (!spec.canStart(options, players, onePhone)) continue
                 val random = Random(players * 100 + rounds * 10 + variant)
                 playToTheEnd(label, names, spec.create(names, options, decks, onePhone).also { it.onePhone = onePhone }, random)
@@ -138,7 +139,7 @@ class TablesTest {
         val astronaut = (0..1).first { "Eres el astronauta" in room.view(it).toString() }
         room.act(astronaut, act("start" to true))
         fun screen() = room.view(astronaut).toString()
-        if ("Hay que cortar un cable" !in screen()) return@repeat
+        if ("Hay que cortar varios cables" !in screen()) return@repeat
         repeat(3) { room.act(astronaut, act("wire" to 0)) }
         assertTrue("⚪⚪" in screen())
     }
@@ -291,20 +292,90 @@ class TablesTest {
         }
     }
 
-    /** Tocando a ciegas todo lo que ofrece cada avería, tarde o temprano se arregla. */
+    /** Haciendo lo que dice el manual, cada avería se arregla sin un solo fallo y tocando solo lo que hay en la pantalla. */
     @Test
-    fun everyBreakdownCanBeFixed() = repeat(30) { seed ->
+    fun everyBreakdownCanBeFixed() = repeat(300) { seed ->
         val random = Random(seed)
-        for (module in houstonModules(random)) {
-            fun screen() = with(module) { ScreenBuilder().apply { this.panel() }.build() }.getJSONArray("ui").objects()
-            val fixed = if (screen().any { it.getString("t") == "field" }) {
-                (0..999).any { module.touch(act("code" to "%03d".format(it))) == true }
-            } else {
-                val ready = act("ready" to true)
-                (0..3000).any { module.touch((screen().flatMap { block -> block.optJSONArray("cells")?.objects().orEmpty() }.mapNotNull { it.optJSONObject("act") } + ready).random(random)) == true }
+        for (module in houstonModules(random, Ship(random))) {
+            fun offered() = with(module) { ScreenBuilder().apply { panel() }.build() }.let { screen ->
+                (screen.getJSONArray("ui").objects().flatMap { it.optJSONArray("cells")?.objects().orEmpty() } + screen.getJSONArray("actions").objects()).mapNotNull { it.optJSONObject("act")?.toString() }
             }
-            assertTrue(module.name, fixed)
+            var touches = 0
+            do {
+                val answer = module.answer()
+                if (!answer.has("code")) assertTrue(module.name, answer.toString() in offered())
+                val result = module.touch(answer)
+                assertTrue(module.name, result != false && ++touches < 60)
+            } while (result != true)
+            assertTrue(module.name, module.pages.size > 1)
         }
+    }
+
+    /** Cada chivatazo es cierto, y ninguno deja solo una carta posible. */
+    @Test
+    fun maletaTipsAreTrueAndNeverGiveTheAlarmAway() = repeat(500) { seed ->
+        val alarm = 2 + seed % 9
+        val tips = maletaTips(alarm, Random(seed))
+        assertTrue(tips.distinct().size >= 8)
+        for (tip in tips) {
+            val numbers = Regex("\\d+").findAll(tip).map { it.value.toInt() }.toList()
+            val possible = (2..10).filter {
+                when {
+                    "antes" in tip -> it >= numbers.single()
+                    "después" in tip -> it <= numbers.single()
+                    "impar" in tip -> it % 2 == 1
+                    "par" in tip -> it % 2 == 0
+                    else -> it !in numbers
+                }
+            }
+            assertTrue(tip, alarm in possible && possible.size > 1)
+        }
+    }
+
+    @Test
+    fun onlyWhoLeavesAloneTakesTheCase() = repeat(60) { seed ->
+        fun leave(vararg leaving: Int): String? {
+            val room = MaletaRoom(listOf("Ana", "Leo", "Sol"), 1, Random(seed))
+            repeat(8) {
+                val screen = room.view(0).toString()
+                if ("pillado" in screen) return null
+                val here = "¡La maleta!" in screen
+                (0..2).forEach { room.act(it, act("stay" to !(here && it in leaving))) }
+                if (here) return room.view(0).toString()
+            }
+            return null
+        }
+        leave(1)?.let { assertTrue("Leo sale solo y se lleva la maleta" in it) }
+        leave(1, 2)?.let { assertTrue("la maleta sigue ahí" in it) }
+    }
+
+    @Test
+    fun nobodyHasTheWholeManual() = (1..7).forEach { people ->
+        val random = Random(people)
+        val chapters = houstonModules(random, Ship(random)).map { it.pages }
+        val hands = dealPages(chapters, people, random)
+        assertEquals(chapters.flatten().toSet(), hands.flatten().toSet())
+        for (hand in hands) for (chapter in chapters) {
+            assertTrue(chapter.any(hand::contains))
+            assertEquals(people == 1, hand.containsAll(chapter))
+        }
+        // Solo se repiten páginas cuando hay más personas que páginas.
+        for (chapter in chapters) assertEquals(maxOf(people, chapter.size), hands.sumOf { hand -> hand.count(chapter::contains) })
+    }
+
+    @Test
+    fun theManualTurnsPages() {
+        val room = HoustonRoom(listOf("Ana", "Leo", "Sol"), calm = false, random = Random(3))
+        val astronaut = (0..2).first { "Eres el astronauta" in room.view(it).toString() }
+        val reader = (0..2).first { it != astronaut }
+        room.act(astronaut, act("start" to true))
+        val index = room.view(reader).toString()
+        room.act(reader, act("page" to 0))
+        assertTrue("Índice" in room.view(reader).toString())
+        room.act(reader, act("page" to 99))
+        assertTrue("Índice" in room.view(reader).toString())
+        room.act(reader, act("page" to -1))
+        assertEquals(index, room.view(reader).toString())
     }
 
     @Test
