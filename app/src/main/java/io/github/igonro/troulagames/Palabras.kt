@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,10 +17,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.random.Random
 
 const val MAX_PASSES = 3
@@ -59,6 +62,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
         onExit,
         step = current?.phase,
         team = current?.takeIf { it.phase == TeamTurns.Phase.PLAY || it.phase == TeamTurns.Phase.SUMMARY }?.team,
+        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> BigButton(
@@ -109,7 +113,7 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
                 PalabrasCard(current.card)
             }
             TeamTurns.Phase.SUMMARY -> {
-                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints))
+                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints), pop = "turn${current.turn}")
                 Hint(stringResource(R.string.summary_hint))
                 PlayedCards(current.played) { state = current.correct(it, Outcome.entries) }
             }
@@ -118,6 +122,9 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
     }
 }
 
+/** Rojo de las palabras prohibidas, sobre el papel de la carta. */
+private val Forbidden = Color(0xFFB3261E)
+
 /** La palabra con las prohibidas debajo. */
 @Composable
 fun PalabrasCard(card: String) = WordCard(cardTitle(card), Game.PALABRAS.color) {
@@ -125,7 +132,7 @@ fun PalabrasCard(card: String) = WordCard(cardTitle(card), Game.PALABRAS.color) 
     // En dos columnas para que quepan todas sin desplazar la pantalla.
     cardDetails(card).chunked(2).forEach { pair ->
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            pair.forEach { Text(it, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
+            pair.forEach { Text(it, Modifier.weight(1f), Forbidden, autoSize = TextAutoSize.StepBased(12.sp, 22.sp, 1.sp), maxLines = if (' ' in it) 2 else 1, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge) }
         }
     }
 }

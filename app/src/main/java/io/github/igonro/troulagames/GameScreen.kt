@@ -48,6 +48,7 @@ fun GameScreen(
     onPlay: () -> Unit,
     onConnect: () -> Unit,
     onRoomPlay: () -> Unit,
+    onAddBot: (() -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -76,7 +77,7 @@ fun GameScreen(
             Arrangement.spacedBy(8.dp),
         ) {
             if (people != null && game.playsInRoom) {
-                RoomActions(game, people, onPlay, onConnect, onRoomPlay)
+                RoomActions(game, people, onPlay, onConnect, onRoomPlay, onAddBot)
                 return@Column
             }
             when (game.devices) {
@@ -93,14 +94,18 @@ fun GameScreen(
 
 /** Con la sala abierta se empieza para todos, o se explica por qué no se puede. */
 @Composable
-private fun RoomActions(game: Game, people: Int, onPlay: () -> Unit, onInvite: () -> Unit, onRoomPlay: () -> Unit) {
+private fun RoomActions(game: Game, people: Int, onPlay: () -> Unit, onInvite: () -> Unit, onRoomPlay: () -> Unit, onAddBot: (() -> Unit)?) {
     if (people in game.minPlayers..game.maxPlayers) {
         BigButton(stringResource(R.string.play), onRoomPlay)
         return
     }
     Hint(peopleNeeded(game, people))
     if (game.playsOnOnePhone) SecondaryButton(stringResource(R.string.play_one_phone), onPlay)
-    if (people < game.minPlayers) BigButton(stringResource(R.string.invite), onInvite)
+    if (people < game.minPlayers) {
+        // Quien está solo puede completar la mesa con bots para ver cómo es el juego.
+        if (onAddBot != null) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), onAddBot)
+        BigButton(stringResource(R.string.invite), onInvite)
+    }
 }
 
 @Composable

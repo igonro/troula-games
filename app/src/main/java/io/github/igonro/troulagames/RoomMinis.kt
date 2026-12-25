@@ -3,19 +3,22 @@ package io.github.igonro.troulagames
 import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.random.Random
 import kotlinx.coroutines.delay
 import org.json.JSONArray
@@ -188,6 +191,7 @@ fun RaceScreen(game: Game, play: RoomPlay) {
         if (watches) Hint(stringResource(if (game == Game.PALABRAS) R.string.mini_watch_words else R.string.mini_watch_mime, view.getString("name")))
         when {
             !plays && !watches -> {
+                Text(if (game == Game.PALABRAS) "🗣️" else "🎭", Modifier.fillMaxWidth().clearAndSetSemantics {}, textAlign = TextAlign.Center, fontSize = 96.sp)
                 Headline(stringResource(if (game == Game.PALABRAS) R.string.mini_explains else R.string.mini_mimes, view.getString("name")))
                 val last = view.getString("last")
                 if (last.isNotEmpty()) Hint(stringResource(R.string.dibuja_guessed, last))
@@ -273,15 +277,14 @@ fun BombaScreen(play: RoomPlay) {
         },
     ) {
         if (boom) {
-            Headline(stringResource(R.string.bomba_boom))
+            BoomHeadline()
             Hint(stringResource(R.string.mini_bomba_had, name))
             return@PlayScreen
         }
         Headline(if (holds) stringResource(R.string.mini_bomba_yours) else stringResource(R.string.mini_bomba_has, name))
         // Quien no la tiene también ve lo que hay que decir, para ir pensando.
-        WordCard(view.getString("prompt"), Game.BOMBA.color) {
-            if (holds) Icon(painterResource(R.drawable.game_bomba), null, Modifier.size(96.dp))
-        }
+        WordCard(view.getString("prompt"), Game.BOMBA.color)
+        Bomb(0, Modifier.size(if (holds) 150.dp else 104.dp).align(Alignment.CenterHorizontally))
         Hint(stringResource(if (syllable) R.string.mini_bomba_syllables else R.string.mini_bomba_categories))
     }
 }
@@ -341,15 +344,16 @@ fun PrefieresScreen(play: RoomPlay) {
             view.getBoolean("chooses") -> Hint(stringResource(R.string.mini_prefieres_choose, name))
             else -> Headline(stringResource(R.string.mini_prefieres_guess, name))
         }
-        view.getJSONArray("options").strings().forEachIndexed { option, text ->
-            if (option == 1) Hint(stringResource(R.string.prefieres_or))
-            val mark = if (!shown) Mark.NONE else if (view.getInt("answer") == option) Mark.RIGHT else if (view.getInt("yours") == option) Mark.WRONG else Mark.NONE
-            PrefieresOption(text, mark, enabled = !shown, onClick = { play.send(JSONObject().put("choice", option)) }) {
-                if (!shown) return@PrefieresOption
-                if (view.getInt("answer") == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
-                val voters = view.getJSONArray("voters").getJSONArray(option).strings()
-                if (voters.isNotEmpty()) Text(stringResource(R.string.mini_prefieres_voters, voters.joinToString(", ")))
-            }
+        val voters = List(2) { if (shown) view.getJSONArray("voters").getJSONArray(it).strings() else emptyList() }
+        Dilemma(
+            view.getJSONArray("options").strings(),
+            voters.map { it.size },
+            List(2) { if (!shown) Mark.NONE else if (view.getInt("answer") == it) Mark.RIGHT else if (view.getInt("yours") == it) Mark.WRONG else Mark.NONE },
+            if (shown) null else { option -> play.send(JSONObject().put("choice", option)) },
+        ) { option ->
+            if (!shown) return@Dilemma
+            if (view.getInt("answer") == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
+            if (voters[option].isNotEmpty()) Text(stringResource(R.string.mini_prefieres_voters, voters[option].joinToString(", ")), textAlign = TextAlign.Center)
         }
     }
 }
@@ -462,7 +466,7 @@ fun DuelScreen(play: RoomPlay) {
         },
     ) {
         if (phase != "END") {
-            Headline(stringResource(R.string.duel_versus, names[0], names[1]))
+            Versus(names)
             Hint(stringResource(if (plays) R.string.duel_room_help else R.string.duel_watch))
             if (phase == "READY" && (done || !plays)) Waiting(view.getJSONArray("waiting").strings())
             return@PlayScreen
@@ -472,8 +476,6 @@ fun DuelScreen(play: RoomPlay) {
         val early = view.getString("early")
         if (early.isNotEmpty()) Hint(stringResource(R.string.duel_early, early))
         val times = view.getJSONArray("times").ints()
-        names.forEachIndexed { index, name ->
-            if (times[index] >= 0) Hint(stringResource(R.string.duel_time, name, times[index]))
-        }
+        Versus(names, times.map { if (it >= 0) stringResource(R.string.duel_time, it) else "" }, winner)
     }
 }

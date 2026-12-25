@@ -204,10 +204,11 @@ class NavigationTest {
     fun playsImpostorWithOnePhoneEach() = host("El impostor", "Leo", "Uxía") { guests ->
         guests.forEach { it.send("done") }
         tapButton("Listo")
-        tapButton("Ver mi carta")
-        tapButton("Ocultar")
+        until { rule.onAllNodesWithContentDescription("Ver mi carta").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithContentDescription("Ver mi carta").performClick()
         tapButton("Votar")
-        tapWhenShown("Leo")
+        until { rule.onAllNodesWithContentDescription("Leo").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithContentDescription("Leo").performClick()
         until { guests[0].phase() == "OUT" }
         assertEquals("Leo", guests[1].state?.view?.getString("name"))
         tapButton("Continuar")

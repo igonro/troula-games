@@ -26,7 +26,10 @@ class TablesTest {
         val fields = mutableMapOf<String, String>()
         for (block in view.getJSONArray("ui").objects()) {
             if (block.getString("t") == "field") fields[block.getString("id")] = if (block.getBoolean("number")) "${random.nextInt(2000)}" else listOf("hola", "casa", "A", "ñandú").random(random)
-            val cells = block.optJSONArray("cells")?.objects() ?: continue
+            if (block.getString("t") == "keypad") fields[block.getString("id")] = "${random.nextInt(2000)}"
+            block.optJSONObject("act")?.let(found::add)
+            val cells = (block.optJSONArray("cells") ?: block.optJSONArray("cards") ?: block.optJSONArray("wires"))?.objects()
+                ?: if (block.getString("t") == "piles") block.getJSONArray("people").objects().flatMap { it.getJSONArray("cards").objects() } else if (block.getString("t") == "seats") block.getJSONArray("people").objects() else continue
             assertTrue(cells.isNotEmpty())
             val count = block.optInt("pick")
             if (count > 0) {
@@ -125,7 +128,7 @@ class TablesTest {
         val room = DiezRoom(everyName.take(4), 1, Random(3)) { "Una excusa: mala|buena" }
         val captain = room.pending.single()
         val speakers = (0..3).map { (captain + it) % 4 }.drop(1)
-        val numbers = speakers.map { player -> room.view(player).getJSONArray("ui").objects().first { it.optString("sub").startsWith("Tu número") }.getString("text").toInt() }
+        val numbers = speakers.map { player -> room.view(player).getJSONArray("ui").objects().first { it.getString("t") == "cards" }.getJSONArray("cards").getJSONObject(0).getString("title").toInt() }
         room.act(captain, JSONObject().put("picks", JSONArray(speakers.indices.sortedBy { numbers[it] })))
         room.act(0, act("next" to true))
         val coins = room.coins!!
@@ -157,7 +160,8 @@ class TablesTest {
             waited++
         }
         assertEquals(10_000L, waited * room.tickMs)
-        assertEquals(if (history) "Antes:\n$first" else "Bola 2 de 90", ball()!!.getString("text"))
+        assertEquals("Bola 2 de 90", ball()!!.getString("text").lines().first())
+        assertEquals(if (history) listOf(first) else emptyList<Int>(), ball()!!.getJSONArray("before").ints())
     }
 
     @Test
@@ -206,7 +210,7 @@ class TablesTest {
     fun liarDiceTakesADieFromWhoeverIsWrong() {
         val room = DadosRoom(listOf("Ana", "Leo"), 1, 3, wild = false, Random(5))
         val bidder = room.pending.single()
-        val own = room.view(bidder).getJSONArray("ui").objects().first { it.getString("t") == "grid" }.getJSONArray("cells").objects().first().getString("text").toInt()
+        val own = room.view(bidder).getJSONArray("ui").objects().first { it.getString("t") == "dice" }.getJSONArray("values").getInt(0)
         room.act(bidder, act("face" to own))
         room.act(bidder, act("bid" to true))
         room.act(1 - bidder, act("doubt" to true))
@@ -298,7 +302,7 @@ class TablesTest {
         val random = Random(seed)
         for (module in houstonModules(random, Ship(random))) {
             fun offered() = with(module) { ScreenBuilder().apply { panel() }.build() }.let { screen ->
-                (screen.getJSONArray("ui").objects().flatMap { it.optJSONArray("cells")?.objects().orEmpty() } + screen.getJSONArray("actions").objects()).mapNotNull { it.optJSONObject("act")?.toString() }
+                (screen.getJSONArray("ui").objects().flatMap { (it.optJSONArray("cells") ?: it.optJSONArray("wires"))?.objects() ?: listOf(it) } + screen.getJSONArray("actions").objects()).mapNotNull { it.optJSONObject("act")?.toString() }
             }
             var touches = 0
             do {

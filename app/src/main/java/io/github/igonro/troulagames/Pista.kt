@@ -1,23 +1,57 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.io.Serializable
+import kotlinx.coroutines.delay
 
 private val PistaPlayers = Game.PISTA.minPlayers..Game.PISTA.maxPlayers
 const val MAX_CLUE_LENGTH = 24
@@ -142,7 +176,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
                 if (current.names.size == 3) Hint(stringResource(R.string.pista_which, current.clues.size % 2 + 1))
                 ClueField(text, current.word) { text = it }
             } else {
-                PassPhone(current.names[current.writer])
+                PassPhone(current.names[current.writer], current.writer)
             }
             Pista.Phase.REVIEW -> {
                 Headline(stringResource(R.string.pista_review))
@@ -153,7 +187,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
             Pista.Phase.GUESS -> if (current.revealed) {
                 ValidClues(current.clues.filter { it.valid }.map { it.text })
             } else {
-                PassPhone(current.names[current.guesser])
+                PassPhone(current.names[current.guesser], current.guesser)
             }
             Pista.Phase.RESULT -> PistaRoundResult(current.lastHit, current.word, current.hits)
             Pista.Phase.END -> PistaTotal(current.hits, current.rounds)
@@ -190,14 +224,17 @@ fun ValidClues(clues: List<String>) {
 
 @Composable
 fun PistaRoundResult(hit: Boolean, word: String, hits: Int) {
+    Bulbs(if (hit) 1 else 0, 1)
     Headline(stringResource(if (hit) R.string.hit else R.string.miss))
-    WordCard(word, Game.PISTA.color)
+    Answer(word)
     Hint(stringResource(R.string.hits_so_far, pluralStringResource(R.plurals.hits, hits, hits)))
 }
 
 @Composable
 fun PistaTotal(hits: Int, rounds: Int) {
+    Cheer()
     Headline(pluralStringResource(R.plurals.hits, hits, hits))
+    Bulbs(hits, rounds)
     Hint(stringResource(R.string.sintonia_max, rounds))
     Hint(stringResource(R.string.cooperative_end))
 }
@@ -210,5 +247,61 @@ fun clueError(clue: String, word: String): Int? {
         ' ' in clue.trim() -> R.string.pista_one_word
         normalized(word).split(' ').any { it.length > 2 && it in text } -> R.string.pista_same_word
         else -> null
+    }
+}
+
+/** Una pista en su cartel de mesa. [back] lo deja de espaldas y una pista repetida se tumba tachada. */
+class TentClue(val text: String, val color: Color, val valid: Boolean = true, val back: Boolean = false, val dim: Boolean = false, val says: String = text)
+
+/** Los carteles de las pistas, de pie sobre la mesa. Con [lift], se levantan de uno en uno. */
+@Composable
+fun Tents(tents: List<TentClue>, step: Any, lift: Boolean = false, onToggle: ((Int) -> Unit)? = null) {
+    val reduced = LocalReducedMotion.current
+    val repeated = stringResource(R.string.pista_repeated)
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(16.dp)) {
+        tents.forEachIndexed { index, tent ->
+            val rise = remember(step, index) { Animatable(if (lift && !reduced) 0f else 1f) }
+            LaunchedEffect(step, index) {
+                if (rise.value < 1f) {
+                    delay(250L + index * 300L)
+                    rise.animateTo(1f, tween(450, easing = FastOutSlowInEasing))
+                }
+            }
+            val shape = GenericShape { size, _ -> moveTo(size.width * 0.07f, 0f); lineTo(size.width * 0.93f, 0f); lineTo(size.width, size.height); lineTo(0f, size.height); close() }
+            Box(
+                Modifier
+                    .width(148.dp)
+                    .height(84.dp)
+                    .graphicsLayer {
+                        transformOrigin = TransformOrigin(0.5f, 1f)
+                        rotationX = (1 - rise.value) * 85f
+                        cameraDistance = 14 * density
+                        if (!tent.valid) rotationZ = -9f
+                        alpha = if (!tent.valid || tent.dim) 0.5f else 1f
+                    }
+                    .shadow(5.dp, shape)
+                    .background(if (tent.back) Brush.verticalGradient(listOf(tent.color, lerp(tent.color, Color.Black, 0.25f))) else Brush.verticalGradient(listOf(CardPaper, Color(0xFFEDE6D3))), shape)
+                    .border(2.5.dp, Ink, shape)
+                    .then(if (onToggle != null) Modifier.clickable { onToggle(index) } else Modifier)
+                    .clearAndSetSemantics {
+                        contentDescription = if (tent.valid) tent.says else "${tent.says}, $repeated"
+                        if (onToggle != null) role = Role.Switch
+                    },
+                Alignment.Center,
+            ) {
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(10.dp).background(tent.color))
+                Text(
+                    tent.text,
+                    Modifier.padding(horizontal = 14.dp).padding(bottom = 8.dp),
+                    color = Ink,
+                    fontWeight = FontWeight.Black,
+                    fontSize = if (tent.text.length > 11) 15.sp else 20.sp,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center,
+                    textDecoration = if (tent.valid) null else TextDecoration.LineThrough,
+                )
+                if (!tent.valid) Canvas(Modifier.fillMaxSize()) { drawLine(Color(0xFFE53935), Offset(size.width * 0.12f, size.height * 0.8f), Offset(size.width * 0.88f, size.height * 0.2f), 5.dp.toPx()) }
+            }
+        }
     }
 }

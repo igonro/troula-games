@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
 import org.json.JSONObject
 
@@ -7,15 +8,18 @@ private const val DEALT = 4
 private const val SPARE_FLOATS = 2
 private const val SEEN = 3
 
-private enum class Loot(val icon: String, val title: String, val help: String) {
-    NAUFRAGIO("🌊", "Naufragio", "Sin salvavidas, te hundes"),
-    SALVAVIDAS("⭕", "Salvavidas", "Se usa solo si naufragas"),
-    CATALEJO("🔭", "Catalejo", "Mira las 3 próximas cartas"),
-    REMOLINO("🌀", "Remolino", "Baraja el mazo"),
-    ESCAQUEO("💤", "Escaqueo", "Termina el turno sin robar"),
-    ABORDAJE("⚔️", "Al abordaje", "Sin robar, y el siguiente juega dos turnos"),
-    GARFIO("🎣", "Garfio", "Quítale una carta a alguien"),
+private enum class Loot(val icon: String, val title: String, val help: String, val color: Color) {
+    NAUFRAGIO("🌊", "Naufragio", "Sin salvavidas, te hundes", Color(0xFF3B6FD8)),
+    SALVAVIDAS("⭕", "Salvavidas", "Se usa solo si naufragas", Color(0xFFFF7D6E)),
+    CATALEJO("🔭", "Catalejo", "Mira las 3 próximas cartas", Color(0xFFFFCB3D)),
+    REMOLINO("🌀", "Remolino", "Baraja el mazo", Color(0xFFB59BFF)),
+    ESCAQUEO("💤", "Escaqueo", "Termina el turno sin robar", Color(0xFF3FD3A5)),
+    ABORDAJE("⚔️", "Al abordaje", "Sin robar, y el siguiente juega dos turnos", Color(0xFFE8857F)),
+    GARFIO("🎣", "Garfio", "Quítale una carta a alguien", Color(0xFF63BDFF)),
 }
+
+private fun Loot.face(act: JSONObject? = null, dim: Boolean = false, fresh: Boolean = false, corner: String = "") =
+    Face(title, icon, help, color, act, dim = dim, fresh = fresh, corner = corner)
 
 /** Lo que aporta cada persona al mazo. */
 private val PerPlayer = listOf(Loot.CATALEJO, Loot.CATALEJO, Loot.REMOLINO, Loot.ESCAQUEO, Loot.ESCAQUEO, Loot.ABORDAJE, Loot.ABORDAJE, Loot.GARFIO, Loot.GARFIO)
@@ -185,50 +189,60 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
     override fun ScreenBuilder.show(player: Int) {
         val hand = hands[player]
         val plays = player == active
+        look("sea")
         if (moves > 0) sound(noise, moves)
         if (player in outs) wait("Te has hundido. Juega ${names[active]}") else turn(player, orderFrom(active, alive), if (phase == Phase.HIDE) "¡te salvas! Esconde el naufragio" else if (phase == Phase.STEAL) "elige a quién quitarle una carta" else if (turns > 1) "te quedan $turns turnos" else "usa cartas o roba")
-        hint(news)
+        val yours = drawn?.takeIf { it.first == player }?.second
+        val taken = lost?.takeIf { it.first == player }?.second
+        hint(if (yours != null) "Te llevas ${yours.icon} ${yours.title}." else if (taken != null) "Te han quitado ${taken.icon} ${taken.title}." else news)
         if (plays && phase == Phase.HIDE) {
             title("¿Dónde escondes el naufragio?")
-            hint("Nadie lo verá. Quien lo robe tendrá que salvarse.")
-            options(listOf("Encima del todo", "El segundo", "El tercero", "Por la mitad", "Debajo del todo").mapIndexed { index, it -> Cell(it, act("place" to index)) })
+            cards(listOf(Loot.NAUFRAGIO.face()))
+            options(listOf("Encima del todo", "El segundo", "El tercero", "Por la mitad", "Debajo del todo").mapIndexed { index, it -> Cell(it, act("place" to index)) }, 2)
             return
         }
         if (plays && phase == Phase.STEAL) {
             title("¿A quién le quitas una carta?")
-            options(targets.map { Cell(names[it], act("from" to it), sub = cards(it)) }, 2)
+            seats("boat", targets.map { Place(names[it], it, cards(it), act = act("from" to it)) })
             button("Volver", act("back" to true))
             return
         }
-        drawn?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Tu carta nueva") }
-        lost?.let { (who, card) -> if (who == player) card("${card.icon} ${card.title}", "Te la han quitado") }
-        if (known[player].isNotEmpty()) panel("Próximas cartas del mazo", known[player].mapIndexed { index, it -> Line("${index + 1}. ${it.icon} ${it.title}") })
+        // El mazo, con lo que se sabe de él, y al lado las próximas cartas si se han mirado con el catalejo.
+        val wrecks = deck.count { it == Loot.NAUFRAGIO }
+        cards(
+            listOf(Face("${deck.size}", sub = "$wrecks 🌊", color = Game.ABORDAJE.color, back = true, says = "Mazo: ${deck.size} cartas, $wrecks ${if (wrecks == 1) "naufragio" else "naufragios"}")) +
+                known[player].mapIndexed { index, it -> it.face(corner = "${index + 1}") },
+            size = 0,
+        )
+        if (known[player].isNotEmpty()) hint("Las próximas cartas, de izquierda a derecha.")
         if (player !in outs) {
-            title("Tus cartas")
-            options(
-                Loot.entries.filter { it in hand }.map { card ->
+            val sorted = hand.sortedBy { it.ordinal }
+            cards(
+                sorted.mapIndexed { index, card ->
                     val usable = plays && card != Loot.SALVAVIDAS && (card != Loot.GARFIO || targets.isNotEmpty())
-                    val count = hand.count { it == card }
-                    Cell("${card.icon} ${card.title}" + if (count > 1) " ×$count" else "", if (usable) act("card" to card.name) else null, sub = card.help, dim = plays && !usable)
-                }.ifEmpty { listOf(Cell("No tienes ninguna")) },
-                2,
+                    card.face(if (usable) act("card" to card.name) else null, dim = plays && !usable, fresh = index == sorted.lastIndexOf(yours))
+                }.ifEmpty { listOf(Face("Sin cartas", slot = true)) },
+                hand = "abordaje",
+                play = "Usar",
             )
         }
-        val wrecks = deck.count { it == Loot.NAUFRAGIO }
-        if (plays) {
-            main("Robar carta y acabar el turno", act("draw" to true))
-        } else {
-            panel("Tripulación", names.indices.map { Line(names[it], if (it in outs) "hundido" else cards(it), it == player) })
-        }
-        hint("Cartas en el mazo: ${deck.size}. De ellas, $wrecks ${if (wrecks == 1) "es un naufragio" else "son naufragios"}.")
+        crew(player)
+        if (plays) main("Robar carta y acabar el turno", act("draw" to true))
     }
+
+    /** El barco de cada uno. Los de quienes ya no juegan se van a pique. */
+    private fun ScreenBuilder.crew(player: Int) = seats("boat", names.indices.map { Place(names[it], it, if (it in outs) "hundido" else cards(it), hands[it].size, it == player, it == active && !over, it in outs) })
 
     override fun ScreenBuilder.end(player: Int) {
         val winner = alive.maxBy { hands[it].size }
         sound(if (player == winner) "hit" else noise, "end")
+        look("sea")
+        cheer("end")
         hint(news)
         big("¡${names[winner]} sigue a flote y gana!")
-        panel("Clasificación", (listOf(winner) + outs.reversed()).mapIndexed { index, it -> Line("${index + 1}. ${names[it]}", if (it == winner) "a flote" else "hundido", it == player) })
+        crew(player)
+        val order = listOf(winner) + outs.reversed()
+        scores("", order.mapIndexed { index, it -> Standing(names[it], if (it == winner) "a flote" else "hundido", index + 1, it, it == player) }, podium = true)
     }
 
     private fun cards(player: Int) = hands[player].size.let { if (it == 1) "1 carta" else "$it cartas" }

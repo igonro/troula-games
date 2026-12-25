@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -9,8 +10,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import kotlin.math.roundToInt
+import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -147,6 +152,7 @@ fun TelefonoScreen(play: RoomPlay) {
         },
     ) {
         if (done) {
+            Cans(96.dp)
             Waiting(view.getJSONArray("waiting").strings())
             return@PlayScreen
         }
@@ -154,13 +160,15 @@ fun TelefonoScreen(play: RoomPlay) {
         val prompt = view.optJSONObject("prompt")
         when {
             drawing -> {
-                Text(prompt?.optString("text").orEmpty(), style = MaterialTheme.typography.titleLarge)
+                // Pequeño, para que la hoja y los rotuladores quepan sin desplazar.
+                Text(prompt?.optString("text").orEmpty(), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
                 DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
                 PenPicker(pen) { pen = it }
-                TextButton({ strokes = strokes.dropLast(1) }, enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
+                TextButton({ strokes = strokes.dropLast(1) }, Modifier.align(Alignment.CenterHorizontally), enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
             }
             else -> {
                 if (prompt == null) {
+                    Cans(120.dp)
                     Headline(stringResource(R.string.telefono_write))
                 } else {
                     DrawingPad(strokesFromJson(prompt.getJSONArray("strokes")))
@@ -169,7 +177,7 @@ fun TelefonoScreen(play: RoomPlay) {
                 AnswerField(label, text, MAX_TEXT) { text = it }
                 if (prompt == null) {
                     val decks = play.party.decks
-                    TextButton({ text = decks.draw("frases", decks.cards(R.raw.frases)) }) { Text(stringResource(R.string.telefono_idea)) }
+                    TextButton({ text = decks.draw("frases", decks.cards(R.raw.frases)) }, Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.telefono_idea)) }
                 }
             }
         }
@@ -194,15 +202,10 @@ private fun TelefonoReveal(play: RoomPlay) {
         Headline(stringResource(R.string.telefono_chain, view.getString("owner")))
         // Lo último va arriba para que no haya que desplazarse a buscarlo.
         entries.asReversed().forEach { entry ->
-            Panel {
-                Text(entry.getString("author"), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val strokes = entry.optJSONArray("strokes")
-                if (strokes == null) {
-                    Text(entry.getString("text"), style = MaterialTheme.typography.titleLarge)
-                } else {
-                    DrawingPad(strokesFromJson(strokes))
-                }
-            }
+            Author(entry.getString("author"))
+            val strokes = entry.optJSONArray("strokes")
+            // Cada paso, en su hoja o en su tarjeta, como si se fueran pasando papeles.
+            if (strokes == null) WordCard(entry.getString("text"), Game.TELEFONO.color) else DrawingPad(strokesFromJson(strokes))
         }
     }
 }

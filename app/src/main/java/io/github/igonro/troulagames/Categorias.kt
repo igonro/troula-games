@@ -1,15 +1,23 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,11 +25,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
@@ -166,6 +184,7 @@ fun CategoriasScreen(play: RoomPlay) {
         playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, view.optString("category")),
+        look = "paper",
         actions = {
             when (phase) {
                 "WRITE" -> BigButton(
@@ -181,8 +200,8 @@ fun CategoriasScreen(play: RoomPlay) {
     ) {
         when (phase) {
             "WRITE" -> {
-                Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
-                    Text("$letter", style = MaterialTheme.typography.displayLarge)
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+                    DrawnLetter(letter)
                     Column(Modifier.weight(1f)) {
                         Countdown(round, view.getInt("seconds"), play.party.effects) {
                             // Con el del anfitrión basta para terminar a la vez en todos los móviles.
@@ -190,22 +209,26 @@ fun CategoriasScreen(play: RoomPlay) {
                         }
                     }
                 }
-                view.getJSONArray("categories").strings().forEachIndexed { index, category ->
-                    val answer = answers[index]
-                    val wrong = answer.isNotBlank() && !startsWith(answer, letter)
-                    OutlinedTextField(
-                        answer,
-                        { value ->
-                            answers = answers.mapIndexed { i, it -> if (i == index) value.take(MAX_ANSWER) else it }
-                            play.send(JSONObject().put("draft", JSONArray(answers)))
-                        },
-                        Modifier.fillMaxWidth(),
-                        label = { Text(category) },
-                        isError = wrong,
-                        keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
-                        singleLine = true,
-                        shape = CardShape,
-                    )
+                // Una hoja de cuaderno con un renglón por categoría.
+                Column(Modifier.fillMaxWidth().ruled()) {
+                    view.getJSONArray("categories").strings().forEachIndexed { index, category ->
+                        val answer = answers[index]
+                        val wrong = answer.isNotBlank() && !startsWith(answer, letter)
+                        TextField(
+                            answer,
+                            { value ->
+                                answers = answers.mapIndexed { i, it -> if (i == index) value.take(MAX_ANSWER) else it }
+                                play.send(JSONObject().put("draft", JSONArray(answers)))
+                            },
+                            Modifier.fillMaxWidth().padding(start = 20.dp),
+                            label = { Text(category) },
+                            isError = wrong,
+                            textStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Cursive, fontWeight = FontWeight.Bold, color = PenBlue),
+                            keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
+                            singleLine = true,
+                            colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent, errorContainerColor = Color.Transparent),
+                        )
+                    }
                 }
             }
             "REVIEW" -> {
@@ -217,45 +240,80 @@ fun CategoriasScreen(play: RoomPlay) {
                         stringResource(R.string.categorias_stopped, stoppedBy, view.getString("letter"))
                     },
                 )
-                Headline(view.getString("category"))
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                    DrawnLetter(view.getString("letter").first(), 64.dp)
+                    Headline(view.getString("category"))
+                }
                 Hint(stringResource(if (view.getBoolean("two")) R.string.categorias_review_two else R.string.categorias_review))
-                view.getJSONArray("answers").objects().forEachIndexed { index, answer ->
-                    ReviewedAnswer(answer) { play.send(JSONObject().put("object", index)) }
+                Column(Modifier.fillMaxWidth().ruled()) {
+                    view.getJSONArray("answers").objects().forEachIndexed { index, answer ->
+                        ReviewedAnswer(answer, index) { play.send(JSONObject().put("object", index)) }
+                    }
                 }
             }
             "RESULT" -> {
                 RoundHint(round, view.getInt("rounds"))
-                RoomScores(view)
+                RoomScores(view, podium = true)
             }
             else -> RoomResult(view)
         }
     }
 }
 
+private val PenBlue = Color(0xFF1F3F9E)
+private val PenRed = Color(0xFFD32F2F)
+
+/** La letra de la ronda, dibujada a rotulador dentro de un círculo. */
 @Composable
-private fun ReviewedAnswer(answer: JSONObject, onObject: () -> Unit) {
+private fun DrawnLetter(letter: Char, size: Dp = 96.dp) = Box(
+    Modifier.size(size).border(4.dp, PenRed, CircleShape).semantics { heading() },
+    Alignment.Center,
+) {
+    Text("$letter", color = PenRed, fontSize = with(LocalDensity.current) { (size * 0.62f).toSp() }, fontWeight = FontWeight.Black, fontFamily = FontFamily.Cursive)
+}
+
+/** El margen rojo de una hoja de cuaderno. Los renglones son las rayas de cada respuesta. */
+private fun Modifier.ruled() = drawBehind {
+    drawLine(Color(0x99D32F2F), Offset(12.dp.toPx(), 0f), Offset(12.dp.toPx(), size.height), 2.dp.toPx())
+}
+
+/** Una respuesta en su renglón, con los puntos en rojo como los pone quien corrige. Las protestas la tachan. */
+@Composable
+private fun ReviewedAnswer(answer: JSONObject, seat: Int, onObject: () -> Unit) {
     val text = answer.getString("text")
     val points = answer.getInt("points")
     val objections = answer.getInt("objections")
-    Surface(
-        onObject,
-        Modifier.fillMaxWidth(),
-        enabled = text.isNotEmpty() && answer.getBoolean("canObject"),
-        shape = CardShape,
-        color = MaterialTheme.colorScheme.surfaceContainer,
+    val name = answer.getString("name")
+    val struck = objections > 0
+    val enabled = text.isNotEmpty() && answer.getBoolean("canObject")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .then(if (enabled) Modifier.clickable(onClick = onObject) else Modifier)
+            .drawBehind { drawLine(Color(0x553D7BD9), Offset(0f, size.height), Offset(size.width, size.height), 1.5.dp.toPx()) }
+            .padding(start = 20.dp, end = 4.dp),
+        Arrangement.spacedBy(10.dp),
+        Alignment.CenterVertically,
     ) {
-        Row(Modifier.padding(16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(text.ifEmpty { "—" }, style = MaterialTheme.typography.titleLarge)
-                Text(answer.getString("name"), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (objections > 0) {
-                    Text(
-                        pluralStringResource(R.plurals.categorias_objections, objections, objections),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-            }
-            Text("$points", textAlign = TextAlign.End, style = MaterialTheme.typography.titleLarge)
+        PlayerToken(initialOf(name), sideColor(seat % SideCount), 28.dp)
+        Column(Modifier.weight(1f)) {
+            Text(
+                text.ifEmpty { "—" },
+                color = PenBlue,
+                fontFamily = FontFamily.Cursive,
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleLarge,
+                textDecoration = if (struck) TextDecoration.LineThrough else null,
+            )
+            Text(
+                if (struck) "$name · " + pluralStringResource(R.plurals.categorias_objections, objections, objections) else name,
+                color = if (struck) PenRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelMedium,
+            )
+        }
+        Box(Modifier.size(44.dp).border(2.5.dp, PenRed, CircleShape), Alignment.Center) {
+            Text("$points", color = PenRed, fontWeight = FontWeight.Black, fontFamily = FontFamily.Cursive, style = MaterialTheme.typography.titleLarge)
         }
     }
 }

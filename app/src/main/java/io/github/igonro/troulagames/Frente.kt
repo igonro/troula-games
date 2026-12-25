@@ -155,17 +155,19 @@ fun FrenteGame(party: Party, onExit: () -> Unit) {
                 }
             }
             TeamTurns.Phase.SUMMARY -> {
-                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints))
+                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints), pop = "turn${current.turn}")
                 Hint(stringResource(R.string.summary_hint))
                 PlayedCards(current.played) { state = current.correct(it, listOf(Outcome.HIT, Outcome.PASS)) }
             }
             TeamTurns.Phase.END -> if (current.scores.size > 1) {
                 TeamResult(current.scores)
             } else {
+                Cheer()
                 Headline(pluralStringResource(R.plurals.hits, current.scores[0], current.scores[0]))
                 Hint(stringResource(R.string.cooperative_end))
             }
             else -> {
+                Forehead(rememberFill(130.dp, 260.dp))
                 if (current.scores.size > 1) NextTeam(current.team) else Headline(stringResource(R.string.your_turn))
                 RoundHint(current.round, current.rounds)
                 Panel {

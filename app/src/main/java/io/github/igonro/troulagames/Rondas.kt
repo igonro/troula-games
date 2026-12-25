@@ -97,6 +97,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
         onExit,
         step = current?.phase,
         team = current?.takeIf { it.phase == Rondas.Phase.PLAY || it.phase == Rondas.Phase.SUMMARY }?.team,
+        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> if (writing) {
@@ -152,8 +153,8 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                 Panel {
                     Text(stringResource(R.string.round_of, current.round + 1, current.rounds))
                     Text(stringArrayResource(R.array.rondas_rules)[current.round])
-                    Text(pluralStringResource(R.plurals.rondas_left, current.pile.size, current.pile.size))
                 }
+                Pile(current.pile.size, Game.RONDAS.color, pluralStringResource(R.plurals.rondas_left, current.pile.size, current.pile.size))
                 TeamScores(current.scores)
             }
             Rondas.Phase.PLAY -> {
@@ -162,7 +163,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                 Hint(stringArrayResource(R.array.rondas_names)[current.round])
             }
             Rondas.Phase.SUMMARY -> {
-                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints))
+                Headline(pluralStringResource(R.plurals.turn_points, current.turnPoints, current.turnPoints), pop = "turn${current.turn}")
                 Hint(stringResource(R.string.summary_hint))
                 PlayedCards(current.played) { state = current.correct(it) }
             }

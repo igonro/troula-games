@@ -4,15 +4,29 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -20,6 +34,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -29,13 +44,19 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
@@ -150,7 +171,7 @@ fun RoomScreen(
         }
         // La partida ha terminado y ya se está volviendo al inicio.
         state.game == null && inMatch -> Unit
-        state.game == null && room is HostRoom -> HostLobby(state, party.online, chosen, onBack, onClose = leave)
+        state.game == null && room is HostRoom -> HostLobby(state, party.online, chosen, onBack, onClose = leave, onAddBot = { room.addBot(party::botWords) }, onRemoveBot = room::removeBot)
         state.game == null -> LeaveGuard(playing = true, leave) { askLeave ->
             DetailScreen(
                 stringResource(R.string.lobby_title),
@@ -173,7 +194,8 @@ fun RoomScreen(
                 party,
                 state.view,
                 state.you,
-                isHost = room is HostRoom,
+                // Mientras juega por un bot, ve lo mismo que vería él.
+                isHost = room is HostRoom && state.you == 0,
                 hostName = state.players.first().name,
                 send = room::act,
                 onAgain = {
@@ -185,7 +207,11 @@ fun RoomScreen(
                 },
                 onLeave = if (room is HostRoom) end else leave,
             )
-            saved.SaveableStateProvider(state.match) { CompositionLocalProvider(LocalInRoom provides true) { RoomGameScreen(state.game, play) } }
+            val bots = state.players.withIndex().filter { it.value.bot }.map { it.index to it.value.name }
+            val viewAs = if (room is HostRoom && bots.isNotEmpty()) ViewAs(bots, state.you, room::viewAs) else null
+            saved.SaveableStateProvider("${state.match}-${state.you}") {
+                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalPeople provides state.players.map { it.name }) { RoomGameScreen(state.game, play) }
+            }
         }
     }
 }
@@ -270,26 +296,33 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
     else -> error("$game no se juega con varios móviles")
 }
 
+/** Quién hay en la sala. El anfitrión puede añadir y quitar bots. */
 @Composable
-private fun Players(state: RoomState) = Panel {
+private fun Players(state: RoomState, onAddBot: (() -> Unit)? = null, onRemoveBot: () -> Unit = {}) = Panel {
     Text(stringResource(R.string.lobby_players), style = MaterialTheme.typography.titleLarge)
+    val lastBot = state.players.indexOfLast { it.bot }
     state.players.forEachIndexed { index, player ->
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_phone), null)
-            Text(player.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Icon(painterResource(if (player.bot) R.drawable.ic_bot else R.drawable.ic_phone), null)
+            // El icono ya dice que es un bot.
+            Text(if (player.bot) player.name.removePrefix("🤖 ") else player.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             if (index == 0) Text(stringResource(R.string.lobby_host), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (index == lastBot && onAddBot != null) IconButton(onRemoveBot) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.lobby_remove_bot, player.name)) }
         }
     }
     if (state.players.size == 1) Text(stringResource(R.string.lobby_waiting), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (onAddBot == null) return@Panel
+    if (state.players.none { it.bot }) Text(stringResource(R.string.lobby_bots_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (state.players.size < MAX_ROOM_PLAYERS) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), onAddBot)
 }
 
 /** Quién ha entrado y cómo invitar a los demás. Al volver al inicio, la sala sigue abierta. */
 @Composable
-private fun HostLobby(state: RoomState, online: OnlineRoom?, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit) {
+private fun HostLobby(state: RoomState, online: OnlineRoom?, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit, onAddBot: () -> Unit, onRemoveBot: () -> Unit) {
     var closing by rememberSaveable { mutableStateOf(false) }
     val next = if (chosen == null) stringResource(R.string.lobby_choose_game) else stringResource(R.string.lobby_continue, stringResource(chosen.title))
     DetailScreen(stringResource(R.string.lobby_title), onBack, actions = { BigButton(next, onBack) }) {
-        Players(state)
+        Players(state, onAddBot, onRemoveBot)
         // Puede cambiar de red mientras espera a los demás.
         val addresses by produceState(remember { localAddresses() }) {
             while (true) {
@@ -396,8 +429,10 @@ fun RoomSetup(party: Party, game: Game, names: List<String>, onBack: () -> Unit,
         onBack,
         step = null,
         actions = {
-            // Puede haberse ido alguien mientras tanto.
+            // Puede haberse ido alguien mientras tanto. Si falta gente, se puede completar con bots.
             if (names.size !in game.minPlayers..game.maxPlayers) Hint(peopleNeeded(game, names.size))
+            val room = party.room as? HostRoom
+            if (room != null && names.size < game.minPlayers) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), { room.addBot(party::botWords) })
             BigButton(stringResource(R.string.start_match), {
                 change(options)
                 onStart()
@@ -438,11 +473,38 @@ fun peopleNeeded(game: Game, people: Int): String {
     }
 }
 
-/** Ya se ha respondido y faltan otras personas. */
+/** Quienes están en la sala, en el orden en que se sientan. */
+val LocalPeople = compositionLocalOf { emptyList<String>() }
+
+/** Ya se ha respondido y faltan otras personas: la ficha de cada uno, con un tic si ya está y tres puntos si falta. */
 @Composable
 fun Waiting(names: List<String>) {
-    Headline(stringResource(R.string.room_waiting))
-    Hint(names.joinToString(", "))
+    val people = LocalPeople.current.ifEmpty { names }
+    val reduced = LocalReducedMotion.current
+    val says = stringResource(R.string.room_waiting) + " " + names.joinToString(", ")
+    val beat = if (reduced) 0f else rememberInfiniteTransition(label = "wait").animateFloat(0f, 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "wait").value
+    Text(stringResource(R.string.room_waiting), Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+    FlowRow(
+        Modifier.fillMaxWidth().clearAndSetSemantics {},
+        Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+        Arrangement.spacedBy(12.dp),
+    ) {
+        people.forEachIndexed { index, name ->
+            val missing = name in names
+            val size = if (people.size > 8) 48.dp else 60.dp
+            Column(Modifier.width(size + 16.dp).graphicsLayer { translationY = if (missing) -10f * beat else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Box {
+                    PlayerToken(initialOf(name), sideColor(index % SideCount), size)
+                    Text(
+                        if (missing) "…" else "✓",
+                        Modifier.align(Alignment.TopEnd).offset(6.dp, (-4).dp).background(if (missing) Color.White else GoColor, CircleShape).size(24.dp),
+                        color = Ink, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
 }
 
 /** Sin límite de rondas no se dice cuántas quedan y, si solo hay una, no se dice nada. */
@@ -477,8 +539,10 @@ fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
     if (play.onBoard) {
         HostNext(play)
     } else if (play.isHost) {
-        BigButton(stringResource(R.string.play_again), onAgain)
-        SecondaryButton(stringResource(R.string.room_other_game), play.onLeave)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton(stringResource(R.string.room_other_game), play.onLeave, Modifier.weight(1f))
+            BigButton(stringResource(R.string.play_again), onAgain, Modifier.weight(1f))
+        }
     } else {
         Hint(stringResource(R.string.host_continues, play.hostName))
     }
@@ -530,7 +594,15 @@ fun scoresToJson(names: List<String>, scores: IntArray) =
 private fun scoresOf(view: JSONObject) = view.getJSONArray("scores").objects().map { Score(it.getString("name"), it.getInt("points")) }
 
 @Composable
-fun RoomScores(view: JSONObject) = Scoreboard(scoresOf(view))
+fun RoomScores(view: JSONObject, podium: Boolean = false) = Scores(roomScores(view, podium), "room")
+
+/** El marcador de una sala con la ficha de cada uno, de más a menos puntos. */
+fun roomScores(view: JSONObject, podium: Boolean = false): JSONObject {
+    val scores = view.getJSONArray("scores").objects().mapIndexed { seat, it -> Triple(seat, it.getString("name"), it.getInt("points")) }
+    val gains = view.optJSONArray("gains")?.ints()
+    val people = scores.sortedByDescending { it.third }.map { (seat, name, points) -> Standing(name, "$points", if (points > 0) 1 + scores.count { it.third > points } else 0, seat, gain = gains?.getOrNull(seat) ?: 0) }
+    return ScreenBuilder().apply { scores("", people, podium) }.build().getJSONArray("ui").getJSONObject(0)
+}
 
 /** Marcador final con quien gana, o el empate. */
 @Composable
@@ -538,6 +610,7 @@ fun RoomResult(view: JSONObject) {
     val scores = scoresOf(view)
     val best = scores.maxOf { it.points }
     val winner = scores.singleOrNull { it.points == best }
+    Cheer()
     Headline(if (winner == null) stringResource(R.string.tie) else stringResource(R.string.winner, winner.name))
-    RoomScores(view)
+    RoomScores(view, podium = true)
 }

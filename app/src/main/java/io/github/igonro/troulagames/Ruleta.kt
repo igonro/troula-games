@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
 import org.json.JSONObject
 
@@ -8,7 +9,39 @@ private const val LEAST_PRIZE = 100
 private const val BANKRUPT = 0
 private const val LOSE_TURN = -1
 private const val DOUBLE = 2
-private val Wheel = listOf(BANKRUPT, LOSE_TURN, DOUBLE, 25, 50, 50, 75, 75, 75, 100, 100, 100, 150, 150, 200)
+/** Los gajos en el orden en que están pintados. Todos son igual de anchos, así que cada uno sale con la misma probabilidad. */
+private val Wheel = listOf(200, 25, 100, BANKRUPT, 75, 150, 50, 100, LOSE_TURN, 75, 50, DOUBLE, 100, 150, 75)
+
+/** Lo que tarda en pararse la ruleta. La espera es parte del juego. */
+private const val SPIN_MS = 2900
+
+private fun wedgeColor(value: Int) = Color(
+    when (value) {
+        BANKRUPT -> 0xFF1B1240
+        LOSE_TURN -> 0xFFF4EEDC
+        DOUBLE -> 0xFFB59BFF
+        25 -> 0xFF63BDFF
+        50 -> 0xFF3FD3A5
+        75 -> 0xFFFFA95C
+        100 -> 0xFFFFCB3D
+        150 -> 0xFFFF94CB
+        else -> 0xFFFF7D6E
+    },
+)
+
+private fun wedgeLabel(value: Int) = when (value) {
+    BANKRUPT -> "QUIEBRA"
+    LOSE_TURN -> "PIERDE TURNO"
+    DOUBLE -> "×2"
+    else -> "$value"
+}
+
+private fun wedgeSays(value: Int) = when (value) {
+    BANKRUPT -> "Quiebra"
+    LOSE_TURN -> "Pierde turno"
+    DOUBLE -> "Dobla el dinero"
+    else -> "$value euros"
+}
 private const val VOWELS = "AEIOU"
 private const val CONSONANTS = "BCDFGHJKLMNÑPQRSTVWXYZ"
 
@@ -23,6 +56,13 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     private val money = IntArray(names.size)
     private var active = names.indices.random(random)
     private var wedge = 0
+
+    /** Gajo en el que está parada la ruleta, cuántas veces se ha girado y el movimiento justo después del último giro. */
+    private var slot = 0
+    private var spins = 0
+    private var spunAt = -1
+    private var spinner = 0
+    private var before = IntArray(names.size)
     private var moves = 0
     private var news = ""
     private var good = true
@@ -77,7 +117,11 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
 
     private fun spin() {
         // Sin dinero no hay nada que doblar.
-        wedge = Wheel.filter { it != DOUBLE || money[active] > 0 }.random(random)
+        slot = Wheel.indices.filter { Wheel[it] != DOUBLE || money[active] > 0 }.random(random)
+        wedge = Wheel[slot]
+        spins++
+        spinner = active
+        before = money.copyOf()
         when (wedge) {
             BANKRUPT -> {
                 money[active] = 0
@@ -89,6 +133,7 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
                 moves++
             }
         }
+        spunAt = moves
     }
 
     private fun ask(letter: Char) {
@@ -127,8 +172,29 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         if (phase != Phase.RESULT) lose("Se salta a ${names[active]}.")
     }
 
+    /** La ruleta, con el gajo de doblar apagado si quien juega no tiene dinero. Solo se puede girar desde el móvil de quien juega. */
+    private fun ScreenBuilder.wheel(player: Int, canSpin: Boolean) = wheel(
+        Wheel.map { Cell(wedgeLabel(it), color = wedgeColor(it), dim = it == DOUBLE && money[active] == 0, says = wedgeSays(it)) },
+        slot,
+        spins,
+        if (canSpin && player == active && phase == Phase.SPIN && left(CONSONANTS)) act("spin" to true) else null,
+        if (spins == 0) "La ruleta" else "La ruleta está en ${wedgeSays(Wheel[slot]).lowercase()}",
+    )
+
+    /** Lo que lleva cada uno en este panel, con su ficha. */
+    private fun ScreenBuilder.purses(player: Int, amounts: IntArray) = scores(
+        "",
+        names.indices.map { Standing(names[it], "${amounts[it]} €", if (amounts[it] > 0 && amounts[it] == amounts.max()) 1 else 0, it, !onePhone && it == player) },
+    )
+
+    private fun ScreenBuilder.board(words: List<String>) {
+        hint(if (rounds == 1) clue else "Panel $round · $clue")
+        letters(words.map { word -> word.map { if (hidden(it)) '_' else it }.joinToString("") })
+    }
+
     override fun ScreenBuilder.show(player: Int) {
         val words = panel.split(' ')
+        look("show")
         if (phase == Phase.RESULT) {
             sound("hit", moves)
             big("¡${names[active]} resuelve el panel!")
@@ -138,21 +204,32 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             between(player, "Siguiente panel")
             return
         }
+        // Justo después de girar, todos la ven dar vueltas y pararse antes de saber qué ha salido.
+        if (spunAt == moves) {
+            frame(SPIN_MS) {
+                turn(player, orderFrom(spinner))
+                sound("spin", spins)
+                board(words)
+                title(if (spinner == player && !onePhone) "Girando…" else "${names[spinner]} gira la ruleta…")
+                wheel(player, canSpin = false)
+                purses(player, before)
+            }
+        }
         if (moves > 0) sound(if (phase == Phase.CONSONANT) "tick" else if (good) "hit" else "foul", moves)
         val plays = player == active
         turn(player, orderFrom(active))
-        hint(if (rounds == 1) clue else "Panel $round · $clue")
-        letters(words.map { word -> word.map { if (hidden(it)) '_' else it }.joinToString("") })
+        board(words)
         if (news.isNotEmpty() && phase == Phase.SPIN) hint(news)
         if (!plays) {
             val name = names[active]
             when (phase) {
-                Phase.CONSONANT -> hint(if (wedge == DOUBLE) "🎡 $name puede doblar su dinero. Pide una consonante." else "🎡 $name juega por $wedge € cada letra. Pide una consonante.")
-                Phase.VOWEL -> hint("$name compra una vocal.")
-                Phase.SOLVE -> hint("$name va a resolver el panel…")
+                Phase.CONSONANT -> title(if (wedge == DOUBLE) "$name puede doblar su dinero" else "$name juega por $wedge € cada letra")
+                Phase.VOWEL -> title("$name compra una vocal")
+                Phase.SOLVE -> title("$name va a resolver el panel…")
                 else -> Unit
             }
-            panel("Dinero de este panel", names.indices.map { Line(names[it], "${money[it]} €", it == active) })
+            wheel(player, canSpin = false)
+            purses(player, money)
             if (used.isNotEmpty()) hint("Ya han dicho: ${used.sorted().joinToString(" ")}")
             return
         }
@@ -174,10 +251,11 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
                 main("Resolver", act(), needs = "answer")
             }
             else -> {
-                title("Llevas ${money[player]} € en este panel")
                 val consonants = left(CONSONANTS)
                 if (!consonants) hint("Ya no quedan consonantes: las vocales son gratis.")
-                if (left(VOWELS)) button("Comprar vocal ($price €)", act("vowel" to true), enabled = money[player] >= price)
+                wheel(player, canSpin = true)
+                purses(player, money)
+                if (left(VOWELS)) button("Vocal por $price €", act("vowel" to true), enabled = money[player] >= price)
                 button("Sé lo que pone", act("solve" to true))
                 if (consonants) main("🎡 Girar la ruleta", act("spin" to true))
             }

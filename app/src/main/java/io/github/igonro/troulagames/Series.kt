@@ -88,6 +88,7 @@ class SeriesRoom(
 
     override fun ScreenBuilder.show(player: Int) {
         val kind = if (bag.size == 1) "partida" else "prueba"
+        look("show")
         if (phase == Phase.INTRO) {
             hint(if (isLastRound) "¡Última $kind!" else kind.replaceFirstChar(Char::uppercase) + if (rounds == FREE_ROUNDS) " $round" else " $round de $rounds")
             big(current.title)
@@ -96,9 +97,15 @@ class SeriesRoom(
             if (player == 0) main("Jugar", act("next" to true)) else note("Empezará cuando lo diga ${names[0]}.")
         } else {
             val winners = names.indices.filter { gains[it] == gains.max() }
-            big(if (winners.size == names.size) "Empate en «${current.title}»" else "${if (winners.size == 1) "Gana" else "Ganan"} ${winners.names()}")
-            hint("Así ha quedado «${current.title}». ${prizesHelp(gains)}")
-            ranking(player, "Clasificación general", gains)
+            hint(current.title)
+            big(if (winners.size == names.size) "Empate" else "${if (winners.size == 1) "Gana" else "Ganan"} ${winners.names()}")
+            // El podio de la prueba con lo que se lleva cada uno y, debajo, cómo va la clasificación.
+            scores(
+                current.title,
+                names.indices.sortedByDescending { gains[it] }.map { Standing(names[it], "+${gains[it]}", gains.count { other -> other > gains[it] } + 1, it, !onePhone && it == player) },
+                podium = true,
+            )
+            ranking(player, "Clasificación general")
             between(player, "Siguiente $kind")
         }
     }

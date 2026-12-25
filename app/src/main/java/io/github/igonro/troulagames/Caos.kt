@@ -1,20 +1,30 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,13 +35,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.random.Random
 import kotlinx.coroutines.delay
 import org.json.JSONArray
@@ -142,6 +162,13 @@ class CaosRoom(private val players: Int, private val drawNames: (Int) -> List<St
         return view
     }
 
+    /** Lo que alguien está gritando para los mandos de [player]: como lo oiría en la mesa. */
+    override fun botHint(player: Int): JSONObject? {
+        if (phase != Phase.PLAY) return null
+        val order = orders.firstOrNull { it.control.owner == player } ?: return null
+        return JSONObject().put("control", controls.filter { it.owner == player }.indexOf(order.control)).put("value", order.value)
+    }
+
     private fun Control.toJson(value: Int) = JSONObject().put("name", name).put("kind", kind.name).put("value", value)
 }
 
@@ -167,6 +194,7 @@ fun CaosScreen(play: RoomPlay) {
     ) {
         when (phase) {
             "READY" -> {
+                Rocket(broken = false, rememberFill(170.dp, 380.dp))
                 Headline(stringResource(R.string.caos_level, level))
                 Hint(stringResource(if (level == 1) R.string.caos_ready else R.string.caos_next_level))
                 Gauge(stringResource(R.string.caos_hull), hull, FULL_HULL)
@@ -177,12 +205,19 @@ fun CaosScreen(play: RoomPlay) {
                     Gauge(stringResource(R.string.caos_hull), hull, FULL_HULL, Modifier.weight(1f))
                     Gauge(stringResource(R.string.caos_level, level), view.getInt("done"), view.getInt("goal"), Modifier.weight(1f))
                 }
-                view.getJSONArray("panel").objects().forEachIndexed { index, control ->
-                    PanelControl(control) { play.send(JSONObject().put("control", index).put("value", it)) }
+                // Los mandos, de dos en dos, como en un cuadro de mandos.
+                view.getJSONArray("panel").objects().withIndex().chunked(2).forEach { pair ->
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(10.dp)) {
+                        pair.forEach { (index, control) ->
+                            PanelControl(control, Modifier.weight(1f).fillMaxHeight()) { play.send(JSONObject().put("control", index).put("value", it)) }
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
                 }
             }
             else -> {
                 val total = view.getInt("total")
+                Rocket(broken = true, rememberFill(170.dp, 380.dp))
                 Headline(stringResource(R.string.caos_end))
                 Hint(stringResource(R.string.caos_reached, level))
                 Hint(pluralStringResource(R.plurals.caos_total, total, total))
@@ -212,14 +247,24 @@ private fun CurrentOrder(order: JSONObject) {
         ControlKind.SWITCH -> stringResource(if (value == 1) R.string.caos_turn_on else R.string.caos_turn_off, name)
         ControlKind.LEVEL -> stringResource(R.string.caos_set, name, value)
     }
-    Surface(Modifier.fillMaxWidth(), shape = CardShape, color = Game.CAOS.color, contentColor = Ink) {
-        // Con altura para dos líneas, para que los mandos no bailen al cambiar de orden.
+    // La orden sale en la pantalla verde de la nave. Con altura para dos líneas, para que los mandos no bailen al cambiar.
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF2C323A), RoundedCornerShape(14.dp))
+            .padding(6.dp)
+            .background(Brush.verticalGradient(listOf(Color(0xFF173024), Color(0xFF0E1C14))), RoundedCornerShape(10.dp))
+            .padding(12.dp),
+        Alignment.Center,
+    ) {
         Text(
             text,
-            Modifier.padding(16.dp),
+            color = Color(0xFF8CFFB9),
             textAlign = TextAlign.Center,
             minLines = 2,
-            style = MaterialTheme.typography.headlineMedium,
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleLarge,
         )
     }
     val id = order.getInt("id")
@@ -253,28 +298,89 @@ private fun Bar(color: Color, progress: () -> Float) = LinearProgressIndicator(
 )
 
 @Composable
-private fun PanelControl(control: JSONObject, onSet: (Int) -> Unit) {
+private fun PanelControl(control: JSONObject, modifier: Modifier, onSet: (Int) -> Unit) {
     // «el tostador orbital» se rotula «Tostador orbital».
     val name = control.getString("name").substringAfter(' ').replaceFirstChar(Char::uppercase)
     val value = control.getInt("value")
     val kind = ControlKind.valueOf(control.getString("kind"))
-    Surface(Modifier.fillMaxWidth(), shape = CardShape, color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Row(Modifier.heightIn(min = 48.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                val labelled = Modifier.semantics { contentDescription = name }
-                if (kind == ControlKind.BUTTON) Button({ onSet(0) }, labelled) { Text(stringResource(R.string.caos_button)) }
-                if (kind == ControlKind.SWITCH) Switch(value == 1, { onSet(if (it) 1 else 0) }, labelled)
-            }
-            if (kind == ControlKind.LEVEL) {
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    repeat(kind.values) {
-                        SegmentedButton(it == value, { onSet(it) }, SegmentedButtonDefaults.itemShape(it, kind.values), icon = {}) {
-                            Text("$it")
-                        }
-                    }
+    // Placa de metal con su etiqueta impresa encima, como las de rotuladora.
+    Column(
+        modifier
+            .background(Brush.verticalGradient(listOf(Color(0xFF4A535F), Color(0xFF2E343D))), RoundedCornerShape(14.dp))
+            .border(1.dp, Color(0xFF59636F), RoundedCornerShape(14.dp))
+            .padding(10.dp),
+        Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+        Alignment.CenterHorizontally,
+    ) {
+        Text(
+            name.uppercase(),
+            Modifier.background(Color(0xFF15171B), RoundedCornerShape(4.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
+            color = Color.White,
+            fontFamily = FontFamily.Monospace,
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+        )
+        when (kind) {
+            ControlKind.BUTTON -> RoundButton(name) { onSet(0) }
+            ControlKind.SWITCH -> Lever(name, value == 1) { onSet(if (it) 1 else 0) }
+            ControlKind.LEVEL -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
+                repeat(kind.values) {
+                    Keycap("$it", "$name: $it", Modifier.weight(1f).height(44.dp), lit = it == value) { onSet(it) }
                 }
             }
         }
+    }
+}
+
+/** Pulsador rojo que se hunde al tocarlo. */
+@Composable
+private fun RoundButton(name: String, onPress: () -> Unit) {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val press = stringResource(R.string.caos_button)
+    Box(
+        Modifier
+            .size(64.dp)
+            .background(Color(0xFF1E2228), CircleShape)
+            .padding(6.dp)
+            .clearAndSetSemantics {
+                contentDescription = "$press: $name"
+                role = Role.Button
+                onClick { onPress(); true }
+            }
+            .clickable(source, indication = null) { onPress() },
+    ) {
+        Box(Modifier.fillMaxSize().offset(y = 4.dp).background(Color(0xFF7A1F1A), CircleShape))
+        Box(Modifier.fillMaxSize().offset { IntOffset(0, if (pressed) 4.dp.roundToPx() else 0) }.background(Brush.radialGradient(listOf(Color(0xFFFF8A80), Color(0xFFD9433B), Color(0xFFA8302A))), CircleShape))
+    }
+}
+
+/** Interruptor de palanca: arriba, encendido, con su luz verde. */
+@Composable
+private fun Lever(name: String, on: Boolean, onChange: (Boolean) -> Unit) {
+    val reduced = LocalReducedMotion.current
+    val up by animateFloatAsState(if (on) 1f else 0f, if (reduced) tween(0) else tween(140), label = "palanca")
+    val state = stringResource(if (on) R.string.web_on else R.string.web_off)
+    Row(
+        Modifier.toggleable(on, role = Role.Switch, onValueChange = onChange).semantics { contentDescription = name; stateDescription = state },
+        Arrangement.spacedBy(12.dp),
+        Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp, 64.dp).background(Color(0xFF15171B), RoundedCornerShape(10.dp)).padding(4.dp)) {
+            Box(
+                Modifier
+                    .size(32.dp, 28.dp)
+                    .offset { IntOffset(0, (28.dp * (1 - up)).roundToPx()) }
+                    .background(Brush.verticalGradient(listOf(Color(0xFFE9EDF2), Color(0xFF9AA3AE))), RoundedCornerShape(7.dp)),
+            )
+        }
+        Box(
+            Modifier
+                .size(18.dp)
+                .background(if (on) Color(0xFF3FD3A5) else Color(0xFF2A3A33), CircleShape)
+                .border(2.dp, Color(0xFF15171B), CircleShape),
+        )
     }
 }

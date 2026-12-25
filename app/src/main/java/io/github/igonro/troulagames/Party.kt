@@ -23,6 +23,10 @@ class Party(private val application: Application) : ViewModel() {
         private set
     var roomOptions by mutableStateOf(RoomOptions())
 
+    /** Palabras que escriben los bots. Se leen la primera vez que hacen falta. */
+    private val spareWords by lazy { decks.themed(emptySet()).map(::cardTitle).distinct() }
+    fun botWords() = spareWords
+
     /** Partida que se juega pasando este móvil, si es de uno de los juegos de [Tables]. */
     var table by mutableStateOf<OnePhoneTable?>(null)
     private var announcement: RoomAnnouncement? = null

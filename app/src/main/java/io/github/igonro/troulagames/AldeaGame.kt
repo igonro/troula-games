@@ -8,8 +8,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.sp
 import io.github.igonro.troulagames.Aldea.Phase
 
 private val AldeaPlayers = Game.ALDEA.minPlayers..Game.ALDEA.maxPlayers
@@ -19,6 +22,17 @@ private const val DEBATE_SECONDS = 300
 
 @Composable
 fun roleName(role: AldeaRole) = stringArrayResource(R.array.aldea_roles)[role.ordinal]
+
+/** Dibujo de cada papel en su carta. */
+val RoleIcons = listOf("🐺", "🔮", "💊", "🏹", "💰", "📢", "🏡")
+
+/** Carta del papel, que se da la vuelta al mirarla. */
+@Composable
+fun RoleCard(role: AldeaRole, id: String) = FlipCard(id, Game.ALDEA.color) {
+    WordCard(roleName(role), Game.ALDEA.color, deal = false) {
+        Text(RoleIcons[role.ordinal], fontSize = 64.sp, modifier = Modifier.clearAndSetSemantics {})
+    }
+}
 
 @Composable
 fun AldeaGame(party: Party, onExit: () -> Unit) {
@@ -86,10 +100,10 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
             }
             Phase.DEAL -> if (current.revealed) {
                 val role = current.dealt[current.player]
-                WordCard(roleName(role), Game.ALDEA.color)
+                RoleCard(role, "${current.player}")
                 Hint(stringArrayResource(if (current.oneNight) R.array.aldea_one_night_role_help else R.array.aldea_role_help)[role.ordinal])
             } else {
-                PassPhone(current.names[current.player])
+                PassPhone(current.names[current.player], current.player)
             }
             Phase.NIGHT -> Night(
                 current,
@@ -148,6 +162,7 @@ fun AldeaGame(party: Party, onExit: () -> Unit) {
                 Hint(stringResource(R.string.aldea_voted_out, roleName(current.roles[it])))
             }
             Phase.END -> {
+                Cheer()
                 Headline(stringResource(if (current.villageWins) R.string.aldea_village_wins else R.string.aldea_wolves_win))
                 if (current.oneNight) {
                     current.fallen.forEach { Hint(stringResource(R.string.aldea_out, current.names[it], roleName(current.roles[it]))) }

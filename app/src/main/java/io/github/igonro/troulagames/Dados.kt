@@ -131,11 +131,16 @@ class DadosRoom(
         phase = Phase.END
     }
 
-    private fun face(value: Int, mark: Mark = Mark.NONE) = Cell("$value", color = DieColor, mark = mark)
+    /** El cubilete de cada uno con los dados que le quedan. */
+    private fun ScreenBuilder.table(player: Int) = seats("cup", names.indices.map {
+        Place(names[it], it, hands[it].size.let { left -> if (left == 0) "fuera" else if (left == 1) "1 dado" else "$left dados" }, hands[it].size, it == player && !onePhone, it == active && phase == Phase.BID, hands[it].isEmpty())
+    })
 
     override fun ScreenBuilder.show(player: Int) {
+        look("wood")
         if (phase == Phase.END) {
             sound("hit", "end$hand")
+            if (isLastRound) cheer("end$hand")
             big("Gana ${names[alive.single()]}")
             if (rounds != 1) hint(prizesHelp(gains))
             ranking(player, gains = gains)
@@ -146,18 +151,13 @@ class DadosRoom(
         if (phase == Phase.REVEAL && said != null) {
             val found = matching(said.face)
             sound(if (loser == player) "foul" else "hit", "reveal$hand")
-            hint("${names[doubter]} no se cree que haya ${said.text}, como dice ${names[said.player]}.")
             big(if (found >= said.count) "¡Era verdad! Hay $found" else if (found == 0) "¡Mentira! No hay ninguno" else "¡Mentira! Solo hay $found")
+            speech(names[said.player], said.player, said.text, "${names[doubter]} no se lo cree")
+            // Se levantan los cubiletes: los dados de cada uno, con los que cuentan marcados.
+            alive.forEach { other ->
+                dice(hands[other], color = DieColor, marks = hands[other].map { if (it == said.face || wild && it == 1) Mark.RIGHT else Mark.NONE }, label = names[other])
+            }
             hint("${names[loser]} pierde un dado${if (hands[loser].size == 1) " y se queda fuera" else ""}.")
-            // Una fila por persona, con su nombre en la primera casilla.
-            grid(
-                DADOS_COLUMNS + 1,
-                alive.flatMap { other ->
-                    val own = hands[other].map { face(it, if (it == said.face || wild && it == 1) Mark.RIGHT else Mark.NONE) }
-                    listOf(Cell(names[other])) + own + List(DADOS_COLUMNS - own.size) { Cell("", blank = true) }
-                },
-                flat = true,
-            )
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
@@ -165,23 +165,28 @@ class DadosRoom(
         if (player in alive) turn(player, orderFrom(active, alive), if (said == null) "empieza la apuesta" else "sube o di que es mentira") else wait("Te has quedado sin dados. Juega ${names[active]}")
         if (turns > 0) sound("tick", turns)
         if (said == null) {
-            hint("${if (hand > 1) "Habéis vuelto a tirar todos los dados. " else ""}${names[active]} empieza. Entre todos tenéis $total dados.")
+            hint("${if (hand > 1) "Nueva tirada. " else ""}Entre todos tenéis $total dados.")
         } else {
-            card(said.text, "Lo dice ${names[said.player]}. Hay $total dados en juego.", Game.DADOS.color)
+            speech(names[said.player], said.player, "Hay ${said.text}", "entre los $total dados de todos")
         }
         if (player in alive) {
-            title(if (hands[player].size == 1) "Tu dado" else "Tus dados")
-            grid(DADOS_COLUMNS, hands[player].map { face(it) }, flat = true)
+            // Cada mano nueva se agitan los dados.
+            dice(hands[player], roll = "hand$hand", color = DieColor, big = true, says = "Tus dados: ${hands[player].joinToString(", ")}")
+            if (wild && !plays) hint("Los unos valen por cualquier número.")
         }
-        if (wild) hint("Los unos valen por cualquier número.")
         if (!plays) {
-            panel("Dados que quedan", names.indices.map { Line(names[it], if (hands[it].isEmpty()) "fuera" else "🎲".repeat(hands[it].size), it == player) })
+            table(player)
             return
         }
+        if (said == null) table(player)
         val possible = least(face) <= total
         if (faces.any { least(it) <= total }) {
-            title("Tu apuesta")
-            grid(faces.count(), faces.map { Cell("$it", if (least(it) <= total) act("face" to it) else null, mark = if (it == face) Mark.CHOSEN else Mark.NONE, dim = least(it) > total) }, flat = true)
+            dice(
+                faces.toList(),
+                color = Color.White,
+                marks = faces.map { if (it == face) Mark.CHOSEN else Mark.NONE },
+                acts = faces.map { if (least(it) <= total) act("face" to it) else null },
+            )
             grid(
                 3,
                 listOf(
@@ -190,13 +195,10 @@ class DadosRoom(
                     Cell("+", act("more" to true).takeIf { count < total }, dim = count >= total, says = "Uno más"),
                 ),
                 flat = true,
+                look = "keys",
             )
         }
         if (said != null) button("¡Mentira!", act("doubt" to true))
         if (possible) main("Digo que hay ${Bid(player, count, face).text}", act("bid" to true))
-    }
-
-    private companion object {
-        const val DADOS_COLUMNS = 5
     }
 }

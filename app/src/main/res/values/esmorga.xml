@@ -46,7 +46,7 @@
         <item quantity="many">¡%1$d estrellas por 10 monedas cada una!</item>
         <item quantity="other">¡%1$d estrellas por 10 monedas cada una!</item>
     </plurals>
-    <string name="esmorga_star_price">Las casillas de colores son minijuegos, y las oscuras, premios y sorpresas. Pasa por una estrella con %1$d monedas para comprarla.</string>
+    <string name="esmorga_star_price">Una ⭐ al pasar cuesta %1$d monedas</string>
     <string name="esmorga_game">Minijuego</string>
     <string name="esmorga_other_game">Otro juego</string>
     <string name="esmorga_coins">¡Monedas!</string>
@@ -172,7 +172,7 @@
     <string name="duel_help">Dejad el móvil entre los dos, con una mitad de la pantalla para cada uno. Tocad vuestra mitad en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
     <string name="duel_room_help">Tocad la pantalla de vuestro móvil en cuanto se ponga verde. Quien toque antes de tiempo pierde.</string>
     <string name="duel_watch">A ver quién tiene mejores reflejos.</string>
-    <string name="duel_time">%1$s: %2$d milésimas</string>
+    <string name="duel_time">%1$d milésimas</string>
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>

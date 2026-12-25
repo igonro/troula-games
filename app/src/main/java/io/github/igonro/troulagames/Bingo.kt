@@ -178,6 +178,7 @@ class BingoRoom(
     }
 
     override fun ScreenBuilder.show(player: Int) {
+        look("hall")
         when (phase) {
             Phase.BUY -> {
                 roundTitle()
@@ -189,7 +190,7 @@ class BingoRoom(
                     hint("Cada cartón cuesta $price monedas. Cuantos más tengas, más números tendrás que vigilar.")
                     options((1..MAX_CARDS).map { Cell(if (it == 1) "1 cartón" else "$it cartones", act("cards" to it), sub = "${it * price} monedas") })
                 } else {
-                    card("🎟️ × ${mine.size}", "Ya tienes tus cartones")
+                    mine.forEachIndexed { index, card -> ticket("Cartón ${index + 1}", "", TicketColors[index], COLUMNS, card.map { Cell(if (it == 0) "" else "$it") }, small = mine.size == MAX_CARDS) }
                 }
                 ranking(player, "Monedas")
             }
@@ -199,7 +200,12 @@ class BingoRoom(
                 sound(if (winner?.first == player) "hit" else "timeUp", "end$round")
                 say(shout)
                 big(if (winner == null) "Nadie ha cantado bingo" else "${Prize.BINGO.shout} Gana ${names[winner.first]}")
-                panel("Premios de $pot monedas", prizes.keys.map { Line(it.shout, won[it]?.let { (who, amount) -> "${names[who]}: $amount" } ?: "nadie", won[it]?.first == player) })
+                // El cartón que ha cantado bingo, con sus números tapados.
+                if (winner != null) {
+                    val card = cards.getValue(winner.first).firstOrNull { card -> card.all { it == 0 || it in marks[winner.first] } }
+                    if (card != null) ticket("Cartón de ${names[winner.first]}", "${winner.second} monedas", TicketColors[winner.first % TicketColors.size], COLUMNS, card.map { if (it == 0) Cell("") else Cell("$it", mark = Mark.RIGHT) })
+                }
+                hint(prizes.keys.filter { it != Prize.BINGO }.joinToString("\n") { "${it.shout} ${won[it]?.let { (who, amount) -> "${names[who]}: $amount monedas" } ?: "Nadie"}" })
                 ranking(player, "Monedas", gains.toList())
                 between(player)
             }
@@ -222,19 +228,20 @@ class BingoRoom(
             sound("hit", shout)
             say(shout)
         }
+        // Con tres cartones, el bote va junto a la bola para que quepan enteros.
+        val full = own.size == MAX_CARDS && drawn > 0
+        val prizeLine = shout.ifEmpty {
+            prizes.keys.joinToString(" · ") { prize -> prize.shout.trim('¡', '!') + ": " + (won[prize]?.let { names[it.first] } ?: "${pot * prizes.getValue(prize) / 100}${if (full) "" else " monedas"}") }
+        }
         if (drawn == 0) {
             big("¡Empezamos!")
             hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo. Si te equivocas, tócalo otra vez para quitarlo.")
         } else {
-            val before = if (history) balls.take(drawn - atOnce).takeLast(6).reversed().joinToString(" · ") else ""
-            balls(last, if (before.isEmpty()) "Bola $drawn de ${balls.size}" else "Antes:\n$before", BallColors[drawn / atOnce % BallColors.size])
+            val before = if (history) balls.take(drawn - atOnce).takeLast(6).reversed() else emptyList()
+            balls(last, "Bola $drawn de ${balls.size}" + if (full) "\n$prizeLine" else "", BallColors[drawn / atOnce % BallColors.size], before, small = own.size == MAX_CARDS)
         }
         if (drawn == balls.size) progress("Han salido todas. ¡Repasa tus cartones! ${secondsIn(ticks)} s", ticks, ticksIn(LAST_BALL_SECONDS))
-        hint(
-            shout.ifEmpty {
-                prizes.keys.joinToString(" · ") { prize -> prize.shout.trim('¡', '!') + ": " + (won[prize]?.let { names[it.first] } ?: "${pot * prizes.getValue(prize) / 100} monedas") }
-            },
-        )
+        if (!full) hint(prizeLine)
         own.forEachIndexed { index, card ->
             val left = card.count { it != 0 && it !in marks[player] }
             ticket(
@@ -242,6 +249,8 @@ class BingoRoom(
                 if (left == 1) "Falta 1" else "Faltan $left",
                 TicketColors[index],
                 COLUMNS,
+                small = own.size == MAX_CARDS,
+                cells =
                 card.map {
                     when (it) {
                         0 -> Cell("")

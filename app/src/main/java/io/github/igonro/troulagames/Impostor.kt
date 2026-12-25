@@ -187,6 +187,7 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
         playing = onEnd != null || (current != null && current.phase != Impostor.Phase.END),
         onExit,
         step = current?.phase,
+        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.start_match), { state = dealImpostor(names, options, party.decks) })
@@ -238,9 +239,9 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
                 PlayersPanel(party.settings, ImpostorPlayers)
             }
             Impostor.Phase.DEAL -> if (current.revealed) {
-                ImpostorSecret(current.mode, current.secretOf(current.player), current.hint)
+                ImpostorSecret(current.mode, current.secretOf(current.player), current.hint, "${current.player}")
             } else {
-                PassPhone(current.names[current.player])
+                PassPhone(current.names[current.player], current.player)
             }
             Impostor.Phase.TALK -> {
                 Headline(stringResource(R.string.starts, current.names[current.nextToTalk]))
@@ -274,17 +275,18 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
 
 /** Lo que ve una persona al empezar. Sin [word], es quien no la conoce. */
 @Composable
-fun ImpostorSecret(mode: ImpostorMode, word: String, theme: String) {
+fun ImpostorSecret(mode: ImpostorMode, word: String, theme: String, id: String = word) {
     val isBlank = word.isEmpty()
-    WordCard(
-        when {
-            !isBlank -> word
-            mode == ImpostorMode.SPY -> stringResource(R.string.impostor_you_spy)
-            else -> stringResource(R.string.impostor_you)
-        },
-        Game.IMPOSTOR.color,
-    ) {
-        if (isBlank && theme.isNotEmpty()) Text(stringResource(R.string.impostor_hint, theme), textAlign = TextAlign.Center)
+    val shown = when {
+        !isBlank -> word
+        mode == ImpostorMode.SPY -> stringResource(R.string.impostor_you_spy)
+        else -> stringResource(R.string.impostor_you)
+    }
+    // Se da la vuelta al enseñarla, como al mirar una carta a escondidas.
+    FlipCard(id, Game.IMPOSTOR.color) {
+        WordCard(shown, Game.IMPOSTOR.color, deal = false) {
+            if (isBlank && theme.isNotEmpty()) Text(stringResource(R.string.impostor_hint, theme), textAlign = TextAlign.Center)
+        }
     }
     Hint(
         stringResource(
@@ -309,6 +311,11 @@ fun ImpostorPlaces(places: List<String>) {
 @Composable
 fun ImpostorOut(name: String, role: ImpostorRole) {
     Headline(name)
+    ImpostorOutWhy(role)
+}
+
+@Composable
+fun ImpostorOutWhy(role: ImpostorRole) {
     Hint(
         stringResource(
             when (role) {
@@ -322,6 +329,7 @@ fun ImpostorOut(name: String, role: ImpostorRole) {
 
 @Composable
 fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, outnumbered: Boolean, word: String, decoy: String, impostors: List<String>) {
+    Cheer()
     Headline(
         when {
             groupWins -> stringResource(R.string.impostor_group_wins)
@@ -330,17 +338,13 @@ fun ImpostorResult(mode: ImpostorMode, groupWins: Boolean, outnumbered: Boolean,
         },
     )
     if (outnumbered) Hint(stringResource(R.string.impostor_outnumbered))
-    WordCard(word, Game.IMPOSTOR.color)
-    Panel {
-        if (decoy.isNotEmpty()) Text(stringResource(R.string.impostor_decoy, decoy), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            if (mode == ImpostorMode.SPY) {
-                stringResource(R.string.impostor_spy_was, impostors.single())
-            } else {
-                pluralStringResource(R.plurals.impostor_were, impostors.size, impostors.joinToString(", "))
-            },
-            Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-    }
+    Answer(word)
+    if (decoy.isNotEmpty()) Hint(stringResource(R.string.impostor_decoy, decoy))
+    Hint(
+        if (mode == ImpostorMode.SPY) {
+            stringResource(R.string.impostor_spy_was, impostors.single())
+        } else {
+            pluralStringResource(R.plurals.impostor_were, impostors.size, impostors.joinToString(", "))
+        },
+    )
 }

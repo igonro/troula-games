@@ -350,12 +350,12 @@ private fun PrefieresMini(mini: MiniPlay) {
         } else if (!shown) {
             Hint(stringResource(R.string.mini_prefieres_vote, name))
         }
-        listOf(cardTitle(card), card.substringAfter(':').trim()).forEachIndexed { option, text ->
-            if (option == 1) Hint(stringResource(R.string.prefieres_or))
-            PrefieresOption(text, if (chosen == option && shown) Mark.RIGHT else Mark.NONE, enabled = chosen < 0, onClick = { chosen = option }) {
-                if (shown && chosen == option) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium)
-            }
-        }
+        Dilemma(
+            listOf(cardTitle(card), card.substringAfter(':').trim()),
+            listOf(0, 0),
+            List(2) { if (chosen == it && shown) Mark.RIGHT else Mark.NONE },
+            if (chosen < 0) { option -> chosen = option } else null,
+        ) { if (shown && chosen == it) Text(stringResource(R.string.mini_prefieres_says, name), style = MaterialTheme.typography.titleMedium) }
         if (shown) {
             Hint(stringResource(R.string.mini_prefieres_who))
             guessers.chunked(2).forEach { pair ->

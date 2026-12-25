@@ -77,15 +77,17 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
                 val done = clues.map { it.player }.toSet()
                 view.put("cluesEach", cluesEach).put("done", player in done)
                     .put("waiting", JSONArray(names.filterIndexed { index, _ -> index != guesser && index !in done }))
+                    // Un cartel por cada uno de los que escriben, que se levanta en cuanto termina.
+                    .put("writers", JSONArray(names.indices.filter { it != guesser }.map { JSONObject().put("name", names[it]).put("seat", it).put("done", it in done) }))
             }
-            Phase.REVIEW -> if (!guesses) view.put("clues", cluesToJson(clues))
+            Phase.REVIEW -> if (!guesses) view.put("clues", cluesToJson(clues)) else view.put("count", clues.size)
             Phase.GUESS -> view.put("clues", cluesToJson(clues.filter { it.valid }))
             else -> view.put("lastHit", lastHit)
         }
         return view
     }
 
-    private fun cluesToJson(clues: List<Clue>) = JSONArray(clues.map { JSONObject().put("text", it.text).put("valid", it.valid) })
+    private fun cluesToJson(clues: List<Clue>) = JSONArray(clues.map { JSONObject().put("text", it.text).put("valid", it.valid).put("seat", it.player) })
 }
 
 @Composable
@@ -106,6 +108,7 @@ fun PistaScreen(play: RoomPlay) {
         playing = phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
+        look = "felt",
         actions = {
             when (phase) {
                 "WRITE" -> if (guesses || done) {
@@ -139,9 +142,10 @@ fun PistaScreen(play: RoomPlay) {
         } else if (phase != "RESULT") {
             Hint(stringResource(R.string.pista_guesser, view.getString("guesser")))
         }
+        val step = "$round$phase"
         when (phase) {
             "WRITE" -> if (guesses || done) {
-                Waiting(view.getJSONArray("waiting").strings())
+                Tents(view.getJSONArray("writers").objects().map { TentClue(if (it.getBoolean("done")) "✓" else "…", sideColor(it.getInt("seat") % SideCount), says = it.getString("name"), back = true, dim = !it.getBoolean("done")) }, step)
             } else {
                 WordCard(word, Game.PISTA.color)
                 written.forEachIndexed { index, text ->
@@ -150,16 +154,17 @@ fun PistaScreen(play: RoomPlay) {
             }
             "REVIEW" -> if (guesses) {
                 Hint(stringResource(R.string.pista_reviewing))
+                Tents(List(view.getInt("count")) { TentClue("?", Game.PISTA.color, back = true) }, step)
             } else {
                 WordCard(word, Game.PISTA.color)
                 Hint(stringResource(R.string.pista_review_help, view.getString("guesser")))
-                view.getJSONArray("clues").objects().forEachIndexed { index, clue ->
-                    ClueButton(clue.getString("text"), clue.getBoolean("valid")) { send("toggle", index) }
-                }
+                Tents(view.getJSONArray("clues").objects().map { TentClue(it.getString("text"), sideColor(it.getInt("seat") % SideCount), it.getBoolean("valid")) }, step) { send("toggle", it) }
             }
             "GUESS" -> {
                 if (!guesses) WordCard(word, Game.PISTA.color)
-                ValidClues(view.getJSONArray("clues").objects().map { it.getString("text") })
+                val clues = view.getJSONArray("clues").objects()
+                Hint(stringResource(if (clues.isEmpty()) R.string.pista_none else R.string.pista_guess))
+                Tents(clues.map { TentClue(it.getString("text"), sideColor(it.getInt("seat") % SideCount)) }, step, lift = true)
             }
             "RESULT" -> PistaRoundResult(view.getBoolean("lastHit"), word, view.getInt("hits"))
         }

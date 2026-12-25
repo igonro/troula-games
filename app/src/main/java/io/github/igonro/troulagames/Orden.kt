@@ -104,6 +104,9 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
         guesses.forEach { (player, slot) -> if (fits(slot)) scores[player]++ }
     }
 
+    /** Lo que va arriba y abajo de la línea, sacado de cómo se ordena: «De lo más antiguo a lo más reciente». */
+    private val ends get() = Regex("^Del? (.+?) al? (.+)$").find(order)?.destructured?.let { (first, last) -> first.replaceFirstChar(Char::uppercase) to last.replaceFirstChar(Char::uppercase) } ?: ("" to "")
+
     private fun shown(card: Dated) = if (measure.isNotEmpty()) "${card.text} · ${if (',' in card.shown) card.shown else spacedSigned(card.shown.toLong())} $measure" else "${if (card.value < 0) "${card.shown.drop(1)} a. C." else card.shown} · ${card.text}"
     private fun spacedSigned(number: Long) = if (number < 0) "−${spaced(-number)}" else spaced(number)
 
@@ -114,9 +117,9 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
             sound(if (player in right || onePhone && right.isNotEmpty()) "hit" else "foul", "solved$turn")
             big(if (onePhone) (if (right.isEmpty()) "No va ahí" else "¡Muy bien, ${names[right.single()]}!") else if (player in right) "¡Bien colocada!" else if (player in guesses) "No iba ahí" else "Sin responder")
             if (!onePhone) hint(if (right.isEmpty()) "No ha acertado nadie." else "${if (right.size == 1) "Acierta" else "Aciertan"} ${right.names()}.")
-            grid(1, (line + card).sortedBy { it.value }.map { Cell(shown(it), color = CardColor, mark = if (it === card) Mark.RIGHT else Mark.NONE) }, thin = true)
+            // La tarjeta nueva viaja a su sitio de la línea.
+            timeline((line + card).sortedBy { it.value }.map { Cell(shown(it), color = CardColor, mark = if (it === card) Mark.RIGHT else Mark.NONE, says = if (it === card) "${shown(it)}, la nueva" else "") }, ends.first, ends.second)
             if (isLast) {
-                hint("Cada tarjeta bien colocada vale 1 punto.")
                 ranking(player)
                 between(player, "Siguiente tema")
             } else if (player == 0) {
@@ -129,13 +132,13 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
         together(player, "Toca el hueco en el que va")
         card(card.text, order)
         val own = guesses[player]
-        grid(
-            1,
+        timeline(
             (0..line.size).flatMap { slot ->
-                val gap = Cell(if (own == slot) "Va aquí" else "＋", if (own == null) act("slot" to slot) else null, mark = if (own == slot) Mark.CHOSEN else Mark.NONE, dim = own != null && own != slot, says = "Colocar en el hueco ${slot + 1}")
+                val gap = Cell(if (own == slot) card.text else "＋", if (own == null) act("slot" to slot) else null, mark = if (own == slot) Mark.CHOSEN else Mark.NONE, dim = own != null && own != slot, says = "Colocar en el hueco ${slot + 1}", gap = true)
                 listOfNotNull(gap, line.getOrNull(slot)?.let { Cell(shown(it), color = CardColor) })
             },
-            thin = true,
+            ends.first,
+            ends.second,
         )
     }
 }

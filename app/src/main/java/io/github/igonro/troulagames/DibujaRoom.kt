@@ -2,8 +2,7 @@ package io.github.igonro.troulagames
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
@@ -161,6 +160,7 @@ fun DibujaScreen(play: RoomPlay) {
         playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, turn),
+        turn = if (phase != "DRAW") null else if (draws) Turn("YOU", stringResource(R.string.dibuja_you)) else Turn("WAIT", stringResource(R.string.dibuja_draws, view.getString("drawer"))),
         actions = {
             when {
                 phase == "END" -> RoomEndActions(play)
@@ -176,25 +176,17 @@ fun DibujaScreen(play: RoomPlay) {
         val word = view.getString("word")
         if (phase == "RESULT") {
             RoundHint(view.getInt("round"), view.getInt("rounds"))
-            WordCard(word, Game.DIBUJA.color)
+            Headline(word)
+            Box(Modifier.fillMaxWidth(), Alignment.Center) { WatchedDrawing(view, Modifier.fillMaxWidth(0.68f)) }
             RoomScores(view)
             if (view.getBoolean("scored")) Hint(stringResource(R.string.dibuja_points, view.getString("drawer")))
-            WatchedDrawing(view)
             return@PlayScreen
         }
-        // El tiempo va junto a la palabra para que en pantallas pequeñas quepan el dibujo y las respuestas.
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                if (!draws) Hint(stringResource(R.string.dibuja_draws, view.getString("drawer")))
-                Headline(word)
-            }
-            Box(Modifier.width(IntrinsicSize.Max)) {
-                Countdown(turn, DIBUJA_SECONDS, play.party.effects) {
-                    // Con el del anfitrión basta para terminar a la vez en todos los móviles.
-                    if (play.isHost) play.send(JSONObject().put("timeUp", true))
-                }
-            }
+        Countdown(turn, DIBUJA_SECONDS, play.party.effects) {
+            // Con el del anfitrión basta para terminar a la vez en todos los móviles.
+            if (play.isHost) play.send(JSONObject().put("timeUp", true))
         }
+        if (knows) Headline(word) else LetterSlots(word)
         if (draws) {
             DrawingPad(strokes, pen = pen, onStroke = { update(strokes + it) })
             PenPicker(pen) { pen = it }
@@ -205,17 +197,15 @@ fun DibujaScreen(play: RoomPlay) {
                 TextButton({ update(strokes.dropLast(1)) }, enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
             }
         } else {
-            WatchedDrawing(view)
+            // Encoge si hace falta para que las respuestas queden a la vista.
+            BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) { WatchedDrawing(view, Modifier.width(rememberFill(230.dp, minOf(maxWidth, 520.dp)))) }
         }
-        view.getJSONArray("guesses").objects().forEach {
-            val name = it.getString("name")
-            Hint(if (it.getBoolean("hit")) stringResource(R.string.dibuja_guessed, name) else "$name: ${it.getString("text")}")
-        }
+        Guesses(view.getJSONArray("guesses").objects())
     }
 }
 
 @Composable
-private fun WatchedDrawing(view: JSONObject) = DrawingPad(remember(view) { strokesFromJson(view.getJSONArray("strokes")) })
+private fun WatchedDrawing(view: JSONObject, modifier: Modifier = Modifier) = DrawingPad(remember(view) { strokesFromJson(view.getJSONArray("strokes")) }, modifier)
 
 @Composable
 private fun GuessField(turn: Int, onGuess: (String) -> Unit) {

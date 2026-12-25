@@ -86,7 +86,7 @@ fun OnePhonePlay(game: Game, party: Party, table: OnePhoneTable, onExit: () -> U
             onExit,
             step = player,
             actions = { BigButton(stringResource(R.string.pass_phone_ready, table.name(player)), { table.holder = player }) },
-        ) { PassPhone(table.name(player)) }
+        ) { PassPhone(table.name(player), player) }
         return
     }
     val view = remember(table.version, player) { JSONObject(table.engine.view(player).toString()) }

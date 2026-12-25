@@ -33,6 +33,10 @@ h2 { font-size: 21px; }
 .big { font-size: 34px; text-align: center; }
 main, footer { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 main { flex: 1; }
+@media (max-height: 700px) { main { padding: 8px 16px; gap: 10px; } footer { padding: 10px 16px; } }
+/* Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba. */
+main > :first-child { margin-top: auto; }
+main > :last-child { margin-bottom: auto; }
 footer { position: sticky; bottom: 0; gap: 8px; background: var(--background); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 footer:empty { display: none; }
 p { margin: 0; overflow-wrap: anywhere; }
@@ -70,34 +74,91 @@ input[type=text] {
 }
 input[type=text]:focus { outline: 2px solid var(--primary); }
 input.wrong { border-color: var(--error); }
-canvas { display: block; width: 100%; aspect-ratio: 1; background: #fff; border-radius: 20px; }
+canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; border-radius: 20px; }
+.sketch { border-radius: 20px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,.25); flex: none; }
+.sketch::before { content: ''; display: block; height: 16px; background: linear-gradient(#8E97A3, #8E97A3) center top / 100% 0 no-repeat, radial-gradient(circle at 11px 10.5px, #4A3A2A 3px, transparent 3.5px) 0 0 / 22px 16px, linear-gradient(90deg, transparent 9.7px, #8E97A3 9.7px 12.3px, transparent 12.3px) 0 0 / 22px 10px repeat-x, #EDE3CB; }
+.sketch canvas { border-radius: 0; }
+.sketch.fit { align-self: center; width: min(100%, max(230px, calc(100dvh - 350px))); }
+.sketch.small { align-self: center; width: min(68%, max(190px, calc(100dvh - 440px))); }
+/* Un hueco de papel por letra. */
+.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+.slots > span { display: flex; gap: 4px; font: 22px Lilita, sans-serif; }
+.slots i { width: var(--slot); height: calc(var(--slot) * 1.15); border-radius: 5px; background: #FFFCF3; box-shadow: inset 0 -3px 0 #D9CFB8; }
+.guesses { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.guesses > span { display: flex; align-items: center; gap: 6px; padding: 3px 12px 3px 3px; border-radius: 99px; background: #FFFCF3; color: var(--ink); font-weight: 500; max-width: 100%; }
+.guesses > .hit { background: #3FD3A5; }
+.guesses .ptoken { width: 26px; height: 26px; font-size: 13px; }
+.author { display: flex; align-items: center; gap: 8px; font: 18px Lilita, sans-serif; }
+.author .ptoken { width: 30px; height: 30px; font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.legend > span { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border-radius: 99px; background: #FFFCF3; color: var(--ink); font: 17px Lilita, sans-serif; }
+.legend > .now { box-shadow: 0 0 0 3px #FFCB3D; }
+.legend > .fake { background: #E8857F; }
+.answer { color: #FFCB3D; text-align: center; font: 27px/1.1 Lilita, sans-serif; margin: 0; }
+.bulbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+.bulbs svg { height: var(--b); }
+.cans { display: block; align-self: center; height: 110px; flex: none; }
+.rocket { display: block; align-self: center; flex: 1 1 0; min-height: 170px; max-height: 380px; width: 100%; }
+.rocket .flame { transform-origin: 50px 84px; animation: burning .42s ease-in-out infinite alternate; }
+@keyframes burning { from { transform: scaleY(.85); } to { transform: scaleY(1.15); } }
+.rocket .half { animation: apart .45s ease-out; }
+@keyframes apart { from { transform: none; } }
+.versus { display: flex; align-items: center; justify-content: space-evenly; }
+.versus > div { width: 112px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.versus .crown { height: 36px; font-size: 26px; }
+.versus .ptoken { width: 92px; height: 92px; font-size: 46px; }
+.versus .lost .ptoken { opacity: .4; }
+.versus b { font: 21px Lilita, sans-serif; margin-top: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.versus > span { color: #FFCB3D; display: flex; }
 canvas.draws { touch-action: none; cursor: crosshair; }
 .pens { display: flex; justify-content: space-between; }
-.pens button { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 8px solid var(--background); }
-.pens button { box-shadow: inset 0 0 0 2px var(--line); }
-.pens button.chosen { border-width: 2px; }
+.pens { align-items: flex-end; }
+.pens button { width: 44px; height: 52px; min-height: 0; padding: 0; border: 0; background: none !important; position: relative; transform: translateY(8px); transition: transform .12s; }
+.pens button.chosen { transform: none; }
+.pens button::before { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); border: 0 solid transparent; border-width: 0 7px 14px; border-bottom-color: var(--pen); }
+.pens button::after { content: ''; position: absolute; left: 11px; right: 11px; top: 14px; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, transparent 15%, rgba(255,255,255,.35) 15% 33%, transparent 33%), var(--pen); box-shadow: 0 0 0 1px rgba(255,255,255,.33); }
 .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .bar div { height: 100%; background: var(--primary); }
 .bar .fuse { background: var(--error); animation: burn linear forwards; }
 @keyframes burn { from { width: 100%; } to { width: 0; } }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.board button { min-height: 52px; padding: 2px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); white-space: nowrap; overflow: hidden; }
+.board button { min-height: 52px; padding: 2px; border-radius: 10px; border: 1px solid #D9CFB8; background: #FFFCF3; color: #1B1240; box-shadow: 0 2px 3px rgba(0,0,0,.25); white-space: nowrap; overflow: hidden; }
+.board button[style*="background:#"] { animation: turn .42s ease-out; }
+@keyframes turn { from { transform: perspective(400px) rotateY(180deg); } }
 .board button:disabled { opacity: 1; }
 .board button.chosen { outline: 3px solid var(--primary); }
 .team { border-radius: 20px; padding: 12px 16px; }
 .levels { display: flex; gap: 6px; }
 .levels button { min-height: 48px; padding: 0; }
-.time { font: 44px Lilita, sans-serif; text-align: center; min-width: 88px; }
-.track { position: relative; display: grid; grid-template: repeat(7, 1fr) / repeat(7, 1fr); aspect-ratio: 1; }
-.tile { margin: 2px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; color: var(--ink); min-width: 0; font: bold min(20px, 5vw) system-ui, sans-serif; }
-.tile.star { box-shadow: 0 0 0 3px #FFCB3D; }
-.tile .mark { position: absolute; top: -3px; right: -3px; background: #FFCB3D; border-radius: 50%; display: flex; }
-.center-area { grid-area: 2 / 2 / 7 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 6px; overflow: hidden; }
+.clock { flex: none; display: flex; align-items: center; gap: 6px; margin-right: 8px; padding: 2px 12px; border-radius: 99px; background: #FFCB3D; color: var(--ink); font: 24px/1.3 Lilita, sans-serif; }
+.clock i { font: 15px system-ui; } .clock.low { background: #FF6B5E; }
+.people { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.person { width: 76px; display: flex; flex-direction: column; align-items: center; font-size: 14px; }
+.person .ptoken { width: 60px; height: 60px; font-size: 30px; }
+.person .ptoken::after { content: '✓'; position: absolute; right: -6px; top: -4px; width: 24px; height: 24px; border-radius: 50%; background: #3FD3A5; font: bold 16px/24px system-ui, sans-serif; text-align: center; }
+.person.missing { animation: beat .7s ease-in-out infinite alternate; }
+.person.missing .ptoken::after { content: '…'; background: #fff; line-height: 16px; }
+.person > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes beat { to { transform: translateY(-5px); } }
+.track { position: relative; display: grid; grid-template: repeat(8, 1fr) / repeat(6, 1fr); flex: none; height: clamp(304px, calc(100dvh - 300px), min(calc((100vw - 32px) * 1.4), 795px)); }
+.fair { position: absolute; left: 8.33%; right: 8.33%; top: 6.25%; bottom: 6.25%; background: radial-gradient(#6A3FA8, #3A2378 60%, #241552); }
+.fair svg { position: absolute; left: 10%; top: 7.14%; width: 80%; overflow: visible; }
+.bulb { animation: glow .9s ease-in-out infinite alternate; }
+.bulb:nth-of-type(even) { animation-direction: alternate-reverse; }
+@keyframes glow { from { opacity: .15; } to { opacity: .45; } }
+.track.land { height: clamp(288px, calc(100dvh - 370px), min(calc((100vw - 32px) * 1.4), 795px)); }
+.medal { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 8px auto 0; border-radius: 50%; border: 4px solid #C98A12; background: radial-gradient(#FFE38A, #FFCB3D); }
+.square { margin: 1.5px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; color: #fff; min-width: 0; min-height: 0; font: bold min(20px, 5vw) system-ui, sans-serif; box-shadow: inset 0 -4px 0 #0006, inset 0 10px 14px #ffffff38; }
+.square > svg { height: 62%; width: auto; }
+.square.star { box-shadow: 0 0 0 3px #FFCB3D, inset 0 -4px 0 #0006; z-index: 1; }
+.square .mark { position: absolute; top: -5px; right: -5px; background: #FFCB3D; border: 1.5px solid var(--ink); border-radius: 50%; display: flex; color: var(--ink); padding: 1px; }
+.center-area { grid-area: 2 / 2 / 8 / 6; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 30px 8px 6px; overflow: hidden; }
 .center-area .big { font-size: 27px; }
-.piece { position: absolute; transition: left .25s, top .25s; }
+.center-area .hint, .center-area p { font-size: 14px; line-height: 1.2; }
+.piece { position: absolute; transition: left .25s, top .25s; filter: drop-shadow(0 3px 3px #0008); }
 .token { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); font: bold 13px system-ui, sans-serif; flex: none; }
 .dice { display: flex; gap: 12px; }
-.die { width: 80px; height: 80px; border-radius: 16px; background: #fff; border: 3px solid var(--ink); color: var(--ink); font: 44px/74px Lilita, sans-serif; }
+.die { width: 80px; height: 80px; border-radius: 18px; background: linear-gradient(#fff, #F4EEDF); border: 1px solid #BDB29A; box-shadow: 0 5px 0 #D9CFB8, 0 7px 10px rgba(0,0,0,.25); color: var(--ink); font: 44px/76px Lilita, sans-serif; }
 .score { display: flex; align-items: center; gap: 10px; }
 .score > .who { flex: 1; min-width: 0; }
 .score small { display: block; color: var(--soft); }
@@ -108,6 +169,14 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 button.duel { flex: 1; min-height: 60vh; border: 0; background: #E8857F; color: var(--ink); font: 38px Lilita, sans-serif; touch-action: none; }
 button.duel.go { background: #3FD3A5; }
 /* Solo tienen color la opción elegida y, al resolver, la correcta y la fallada. */
+.forehead { align-self: center; flex: 1 1 0; min-height: 160px; max-height: 320px; aspect-ratio: 1; }
+.dilemma { position: relative; flex: 1 1 0; min-height: 280px; max-height: 620px; display: flex; flex-direction: column; gap: 6px; }
+.dilemma .half { flex: 1 1 0; min-height: 0; overflow: hidden; width: 100%; border: 0; color: #fff; padding: 10px 16px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-size: 16px; white-space: normal; transition: flex-grow .4s; }
+.dilemma .half:first-child { border-radius: 24px 24px 8px 8px; background: linear-gradient(#E0485A, #B3273F); }
+.dilemma .half:nth-child(2) { border-radius: 8px 8px 24px 24px; background: linear-gradient(#3F78E8, #2450B4); padding: 26px 16px 10px; }
+.dilemma .half.right { box-shadow: inset 0 0 0 4px #fff; }
+.dilemma .half.wrong > * { opacity: .7; }
+.dilemma .or { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: #FFFCF3; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 21px; box-shadow: 0 3px 8px #0006; transition: top .4s; }
 .option { position: relative; border: 0; border-radius: 20px; padding: 14px 44px; text-align: center; background: var(--strong-panel); color: var(--text); }
 button.option:not(:disabled) { border: 1.5px solid var(--soft); }
 .option:disabled { opacity: 1; }
@@ -118,6 +187,7 @@ button.option:not(:disabled) { border: 1.5px solid var(--soft); }
 .option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
 .pinned { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--background); display: flex; flex-direction: column; gap: 8px; }
+#app.console .pinned { background: #262B33; }
 .strip { background: var(--strong-panel); text-align: center; font: 19px/1.3 Lilita, sans-serif; padding: 8px 16px; position: sticky; top: 0; z-index: 1; }
 .strip.you { background: #3FD3A5; color: var(--ink); }
 .strip.soon { background: #FFCB3D; color: var(--ink); }
@@ -138,26 +208,451 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .cell.chosen { background: var(--primary); color: var(--on-primary); }
 .cell.right { background: #3FD3A5; color: var(--ink); }
 .cell.wrong { background: #E8857F; color: var(--ink); }
-.balls { display: flex; align-items: center; justify-content: center; gap: 12px; white-space: pre-line; }
-.balls b { flex: none; width: 84px; height: 84px; border: 12px solid; border-radius: 50%; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.balls { --ball: 84px; display: flex; align-items: center; justify-content: center; gap: 12px; white-space: pre-line; }
+.balls b { flex: none; width: var(--ball); height: var(--ball); border: calc(var(--ball) * .14) solid; border-radius: 50%; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: calc(var(--ball) * .43); box-shadow: 0 3px 6px rgba(0,0,0,.3), inset 0 0 0 1px rgba(0,0,0,.08); }
+.balls b:first-child { animation: ball .48s ease-out; }
+.balls b + b { width: calc(var(--ball) * .72); height: calc(var(--ball) * .72); border-width: calc(var(--ball) * .1); font-size: calc(var(--ball) * .29); }
+.balls.small { --ball: 56px; }
+.drum { flex: none; }
+.bigdrum { flex: 1 1 0; min-height: 104px; max-height: 280px; display: flex; justify-content: center; }
+.drum .turning { transform-origin: 53px 42px; animation: spin .9s ease-in-out; }
+@keyframes spin { from { transform: rotate(-360deg); } }
+.before { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.before i { width: 28px; height: 28px; border-radius: 50%; background: #F7E9C8; color: var(--ink); font: bold 14px/28px system-ui, sans-serif; text-align: center; }
+@keyframes ball { from { transform: translateX(-210px) rotate(-300deg); } }
 .ticket { padding: 0 5px 5px; border-radius: 10px; background: var(--ticket); color: #fff; }
 .ticket .row { padding: 3px 6px; }
 .ticket .grid > * { height: clamp(42px, 9vw, 56px); min-height: 0; min-width: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font: bold min(5.6vw, 28px) system-ui, sans-serif; touch-action: manipulation; }
+.ticket.small .grid > * { height: clamp(36px, 9vw, 56px); }
 .ticket .grid > .gap { background: linear-gradient(#ffffffa6, #ffffffa6), var(--ticket); }
 .ticket .grid > .missed { background: #FFD866; text-decoration: line-through; }
 .ticket .marked span { width: min(9vw, 38px); height: min(9vw, 38px); border-radius: 50%; background: var(--ticket); color: #fff; display: flex; align-items: center; justify-content: center; }
+.ticket .marked span { animation: dab .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes dab { from { transform: scale(.4); } }
 .columns .option { padding: 12px 10px; }
 .option small { display: block; font: 15px/1.3 system-ui, sans-serif; }
 .option { white-space: pre-line; }
-.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; }
+.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; background: #1F2A44; border-radius: 14px; padding: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
 .letters > div { display: flex; gap: 3px; }
-.letters span { width: var(--size); height: calc(var(--size) * 1.25); border-radius: 5px; background: var(--strong-panel); display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; }
-.letters .hidden { background: var(--primary); }
+.letters span { width: var(--size); height: calc(var(--size) * 1.18); border-radius: 5px; background: #FFFCF3; color: #1B1240; display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; animation: tile .38s ease-out; }
+.letters .hidden { background: linear-gradient(#4C7BD9, #2F5DB8); animation: none; }
+@keyframes tile { from { transform: rotateX(90deg); } }
 .option.reply { min-height: 52px; padding-top: 6px; padding-bottom: 6px; font-size: 18px; margin-top: -6px; }
-.word { font: 21px/1.3 Lilita, sans-serif; text-align: center; }
+.word { font: 21px/1.3 Lilita, sans-serif; text-align: center; color: #B3261E; }
+.word:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.glyph { font-size: 96px; line-height: 1.1; text-align: center; }
 .dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
 .dialog footer { margin-top: 0; }
 ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+/* ——— Piezas que parecen lo que son ——— */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Fondos de mesa, iguales con los dos temas. El sombreado lateral los lleva hasta los bordes. */
+/* La mesa llega a todos los bordes: la cabecera, la franja de turno y los botones están sobre ella. */
+#app.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B) fixed; --edge: #123D2B; }
+#app.sea { background: linear-gradient(#1D5A8A, #0F2E4D) fixed; --edge: #0F2E4D; }
+#app.show { background: radial-gradient(circle at 50% 14%, #4F2D96, #24104F 55%, #12082A) fixed; --edge: #12082A; }
+#app.night { background: linear-gradient(#26346B, #0B1020) fixed; --edge: #0B1020; }
+#app.meadow { background: linear-gradient(#4C9A4E, #24572E) fixed; --edge: #24572E; }
+#app.wood { background: repeating-linear-gradient(#3A2212 0 2px, #6B452A 3px, #5C3A22 70px, #65412A 140px) fixed; --edge: #53331D; }
+#app.hall { background: radial-gradient(circle at 50% 14%, #9C2450, #5E1230 55%, #35081A) fixed; --edge: #35081A; }
+#app.slate { background: radial-gradient(circle, #335A4F, #26413A 60%, #1A2E29) fixed; --edge: #1A2E29; }
+#app.danger { background: radial-gradient(circle, #7E2320, #3B0E12 60%, #1B0709) fixed; --edge: #1B0709; }
+#app.felt, #app.sea, #app.show, #app.night, #app.meadow, #app.wood, #app.hall, #app.slate, #app.danger { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+#app.sea { --soft: #CADDF0; }
+#app.show { --soft: #D9CCF5; } #app.night { --soft: #C8D2F0; } #app.meadow { --soft: #D5ECD0; }
+#app.wood { --soft: #EBD9C6; } #app.hall { --soft: #F3CFDB; } #app.slate { --soft: #C9DDD5; } #app.danger { --soft: #F4CDC8; }
+#app.console { background: linear-gradient(#242A32, #14181D) fixed; --edge: #14181D; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+#app.paper { background: linear-gradient(#FBF6EA, #F4ECD8) fixed; --edge: #F4ECD8; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
+#app[class] header { background: transparent; }
+#app[class] footer { background: var(--edge); }
+#app[class] footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(#0000, var(--edge)); pointer-events: none; }
+#app[class] .strip.wait { background: var(--strong-panel); color: var(--text); }
+#app[class] .dialog { background: var(--edge); }
+/* La ruleta: gajos, clavijas, buje y puntero. */
+.corro { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; }
+.corro .ground { position: absolute; border-radius: 50%; }
+.corro.house .ground { background: #E8D3A033; }
+.corro.chair .ground { background: radial-gradient(#B07A48, #7A4B26); border: 3px solid #5A3418; box-shadow: 0 6px 12px #0006; }
+.corro.sheep .ground { background: #ffffff1f; }
+.corro .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; font-weight: bold; }
+.corro .middle .sky { font-size: 52px; line-height: 1; }
+.tcard { width: 92%; aspect-ratio: 1.45; min-height: 0; padding: 6px; border: 3px solid var(--ink); border-radius: 10px; background: repeating-linear-gradient(-45deg, #ffffff33 0 6px, transparent 6px 16px), var(--game); color: var(--ink); box-shadow: 0 6px 12px #0006; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tcard b { font-size: 30px; font-weight: 900; }
+.tcard.shown { background: #FFFCF3; }
+.tcard.shown b { font-size: 16px; line-height: 1.1; }
+.tcard small { font-size: 11px; line-height: 1.2; }
+.sign { align-self: center; background: linear-gradient(#D9A86C, #B98144); border: 3px solid #6B4226; border-radius: 8px; padding: 12px 16px; color: var(--ink); text-align: center; box-shadow: 0 4px 8px #0005; margin: 0; }
+.pen { background: #ffffff22; border: 5px solid #8B5A2B; border-radius: 16px; padding: 12px; text-align: center; }
+.pen.wins { border-color: #FFD36B; }
+.pen h3 { margin: 0 0 6px; font: 20px Lilita, sans-serif; }
+.flock { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+.lamb { width: 64px; display: flex; flex-direction: column; align-items: center; font-size: 12px; }
+.lamb svg { width: 48px; height: 48px; }
+.lamb span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lamb.me span { font-weight: 900; }
+.tents { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 12px; perspective: 600px; }
+.tent { position: relative; width: 148px; height: 84px; min-height: 0; padding: 0 14px 8px; border: 0; background: none; color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center; font: 900 20px system-ui, sans-serif; filter: drop-shadow(0 4px 4px #0006); transform-origin: 50% 100%; }
+.tent::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent calc(100% - 10px), var(--c) 0), linear-gradient(#FFFCF3, #EDE6D3); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); z-index: -1; box-shadow: inset 0 0 0 3px var(--ink); }
+.tent.back::before { background: var(--c); background: linear-gradient(var(--c), color-mix(in srgb, var(--c), #000 25%)); }
+.tent b { overflow-wrap: anywhere; }
+.tent.dim { opacity: .5; }
+.tent.struck { transform: rotate(-9deg); opacity: .5; text-decoration: line-through; }
+.tent.struck::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 5px; background: #E53935; transform: rotate(-22deg); }
+.tents.lift .tent { animation: tentup .45s ease-out backwards; }
+@keyframes tentup { from { transform: rotateX(85deg); opacity: .3; } }
+.drawn { width: 96px; height: 96px; flex: 0 0 96px; border: 4px solid #D32F2F; border-radius: 50%; color: #D32F2F; display: flex; align-items: center; justify-content: center; font: 900 60px 'Comic Sans MS', 'Segoe Print', cursive; }
+.drawn.small { width: 64px; height: 64px; flex-basis: 64px; font-size: 40px; }
+.row.center { justify-content: center; gap: 16px; }
+.sheet { border-left: 2px solid #D32F2F99; padding-left: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sheet label, .sheet .field { background: transparent; }
+.sheet label { gap: 0; font-size: 14px; }
+.sheet .line:disabled { opacity: 1; }
+.sheet input { min-height: 40px; padding: 2px 6px; background: transparent; border: 0; border-bottom: 1.5px solid #3D7BD9aa; border-radius: 0; color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
+.sheet .line { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-bottom: 1.5px solid #3D7BD955; border-radius: 0; padding: 0 4px; color: var(--text); text-align: left; }
+.sheet .line .ptoken { width: 28px; height: 28px; font-size: 14px; }
+.sheet .line .said { flex: 1; display: flex; flex-direction: column; }
+.sheet .line b { color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
+.sheet .line small { color: var(--soft); }
+.sheet .line.struck b { text-decoration: line-through; text-decoration-color: #D32F2F; }
+.sheet .line.struck small { color: #D32F2F; }
+.sheet .line i { width: 44px; height: 44px; border: 2.5px solid #D32F2F; border-radius: 50%; color: #D32F2F; font: 900 22px 'Comic Sans MS', cursive; font-style: normal; display: flex; align-items: center; justify-content: center; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acard { min-height: 96px; padding: 12px; background: #FFFCF3; color: var(--ink); border: 2px solid #1B12404d; border-radius: 14px; box-shadow: 0 4px 8px #0005; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: inherit; }
+.acard:disabled { opacity: .45; box-shadow: none; }
+.acard b { font-size: 16px; }
+.acard .stamp { font-style: normal; font-weight: 900; font-size: 13px; padding: 2px 8px; border: 2.5px solid; border-radius: 6px; transform: rotate(-6deg); }
+.acard.truth { border-color: #1E8E5A; } .acard.truth .stamp { color: #1E8E5A; }
+.acard.lie { border-color: #D32F2F; } .acard.lie .stamp { color: #D32F2F; }
+.acard .fell { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.acard .fell .ptoken { width: 26px; height: 26px; font-size: 13px; }
+.nline { position: relative; margin: 0 28px; }
+.nline .axis { position: absolute; left: -14px; right: -14px; top: 44px; height: 4px; background: var(--text); border-radius: 2px; }
+.nline .pin { position: absolute; top: 8px; width: 24px; height: 38px; transform: translateX(-50%); background: radial-gradient(circle at 50% 9px, #FFCB3D 8px, #1B1240 8px 10px, transparent 10px), linear-gradient(#0000 16px, #0000 16px); }
+.nline .pin::after { content: ''; position: absolute; left: 0; top: 16px; width: 24px; height: 22px; background: #FFCB3D; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.nline .stem { position: absolute; top: 46px; width: 1.5px; background: var(--text); opacity: .35; }
+.nline .mark { position: absolute; margin-left: -14px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.nline .mark.end { transform: translateX(calc(-100% + 28px)); flex-direction: row-reverse; }
+.nline .mark .ptoken { width: 28px; height: 28px; font-size: 14px; }
+.nline .mark small { font-size: 14px; font-weight: bold; }
+.tiles { display: flex; flex-direction: column; gap: 8px; }
+.tile { min-height: 56px; padding: 8px 12px; border: 0; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #fff; text-align: left; font: inherit; box-shadow: 0 4px 8px #0005; }
+.tile.q0 { background: #E5484D; } .tile.q1 { background: #3E7BFA; } .tile.q2 { background: #F5B82E; color: var(--ink); } .tile.q3 { background: #2EB67D; }
+.tile:disabled { cursor: default; opacity: 1; }
+.tile i { font-style: normal; font-size: 24px; }
+.tile > span { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.tile b { font-size: 18px; }
+.tile em { font-style: normal; font-size: 26px; font-weight: 900; }
+.tile.right { box-shadow: 0 0 0 4px #8CFFB9; } .tile.wrong { box-shadow: 0 0 0 4px var(--ink); } .tile.chosen { box-shadow: 0 0 0 4px #fff; }
+.tile.dim, .tile.dim:disabled { opacity: .35; box-shadow: none; }
+.tile .fell { display: flex; flex-wrap: wrap; gap: 3px; }
+.tile .fell .ptoken { width: 22px; height: 22px; font-size: 11px; }
+.timebar { height: 10px; border-radius: 5px; background: #ffffff33; overflow: hidden; }
+.timebar i { display: block; height: 100%; background: #FFCB3D; transition: width 1s linear; }
+.timebar i.low { background: #E5484D; }
+.timeline { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.timeline::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 4px; background: var(--text); opacity: .6; border-radius: 2px; }
+.timeline .end { margin: 0 0 0 56px; font-weight: bold; font-size: 14px; color: var(--soft); }
+.timeline .gap, .timeline .stop { position: relative; display: flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; color: var(--text); font: inherit; text-align: left; }
+.timeline .gap > i { width: 32px; height: 32px; margin: 0 12px; flex: none; border-radius: 50%; border: 2px dashed var(--text); background: var(--edge, var(--bg)); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; }
+.timeline .gap.dim > i { opacity: .25; }
+.timeline .gap.chosen > i { width: 22px; height: 22px; margin: 0 17px; border: 0; background: var(--primary); }
+.timeline .stop > i { width: 14px; height: 14px; margin: 0 21px; flex: none; border-radius: 50%; background: var(--text); }
+.timeline .slip { flex: 1; display: block; padding: 10px 12px; border-radius: 10px; background: #FFE9A8; color: var(--ink); box-shadow: 0 3px 6px #0005; font-size: 16px; text-align: left; }
+.timeline .slip.ghost { opacity: .6; box-shadow: none; outline: 3px solid #1B124080; font-weight: bold; }
+.timeline .fresh .slip, .timeline .new .slip { outline: 3px solid #3FCF9B; font-weight: bold; }
+.timeline .fresh > i, .timeline .new > i { background: #3FCF9B; }
+.timeline .fresh { animation: drop .65s ease-out; }
+@keyframes drop { from { transform: translateY(-120px); opacity: .5; } }
+.signal { flex: 1 1 0; min-height: 260px; max-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: none; border: 0; color: var(--text); font: inherit; }
+.signal .housing { flex: 1 1 0; min-height: 0; aspect-ratio: 1 / 2.4; max-width: 45%; background: #1E2228; border: 4px solid #3A414C; border-radius: 22%/9%; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; }
+.signal .housing i { width: 66%; aspect-ratio: 1; border-radius: 50%; }
+.signal .red { background: #FF4D4D; box-shadow: 0 0 24px 6px #FF4D4D88; } .signal .amber { background: #FFB6272e; } .signal .green { background: #3FD37A2e; }
+.signal.go .red { background: #FF4D4D2e; box-shadow: none; } .signal.go .green { background: #3FD37A; box-shadow: 0 0 24px 6px #3FD37A88; }
+.signal b { font-size: 36px; font-weight: 900; } .signal.go b { color: #3FD37A; }
+.stopwatch { align-self: center; width: min(80%, 360px); background: none; border: 0; padding: 0; min-height: 0; }
+.stopwatch svg { display: block; width: 100%; }
+.shredder { position: relative; flex: 1 1 0; min-height: 240px; max-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.shredder .prize { position: absolute; top: calc(10% + var(--sink)); left: 50%; transform: translateX(calc(-50% + var(--shake))); width: 43%; height: 36%; background: #FFCB3D; border: 3px solid var(--ink); border-radius: 12px; color: var(--ink); font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+.shredder .machine { position: relative; width: 70%; height: 36%; margin-bottom: 14%; background: #5A6472; border-radius: 14px; border-top: 12px solid #15171B; }
+.shredder .machine i { position: absolute; right: 10%; top: 25%; width: 14px; height: 14px; border-radius: 50%; background: #3FD37A; }
+.shredder.done .machine i { background: #FF4D4D; }
+.shredder .machine::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 10%; height: 22%; background: repeating-linear-gradient(115deg, #fff0 0 9px, #E8ECF2 9px 12px, #fff0 12px 22px); }
+.shredder .strips { position: absolute; bottom: 0; width: 50%; height: 14%; background: repeating-linear-gradient(90deg, #FFCB3D 0 6px, transparent 6px 12px); }
+.cell.pads { border-radius: 28px !important; box-shadow: 0 5px 0 #0006; background-image: radial-gradient(circle, #fff8 0, #fff0 45%, #0003 100%) !important; border: none; }
+.cell.pads.dim { opacity: 1; filter: brightness(.45); }
+.corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
+.corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
+.corro button.seat { cursor: pointer; }
+.corro .shape { position: relative; width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.corro .shape svg { width: 86%; height: 86%; display: block; }
+.corro .chosen .shape { background: #FFD36B66; box-shadow: 0 0 0 3px #FFD36B; }
+.corro .out svg { opacity: .45; }
+.corro .tag { position: absolute; right: -14%; top: -12%; font-size: 26px; line-height: 1; }
+.corro .check { position: absolute; left: 0; top: 0; width: 30%; aspect-ratio: 1; border-radius: 50%; background: #3FCF9B; color: var(--ink); font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.corro .marks { position: absolute; top: -10%; display: flex; }
+.corro .marks i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin: 0 -1px; }
+.corro .name { font-size: 12px; max-width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.corro .me .name { font-weight: 900; color: var(--primary); }
+.corro .chair .shape b { position: absolute; color: var(--ink); font-size: 18px; }
+.wheel { position: relative; align-self: center; margin-top: 12px; flex: 1 1 0; min-height: 130px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wheel .disc { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 6px 18px #0006; display: block; }
+.wheel .disc text { font-family: system-ui, sans-serif; }
+.wheel .hub { position: absolute; left: 37%; top: 37%; width: 26%; height: 26%; border-radius: 50%; background: radial-gradient(#FFF1C2, #E0B04A); border: 3px solid #3A2A12; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1B1240; font-size: clamp(12px, 4.5vw, 26px); }
+.wheel.live { cursor: pointer; }
+.wheel .pointer { position: absolute; left: 43%; top: -5%; width: 14%; height: 16%; background: #E53935; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 20%; filter: drop-shadow(0 0 1px #3A2A12); }
+/* Marcador: la ficha de cada persona con lo que lleva; al final, un podio. */
+.scores { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.scores h3 { margin: 0; font-size: 16px; color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
+.chip.me { box-shadow: inset 0 0 0 2px var(--primary); }
+.chip > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.15; }
+.chip b { font-size: 15px; }
+.chip small { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptoken { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+.ptoken.me { border: 3px solid var(--primary); }
+.chip .ptoken.crown::before { content: '👑'; position: absolute; top: -14px; font-size: 13px; }
+.podium { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; }
+.place { width: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.place .ptoken { width: 52px; height: 52px; font-size: 26px; }
+.place.p1 .ptoken { width: 64px; height: 64px; font-size: 32px; }
+.place .crown { font-size: 24px; }
+.place b { margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place small { color: var(--soft); }
+.place i { font: 28px Lilita, sans-serif; color: var(--ink); width: 100%; margin-top: 6px; border-radius: 10px 10px 0 0; padding-top: 2px; animation: rise .7s ease-out; transform-origin: bottom; }
+.place.p1 i { height: 96px; background: #FFCB3D; }
+.place.p2 i { height: 66px; background: #D9DEE8; }
+.place.p3 i { height: 44px; background: #E8A86B; }
+@keyframes rise { from { transform: scaleY(0); } }
+/* Carta con una palabra: papel con el marco del color del juego. */
+.card { background: #FFFCF3; color: var(--ink); border: 7px solid var(--game); box-shadow: 0 3px 10px #0003; }
+.card.small { padding: 10px 12px; } .card.small .big { font-size: 21px; }
+.card.quiet { background: #FFFCF3; color: var(--ink); border-color: var(--strong-panel); }
+.card .sub, .card p { color: #5E5646; }
+/* Cartas de baraja. --w es el ancho. */
+.cards { display: flex; justify-content: center; gap: 6px; }
+.pc { --w: 96px; position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.4); border-radius: calc(var(--w) * .09); background: #FFFCF3; color: var(--ink);
+  box-shadow: 0 2px 5px #0004; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--w) * .03);
+  padding: calc(var(--w) * .2) calc(var(--w) * .1); text-align: center; overflow: hidden; border: 0; font: inherit; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pc::before { content: ''; position: absolute; inset: calc(var(--w) * .05); border: 1.5px solid var(--accent); opacity: .55; border-radius: calc(var(--w) * .06); pointer-events: none; }
+.pc .corner { position: absolute; font: 900 calc(var(--w) * .15)/1 system-ui, sans-serif; color: var(--accent-ink); }
+.pc .corner:first-child { left: calc(var(--w) * .08); top: calc(var(--w) * .06); }
+.pc .corner.low { right: calc(var(--w) * .08); bottom: calc(var(--w) * .06); transform: rotate(180deg); }
+.pc .icon { font-size: calc(var(--w) * .34); line-height: 1.1; }
+.pc .icon.alone { font-size: calc(var(--w) * .5); }
+.pc .name { font: calc(var(--w) * .135)/1.05 Lilita, sans-serif; overflow-wrap: anywhere; }
+.pc .name.number { font-size: calc(var(--w) * .34); }
+.pc .name.only { font-size: calc(var(--w) * .18); }
+.pc small { color: #6B6386; font-size: calc(var(--w) * .13); line-height: 1.1; }
+.pc.big small { font-size: calc(var(--w) * .075); }
+.pc.back { background: repeating-linear-gradient(45deg, #ffffff38 0 2px, transparent 2px 16px), repeating-linear-gradient(-45deg, #ffffff38 0 2px, transparent 2px 16px), var(--accent); }
+.pc.back::before { border: 3px solid #fff; opacity: .85; }
+.pc.back .count { width: calc(var(--w) * .6); height: calc(var(--w) * .6); border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font: calc(var(--w) * .2)/1 Lilita, sans-serif; }
+.pc.back .count small { font: calc(var(--w) * .11)/1 system-ui, sans-serif; color: var(--ink); }
+.pc.slot { background: none; box-shadow: none; border: 1.5px solid var(--soft); color: var(--soft); opacity: .7; }
+.pc.slot::before { display: none; }
+.pc.dim::after { content: ''; position: absolute; inset: 0; background: #ffffff8c; }
+.pc.chosen, .pc.lifted { box-shadow: 0 0 0 3px var(--primary), 0 8px 16px #0006; }
+.pc.right { box-shadow: 0 0 0 3px #3FD3A5, 0 2px 5px #0004; }
+.pc.wrong { box-shadow: 0 0 0 3px #E8857F, 0 2px 5px #0004; }
+.pc .tick { position: absolute; top: 4px; right: 4px; width: calc(var(--w) * .24); height: calc(var(--w) * .24); border-radius: 50%; background: #3FD3A5; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.pc.wrong .tick { background: #E8857F; }
+button.pc:not(:disabled) { cursor: pointer; }
+.pc.dealt { animation: deal .42s ease-out; }
+@keyframes deal { from { transform: translateY(-160px) rotate(-14deg); opacity: 0; } 50% { opacity: 1; } }
+.cards.squat .pc { height: calc(var(--w) * 1.02); }
+.cards.squat .corner { display: none; }
+.cards.squat .name.number { font-size: calc(var(--w) * .42); }
+.cards.squat small { font-size: calc(var(--w) * .24); }
+.hand { position: relative; margin-top: 6px; }
+.hand .pc { position: absolute; top: var(--lift); transition: left .25s, transform .16s; }
+.hand .pc.dragging { transition: none; }
+.chosen-card { display: flex; align-items: center; gap: 8px; text-align: center; }
+.chosen-card > div { flex: 1; }
+.chosen-card button { width: 48px; min-height: 48px; padding: 0; border-radius: 50%; background: var(--strong-panel); border: 0; color: var(--text); }
+button.play { background: var(--strong-panel); border: 0; color: var(--text); }
+/* Dados. */
+.pdice { display: flex; align-items: center; gap: 10px; }
+.pdice .who { width: 88px; font-weight: 600; overflow-wrap: anywhere; }
+.pdice .row-of { flex: 1; display: flex; gap: 10px; justify-content: center; }
+.pdice .who + .row-of { justify-content: flex-start; }
+.pdie { --s: 56px; flex: none; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .2); background: linear-gradient(135deg, var(--die-light), var(--die) 55%, var(--die-dark)); box-shadow: 0 2px 5px #0005; color: var(--ink); display: flex; align-items: center; justify-content: center; font: calc(var(--s) * .5) Lilita, sans-serif; padding: 0; border: 0; min-height: 0; }
+.pdie.big { --s: 84px; }
+.pdie svg { width: 100%; height: 100%; }
+.pdie.right { box-shadow: 0 0 0 3px #3FD3A5, 0 2px 5px #0005; }
+.pdie.chosen { box-shadow: 0 0 0 3px var(--primary), 0 2px 5px #0005; }
+.pdie:disabled { opacity: .4; }
+.pdie.rolling { animation: tumble .76s cubic-bezier(.2,.7,.3,1); }
+.pdie.rolling:nth-child(even) { animation-direction: reverse; }
+@keyframes tumble { 0% { transform: translateY(-50px) rotate(-340deg); } 30% { transform: translateY(0) rotate(-200deg); } 50% { transform: translateY(-22px) rotate(-90deg); } 70% { transform: translateY(0) rotate(-20deg); } 85% { transform: translateY(-6px); } }
+/* Cuadro de mandos de Houston. */
+.metal { background: linear-gradient(#39414D, #262B33); border-radius: 16px; padding: 10px 0; }
+.wire { display: block; width: 100%; height: 54px; padding: 0; border: 0; min-height: 0; background: none; border-radius: 0; touch-action: manipulation; }
+.wire { position: relative; } .wire:disabled { opacity: 1; }
+.wire svg { display: block; width: 100%; height: 100%; }
+.wire .tag { position: absolute; left: 58px; top: 50%; transform: translateY(-50%); background: #fff; color: var(--ink); border-radius: 6px; padding: 1px 6px; font: bold 15px/1.4 system-ui, sans-serif; }
+.wire .end { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.push { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.push button { width: 150px; height: 150px; border-radius: 50%; border: 0; padding: 14px; background: radial-gradient(#6B7380, #2E333B); min-height: 0; }
+.push button span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; box-sizing: border-box; color: var(--ink); font: 900 20px/1.05 system-ui, sans-serif; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, var(--btn-light), var(--btn) 55%, var(--btn-dark)); box-shadow: 0 6px 0 var(--btn-edge); transition: transform .07s, box-shadow .07s; }
+.push button:active span { transform: translateY(5px); box-shadow: 0 1px 0 var(--btn-edge); }
+.lcd { background: #2C323A; border-radius: 14px; padding: 6px; }
+.lcd div { background: linear-gradient(#173024, #0E1C14); border-radius: 10px; padding: 10px 12px; color: #8CFFB9; font: bold 38px/1.1 ui-monospace, monospace; text-align: center; letter-spacing: .08em; overflow-wrap: anywhere; }
+.lcd div.long { font-size: 26px; }
+.lcd small { display: block; font: 13px ui-monospace, monospace; opacity: .7; letter-spacing: 0; }
+.push .lcd { width: 110px; }
+.lamps { display: flex; justify-content: space-evenly; padding: 6px 0; }
+.lamps div { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-weight: bold; }
+.bomb { display: block; width: 150px; height: 150px; margin: 0 auto; }
+.blast { position: relative; display: grid; place-items: center; flex: 1 1 0; min-height: 170px; max-height: min(380px, 100vw - 32px); aspect-ratio: 1; align-self: center; container-type: size; }
+.blast svg { position: absolute; width: 100%; height: 100%; animation: blast .5s cubic-bezier(.3, 1.6, .5, 1); }
+.blast h2 { position: relative; font-size: 17cqh; color: #1B1530; margin: 0; }
+@keyframes blast { from { transform: scale(.2); } }
+.ring { position: relative; align-self: center; flex: 1 1 0; min-height: 230px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; container-type: inline-size; }
+.ring .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+.ring .middle b { color: #FFCB3D; font: 20px/1.1 Lilita, sans-serif; }
+.ring .middle p { margin: 0; line-height: 1.2; font-weight: 500; }
+.ring span { position: absolute; width: var(--dot); height: var(--dot); border-radius: 50%; display: flex; align-items: center; justify-content: center; font: bold var(--font) system-ui, sans-serif; box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.3); transition: transform .25s; }
+.ring .now { transform: scale(1.18); z-index: 1; }
+.flip { animation: flip .56s .15s ease-out backwards; }
+@keyframes flip { from { transform: perspective(800px) rotateY(180deg); background: var(--game); } 50% { background: var(--game); } 51% { background: #FFFCF3; } }
+.flip > * { animation: face .56s .15s backwards; }
+@keyframes face { from, 50% { visibility: hidden; } 51% { visibility: visible; } }
+.card .role { font-size: 64px; line-height: 1; text-align: center; }
+.lcd .order { font-size: 20px; min-height: 64px; display: flex; align-items: center; justify-content: center; letter-spacing: 0; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plate { background: linear-gradient(#4A535F, #2E343D); border: 1px solid #59636F; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.plate b { background: #15171B; color: #fff; border-radius: 4px; padding: 3px 8px; font: bold 12px monospace; text-align: center; }
+.plate .levels { display: flex; gap: 4px; width: 100%; }
+.plate .levels .key { flex: 1; min-height: 44px; padding: 0; position: relative; }
+.plate .key.lit::after { content: ''; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: #3FD3A5; }
+.round { width: 64px; height: 64px; min-height: 0; border-radius: 50%; border: 0; padding: 6px; background: #1E2228; }
+.round span { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(#FF8A80, #D9433B 60%, #A8302A); box-shadow: 0 4px 0 #7A1F1A; transition: transform .07s, box-shadow .07s; }
+.round:active span { transform: translateY(4px); box-shadow: none; }
+.lever { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; min-height: 0; }
+.lever span { width: 40px; height: 64px; border-radius: 10px; background: #15171B; position: relative; }
+.lever span::after { content: ''; position: absolute; left: 4px; top: 32px; width: 32px; height: 28px; border-radius: 7px; background: linear-gradient(#E9EDF2, #9AA3AE); transition: top .14s; }
+.lever.on span::after { top: 4px; }
+.lever i { width: 18px; height: 18px; border-radius: 50%; background: #2A3A33; border: 2px solid #15171B; }
+.lever.on i { background: #3FD3A5; }
+.zones { animation: zones .5s ease-out; }
+@keyframes zones { from { opacity: 0; } }
+.lamps i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1A1E24; background: radial-gradient(circle at 40% 35%, #fff, var(--lamp-light) 30%, var(--lamp) 70%); box-shadow: 0 0 0 7px var(--lamp-glow); margin: 8px; width: 40px; height: 40px; }
+.keypad { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.keypad .key { min-height: 42px; font-size: 20px; }
+.keypad .keys3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+@media (max-height: 700px) { .keypad .lcd small { display: none; } .lamps { padding: 0; } .lamps div { gap: 0; } .keypad .keys3 { grid-template-columns: repeat(6, 1fr); } .keypad .keys3 .key { min-height: 48px; } .keypad .keys3 :nth-child(10) { grid-area: 1 / 6; } }
+.key, .cell.keys { background: linear-gradient(#FBFBFD, #DCDDE3); color: var(--ink); border: 0; border-radius: 10px; box-shadow: 0 4px 0 #9EA4AE; min-height: 52px; font: bold 24px system-ui, sans-serif; touch-action: manipulation; position: relative; margin-bottom: 4px; }
+.cell.flat.keys { font-size: 15px; line-height: 1.15; padding: 2px 4px; }
+.key:active, button.cell.keys:active { transform: translateY(3px); box-shadow: 0 1px 0 #9EA4AE; }
+.key:disabled { opacity: .5; }
+.cell.keys.right { background: #3FD3A5; box-shadow: 0 4px 0 #2a9473; }
+.cell.keys.wrong { background: #E8857F; box-shadow: 0 4px 0 #A85C57; }
+.cell.keys.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.deck { background: #FFFBF0; color: var(--ink); border: 0; box-shadow: 0 3px 0 #B9B2A0; border-radius: 6px; }
+.cell.deck.back { background: repeating-linear-gradient(45deg, #C8423C 0 6px, #9E2B27 6px 12px); color: #fff; box-shadow: 0 3px 0 #6E1A1A; }
+.cell.deck.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.deck.missed, .cell.deck.wrong { background: #E8857F; }
+.suitcase { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.suitcase i { position: relative; flex: none; width: 96px; height: 54px; margin-top: 18px; border-radius: 8px; box-shadow: 0 10px 8px -6px #0008; --strap: linear-gradient(#5E3B19 16%, #E8C04A 16% 32%, #5E3B19 32%); background: var(--strap) 20px 0 / 9px 100% no-repeat, var(--strap) 67px 0 / 9px 100% no-repeat, linear-gradient(#A8733D, #8A5A2B); }
+.suitcase i::before { content: ''; position: absolute; left: 36%; top: -17px; width: 28%; height: 17px; border: 5px solid #4A2E14; border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; }
+.suitcase i::after { content: ''; position: absolute; left: 0; right: 0; top: 24%; border-top: 2px solid #5E3B19; }
+.suitcase b { font-size: 18px; }
+.siren { display: flex; justify-content: center; padding: 8px 0 0; }
+.siren i { width: 84px; height: 42px; border-radius: 42px 42px 0 0; background: radial-gradient(circle at 50% 100%, #FFB3AD, #FF3B30 70%); border-bottom: 12px solid #3A3F48; box-shadow: 0 0 40px 18px #FF3B3066; animation: siren .38s ease-in-out infinite alternate; }
+@keyframes siren { from { opacity: .55; box-shadow: 0 0 10px 4px #FF3B3033; } to { opacity: 1; box-shadow: 0 0 44px 20px #FF3B3077; } }
+@media (prefers-reduced-motion: reduce) { .siren i { animation: none; } }
+.secret { margin: 4px 12px; padding: 10px 14px; background: #FFF1A8; border-radius: 3px; color: #1F2A6B; box-shadow: 0 3px 6px #0004; text-align: left; }
+.secret.mine { transform: rotate(-1.5deg); }
+.secret small { display: block; color: #7A5A00; font-weight: bold; font-size: 13px; }
+.secret span { font: italic bold 20px 'Comic Sans MS', 'Segoe Print', cursive; }
+.cell.plate { background: linear-gradient(#E4E8ED, #AEB6C0); color: var(--ink); border: 0; padding: 4px; gap: 0; line-height: 1.2; }
+.cell.radar { background: #072A1B; color: #8CFFB9; border: 1px solid #2E8F5E; }
+button.cell.radar { border: 2px solid #8CFFB9; }
+.cell.radar.chosen { background: #14663F; color: #fff; }
+.cell.sea { background: linear-gradient(#3E8FC7, #256A9E); color: #fff; }
+button.cell.sea { border: 1px solid #ffffff80; }
+.cell.tile { background: linear-gradient(#F5DDAE, #E0B676); color: var(--ink); border: 0; box-shadow: 0 4px 0 #A9783A; margin-bottom: 4px; }
+.cell.slip, button.cell.slip { background: linear-gradient(#FFFDF5, #F3E6C2); color: var(--ink); border: 0; border-radius: 6px; border-top: 10px solid var(--slip, #C9A24B); box-shadow: 0 2px 4px #0005; }
+/* El mar de ¡Tocado!. */
+.seaboard { position: relative; align-self: center; flex: 1 1 0; min-height: 250px; max-height: min(520px, calc(100vw - 32px)); aspect-ratio: 1; }
+.seaboard svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 5px #0005); }
+.aim { position: absolute; left: 5.66%; top: 5.66%; right: 0; bottom: 0; display: grid; }
+.aim > * { border: 0; border-radius: 0; padding: 0; min-height: 0; min-width: 0; background: none; touch-action: manipulation; }
+.aim > button:active { background: #ffffff55; }
+.shot { animation: pop .65s ease-out; }
+.fleet { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--soft); }
+.fleet svg { height: 17px; flex: none; }
+/* La pista de ¡A la carrera!. */
+.racetrack { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 3px 8px #0005; flex: none; }
+.racetrack svg { display: block; width: 100%; }
+.racetrack > i { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); box-shadow: 0 2px 4px #0006; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: clamp(19px, 6.2vw, 34px); line-height: 1; transition: left .7s, top .7s; }
+.racing { display: flex; align-items: center; justify-content: space-between; font-size: 20px; }
+.racing .first { font-size: 26px; }
+.rolls { display: flex; gap: 5px; font-style: normal; }
+.rolls .pdie { font-style: normal; font-size: 15px; font-weight: 900; }
+/* La gente sentada a la mesa. */
+.seats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.seated { width: min(108px, calc((100% - 6px * (var(--per) - 1)) / var(--per))); padding: 5px 3px; border-radius: 14px; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; }
+button.seated { background: none; color: inherit; font: inherit; min-height: 0; }
+.seated.active { background: #FFD36B33; border-color: #FFD36B; }
+.seated .thing { position: relative; width: min(84px, 100%); }
+.seated svg { width: 100%; display: block; }
+.seated.out svg { opacity: .55; }
+.seated .ptoken { position: absolute; left: 50%; top: calc(50% - 6px); transform: translate(-50%, -50%); width: 24px; height: 24px; font-size: 13px; }
+.seated.rack .ptoken { top: 12px; width: 26px; height: 26px; }
+.seated.out .ptoken { filter: saturate(.3); }
+.seated .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; }
+.seated.me .name { font-weight: 900; color: var(--primary); }
+.seated small { color: var(--soft); font-size: 12px; white-space: nowrap; }
+.numbered { position: relative; width: 48px; height: 62px; margin: 6px 0; border: 3px solid; border-radius: 6px; background: #FFFCF3; color: var(--ink); box-shadow: 0 2px 4px #0005; display: flex; align-items: center; justify-content: center; font: 30px Lilita, sans-serif; }
+.numbered i { position: absolute; right: 4px; top: 1px; font: 900 15px system-ui, sans-serif; color: #D32F2F; }
+.right .numbered i { color: #1E8E5A; }
+.speech { display: flex; align-items: center; justify-content: center; }
+.speech > div:first-child { display: flex; flex-direction: column; align-items: center; width: 76px; flex: none; }
+.speech .ptoken { width: 48px; height: 48px; font-size: 24px; }
+.speech > div:first-child small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.bubble { position: relative; margin-left: 13px; padding: 10px 18px; border-radius: 18px; background: #FFFCF3; color: var(--ink); text-align: center; box-shadow: 0 3px 7px #0004; }
+.bubble::before { content: ''; position: absolute; left: -13px; top: calc(50% - 11px); border: 11px solid transparent; border-left: 0; border-right: 14px solid #FFFCF3; }
+.bubble b { font: 26px/1.15 Lilita, sans-serif; display: block; }
+.bubble small { color: #5E5646; font-size: 14px; }
+/* El tapete y el montón de cada uno. */
+.piles { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: 8px; }
+.pile { display: flex; flex-direction: column; gap: 6px; padding: 7px; min-height: 0; border-radius: 12px; border: 1.5px solid var(--mat); background: color-mix(in srgb, var(--mat) 34%, #10261Cd0); color: var(--text); font: inherit; text-align: left; }
+.pile.active, button.pile { border: 3px solid #FFD36B; padding: 5.5px; }
+.pile.out { opacity: .55; }
+.pile .whose { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+.pile .ptoken { width: 22px; height: 22px; font-size: 12px; }
+.pile .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pile.me .name { font-weight: 900; color: var(--primary); }
+.heap { position: relative; display: block; height: 62px; }
+.heap .pc { position: absolute; top: 0; left: calc(var(--i) * min(48px, (100% - 44px) / var(--n))); }
+/* La carpeta de El detective. */
+.casefile .tab { display: inline-block; margin-left: 14px; padding: 5px 16px; border-radius: 10px 10px 0 0; background: #E0B878; color: var(--ink); font-weight: 900; }
+.folder { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; border-radius: 10px; background: linear-gradient(#E0B878, #CB9F5C); box-shadow: 0 4px 9px #0005; color: var(--ink); }
+.casepage { padding: 18px 16px 14px; background: #FFFCF3; box-shadow: 0 1px 4px #0005; display: flex; flex-direction: column; gap: 8px; }
+.casepage h2 { margin: 0 26px 0 0; font: 26px/1.1 Lilita, sans-serif; color: var(--ink); }
+.folder p { margin: 0; line-height: 1.35; white-space: pre-line; }
+.secretly { border: 2px solid #B3261E; border-radius: 4px; padding: 8px 10px; }
+.secretly b { color: #B3261E; font-size: 14px; }
+.clue { padding: 10px; margin: 0 6px !important; background: #FFE98A; box-shadow: 0 1px 4px #0004; font-weight: 500; transform: rotate(-1deg); }
+.clue:nth-child(odd) { transform: rotate(1deg); }
+.clip { position: absolute; right: 32px; top: -6px; width: 14px; height: 40px; }
+.folder.closed { padding-bottom: 46px; }
+.sealed { position: absolute; right: 24px; bottom: 14px; padding: 5px 12px; border: 4px solid; border-radius: 8px; background: #FFFCF3EB; color: #B3261E; font-weight: 900; font-size: 22px; line-height: 1.15; text-align: center; transform: rotate(-11deg); animation: stamp .32s .35s backwards ease-in; }
+.sealed.good { color: #1E8E5A; }
+.sealed small { display: block; font-size: 18px; }
+@keyframes stamp { from { transform: rotate(-11deg) scale(2.4); opacity: 0; } }
+.spots { position: relative; margin: 0 auto; border-radius: 50%; background: #FFFCF3; border: 6px solid var(--accent); box-shadow: 0 3px 10px #0004; }
+.spot { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; padding: 0; min-height: 0; background: none; line-height: 1; touch-action: manipulation; }
+.spot > span { display: block; }
+.spot.right { background: #3FD3A5; }
+.spot.dim { opacity: .45; }
+/* Lo que se acaba de ganar. */
+.gain { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #3FD3A5; color: var(--ink); font-weight: bold; animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+.gain.lose { background: #E8857F; }
+@keyframes pop { from { transform: scale(0); } }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; aspect-ratio: auto; background: none; border-radius: 0; }
 </style>
 </head>
 <body>
@@ -175,7 +670,7 @@ const h = (tag, props, ...children) =>
 
 function setProp(el, name, value) {
   if (name === 'key' || name === 'after') return
-  if (name === 'class') el.className = value || ''
+  if (name === 'class') el.setAttribute('class', value || '')
   else if (name === 'value' || name === 'checked') { if (el[name] !== value) el[name] = value }
   else if (name.startsWith('on')) el[name] = value || null
   else if (value == null || value === false) el.removeAttribute(name)
@@ -192,7 +687,7 @@ function patch(parent, children) {
       return
     }
     if (!el || el.tag !== child.tag || el.key !== child.props.key) {
-      const created = child.tag === 'svg' || child.tag === 'path' ? document.createElementNS('http://www.w3.org/2000/svg', child.tag) : document.createElement(child.tag)
+      const created = SVG_TAGS.includes(child.tag) ? document.createElementNS('http://www.w3.org/2000/svg', child.tag) : document.createElement(child.tag)
       created.tag = child.tag
       created.key = child.props.key
       created.props = {}
@@ -208,6 +703,7 @@ function patch(parent, children) {
   while (parent.childNodes.length > children.length) parent.lastChild.remove()
 }
 
+const SVG_TAGS = ['svg', 'path', 'circle', 'rect', 'text', 'g', 'ellipse']
 const place = (parent, el, old) => old ? parent.replaceChild(el, old) : parent.appendChild(el)
 
 /** Rellena los huecos de los textos de Android, como %1$s. */
@@ -367,8 +863,11 @@ const write = (key, value) => {
 /** Segundos que quedan de una cuenta atrás. El anfitrión lleva la de verdad. */
 const seconds = left => {
   if (before('left', left) !== left && left > 0 && left <= 5) play('tick')
-  return h('div', { class: left <= 5 ? 'time error' : 'time' }, `⏳ ${left}`)
+  clockFace = { text: String(left), low: left <= 5 }
+  return null
 }
+/** Lo que marca el reloj de la cabecera, siempre a la vista. Lo pone cada pantalla al pintarse. */
+let clockFace = null
 /** Lo que valía algo la última vez que se pintó, para que suene cuando cambia. */
 const before = (name, value) => {
   const key = room.match + scope + name
@@ -404,7 +903,7 @@ function paint(canvas, strokes) {
 }
 
 /** Lienzo. Con onStroke se puede dibujar con el color pen. */
-function pad(strokes, pen, onStroke) {
+function pad(strokes, pen, onStroke, small) {
   const props = {
     width: 800, height: 800, key: onStroke ? 'draw' : 'watch', class: onStroke ? 'draws' : '', role: 'img', 'aria-label': t.drawing,
     after: canvas => {
@@ -446,11 +945,12 @@ function pad(strokes, pen, onStroke) {
     }
     props.onpointerup = props.onpointercancel = finish
   }
-  return h('canvas', props)
+  // La hoja de un cuaderno con su espiral.
+  return h('div', { class: 'sketch' + (small ? small === true ? ' small' : ' ' + small : ''), key: small ? 'small' : 'full' }, h('canvas', props))
 }
 
 const penPicker = () => h('div', { class: 'pens' }, pens.filter(it => it.name).map((it, i) => h('button', {
-  class: read('pen', 0) === i ? 'chosen' : '', style: `background:${it.color}`, 'aria-label': it.name, onclick: () => write('pen', i),
+  class: read('pen', 0) === i ? 'chosen' : '', style: `--pen:${it.color}`, 'aria-label': it.name, 'aria-pressed': String(read('pen', 0) === i), onclick: () => write('pen', i),
 })))
 
 const NO_STROKES = []
@@ -476,15 +976,25 @@ function clueError(clue, word) {
 
 const hostName = () => room.players[0].name
 const hostContinues = () => hint(f(t.host_continues, hostName()))
-const waiting = names => [big(t.room_waiting), hint(names.join(', '))]
+/** La ficha de cada uno, con un tic si ya está y tres puntos si falta. */
+const waiting = names => [h('h2', { class: 'center', style: 'font-size:26px', 'aria-label': `${t.room_waiting} ${names.join(', ')}` }, t.room_waiting),
+  h('div', { class: 'people', 'aria-hidden': 'true' }, room.players.map((it, i) => h('div', { class: 'person' + (names.includes(it.name) ? ' missing' : '') },
+    h('span', { class: 'ptoken', style: `background:${party.sides[i % party.sides.length]}` }, initialOf(it.name)), h('span', null, it.name))))]
 /** Sin límite de rondas no se dice cuántas quedan. */
 const roundOf = view => view.rounds === 0 ? hint(f(t.round, view.round)) : view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
-const scores = view => panel([...view.scores].sort((a, b) => b.points - a.points)
-  .map(it => h('div', { class: 'row' }, h('span', null, it.name), h('strong', null, it.points))))
+/** El marcador de una sala con la ficha de cada uno, como en la app. */
+const scores = (view, podium) => drawn.scores({
+  podium, lines: view.scores.map((it, seat) => ({ ...it, seat, gain: (view.gains || [])[seat] || 0 })).sort((a, b) => b.points - a.points).map(it => ({
+    gain: it.gain,
+    text: it.name, value: String(it.points), place: it.points > 0 ? 1 + view.scores.filter(other => other.points > it.points).length : 0,
+    color: party.sides[it.seat % party.sides.length], initial: initialOf(it.name),
+  })),
+})
 function result(view) {
   const best = Math.max(...view.scores.map(it => it.points))
   const winners = view.scores.filter(it => it.points === best)
-  return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view)]
+  celebrate()
+  return [big(winners.length > 1 ? t.tie : f(t.winner, winners[0].name)), scores(view, true)]
 }
 
 /** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
@@ -492,8 +1002,8 @@ const peek = (key, secret) => [button(read(key) ? t.hide : t.room_peek, () => wr
 const judge = view => !view.caught && [
   button(t.impostor_guess_wrong, () => send({ hit: false })), mainButton(t.impostor_guess_right, () => send({ hit: true })),
 ]
-const clock = left => h('div', { class: left <= 5 ? 'time error' : 'time' }, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`)
-const secretCard = (text, theme) => h('div', { class: 'card' }, big(text), theme && h('p', { class: 'center' }, f(t.impostor_hint, theme)))
+const clock = left => { clockFace = { text: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`, low: left <= 5 }; return null }
+const secretCard = (text, theme) => h('div', { class: 'card flip' }, big(text), theme && h('p', { class: 'center' }, f(t.impostor_hint, theme)))
 
 function board(view, faded, onSelect) {
   return h('div', { class: 'board' }, view.words.map((word, i) => {
@@ -514,35 +1024,39 @@ const team = (code, ...children) => h('div', { class: 'team', style: `background
 
 // ——— Modo Esmorga: el tablero y los minijuegos que solo existen dentro de él ———
 
-const SPECIAL = '#3B2A85'
 const FACE_MS = 640
 const WALK_MS = 260
 const teamNames = game => game.sides.some(it => it.members.length > 1)
 const sideName = (game, side) => teamNames(game) ? party.teams[side] : game.names[game.sides[side].members[0]]
-const cellOf = square => {
-  const along = square % 6
-  return [[along, 0], [6, along], [6 - along, 6], [0, 6 - along]][Math.floor(square / 6)]
-}
+const cellOf = square => square < 5 ? [square, 0] : square < 12 ? [5, square - 5] : square < 17 ? [17 - square, 7] : [0, 24 - square]
 
 function token(game, side, size) {
   const name = game.names[game.sides[side].members[0]]
-  const initial = /\d$/.test(name) ? name.slice(-1) : name[0].toUpperCase()
+  const initial = /\d$/.test(name) ? name.slice(-1) : (name.match(/\p{L}/u) || [name[0]])[0].toUpperCase()
   return h('div', { class: 'token', style: `width:${size}px;height:${size}px;background:${party.sides[side]}` }, !teamNames(game) && initial)
 }
 
+/** Los colores de las casillas que no son un minijuego. */
+const TILES = { COINS: '#1F8A5B', LOSE: '#9C2B3B', SURPRISE: '#7A4DE0', DUEL: '#2B2440', GIFT: '#B0357E', QUIZ: '#1F5FB8' }
 function tile(square, index, game) {
   const [column, row] = cellOf(index)
-  const paint = games[square] ? games[square].color : SPECIAL
+  const paint = games[square] ? games[square].color : TILES[square]
   const content = games[square] ? icon(square, '58%') : {
-    COINS: h('span', { style: 'color:#FFCB3D' }, '+' + limits.tileCoins), LOSE: h('span', { style: 'color:#E8857F' }, '−' + limits.tileCoins),
-    SURPRISE: h('span', { style: 'color:#fff' }, '?'), DUEL: h('span', { style: 'color:#FFCB3D;display:flex' }, icon('DUEL', 24)),
-    GIFT: h('span', { style: 'color:#FF94CB;display:flex' }, icon('GIFT', 24)),
-    QUIZ: h('span', { style: `color:${party.quizColor};display:flex` }, icon('PREGUNTAS', 24)),
+    COINS: h('span', null, '+' + limits.tileCoins), LOSE: h('span', null, '−' + limits.tileCoins), SURPRISE: h('span', { style: 'font-size:26px' }, '?'),
+    DUEL: h('span', { style: 'color:#FFCB3D;display:flex' }, icon('DUEL', 26)), GIFT: icon('GIFT', 26), QUIZ: icon('PREGUNTAS', 26),
   }[square]
   const star = game.stars.includes(index)
-  return h('div', { class: star ? 'tile star' : 'tile', style: `grid-area:${row + 1}/${column + 1};background:${paint}` },
-    content, star && h('span', { class: 'mark' }, icon('STAR', 20)))
+  return h('div', { class: star ? 'square star' : 'square', style: `grid-area:${row + 1}/${column + 1};background:${paint}${games[square] ? ';color:var(--ink)' : ''}` },
+    content, star && h('span', { class: 'mark' }, icon('STAR', 18)))
 }
+
+/** La plaza en fiestas, en medio del tablero, con sus tiras de bombillas. */
+const fair = () => h('div', { class: 'fair', 'aria-hidden': 'true' }, h('svg', { viewBox: '0 0 200 40' }, [0, 100].map((from, half) => [
+  h('path', { d: `M${from} 2Q${from + 50} 44 ${from + 100} 2`, stroke: '#120A2E', 'stroke-width': 1.4, fill: 'none' }),
+  [0.1, 0.3, 0.5, 0.7, 0.9].map((at, i) => {
+    const color = ['#FFCB3D', '#FF7D6E', '#63BDFF', '#3FD3A5', '#FF94CB'][(i + half * 2) % 5], x = from + at * 100, y = 6 + 84 * at * (1 - at)
+    return [h('circle', { class: 'bulb', cx: x, cy: y, r: 9, fill: color }), h('circle', { cx: x, cy: y, r: 3.6, fill: mix(color, '#ffffff', 0.25) })]
+  })])))
 
 function track(game, walked, center) {
   const current = game.turn % game.sides.length
@@ -550,20 +1064,24 @@ function track(game, walked, center) {
     const [column, row] = cellOf((side.square + (i === current ? walked : 0)) % game.board.length)
     // Las fichas que coinciden se reparten por la casilla.
     const place = game.sides.slice(0, i).filter(it => it.square === side.square).length
-    const left = (column + 0.04 + 0.23 * (place % 3)) / 7
-    const bottom = (row + 0.96 - 0.24 * Math.floor(place / 3)) / 7
-    return h('div', { class: 'piece', style: `left:${100 * left}%;top:calc(${100 * bottom}% - ${i === current ? 28 : 22}px);z-index:${i === current ? 1 : 0}` }, token(game, i, i === current ? 28 : 22))
+    const left = (column + 0.05 + 0.2 * (place % 3)) / 6
+    const bottom = (row + 0.9 - 0.24 * Math.floor(place / 3)) / 8
+    const size = i === current ? 30 : 23
+    return h('div', { class: 'piece', style: `left:${100 * left}%;top:calc(${100 * bottom}% - ${size}px);z-index:${i === current ? 3 : 2}` }, token(game, i, size))
   })
-  return h('div', { class: 'track' }, game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
+  return h('div', { class: 'track' + (game.phase === 'LAND' ? ' land' : '') }, fair(), game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
 }
 
-const standings = (game, order, gains) => panel((order || game.sides.map((_, i) => i)).map(i => {
-  const side = game.sides[i]
-  const details = [teamNames(game) && side.members.map(it => game.names[it]).join(', '), side.item && party.items[side.item].title].filter(Boolean)
-  return h('div', { class: 'score' }, token(game, i, 28), h('div', { class: 'who' }, h('strong', null, sideName(game, i)), h('small', null, details.join(' · '))),
-    gains && h('span', { class: gains[i] < 0 ? 'count error' : 'count accent' }, gains[i] < 0 ? '−' + -gains[i] : '+' + gains[i]),
-    h('span', { class: 'count' }, icon('STAR', 20), side.stars), h('span', { class: 'count' }, icon('COIN', 18), side.coins))
-}))
+/** Marcador con la ficha de cada bando: sus estrellas, sus monedas y si guarda un regalo. */
+function standings(game, gains, podium) {
+  const ahead = side => game.sides.filter(it => it.stars > side.stars || it.stars === side.stars && it.coins > side.coins).length
+  return drawn.scores({
+    podium, lines: game.sides.map((_, i) => i).sort((a, b) => podium ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
+      const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
+      return { text: name, value: `⭐${side.stars} 💰${side.coins}${side.item ? ' 🎁' : ''}`, place: podium ? 1 + ahead(side) : 0, gain: gains ? gains[i] : 0, color: party.sides[i], initial: initialOf(name) }
+    }),
+  })
+}
 
 const otherSides = game => game.sides.map((_, i) => i).filter(i => i !== game.turn % game.sides.length)
 const rivals = (game, onSelect) => h('div', { class: 'two' }, otherSides(game)
@@ -580,7 +1098,8 @@ function rolling(game, acts) {
   const steps = Math.floor((elapsed - FACE_MS) / WALK_MS) - 1
   if (acts && !arrived && steps > total) { arrived = true; send({ arrived }) }
   return {
-    faces: elapsed < FACE_MS ? game.dice.map(() => 1 + Math.floor(Math.random() * 10)) : game.dice,
+    faces: elapsed < FACE_MS && !reduced() ? game.dice.map(() => 1 + Math.floor(Math.random() * 10)) : game.dice,
+    spinning: elapsed < FACE_MS && !reduced(),
     walked: Math.min(total, Math.max(0, steps)),
   }
 }
@@ -623,8 +1142,8 @@ function landing(game, view) {
   return {
     center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice.reduce((sum, it) => sum + it, 0)), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
     content: [
-      game.bought > 0 && h('div', { class: 'card', style: 'background:#FFCB3D;padding:12px;display:flex;justify-content:center;align-items:center;gap:12px' }, icon('STAR', 32), big(plural(t.esmorga_star_bought, game.bought))),
-      panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
+      game.bought > 0 && h('div', { class: 'card', style: 'background:#FFCB3D;border:0;padding:8px 12px;display:flex;justify-content:center;align-items:center;gap:12px' }, icon('STAR', 32), big(plural(t.esmorga_star_bought, game.bought))),
+      panel(h('span', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
     ],
     actions: isGame ? h('div', { class: 'pair' }, view.canChange && button(t.esmorga_other_game, () => send({ other: true })), mainButton(t.play, () => send({ play: true })))
       : tile === 'QUIZ' ? mainButton(t.esmorga_quiz_show, () => send({ play: true })) : tile === 'DUEL' ? duelActions(game) : mainButton(t.next, () => send({ next: true })),
@@ -638,7 +1157,7 @@ function race(view, content, text, watch, foul) {
   if (view.watches) {
     return { step: view.number, content: [seconds(view.left), score, hint(f(watch, view.name)), content], actions: mainButton(foul, () => act({ foul: true })) }
   }
-  if (!view.plays) return { content: [seconds(view.left), score, big(f(text, view.name)), view.last && hint(f(t.dibuja_guessed, view.last))] }
+  if (!view.plays) return { content: [seconds(view.left), score, h('div', { class: 'glyph', 'aria-hidden': 'true' }, text === t.mini_explains ? '🗣️' : '🎭'), big(f(text, view.name)), view.last && hint(f(t.dibuja_guessed, view.last))] }
   return {
     content: [seconds(view.left), score, content],
     actions: [
@@ -650,17 +1169,86 @@ function race(view, content, text, watch, foul) {
   }
 }
 
-/** Semicírculo de Sintonía, de 0 a la izquierda a 100 a la derecha. */
+/** Bomba con la mecha encendida, como en la app. */
+const bomb = small => h('svg', { viewBox: '0 0 100 100', class: 'bomb', style: small ? 'width:104px;height:104px' : null, role: 'img', 'aria-label': 'Bomba encendida' },
+  h('path', { d: 'M62 30 C70 12 78 30 84 14', stroke: '#8A6A48', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }),
+  h('circle', { cx: 44, cy: 60, r: 33, fill: '#24232E' }), h('circle', { cx: 30, cy: 46, r: 7, fill: 'rgba(255,255,255,.28)' }),
+  h('rect', { x: 55, y: 28, width: 14, height: 10, rx: 2, fill: '#8E87A8', transform: 'rotate(40 62 33)' }),
+  h('circle', { cx: 84, cy: 14, r: 12, fill: 'rgba(255,203,61,.4)' }), h('circle', { cx: 84, cy: 14, r: 7, fill: '#FF8A3D' }), h('circle', { cx: 84, cy: 14, r: 3, fill: '#FFF3B0' }))
+
+/** Estallido de la bomba, que se abre una vez. */
+function blast() {
+  const star = (points, outer, inner, fill) => h('path', {
+    fill,
+    d: Array.from({ length: points * 2 }, (_, i) => {
+      const angle = Math.PI * i / points - Math.PI / 2, radius = i % 2 ? inner : outer
+      return `${i ? 'L' : 'M'}${(50 + radius * Math.cos(angle)).toFixed(1)} ${(50 + radius * Math.sin(angle)).toFixed(1)}`
+    }).join(' ') + 'Z',
+  })
+  return h('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, star(12, 50, 31, '#D9433B'), star(12, 39, 24, '#FF8A3D'), star(10, 26, 16, '#FFCB3D'))
+}
+
+/** Semicírculo de Sintonía, de 0 a la izquierda a 100 a la derecha: esfera de papel, borde oscuro y aguja roja con su eje. */
 function dial(target, needles) {
   const at = (value, radius) => {
     const angle = Math.PI * (1 - Math.min(100, Math.max(0, value)) / 100)
     return `${(100 + radius * Math.cos(angle)).toFixed(1)} ${(100 - radius * Math.sin(angle)).toFixed(1)}`
   }
-  const sector = (from, to, fill) => h('path', { d: `M100 100 L${at(from, 98)} A98 98 0 0 1 ${at(to, 98)} Z`, style: `fill:${fill}` })
+  const sector = (from, to, fill, radius = 93) => h('path', { d: `M100 100 L${at(from, radius)} A${radius} ${radius} 0 0 1 ${at(to, radius)} Z`, style: `fill:${fill}` })
+  const ticks = []
+  for (let value = 0; value <= 100; value += 5) ticks.push(h('path', { d: `M${at(value, 93)} L${at(value, value % 25 ? 89 : 85)}`, stroke: 'rgba(43,36,64,.55)', 'stroke-width': 1, 'stroke-linecap': 'round' }))
+  const last = needles.length - 1
   return h('svg', { viewBox: '0 0 200 106', style: 'display:block;width:100%', role: 'img', 'aria-label': t.sintonia_dial },
-    sector(0, 100, 'var(--strong-panel)'), target != null && limits.zones.map(it => sector(target - it.distance, target + it.distance, it.color)).reverse(),
-    needles.map(it => h('path', { d: `M100 100 L${at(it, 92)}`, stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round' })), needles.length > 0 && h('path', { d: 'M94 100 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0', fill: 'currentColor' }))
+    sector(0, 100, '#2B2440', 99), sector(0, 100, '#FFFCF3'),
+    target != null && h('g', { class: 'zones' }, limits.zones.map(it => sector(target - it.distance, target + it.distance, it.color)).reverse()),
+    ticks,
+    needles.map((it, index) => h('path', { d: `M100 100 L${at(it, 88)}`, stroke: index === last ? '#D9433B' : '#2B2440', 'stroke-width': index === last ? 3.5 : 2, 'stroke-linecap': 'round' })),
+    h('circle', { cx: 100, cy: 100, r: 10, fill: '#2B2440' }), h('circle', { cx: 100, cy: 100, r: 6, fill: '#8E87A8' }))
 }
+
+const colorOf = name => party.sides[Math.max(0, room.players.findIndex(it => it.name === name)) % party.sides.length]
+/** Dos personas frente a frente, con el rayo entre las dos. */
+const versusPiece = (names, notes = [], winner = null) => h('div', { class: 'versus' }, names.flatMap((name, i) => [
+  i === 1 && h('span', null, icon('DUEL', 64)),
+  h('div', { class: winner !== null && winner !== name ? 'lost' : '' }, h('span', { class: 'crown' }, winner === name ? '👑' : ''),
+    h('span', { class: 'ptoken', style: `background:${colorOf(name)}` }, initialOf(name)), h('b', null, name), notes[i] && h('span', null, notes[i])),
+]))
+const author = name => h('div', { class: 'author' }, h('span', { class: 'ptoken', style: `background:${colorOf(name)}` }, initialOf(name)), name)
+/** Un hueco de papel por cada letra de una palabra tapada, que llega como «_ _   _ _ _». */
+function letterSlots(masked) {
+  const words = [...masked].filter((_, i) => i % 2 === 0).join('').split(' ').filter(Boolean)
+  const slot = Math.min(28, (Math.min(innerWidth, 600) - 40) / Math.max(...words.map(it => it.length)) - 4)
+  return h('div', { class: 'slots', role: 'img', 'aria-label': 'Palabra de ' + words.map(it => `${[...it].filter(c => c === '_').length} letras`).join(' y '), style: `--slot:${slot}px` },
+    words.map(word => h('span', null, [...word].map(letter => letter === '_' ? h('i') : letter))))
+}
+const guessChips = guesses => h('div', { class: 'guesses' }, guesses.map(it => h('span', { class: it.hit ? 'hit' : '', role: 'img', 'aria-label': it.hit ? f(t.dibuja_guessed, it.name) : `${it.name}: ${it.text}` },
+  h('span', { class: 'ptoken', style: `background:${colorOf(it.name)}` }, initialOf(it.name)), it.hit ? '✓' : it.text)))
+/** Dos botes unidos por una cuerda. */
+const cans = () => h('svg', { class: 'cans', viewBox: '0 0 300 100', 'aria-hidden': 'true' },
+  h('path', { d: 'M35 42C110 125 190 125 265 42', stroke: '#F3E6C2', 'stroke-width': 3.5, fill: 'none' }),
+  [[24, -14, '#E5484D'], [276, 14, '#3E7BFA']].map(([x, tilt, label]) => h('g', { transform: `translate(${x} 42) rotate(${tilt})` },
+    h('path', { d: 'M-22 -31V31A22 7 0 0 0 22 31V-31Z', fill: '#A9B3BF' }), h('path', { d: 'M-12 -31V37H-2V-31Z', fill: '#E6EBF0' }), h('rect', { x: -22, y: -16, width: 44, height: 31, fill: label }), h('rect', { x: -14, y: -16, width: 6, height: 31, fill: '#ffffff59' }),
+    h('ellipse', { cx: 0, cy: -31, rx: 22, ry: 7, fill: '#59626E', stroke: '#DDE3E9', 'stroke-width': 2.5 }))))
+/** La nave en el espacio o, si ha explotado, partida entre llamas. */
+function rocket(broken) {
+  const body = 'M50 2C75 21.5 70 62 62 82H38C30 62 25 21.5 50 2Z', w = 34
+  const stars = Array.from({ length: 28 }, (_, i) => h('circle', { cx: i * 61 % 100 * 3 - 100, cy: i * 37 % 97, r: 0.5 + i % 3 * 0.35, fill: '#fff', opacity: 0.35 + i % 3 * 0.25 }))
+  const nose = [h('path', { d: 'M50 2C65 14 68.5 31 67.5 47H32.5C31.5 31 35 14 50 2Z', fill: '#EEF2F6' }), h('path', { d: 'M50 2C57 8 61.6 14 64.4 20H35.6C38.4 14 43 8 50 2Z', fill: '#D9433B' }), h('circle', { cx: 50, cy: 33, r: 8.5, fill: '#59636F' }), h('circle', { cx: 50, cy: 33, r: 6.4, fill: '#2B4A6B' }), h('circle', { cx: 47.6, cy: 31, r: 2.4, fill: '#BFE6FFA0' })]
+  const tail = [h('path', { d: 'M64 53L86 90L62 82ZM36 53L14 90L38 82Z', fill: '#D9433B' }), h('rect', { x: 39, y: 80, width: 22, height: 6, rx: 1, fill: '#59636F' }), h('path', { d: 'M32.5 47H67.5C66.8 60 65 74 62 82H38C35 74 33.2 60 32.5 47Z', fill: '#DDE3EA' }), h('path', { d: 'M33.6 62H66.4L65.6 66.5H34.4Z', fill: '#7FD6FF' })]
+  return h('svg', { class: 'rocket', viewBox: `0 0 100 ${broken ? 104 : 116}`, style: 'overflow:visible', 'aria-hidden': 'true' }, stars,
+    broken ? [h('g', { transform: 'translate(50 52)' }, h('path', { d: starPath(12, 50, 31), fill: '#D9433B' }), h('path', { d: starPath(12, 39, 24), fill: '#FF8A3D' }), h('path', { d: starPath(10, 26, 16), fill: '#FFCB3D' })),
+      h('g', { class: 'half', style: 'transform:translate(-28px,-4px) rotate(-28deg) scale(.8);transform-origin:50px 50px' }, nose), h('g', { class: 'half', style: 'transform:translate(28px,6px) rotate(24deg) scale(.8);transform-origin:50px 50px' }, tail)]
+      : [h('g', { class: 'flame' }, h('path', { d: 'M38 84Q40 98 50 112Q60 98 62 84Z', fill: '#FF8A3D' }), h('path', { d: 'M44 84Q45 93 50 101Q55 93 56 84Z', fill: '#FFE27A' })), tail, nose])
+}
+
+/** Bombillas en fila: las primeras, encendidas. Una sola se ve grande. */
+const bulbs = (lit, total) => h('div', { class: 'bulbs', 'aria-hidden': 'true', style: `--b:${total === 1 ? 170 : total <= 5 ? 84 : 60}px` }, Array.from({ length: total }, (_, i) => {
+  const on = i < lit
+  return h('svg', { viewBox: '0 0 78 100', style: 'overflow:visible' }, on && [44, 36].map(r => h('circle', { cx: 39, cy: 40, r, fill: '#FFE27A33' })),
+    h('path', { d: 'M27 76C26 66 11 57 11 40C11 3 67 3 67 40C67 57 52 66 51 76Z', fill: on ? '#FFD95E' : '#74877E', stroke: '#1B124080', 'stroke-width': 1.4 }), on && h('ellipse', { cx: 39, cy: 38, rx: 16, ry: 17, fill: '#FFF7D0B0' }),
+    h('path', { d: 'M32 74L29 43L39 51L49 43L46 74', fill: 'none', stroke: on ? '#E07B1A' : '#3F4F47', 'stroke-width': 2 }), !on && h('path', { d: 'M45 15L52 30L43 37', fill: 'none', stroke: '#3F4F47', 'stroke-width': 1.4 }),
+    [0, 1, 2].map(k => h('rect', { x: 26 + k * 1.4, y: 77 + k * 7, width: 26 - k * 2.8, height: 6, rx: 1.7, fill: k % 2 ? '#8E97A3' : '#B9C2CC' })))
+}))
 
 /** Cuándo se puso verde en esta pantalla. */
 let greenAt = 0
@@ -680,14 +1268,14 @@ function duel(view) {
   }
   if (phase !== 'END') {
     return {
-      content: [big(versus), hint(plays ? t.duel_room_help : t.duel_watch), phase === 'READY' && (done || !plays) && waiting(view.waiting)],
+      content: [versusPiece(names), hint(plays ? t.duel_room_help : t.duel_watch), phase === 'READY' && (done || !plays) && waiting(view.waiting)],
       actions: phase === 'READY' && plays && !done && mainButton(t.done, () => send({ done: true })),
     }
   }
   return {
     content: [
       big(view.winner ? f(t.winner, view.winner) : t.tie), view.early && hint(f(t.duel_early, view.early)),
-      names.map((name, i) => view.times[i] >= 0 && hint(f(t.duel_time, name, view.times[i]))),
+      versusPiece(names, view.times.map(time => time >= 0 ? f(t.duel_time, time) : ''), view.winner),
     ],
     actions: hostContinues(),
   }
@@ -722,13 +1310,21 @@ function quiz(view, isRace) {
     return { step: round, content: [top, question(view, 20), hint(t.quiz_read)] }
   }
   const chosen = view.yours >= 0 ? view.yours : read('chosen' + round, -1)
-  const answers = enabled => choices.map((text, i) => option(i === view.answer ? 'right' : i !== chosen ? '' : asking && !view.failed ? 'chosen' : 'wrong', {
-    class: i !== view.answer && i !== chosen && (chosen >= 0 || !asking) ? 'reply dim' : 'reply', disabled: !enabled,
-    onclick: () => {
-      send({ round, choice: i, ms: Date.now() - read('shown' + round) })
-      write('chosen' + round, i)
-    },
-  }, text, !asking && view.picks[i].length > 0 && h('p', { style: 'font-weight:normal;font-size:15px' }, view.picks[i].join(', '))))
+  // Cada respuesta con su forma y su color, como en un concurso de la tele. Igual que en la app.
+  const answers = enabled => h('div', { class: 'tiles' }, choices.map((text, i) => {
+    const mark = i === view.answer ? 'right' : i !== chosen ? '' : asking && !view.failed ? 'chosen' : 'wrong'
+    const picks = !asking ? view.picks[i] : []
+    return h('button', {
+      class: ['tile', 'q' + i, mark, mark === '' && (chosen >= 0 || !asking) && 'dim'].filter(Boolean).join(' '), disabled: !enabled,
+      'aria-label': [text, mark === 'right' && t.mark_right, mark === 'wrong' && t.mark_wrong, picks.join(', ')].filter(Boolean).join('. '),
+      onclick: () => {
+        send({ round, choice: i, ms: Date.now() - read('shown' + round) })
+        write('chosen' + round, i)
+      },
+    }, h('i', null, '▲◆●■'[i % 4]), h('span', null, h('b', null, text),
+      picks.length > 0 && h('span', { class: 'fell' }, view.pickIds[i].map((seat, j) => h('span', { class: 'ptoken', style: `background:${party.sides[seat % party.sides.length]}` }, initialOf(picks[j]))))),
+    mark === 'right' ? h('em', null, '✓') : mark === 'wrong' && h('em', null, '✗'))
+  }))
   if (asking) {
     boxes[scope + 'shown' + round] = read('shown' + round, Date.now())
     const left = Math.max(0, view.seconds - Math.floor((Date.now() - read('shown' + round)) / 1000))
@@ -736,7 +1332,7 @@ function quiz(view, isRace) {
     return {
       step: round,
       content: [
-        seconds(left), question(view, 20), answers(chosen < 0 && left > 0),
+        seconds(left), h('div', { class: 'timebar' }, h('i', { style: `width:${100 * Math.max(0, left - 1) / view.seconds}%`, class: left <= 5 ? 'low' : '' })), question(view, 20), answers(chosen < 0 && left > 0),
         chosen >= 0 ? hint(f(t.quiz_answered, view.waiting.join(', '))) : left === 0 && hint(t.quiz_time_up),
       ],
     }
@@ -764,7 +1360,7 @@ addEventListener('pointerdown', () => {
     if (audio.state === 'suspended') audio.resume()
   } catch (_) { /* Sin sonido. */ }
 }, true)
-const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], boom: [700, 90, 120, 60, 200, 45, 500], timeUp: [500, 520, 160, 390, 160, 260, 380] }
+const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], peg: [6, 1500, 12], boom: [700, 90, 120, 60, 200, 45, 500], timeUp: [500, 520, 160, 390, 160, 260, 380] }
 function play(name) {
   if (!tunes[name] || document.visibilityState !== 'visible') return
   const [vibration, ...notes] = tunes[name]
@@ -783,6 +1379,510 @@ function play(name) {
     wave.stop(end)
     at = end
   }
+}
+
+
+// ——— Piezas que parecen lo que son: cartas, dados, cables… Las mismas que pinta Pieces.kt en la aplicación. ———
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+/** Mezcla dos colores #RRGGBB. */
+const mix = (from, to, amount) => '#' + [1, 3, 5].map(i => Math.round(parseInt(from.substr(i, 2), 16) * (1 - amount) + parseInt(to.substr(i, 2), 16) * amount).toString(16).padStart(2, '0')).join('')
+const alpha = (color, value) => color + Math.round(value * 255).toString(16).padStart(2, '0')
+/** Lo que ya se ha animado en esta partida, para hacerlo una sola vez. */
+const animated = new Set()
+const firstTime = id => !animated.has(room.match + id) && !!animated.add(room.match + id)
+
+// ——— La ruleta: se pinta una vez y al girar solo cambia el ángulo. Igual que SpinWheel en Wheel.kt. ———
+let wheelAngle = NaN
+let wheelTurn = null
+let wheelAsked = -1
+const wheelRest = (slot, count, spin) => { const sweep = 360 / count; return -(slot + 0.5) * sweep + ((spin * 7919 % 100) / 100 - 0.5) * sweep * 0.6 }
+/** Luminancia relativa, como la de Compose, para elegir letra clara u oscura. */
+const luminance = color => { const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(color.substr(i, 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+function wheelPiece(it, act) {
+  const count = it.slots.length, sweep = 360 / count
+  const rest = wheelRest(it.at, count, it.spin)
+  const point = (angle, r) => [r * Math.sin(angle * Math.PI / 180), -r * Math.cos(angle * Math.PI / 180)].map(v => v.toFixed(2)).join(' ')
+  const wedges = it.slots.map((slot, i) => {
+    const fill = slot.dim ? mix(slot.color, '#8a8a8a', 0.7) : slot.color
+    const ink = luminance(slot.color) < 0.35 ? '#fff' : '#1B1240'
+    const size = Math.min(62 * sweep * Math.PI / 180 * 0.62, 60 / (slot.text.length * 0.62))
+    return h('g', { key: i },
+      h('path', { d: `M0 0L${point(i * sweep, 94)}A94 94 0 0 1 ${point((i + 1) * sweep, 94)}Z`, fill, stroke: '#3A2A1259', 'stroke-width': 0.8 }),
+      h('text', { transform: `rotate(${(i + 0.5) * sweep}) translate(0 -60) rotate(90)`, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: ink, opacity: slot.dim ? 0.35 : 1, 'font-size': size.toFixed(2), 'font-weight': 900 }, slot.text),
+      h('circle', { cx: point(i * sweep, 97).split(' ')[0], cy: point(i * sweep, 97).split(' ')[1], r: 3.5, fill: '#FFE7A3', stroke: '#3A2A12', 'stroke-width': 0.8 }))
+  })
+  const go = it.act && (() => { if (wheelAsked === it.spin) return; wheelAsked = it.spin; act(it.act); render() })
+  let dragged = 0
+  return h('div', {
+    class: 'wheel' + (it.act ? ' live' : ''), role: it.act ? 'button' : 'img', 'aria-label': it.act ? 'Girar la ruleta. ' + it.says : it.says, tabindex: it.act ? 0 : null,
+    onclick: go, onpointerdown: it.act && (() => { dragged = 0 }), onpointermove: it.act && (e => { if (e.buttons) dragged += Math.abs(e.movementX) + Math.abs(e.movementY) }),
+    onpointerup: it.act && (() => { if (dragged > 40) go() }), after: el => turnWheel(el, it, rest, sweep),
+  },
+  h('svg', { class: 'disc', viewBox: '-100 -100 200 200' }, h('circle', { r: 100, fill: '#3A2A12' }), wedges),
+  h('span', { class: 'hub' }, it.act && wheelAsked !== it.spin ? '¡Gira!' : ''),
+  h('i', { class: 'pointer' }))
+}
+function turnWheel(el, it, rest, sweep) {
+  const disc = el.querySelector('.disc'), pointer = el.querySelector('.pointer')
+  if (wheelTurn && wheelTurn.spin === it.spin) { wheelTurn.disc = disc; wheelTurn.pointer = pointer; return }
+  if (it.spin > 0 && !reduced() && firstTime('wheel' + it.spin)) {
+    const from = isNaN(wheelAngle) ? rest : wheelAngle
+    let to = rest
+    while (to < from + 1080) to += 360
+    const start = performance.now()
+    let peg = Math.floor(from / sweep), heard = 0
+    wheelTurn = { spin: it.spin, disc, pointer }
+    const step = now => {
+      const t = Math.min(1, (now - start) / 2750)
+      const angle = from + (to - from) * (1 - (1 - t) ** 3.5)
+      wheelAngle = angle
+      wheelTurn.disc.style.transform = `rotate(${angle}deg)`
+      const phase = ((angle % sweep) + sweep) % sweep / sweep
+      wheelTurn.pointer.style.transform = t < 1 && phase < 0.3 ? `rotate(${-18 * (1 - phase / 0.3)}deg)` : ''
+      if (Math.floor(angle / sweep) !== peg && now - heard > 70) { play('peg'); heard = now }
+      peg = Math.floor(angle / sweep)
+      if (t < 1) requestAnimationFrame(step)
+      else wheelTurn = null
+    }
+    requestAnimationFrame(step)
+  } else if (!wheelTurn) {
+    wheelAngle = rest
+    disc.style.transform = `rotate(${rest}deg)`
+  }
+}
+
+/** Todos en corro alrededor de [center]: casas, sillas alrededor de una mesa u ovejas. Igual que Ring en la app. */
+function corro(seats, shape, lit, center) {
+  const count = Math.max(1, seats.length)
+  const seat = Math.min(20, 62 * Math.sin(Math.PI / count))
+  const radius = 50 - seat * 0.78
+  const ground = { HOUSE: radius + seat * 0.15, CHAIR: radius - seat * 0.55, SHEEP: radius - seat * 0.6 }[shape]
+  const middle = (radius - seat * 0.7) * 2
+  return h('div', { class: 'corro ' + shape.toLowerCase() },
+    h('div', { class: 'ground', style: `left:${50 - ground}%;top:${50 - ground}%;width:${ground * 2}%;height:${ground * 2}%` }),
+    h('div', { class: 'middle', style: `width:${middle}%;height:${middle}%` }, center),
+    seats.map((it, i) => {
+      const angle = -Math.PI / 2 + 2 * Math.PI * i / count
+      const style = `left:${50 + radius * Math.cos(angle)}%;top:${50 + radius * Math.sin(angle)}%;width:${seat}%`
+      return h(it.onclick ? 'button' : 'div', { key: i, class: ['seat', shape.toLowerCase(), it.out && 'out', it.me && 'me', it.chosen && 'chosen'].filter(Boolean).join(' '), style, onclick: it.onclick, role: it.onclick ? null : 'img', 'aria-label': it.says, 'aria-pressed': it.onclick ? String(!!it.chosen) : null },
+        h('span', { class: 'shape', 'aria-hidden': 'true' }, seatDrawing(shape, it, lit), shape === 'CHAIR' && h('b', null, initialOf(it.name)),
+          it.tag && h('span', { class: 'tag' }, it.tag), it.check && h('span', { class: 'check' }, '✓'),
+          it.marks && it.marks.length > 0 && h('span', { class: 'marks' }, it.marks.map(color => h('i', { style: `background:${color}` })))),
+        h('span', { class: 'name', 'aria-hidden': 'true' }, it.name))
+    }))
+}
+/** Tu carta boca abajo en el centro de la mesa. Al tocarla se da la vuelta, solo en tu pantalla. */
+function tableCard(front, sub) {
+  const shown = read('tablecard')
+  return h('button', { class: 'tcard' + (shown ? ' shown' : ''), onclick: () => write('tablecard', !shown), 'aria-label': shown ? null : t.room_peek },
+    shown ? [h('b', null, front), sub && h('small', null, sub)] : h('b', { 'aria-hidden': 'true' }, '?'))
+}
+/** Luna con estrellas o sol con rayos, como Moon y Sun en la app. */
+const skyDrawing = night => h('svg', { class: 'sky', viewBox: '-50 -50 100 100', 'aria-hidden': 'true' }, night
+  ? [h('circle', { r: 45, fill: '#FFF2B833' }), h('path', { d: 'M8 -28A30 30 0 1 0 22 18A26 26 0 1 1 8 -28Z', fill: '#FFF2B8' }), [[-39, -36], [41, 30], [-30, 41], [35, -44]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 2, fill: '#FFF2B8' }))]
+  : [Array.from({ length: 12 }, (_, i) => h('path', { d: 'M0 -29V-39', stroke: '#FFCB3D', 'stroke-width': 3.5, transform: `rotate(${i * 30})` })), h('circle', { r: 27, fill: '#FFE08A44' }), h('circle', { r: 22, fill: '#FFCB3D' })])
+const initialOf = name => (name.match(/\d+$/) || [name.replace(/^\P{L}+/u, '')[0] || '?'])[0].toUpperCase()
+function seatDrawing(shape, it, lit) {
+  const svg = (...children) => h('svg', { viewBox: '0 0 100 100' }, children)
+  if (shape === 'CHAIR') return svg(h('circle', { cx: 50, cy: 53, r: 46, fill: '#0005' }), h('circle', { cx: 50, cy: 50, r: 46, fill: it.color, stroke: '#1B1240', 'stroke-width': 4 }))
+  if (shape === 'SHEEP') {
+    const wool = it.black ? '#2A2730' : '#F7F4EE', edge = it.black ? '#55505E' : '#CFC8BC'
+    return svg([32, 44, 58, 70].map(x => h('rect', { x: x - 3, y: 70, width: 6, height: 22, fill: '#2A2730' })),
+      [[30, 50], [45, 40], [62, 42], [72, 56], [52, 62], [34, 64]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 17, fill: wool, stroke: edge, 'stroke-width': 2 })),
+      h('ellipse', { cx: 19, cy: 46, rx: 13, ry: 12, fill: '#3A3540' }), h('circle', { cx: 14, cy: 43, r: 3, fill: '#fff' }),
+      h('circle', { cx: 30, cy: 60, r: 8, fill: it.color, stroke: '#1B1240', 'stroke-width': 2 }))
+  }
+  const paint = it.out ? '#9AA0AA' : it.color
+  return svg(h('rect', { x: 64, y: 12, width: 10, height: 22, fill: '#5A3A22' }),
+    h('rect', { x: 17, y: 44, width: 66, height: 52, fill: mix(paint, '#ffffff', 0.45), stroke: '#1B1240', 'stroke-width': 3.5 }),
+    h('path', { d: 'M4 48L50 8L96 48Z', fill: mix(paint, '#000000', 0.2), stroke: '#1B1240', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }),
+    h('rect', { x: 26, y: 56, width: 20, height: 18, fill: lit && !it.out ? '#FFD36B' : '#2B3350' }),
+    h('rect', { x: 56, y: 64, width: 18, height: 32, fill: '#6B4226' }),
+    it.out && h('path', { d: 'M24 55L48 76M48 55L24 76', stroke: '#6B4226', 'stroke-width': 5 }))
+}
+
+const cardSays = card => card.says || (card.back ? 'Carta boca abajo' : [card.title, card.sub].filter(Boolean).join('. '))
+function paperCard(card, width, props) {
+  const accent = card.color || '#7D769A'
+  const number = /^\d{1,3}$/.test(card.title || '')
+  const corner = card.corner || card.icon
+  const mark = (card.mark || '').toLowerCase()
+  const classes = ['pc', card.back && 'back', card.slot && 'slot', card.dim && 'dim', mark, width >= 120 && 'big', props.class].filter(Boolean).join(' ')
+  const style = `--w:${width}px;--accent:${accent};--accent-ink:${mix(accent, '#1B1240', 0.55)};${props.style || ''}`
+  const inside = card.slot ? [card.title && h('span', { style: `font-size:${width * 0.3}px` }, card.title)]
+    : card.back ? [card.title && h('span', { class: 'count' }, card.title, card.sub && h('small', null, card.sub))]
+      : [corner && h('span', { class: 'corner' }, corner), corner && h('span', { class: 'corner low' }, corner),
+        card.icon && h('span', { class: card.title ? 'icon' : 'icon alone' }, card.icon),
+        card.title && h('span', { class: 'name' + (number ? ' number' : card.icon ? '' : ' only') }, card.title),
+        card.sub && (width >= 120 || card.sub.length <= 6) && h('small', null, card.sub),
+        (mark === 'right' || mark === 'wrong') && h('span', { class: 'tick' }, mark === 'right' ? '✓' : '✕')]
+  return h(props.onclick || props.onpointerdown ? 'button' : 'div', { ...props, class: classes, style, 'aria-label': cardSays(card) }, inside)
+}
+const cardIds = cards => cards.map((card, i) => card.id || `${card.title}#${cards.slice(0, i).filter(it => it.title === card.title).length}`)
+/** Orden que ha elegido cada uno para su mano. */
+const handOrders = {}
+
+// Al elegir una carta, sus botones pueden quedar por debajo de la pantalla: se acercan a la vista.
+function reveal() {
+  const element = document.querySelector('button.play') || document.querySelector('.chosen-card')
+  if (element && element.scrollIntoView) element.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' })
+}
+
+function handPiece(it, act, state) {
+  const ids = cardIds(it.cards)
+  const byId = Object.fromEntries(ids.map((id, i) => [id, it.cards[i]]))
+  const key = room.match + it.hand
+  const kept = (handOrders[key] || []).filter(id => id in byId)
+  const order = [...kept, ...ids.filter(id => !kept.includes(id))]
+  const move = (id, to) => {
+    const list = order.filter(other => other !== id)
+    list.splice(Math.max(0, Math.min(list.length, to)), 0, id)
+    handOrders[key] = list
+    order.splice(0, order.length, ...list)
+  }
+  const full = Math.min(innerWidth, 600) - 32
+  const count = Math.max(1, order.length)
+  // En un móvil bajito, la mano ocupa menos para que quepa lo de debajo.
+  const short = innerHeight < 700, lift = short ? 10 : 20
+  const largest = it.size === 0 ? (short ? 62 : 70) : 96
+  const perRow = count > 6 && (full - largest) / (count - 1) < 40 ? Math.ceil(count / 2) : count
+  const width = Math.max(56, Math.min(largest, full / Math.min(3, perRow) - 8, full / (1 + 0.8 * (perRow - 1))))
+  const step = perRow === 1 ? 0 : Math.min(width + 6, (full - width) / (perRow - 1))
+  const rows = Math.ceil(count / perRow)
+  const height = width * 1.4
+  // La fila de atrás asoma lo justo para leerla.
+  const rowStep = height * 0.66
+  const drag = state.drag
+  const cards = ids.map(id => {
+    const index = order.indexOf(id)
+    const row = Math.floor(index / perRow)
+    const column = index % perRow
+    const inRow = row === rows - 1 ? count - perRow * row : perRow
+    const middle = (inRow - 1) / 2
+    const tilt = inRow > 1 ? (column - middle) * Math.min(4, 20 / inRow) : 0
+    const selected = state.selected === id
+    const dragging = drag && drag.id === id && drag.moved
+    const left = (full - (width + step * (perRow - 1))) / 2 + step * column + (dragging ? drag.dx : 0)
+    const top = rowStep * row + 2 * (column - middle) ** 2 * 4 / inRow + (selected ? -lift : 0)
+    const card = byId[id]
+    return paperCard(card, width, {
+      key: id, class: [selected && 'lifted', dragging && 'dragging', card.new && dealing(state, id) && 'dealt'].filter(Boolean).join(' '), 'aria-pressed': String(selected),
+      onclick: e => { if (e.detail === 0) { state.selected = selected ? null : id; render(); if (state.selected) reveal() } },
+      style: `left:${left}px;margin-top:${top}px;z-index:${dragging ? 200 : selected ? 100 : index};transform:rotate(${dragging || selected ? 0 : tilt}deg)`,
+      onpointerdown: e => {
+        e.currentTarget.setPointerCapture(e.pointerId)
+        state.drag = { id, x: e.clientX, dx: 0, moved: false }
+      },
+      onpointermove: e => {
+        const now = state.drag
+        if (!now || now.id !== id) return
+        now.dx = e.clientX - now.x
+        if (Math.abs(now.dx) > 8) now.moved = true
+        if (!now.moved) return
+        const at = order.indexOf(id)
+        if (step > 0 && Math.abs(now.dx) > step * 0.6) {
+          const to = at + Math.sign(now.dx)
+          if (to >= 0 && to < order.length) { move(id, to); now.x += Math.sign(now.dx) * step; now.dx = e.clientX - now.x }
+        }
+        render()
+      },
+      onpointerup: () => {
+        const now = state.drag
+        state.drag = null
+        if (now && !now.moved) state.selected = state.selected === id ? null : id
+        render()
+        if (now && !now.moved && state.selected) reveal()
+      },
+      onpointercancel: () => { state.drag = null; render() },
+    })
+  })
+  const chosen = state.selected && byId[state.selected]
+  const index = chosen ? order.indexOf(state.selected) : -1
+  return h('div', null,
+    h('div', { class: 'hand', style: `height:${height + rowStep * (rows - 1) + lift + 16}px;--lift:${lift + 2}px` }, cards),
+    chosen && h('div', { class: 'chosen-card' },
+      h('button', { 'aria-label': 'Mover a la izquierda', disabled: index === 0, onclick: () => { move(state.selected, index - 1); render() } }, '◀'),
+      h('div', null, h('h2', null, [chosen.icon, chosen.title].filter(Boolean).join(' ')), chosen.sub && h('p', { class: 'soft' }, chosen.sub)),
+      h('button', { 'aria-label': 'Mover a la derecha', disabled: index === order.length - 1, onclick: () => { move(state.selected, index + 1); render() } }, '▶')),
+    chosen && chosen.act && it.play && h('button', { class: 'play', onclick: () => act(chosen.act) }, `${it.play} ${chosen.title}`))
+}
+/** Si una carta nueva aún está entrando en la mesa. */
+function dealing(state, id) {
+  state.dealt = state.dealt || {}
+  if (!reduced() && firstTime('deal' + state.key + id)) { state.dealt[id] = performance.now(); setTimeout(render, 450) }
+  return state.dealt[id] && performance.now() - state.dealt[id] < 430
+}
+
+const PIPS = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] }
+const pips = value => h('svg', { viewBox: '0 0 4 4', 'aria-hidden': 'true' }, PIPS[value].map(([x, y]) => h('circle', { cx: x + 1, cy: y + 1, r: 0.36, fill: '#1B1240' })))
+function dicePiece(it, act, state) {
+  const color = it.color || '#FFF3D0'
+  const rolls = it.roll && !reduced() && firstTime('roll' + it.roll)
+  if (rolls) state.rolling = performance.now()
+  const spinning = state.rolling && performance.now() - state.rolling < 640 && it.roll
+  if (spinning) setTimeout(render, 90)
+  const label = [it.label, it.says || it.values.map(v => v || 'tapado').join(', ')].filter(Boolean).join(': ')
+  const gap = it.acts && it.acts.length ? 6 : 10
+  const room_ = Math.min(innerWidth, 600) - 32 - (it.label ? 98 : 0)
+  const size = Math.min(it.big ? 84 : 56, (room_ - gap * (it.values.length - 1)) / Math.max(1, it.values.length))
+  const dice = it.values.map((value, i) => {
+    const shown = spinning && value ? 1 + Math.floor(Math.random() * 6) : value
+    const action = it.acts && it.acts[i]
+    const mark = ((it.marks && it.marks[i]) || '').toLowerCase()
+    return h(it.acts && it.acts.length ? 'button' : 'div', {
+      class: ['pdie', it.big && 'big', mark, spinning && 'rolling'].filter(Boolean).join(' '),
+      style: `--s:${size}px;--die:${color};--die-light:${mix(color, '#ffffff', 0.55)};--die-dark:${mix(color, '#000000', 0.12)}`,
+      disabled: it.acts && it.acts.length ? !action : null, onclick: action ? () => act(action) : null,
+      'aria-label': it.acts && it.acts.length ? (value === 1 ? 'Unos' : value + 's') : null, 'aria-pressed': mark === 'chosen' ? 'true' : null,
+    }, PIPS[shown] ? pips(shown) : shown || '?')
+  })
+  return h('div', { class: 'pdice', role: it.acts && it.acts.length ? null : 'img', 'aria-label': it.acts && it.acts.length ? null : label },
+    it.label && h('span', { class: 'who' }, it.label), h('div', { class: 'row-of', style: `gap:${gap}px` }, dice))
+}
+
+// ——— Los tableros y la gente sentada a la mesa. Igual que BoardPieces.kt y SeatPieces.kt en la app. ———
+/** Un barco en una caja de [cells]×1: popa a la izquierda, proa a la derecha, cubierta, torretas y puente. */
+function hull(cells, sunk) {
+  const w = cells * 100
+  const paint = sunk ? '#3E4450' : '#8C96A8'
+  const shape = i => `M${16 + i} ${20 + i}L${w - 62} ${18 + i}Q${w - 24} ${24 + i} ${w - 5 - i * 1.6} 50Q${w - 24} ${76 - i} ${w - 62} ${82 - i}L${16 + i} ${80 - i}Q${4 + i} 50 ${16 + i} ${20 + i}Z`
+  const bridge = Math.floor(cells / 2)
+  return [
+    h('path', { d: shape(0), fill: '#00000040', transform: 'translate(0 5)' }), h('path', { d: shape(0), fill: mix(paint, '#000000', 0.35) }),
+    h('path', { d: shape(7), fill: mix(paint, '#ffffff', 0.12) }), h('path', { d: `M24 34L${w - 60} 32`, stroke: '#ffffff50', 'stroke-width': 6, 'stroke-linecap': 'round' }),
+    Array.from({ length: cells }, (_, i) => {
+      const x = (i + (i === cells - 1 ? 0.3 : 0.5)) * 100
+      return i === bridge && cells > 1 && i !== cells - 1 || cells === 2 && i === 0
+        ? [h('rect', { x: x - 24, y: 34, width: 48, height: 32, rx: 6, fill: mix(paint, '#ffffff', 0.6) }), h('circle', { cx: x, cy: 50, r: 9, fill: mix(paint, '#000000', 0.45) })]
+        : [h('path', { d: `M${x} 50H${x + 34}`, stroke: mix(paint, '#000000', 0.5), 'stroke-width': 7 }), h('circle', { cx: x, cy: 50, r: 14, fill: mix(paint, '#000000', 0.3) })]
+    }),
+  ]
+}
+function starPath(points, outer, inner) {
+  return Array.from({ length: points * 2 }, (_, i) => {
+    const angle = Math.PI * i / points - Math.PI / 2, r = i % 2 ? inner : outer
+    return `${i ? 'L' : 'M'}${(Math.cos(angle) * r).toFixed(1)} ${(Math.sin(angle) * r).toFixed(1)}`
+  }).join('') + 'Z'
+}
+function seaPiece(it, act) {
+  const n = it.size, side = n * 100, edge = side * 0.06
+  const at = index => [(index % n + 0.5) * 100, (Math.floor(index / n) + 0.5) * 100]
+  const sunk = new Set(it.boats.filter(boat => boat.sunk).flatMap(boat => boat.cells))
+  const shots = it.cells.filter(cell => cell.mark).length
+  const waves = [], lines = []
+  for (let row = 0; row < n; row++) for (let column = 0; column < n; column++) {
+    if ((row * 5 + column * 3) % 4) continue
+    const x = column * 100 + 20 + row % 3 * 12, y = row * 100 + 35 + column % 3 * 14
+    waves.push(`M${x} ${y}q13 -13 26 0q13 13 26 0`)
+  }
+  for (let i = 1; i < n; i++) lines.push(`M${i * 100} 0V${side}M0 ${i * 100}H${side}`)
+  const label = (text, x, y) => h('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': edge * 0.72, 'font-weight': 700, fill: '#E6F2FB' }, text)
+  const flame = (k, fill) => h('path', { d: `M0 ${34 - 74 * k}C${42 * k} ${34 - 36 * k} ${28 * k} 34 0 34C${-28 * k} 34 ${-42 * k} ${34 - 30 * k} 0 ${34 - 74 * k}Z`, fill })
+  const afloat = it.fleet.filter(boat => !boat.sunk).map(boat => boat.size)
+  return [
+    h('div', { class: 'seaboard' },
+      h('svg', { viewBox: `${-edge} ${-edge} ${side + edge} ${side + edge}`, 'aria-hidden': 'true' },
+        Array.from({ length: n }, (_, i) => [label(i + 1, i * 100 + 50, -edge / 2), label(String.fromCharCode(65 + i), -edge / 2, i * 100 + 50)]),
+        h('rect', { x: 0, y: 0, width: side, height: side, rx: 20, fill: '#2B7BB8' }),
+        h('path', { d: `M20 0H${side - 20}Q${side} 0 ${side} 20V${side * 0.45}Q${side * 0.5} ${side * 0.2} 0 ${side * 0.62}V20Q0 0 20 0Z`, fill: '#4FA6DC66' }),
+        h('path', { d: waves.join(''), stroke: '#ffffff38', 'stroke-width': 4.5, fill: 'none' }), h('path', { d: lines.join(''), stroke: '#ffffff48', 'stroke-width': 2.5 }),
+        it.boats.map(boat => {
+          const first = Math.min(...boat.cells), across = boat.cells.length === 1 || Math.max(...boat.cells) - first < n
+          const x = first % n * 100, y = Math.floor(first / n) * 100
+          return h('g', { transform: across ? `translate(${x} ${y})` : `translate(${x} ${y + boat.cells.length * 100}) rotate(-90)` }, hull(boat.cells.length, boat.sunk))
+        }),
+        it.cells.map((cell, i) => {
+          if (!cell.mark) return null
+          const [x, y] = at(i), latest = i === it.latest
+          return h('g', { transform: `translate(${x} ${y})` }, h('g', { key: latest ? 'shot' + shots : 'old', class: latest ? 'shot' : '' },
+            cell.mark === 'RIGHT' ? [h('circle', { r: 9, fill: latest ? '#fff' : '#ffffffb3' }), h('circle', { r: 24, fill: 'none', stroke: latest ? '#fff' : '#ffffffb3', 'stroke-width': 5 }), latest && h('circle', { r: 40, fill: 'none', stroke: '#FFD36B', 'stroke-width': 7 })]
+              : sunk.has(i) ? [h('circle', { r: 40, fill: '#22222266' }), flame(1, '#E5432E'), flame(0.68, '#FF9A3D'), flame(0.36, '#FFE27A')]
+                : [h('path', { d: starPath(9, 46, 27), fill: '#D9433B' }), h('path', { d: starPath(9, 33, 19), fill: '#FF9A3D' }), h('path', { d: starPath(8, 19, 11), fill: '#FFE27A' })]))
+        })),
+      h('div', { class: 'aim', style: `grid-template-columns:repeat(${n},1fr)` }, it.cells.map(cell =>
+        h(cell.act ? 'button' : 'span', { onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says, role: cell.act ? null : 'img' })))),
+    it.fleet.length ? h('div', { class: 'fleet', role: 'img', 'aria-label': `${it.label}: ${afloat.length ? `de ${afloat.join(', ')} casillas` : 'ninguno'}` }, h('span', null, it.label),
+      it.fleet.map(boat => h('svg', { viewBox: `0 5 ${boat.size * 100} 90`, style: `width:${boat.size * 15}px` }, hull(boat.size, boat.sunk), boat.sunk && h('path', { d: `M0 95L${boat.size * 100} 5`, stroke: '#FF6B5E', 'stroke-width': 18 })))) : null,
+  ]
+}
+
+const STRAIGHT = 8
+/** La pista: ida por arriba, vuelta por abajo y la meta a la izquierda. Los animales corren encima de su casilla. */
+function racePiece(it) {
+  const step = 360 / (STRAIGHT + 1.35), left = step * 1.05, band = 38, row = 94
+  const token = Math.min(step * 1.04, 40), right = left + step * STRAIGHT
+  const top = row - band / 2 - 2, low = row * 2 - band / 2 - 2, high = row * 2 + 6
+  const name = racer => it.racers[racer].says
+  const road = `M${left - step * 0.2} ${top}H${right - step * 0.4}C${right + step * 0.9} ${top} ${right + step * 0.9} ${low} ${right - step * 0.4} ${low}H0`
+  const lines = [top, low].flatMap(y => Array.from({ length: STRAIGHT + 1 }, (_, i) => `M${left + step * i} ${y - band / 2}v${band}`)).join('')
+  const checks = (x, y, size, columns, rows) => Array.from({ length: rows * columns }, (_, i) => h('rect', { x: x + size * (i % columns), y: y + size * Math.floor(i / columns), width: size, height: size, fill: (i % columns + Math.floor(i / columns)) % 2 ? '#1B1240' : '#fff' }))
+  const says = it.squares.map((stack, i) => stack.length ? (i === it.squares.length - 1 ? 'En la meta: ' : `Casilla ${i + 1}: `) + stack.map(name).join(', encima ') : '').filter(Boolean).join('. ')
+  const missing = it.rolls.map((roll, i) => roll ? -1 : i).filter(i => i >= 0)
+  return [
+    h('div', { class: 'racetrack', role: 'img', 'aria-label': says },
+      h('svg', { viewBox: `0 0 360 ${high}` },
+        h('rect', { x: 0, y: 0, width: 360, height: high, fill: '#62AE58' }),
+        Array.from({ length: 26 }, (_, i) => h('circle', { cx: i * 73 % 100 * 3.6, cy: i * 41 % 97 / 97 * high, r: i % 5 ? 4 : 2, fill: i % 5 ? '#24572E33' : '#FFF3C4' })),
+        h('path', { d: road, fill: 'none', stroke: '#FFFDF5', 'stroke-width': band + 5 }), h('path', { d: road, fill: 'none', stroke: '#D9A867', 'stroke-width': band }),
+        h('path', { d: lines, stroke: '#ffffff88', 'stroke-width': 1.5 }),
+        Array.from({ length: STRAIGHT * 2 }, (_, i) => h('text', { x: left + step * ((i < STRAIGHT ? i : STRAIGHT * 2 - 1 - i) + 0.5), y: row * (i < STRAIGHT ? 1 : 2) - 7, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 900, fill: '#6B4A22' }, i + 1)),
+        checks(left - 16, low - band / 2, 8, 2, 5), h('path', { d: `M${left - 8} ${low - band / 2}v-34`, stroke: '#5A3A22', 'stroke-width': 3 }), checks(left - 32, low - band / 2 - 34, 6, 4, 3)),
+      it.racers.map((racer, i) => {
+        const square = Math.max(0, it.squares.findIndex(stack => stack.includes(i))), stack = it.squares[square] || [i]
+        const lane = Math.min(1, Math.floor(square / STRAIGHT)), column = lane ? STRAIGHT * 2 - 1 - square : square
+        const rise = stack.length > 1 ? Math.min(token * 0.62, (row - band * 0.5 - token) / (stack.length - 1)) : 0
+        const x = left + step * column + (step - token) / 2, y = row * (lane + 1) - 17 - token - rise * stack.indexOf(i)
+        return h('i', { key: 'racer' + i, style: `left:${x / 3.6}%;top:${y / high * 100}%;width:${token / 3.6}%;z-index:${stack.indexOf(i)};background:linear-gradient(${mix(racer.color, '#ffffff', 0.35)},${racer.color})` }, h('span', { style: lane ? '' : 'transform:scaleX(-1)' }, racer.text))
+      })),
+    h('div', { class: 'racing', role: 'img', 'aria-label': `Van así: ${it.order.map(name).join(', ')}. ${missing.length ? `Falta el dado de ${missing.map(name).join(', ')}.` : 'Han tirado todos.'}` },
+      h('span', null, it.order.map((racer, i) => h('span', { class: i ? '' : 'first' }, (i ? '' : '🥇') + it.racers[racer].text))),
+      h('span', { class: 'rolls' }, it.rolls.map((roll, i) => {
+        const color = roll ? mix(it.racers[i].color, '#3A5A3A', 0.55) : it.racers[i].color
+        return h('i', { class: 'pdie', style: `--s:28px;--die:${color};--die-light:${mix(color, '#ffffff', 0.55)};--die-dark:${mix(color, '#000000', 0.12)}` }, roll ? pips(roll) : '?')
+      }))),
+  ]
+}
+
+/** El bombo del bingo. Da una vuelta con cada bola. */
+function drumPiece(turn, height) {
+  const colors = ['#FFCB3D', '#FF7D6E', '#3FD3A5', '#63BDFF', '#B59BFF', '#FF94CB']
+  const spots = [[-0.52, 0.42], [-0.22, 0.62], [0.12, 0.66], [0.45, 0.5], [-0.36, 0.12], [0, 0.3], [0.34, 0.16], [0.62, 0.14], [-0.64, 0.06], [-0.12, -0.06]]
+  const cage = [-0.5, 0, 0.5].map(y => { const half = 40 * Math.sqrt(1 - y * y); return `M${53 - half} ${42 + y * 40}h${half * 2}` }).join('')
+  return h('svg', { class: 'drum', viewBox: '0 0 106 100', style: `height:${height}`, 'aria-hidden': 'true' },
+    h('path', { d: 'M43 42L15 100M63 42L91 100M7 97H99', stroke: '#7A4B26', 'stroke-width': 6, fill: 'none' }), h('circle', { cx: 53, cy: 42, r: 40, fill: '#ffffff55' }),
+    h('g', { key: 'turn' + turn, class: 'turning' },
+      spots.map(([x, y], i) => [h('circle', { cx: 53 + x * 40, cy: 42 + y * 40, r: 7.2, fill: colors[i % 6], stroke: '#1B1240', 'stroke-width': 0.8 }), h('circle', { cx: 53 + x * 40, cy: 42 + y * 40, r: 3.6, fill: '#fff' })]),
+      h('circle', { cx: 53, cy: 42, r: 40, fill: 'none', stroke: '#E8B94A', 'stroke-width': 2.4 }), h('ellipse', { cx: 53, cy: 42, rx: 22, ry: 40, fill: 'none', stroke: '#E8B94A', 'stroke-width': 2.4 }),
+      h('path', { d: 'M53 2V82' + cage, stroke: '#E8B94A', 'stroke-width': 2.4 })),
+    h('circle', { cx: 53, cy: 42, r: 5, fill: '#8A6420' }))
+}
+
+/** Cubilete, barquito o atril de quien está sentado. */
+function placeDrawing(kind, person) {
+  const svg = (w, ...children) => h('svg', { viewBox: `0 0 ${w} 58`, 'aria-hidden': 'true' }, children)
+  if (kind === 'cup') {
+    const die = Math.min(9.9, 77 / Math.max(1, person.count) - 2), start = 42 - (die + 2) * person.count / 2
+    return svg(84, h('ellipse', { cx: 42, cy: 46, rx: 28, ry: 6, fill: '#0000004d' }),
+      h('g', { transform: person.out ? 'rotate(78 42 35)' : '' }, h('path', { d: 'M25 2H59L66 45H18Z', fill: '#A83434' }), h('path', { d: 'M36 2H48L51 45H34Z', fill: '#DB5A4A' }),
+        h('rect', { x: 14, y: 41, width: 56, height: 7.5, rx: 3, fill: '#E8B94A' }), h('rect', { x: 23, y: 0.5, width: 38, height: 5, rx: 2.5, fill: '#C74A3D' })),
+      Array.from({ length: person.count }, (_, i) => [h('rect', { x: start + i * (die + 2), y: 57.5 - die, width: die, height: die, rx: 2, fill: '#FFE9A8', stroke: '#1B1240' }), h('circle', { cx: start + i * (die + 2) + die / 2, cy: 57.5 - die / 2, r: 1.4, fill: '#1B1240' })]))
+  }
+  if (kind === 'boat') {
+    const water = person.out ? 30 : 50
+    return svg(84, h('g', { transform: person.out ? 'rotate(38 42 41)' : '' }, h('path', { d: 'M42 1V41', stroke: '#5A3A22', 'stroke-width': 3.4 }),
+      h('path', { d: 'M20 3.5Q79 1 67 35L20 34Q35 17 20 3.5Z', fill: '#FFFCF3', stroke: person.color, 'stroke-width': 3.8 }),
+      h('path', { d: 'M7 37L80 35Q72 54.5 59 54.5H24Q10 52 7 37Z', fill: '#8E5A32' }), h('path', { d: 'M11 44L76 42', stroke: '#4A2814', 'stroke-width': 1.7 })),
+      h('path', { d: `M0 ${water}${'q5.25 -4.6 10.5 0q5.25 4.6 10.5 0'.repeat(4)}V58H0Z`, fill: '#3E9AD0f0' }))
+  }
+  if (kind === 'rack') {
+    const tile = Math.min(18.5, 82 / Math.max(5, person.count) - 2), start = (84 - (tile + 2) * person.count) / 2
+    return svg(84, Array.from({ length: person.count }, (_, i) => [h('rect', { x: start + i * (tile + 2), y: 50 - tile * 1.15, width: tile, height: tile * 1.15, rx: 3, fill: '#A9783A' }), h('rect', { x: start + i * (tile + 2), y: 48.5 - tile * 1.15, width: tile, height: tile * 1.1, rx: 3, fill: '#F5DDAE' })]),
+      h('rect', { x: 0, y: 46.5, width: 84, height: 11.5, rx: 3, fill: '#74452A' }), h('path', { d: 'M3 48H81', stroke: '#ffffff40', 'stroke-width': 1.5 }))
+  }
+  return null
+}
+function seatsPiece(it, act) {
+  const count = it.people.length, perRow = count <= 4 ? Math.max(3, count) : count <= 10 ? Math.ceil(count / 2) : 6
+  return h('div', { class: 'seats', style: `--per:${perRow}` }, it.people.map(p => {
+    const mark = p.mark.toLowerCase()
+    return h(p.act ? 'button' : 'div', { onclick: p.act && (() => act(p.act)), class: ['seated', it.kind !== 'card' && it.kind, (p.active || p.act) && 'active', p.out && 'out', p.me && 'me', mark].filter(Boolean).join(' '), role: p.act ? null : 'img', 'aria-label': [p.name, p.value, mark === 'right' ? 'bien' : mark === 'wrong' ? 'mal' : ''].filter(Boolean).join(', ') },
+      it.kind === 'card' ? h('b', { class: 'numbered', style: `border-color:${mark === 'right' ? '#3FD3A5' : mark === 'wrong' ? '#E8857F' : p.color}` }, p.value, mark && h('i', null, mark === 'right' ? '✓' : '✗'))
+        : h('span', { class: 'thing' }, placeDrawing(it.kind, p), h('span', { class: 'ptoken', style: `background:${p.color}` }, p.initial)),
+      h('span', { class: 'name' }, p.name), it.kind !== 'card' && p.value && h('small', null, p.value))
+  }))
+}
+const speechPiece = it => h('div', { class: 'speech', role: 'img', 'aria-label': `${it.name}: ${it.text}. ${it.sub}` },
+  h('div', null, h('span', { class: 'ptoken', style: `background:${it.color}` }, it.initial), h('small', null, it.name)),
+  h('div', { class: 'bubble' }, h('b', null, it.text), it.sub && h('small', null, it.sub)))
+function pilesPiece(it, act, state) {
+  return h('div', { class: 'piles', style: `--per:${it.people.length > 4 ? 3 : 2}` }, it.people.map(p => {
+    const action = (p.cards.find(card => card.act) || {}).act
+    const ids = cardIds(p.cards)
+    return h(action ? 'button' : 'div', {
+      class: ['pile', p.active && 'active', p.out && 'out', p.me && 'me'].filter(Boolean).join(' '), style: `--mat:${p.color}`, onclick: action && (() => act(action)), role: action ? null : 'img',
+      'aria-label': [p.name, p.value, p.cards.map(cardSays).join(', ')].filter(Boolean).join('. '),
+    }, h('span', { class: 'whose' }, h('span', { class: 'ptoken', style: `background:${p.color}` }, p.initial), h('span', { class: 'name' }, p.name), p.value && h('b', null, p.value)),
+    h('span', { class: 'heap', style: `--n:${Math.max(1, p.cards.length - 1)}` }, p.cards.map((card, i) => paperCard({ ...card, act: null }, 44, { key: ids[i], class: card.new && dealing(state, p.name + ids[i]) ? 'dealt' : '', style: `--i:${i}` }))))
+  }))
+}
+const casePiece = it => h('div', { class: 'casefile' }, h('b', { class: 'tab' }, it.number),
+  h('div', { class: 'folder' + (it.stamp ? ' closed' : '') },
+    h('div', { class: 'casepage' }, h('h2', null, it.title), h('p', null, it.text),
+      it.solution && h('div', { class: 'secretly' }, h('b', null, it.stamp ? 'Lo que pasó' : '🤫 CONFIDENCIAL. Solo para ti'), h('p', null, it.solution))),
+    it.clues.map(clue => h('p', { class: 'clue' }, '🔎 ' + clue)),
+    h('svg', { class: 'clip', viewBox: '0 0 14 40', 'aria-hidden': 'true' }, h('rect', { x: 1.5, y: 1.5, width: 11, height: 37, rx: 5.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 3 }), h('rect', { x: 4.5, y: 8, width: 5, height: 24, rx: 2.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 2.4 })),
+    it.stamp && h('div', { class: 'sealed' + (it.good ? ' good' : ''), key: it.stamp }, it.stamp, it.stars > 0 && h('small', null, '⭐'.repeat(it.stars)))))
+
+function wiresPiece(it, act, state) {
+  state.cut = state.cut || []
+  return h('div', { class: 'metal' }, it.wires.map((wire, i) => {
+    const cut = wire.cut || state.cut.includes(i)
+    const gap = cut ? 20 : 0
+    const droop = cut ? 12 : 0
+    const sag = i % 2 ? -10 : 10
+    const half = (from, end) => `M${from} 27 C${from + (180 - from) / 3} ${27 + sag} ${from + (180 - from) * 2 / 3} ${27 + sag + droop} ${end} ${27 + sag * 0.6 + droop}`
+    const dark = mix(wire.color, '#000000', 0.35)
+    // Capa a capa, para que el cable entero no tenga una junta en medio.
+    const halves = [half(34, 180 - gap), half(326, 180 + gap)]
+    const paths = [[dark, 18, 'round'], [wire.color, 15, 'round'], ['#ffffff59', 4, 'butt']].flatMap(([stroke, width, cap]) =>
+      halves.map(d => h('path', { d, stroke, 'stroke-width': width, fill: 'none', 'stroke-linecap': cap })))
+    const ends = [0, 326].flatMap(x => [h('rect', { x, y: 4, width: 34, height: 46, rx: 6, fill: '#8E97A5' }), x > 0 && h('circle', { cx: x + 17, cy: 27, r: 7, fill: '#59616E' })])
+    const copper = cut ? [h('circle', { cx: 180 - gap, cy: 27 + sag * 0.6 + droop, r: 3.5, fill: '#E3A35A' }), h('circle', { cx: 180 + gap, cy: 27 + sag * 0.6 + droop, r: 3.5, fill: '#E3A35A' })] : []
+    return h('button', {
+      class: 'wire', disabled: cut || !wire.act, 'aria-label': wire.says + (cut ? ', cortado' : ''),
+      onclick: () => { state.cut.push(i); act(wire.act) },
+    }, h('svg', { viewBox: '0 0 360 54', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, paths, ends, copper,
+      h('text', { x: 17, y: 34, 'text-anchor': 'middle', 'font-weight': 900, 'font-size': 20, fill: '#1B1240' }, i + 1)),
+      h('span', { class: 'tag', 'aria-hidden': 'true' }, wire.name))
+  }))
+}
+
+const lcd = (text, sub) => h('div', { class: 'lcd', role: 'status' }, h('div', { class: String(text).length > 8 ? 'long' : '' }, text, sub && h('small', null, sub)))
+
+function keypadPiece(it, act, state) {
+  const value = state.fields[it.id] || ''
+  const type = key => { state.fields[it.id] = key === '⌫' ? value.slice(0, -1) : value + key; render() }
+  return h('div', { class: 'metal keypad' }, lcd(value.padEnd(it.max, '_').split('').join(' '), it.label),
+    h('div', { class: 'keys3' }, [...'123456789⌫0'].map(key => h('button', {
+      class: 'key', 'aria-label': key === '⌫' ? 'Borrar' : key, disabled: key === '⌫' ? !value : value.length >= it.max, onclick: () => type(key),
+    }, key))))
+}
+
+/** Confeti que cae una vez al ganar. */
+function confetti() {
+  if (reduced()) return
+  const canvas = document.createElement('canvas')
+  canvas.className = 'confetti'
+  canvas.width = innerWidth
+  canvas.height = innerHeight
+  document.body.appendChild(canvas)
+  const c = canvas.getContext('2d')
+  const colors = ['#FFCB3D', '#FF7D6E', '#3FD3A5', '#63BDFF', '#B59BFF', '#FF94CB']
+  const pieces = Array.from({ length: 70 }, () => [Math.random(), -Math.random() * 0.4, 0.6 + Math.random() * 0.8, Math.random() * 6.28, (Math.random() - 0.5) * 0.3, colors[Math.floor(Math.random() * colors.length)]])
+  const start = performance.now()
+  const frame = now => {
+    const t = (now - start) / 1800
+    c.clearRect(0, 0, canvas.width, canvas.height)
+    if (t >= 1) return canvas.remove()
+    for (const [x, y, speed, angle, drift, color] of pieces) {
+      const top = (y + t * speed * 1.3) * canvas.height
+      const left = (x + drift * t + Math.sin(angle + t * 8) * 0.02) * canvas.width
+      const w = Math.max(2, 9 * Math.abs(Math.cos(angle + t * 10 * speed)))
+      c.globalAlpha = Math.min(1, Math.max(0, 1.3 - t))
+      c.fillStyle = color
+      c.fillRect(left - w / 2, top, w, 8)
+    }
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+}
+let lastCheer = ''
+/** Confeti una vez por partida y celebración, aunque la pantalla se pinte muchas veces. */
+function celebrate(id = 'end') {
+  if (room.match + id === lastCheer) return
+  lastCheer = room.match + id
+  setTimeout(confetti)
 }
 
 /** Lo que se está haciendo en la pantalla actual: casillas tocadas, textos y cuánto lleva a la vista. */
@@ -813,35 +1913,125 @@ function blocks(view) {
     state.sent = true
     act(view.auto)
   }
-  const kind = view.turn ? view.turn.kind : ''
+  // Un fotograma puede traer su propia franja y su sonido, para no adelantar lo que pasa después.
+  const turn = shown.turn || view.turn
+  const sound = 'sound' in shown ? shown.sound : view.sound
+  const kind = turn ? turn.kind : ''
   if (kind === 'YOU' && lastTurn !== 'YOU') play('turn')
   lastTurn = kind
-  if (view.sound && view.sound !== lastSound) play(view.sound.split(':')[0])
-  lastSound = view.sound || ''
-  const paint = (it, i) => ({ ...drawn[it.t](it, act, state), key: i })
+  if (sound && sound !== lastSound) play(sound.split(':')[0])
+  lastSound = sound || ''
+  const paint = (it, i) => [drawn[it.t](it, act, state)].flat().filter(Boolean).map((piece, j) => ({ ...piece, key: j ? `${i}-${j}` : i }))
+  if (view.cheer) celebrate(view.cheer)
   return {
     step: view.step,
-    turn: view.turn,
-    content: ['left' in view && seconds(view.left), shown.ui.map(paint)],
+    turn,
+    look: view.look,
+    content: ['left' in view && seconds(view.left), (shown.ui.length || !frames.length ? shown : frames[frames.length - 1]).ui.map(paint)],
     actions: [
-      shown.actions.map(it => it.t === 'hint' ? hint(it.text) : button(it.text,
-        () => act({ ...it.act, ...(it.needs && { [it.needs]: (state.fields[it.needs] || '').trim() }) }),
-        { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || !!it.needs && !(state.fields[it.needs] || '').trim() })),
+      pairButtons(shown.actions).map(row => {
+        const one = it => it.t === 'hint' ? hint(it.text) : button(it.text,
+          () => act({ ...it.act, ...(it.needs && { [it.needs]: (state.fields[it.needs] || '').trim() }) }),
+          { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || !!it.needs && !(state.fields[it.needs] || '').trim() })
+        return row.length === 1 ? one(row[0]) : h('div', { class: 'pair' }, row.map(one))
+      }),
       view.phase === 'END' && hostContinues(),
     ],
   }
 }
+/** Los botones cortos seguidos van de dos en dos, como en la aplicación. */
+const pairButtons = actions => actions.reduce((rows, it) => {
+  const short = a => a.t !== 'hint' && a.text.length <= 22
+  const last = rows[rows.length - 1]
+  if (last && last.length === 1 && last[0].t === 'button' && short(last[0]) && short(it)) last.push(it)
+  else rows.push([it])
+  return rows
+}, [])
 const dressed = (it, name) => [name, it.mark && it.mark.toLowerCase(), it.dim && 'dim', it.blank && 'blank'].filter(Boolean).join(' ')
 const colored = it => it.color ? `;background:${it.color};color:var(--ink)` : ''
 const drawn = {
   big: it => big(it.text),
   title: it => h('h2', { class: 'center' }, it.text),
   hint: it => hint(it.text),
-  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `background:${it.color}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
+  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `border-color:${it.color}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
   panel: it => panel(it.title && title(it.title), it.lines.map(line => {
     const tag = line.strong ? 'strong' : 'span'
-    return h('div', { class: 'row' }, h(tag, null, line.text), h(tag, null, line.value))
+    return h('div', { class: 'row' }, h(tag, null, line.text), line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null, h(tag, null, line.value))
   })),
+  // Dónde cae cada respuesta en una recta, con la de verdad clavada con una chincheta dorada. Igual que NumberLine en la app.
+  line: it => {
+    const values = [...it.guesses.map(g => g.value), it.answer]
+    const low = Math.min(...values), span = (Math.max(...values) - low) || 2, from = low - span * 0.06, to = from + span * 1.12
+    const x = value => (value - from) / (to - from) * 100
+    const rows = []
+    const placed = it.guesses.map(guess => {
+      const at = x(guess.value)
+      let row = rows.findIndex(last => at - last >= 25)
+      if (row < 0) { row = rows.length; rows.push(0) }
+      rows[row] = at
+      return { guess, at, row }
+    })
+    const says = [it.label, ...it.guesses.map(g => `${g.name}: ${g.text}`)].join('. ')
+    return h('div', { class: 'nline', role: 'img', 'aria-label': says, style: `height:${58 + 34 * Math.max(1, rows.length)}px` },
+      h('i', { class: 'axis' }), h('i', { class: 'pin', style: `left:${x(it.answer)}%` }),
+      placed.map(({ guess, at, row }) => [h('i', { class: 'stem', style: `left:${at}%;height:${12 + 34 * row}px` }),
+        h('span', { class: at > 70 ? 'mark end' : 'mark', style: `left:${at}%;top:${58 + 34 * row}px` }, h('span', { class: 'ptoken', style: `background:${guess.color}` }, guess.initial), h('small', null, guess.text))]))
+  },
+  // Tarjetas colgadas de una línea, con huecos redondos entre ellas. Igual que Timeline en la app.
+  timeline: (it, act) => h('div', { class: 'timeline' },
+    it.top && h('p', { class: 'end' }, '▲ ' + it.top),
+    it.cells.map(cell => {
+      const chosen = cell.mark === 'CHOSEN'
+      if (cell.gap) {
+        return h(cell.act ? 'button' : 'div', { class: 'gap' + (chosen ? ' chosen' : '') + (cell.dim ? ' dim' : ''), onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says || cell.text },
+          h('i', { 'aria-hidden': 'true' }, chosen ? '' : '+'), chosen && h('span', { class: 'slip ghost' }, cell.text))
+      }
+      const fresh = cell.mark === 'RIGHT'
+      return h('div', { class: 'stop' + (fresh && !reduced() ? ' fresh' : fresh ? ' new' : ''), role: 'img', 'aria-label': cell.says || cell.text }, h('i'), h('span', { class: 'slip', style: cell.color ? `background:${cell.color}` : '' }, cell.text))
+    }),
+    it.bottom && h('p', { class: 'end' }, '▼ ' + it.bottom)),
+  // Semáforo de salida, cronómetro de esfera, trituradora y corro: igual que en la app.
+  signal: (it, act) => h('button', { class: 'signal' + (it.green ? ' go' : ''), onclick: () => act(it.act), 'aria-label': it.green ? '¡YA! Toca' : 'Espera, todavía no toques' },
+    h('span', { class: 'housing' }, h('i', { class: 'red' }), h('i', { class: 'amber' }), h('i', { class: 'green' })), h('b', null, it.green ? '¡YA!' : 'Espera…')),
+  stopwatch: (it, act) => {
+    const point = (tick, r) => [50 + r * Math.sin(tick * Math.PI / 6), 54 - r * Math.cos(tick * Math.PI / 6)]
+    return h(it.act ? 'button' : 'div', { class: 'stopwatch', onclick: it.act && (() => act(it.act)), role: it.act ? null : 'img', 'aria-label': it.second >= 0 ? `Segundo ${it.second} de ${it.target}` : `¿En qué segundo vas? Para en el ${it.target}` },
+      h('svg', { viewBox: '0 0 100 100' },
+        h('rect', { x: 44, y: 4, width: 12, height: 8, rx: 2, fill: '#B8C2CF' }), h('circle', { cx: 50, cy: 54, r: 44, fill: '#B8C2CF' }), h('circle', { cx: 50, cy: 54, r: 40, fill: '#FFFCF3' }),
+        Array.from({ length: 12 }, (_, tick) => {
+          const mark = tick === it.target
+          const [x1, y1] = point(tick, mark ? 29 : 33), [x2, y2] = point(tick, 38), [tx, ty] = point(tick, 24)
+          return h('g', null, h('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: mark ? '#E53935' : '#1B1240', 'stroke-width': mark ? 3 : 1.2 }),
+            h('text', { x: tx, y: ty, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 6, 'font-weight': 700, fill: mark ? '#E53935' : '#1B1240' }, tick))
+        }),
+        it.second >= 0 ? h('path', { d: 'M50 59L50 22', stroke: '#E53935', 'stroke-width': 2, transform: `rotate(${it.second * 30} 50 54)` })
+          : h('text', { x: 50, y: 56, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-weight': 900, fill: '#1B124040' }, '?'),
+        h('circle', { cx: 50, cy: 54, r: 2.5, fill: '#1B1240' })))
+  },
+  suitcase: it => h('div', { class: 'suitcase', role: 'img', 'aria-label': 'La maleta. ' + it.text }, h('i', { 'aria-hidden': 'true' }), h('b', null, it.text)),
+  siren: () => h('div', { class: 'siren', role: 'img', 'aria-label': 'Suena la alarma' }, h('i')),
+  secret: it => h('div', { class: 'secret' + (it.name ? '' : ' mine'), role: 'note', 'aria-label': (it.name ? it.name + ' sabía: ' : 'Tu chivatazo: ') + it.text }, h('small', null, it.name || '🤫 Tu chivatazo'), h('span', null, it.text)),
+  shredder: it => h('div', { class: 'shredder' + (it.shredded ? ' done' : ''), role: 'img', 'aria-label': it.shredded ? 'Triturado' : it.prize + ' monedas', style: `--shake:${(it.step % 2 ? -1 : 1) * Math.min(it.step, 30) * 0.35}px;--sink:${Math.min(it.step, 30) * 0.4}px` },
+    !it.shredded && h('span', { class: 'prize' }, it.prize + ' 💰'), h('span', { class: 'machine' }, h('i')), it.shredded && h('span', { class: 'strips' })),
+  corro: it => corro(it.people.map(p => ({ ...p, says: [p.name, p.tag].filter(Boolean).join(', ') })), 'CHAIR', false, h('span', { class: 'sky', 'aria-hidden': 'true' }, it.center)),
+  scores: it => {
+    const podium = it.podium && it.lines.length > 1 && it.lines.some(line => line.place > 0)
+    const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
+    const gain = line => line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null
+    const chip = line => h('div', { class: 'chip' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
+      h('span', { class: 'ptoken' + (line.place === 1 ? ' crown' : ''), style: `background:${line.color}` }, line.initial),
+      h('span', null, h('small', null, line.text), h('b', null, line.value)), gain(line))
+    // Sin puntos no hay escalón.
+    const top = podium ? it.lines.filter(line => line.place > 0).slice(0, 3) : []
+    const order = [top[1], top[0], top[2]].filter(Boolean)
+    return h('div', { class: 'scores' },
+      it.title && !podium && h('h3', null, it.title),
+      podium && h('div', { class: 'podium' }, order.map(line => h('div', { class: 'place p' + Math.min(3, line.place), role: 'img', 'aria-label': says(line) },
+        line.place === 1 && h('span', { class: 'crown' }, '👑'),
+        h('span', { class: 'ptoken' + (line.strong ? ' me' : ''), style: `background:${line.color}` }, line.initial),
+        h('b', null, line.text), h('small', null, line.value), gain(line), h('i', null, line.place)))),
+      h('div', { class: 'chips' }, it.lines.filter(line => !top.includes(line)).map(chip)))
+  },
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
   options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
     option((cell.mark || '').toLowerCase(), { class: cell.dim ? 'dim' : '', onclick: cell.act && (() => act(cell.act)) }, cell.text, cell.sub && h('small', null, cell.sub)))),
@@ -868,33 +2058,122 @@ const drawn = {
       const mark = picked && it.pick && !it.repeats ? 'CHOSEN' : cell.mark
       const onclick = it.pick ? () => pick(i) : cell.act && (() => act(cell.act))
       const sub = picked && it.numbered ? state.picks.indexOf(i) + 1 : it.repeats && state.last === i ? `${state.picks.length} de ${it.pick}` : cell.sub
-      const length = Math.max(1, [...cell.text].length)
+      // Lo que tiene varias palabras se reparte en dos líneas si la casilla es apaisada.
+      const words = cell.text.split(' ').map(word => [...word].length)
+      const length = Math.max(1, it.flat && words.length > 1 ? Math.max(...words, [...cell.text].length / 1.7) : [...cell.text].length)
       // La letra se calcula para que quepa siempre.
       const width = `(min(100vw, 600px) - 32px) / ${it.columns}`
-      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell'), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : colored(cell).slice(1) },
+      return h(onclick ? 'button' : 'div', { class: dressed({ ...cell, mark }, (it.thin ? 'cell thin' : it.flat ? 'cell flat' : 'cell') + (it.look ? ' ' + it.look : '') + (it.look === 'deck' && !cell.text ? ' back' : '')), onclick, 'aria-label': cell.says, 'aria-pressed': it.pick ? String(picked) : null, style: mark ? '' : it.look === 'slip' ? `--slip:${cell.color}` : colored(cell).slice(1) },
         cell.text && h('span', { style: `font-size:max(${it.thin ? 12 : 9}px, min(${it.thin ? 18 : it.flat ? 24 : 40}px, calc(${width} * ${Math.min(0.55, 1.4 / length).toFixed(3)})))` }, cell.text), sub && h('small', null, sub))
     }))
   },
-  balls: it => h('div', { class: 'balls' }, it.numbers.map(number => h('b', { style: `border-color:${it.color}` }, number)), h('strong', null, it.text)),
+  balls: it => {
+    // En las pantallas altas el bombo va encima y crece hasta llenar el hueco.
+    const tall = !it.small && innerHeight > 760, drum = height => drumPiece(it.numbers.join('-'), height)
+    return [tall && h('div', { class: 'bigdrum' }, drum('100%')), h('div', { class: 'balls' + (it.small ? ' small' : '') }, !tall && drum(it.small ? '64px' : '104px'), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
+      h('div', null, h('strong', null, it.text), it.before.length ? h('div', { class: 'before', role: 'img', 'aria-label': 'Antes: ' + it.before.join(', ') }, it.before.map(number => h('i', null, number))) : null))].filter(Boolean)
+  },
   // Cartón de papel, igual en el tema claro y en el oscuro.
-  ticket: (it, act) => h('div', { class: 'ticket', style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
+  ticket: (it, act) => h('div', { class: 'ticket' + (it.small ? ' small' : ''), style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
     h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:1px` }, it.cells.map(cell =>
       h(cell.act ? 'button' : 'div', { class: cell.mark === 'WRONG' ? 'missed' : cell.mark ? 'marked' : cell.text ? '' : 'gap', onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says }, cell.text && h('span', null, cell.text))))),
+  ring(it) {
+    const count = Math.max(1, it.cells.length), dot = Math.PI / (1.1 * count + Math.PI) * 100
+    const colors = { CHOSEN: ['#FFCB3D', '#1B1240'], RIGHT: ['#3FD3A5', '#1B1240'], WRONG: ['#E8857F', '#1B1240'] }
+    // La definición, dentro del corro y con la letra a medida.
+    const inner = (100 - dot * 2.2) * 0.8
+    const letter = it.text ? Math.min(6.4, inner * 0.78 / Math.sqrt(it.text.length)) : 0
+    return h('div', { class: 'ring', role: 'img', 'aria-label': [it.title, it.text, ...it.cells.map(cell => cell.says || cell.text)].filter(Boolean).join('. '), style: `--dot:${dot.toFixed(2)}%;--font:${(dot / 2).toFixed(2)}cqw` },
+      (it.title || it.text) && h('div', { class: 'middle', style: `width:${inner.toFixed(1)}%;height:${inner.toFixed(1)}%` }, it.title && h('b', null, it.title), it.text && h('p', { style: `font-size:max(12px, ${letter.toFixed(2)}cqw)` }, it.text)),
+      it.cells.map((cell, index) => {
+        const angle = 2 * Math.PI * index / count - Math.PI / 2, radius = (100 - dot) / 2
+        const [fill, ink] = colors[cell.mark] || ['#3E6CC9', '#fff']
+        return h('span', { class: cell.mark === 'CHOSEN' ? 'now' : '', style: `left:${(radius + radius * Math.cos(angle)).toFixed(2)}%;top:${(radius + radius * Math.sin(angle)).toFixed(2)}%;background:${fill};color:${ink}` }, cell.text)
+      }))
+  },
+  wheel: wheelPiece,
   letters(it) {
     const longest = Math.max(9, ...it.words.map(word => word.length))
-    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 32px - ${3 * longest}px) / ${longest}))` },
+    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(${innerHeight < 700 ? 25 : 32}px, calc((100vw - 52px - ${3 * longest}px) / ${longest}))` },
       it.words.map(word => h('div', null, [...word].map(letter => h('span', { class: letter === '_' ? 'hidden' : '' }, letter === '_' ? '' : letter)))))
   },
+  cards: (it, act, state) => {
+    if (it.hand) return handPiece(it, act, state)
+    const full = Math.min(innerWidth, 600) - 32 - (it.label ? 98 : 0)
+    const size = it.size === 0 ? 64 : it.size === 2 ? Math.max(130, Math.min(170, full * 0.45)) : 96
+    const width = Math.min(size, (full - 6 * (it.cards.length - 1)) / Math.max(1, it.cards.length))
+    const ids = cardIds(it.cards)
+    const row = h('div', { class: 'cards' + (it.squat ? ' squat' : ''), style: it.label ? 'justify-content:flex-start' : '' }, it.cards.map((card, i) => paperCard(card, width, {
+      key: ids[i], class: card.new && dealing(state, ids[i]) ? 'dealt' : '', onclick: card.act && (() => act(card.act)),
+    })))
+    return it.label ? h('div', { class: 'pdice' }, h('span', { class: 'who' }, it.label), row) : row
+  },
+  dice: dicePiece,
+  seats: seatsPiece,
+  speech: speechPiece,
+  piles: pilesPiece,
+  sea: seaPiece,
+  race: racePiece,
+  case: casePiece,
+  spots: (it, act) => {
+    // Las dos cartas se reparten el alto que haya: la que se toca, más grande.
+    const width = Math.min(innerWidth, 600) - 32, room_ = innerHeight - 110
+    const size = it.big ? Math.min(width * 0.92, room_ * 0.53, 380) : Math.min(width * 0.66, room_ * 0.355, 260)
+    // Mismo tamaño y giro que en la aplicación para cada símbolo.
+    const hash = text => { let value = 0; for (let i = 0; i < text.length; i++) value = (Math.imul(31, value) + text.charCodeAt(i)) | 0; return value }
+    return h('div', { class: 'spots', style: `width:${size}px;height:${size}px;--accent:${it.color}` }, it.cells.map((cell, i) => {
+      const seed = hash(cell.text)
+      const scale = 0.17 + (Math.abs(seed) % 7) * 0.012
+      const angle = (Math.abs(Math.trunc(seed / 7)) % 80) - 40
+      const turn = (i - 1) * 2 * Math.PI / (it.cells.length - 1) + 0.4
+      const [x, y] = i === 0 ? [0.5, 0.5] : [0.5 + 0.31 * Math.cos(turn), 0.5 + 0.31 * Math.sin(turn)]
+      const box = size * (scale + 0.06)
+      return h(cell.act ? 'button' : 'span', {
+        class: dressed(cell, 'spot'), onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says || cell.text,
+        style: `left:${size * x - box / 2}px;top:${size * y - box / 2}px;width:${box}px;height:${box}px;font-size:${size * scale}px`,
+      }, h('span', { style: `transform:rotate(${angle}deg)` }, cell.text))
+    }))
+  },
+  wires: wiresPiece,
+  push: (it, act) => h('div', { class: 'push' },
+    h('button', {
+      'aria-label': it.label, onclick: it.act && (() => act(it.act)), disabled: !it.act,
+      style: `--btn:${it.color};--btn-light:${mix(it.color, '#ffffff', 0.45)};--btn-dark:${mix(it.color, '#000000', 0.2)};--btn-edge:${mix(it.color, '#000000', 0.5)}`,
+    }, h('span', null, it.label)), it.count && lcd(it.count, it.sub)),
+  lamps: it => h('div', { class: 'metal lamps' }, it.lamps.map((lamp, i) => h('div', { role: 'img', 'aria-label': `Luz ${i + 1}: ${lamp.text}` },
+    h('i', { style: `--lamp:${lamp.color};--lamp-light:${mix(lamp.color, '#ffffff', 0.3)};--lamp-glow:${alpha(lamp.color, 0.28)}` }), lamp.text))),
+  display: it => lcd(it.text, it.sub),
+  keypad: keypadPiece,
   field: (it, act, state) => field(it.label, state.fields[it.id] || '', it.max, value => { state.fields[it.id] = it.number ? value.replace(/\D/g, '') : value }, it.number ? { inputmode: 'numeric' } : {}),
 }
 
+/** La mesa de cada juego, si su pantalla no pide otra. Las mismas que gameLook en la app. */
+const lookFor = name => (games[name] || {}).look
+
 /** Los juegos comunes traen su pantalla descrita, y en un torneo dentro va la de cada prueba. */
 function draw(name, view) {
-  if (view.ui) return blocks(view)
-  if (view.phase !== 'SERIES') return screens[name](view)
+  if (view.ui) { const screen = blocks(view); return { ...screen, look: screen.look || lookFor(name) } }
+  if (view.phase !== 'SERIES') return { look: lookFor(name), ...screens[name](view) }
   scope += view.step + '-'
   const screen = draw(view.game, view.mini)
   return { ...screen, game: view.game, step: [view.step, view.mini.phase, !!view.mini.done, screen.step].join() }
+}
+
+/** Alguien con el móvil en la frente: todos ven la palabra menos esa persona. */
+const forehead = () => h('svg', { class: 'forehead', viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+  h('circle', { cx: 50, cy: 60, r: 39, fill: '#0003' }), h('circle', { cx: 50, cy: 58, r: 38, fill: '#FFCB52' }),
+  [37, 63].map(x => [h('circle', { cx: x, cy: 62, r: 7.5, fill: '#fff' }), h('circle', { cx: x, cy: 58.5, r: 3.6, fill: '#1B1240' })]),
+  [26, 74].map(x => h('circle', { cx: x, cy: 73, r: 5, fill: '#FF7D6E55' })),
+  h('path', { d: 'M39 76Q50 87 61 76', stroke: '#1B1240', 'stroke-width': 2.8, 'stroke-linecap': 'round', fill: 'none' }),
+  h('g', { transform: 'rotate(-4 50 33)' }, h('rect', { x: 19, y: 17, width: 62, height: 31, rx: 4.5, fill: '#1B1240' }), h('rect', { x: 21, y: 19, width: 58, height: 27, rx: 3, fill: '#63BDFF' }),
+    h('text', { x: 50, y: 39.5, 'text-anchor': 'middle', 'font-family': 'Lilita, sans-serif', 'font-size': 19, fill: '#1B1240' }, '¿?')))
+
+/** El dilema, partido en dos mitades: roja y azul. La que va ganando empuja a la otra, como en la app. */
+function dilemma(options, votes, marks, onclick, details) {
+  const total = votes[0] + votes[1], share = total ? 50 + 16 * (votes[0] - votes[1]) / total : 50
+  return h('div', { class: 'dilemma' }, options.map((text, i) => h(onclick ? 'button' : 'div', { class: 'half ' + marks[i], style: `flex-grow:${i ? 100 - share : share}`, onclick: onclick && (() => onclick(i)) },
+    h('span', { class: 'big', style: `font-size:${text.length > 60 ? 20 : 25}px` }, text), details(i))),
+    h('b', { class: 'or', style: `top:${share}%` }, t.prefieres_or))
 }
 
 /** Cada juego recibe lo que ve este jugador y devuelve el contenido y los botones de abajo. */
@@ -905,34 +2184,34 @@ const screens = {
       scope = `mini${game.played}-`
       const [name, paint] = { DUEL: ['ESMORGA', duel], QUIZ: ['PREGUNTAS', starQuiz] }[game.phase] || [game.game, mini => draw(game.game, mini)]
       const screen = paint(view.mini)
-      return { ...screen, game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
+      return { ...screen, look: screen.look || lookFor(name), game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
     }
     const { phase } = game
     const step = [phase, game.turn, game.bonuses.length].join()
     const winners = view.winners.map(it => sideName(game, it)).join(', ')
     if (phase === 'REWARD' && game.tile === 'QUIZ') {
-      const star = h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(f(t.esmorga_quiz_star, sideName(game, game.turn % game.sides.length))), icon('STAR', 72))
+      const star = h('div', { class: 'card center', style: 'border-color:#FFCB3D' }, big(f(t.esmorga_quiz_star, sideName(game, game.turn % game.sides.length))), h('span', { class: 'medal' }, icon('STAR', 60)))
       return { step, content: [game.starWon ? star : big(t.esmorga_quiz_none), standings(game)], actions: hostContinues() }
     }
-    if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, null, game.gains)], actions: hostContinues() }
+    if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, game.gains, game.gains.some(Boolean))], actions: hostContinues() }
     if (phase === 'BONUS') {
       const bonus = party.bonuses[game.bonuses[0]]
       return {
         step,
         content: [
-          hint(t.esmorga_final), h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(bonus.title), icon(bonus.icon, 72)),
+          hint(t.esmorga_final), h('div', { class: 'card center', style: 'border-color:#FFCB3D' }, big(bonus.title), h('span', { class: 'medal' }, icon(bonus.icon, 56))),
           big(f(t.esmorga_bonus_star, winners)), standings(game),
         ],
         actions: hostContinues(),
       }
     }
     if (phase === 'END') {
-      const order = game.sides.map((_, i) => i).sort((a, b) => game.sides[b].stars - game.sides[a].stars || game.sides[b].coins - game.sides[a].coins)
-      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, order)], actions: hostContinues() }
+      celebrate()
+      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, null, true)], actions: hostContinues() }
     }
     if (phase === 'MOVE') {
       const roll = rolling(game, view.acts)
-      return { step: game.turn, content: [track(game, roll.walked, h('div', { class: 'dice' }, roll.faces.map(it => h('div', { class: 'die' }, it)))), standings(game)] }
+      return { step: game.turn, content: [track(game, roll.walked, h('div', { class: 'dice' }, roll.faces.map(it => h('div', { class: 'die', style: roll.spinning ? `transform:rotate(${it * 37 % 50 - 25}deg)` : '' }, it)))), standings(game)] }
     }
     const current = game.turn % game.sides.length
     const round = Math.floor(game.turn / game.sides.length) + 1
@@ -941,9 +2220,9 @@ const screens = {
       step: game.turn,
       content: [
         track(game, 0, land ? land.center : [
-          hint(round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), token(game, current, 48), hint(t.esmorga_turn), big(view.name),
+          hint(round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), token(game, current, 48), hint(t.esmorga_turn), big(view.name), round <= 2 && hint(f(t.esmorga_star_price, limits.starPrice)),
         ]),
-        land ? land.content : hint(f(t.esmorga_star_price, limits.starPrice)), standings(game),
+        land && land.content, standings(game),
       ],
       actions: !view.acts ? hint(f(t.esmorga_waiting, view.name)) : land ? land.actions : turnActions(game),
     }
@@ -962,12 +2241,13 @@ const screens = {
   BOMBA(view) {
     if (before('boom', view.phase) !== 'BOOM' && view.phase === 'BOOM') play('boom')
     if (before('holds', view.holds) === false && view.holds) play('turn')
-    if (view.phase === 'BOOM') return { content: [big(t.bomba_boom), hint(f(t.mini_bomba_had, view.name))], actions: hostContinues() }
+    if (view.phase === 'BOOM') return { content: [h('div', { class: 'blast' }, blast(), big(t.bomba_boom)), hint(f(t.mini_bomba_had, view.name))], actions: hostContinues() }
     return {
       step: view.holds,
       content: [
         big(view.holds ? t.mini_bomba_yours : f(t.mini_bomba_has, view.name)),
-        h('div', { class: 'card center' }, big(view.prompt), view.holds && icon('BOMBA', 96)),
+        h('div', { class: 'card center' }, big(view.prompt)),
+        bomb(!view.holds),
         hint(view.syllable ? t.mini_bomba_syllables : t.mini_bomba_categories),
       ],
       actions: view.holds && [
@@ -980,13 +2260,11 @@ const screens = {
     const shown = view.phase === 'RESULT'
     if (view.done) return { content: waiting(view.waiting) }
     const mark = i => !shown ? '' : view.answer === i ? 'right' : view.yours === i ? 'wrong' : ''
-    const dilemma = (text, i) => option(mark(i), { disabled: shown, onclick: () => send({ choice: i }) },
-      big(text), shown && view.answer === i && h('p', null, f(t.mini_prefieres_says, view.name)),
-      shown && view.voters[i].length > 0 && h('p', null, f(t.mini_prefieres_voters, view.voters[i].join(', '))))
     return {
       content: [
         shown ? big(f(t.mini_prefieres_hits, view.hits, view.guessers)) : view.chooses ? hint(f(t.mini_prefieres_choose, view.name)) : big(f(t.mini_prefieres_guess, view.name)),
-        dilemma(view.options[0], 0), hint(t.prefieres_or), dilemma(view.options[1], 1),
+        dilemma(view.options, shown ? view.voters.map(it => it.length) : [0, 0], [mark(0), mark(1)], shown ? null : i => send({ choice: i }), i => [
+          shown && view.answer === i && h('strong', null, f(t.mini_prefieres_says, view.name)), shown && view.voters[i].length > 0 && h('span', null, f(t.mini_prefieres_voters, view.voters[i].join(', ')))]),
       ],
       actions: shown && hostContinues(),
     }
@@ -998,7 +2276,7 @@ const screens = {
     return {
       step: clue,
       content: [
-        seconds(view.left), !view.guesses && card(view.word), big(view.gives ? f(t.frente_give, view.name) : f(t.frente_giver, giver)),
+        seconds(view.left), view.guesses ? forehead() : card(view.word), big(view.gives ? f(t.frente_give, view.name) : f(t.frente_giver, giver)),
         view.guesses && hint(t.frente_answer),
       ],
       actions: view.gives && h('div', { class: 'pair' }, button(t.frente_miss, () => send({ miss: true, clue })), mainButton(t.hit, () => send({ hit: true, clue }))),
@@ -1018,7 +2296,7 @@ const screens = {
           type: 'range', min: 0, max: 100, value: String(guess), 'aria-label': t.sintonia_dial,
           oninput: e => write('needle', +e.target.value), onchange: e => send({ needle: +e.target.value }),
         }),
-        h('div', { class: 'row', style: 'align-items:flex-start' }, title(left), h('h2', { style: 'text-align:right' }, right)),
+        h('div', { class: 'row', style: 'align-items:flex-start' }, h('h2', { style: 'flex:1 1 0' }, left), h('h2', { style: 'flex:1 1 0;text-align:right' }, right)),
         phase === 'RESULT' ? scores(view) : phase === 'CLUE' ? hint(view.guides ? t.sintonia_tell : f(t.codigo_thinking, view.name))
           : view.done ? waiting(view.waiting) : hint(f(t.sintonia_place, view.name)),
       ],
@@ -1033,18 +2311,18 @@ const screens = {
       return {
         step: 'end' + view.chain,
         content: [hint(f(t.telefono_count, view.chain + 1, view.chains)), big(f(t.telefono_chain, view.owner)), [...view.entries].reverse().map(it =>
-          panel(h('p', { class: 'soft' }, it.author), it.strokes ? pad(it.strokes) : title(it.text)))],
+          [author(it.author), it.strokes ? pad(it.strokes) : card(it.text)])],
         actions: hostContinues(),
       }
     }
-    if (view.done) return { content: waiting(view.waiting) }
+    if (view.done) return { content: [cans(), waiting(view.waiting)] }
     const key = 'step' + step
     if (step % 2 === 1) {
       const strokes = read(key, NO_STROKES)
       return {
         step,
         content: [
-          hint(f(t.telefono_step, step + 1, steps)), title(view.prompt.text),
+          hint(f(t.telefono_step, step + 1, steps)), h('div', { class: 'center' }, title(view.prompt.text)),
           pad(strokes, read('pen', 0), it => write(key, [...read(key, NO_STROKES), it])), penPicker(),
           button(t.undo, () => write(key, strokes.slice(0, -1)), { class: 'text', disabled: !strokes.length }),
         ],
@@ -1056,7 +2334,7 @@ const screens = {
       step,
       content: [
         hint(f(t.telefono_step, step + 1, steps)),
-        view.prompt ? pad(view.prompt.strokes) : big(t.telefono_write),
+        view.prompt ? pad(view.prompt.strokes) : [cans(), big(t.telefono_write)],
         field(view.prompt ? t.telefono_what : t.telefono_phrase, text, 100, it => write(key, it)),
         !view.prompt && button(t.telefono_idea, () => write(key, ideas[Math.floor(Math.random() * ideas.length)]), { class: 'text' }),
       ],
@@ -1064,14 +2342,14 @@ const screens = {
     }
   },
 
-  PREGUNTAS(view) { return quiz(view, view.race) },
-  GATILLO(view) { return quiz(view, true) },
+  PREGUNTAS(view) { return { look: 'show', ...quiz(view, view.race) } },
+  GATILLO(view) { return { look: 'show', ...quiz(view, true) } },
 
   RESPUESTAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
-    const top = [roundOf(view), title(view.question)]
+    const top = [roundOf(view), !view.done && view.phase !== 'WRITE' ? h('div', { class: 'card small' }, big(view.question)) : card(view.question)]
     if (view.done) return { content: [top, waiting(view.waiting)] }
     if (view.phase === 'WRITE') {
       return {
@@ -1084,38 +2362,48 @@ const screens = {
     }
     if (view.phase === 'VOTE') {
       return {
-        content: [top, hint(t.respuestas_vote), view.options.map((it, i) => button(it.text, () => send({ vote: i }), { disabled: it.mine }))],
+        content: [top, hint(t.respuestas_vote), h('div', { class: 'answers' }, view.options.map((it, i) => h('button', { class: 'acard', onclick: () => send({ vote: i }), disabled: it.mine }, h('b', null, it.text))))],
       }
     }
     // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
     const options = [...view.options.filter(it => !it.authors.length), ...view.options.filter(it => it.authors.length)]
     return {
-      content: [top, options.map(it => option(!it.authors.length ? 'right' : it.yours ? 'wrong' : '', {},
-        title(it.text),
-        h('p', null, it.authors.length ? f(t.respuestas_lie, it.authors.join(', ')) : t.respuestas_truth),
-        it.voters.length > 0 && h('p', null, f(t.respuestas_voters, it.voters.join(', '))),
-      )), scores(view)],
+      content: [top, h('div', { class: 'answers' }, options.map(it => {
+        const truth = !it.authors.length
+        const says = [it.text, truth ? t.respuestas_truth : f(t.respuestas_lie, it.authors.join(', ')), it.voters.length && f(t.respuestas_voters, it.voters.join(', '))].filter(Boolean).join('. ')
+        // La verdadera lleva un sello verde y cada trola el de quien la escribió, con las fichas de quienes picaron.
+        return h('div', { class: 'acard ' + (truth ? 'truth' : 'lie'), role: 'img', 'aria-label': says },
+          h('i', { class: 'stamp' }, truth ? '✓ ' + t.respuestas_truth_stamp : '🤥 ' + it.authors.join(', ')), h('b', null, it.text),
+          it.voterIds.length > 0 && h('span', { class: 'fell' }, it.voterIds.map((seat, j) => h('span', { class: 'ptoken', style: `background:${party.sides[seat % party.sides.length]}` }, initialOf(it.voters[j])))))
+      })), scores(view)],
       actions: hostContinues(),
     }
   },
 
   REBANO(view) {
-    if (view.phase === 'END') return { content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view)], actions: hostContinues() }
+    // El rebaño, como en la app: la oveja de cada uno con su lazo, y la negra con quien la tiene.
+    const sheep = (i, extra) => ({ name: view.names[i], color: party.sides[i % party.sides.length], me: i === view.me, black: i === view.blackId, says: view.names[i], ...extra })
+    const flock = answered => corro(view.names.map((_, i) => sheep(i, { check: answered && answered.includes(i) })), 'SHEEP', false, null)
+    const lamb = i => h('div', { class: 'lamb' + (i === view.me ? ' me' : '') }, seatDrawing('SHEEP', sheep(i)), h('span', null, view.names[i]))
+    const sign = h('h2', { class: 'sign' }, view.question)
+    if (view.phase === 'END') return celebrate(), { look: 'meadow', content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view, true), h('div', { class: 'flock' }, view.names.map((_, i) => lamb(i)))], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
     // Sin meta es una sola pregunta del Modo Esmorga.
-    const top = [view.rounds !== 1 && hint(f(t.round, view.round)), title(view.question)]
-    if (view.done) return { content: [top, waiting(view.waiting)] }
+    const top = [view.rounds !== 1 && hint(f(t.round, view.round)), sign]
     if (view.phase === 'WRITE') {
       return {
-        content: [top, field(t.rebano_answer, answer, 40, it => write(key, it)), hint(view.goal > 0 ? f(t.rebano_help, view.goal) : t.rebano_help_once)],
-        actions: mainButton(t.done, () => send({ answer }), !answer.trim()),
+        look: 'meadow',
+        content: [top, !view.done && [field(t.rebano_answer, answer, 40, it => write(key, it)), hint(view.goal > 0 ? f(t.rebano_help, view.goal) : t.rebano_help_once)], flock(view.answered)],
+        actions: !view.done && mainButton(t.done, () => send({ answer }), !answer.trim()),
       }
     }
     return {
+      look: 'meadow',
       content: [
         top,
-        view.groups.map(it => option(it.wins ? 'right' : '', {}, title(it.text), h('p', null, it.names.join(', ')))),
+        view.groups.map(it => h('div', { class: 'pen' + (it.wins ? ' wins' : '') }, h('h3', null, (it.wins ? '✓ ' : '') + it.text),
+          h('div', { class: 'flock' }, it.ids.map(lamb)))),
         view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), view.tied && hint(t.rebano_tied), scores(view)],
       ],
       actions: hostContinues(),
@@ -1124,15 +2412,23 @@ const screens = {
 
   PISTA(view) {
     const { phase, guesses, word } = view
+    // Las pistas en carteles de mesa, como en la app. Las repetidas se tumban tachadas.
+    const tents = (list, { toggle, lift } = {}) => h('div', { class: 'tents' + (lift ? ' lift' : '') }, list.map((it, i) =>
+      h(toggle ? 'button' : 'div', {
+        class: ['tent', it.back && 'back', it.dim && 'dim', it.valid === false && 'struck'].filter(Boolean).join(' '), onclick: toggle && (() => toggle(i)),
+        style: `--c:${it.seat == null ? 'var(--game)' : party.sides[it.seat % party.sides.length]};animation-delay:${250 + i * 300}ms`,
+        role: toggle ? 'switch' : 'img', 'aria-checked': toggle ? String(it.valid !== false) : null, 'aria-label': (it.says || it.text) + (it.valid === false ? ', ' + t.pista_repeated : ''),
+      }, h('b', null, it.text))))
     if (phase === 'END') {
-      return { content: [big(plural(t.hits, view.hits)), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
+      celebrate()
+      return { content: [big(plural(t.hits, view.hits)), bulbs(view.hits, view.rounds), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
     }
     if (phase === 'RESULT') {
-      return { content: [roundOf(view), big(view.lastHit ? t.hit : t.miss), card(word), hint(f(t.hits_so_far, plural(t.hits, view.hits)))], actions: hostContinues() }
+      return { content: [roundOf(view), bulbs(+view.lastHit, 1), big(view.lastHit ? t.hit : t.miss), h('p', { class: 'answer' }, word), hint(f(t.hits_so_far, plural(t.hits, view.hits)))], actions: hostContinues() }
     }
     const top = [roundOf(view), guesses ? big(t.pista_you_guess) : hint(f(t.pista_guesser, view.guesser))]
     if (phase === 'WRITE') {
-      if (guesses || view.done) return { content: [top, waiting(view.waiting)] }
+      if (guesses || view.done) return { content: [top, tents(view.writers.map(it => ({ text: it.done ? '✓' : '…', seat: it.seat, says: it.name, back: true, dim: !it.done })))] }
       const clues = Array.from({ length: view.cluesEach }, (_, i) => read(`clue${view.round}-${i}`, ''))
       const errors = clues.map(it => clueError(it, word))
       return {
@@ -1144,17 +2440,16 @@ const screens = {
       }
     }
     if (phase === 'REVIEW') {
-      if (guesses) return { content: [top, hint(t.pista_reviewing)] }
+      if (guesses) return { content: [top, hint(t.pista_reviewing), tents(Array.from({ length: view.count }, () => ({ text: '?', back: true })))] }
       return {
-        content: [top, card(word), hint(f(t.pista_review_help, view.guesser)), view.clues.map((it, i) =>
-          button(it.text, () => send({ toggle: i }), { class: it.valid ? '' : 'struck' }))],
+        content: [top, card(word), hint(f(t.pista_review_help, view.guesser)), tents(view.clues, { toggle: i => send({ toggle: i }) })],
         actions: mainButton(f(t.pista_show, view.guesser), () => send({ show: true })),
       }
     }
     return {
       content: [
         top, !guesses && card(word), hint(view.clues.length ? t.pista_guess : t.pista_none),
-        view.clues.map(it => h('div', { class: 'card quiet' }, big(it.text))),
+        tents(view.clues, { lift: !reduced() }),
       ],
       actions: judge({ caught: guesses }),
     }
@@ -1163,7 +2458,7 @@ const screens = {
   DIBUJA(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     if (view.phase === 'RESULT') {
-      return { content: [roundOf(view), card(view.word), scores(view), view.scored && hint(f(t.dibuja_points, view.drawer)), pad(view.strokes)], actions: hostContinues() }
+      return { content: [roundOf(view), big(view.word), pad(view.strokes, 0, null, true), scores(view), view.scored && hint(f(t.dibuja_points, view.drawer))], actions: hostContinues() }
     }
     const key = 'strokes' + view.turn
     const strokes = read(key, NO_STROKES)
@@ -1177,15 +2472,16 @@ const screens = {
     }
     return {
       step: 'turn' + view.turn,
+      turn: view.draws ? { kind: 'YOU', text: t.dibuja_you } : { kind: 'WAIT', text: f(t.dibuja_draws, view.drawer) },
       content: [
-        h('div', { class: 'row' }, h('div', null, !view.draws && hint(f(t.dibuja_draws, view.drawer)), big(view.word)), countdown(view.turn, limits.dibujaSeconds)),
+        countdown(view.turn, limits.dibujaSeconds), view.knows ? big(view.word) : letterSlots(view.word),
         view.draws ? [
           pad(strokes, read('pen', 0), it => update([...read(key, NO_STROKES), it])), penPicker(),
           h('div', { class: 'row' },
             button(t.dibuja_change, () => send({ change: true }), { class: 'text', disabled: strokes.length > 0 }),
             button(t.undo, () => update(strokes.slice(0, -1)), { class: 'text small', disabled: !strokes.length })),
-        ] : pad(view.strokes),
-        view.guesses.map(it => hint(it.hit ? f(t.dibuja_guessed, it.name) : `${it.name}: ${it.text}`)),
+        ] : pad(view.strokes, 0, null, 'fit'),
+        guessChips(view.guesses),
       ],
       actions: !view.knows && h('form', { class: 'row', onsubmit: guess },
         h('input', {
@@ -1198,19 +2494,21 @@ const screens = {
 
   CATEGORIAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
-    if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view)], actions: hostContinues() }
+    if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view, true)], actions: hostContinues() }
+    // La letra dibujada a rotulador y una hoja de cuaderno, como en la app.
+    const letter = big => h('div', { class: 'drawn' + (big ? '' : ' small'), role: 'heading', 'aria-level': 2 }, view.letter)
     if (view.phase === 'WRITE') {
       const key = 'draft' + view.round
       const draft = read(key, view.categories.map(() => ''))
       const fits = it => normalized(it).startsWith(view.letter.toLowerCase())
       return {
         content: [
-          h('div', { class: 'row' }, big(view.letter), countdown(view.round, view.seconds)),
-          view.categories.map((category, i) => field(category, draft[i], 30, value => {
+          letter(true), countdown(view.round, view.seconds),
+          h('div', { class: 'sheet' }, view.categories.map((category, i) => field(category, draft[i], 30, value => {
             const next = draft.map((it, j) => j === i ? value : it)
             send({ draft: next })
             write(key, next)
-          }, { class: draft[i].trim() && !fits(draft[i]) ? 'wrong' : '', enterkeyhint: 'next' })),
+          }, { class: draft[i].trim() && !fits(draft[i]) ? 'wrong' : '', enterkeyhint: 'next' }))),
         ],
         actions: mainButton(t.categorias_stop, () => send({ draft, stop: true }), !draft.every(fits)),
       }
@@ -1219,12 +2517,11 @@ const screens = {
       step: view.category,
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
-        big(view.category), hint(view.two ? t.categorias_review_two : t.categorias_review),
-        view.answers.map((it, i) => h('button', { class: 'answer', disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
-          h('div', { class: 'row' },
-            h('div', null, title(it.text || '—'), h('p', { class: 'soft' }, it.name),
-              it.objections > 0 && h('p', { class: 'error' }, plural(t.categorias_objections, it.objections))),
-            title(String(it.points))))),
+        h('div', { class: 'row center' }, h('span', { style: 'flex:none' }, letter(false)), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
+        h('div', { class: 'sheet' }, view.answers.map((it, i) => h('button', { class: 'line' + (it.objections > 0 ? ' struck' : ''), disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
+          h('span', { class: 'ptoken', style: `background:${party.sides[i % party.sides.length]}` }, initialOf(it.name)),
+          h('span', { class: 'said' }, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
+          h('i', null, it.points)))),
       ],
       actions: hostContinues(),
     }
@@ -1236,30 +2533,31 @@ const screens = {
     else if (view.fulfilled > doneBefore) play('hit')
     const hull = [h('p', null, t.caos_hull), bar(view.hull, 100)]
     if (view.phase === 'READY') {
-      return { content: [big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
+      return { content: [rocket(false), big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
     }
     if (view.phase === 'END') {
-      return { content: [big(t.caos_end), hint(f(t.caos_reached, view.level)), hint(plural(t.caos_total, view.total))], actions: hostContinues() }
+      return { content: [rocket(true), big(t.caos_end), hint(f(t.caos_reached, view.level)), hint(plural(t.caos_total, view.total))], actions: hostContinues() }
     }
     const { name, kind, value, id, ms } = view.order
     const order = kind === 'BUTTON' ? f(t.caos_press, name) : kind === 'LEVEL' ? f(t.caos_set, name, value) : f(value ? t.caos_turn_on : t.caos_turn_off, name)
     return {
       content: [
-        h('div', { class: 'pinned' }, h('div', { class: 'card', style: 'min-height:126px' }, h('h2', { class: 'big', style: 'font-size:28px' }, order)),
+        h('div', { class: 'pinned' }, h('div', { class: 'lcd' }, h('div', { class: 'order' }, order)),
           h('div', { class: 'bar' }, h('div', { class: 'fuse', key: id, style: `animation-duration:${ms}ms` }))),
         view.level === 1 && hint(t.caos_say),
         h('div', { class: 'row' }, h('div', null, hull), h('div', { style: 'flex:1' }, h('p', null, f(t.caos_level, view.level)), bar(view.done, view.goal))),
-        view.panel.map((it, i) => {
+        // Los mandos, de dos en dos, en placas de metal con su etiqueta, como en la app.
+        h('div', { class: 'controls' }, view.panel.map((it, i) => {
           // «el tostador orbital» se rotula «Tostador orbital».
           const label = it.name.slice(it.name.indexOf(' ') + 1).replace(/^./, c => c.toUpperCase())
           const set = value => () => send({ control: i, value })
-          if (it.kind === 'LEVEL') {
-            return panel(h('strong', null, label), h('div', { class: 'levels' }, [0, 1, 2, 3].map(n => choice(n, set(n), n === it.value))))
-          }
-          return panel(h('div', { class: 'row' }, h('strong', null, label), it.kind === 'BUTTON'
-            ? button(t.caos_button, set(0), { class: 'main small', 'aria-label': label })
-            : button(it.value ? t.web_on : t.web_off, set(it.value ? 0 : 1), { class: it.value ? 'main small' : 'small', 'aria-label': label, 'aria-pressed': String(!!it.value) })))
-        }),
+          const control = it.kind === 'LEVEL'
+            ? h('div', { class: 'levels' }, [0, 1, 2, 3].map(n => h('button', { class: 'key' + (n === it.value ? ' lit' : ''), 'aria-label': `${label}: ${n}`, 'aria-pressed': String(n === it.value), onclick: set(n) }, n)))
+            : it.kind === 'BUTTON'
+              ? h('button', { class: 'round', 'aria-label': `${t.caos_button}: ${label}`, onclick: set(0) }, h('span'))
+              : h('button', { class: 'lever' + (it.value ? ' on' : ''), role: 'switch', 'aria-checked': String(!!it.value), 'aria-label': label, title: it.value ? t.web_on : t.web_off, onclick: set(it.value ? 0 : 1) }, h('span'), h('i'))
+          return h('div', { class: 'plate' }, h('b', null, label.toUpperCase()), control)
+        })),
       ],
     }
   },
@@ -1267,6 +2565,19 @@ const screens = {
   IMPOSTOR(view) {
     const { phase, word } = view
     const spy = view.mode === 'SPY'
+    const faces = { INNOCENT: '😇', UNDERCOVER: '🎭', BLANK: '🕵️' }
+    const face = it => h('span', { class: 'sky', 'aria-hidden': 'true' }, it)
+    // Todos alrededor de la mesa, como en la app: quien empieza lleva el micro y al final se descubren los impostores.
+    const table = (center, { revealed, impostors = [] } = {}) => {
+      const last = view.outs[view.outs.length - 1]
+      return corro(view.people.map((person, i) => {
+        const tag = impostors.includes(i) ? '🕵️' : revealed && i === last ? faces[revealed] : phase === 'TALK' && i === view.first ? '🎤' : ''
+        return {
+          name: person.name, color: party.sides[i % party.sides.length], out: person.out && i !== last, me: i === view.me,
+          chosen: phase === 'OUT' && i === last, tag, says: [person.name, tag === '🎤' && f(t.starts, person.name), tag === '🕵️' && t.impostor_tag].filter(Boolean).join('. '),
+        }
+      }), 'CHAIR', false, center)
+    }
     const secret = () => [
       secretCard(word || (spy ? t.impostor_you_spy : t.impostor_you), view.theme),
       hint(view.mode === 'UNDERCOVER' ? t.impostor_secret_undercover
@@ -1290,27 +2601,32 @@ const screens = {
       return {
         content: [
           spy && clock(view.left), big(f(t.starts, view.starts)), hint(spy ? t.impostor_spy_talk : t.impostor_talk),
-          view.alive ? peek('peek', [secret(), spy && !word && button(t.impostor_spy_say, () => write('guessing', true))]) : hint(t.aldea_you_are_out),
+          table(view.alive ? tableCard(word || (spy ? t.impostor_you_spy : t.impostor_you), word ? '' : view.theme) : face('👀')),
+          !view.alive && hint(t.aldea_you_are_out),
+          view.alive && spy && !word && button(t.impostor_spy_say, () => write('guessing', true)),
           spy && panel(title(t.impostor_places), h('p', null, view.places.join(' · '))),
         ],
         actions: hint(f(t.room_host_starts_vote, hostName())),
       }
     }
     if (phase === 'VOTE') {
-      return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), spy && hint(t.impostor_spy_one_vote)] }
+      return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), spy && hint(t.impostor_spy_one_vote), table(face('👀'))] }
     }
     if (phase === 'OUT') {
       const roles = { INNOCENT: t.impostor_was_innocent, UNDERCOVER: t.impostor_was_undercover, BLANK: t.impostor_was_blank }
-      return { content: [big(view.name), hint(roles[view.role])], actions: hostContinues() }
+      // Un momento de suspense antes de saber qué era, como en la app.
+      const key = 'out' + view.outs.length
+      const shown = reduced() || read(key)
+      if (!shown && firstTime(key)) setTimeout(() => { write(key, true); play(view.role === 'INNOCENT' ? 'foul' : 'hit') }, 1600)
+      return { step: key + shown, content: [big(view.name), table(face(shown ? faces[view.role] : '🥁'), { revealed: shown && view.role }), shown && hint(roles[view.role])], actions: hostContinues() }
     }
     if (phase === 'GUESS') return { content: [big(t.impostor_guess_title), big(view.name), hint(t.impostor_guess_hint)], actions: judge(view) }
     const { impostors } = view
     return {
       content: [
-        big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
-        card(view.answer),
-        panel(view.decoy && h('p', null, f(t.impostor_decoy, view.decoy)),
-          h('p', null, spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors))),
+        celebrate(), big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
+        h('p', { class: 'answer' }, view.answer), view.decoy && hint(f(t.impostor_decoy, view.decoy)), hint(spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors)),
+        table(face(view.groupWins ? '🎉' : '🕵️'), { impostors: view.impostorIds }),
         view.said && hint(f(t.impostor_spy_said, view.said)),
       ],
       actions: hostContinues(),
@@ -1320,7 +2636,7 @@ const screens = {
   ARTISTA(view) {
     const { phase, word, strokes } = view
     const dot = player => h('span', { class: 'dot', style: `background:${pens[player].color}` })
-    const names = () => h('div', { class: 'grid2' }, view.names.map((it, i) => h('div', { class: 'turn' }, dot(i), it)))
+    const names = (now, fakes = []) => h('div', { class: 'legend' }, view.names.map((it, i) => h('span', { class: i === now ? 'now' : fakes.includes(it) ? 'fake' : '' }, dot(i), fakes.includes(it) ? '🎭 ' + it : it)))
     const secret = () => [secretCard(word || t.artista_you, view.theme), hint(word ? t.artista_secret : t.artista_secret_fake)]
     if (phase === 'DEAL') {
       if (view.done) return { content: waiting(view.waiting) }
@@ -1331,22 +2647,22 @@ const screens = {
       const draft = view.draws ? read(key, NO_STROKES) : view.draft
       const change = it => { send({ draft: it }); write(key, it) }
       return {
+        turn: view.draws ? { kind: 'YOU', text: t.artista_room_draw } : { kind: 'WAIT', text: f(t.dibuja_draws, view.name) },
         content: [
-          h('div', { class: 'turn' }, dot(view.player), big(view.name)),
           pad([...strokes, ...draft], view.player, view.draws && !draft.length ? it => change([it]) : null),
-          hint(view.draws ? t.artista_room_draw : t.artista_watch), peek('peek', secret()),
+          names(view.player), peek('peek', secret()),
         ],
         actions: view.draws && h('div', { class: 'pair' },
           button(t.undo, () => change(NO_STROKES), { disabled: !draft.length }), mainButton(t.done, () => send({ done: draft }), !draft.length)),
       }
     }
-    if (phase === 'VOTE') return { content: [big(t.vote_title), pad(strokes), names(), hint(f(t.room_vote_hint, hostName()))] }
-    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes), names()], actions: judge(view) }
+    if (phase === 'VOTE') return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), pad(strokes, 0, null, true), names()] }
+    if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes, 0, null, true), names()], actions: judge(view) }
     return {
       content: [
-        big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
-        hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), card(view.answer),
-        hint(list(t.artista_were, view.fakes)), pad(strokes), names(),
+        celebrate(), big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
+        hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), h('p', { class: 'answer' }, view.answer),
+        hint(list(t.artista_were, view.fakes)), pad(strokes, 0, null, true), names(-1, view.fakes),
       ],
       actions: hostContinues(),
     }
@@ -1370,7 +2686,7 @@ const screens = {
     }
     const color = view.opened >= 0 && view.colors[view.opened]
     const opened = color && hint(f(color === 'TRAP' ? t.codigo_opened_trap : color === 'NEUTRAL' ? t.codigo_opened_neutral : t.codigo_opened, view.words[view.opened], inText(color)))
-    if (phase === 'END') return { content: [big(f(t.codigo_winner, inText(view.winner))), opened, board(view, true), legend()], actions: hostContinues() }
+    if (phase === 'END') return celebrate(), { content: [big(f(t.codigo_winner, inText(view.winner))), opened, board(view, true), legend()], actions: hostContinues() }
     const plays = view.team === view.yourTeam
     const clues = phase === 'PASS' && plays && isGuide
     const guesses = phase === 'GUESS' && plays && !isGuide
@@ -1399,69 +2715,92 @@ const screens = {
   ALDEA(view) {
     const { phase, alive } = view
     const role = it => t.aldea_roles[it]
+    const icons = { WOLF: '🐺', SEER: '🔮', DOCTOR: '💊', HUNTER: '🏹', ROBBER: '💰', TROUBLEMAKER: '📢', VILLAGER: '🏡' }
     const target = it => send({ target: it })
-    const targets = () => view.targets.map(it => choice(it.by && it.by.length ? `${it.name}\n← ${it.by.join(', ')}` : it.name, () => target(it.id), it.chosen))
     const mates = () => view.wolves.length > 0 && hint(f(t.aldea_mates, view.wolves.join(', ')))
     const shot = view.shot.map(it => hint(f(t.aldea_shot, it.name, role(it.role))))
+    const sky = (night, text) => [skyDrawing(night), text && h('span', null, text)]
+    // La aldea vista desde arriba, como en la app: una casa por persona.
+    const village = (night, center, { choose, votes, roles } = {}) => {
+      const targets = Object.fromEntries((view.targets || []).map(it => [it.id, it]))
+      const known = roles ? Object.fromEntries(view.roles.map(it => [it.id, it.role])) : {}
+      const ballots = votes ? view.votes : []
+      return corro(view.people.map((person, i) => {
+        const aim = targets[i]
+        const by = [...((aim && aim.byIds) || []), ...ballots.filter(it => it.target === i).map(it => it.voter)]
+        const shown = known[i] || person.role || ((view.mates || []).includes(i) ? 'WOLF' : i === view.me && night && phase === 'NIGHT' ? view.role : '')
+        return {
+          name: person.name, color: party.sides[i % party.sides.length], out: person.out, me: i === view.me, chosen: aim && aim.chosen,
+          tag: shown && icons[shown], marks: by.map(it => party.sides[it % party.sides.length]), check: (view.voters || []).includes(i),
+          says: [person.name, shown && role(shown), by.length && f(t.aldea_voted_by, by.map(it => view.people[it].name).join(', '))].filter(Boolean).join('. '),
+          onclick: aim && choose ? () => target(i) : null,
+        }
+      }), 'HOUSE', night, center)
+    }
     if (phase === 'DEAL') {
-      if (view.done) return { content: waiting(view.waiting) }
+      if (view.done) return { look: 'night', content: waiting(view.waiting) }
       return {
-        content: [hint(t.room_secret), card(role(view.role)), hint(t.aldea_role_help[view.role]), mates()],
+        look: 'night',
+        content: [hint(t.room_secret), h('div', { class: 'card flip' }, big(role(view.role)), h('div', { class: 'role', 'aria-hidden': 'true' }, icons[view.role])), hint(t.aldea_role_help[view.role]), mates()],
         actions: mainButton(t.done, () => send({ done: true })),
       }
     }
     if (phase === 'NIGHT') {
       const seen = view.seen
       return {
+        look: 'night',
         step: 'night' + view.night + view.done,
         content: [
-          big(f(t.aldea_night, view.night)), shot,
+          shot,
           !alive ? hint(t.aldea_you_are_out) : view.done ? hint(t.aldea_sleeping)
             : seen ? card(f(t.aldea_role_of, seen.name, seen.wolf ? role('WOLF') : t.aldea_not_wolf))
-              : [hint(view.role === 'WOLF' && !view.wolves.length ? t.aldea_wolf_alone : t.aldea_room_night[view.role]), mates(), targets()],
+              : hint(view.role === 'WOLF' && !view.wolves.length ? t.aldea_wolf_alone : t.aldea_room_night[view.role]),
+          (!seen || view.done) && village(true, sky(true, f(t.aldea_night, view.night)), { choose: alive && !view.done }),
         ],
         actions: seen && !view.done && mainButton(t.done, () => send({ done: true })),
       }
     }
     if (phase === 'DAWN') {
       return {
+        look: 'meadow',
         content: [
-          big(t.aldea_dawn), !view.fallen.length && hint(t.aldea_nobody_died),
-          view.fallen.map(it => [hint(f(t.aldea_died, it.name)), hint(f(t.aldea_was, role(it.role)))]),
+          village(false, sky(false, t.aldea_dawn)), !view.fallen.length && hint(t.aldea_nobody_died),
+          view.fallen.map(it => hint(f(t.aldea_died, it.name) + ' ' + f(t.aldea_was, role(it.role)))),
         ],
         actions: hostContinues(),
       }
     }
     if (phase === 'HUNTER') {
-      return { content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), view.shoots && targets()] }
+      return { look: 'meadow', content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), village(false, h('span', { class: 'sky', 'aria-hidden': 'true' }, '🏹'), { choose: view.shoots })] }
     }
     if (phase === 'DAY') {
       const key = 'role' + view.night
       return {
+        look: 'meadow',
         content: [
-          big(t.aldea_day), shot, hint(t.aldea_debate),
-          alive ? [title(t.aldea_vote), targets(), button(read(key) ? role(view.role) : t.aldea_see_role, () => write(key, !read(key)), { class: 'text' })]
-            : hint(t.aldea_you_are_out),
-          hint(f(t.aldea_votes_missing, view.waiting.join(', '))),
+          shot, hint(alive ? t.aldea_vote : t.aldea_you_are_out), village(false, sky(false, t.aldea_day), { choose: alive }), hint(t.aldea_debate),
+          alive && button(read(key) ? role(view.role) : t.aldea_see_role, () => write(key, !read(key)), { class: 'text' }),
         ],
         actions: alive && choice(t.aldea_nobody, () => target(-1), view.nobody),
       }
     }
     if (phase === 'OUT') {
       return {
+        look: 'meadow',
         content: [
           !view.fallen.length && big(t.aldea_nobody_out),
           view.fallen.map(it => [big(it.name), hint(f(t.aldea_voted_out, role(it.role)))]),
-          panel(view.votes.map(it => h('p', null, f(t.aldea_vote_of, it.name, it.voted || t.aldea_nobody)))),
+          village(false, h('span', { class: 'sky', 'aria-hidden': 'true' }, '🗳️'), { votes: true }),
         ],
         actions: hostContinues(),
       }
     }
     return {
+      look: view.villageWins ? 'meadow' : 'night',
       content: [
-        big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
+        celebrate(), big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
+        village(!view.villageWins, h('span', { class: 'sky', 'aria-hidden': 'true' }, view.villageWins ? '🏡' : '🐺'), { roles: true }),
         hint(view.villageWins ? t.aldea_village_why : t.aldea_wolves_why),
-        panel(view.roles.map(it => h('p', null, f(t.aldea_role_of, it.name, role(it.role))))),
       ],
       actions: hostContinues(),
     }
@@ -1508,6 +2847,7 @@ function outside() {
 let lastStep = ''
 function render() {
   ticking = false
+  clockFace = null
   scope = ''
   const inside = status === 'CONNECTED' && room
   const playing = inside && room.game && room.view
@@ -1517,8 +2857,12 @@ function render() {
   const game = inside && room.game && games[screen.game || room.game]
   const view = game && room.view || {}
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
+  const app = document.getElementById('app')
+  if (screen.look) app.className = screen.look
+  else app.removeAttribute('class')
   patch(document.getElementById('app'), [
-    h('header', null, game && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
+    h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
+      clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), clockFace.text),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),

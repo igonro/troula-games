@@ -1,17 +1,29 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import io.github.igonro.troulagames.Impostor.Phase
+import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -76,6 +88,9 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
         val view = JSONObject().put("phase", phase.name).put("mode", game.mode.name).put("alive", player in game.alive)
             // Sin palabra, quien mira es el impostor. Si es un encubierto, no se le dice.
             .put("word", game.secretOf(player)).put("theme", if (game.secretOf(player).isEmpty()) game.hint else "")
+            // Todos alrededor de la mesa, para señalar a quién se echa.
+            .put("me", player).put("first", game.nextToTalk).put("outs", JSONArray(game.out))
+            .put("people", JSONArray(names.indices.map { JSONObject().put("name", names[it]).put("out", it !in game.alive) }))
         when (phase) {
             Phase.DEAL -> view.put("done", player in ready).put("waiting", JSONArray((names.indices - ready).map(names::get)))
             Phase.TALK -> view.put("starts", names[game.nextToTalk]).put("left", left).put("places", JSONArray(game.places))
@@ -85,6 +100,7 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
             Phase.GUESS -> view.put("name", names[game.out.last()]).put("caught", player == game.out.last())
             Phase.END -> view.put("groupWins", game.groupWins).put("outnumbered", game.outnumbered).put("answer", game.word).put("decoy", game.decoy)
                 .put("impostors", JSONArray(game.impostors)).put("said", said)
+                .put("impostorIds", JSONArray(names.indices.filter { game.roles[it] != ImpostorRole.INNOCENT }))
         }
         return view
     }
@@ -107,6 +123,7 @@ fun ImpostorScreen(play: RoomPlay) {
         playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, done, guessing),
+        look = "felt",
         actions = {
             when (phase) {
                 Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })
@@ -152,14 +169,16 @@ fun ImpostorScreen(play: RoomPlay) {
                 }
                 Headline(stringResource(R.string.starts, view.getString("starts")))
                 Hint(stringResource(if (spy) R.string.impostor_spy_talk else R.string.impostor_talk))
-                if (view.getBoolean("alive")) {
-                    Peek {
-                        ImpostorSecret(mode, word, view.getString("theme"))
-                        if (spy && word.isEmpty()) SecondaryButton(stringResource(R.string.impostor_spy_say), { guessing = true })
+                val alive = view.getBoolean("alive")
+                Table(view) {
+                    if (alive) {
+                        TableCard(word.ifEmpty { stringResource(if (spy) R.string.impostor_you_spy else R.string.impostor_you) }, Game.IMPOSTOR.color, if (word.isEmpty()) view.getString("theme") else "")
+                    } else {
+                        Text("👀", fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {})
                     }
-                } else {
-                    Hint(stringResource(R.string.aldea_you_are_out))
                 }
+                if (!alive) Hint(stringResource(R.string.aldea_you_are_out))
+                if (alive && spy && word.isEmpty()) SecondaryButton(stringResource(R.string.impostor_spy_say), { guessing = true })
                 if (spy) ImpostorPlaces(places)
             }
             Phase.VOTE -> {
@@ -168,11 +187,22 @@ fun ImpostorScreen(play: RoomPlay) {
                 Headline(stringResource(R.string.vote_title))
                 RoomVoteHint(play)
                 if (spy) Hint(stringResource(R.string.impostor_spy_one_vote))
-                if (play.isHost) {
-                    view.getJSONArray("targets").objects().forEach { SecondaryButton(it.getString("name"), { send("target", it.getInt("id")) }) }
-                }
+                Table(view, onChoose = if (play.isHost) ({ send("target", it) }) else null) { Text("👀", fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {}) }
             }
-            Phase.OUT -> ImpostorOut(view.getString("name"), ImpostorRole.valueOf(view.getString("role")))
+            Phase.OUT -> {
+                // Un momento de suspense antes de saber qué era.
+                val role = ImpostorRole.valueOf(view.getString("role"))
+                val reduced = LocalReducedMotion.current
+                var shown by remember(view.getString("name")) { mutableStateOf(reduced) }
+                LaunchedEffect(shown) {
+                    if (shown) play.party.effects.named(if (role == ImpostorRole.INNOCENT) "foul" else "hit") else { delay(1600); shown = true }
+                }
+                Headline(view.getString("name"))
+                Table(view, revealed = if (shown) role else null) {
+                    Text(if (shown) RoleFaces.getValue(role) else "🥁", fontSize = 52.sp, modifier = Modifier.clearAndSetSemantics {})
+                }
+                if (shown) ImpostorOutWhy(role)
+            }
             Phase.GUESS -> {
                 Headline(stringResource(R.string.impostor_guess_title))
                 Headline(view.getString("name"))
@@ -187,9 +217,51 @@ fun ImpostorScreen(play: RoomPlay) {
                     view.getString("decoy"),
                     view.getJSONArray("impostors").strings(),
                 )
+                Table(view, impostors = view.getJSONArray("impostorIds").ints()) { Text(if (view.getBoolean("groupWins")) "🎉" else "🕵️", fontSize = 48.sp, modifier = Modifier.clearAndSetSemantics {}) }
                 val said = view.getString("said")
                 if (said.isNotEmpty()) Hint(stringResource(R.string.impostor_spy_said, said))
             }
         }
     }
+}
+
+private val RoleFaces = mapOf(ImpostorRole.INNOCENT to "😇", ImpostorRole.UNDERCOVER to "🎭", ImpostorRole.BLANK to "🕵️")
+
+/**
+ * Todos sentados alrededor de la mesa. Quien empieza a hablar lleva el micro, quien ha salido se aparta y, al final, los
+ * impostores se descubren.
+ */
+@Composable
+private fun Table(
+    view: JSONObject,
+    onChoose: ((Int) -> Unit)? = null,
+    revealed: ImpostorRole? = null,
+    impostors: List<Int> = emptyList(),
+    center: @Composable ColumnScope.() -> Unit,
+) {
+    val me = view.getInt("me")
+    val first = view.getInt("first")
+    val outs = view.getJSONArray("outs").ints()
+    val talk = view.getString("phase") == Phase.TALK.name
+    val people = view.getJSONArray("people").objects().mapIndexed { index, person ->
+        val name = person.getString("name")
+        val out = person.getBoolean("out")
+        val tag = when {
+            index in impostors -> "🕵️"
+            revealed != null && index == outs.lastOrNull() -> RoleFaces.getValue(revealed)
+            talk && index == first -> "🎤"
+            else -> ""
+        }
+        Seat(
+            name,
+            sideColor(index % SideCount),
+            listOfNotNull(name, stringResource(R.string.starts, name).takeIf { tag == "🎤" }, stringResource(R.string.impostor_tag).takeIf { tag == "🕵️" }).joinToString(". "),
+            out = out && index != outs.lastOrNull(),
+            me = index == me,
+            chosen = !talk && index == outs.lastOrNull() && view.getString("phase") == Phase.OUT.name,
+            tag = tag,
+            onClick = if (onChoose != null && !out) ({ onChoose(index) }) else null,
+        )
+    }
+    Ring(people, SeatShape.CHAIR) { Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally, content = center) }
 }

@@ -30,7 +30,7 @@ val WebStrings = mapOf(
     "aldea_nobody_out" to R.string.aldea_nobody_out,
     "aldea_not_wolf" to R.string.aldea_not_wolf,
     "aldea_role_of" to R.string.aldea_role_of,
-    "aldea_vote_of" to R.string.aldea_vote_of,
+    "aldea_voted_by" to R.string.aldea_voted_by,
     "aldea_room_shoot" to R.string.aldea_room_shoot,
     "aldea_see_role" to R.string.aldea_see_role,
     "aldea_shot" to R.string.aldea_shot,
@@ -39,7 +39,6 @@ val WebStrings = mapOf(
     "aldea_village_wins" to R.string.aldea_village_wins,
     "aldea_voted_out" to R.string.aldea_voted_out,
     "aldea_vote" to R.string.aldea_vote,
-    "aldea_votes_missing" to R.string.aldea_votes_missing,
     "aldea_was" to R.string.aldea_was,
     "aldea_wolf_alone" to R.string.aldea_wolf_alone,
     "aldea_wolves_why" to R.string.aldea_wolves_why,
@@ -49,7 +48,6 @@ val WebStrings = mapOf(
     "artista_room_draw" to R.string.artista_room_draw,
     "artista_secret" to R.string.artista_secret,
     "artista_secret_fake" to R.string.artista_secret_fake,
-    "artista_watch" to R.string.artista_watch,
     "artista_guessed" to R.string.artista_guessed,
     "artista_missed" to R.string.artista_missed,
     "artista_wrong" to R.string.artista_wrong,
@@ -99,6 +97,7 @@ val WebStrings = mapOf(
     "cooperative_end" to R.string.cooperative_end,
     "dibuja_change" to R.string.dibuja_change,
     "dibuja_draws" to R.string.dibuja_draws,
+    "dibuja_you" to R.string.dibuja_you,
     "dibuja_guess" to R.string.dibuja_guess,
     "dibuja_guessed" to R.string.dibuja_guessed,
     "dibuja_points" to R.string.dibuja_points,
@@ -238,6 +237,9 @@ val WebStrings = mapOf(
     "respuestas_lie" to R.string.respuestas_lie,
     "respuestas_too_good" to R.string.respuestas_too_good,
     "respuestas_truth" to R.string.respuestas_truth,
+    "respuestas_truth_stamp" to R.string.respuestas_truth_stamp,
+    "pista_repeated" to R.string.pista_repeated,
+    "impostor_tag" to R.string.impostor_tag,
     "respuestas_vote" to R.string.respuestas_vote,
     "respuestas_voters" to R.string.respuestas_voters,
     "respuestas_write" to R.string.respuestas_write,
@@ -342,7 +344,7 @@ private fun webData(resources: Resources): JSONObject {
         icons.put(it.name, vectorIcon(resources, it.icon).apply { if (it == Game.ESMORGA) put("colors", dieColors) })
         games.put(
             it.name,
-            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css())
+            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css()).put("look", gameLook(it))
                 .put("steps", JSONArray(resources.getStringArray(it.steps))),
         )
     }
@@ -383,7 +385,6 @@ private fun partyData(resources: Resources): JSONObject {
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
         .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).css() }))
         .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to resources.getString(it.title) }))
-        .put("quizColor", QuizColor.css())
 }
 
 /** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */

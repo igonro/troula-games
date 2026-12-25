@@ -2,31 +2,32 @@ package io.github.igonro.troulagames
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -93,12 +94,20 @@ fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int
             }
         }
     }
+    // Una hoja de cuaderno sobre la mesa, con su espiral.
+    Column(modifier.fillMaxWidth().shadow(3.dp, CardShape).clip(CardShape).background(CardPaper)) {
+    Canvas(Modifier.fillMaxWidth().height(16.dp).background(Color(0xFFEDE3CB))) {
+        val count = (size.width / 22.dp.toPx()).toInt()
+        repeat(count) { index ->
+            val x = size.width * (index + 0.5f) / count
+            drawCircle(Color(0xFF4A3A2A), 3.dp.toPx(), Offset(x, size.height * 0.66f))
+            drawLine(Color(0xFF8E97A3), Offset(x, 0f), Offset(x, size.height * 0.66f), 2.5.dp.toPx(), StrokeCap.Round)
+        }
+    }
     Box(
-        modifier
+        Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .clip(CardShape)
-            .background(Color.White)
             .semantics { contentDescription = description }
             .then(input)
             // Los trazos terminados se calculan una sola vez, no en cada punto nuevo.
@@ -109,25 +118,39 @@ fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int
     ) {
         Canvas(Modifier.fillMaxSize()) { current?.let { drawPen(it.color, it.path(size)) } }
     }
+    }
 }
 
 /** Primeros colores de [PenColors], suficientes para dibujar. */
 @Composable
 fun PenPicker(selected: Int, onSelect: (Int) -> Unit) {
     val names = stringArrayResource(R.array.pen_colors)
-    Row(Modifier.fillMaxWidth().selectableGroup(), Arrangement.SpaceBetween) {
+    // Rotuladores en fila: el elegido sale un poco hacia arriba.
+    Row(Modifier.fillMaxWidth().selectableGroup(), Arrangement.SpaceBetween, Alignment.Bottom) {
         names.forEachIndexed { pen, name ->
-            Box(
+            val chosen = pen == selected
+            val color = PenColors[pen]
+            Canvas(
                 Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .selectable(pen == selected, role = Role.RadioButton) { onSelect(pen) }
-                    .semantics { contentDescription = name }
-                    .padding(if (pen == selected) 2.dp else 8.dp)
-                    // El borde distingue los colores oscuros del fondo oscuro.
-                    .border(2.dp, MaterialTheme.colorScheme.surfaceContainer, CircleShape)
-                    .background(PenColors[pen], CircleShape),
-            )
+                    .size(44.dp, 52.dp)
+                    .selectable(chosen, role = Role.RadioButton) { onSelect(pen) }
+                    .semantics { contentDescription = name },
+            ) {
+                val lift = if (chosen) 0f else 8.dp.toPx()
+                val body = size.width * 0.5f
+                val left = (size.width - body) / 2
+                val tip = Path().apply {
+                    moveTo(left + body * 0.3f, lift + 14.dp.toPx())
+                    lineTo(size.width / 2, lift)
+                    lineTo(left + body * 0.7f, lift + 14.dp.toPx())
+                    close()
+                }
+                drawPath(tip, color)
+                // Un borde claro para que los colores oscuros se vean sobre el fondo oscuro.
+                drawRoundRect(Color(0x55FFFFFF), Offset(left - 1.dp.toPx(), lift + 13.dp.toPx()), Size(body + 2.dp.toPx(), size.height - lift - 13.dp.toPx()), CornerRadius(4.dp.toPx()))
+                drawRoundRect(color, Offset(left, lift + 14.dp.toPx()), Size(body, size.height - lift - 14.dp.toPx()), CornerRadius(3.dp.toPx()))
+                drawRect(Color.White.copy(alpha = 0.35f), Offset(left + body * 0.15f, lift + 18.dp.toPx()), Size(body * 0.18f, size.height - lift - 24.dp.toPx()))
+            }
         }
     }
 }

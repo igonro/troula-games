@@ -20,7 +20,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,9 +56,15 @@ class MainActivity : ComponentActivity() {
                 val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
+            // Se mira cada vez que se vuelve a la app, por si se han quitado las animaciones en los ajustes de Android.
+            val lifecycle = LocalLifecycleOwner.current.lifecycle
+            var reduced by remember { mutableStateOf(reducedMotion(this)) }
+            LaunchedEffect(lifecycle) { lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { reduced = reducedMotion(this@MainActivity) } }
             TroulaTheme(dark) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    TroulaApp(party)
+                CompositionLocalProvider(LocalReducedMotion provides reduced) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        TroulaApp(party)
+                    }
                 }
             }
         }
@@ -223,6 +233,7 @@ private fun TroulaApp(party: Party) {
                             onPlay = { open(PLAY + screen) },
                             onConnect = { open(if (room == null) CONNECT else ROOM) },
                             onRoomPlay = { if (game in GamesWithSetup) open(SETUP + screen) else startInRoom(game) },
+                            onAddBot = room?.let { { it.addBot(party::botWords) } },
                         )
                     }
                 }

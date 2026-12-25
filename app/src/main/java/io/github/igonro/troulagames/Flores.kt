@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
 import org.json.JSONObject
 
@@ -162,26 +163,38 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
         }
     }
 
-    private fun ScreenBuilder.table(player: Int) = panel(
-        "Mesa",
-        names.indices.map {
-            val hand = hands[it]
-            val pile = hand.pile.asReversed().mapIndexed { index, skull -> if (index >= hand.flipped) "🎴" else if (skull) SKULL else FLOWER }.asReversed().joinToString("")
-            val details = listOfNotNull("⭐".repeat(scores[it]).ifEmpty { null }, "ya no juega".takeIf { _ -> hand.size == 0 }, "se ha plantado".takeIf { _ -> it in passed }).joinToString(" ")
-            Line("${names[it]} $details".trim(), pile, it == player)
-        },
-    )
+    private val flower get() = Face("Flor", FLOWER, color = Color(0xFFFF94CB))
+    private val skull get() = Face("Calavera", SKULL, color = Color(0xFF6B6386))
 
-    private fun ScreenBuilder.placing(hand: Hand) = options(
-        listOf(
-            Cell("$FLOWER Flor", if (hand.flowersLeft > 0) act("skull" to false) else null, sub = "Te quedan ${hand.flowersLeft}", dim = hand.flowersLeft == 0),
-            Cell("$SKULL Calavera", if (hand.hasSkull) act("skull" to true) else null, sub = if (hand.hasSkull) "Tienes 1" else "No la tienes", dim = !hand.hasSkull),
-        ),
-        2,
+    /** El tapete de cada persona con su montón. Quien levanta toca el del que quiera. */
+    private fun ScreenBuilder.table(player: Int, flips: Boolean) = piles(names.indices.map { owner ->
+        val hand = hands[owner]
+        val top = hand.pile.size - 1 - hand.flipped
+        val pile = hand.pile.mapIndexed { index, isSkull ->
+            val face = if (isSkull) skull else flower
+            when {
+                index > top -> Face("", face.icon, color = face.color, mark = if (isSkull) Mark.WRONG else Mark.RIGHT, id = "$owner-$index", fresh = true, says = face.title)
+                // Las propias se ven, porque nadie más mira este móvil.
+                owner == player -> Face("", face.icon, color = face.color, dim = true, id = "$owner-$index", says = "${face.title}, boca abajo")
+                else -> Face(back = true, color = Color(0xFF8E3B5B), id = "$owner-$index", act = if (flips && index == top && owner != bidder) act("flip" to owner) else null, says = if (flips && index == top) "Levantar una carta de ${names[owner]}" else "Carta boca abajo")
+            }
+        }
+        val state = "⭐".repeat(scores[owner]) + if (hand.size == 0) " fuera" else if (owner in passed) " ✋" else if (owner == bidder) " $bid$FLOWER" else ""
+        Place(names[owner], owner, state.trim(), me = owner == player, active = owner in pending, out = hand.size == 0, faces = pile.ifEmpty { listOf(Face(slot = true, says = "Sin cartas")) })
+    })
+
+    /** Las cartas que quedan en la mano, para poner una. */
+    private fun ScreenBuilder.placing(hand: Hand, canPlace: Boolean) = cards(
+        List(hand.flowersLeft) { index -> Face(flower.title, flower.icon, "Si la levantan, sigue la apuesta", flower.color, if (canPlace) act("skull" to false) else null, id = "flor$index") } +
+            listOfNotNull(skull.takeIf { hand.hasSkull }?.let { Face(it.title, it.icon, "Si la levantan, quien apuesta pierde", it.color, if (canPlace) act("skull" to true) else null, id = "calavera") }),
+        hand = "flores",
+        size = 0,
+        play = if (canPlace) "Poner" else "",
     )
 
     override fun ScreenBuilder.show(player: Int) {
         val hand = hands[player]
+        look("felt")
         if (phase == Phase.RESULT) {
             sound(if (skullOf >= 0) "boom" else "hit", moves)
             if (skullOf >= 0) {
@@ -191,7 +204,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
                 big("$FLOWER ¡${names[bidder]} lo consigue!")
                 hint("Ha levantado ${if (bid == 1) "una flor" else "$bid flores"} sin encontrar una calavera. Con $WINS estrellas se gana.")
             }
-            table(player)
+            table(player, flips = false)
             if (winner >= 0) hint("¡${names[winner]} gana la partida!")
             if (player == 0) main(if (winner >= 0) "Ver resultado" else "Siguiente ronda", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
@@ -205,47 +218,35 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
         when {
             hand.size == 0 -> wait("Ya no te quedan cartas")
             phase == Phase.FIRST -> together(player, "Pon una carta boca abajo")
-            phase == Phase.FLIP -> if (player == bidder) you("Levanta ${bid - flipped} más de los demás") else wait("${names[bidder]} levanta cartas")
+            phase == Phase.FLIP -> if (player == bidder) you("Levanta ${bid - flipped} más: toca un montón") else wait("${names[bidder]} levanta cartas")
             phase == Phase.BID && player == bidder -> wait("Tu apuesta es la más alta. ${names[active]} la sube o se planta")
             phase == Phase.BID && player in passed -> wait("Te has plantado. Decide ${names[active]}")
             else -> turn(player, order, if (phase == Phase.PLACE) "pon otra carta o apuesta" else "sube o plántate")
         }
         if (news.isNotEmpty()) hint(news)
-        if (bid > 0) card("$bid ${if (bid == 1) "flor" else "flores"}", "${names[bidder]} dice que puede ${if (bid == 1) "levantarla" else "levantarlas"}", Game.FLORES.color)
-        table(player)
-        if (hand.pile.isNotEmpty()) hint("Tú has puesto: ${hand.pile.joinToString("") { if (it) SKULL else FLOWER }}")
-        if (player !in pending) return
+        if (bid > 0) speech(names[bidder], bidder, "$bid ${if (bid == 1) "flor" else "flores"}", "puedo ${if (bid == 1) "levantarla" else "levantarlas"}")
+        table(player, flips = phase == Phase.FLIP && player == bidder)
+        val mine = player in pending
+        if (hand.size > 0 && phase != Phase.FLIP) {
+            if (phase == Phase.FIRST && mine && scores.all { it == 0 }) hint("Gana quien consiga $WINS estrellas.")
+            if (phase != Phase.BID) placing(hand, mine)
+        }
+        if (!mine) return
         when (phase) {
-            Phase.FIRST -> {
-                if (scores.all { it == 0 }) hint("Gana quien consiga $WINS estrellas.")
-                title("Elige tu carta")
-                placing(hand)
-            }
             Phase.PLACE -> {
-                val more = hand.flowersLeft > 0 || hand.hasSkull
-                if (more) {
-                    title("Pon otra carta")
-                    placing(hand)
-                }
-                title(if (more) "O di cuántas flores levantas" else "Di cuántas flores levantas")
                 bids()
             }
             Phase.BID -> {
-                title("Sube la apuesta")
                 button("Me planto", act("pass" to true))
                 bids()
-                hint("Si te plantas, ya no apuestas más en esta ronda. Si nadie sube, ${names[bidder]} levanta las cartas.")
             }
-            else -> {
-                title("¿De quién levantas una carta?")
-                options(alive.filter { hands[it].hidden > 0 }.map { Cell(names[it], act("flip" to it), sub = "Tiene ${hands[it].hidden} boca abajo") }, 2)
-            }
+            else -> Unit
         }
     }
 
     private fun ScreenBuilder.bids() {
         val chosen = offer.coerceIn(bid + 1, total)
-        grid(6, (bid + 1..total).map { Cell("$it", act("offer" to it), mark = if (it == chosen) Mark.CHOSEN else Mark.NONE) }, flat = true)
+        grid(6, (bid + 1..total).map { Cell("$it", act("offer" to it), mark = if (it == chosen) Mark.CHOSEN else Mark.NONE) }, flat = true, look = "keys")
         main("Apuesto ${if (chosen == 1) "1 flor" else "$chosen flores"}", act("bid" to chosen))
     }
 }

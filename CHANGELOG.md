@@ -2,6 +2,20 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Todos los juegos estrenan aspecto. Cada uno tiene su ambiente y se ve lo que es: la ruleta gira, el Bingo tiene bombo, La aldea es un pueblo que pasa de noche a día y el Modo Esmorga es una verbena.
+- Las cartas se tienen en la mano y se ordenan arrastrando, los dados ruedan y cada uno tiene su barco, su cubilete o su oveja.
+- En Houston el manual es de papel y cada avería es un aparato: cables que se cortan, teclado, radar, radio y un botón de los de verdad.
+- En La maleta se ven las cartas del camino, la maleta, la sirena y tu chivatazo en una nota.
+- ¿Falta gente? En la sala puedes añadir bots, que juegan contigo a todos los juegos de varios móviles. Si entra alguien y no cabe, un bot le deja su sitio.
+- Con bots en la partida, el botón del robot te deja mirar la pantalla de cualquiera de ellos y jugar por él.
+
+### 🚀 Mejoras
+
+- El tiempo que queda va siempre arriba y se pone rojo al final.
+- Mientras se espera se ve quién ha acabado ya, y casi todos los juegos terminan con un podio.
+
 ### 🐛 Correcciones
 
 - En ¿Cuánto es?, las unidades cortas como «m» o «km» ya se escriben bien.

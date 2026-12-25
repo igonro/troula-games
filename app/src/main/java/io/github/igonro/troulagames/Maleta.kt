@@ -1,6 +1,5 @@
 package io.github.igonro.troulagames
 
-import androidx.compose.ui.graphics.Color
 import kotlin.random.Random
 import org.json.JSONObject
 
@@ -129,67 +128,69 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         }
         news = when {
             takesCase -> "💼 ¡${names[leaving.single()]} sale solo y se lleva la maleta! En total, ${bags[leaving.single()]}."
-            leaving.isEmpty() -> if (turn > 1) "Nadie se ha ido." else ""
+            leaving.isEmpty() -> ""
             else -> leaving.joinToString(" · ") { "🏃 ${names[it]} se va con ${bags[it]}" } + if (caseHere) ". Han salido a la vez y la maleta sigue ahí." else ""
         }
         if (takesCase) caseHere = false
         if (inside.isEmpty()) done = true else draw()
     }
 
-    /** Las cartas que han salido y las que quedan. */
+    /** La fila de cartas: boca arriba las que han salido y boca abajo las que quedan. Al acabar se ve dónde estaba la alarma. */
     private fun ScreenBuilder.track() = grid(CARDS, (1..CARDS).map {
         when {
-            it == turn && caught -> Cell("🚨", mark = Mark.WRONG, says = "Carta $it, alarma")
-            it < turn -> Cell("$it", dim = true, says = "Carta $it, ya ha salido")
-            it == turn -> Cell("$it", mark = Mark.CHOSEN, says = "Carta $it, la de ahora")
-            else -> Cell("$it")
+            it == alarm && (done || it == turn) -> Cell("🚨", mark = if (caught) Mark.WRONG else Mark.NONE, sub = "$it", says = "Carta $it, la alarma")
+            it < turn -> Cell("💰", sub = "$it", says = "Carta $it, ya ha salido")
+            it == turn -> Cell("💰", mark = Mark.CHOSEN, sub = "$it", says = "Carta $it, la de ahora")
+            else -> Cell("", sub = "$it", says = "Carta $it, boca abajo")
         }
-    }, thin = true)
+    }, flat = true, look = "deck")
 
     override fun ScreenBuilder.show(player: Int) {
+        look("night")
         roundTitle()
         if (news.isNotEmpty()) hint(news)
         if (done) {
             sound(if (caught && player in inside) "boom" else "hit", step)
             if (caught) {
+                siren()
                 big("🚨 ¡Os han pillado!")
                 hint("${inside.sorted().names()} ${if (inside.size == 1) "pierde" else "pierden"} lo que llevaba${if (inside.size == 1) "" else "n"} encima. La alarma era la carta $alarm.")
             } else {
                 big("No queda nadie dentro")
                 hint("La alarma era la carta $alarm.")
             }
+            track()
             ranking(player, "Monedas a salvo", names.indices.map { scores[it] - before[it] })
-            panel("Lo que sabía cada uno", names.indices.flatMap { listOf(Line(names[it], strong = true), Line("🤫 ${tips[it]}")) })
+            title("Lo que sabía cada uno")
+            names.indices.forEach { secret(tips[it], names[it]) }
             between(player, "Siguiente maleta")
             return
         }
         time(secondsIn(ticks))
         sound("tick", step)
         track()
-        card(
-            if (found == 1) "💰 +1 moneda" else "💰 +$found monedas",
-            if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${found / inside.size} para cada uno de los ${inside.size} de dentro",
-            Color(0xFFFFCB3D),
-        )
-        if (caseHere) hint("💼 ¡La maleta! $CASE_PRIZE monedas más para quien salga solo.")
-        hint(
-            when {
-                turn == CARDS - 1 -> "¡La siguiente es la alarma, seguro!"
-                round == 1 && turn == 1 -> "La alarma puede ser cualquier carta de la 2 a la $CARDS. Cuando salga, quien siga dentro lo pierde todo."
-                else -> "La alarma está entre la ${turn + 1} y la $CARDS."
-            },
-        )
-        panel("🤫 Tu chivatazo", listOfNotNull(Line(tips[player], strong = true), Line("Es verdad. Puedes contarlo, callártelo o mentir.").takeIf { turn == 1 }))
-        // Quienes siguen dentro desde el principio llevan lo mismo, así que basta con decir quiénes son.
-        panel(
-            "",
-            listOfNotNull(
-                Line("🎒 Llevas encima", "${bags[player]}", true).takeIf { player in inside },
-                Line("🏦 Tienes a salvo", "${scores[player]}", player !in inside),
-                Line("👣 En el suelo, para quien salga", "$floor").takeIf { floor > 0 },
-            ),
-        )
-        hint("Dentro: ${inside.sorted().joinToString(", ") { names[it] + if (it in stays) " ✔" else "" }}")
+        title(if (found == 1) "💰 +1 moneda" else "💰 +$found monedas")
+        hint(if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${found / inside.size} para cada uno de los ${inside.size} de dentro")
+        if (caseHere) suitcase("¡$CASE_PRIZE monedas más para quien salga solo!")
+        // Dónde puede estar la alarma ya lo dicen las cartas que siguen boca abajo.
+        if (turn == CARDS - 1) {
+            hint("¡La siguiente es la alarma, seguro!")
+        } else if (round == 1 && turn == 1) {
+            hint("La alarma está entre la 2 y la $CARDS. Quien siga dentro cuando salga lo pierde todo.")
+        }
+        secret(tips[player])
+        if (round == 1 && turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")
+        // Quién sigue dentro, quién ya ha decidido y quién se ha ido. Lo que lleva cada uno solo lo ve él.
+        scores("", names.indices.map {
+            val mine = it == player && !onePhone
+            val value = when {
+                it !in inside -> if (mine) "🏦 ${scores[it]} a salvo" else "🏃 fuera"
+                mine -> "🎒 llevas ${bags[it]}"
+                else -> "dentro"
+            }
+            Standing(names[it], value + if (it in stays) " ✔" else "", 0, it, mine)
+        })
+        if (floor > 0) hint("👣 En el suelo hay $floor para quien salga.")
         if (player !in inside) {
             wait("Estás fuera. Mira si pillan a los demás")
         } else if (player in stays) {

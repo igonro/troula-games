@@ -218,10 +218,10 @@
         <item quantity="other">Quedan %1$d cartas.</item>
     </plurals>
     <string-array name="rondas_names">
-        <item>Descripción libre</item>
-        <item>Una sola palabra</item>
-        <item>Solo mímica</item>
-        <item>Un sonido o una postura</item>
+        <item>🗣️ Descripción libre</item>
+        <item>☝️ Una sola palabra</item>
+        <item>🎭 Solo mímica</item>
+        <item>🔊 Un sonido o una postura</item>
     </string-array>
     <string-array name="rondas_rules">
         <item>Descripción libre: di lo que quieras menos la palabra o parte de ella.</item>
@@ -295,8 +295,7 @@
     <string name="artista_secret">Dibujadlo entre todos. Hay alguien que no sabe qué es: no se lo pongas fácil.</string>
     <string name="artista_secret_fake">Solo sabes el tema. Disimula al dibujar e intenta averiguar qué es.</string>
     <string name="artista_draw">Dibuja un solo trazo sin levantar el dedo y pasa el móvil.</string>
-    <string name="artista_room_draw">Te toca. Dibuja un solo trazo sin levantar el dedo.</string>
-    <string name="artista_watch">Está dibujando. Fíjate bien en su trazo.</string>
+    <string name="artista_room_draw">Te toca: un trazo sin levantar el dedo</string>
     <string name="artista_caught">¡Habéis pillado a %1$s!</string>
     <plurals name="artista_fakes_win">
         <item quantity="one">¡Gana el falso artista!</item>
@@ -392,7 +391,6 @@
     <string name="aldea_lone_wolf">No hay más lobos. En el centro hay una carta de %1$s.</string>
     <string name="aldea_not_wolf">No es un lobo</string>
     <string name="aldea_role_of">%1$s: %2$s</string>
-    <string name="aldea_vote_of">%1$s votó: %2$s</string>
     <string name="aldea_role_changed">%1$s: %2$s → %3$s</string>
     <string name="aldea_stolen">Ahora eres: %1$s</string>
     <string name="aldea_dawn">Se hace de día.</string>
@@ -432,8 +430,11 @@
     <string name="aldea_room_shoot">Antes de caer te llevas a alguien. ¿A quién disparas?</string>
     <string name="aldea_shot">El cazador se ha llevado a %1$s. Su papel era: %2$s.</string>
     <string name="aldea_see_role">Ver mi papel</string>
-    <string name="aldea_votes_missing">Faltan por votar: %1$s</string>
     <string name="aldea_nobody_out">No sale nadie</string>
+    <string name="respuestas_truth_stamp">VERDAD</string>
+    <string name="pista_repeated">repetida, no vale</string>
+    <string name="impostor_tag">Impostor</string>
+    <string name="aldea_voted_by">Votos de %1$s</string>
 
     <!-- En clave -->
     <string name="codigo_red">Rojo</string>
@@ -541,6 +542,7 @@
 
     <!-- Garabato -->
     <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
+    <string name="dibuja_you">Te toca: dibuja</string>
     <string name="dibuja_draws">Dibuja %1$s</string>
     <string name="dibuja_change">Cambiar palabra</string>
     <string name="dibuja_guess">¿Qué es?</string>

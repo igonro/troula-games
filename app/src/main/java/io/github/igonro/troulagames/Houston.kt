@@ -105,12 +105,12 @@ private class Cables(random: Random, ship: Ship) : HoustonModule("✂️", "Cabl
     override fun answer() = act("wire" to (right - cut).first())
 
     override fun ScreenBuilder.panel() {
-        title("Hay que cortar varios cables")
-        hint("Di de cada uno el color y las marcas. Corta solo los que te digan.")
-        grid(1, wires.mapIndexed { index, it ->
+        hint("Di de cada cable el color y las marcas. Corta solo los que te digan.")
+        wires(wires.mapIndexed { index, it ->
             val gone = index in cut
-            Cell("${index + 1}. ${it.paint.title} ${it.marks}".trim() + if (gone) " · cortado" else "", if (gone) null else act("wire" to index), it.paint.color, dim = gone)
-        }, flat = true)
+            val marks = listOfNotNull(if (it.star) "estrella" else null, if (it.light) "bombilla" else null).joinToString(" y ").ifEmpty { "sin marcas" }
+            Wire(it.paint.color, "${it.paint.title} ${it.marks}".trim(), "Cable ${index + 1}, ${it.paint.title}, $marks", if (gone) null else act("wire" to index), gone)
+        })
     }
 }
 
@@ -150,9 +150,8 @@ private class Signals(random: Random) : HoustonModule("Ω", "Signos") {
     override fun answer() = act("sign" to order[done])
 
     override fun ScreenBuilder.panel() {
-        title("Cuatro signos")
-        hint("Descríbelos. Te dirán en qué orden hay que tocarlos.")
-        grid(2, shown.map { sign -> (sign in order.take(done)).let { Cell(sign, if (it) null else act("sign" to sign), mark = if (it) Mark.RIGHT else Mark.NONE) } }, flat = true)
+        hint("Describe los signos. Te dirán en qué orden hay que pulsarlos.")
+        grid(2, shown.map { sign -> (sign in order.take(done)).let { Cell(sign, if (it) null else act("sign" to sign), mark = if (it) Mark.RIGHT else Mark.NONE) } }, look = "keys")
     }
 }
 
@@ -231,8 +230,7 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
     }
 
     override fun ScreenBuilder.panel() {
-        title("Lleva la nave de ${spot(ship)} a ${spot(goal)}")
-        hint("Hay asteroides que tú no ves. Di dónde están los satélites 🛰️, y ve solo por donde te digan.")
+        hint("Lleva la nave 🚀 de ${spot(ship)} a ${spot(goal)} 🏁. Hay asteroides que tú no ves: di dónde están los satélites 🛰️ y ve solo por donde te digan.")
         grid(SPACE, List(SPACE * SPACE) { cell ->
             val go = if (cell in beside(ship)) act("to" to cell) else null
             when (cell) {
@@ -241,7 +239,7 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
                 in chart.beacons -> Cell("🛰️", go, color = Paint.BLUE.color, says = "${spot(cell)}, satélite")
                 else -> Cell(spot(cell), go, dim = go == null)
             }
-        }, thin = true)
+        }, thin = true, look = "radar")
     }
 }
 
@@ -274,10 +272,9 @@ private class Radio(random: Random) : HoustonModule("📻", "Radio", hard = true
     override fun answer() = act("tune" to tunes.getValue(word))
 
     override fun ScreenBuilder.panel() {
-        title("Un mensaje en morse")
-        hint("Di cada letra con puntos y rayas. Después, toca la frecuencia que te digan.")
-        grid(2, word.mapIndexed { index, it -> Cell(Morse[it - 'A'], color = Paint.YELLOW.color, sub = "letra ${index + 1}") }, flat = true)
-        options(offered.map { Cell(it, act("tune" to it)) }, 2)
+        hint("Di cada letra con puntos y rayas. Después, sintoniza la frecuencia que te digan.")
+        display(word.toList().joinToString("   ") { Morse[it - 'A'].replace(" ", "") }, "Mensaje recibido, ${word.length} letras")
+        grid(3, offered.map { Cell(it, act("tune" to it), sub = "MHz") }, look = "keys")
     }
 }
 
@@ -329,10 +326,8 @@ private class BigButton(random: Random, private val ship: Ship) : HoustonModule(
     override fun answer() = act((if (pushes < times) "push" else if (pushes == times) "ready" else "reset") to true)
 
     override fun ScreenBuilder.panel() {
-        title("Un botón ${paint.title}")
         hint("Di el color y lo que pone. Púlsalo las veces que te digan y toca «Listo».")
-        grid(1, listOf(Cell(label, act("push" to true), paint.color, says = "Botón ${paint.title}: $label")), flat = true)
-        big(if (pushes == 1) "Pulsado 1 vez" else "Pulsado $pushes veces")
+        push(paint.color, label, act("push" to true), "$pushes", if (pushes == 1) "vez" else "veces")
         main("Listo", act("ready" to true), enabled = pushes > 0)
         button("Volver a contar desde cero", act("reset" to true), enabled = pushes > 0)
     }
@@ -369,10 +364,9 @@ private class Code(random: Random, private val ship: Ship) : HoustonModule("🔢
     override fun answer() = act("code" to right)
 
     override fun ScreenBuilder.panel() {
-        title("Un código de cuatro cifras")
         hint("Di los colores de las luces en orden. Te dirán qué escribir.")
-        grid(4, lights.mapIndexed { index, it -> Cell(it.title, color = it.color, sub = "luz ${index + 1}") }, flat = true)
-        field("code", "Las cuatro cifras", 4, number = true)
+        lamps(lights.map { it.title to it.color })
+        keypad("code", "Las cuatro cifras", 4)
         main("Probar el código", act(), needs = "code")
     }
 }
@@ -421,9 +415,8 @@ private class Memory(random: Random) : HoustonModule("🧠", "Memoria", hard = t
 
     override fun ScreenBuilder.panel() {
         val step = done.size.coerceAtMost(STEPS - 1)
-        title("Paso ${step + 1} de $STEPS")
-        card("${screens[step]}", "Es lo que sale en la pantalla")
-        grid(4, keys[step].mapIndexed { place, it -> Cell("$it", act("key" to place, "at" to step), says = "Tecla $it, ${Places[place]} sitio") }, flat = true)
+        display("${screens[step]}", "Paso ${step + 1} de $STEPS")
+        grid(4, keys[step].mapIndexed { place, it -> Cell("$it", act("key" to place, "at" to step), says = "Tecla $it, ${Places[place]} sitio") }, look = "keys")
         hint("Di el paso y la pantalla. Recuerda el sitio y el número de cada tecla que pulses: te los preguntarán.")
     }
 
@@ -549,12 +542,13 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
     override fun ScreenBuilder.show(player: Int) {
         val isAstronaut = player == astronaut
         val name = names[astronaut]
+        look(if (phase == Phase.PLAY && !isAstronaut) "paper" else "console")
         if (phase == Phase.RESULT) {
             sound(if (success) "hit" else "boom", "end$round")
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")
             hint(if (success) "Os sobraban $seconds segundos." + if (missions + 1 < MOST_MODULES) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
-            panel("Averías", modules.mapIndexed { index, it -> Line("${it.icon} ${it.name}", if (index < fixed) "✅" else "sin arreglar") })
-            panel("", listOf(Line("Misiones superadas", "$missions", strong = true)))
+            grid(modules.size, modules.mapIndexed { index, it -> Cell(it.icon, sub = it.name, mark = if (index < fixed) Mark.RIGHT else Mark.WRONG, says = "${it.name}, " + if (index < fixed) "arreglada" else "sin arreglar") }, look = "keys")
+            display("$missions", if (missions == 1) "misión superada" else "misiones superadas")
             if (player == 0 && !success) hint("¿Se ha ido alguien? Sal con la flecha de arriba y empezad otra partida sin él.")
             between(player, if (success) "Siguiente misión" else "Volver a intentarlo")
             return
@@ -589,24 +583,24 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         val module = modules[fixed]
         hint("$state: ${module.icon} ${module.name} · $lives")
         with(module) { panel() }
-        title("Tu nave")
-        grid(3, listOf(Cell(ship.model, sub = "modelo"), Cell("${ship.serial}", sub = "serie"), Cell("${ship.batteries}", sub = if (ship.batteries == 1) "batería" else "baterías")), flat = true)
+        // La placa de la nave, atornillada debajo del panel.
+        grid(3, listOf(Cell(ship.model, sub = "modelo"), Cell("Nº ${ship.serial}", sub = "serie"), Cell("${ship.batteries} 🔋", sub = if (ship.batteries == 1) "1 batería" else "${ship.batteries} baterías")), flat = true, look = "plate")
     }
 
     private fun ScreenBuilder.manual(player: Int) {
         val pages = manuals[player]
         val now = open[player]
         if (now == INDEX) {
-            title(if (names.size > 2) "Tus páginas del manual" else "El manual")
+            title(if (names.size > 2) "Índice de tus páginas" else "Índice del manual")
             hint("Pregunta de qué es la avería y busca su página." + if (names.size > 2) " Las que no tienes las tienen los demás." else "")
-            options(pages.mapIndexed { index, it -> Cell(it.title, act("page" to index)) }, 2)
+            grid(2, pages.mapIndexed { index, it -> Cell("${index + 1}. ${it.title}", act("page" to index)) }, flat = true, look = "keys")
             return
         }
         grid(3, listOf(
             Cell("◀", act("page" to (now + pages.size - 1) % pages.size), says = "Página anterior"),
-            Cell("Índice", act("page" to INDEX)),
+            Cell("Índice", act("page" to INDEX), sub = "pág. ${now + 1} de ${pages.size}"),
             Cell("▶", act("page" to (now + 1) % pages.size), says = "Página siguiente"),
-        ), flat = true)
+        ), flat = true, look = "keys")
         title(pages[now].title)
         pages[now].show(this)
     }

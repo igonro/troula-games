@@ -86,6 +86,11 @@ fun ArtistaScreen(play: RoomPlay) {
         playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, done),
+        turn = when {
+            phase != Phase.DRAW -> null
+            draws -> Turn("YOU", stringResource(R.string.artista_room_draw))
+            else -> Turn("WAIT", stringResource(R.string.dibuja_draws, view.getString("name")))
+        },
         actions = {
             when (phase) {
                 Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })
@@ -127,32 +132,30 @@ fun ArtistaScreen(play: RoomPlay) {
         when (phase) {
             Phase.DRAW -> {
                 val player = view.getInt("player")
-                ArtistaTurn(player, view.getString("name"))
                 if (draws) {
                     DrawingPad(strokes + listOfNotNull(draft), pen = player, onStroke = if (draft == null) ::change else null)
-                    Hint(stringResource(R.string.artista_room_draw))
                 } else {
                     DrawingPad(strokes + strokesFromJson(view.getJSONArray("draft")))
-                    Hint(stringResource(R.string.artista_watch))
                 }
+                ArtistaNames(names, now = player)
                 Peek { ArtistaSecret(word, theme) }
             }
             Phase.VOTE -> {
                 Headline(stringResource(R.string.vote_title))
-                DrawingPad(strokes)
                 RoomVoteHint(play)
-                ArtistaNames(names, if (play.isHost) ({ send("target", it) }) else null)
+                Sketch(strokes)
+                ArtistaNames(names, onPick = if (play.isHost) ({ send("target", it) }) else null)
             }
             Phase.GUESS -> {
                 Headline(stringResource(R.string.artista_caught, view.getString("name")))
                 Hint(stringResource(R.string.impostor_guess_hint))
-                DrawingPad(strokes)
+                Sketch(strokes)
                 ArtistaNames(names)
             }
             else -> {
                 ArtistaResult(view.getBoolean("fakesWin"), view.getString("accused"), view.getString("answer"), view.getJSONArray("fakes").strings())
-                DrawingPad(strokes)
-                ArtistaNames(names)
+                Sketch(strokes)
+                ArtistaNames(names, fakes = view.getJSONArray("fakes").strings())
             }
         }
     }
