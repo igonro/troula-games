@@ -65,7 +65,6 @@
     <string name="esmorga_quiz_star">¡Estrella para %1$s!</string>
     <string name="esmorga_quiz_none">Esta vez no hay estrella</string>
     <string name="esmorga_reward">Reparto de monedas</string>
-    <string name="esmorga_stars_coins">Estrellas: %1$d. Monedas: %2$d</string>
     <string name="esmorga_final">Premios finales</string>
     <string name="esmorga_bonus_star">Una estrella más para %1$s</string>
     <string name="esmorga_tie">Empatan %1$s</string>
