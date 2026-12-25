@@ -203,7 +203,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         }
         if (plays && phase == Phase.STEAL) {
             title("¿A quién le quitas una carta?")
-            options(targets.map { Cell(names[it], act("from" to it), sub = cards(it)) }, 2)
+            seats("boat", targets.map { Place(names[it], it, cards(it), act = act("from" to it)) })
             button("Volver", act("back" to true))
             return
         }

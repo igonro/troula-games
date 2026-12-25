@@ -32,7 +32,7 @@
 - En En clave las palabras son cartas sobre el tapete y se dan la vuelta al descubrir su color.
 - Caos cooperativo es una consola de nave: la orden sale en una pantalla verde y los mandos son palancas, pulsadores y teclas. Al empezar ves vuestro cohete y, si perdéis, cómo ha quedado.
 - En Teléfono escacharrado, Garabato y Trazo sospechoso se dibuja con rotuladores en un cuaderno de espiral.
-- En Garabato la palabra que buscas tiene un hueco por letra y las respuestas de los demás van saliendo debajo. En Trazo sospechoso se ve siempre de quién es cada color. En Teléfono escacharrado, dos latas unidas por un hilo te dicen a quién le toca.
+- En Garabato la palabra que buscas tiene un hueco por letra y las respuestas de los demás van saliendo debajo. En Trazo sospechoso se ve siempre de quién es cada color. En Teléfono escacharrado, hablas por dos latas unidas con un hilo.
 - En el Bingo hay un bombo que da una vuelta con cada bola, las anteriores quedan a la vista, tus marcas salen como un sello de rotulador y, al cantar, se ve el cartón que ha ganado.
 - ¡Tocado! se juega en un mar visto desde arriba, con barcos de verdad: agua, tocado y hundido se distinguen de un vistazo y debajo ves la flota que queda a flote.
 - ¡A la carrera! tiene su pista de ida y vuelta: los animales corren por ella, se suben unos encima de otros y apuestas con papeletas.

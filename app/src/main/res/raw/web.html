@@ -146,6 +146,8 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .bulb { animation: glow .9s ease-in-out infinite alternate; }
 .bulb:nth-of-type(even) { animation-direction: alternate-reverse; }
 @keyframes glow { from { opacity: .15; } to { opacity: .45; } }
+.track.land { height: clamp(288px, calc(100dvh - 370px), min(calc((100vw - 32px) * 1.4), 795px)); }
+.medal { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin: 8px auto 0; border-radius: 50%; border: 4px solid #C98A12; background: radial-gradient(#FFE38A, #FFCB3D); }
 .square { margin: 1.5px; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; color: #fff; min-width: 0; min-height: 0; font: bold min(20px, 5vw) system-ui, sans-serif; box-shadow: inset 0 -4px 0 #0006, inset 0 10px 14px #ffffff38; }
 .square > svg { height: 62%; width: auto; }
 .square.star { box-shadow: 0 0 0 3px #FFCB3D, inset 0 -4px 0 #0006; z-index: 1; }
@@ -581,6 +583,7 @@ button.cell.sea { border: 1px solid #ffffff80; }
 /* La gente sentada a la mesa. */
 .seats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .seated { width: min(108px, calc((100% - 6px * (var(--per) - 1)) / var(--per))); padding: 5px 3px; border-radius: 14px; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; }
+button.seated { background: none; color: inherit; font: inherit; min-height: 0; }
 .seated.active { background: #FFD36B33; border-color: #FFD36B; }
 .seated .thing { position: relative; width: min(84px, 100%); }
 .seated svg { width: 100%; display: block; }
@@ -1055,14 +1058,14 @@ function track(game, walked, center) {
     const size = i === current ? 30 : 23
     return h('div', { class: 'piece', style: `left:${100 * left}%;top:calc(${100 * bottom}% - ${size}px);z-index:${i === current ? 3 : 2}` }, token(game, i, size))
   })
-  return h('div', { class: 'track' }, fair(), game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
+  return h('div', { class: 'track' + (game.phase === 'LAND' ? ' land' : '') }, fair(), game.board.map((it, i) => tile(it, i, game)), h('div', { class: 'center-area' }, center), pieces)
 }
 
 /** Marcador con la ficha de cada bando: sus estrellas, sus monedas y si guarda un regalo. */
-function standings(game, order, gains, podium) {
+function standings(game, gains, podium) {
   const ahead = side => game.sides.filter(it => it.stars > side.stars || it.stars === side.stars && it.coins > side.coins).length
   return drawn.scores({
-    podium, lines: (order || game.sides.map((_, i) => i)).map(i => {
+    podium, lines: game.sides.map((_, i) => i).sort((a, b) => podium ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
       const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
       return { text: name, value: `⭐${side.stars} 💰${side.coins}${side.item ? ' 🎁' : ''}`, place: podium ? 1 + ahead(side) : 0, gain: gains ? gains[i] : 0, color: party.sides[i], initial: initialOf(name) }
     }),
@@ -1128,8 +1131,8 @@ function landing(game, view) {
   return {
     center: [isGame ? icon(game.game, 80) : h('div', { class: 'die' }, game.dice.reduce((sum, it) => sum + it, 0)), big(isGame ? games[game.game].title : texts.title), hint(view.name)],
     content: [
-      game.bought > 0 && h('div', { class: 'card', style: 'background:#FFCB3D;padding:12px;display:flex;justify-content:center;align-items:center;gap:12px' }, icon('STAR', 32), big(plural(t.esmorga_star_bought, game.bought))),
-      panel(h('strong', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
+      game.bought > 0 && h('div', { class: 'card', style: 'background:#FFCB3D;border:0;padding:8px 12px;display:flex;justify-content:center;align-items:center;gap:12px' }, icon('STAR', 32), big(plural(t.esmorga_star_bought, game.bought))),
+      panel(h('span', null, help), tile === 'GIFT' && h('p', { class: 'soft' }, t.item_later)),
     ],
     actions: isGame ? h('div', { class: 'pair' }, view.canChange && button(t.esmorga_other_game, () => send({ other: true })), mainButton(t.play, () => send({ play: true })))
       : tile === 'QUIZ' ? mainButton(t.esmorga_quiz_show, () => send({ play: true })) : tile === 'DUEL' ? duelActions(game) : mainButton(t.next, () => send({ next: true })),
@@ -1766,11 +1769,11 @@ function placeDrawing(kind, person) {
   }
   return null
 }
-function seatsPiece(it) {
+function seatsPiece(it, act) {
   const count = it.people.length, perRow = count <= 4 ? Math.max(3, count) : count <= 10 ? Math.ceil(count / 2) : 6
   return h('div', { class: 'seats', style: `--per:${perRow}` }, it.people.map(p => {
     const mark = p.mark.toLowerCase()
-    return h('div', { class: ['seated', it.kind, p.active && 'active', p.out && 'out', p.me && 'me', mark].filter(Boolean).join(' '), role: 'img', 'aria-label': [p.name, p.value, mark === 'right' ? 'bien' : mark === 'wrong' ? 'mal' : ''].filter(Boolean).join(', ') },
+    return h(p.act ? 'button' : 'div', { onclick: p.act && (() => act(p.act)), class: ['seated', it.kind, (p.active || p.act) && 'active', p.out && 'out', p.me && 'me', mark].filter(Boolean).join(' '), role: p.act ? null : 'img', 'aria-label': [p.name, p.value, mark === 'right' ? 'bien' : mark === 'wrong' ? 'mal' : ''].filter(Boolean).join(', ') },
       it.kind === 'card' ? h('b', { class: 'numbered', style: `border-color:${mark === 'right' ? '#3FD3A5' : mark === 'wrong' ? '#E8857F' : p.color}` }, p.value, mark && h('i', null, mark === 'right' ? '✓' : '✗'))
         : h('span', { class: 'thing' }, placeDrawing(it.kind, p), h('span', { class: 'ptoken', style: `background:${p.color}` }, p.initial)),
       h('span', { class: 'name' }, p.name), it.kind !== 'card' && p.value && h('small', null, p.value))
@@ -2154,25 +2157,24 @@ const screens = {
     const step = [phase, game.turn, game.bonuses.length].join()
     const winners = view.winners.map(it => sideName(game, it)).join(', ')
     if (phase === 'REWARD' && game.tile === 'QUIZ') {
-      const star = h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(f(t.esmorga_quiz_star, sideName(game, game.turn % game.sides.length))), icon('STAR', 72))
+      const star = h('div', { class: 'card center', style: 'border-color:#FFCB3D' }, big(f(t.esmorga_quiz_star, sideName(game, game.turn % game.sides.length))), h('span', { class: 'medal' }, icon('STAR', 60)))
       return { step, content: [game.starWon ? star : big(t.esmorga_quiz_none), standings(game)], actions: hostContinues() }
     }
-    if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, null, game.gains)], actions: hostContinues() }
+    if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, game.gains, game.gains.some(Boolean))], actions: hostContinues() }
     if (phase === 'BONUS') {
       const bonus = party.bonuses[game.bonuses[0]]
       return {
         step,
         content: [
-          hint(t.esmorga_final), h('div', { class: 'card center', style: 'background:#FFCB3D' }, big(bonus.title), icon(bonus.icon, 72)),
+          hint(t.esmorga_final), h('div', { class: 'card center', style: 'border-color:#FFCB3D' }, big(bonus.title), h('span', { class: 'medal' }, icon(bonus.icon, 56))),
           big(f(t.esmorga_bonus_star, winners)), standings(game),
         ],
         actions: hostContinues(),
       }
     }
     if (phase === 'END') {
-      const order = game.sides.map((_, i) => i).sort((a, b) => game.sides[b].stars - game.sides[a].stars || game.sides[b].coins - game.sides[a].coins)
       celebrate()
-      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, order, null, true)], actions: hostContinues() }
+      return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, null, true)], actions: hostContinues() }
     }
     if (phase === 'MOVE') {
       const roll = rolling(game, view.acts)

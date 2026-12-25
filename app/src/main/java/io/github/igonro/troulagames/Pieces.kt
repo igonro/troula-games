@@ -850,8 +850,8 @@ fun Ring(block: JSONObject) {
         val dot = side * (PI.toFloat() / (1.1f * count + PI.toFloat()))
         Box(Modifier.size(side)) {
             Column(Modifier.align(Alignment.Center).size((side - dot * 2.2f) * 0.8f), Arrangement.spacedBy(4.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-                if (title.isNotEmpty()) Text(title, color = Color(0xFFFFCB3D), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
-                if (text.isNotEmpty()) Text(text, Modifier.weight(1f, fill = false), autoSize = TextAutoSize.StepBased(12.sp, 24.sp, 1.sp), textAlign = TextAlign.Center, lineHeight = 1.2.em, fontWeight = FontWeight.Medium)
+                if (title.isNotEmpty()) Text(title, color = Color(0xFFFFCB3D), fontSize = sp(minOf(side * 0.08f, 24.dp)), lineHeight = 1.1.em, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+                if (text.isNotEmpty()) Text(text, Modifier.weight(1f, fill = false), autoSize = TextAutoSize.StepBased(9.sp, 24.sp, 1.sp), textAlign = TextAlign.Center, lineHeight = 1.2.em, fontWeight = FontWeight.Medium)
             }
             cells.forEachIndexed { index, cell ->
                 val angle = 2 * PI * index / count - PI / 2

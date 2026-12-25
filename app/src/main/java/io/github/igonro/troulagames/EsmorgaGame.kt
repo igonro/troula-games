@@ -1,12 +1,16 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -24,6 +28,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -168,14 +174,14 @@ fun EsmorgaScreen(
         when (game.phase) {
             Phase.REWARD -> if (game.tile == Tile.QUIZ) {
                 if (game.starWon) {
-                    WordCard(stringResource(R.string.esmorga_quiz_star, game.sideName(game.current)), Gold) { Icon(painterResource(R.drawable.ic_star), null, Modifier.size(72.dp)) }
+                    WordCard(stringResource(R.string.esmorga_quiz_star, game.sideName(game.current)), Gold) { Medal { Icon(painterResource(R.drawable.ic_star), null, Modifier.size(60.dp)) } }
                 } else {
                     Headline(stringResource(R.string.esmorga_quiz_none))
                 }
                 Standings(game)
             } else {
                 Headline(stringResource(R.string.esmorga_reward))
-                Standings(game, gains = game.gains)
+                Standings(game, gains = game.gains, podium = game.gains.any { it != 0 })
             }
             Phase.BONUS -> BonusReveal(game)
             Phase.END -> {
@@ -189,10 +195,11 @@ fun EsmorgaScreen(
                         else -> stringResource(R.string.winner, winners.single())
                     },
                 )
-                Standings(game, game.sides.indices.sortedWith(compareBy({ -game.sides[it].stars }, { -game.sides[it].coins })), podium = true)
+                Standings(game, podium = true)
             }
             else -> {
-                Board(game, roll.walked) {
+                // Al caer hace falta sitio para contar qué pasa en la casilla.
+                Board(game, roll.walked, if (game.phase == Phase.LAND) 210.dp else 124.dp) {
                     when (game.phase) {
                         Phase.TURN -> TurnTitle(game)
                         Phase.MOVE -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -293,7 +300,7 @@ private fun LandHelp(game: Esmorga, minis: Map<Game, Mini>) {
             Tile.SURPRISE -> stringResource(game.surprise!!.text, if (game.rival >= 0) game.sideName(game.rival) else "")
             Tile.GIFT -> stringResource(item!!.title) + ". " + stringResource(item.help)
         }
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        Text(text, style = MaterialTheme.typography.bodyLarge)
         if (tile == Tile.GIFT) Text(stringResource(R.string.item_later), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -363,11 +370,19 @@ private fun TurnActions(game: Esmorga, send: (String, Any) -> Unit) {
     TextButton({ using = false }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
 }
 
+/** Medalla dorada con lo que se premia en medio. */
+@Composable
+private fun Medal(content: @Composable BoxScope.() -> Unit) = Box(
+    Modifier.size(96.dp).background(Brush.radialGradient(listOf(Color(0xFFFFE38A), Gold)), CircleShape).border(4.dp, Color(0xFFC98A12), CircleShape),
+    Alignment.Center,
+    content = content,
+)
+
 @Composable
 private fun BonusReveal(game: Esmorga) {
     val bonus = game.bonuses.first()
     Hint(stringResource(R.string.esmorga_final))
-    WordCard(stringResource(bonus.title), Gold) { GameIcon(bonus.icon, Modifier.size(72.dp)) }
+    WordCard(stringResource(bonus.title), Gold) { Medal { GameIcon(bonus.icon, Modifier.size(56.dp)) } }
     Headline(stringResource(R.string.esmorga_bonus_star, game.winnersOf(bonus).map { game.sideName(it) }.joinToString(", ")))
     Standings(game)
 }

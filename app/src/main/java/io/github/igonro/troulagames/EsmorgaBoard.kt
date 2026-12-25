@@ -72,12 +72,11 @@ fun boardCell(square: Int): Pair<Int, Int> {
     }
 }
 
-/** Tablero con las fichas. [walked] son las casillas que ya ha avanzado en la tirada actual quien tiene el turno. */
+/** Tablero con las fichas. [walked] son las casillas que ya ha avanzado en la tirada actual quien tiene el turno y [below], el sitio que se deja debajo. */
 @Composable
-fun Board(game: Esmorga, walked: Int, center: @Composable ColumnScope.() -> Unit) {
+fun Board(game: Esmorga, walked: Int, below: Dp, center: @Composable ColumnScope.() -> Unit) {
     val description = stringResource(R.string.esmorga_board)
-    // Todo lo alto que quepa, con sitio debajo para el marcador.
-    val tall = ((LocalStage.current.height - 124.dp) / ROWS).coerceAtLeast(38.dp)
+    val tall = ((LocalStage.current.height - below) / ROWS).coerceAtLeast(36.dp)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val wide = maxWidth / COLUMNS
         val high = minOf(tall, wide * 1.05f)
@@ -222,9 +221,9 @@ fun Die(value: Int, size: Dp, rolling: Boolean = false) {
 
 /** Marcador con la ficha de cada bando. [gains] son las monedas que acaba de ganar o perder cada uno y el regalo, lo que tiene guardado. */
 @Composable
-fun Standings(game: Esmorga, order: List<Int> = game.sides.indices.toList(), gains: List<Int>? = null, podium: Boolean = false) {
+fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false) {
     fun ahead(side: Int) = game.sides.count { it.stars > game.sides[side].stars || it.stars == game.sides[side].stars && it.coins > game.sides[side].coins }
-    val people = order.map { index ->
+    val people = game.sides.indices.sortedBy { if (podium) ahead(it) else 0 }.map { index ->
         val side = game.sides[index]
         val name = if (game.teams) side.members.joinToString(" + ") { game.names[it] } else game.sideName(index)
         Standing(name, "⭐${side.stars} 💰${side.coins}" + if (side.item != null) " 🎁" else "", if (podium) 1 + ahead(index) else 0, index, gain = gains?.get(index) ?: 0)

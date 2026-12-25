@@ -261,6 +261,7 @@ private fun PlayFrame(
                         Text(
                             stringResource(game.title),
                             Modifier.weight(1f).padding(start = 12.dp).semantics { heading() },
+                            autoSize = TextAutoSize.StepBased(14.sp, 22.sp, 1.sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.titleLarge,

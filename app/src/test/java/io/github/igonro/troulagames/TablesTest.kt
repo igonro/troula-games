@@ -29,7 +29,7 @@ class TablesTest {
             if (block.getString("t") == "keypad") fields[block.getString("id")] = "${random.nextInt(2000)}"
             block.optJSONObject("act")?.let(found::add)
             val cells = (block.optJSONArray("cells") ?: block.optJSONArray("cards") ?: block.optJSONArray("wires"))?.objects()
-                ?: if (block.getString("t") == "piles") block.getJSONArray("people").objects().flatMap { it.getJSONArray("cards").objects() } else continue
+                ?: if (block.getString("t") == "piles") block.getJSONArray("people").objects().flatMap { it.getJSONArray("cards").objects() } else if (block.getString("t") == "seats") block.getJSONArray("people").objects() else continue
             assertTrue(cells.isNotEmpty())
             val count = block.optInt("pick")
             if (count > 0) {

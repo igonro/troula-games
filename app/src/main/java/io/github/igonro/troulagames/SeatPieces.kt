@@ -22,6 +22,7 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -53,7 +54,7 @@ private fun JSONObject.paint() = Color(getString("color").toColorInt())
 
 /** Cada uno en su sitio, en una fila o en dos si son muchos. A quien le toca se le ilumina. */
 @Composable
-fun Seats(block: JSONObject) {
+fun Seats(block: JSONObject, send: (JSONObject) -> Unit) {
     val kind = block.getString("kind")
     val people = block.getJSONArray("people").objects()
     BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -61,14 +62,15 @@ fun Seats(block: JSONObject) {
         val width = minOf((maxWidth - 6.dp * (perRow - 1)) / perRow, 108.dp)
         Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
             people.chunked(perRow).forEach { line ->
-                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) { line.forEach { SeatAt(it, kind, width) } }
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) { line.forEach { SeatAt(it, kind, width, send) } }
             }
         }
     }
 }
 
 @Composable
-private fun SeatAt(person: JSONObject, kind: String, width: Dp) {
+private fun SeatAt(person: JSONObject, kind: String, width: Dp, send: (JSONObject) -> Unit) {
+    val act = person.optJSONObject("act")
     val color = person.paint()
     val out = person.getBoolean("out")
     val active = person.getBoolean("active")
@@ -80,9 +82,16 @@ private fun SeatAt(person: JSONObject, kind: String, width: Dp) {
     Column(
         Modifier
             .width(width)
-            .then(if (active) Modifier.background(Color(0x33FFD36B), shape).border(2.dp, Color(0xFFFFD36B), shape) else Modifier)
+            .then(if (active || act != null) Modifier.background(Color(0x33FFD36B), shape).border(2.dp, Color(0xFFFFD36B), shape) else Modifier)
+            .then(if (act != null) Modifier.clip(shape).clickable { send(act) } else Modifier)
             .padding(vertical = 5.dp, horizontal = 3.dp)
-            .clearAndSetSemantics { contentDescription = listOf(person.getString("name"), value, if (mark == "RIGHT") "bien" else if (mark == "WRONG") "mal" else "").filter(String::isNotEmpty).joinToString(", ") },
+            .clearAndSetSemantics {
+                contentDescription = listOf(person.getString("name"), value, if (mark == "RIGHT") "bien" else if (mark == "WRONG") "mal" else "").filter(String::isNotEmpty).joinToString(", ")
+                if (act != null) {
+                    role = Role.Button
+                    onClick { send(act); true }
+                }
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val height = if (kind == "card") 74.dp else 58.dp

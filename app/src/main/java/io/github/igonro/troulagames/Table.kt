@@ -86,6 +86,8 @@ class Place(
     val mark: Mark = Mark.NONE,
     /** Las cartas de su montón, en [ScreenBuilder.piles]. */
     val faces: List<Face> = emptyList(),
+    /** Al tocarlo en [ScreenBuilder.seats]. */
+    val act: JSONObject? = null,
 )
 
 /** Un barco en el mar: sus casillas y si ya se ha hundido. */
@@ -246,7 +248,7 @@ class ScreenBuilder {
                 "name" to it.name, "value" to it.value, "count" to it.count, "me" to it.me, "active" to it.active, "out" to it.out,
                 "mark" to if (it.mark == Mark.NONE) "" else it.mark.name, "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name),
                 "cards" to JSONArray(it.faces.map { face -> face.json() }),
-            )
+            ).putOpt("act", it.act)
         },
     )
 

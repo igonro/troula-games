@@ -115,6 +115,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         for (block in ui) {
             when (block.getString("t")) {
                 "options", "spots", "ticket", "timeline", "sea" -> pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
+                "seats" -> pieces += block.getJSONArray("people").objects().mapNotNull { it.optJSONObject("act") }
                 "grid" -> if (block.optInt("pick") > 0) pieces += picks(block) else pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
                 "piles" -> pieces += block.getJSONArray("people").objects().flatMap { it.getJSONArray("cards").objects() }.mapNotNull { it.optJSONObject("act") }
                 "cards" -> pieces += block.getJSONArray("cards").objects().mapNotNull { it.optJSONObject("act") }

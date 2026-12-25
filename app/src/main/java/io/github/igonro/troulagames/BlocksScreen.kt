@@ -218,7 +218,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "suitcase" -> Suitcase(block)
         "siren" -> Siren()
         "secret" -> Secret(block)
-        "seats" -> Seats(block)
+        "seats" -> Seats(block, send)
         "speech" -> Speech(block)
         "piles" -> Piles(block, step, send)
         "sea" -> Sea(block, send)
