@@ -434,6 +434,7 @@
     <string name="aldea_see_role">Ver mi papel</string>
     <string name="aldea_votes_missing">Faltan por votar: %1$s</string>
     <string name="aldea_nobody_out">No sale nadie</string>
+    <string name="pista_repeated">repetida, no vale</string>
     <string name="impostor_tag">Impostor</string>
     <string name="aldea_voted_by">Votos de %1$s</string>
 

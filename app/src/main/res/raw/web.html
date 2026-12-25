@@ -212,6 +212,16 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .lamb svg { width: 48px; height: 48px; }
 .lamb span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lamb.me span { font-weight: 900; }
+.tents { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 12px; perspective: 600px; }
+.tent { position: relative; width: 148px; height: 84px; min-height: 0; padding: 0 14px 8px; border: 0; background: none; color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center; font: 900 20px system-ui, sans-serif; filter: drop-shadow(0 4px 4px #0006); transform-origin: 50% 100%; }
+.tent::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent calc(100% - 10px), var(--c) 0), linear-gradient(#FFFCF3, #EDE6D3); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); z-index: -1; box-shadow: inset 0 0 0 3px var(--ink); }
+.tent.back::before { background: var(--c); background: linear-gradient(var(--c), color-mix(in srgb, var(--c), #000 25%)); }
+.tent b { overflow-wrap: anywhere; }
+.tent.dim { opacity: .5; }
+.tent.struck { transform: rotate(-9deg); opacity: .5; text-decoration: line-through; }
+.tent.struck::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 5px; background: #E53935; transform: rotate(-22deg); }
+.tents.lift .tent { animation: tentup .45s ease-out backwards; }
+@keyframes tentup { from { transform: rotateX(85deg); opacity: .3; } }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -1560,7 +1570,7 @@ const drawn = {
 }
 
 /** Mesa de los juegos con su propia pantalla, como en la app. */
-const LOOKS = { CODIGO: 'felt', IMPOSTOR: 'felt' }
+const LOOKS = { CODIGO: 'felt', IMPOSTOR: 'felt', PISTA: 'felt' }
 /** Fases con su propia mesa. */
 const PHASE_LOOKS = { CAOS: { PLAY: 'console' } }
 
@@ -1808,6 +1818,13 @@ const screens = {
 
   PISTA(view) {
     const { phase, guesses, word } = view
+    // Las pistas en carteles de mesa, como en la app. Las repetidas se tumban tachadas.
+    const tents = (list, { toggle, lift } = {}) => h('div', { class: 'tents' + (lift ? ' lift' : '') }, list.map((it, i) =>
+      h(toggle ? 'button' : 'div', {
+        class: ['tent', it.back && 'back', it.dim && 'dim', it.valid === false && 'struck'].filter(Boolean).join(' '), onclick: toggle && (() => toggle(i)),
+        style: `--c:${it.seat == null ? 'var(--game)' : party.sides[it.seat % party.sides.length]};animation-delay:${250 + i * 300}ms`,
+        role: toggle ? 'switch' : 'img', 'aria-checked': toggle ? String(it.valid !== false) : null, 'aria-label': (it.says || it.text) + (it.valid === false ? ', ' + t.pista_repeated : ''),
+      }, h('b', null, it.text))))
     if (phase === 'END') {
       celebrate()
       return { content: [big(plural(t.hits, view.hits)), hint(f(t.sintonia_max, view.rounds)), hint(t.cooperative_end)], actions: hostContinues() }
@@ -1817,7 +1834,7 @@ const screens = {
     }
     const top = [roundOf(view), guesses ? big(t.pista_you_guess) : hint(f(t.pista_guesser, view.guesser))]
     if (phase === 'WRITE') {
-      if (guesses || view.done) return { content: [top, waiting(view.waiting)] }
+      if (guesses || view.done) return { content: [top, tents(view.writers.map(it => ({ text: it.done ? '✓' : '…', seat: it.seat, says: it.name, back: true, dim: !it.done })))] }
       const clues = Array.from({ length: view.cluesEach }, (_, i) => read(`clue${view.round}-${i}`, ''))
       const errors = clues.map(it => clueError(it, word))
       return {
@@ -1829,17 +1846,16 @@ const screens = {
       }
     }
     if (phase === 'REVIEW') {
-      if (guesses) return { content: [top, hint(t.pista_reviewing)] }
+      if (guesses) return { content: [top, hint(t.pista_reviewing), tents(Array.from({ length: view.count }, () => ({ text: '?', back: true })))] }
       return {
-        content: [top, card(word), hint(f(t.pista_review_help, view.guesser)), view.clues.map((it, i) =>
-          button(it.text, () => send({ toggle: i }), { class: it.valid ? '' : 'struck' }))],
+        content: [top, card(word), hint(f(t.pista_review_help, view.guesser)), tents(view.clues, { toggle: i => send({ toggle: i }) })],
         actions: mainButton(f(t.pista_show, view.guesser), () => send({ show: true })),
       }
     }
     return {
       content: [
         top, !guesses && card(word), hint(view.clues.length ? t.pista_guess : t.pista_none),
-        view.clues.map(it => h('div', { class: 'card quiet' }, big(it.text))),
+        tents(view.clues, { lift: !reduced() }),
       ],
       actions: judge({ caught: guesses }),
     }
