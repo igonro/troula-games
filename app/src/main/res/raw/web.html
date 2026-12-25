@@ -268,6 +268,20 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .timebar { height: 10px; border-radius: 5px; background: #ffffff33; overflow: hidden; }
 .timebar i { display: block; height: 100%; background: #FFCB3D; transition: width 1s linear; }
 .timebar i.low { background: #E5484D; }
+.timeline { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.timeline::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 4px; background: var(--text); opacity: .6; border-radius: 2px; }
+.timeline .end { margin: 0 0 0 56px; font-weight: bold; font-size: 14px; color: var(--soft); }
+.timeline .gap, .timeline .stop { position: relative; display: flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; color: var(--text); font: inherit; text-align: left; }
+.timeline .gap > i { width: 32px; height: 32px; margin: 0 12px; flex: none; border-radius: 50%; border: 2px dashed var(--text); background: var(--edge, var(--bg)); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; }
+.timeline .gap.dim > i { opacity: .25; }
+.timeline .gap.chosen > i { width: 22px; height: 22px; margin: 0 17px; border: 0; background: var(--primary); }
+.timeline .stop > i { width: 14px; height: 14px; margin: 0 21px; flex: none; border-radius: 50%; background: var(--text); }
+.timeline .slip { flex: 1; display: block; padding: 10px 12px; border-radius: 10px; background: #FFE9A8; color: var(--ink); box-shadow: 0 3px 6px #0005; font-size: 16px; text-align: left; }
+.timeline .slip.ghost { opacity: .6; box-shadow: none; outline: 3px solid #1B124080; font-weight: bold; }
+.timeline .fresh .slip, .timeline .new .slip { outline: 3px solid #3FCF9B; font-weight: bold; }
+.timeline .fresh > i, .timeline .new > i { background: #3FCF9B; }
+.timeline .fresh { animation: drop .65s ease-out; }
+@keyframes drop { from { transform: translateY(-120px); opacity: .5; } }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -1530,6 +1544,19 @@ const drawn = {
       placed.map(({ guess, at, row }) => [h('i', { class: 'stem', style: `left:${at}%;height:${12 + 50 * row}px` }),
         h('span', { class: 'mark', style: `left:${at}%;top:${58 + 50 * row}px` }, h('span', { class: 'ptoken', style: `background:${guess.color}` }, guess.initial), h('small', null, guess.text))]))
   },
+  // Tarjetas colgadas de una línea, con huecos redondos entre ellas. Igual que Timeline en la app.
+  timeline: (it, act) => h('div', { class: 'timeline' },
+    it.top && h('p', { class: 'end' }, '▲ ' + it.top),
+    it.cells.map(cell => {
+      const chosen = cell.mark === 'CHOSEN'
+      if (cell.gap) {
+        return h(cell.act ? 'button' : 'div', { class: 'gap' + (chosen ? ' chosen' : '') + (cell.dim ? ' dim' : ''), onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says || cell.text },
+          h('i', { 'aria-hidden': 'true' }, chosen ? '' : '+'), chosen && h('span', { class: 'slip ghost' }, cell.text))
+      }
+      const fresh = cell.mark === 'RIGHT'
+      return h('div', { class: 'stop' + (fresh && !reduced() ? ' fresh' : fresh ? ' new' : ''), role: 'img', 'aria-label': cell.says || cell.text }, h('i'), h('span', { class: 'slip', style: cell.color ? `background:${cell.color}` : '' }, cell.text))
+    }),
+    it.bottom && h('p', { class: 'end' }, '▼ ' + it.bottom)),
   scores: it => {
     const podium = it.podium && it.lines.length > 1
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`

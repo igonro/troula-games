@@ -37,6 +37,8 @@ class Cell(
     val blank: Boolean = false,
     /** Lo que lee un lector de pantalla, si no basta con el texto. */
     val says: String = "",
+    /** Un hueco entre tarjetas en [ScreenBuilder.timeline]. */
+    val gap: Boolean = false,
 )
 
 /** Una persona en el marcador: su puesto, su sitio en la mesa (que da el color de su ficha) y lo que lleva. */
@@ -156,6 +158,9 @@ class ScreenBuilder {
             },
         ),
     )
+
+    /** Tarjetas colgadas de una línea, de menos a más, con huecos entre ellas para colocar la nueva. */
+    fun timeline(cells: List<Cell>, top: String, bottom: String) = add("timeline", "cells" to cells.json(), "top" to top, "bottom" to bottom)
 
     fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
 
@@ -303,6 +308,7 @@ class ScreenBuilder {
                 if (it.dim) put("dim", true)
                 if (it.blank) put("blank", true)
                 if (it.says.isNotEmpty()) put("says", it.says)
+                if (it.gap) put("gap", true)
             }
         },
     )

@@ -114,7 +114,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         val fields = mutableMapOf<String, JSONObject>()
         for (block in ui) {
             when (block.getString("t")) {
-                "options", "spots", "ticket" -> pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
+                "options", "spots", "ticket", "timeline" -> pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
                 "grid" -> if (block.optInt("pick") > 0) pieces += picks(block) else pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
                 "cards" -> pieces += block.getJSONArray("cards").objects().mapNotNull { it.optJSONObject("act") }
                 "dice" -> block.getJSONArray("acts").let { acts -> pieces += List(acts.length()) { acts.optJSONObject(it) }.filterNotNull() }

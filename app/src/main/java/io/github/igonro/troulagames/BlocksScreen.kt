@@ -208,6 +208,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         }
         "scores" -> Scores(block, step)
         "line" -> NumberLine(block)
+        "timeline" -> Timeline(block, step, send)
         "progress" -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val value = block.getInt("value")
             val max = block.getInt("max")
