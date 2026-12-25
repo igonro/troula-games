@@ -551,7 +551,8 @@ fun RoomScores(view: JSONObject, podium: Boolean = false) = Scores(roomScores(vi
 /** El marcador de una sala con la ficha de cada uno, de más a menos puntos. */
 fun roomScores(view: JSONObject, podium: Boolean = false): JSONObject {
     val scores = view.getJSONArray("scores").objects().mapIndexed { seat, it -> Triple(seat, it.getString("name"), it.getInt("points")) }
-    val people = scores.sortedByDescending { it.third }.map { (seat, name, points) -> Standing(name, "$points", if (points > 0) 1 + scores.count { it.third > points } else 0, seat) }
+    val gains = view.optJSONArray("gains")?.ints()
+    val people = scores.sortedByDescending { it.third }.map { (seat, name, points) -> Standing(name, "$points", if (points > 0) 1 + scores.count { it.third > points } else 0, seat, gain = gains?.getOrNull(seat) ?: 0) }
     return ScreenBuilder().apply { scores("", people, podium) }.build().getJSONArray("ui").getJSONObject(0)
 }
 

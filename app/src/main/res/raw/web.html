@@ -253,6 +253,21 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .nline .mark { position: absolute; width: 56px; margin-left: -28px; display: flex; flex-direction: column; align-items: center; }
 .nline .mark .ptoken { width: 28px; height: 28px; font-size: 14px; }
 .nline .mark small { font-size: 11px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tiles { display: flex; flex-direction: column; gap: 8px; }
+.tile { min-height: 56px; padding: 8px 12px; border: 0; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #fff; text-align: left; font: inherit; box-shadow: 0 4px 8px #0005; }
+.tile.q0 { background: #E5484D; } .tile.q1 { background: #3E7BFA; } .tile.q2 { background: #F5B82E; color: var(--ink); } .tile.q3 { background: #2EB67D; }
+.tile:disabled { cursor: default; }
+.tile i { font-style: normal; font-size: 24px; }
+.tile > span { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.tile b { font-size: 18px; }
+.tile em { font-style: normal; font-size: 26px; font-weight: 900; }
+.tile.right { box-shadow: 0 0 0 4px #8CFFB9; } .tile.wrong { box-shadow: 0 0 0 4px var(--ink); } .tile.chosen { box-shadow: 0 0 0 4px #fff; }
+.tile.dim { opacity: .35; box-shadow: none; }
+.tile .fell { display: flex; flex-wrap: wrap; gap: 3px; }
+.tile .fell .ptoken { width: 22px; height: 22px; font-size: 11px; }
+.timebar { height: 10px; border-radius: 5px; background: #ffffff33; overflow: hidden; }
+.timebar i { display: block; height: 100%; background: #FFCB3D; transition: width 1s linear; }
+.timebar i.low { background: #E5484D; }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -750,7 +765,8 @@ const waiting = names => [big(t.room_waiting), hint(names.join(', '))]
 const roundOf = view => view.rounds === 0 ? hint(f(t.round, view.round)) : view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
 /** El marcador de una sala con la ficha de cada uno, como en la app. */
 const scores = (view, podium) => drawn.scores({
-  podium, lines: view.scores.map((it, seat) => ({ ...it, seat })).sort((a, b) => b.points - a.points).map(it => ({
+  podium, lines: view.scores.map((it, seat) => ({ ...it, seat, gain: (view.gains || [])[seat] || 0 })).sort((a, b) => b.points - a.points).map(it => ({
+    gain: it.gain,
     text: it.name, value: String(it.points), place: it.points > 0 ? 1 + view.scores.filter(other => other.points > it.points).length : 0,
     color: party.sides[it.seat % party.sides.length], initial: initialOf(it.name),
   })),
@@ -1023,13 +1039,21 @@ function quiz(view, isRace) {
     return { step: round, content: [top, question(view, 20), hint(t.quiz_read)] }
   }
   const chosen = view.yours >= 0 ? view.yours : read('chosen' + round, -1)
-  const answers = enabled => choices.map((text, i) => option(i === view.answer ? 'right' : i !== chosen ? '' : asking && !view.failed ? 'chosen' : 'wrong', {
-    class: i !== view.answer && i !== chosen && (chosen >= 0 || !asking) ? 'reply dim' : 'reply', disabled: !enabled,
-    onclick: () => {
-      send({ round, choice: i, ms: Date.now() - read('shown' + round) })
-      write('chosen' + round, i)
-    },
-  }, text, !asking && view.picks[i].length > 0 && h('p', { style: 'font-weight:normal;font-size:15px' }, view.picks[i].join(', '))))
+  // Cada respuesta con su forma y su color, como en un concurso de la tele. Igual que en la app.
+  const answers = enabled => h('div', { class: 'tiles' }, choices.map((text, i) => {
+    const mark = i === view.answer ? 'right' : i !== chosen ? '' : asking && !view.failed ? 'chosen' : 'wrong'
+    const picks = !asking ? view.picks[i] : []
+    return h('button', {
+      class: ['tile', 'q' + i, mark, mark === '' && (chosen >= 0 || !asking) && 'dim'].filter(Boolean).join(' '), disabled: !enabled,
+      'aria-label': [text, mark === 'right' && t.mark_right, mark === 'wrong' && t.mark_wrong, picks.join(', ')].filter(Boolean).join('. '),
+      onclick: () => {
+        send({ round, choice: i, ms: Date.now() - read('shown' + round) })
+        write('chosen' + round, i)
+      },
+    }, h('i', null, '▲◆●■'[i % 4]), h('span', null, h('b', null, text),
+      picks.length > 0 && h('span', { class: 'fell' }, view.pickIds[i].map((seat, j) => h('span', { class: 'ptoken', style: `background:${party.sides[seat % party.sides.length]}` }, initialOf(picks[j]))))),
+    mark === 'right' ? h('em', null, '✓') : mark === 'wrong' && h('em', null, '✗'))
+  }))
   if (asking) {
     boxes[scope + 'shown' + round] = read('shown' + round, Date.now())
     const left = Math.max(0, view.seconds - Math.floor((Date.now() - read('shown' + round)) / 1000))
@@ -1037,7 +1061,7 @@ function quiz(view, isRace) {
     return {
       step: round,
       content: [
-        seconds(left), question(view, 20), answers(chosen < 0 && left > 0),
+        seconds(left), h('div', { class: 'timebar' }, h('i', { style: `width:${100 * Math.max(0, left - 1) / view.seconds}%`, class: left <= 5 ? 'low' : '' })), question(view, 20), answers(chosen < 0 && left > 0),
         chosen >= 0 ? hint(f(t.quiz_answered, view.waiting.join(', '))) : left === 0 && hint(t.quiz_time_up),
       ],
     }
@@ -1802,8 +1826,8 @@ const screens = {
     }
   },
 
-  PREGUNTAS(view) { return quiz(view, view.race) },
-  GATILLO(view) { return quiz(view, true) },
+  PREGUNTAS(view) { return { look: 'show', ...quiz(view, view.race) } },
+  GATILLO(view) { return { look: 'show', ...quiz(view, true) } },
 
   RESPUESTAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }

@@ -3,14 +3,24 @@ package io.github.igonro.troulagames
 import android.os.SystemClock
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -26,9 +36,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
@@ -317,6 +337,8 @@ class QuizRoom(
         val winners = names.indices.filter { gains[it] > 0 }
         return view.put("answer", choices.indexOf(question.answer)).put("gain", gains[player])
             .put("picks", JSONArray(choices.indices.map { choice -> JSONArray(answers.filterValues { it.choice == choice }.keys.sorted().map(names::get)) }))
+            .put("pickIds", JSONArray(choices.indices.map { choice -> JSONArray(answers.filterValues { it.choice == choice }.keys.sorted()) }))
+            .put("gains", JSONArray(gains.toList()))
             .put("winners", JSONArray(winners.map(names::get)))
             .put("time", winners.firstOrNull()?.let { "%.2f".format(answers.getValue(it).time / 1000f).replace('.', ',') }.orEmpty())
             .put("scores", scoresToJson(names, scores))
@@ -341,7 +363,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
     val round = view.getInt("round")
     val rounds = view.getInt("rounds")
     if (phase == "END") {
-        PlayScreen(game, playing = play.onBoard, play.onLeave, step = phase, actions = { RoomEndActions(play) }) { RoomResult(view) }
+        PlayScreen(game, playing = play.onBoard, play.onLeave, step = phase, look = "show", actions = { RoomEndActions(play) }) { RoomResult(view) }
         return
     }
     val asking = phase == "ASK"
@@ -375,13 +397,17 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
         playing = true,
         play.onLeave,
         step = listOf(round, phase),
+        look = "show",
         actions = {
             if (!asking) HostNext(play, if (round != rounds) R.string.next else R.string.see_result) else if (yours >= 0) ForceButton(play)
         },
     ) {
         when {
             asking -> {
-                if (shownAt > 0) Clock(left, effects) else if (rounds > 1) Hint(stringResource(R.string.quiz_number, round, rounds)) else if (rounds == FREE_ROUNDS) Hint(stringResource(R.string.round, round))
+                if (shownAt > 0) {
+                    Clock(left, effects)
+                    TimeBar(left, seconds)
+                } else if (rounds > 1) Hint(stringResource(R.string.quiz_number, round, rounds)) else if (rounds == FREE_ROUNDS) Hint(stringResource(R.string.round, round))
             }
             race && winners.isEmpty() -> Headline(stringResource(R.string.quiz_race_nobody))
             race -> {
@@ -400,6 +426,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
             }
             val answer = view.optInt("answer", -1)
             val picks = view.optJSONArray("picks")
+            val pickIds = view.optJSONArray("pickIds")
             view.getJSONArray("choices").strings().forEachIndexed { choice, text ->
                 val mark = when {
                     choice == answer -> Mark.RIGHT
@@ -407,7 +434,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
                     asking && !view.optBoolean("failed") -> Mark.CHOSEN
                     else -> Mark.WRONG
                 }
-                AnswerButton(text, mark, dimmed = mark == Mark.NONE && (yours >= 0 || !asking), enabled = asking && yours < 0 && left > 0, picks?.getJSONArray(choice)?.strings().orEmpty()) {
+                AnswerButton(choice, text, mark, dimmed = mark == Mark.NONE && (yours >= 0 || !asking), enabled = asking && yours < 0 && left > 0, picks?.getJSONArray(choice)?.strings().orEmpty(), pickIds?.getJSONArray(choice)?.ints().orEmpty()) {
                     val time = SystemClock.elapsedRealtime() - shownAt
                     chosen = choice
                     play.send(JSONObject().put("round", round).put("choice", choice).put("ms", time))
@@ -432,11 +459,55 @@ private fun AllAtOnce(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+/** Cada respuesta tiene su forma y su color, como en un concurso de la tele. */
+private val QuizShapes = listOf("▲", "◆", "●", "■")
+private val QuizColors = listOf(Color(0xFFE5484D), Color(0xFF3E7BFA), Color(0xFFF5B82E), Color(0xFF2EB67D))
+
 @Composable
-private fun AnswerButton(text: String, mark: Mark, dimmed: Boolean, enabled: Boolean, names: List<String>, onClick: () -> Unit) {
-    OptionCard(mark, enabled, onClick, Modifier.heightIn(min = 52.dp).padding(12.dp, 6.dp), dimmed) {
-        Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 1.2.em))
-        if (names.isNotEmpty()) Text(names.joinToString(", "), textAlign = TextAlign.Center)
+private fun AnswerButton(index: Int, text: String, mark: Mark, dimmed: Boolean, enabled: Boolean, names: List<String>, seats: List<Int>, onClick: () -> Unit) {
+    val color = QuizColors[index % QuizColors.size]
+    val ink = if (color.luminance() > 0.45f) Ink else Color.White
+    val shape = RoundedCornerShape(14.dp)
+    val says = listOfNotNull(
+        text,
+        stringResource(R.string.mark_right).takeIf { mark == Mark.RIGHT },
+        stringResource(R.string.mark_wrong).takeIf { mark == Mark.WRONG },
+        names.takeIf { it.isNotEmpty() }?.joinToString(", "),
+    ).joinToString(". ")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .alpha(if (dimmed) 0.35f else 1f)
+            .shadow(if (dimmed) 0.dp else 4.dp, shape)
+            .background(color, shape)
+            .border(if (mark == Mark.NONE) 0.dp else 4.dp, if (mark == Mark.RIGHT) Color(0xFF8CFFB9) else if (mark == Mark.WRONG) Ink else Color.White, shape)
+            .clickable(enabled, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = says
+                role = Role.Button
+                if (!enabled) disabled()
+            }
+            .padding(12.dp, 8.dp),
+        Arrangement.spacedBy(12.dp),
+        Alignment.CenterVertically,
+    ) {
+        Text(QuizShapes[index % QuizShapes.size], color = ink, fontSize = 24.sp)
+        Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+            Text(text, color = ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 1.2.em))
+            if (seats.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) { seats.forEachIndexed { i, it -> PlayerToken(initialOf(names[i]), sideColor(it % SideCount), 22.dp) } }
+        }
+        if (mark == Mark.RIGHT || mark == Mark.WRONG) Text(if (mark == Mark.RIGHT) "✓" else "✗", color = ink, fontSize = 26.sp, fontWeight = FontWeight.Black)
+    }
+}
+
+/** El tiempo que queda, como una barra que se vacía. */
+@Composable
+private fun TimeBar(left: Int, seconds: Int) {
+    val reduced = LocalReducedMotion.current
+    val fraction by animateFloatAsState((left - 1).coerceAtLeast(0) / seconds.toFloat(), if (reduced) snap() else tween(1000, easing = LinearEasing), label = "time")
+    Box(Modifier.fillMaxWidth().height(10.dp).background(Color(0x33FFFFFF), RoundedCornerShape(5.dp))) {
+        Box(Modifier.fillMaxWidth(fraction).height(10.dp).background(if (left <= 5) Color(0xFFE5484D) else Color(0xFFFFCB3D), RoundedCornerShape(5.dp)))
     }
 }
 
