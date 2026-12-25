@@ -287,7 +287,7 @@ private fun RevealedOption(option: JSONObject) {
     AnswerCard(
         option.getString("text"),
         says = says,
-        stamp = if (truth) "✓ " + stringResource(R.string.respuestas_truth).uppercase() else "🤥 " + authors.joinToString(", "),
+        stamp = if (truth) "✓ " + stringResource(R.string.respuestas_truth_stamp) else "🤥 " + authors.joinToString(", "),
         stampColor = if (truth) Color(0xFF1E8E5A) else Color(0xFFD32F2F),
     ) {
         // Las fichas de quienes la han elegido, pegadas a la carta.

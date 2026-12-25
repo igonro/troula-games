@@ -1833,7 +1833,7 @@ const screens = {
         const says = [it.text, truth ? t.respuestas_truth : f(t.respuestas_lie, it.authors.join(', ')), it.voters.length && f(t.respuestas_voters, it.voters.join(', '))].filter(Boolean).join('. ')
         // La verdadera lleva un sello verde y cada trola el de quien la escribió, con las fichas de quienes picaron.
         return h('div', { class: 'acard ' + (truth ? 'truth' : 'lie'), role: 'img', 'aria-label': says },
-          h('i', { class: 'stamp' }, truth ? '✓ ' + t.respuestas_truth.toUpperCase() : '🤥 ' + it.authors.join(', ')), h('b', null, it.text),
+          h('i', { class: 'stamp' }, truth ? '✓ ' + t.respuestas_truth_stamp : '🤥 ' + it.authors.join(', ')), h('b', null, it.text),
           it.voterIds.length > 0 && h('span', { class: 'fell' }, it.voterIds.map((seat, j) => h('span', { class: 'ptoken', style: `background:${party.sides[seat % party.sides.length]}` }, initialOf(it.voters[j])))))
       })), scores(view)],
       actions: hostContinues(),
