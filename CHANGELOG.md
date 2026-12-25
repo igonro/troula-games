@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.39.0] - 2026-12-25
+
 ### 🚀 Mejoras
 
 - Houston es más difícil y variado: el manual tiene muchas más páginas, hay que buscarlas y están repartidas, así que nadie lo tiene todo. A veces también hay que preguntar datos de la nave.
