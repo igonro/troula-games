@@ -28,7 +28,8 @@ class TablesTest {
             if (block.getString("t") == "field") fields[block.getString("id")] = if (block.getBoolean("number")) "${random.nextInt(2000)}" else listOf("hola", "casa", "A", "ñandú").random(random)
             if (block.getString("t") == "keypad") fields[block.getString("id")] = "${random.nextInt(2000)}"
             block.optJSONObject("act")?.let(found::add)
-            val cells = (block.optJSONArray("cells") ?: block.optJSONArray("cards") ?: block.optJSONArray("wires"))?.objects() ?: continue
+            val cells = (block.optJSONArray("cells") ?: block.optJSONArray("cards") ?: block.optJSONArray("wires"))?.objects()
+                ?: if (block.getString("t") == "piles") block.getJSONArray("people").objects().flatMap { it.getJSONArray("cards").objects() } else continue
             assertTrue(cells.isNotEmpty())
             val count = block.optInt("pick")
             if (count > 0) {
@@ -159,7 +160,8 @@ class TablesTest {
             waited++
         }
         assertEquals(10_000L, waited * room.tickMs)
-        assertEquals(if (history) "Antes:\n$first" else "Bola 2 de 90", ball()!!.getString("text"))
+        assertEquals("Bola 2 de 90", ball()!!.getString("text"))
+        assertEquals(if (history) listOf(first) else emptyList<Int>(), ball()!!.getJSONArray("before").ints())
     }
 
     @Test

@@ -72,6 +72,25 @@ class Face(
     val corner: String = "",
 )
 
+/** Alguien sentado a la mesa, con lo que tiene delante. [seat] da el color de su ficha y [count], cuántos dados, letras o cartas. */
+class Place(
+    val name: String,
+    val seat: Int,
+    val value: String = "",
+    val count: Int = 0,
+    val me: Boolean = false,
+    /** Le toca. */
+    val active: Boolean = false,
+    /** Ya no juega. */
+    val out: Boolean = false,
+    val mark: Mark = Mark.NONE,
+    /** Las cartas de su montón, en [ScreenBuilder.piles]. */
+    val faces: List<Face> = emptyList(),
+)
+
+/** Un barco en el mar: sus casillas y si ya se ha hundido. */
+class Boat(val cells: List<Int>, val sunk: Boolean)
+
 /** Cable de una avería, con su color escrito en una etiqueta. */
 class Wire(val color: Color, val name: String, val says: String, val act: JSONObject?, val cut: Boolean = false)
 
@@ -198,28 +217,70 @@ class ScreenBuilder {
 
     /**
      * Cartas en la mesa o, con [hand], la mano de quien mira, que puede ordenarlas a su gusto. Con [play] se elige una y se juega con
-     * un botón que lo dice. Sin él, tocar una carta la envía. [size]: 0, pequeñas; 1, normales; 2, una grande. Sin cartas, no pinta nada.
+     * un botón que lo dice. Sin él, tocar una carta la envía. [size]: 0, pequeñas; 1, normales; 2, una grande. Con
+     * [squat] son más bajas, para que quepan muchas filas. Sin cartas, no pinta nada.
      */
-    fun cards(faces: List<Face>, hand: String = "", play: String = "", size: Int = 1, label: String = "") = if (faces.isEmpty()) Unit else add(
+    fun cards(faces: List<Face>, hand: String = "", play: String = "", size: Int = 1, label: String = "", squat: Boolean = false) = if (faces.isEmpty()) Unit else add(
         "cards", "hand" to hand, "play" to play, "size" to size, "label" to label,
-        "cards" to JSONArray(
-            faces.map {
-                act("title" to it.title).apply {
-                    if (it.icon.isNotEmpty()) put("icon", it.icon)
-                    if (it.sub.isNotEmpty()) put("sub", it.sub)
-                    it.color?.let { color -> put("color", color.css()) }
-                    it.act?.let { action -> put("act", action) }
-                    if (it.mark != Mark.NONE) put("mark", it.mark.name)
-                    if (it.dim) put("dim", true)
-                    if (it.back) put("back", true)
-                    if (it.slot) put("slot", true)
-                    if (it.id.isNotEmpty()) put("id", it.id)
-                    if (it.fresh) put("new", true)
-                    if (it.says.isNotEmpty()) put("says", it.says)
-                    if (it.corner.isNotEmpty()) put("corner", it.corner)
-                }
-            },
-        ),
+        "cards" to JSONArray(faces.map { it.json() }), "squat" to squat,
+    )
+
+    private fun Face.json() = act("title" to title).also {
+        if (icon.isNotEmpty()) it.put("icon", icon)
+        if (sub.isNotEmpty()) it.put("sub", sub)
+        if (color != null) it.put("color", color.css())
+        if (act != null) it.put("act", act)
+        if (mark != Mark.NONE) it.put("mark", mark.name)
+        if (dim) it.put("dim", true)
+        if (back) it.put("back", true)
+        if (slot) it.put("slot", true)
+        if (id.isNotEmpty()) it.put("id", id)
+        if (fresh) it.put("new", true)
+        if (says.isNotEmpty()) it.put("says", says)
+        if (corner.isNotEmpty()) it.put("corner", corner)
+    }
+
+    private fun List<Place>.places() = JSONArray(
+        map {
+            act(
+                "name" to it.name, "value" to it.value, "count" to it.count, "me" to it.me, "active" to it.active, "out" to it.out,
+                "mark" to if (it.mark == Mark.NONE) "" else it.mark.name, "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name),
+                "cards" to JSONArray(it.faces.map { face -> face.json() }),
+            )
+        },
+    )
+
+    /** La gente sentada a la mesa con lo que tiene delante: «cup», un cubilete; «boat», su barco; «rack», su atril; «card», una carta. */
+    fun seats(kind: String, people: List<Place>) = add("seats", "kind" to kind, "people" to people.places())
+
+    /** El montón de cartas de cada uno, sobre su tapete. */
+    fun piles(people: List<Place>) = add("piles", "people" to people.places())
+
+    /** Lo que ha dicho alguien, en un bocadillo que sale de su ficha. */
+    fun speech(name: String, seat: Int, text: String, sub: String = "") =
+        add("speech", "name" to name, "text" to text, "sub" to sub, "color" to sideColor(seat % SideCount).css(), "initial" to initialOf(name))
+
+    /**
+     * El mar con sus barcos. En [cells] van las casillas: WRONG es un impacto y RIGHT, agua. [latest] es el último disparo y [fleet],
+     * los barcos que hay que buscar, con su tamaño y si ya se han hundido.
+     */
+    fun sea(size: Int, cells: List<Cell>, boats: List<Boat>, latest: Int = -1, label: String = "", fleet: List<Pair<Int, Boolean>> = emptyList()) = add(
+        "sea", "size" to size, "cells" to cells.json(), "latest" to latest, "label" to label,
+        "boats" to JSONArray(boats.map { act("cells" to JSONArray(it.cells), "sunk" to it.sunk) }),
+        "fleet" to JSONArray(fleet.map { act("size" to it.first, "sunk" to it.second) }),
+    )
+
+    /**
+     * Pista de carreras de ida y vuelta. [squares] son los animales de cada casilla, de abajo arriba, y la última es la meta.
+     * [rolls] es lo que ha sacado el dado de cada animal en este tramo, o 0 si falta por tirar.
+     */
+    fun race(racers: List<Cell>, squares: List<List<Int>>, rolls: List<Int>, order: List<Int>) = add(
+        "race", "racers" to racers.json(), "squares" to JSONArray(squares.map { JSONArray(it) }), "rolls" to JSONArray(rolls), "order" to JSONArray(order),
+    )
+
+    /** La carpeta de un caso, con su hoja, las pistas pegadas y, al cerrarlo, un sello con [stamp]. [good] es si se ha resuelto. */
+    fun case(number: String, title: String, text: String, clues: List<String> = emptyList(), solution: String = "", stamp: String = "", good: Boolean = false, stars: Int = -1) = add(
+        "case", "number" to number, "title" to title, "text" to text, "clues" to JSONArray(clues), "solution" to solution, "stamp" to stamp, "good" to good, "stars" to stars,
     )
 
     /** Carta redonda con símbolos de distintos tamaños, como las del Dobble. [big] es la grande, la que se toca. */
@@ -270,12 +331,13 @@ class ScreenBuilder {
     /** Pantalla de cristal oscuro con letras verdes. */
     fun display(text: String, sub: String = "") = add("display", "text" to text, "sub" to sub)
 
-    /** Bolas de bingo con sus números y un texto al lado. */
-    fun balls(numbers: List<Int>, text: String, color: Color) = add("balls", "numbers" to JSONArray(numbers), "text" to text, "color" to color.css())
+    /** El bombo del bingo, que da una vuelta con cada bola, las últimas que han salido y un texto al lado. [before] son las anteriores. */
+    fun balls(numbers: List<Int>, text: String, color: Color, before: List<Int> = emptyList(), small: Boolean = false) =
+        add("balls", "numbers" to JSONArray(numbers), "text" to text, "color" to color.css(), "before" to JSONArray(before), "small" to small)
 
     /** Cartón de bingo de papel. Las casillas sin texto son los huecos y las que llevan marca, los números tapados o, con WRONG, tachados. */
-    fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>) =
-        add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json())
+    fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>, small: Boolean = false) =
+        add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json(), "small" to small)
 
     /**
      * Ruleta de la suerte con sus gajos. Se para en [at]; cada [spin] distinto la hace girar una vez antes, igual en todas las
@@ -284,8 +346,8 @@ class ScreenBuilder {
     fun wheel(slots: List<Cell>, at: Int, spin: Int, act: JSONObject?, says: String) =
         add("wheel", "slots" to slots.json(), "at" to at, "spin" to spin, "says" to says).also { if (act != null) content.getJSONObject(content.length() - 1).put("act", act) }
 
-    /** Letras en corro, como un rosco. La marcada con CHOSEN es la de ahora. */
-    fun ring(cells: List<Cell>) = add("ring", "cells" to cells.json())
+    /** Letras en corro, como un rosco, con la definición dentro. La marcada con CHOSEN es la de ahora. */
+    fun ring(cells: List<Cell>, title: String = "", text: String = "") = add("ring", "cells" to cells.json(), "title" to title, "text" to text)
 
     /** Panel de letras de La Ruleta. Las ocultas son «_». */
     fun letters(words: List<String>) = add("letters", "words" to JSONArray(words))

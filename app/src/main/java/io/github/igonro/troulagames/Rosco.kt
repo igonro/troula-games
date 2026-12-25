@@ -117,6 +117,7 @@ class RoscoRoom(
     }
 
     override fun ScreenBuilder.show(player: Int) {
+        look("show")
         val rosco = roscos[active]
         val reads = player == reader || onePhone
         val name = names[active]
@@ -125,7 +126,7 @@ class RoscoRoom(
             if (news.isNotEmpty()) hint(news)
             if (closing) {
                 big("¡Se acabó!")
-                others()
+                others(player)
                 between(player)
                 return
             }
@@ -134,10 +135,8 @@ class RoscoRoom(
                 player == active -> you("Te toca. Te las lee ${names[reader]}")
                 else -> wait("Juega $name")
             }
-            title("Rosco de $name")
-            wheel(rosco)
-            if (reads) hint(if (onePhone) "Que no vea la pantalla: salen las respuestas." else "Tú ves las respuestas y dices si acierta.")
-            others()
+            wheel(rosco, name, if (!reads) "" else if (onePhone) "Que no vea la pantalla: salen las respuestas." else "Tú ves las respuestas y dices si acierta.")
+            others(player)
             if (reads) main("Empezar a leer", act("start" to true))
             return
         }
@@ -150,16 +149,16 @@ class RoscoRoom(
             else -> wait("Juega $name")
         }
         if (moves > 0 && news.isEmpty()) sound("hit", moves)
-        if (player != active || onePhone) title("Respuesta: $answer")
-        card("$letter", (if (normalized(answer).startsWith(letter.lowercase())) "Empieza por $letter" else "Contiene la $letter") + "\n$definition", Game.ROSCO.color)
-        wheel(rosco)
+        wheel(rosco, if (normalized(answer).startsWith(letter.lowercase())) "Empieza por $letter" else "Contiene la $letter", definition)
+        if (player != active || onePhone) card(answer, color = Game.ROSCO.color)
         if (!reads) return
         button("Mal", act("miss" to true))
         button("Pasapalabra", act("pass" to true))
         main("¡Bien!", act("hit" to true))
     }
 
-    private fun ScreenBuilder.wheel(rosco: Rosco) = ring(
+    /** El rosco, con lo que toca leer en medio. */
+    private fun ScreenBuilder.wheel(rosco: Rosco, title: String, text: String) = ring(
         letters.mapIndexed { index, letter ->
             val mark = if (running && index == rosco.at) Mark.CHOSEN else rosco.marks[index]
             Cell("$letter", mark = mark, says = "$letter" + when (mark) {
@@ -169,15 +168,20 @@ class RoscoRoom(
                 Mark.NONE -> ""
             })
         },
+        title,
+        text,
     )
 
-    private fun ScreenBuilder.others() = panel("", names.indices.map { Line(names[it], "✅ ${hits(it)}   ❌ ${misses(it)}   ⏱ ${secondsIn(roscos[it].ticks.coerceAtLeast(0))}", it == active) })
+    private fun ScreenBuilder.others(player: Int) = scores("", names.indices.map { Standing(names[it], "✅${hits(it)} ❌${misses(it)} ⏱${secondsIn(roscos[it].ticks.coerceAtLeast(0))}", 0, it, it == player && !onePhone) })
 
     override fun ScreenBuilder.end(player: Int) {
         val best = standing().max()
         val winners = names.indices.filter { standing()[it] == best }
         sound("hit", "end")
+        cheer("end")
+        look("show")
         big(if (winners.size > 1) "¡Empate entre ${winners.names()}!" else "Gana ${names[winners.single()]}")
-        panel("Clasificación", names.indices.sortedByDescending { standing()[it] }.map { Line(names[it], "✅ ${hits(it)}   ❌ ${misses(it)}", it == player && !onePhone) })
+        val standing = standing()
+        scores("", names.indices.sortedByDescending { standing[it] }.map { Standing(names[it], "✅${hits(it)} ❌${misses(it)}", standing.count { other -> other > standing[it] } + 1, it, it == player && !onePhone) }, podium = true)
     }
 }

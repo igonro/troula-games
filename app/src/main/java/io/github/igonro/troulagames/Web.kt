@@ -344,7 +344,7 @@ private fun webData(resources: Resources): JSONObject {
         icons.put(it.name, vectorIcon(resources, it.icon).apply { if (it == Game.ESMORGA) put("colors", dieColors) })
         games.put(
             it.name,
-            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css())
+            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css()).put("look", gameLook(it))
                 .put("steps", JSONArray(resources.getStringArray(it.steps))),
         )
     }

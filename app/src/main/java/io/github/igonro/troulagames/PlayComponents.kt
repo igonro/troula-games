@@ -52,6 +52,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -139,7 +143,7 @@ fun PlayScreen(
     turn: Turn? = null,
     /** Lo que sigue a la vista aunque se deslice el resto. */
     pinned: (@Composable ColumnScope.() -> Unit)? = null,
-    /** Fondo de la mesa, como «felt». Ver [lookOf]. */
+    /** Fondo de la mesa, como «felt». Ver [lookOf]. Sin él, el del juego, salvo al prepararlo. */
     look: String = "",
     /** Con un texto, cae confeti una vez. Cada texto distinto, otra vez. */
     cheer: String = "",
@@ -153,10 +157,12 @@ fun PlayScreen(
     var asked by remember { mutableStateOf("") }
     var done by rememberSaveable { mutableStateOf("") }
     val party = cheer.ifEmpty { asked }
+    val clock = remember { mutableStateOf<ClockFace?>(null) }
+    val table = look.ifEmpty { if (step == null && !playing) "" else gameLook(game) }
     // Leer las instrucciones también detiene el tiempo.
-    CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading), LocalCheer provides { asked = it }) {
+    CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading), LocalCheer provides { asked = it }, LocalClock provides clock) {
         Box(Modifier.fillMaxSize()) {
-            PlayFrame(game, step, team, turn, pinned, lookOf(look), leave, onHelp = { reading = true }, actions, content)
+            PlayFrame(game, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, actions, content)
             if (party.isNotEmpty() && party != done && !reduced) Confetti(party) { done = party }
         }
     }
@@ -247,7 +253,8 @@ private fun PlayFrame(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         BackButton(leave)
-                        Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
+                        // Con el reloj en marcha, el icono le deja el sitio.
+                        if (LocalClock.current.value == null) Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
                             GameIcon(game.icon, Modifier.size(22.dp), Ink)
                         }
                         Text(
@@ -257,6 +264,7 @@ private fun PlayFrame(
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.titleLarge,
                         )
+                        ClockPill()
                         LocalViewAs.current?.let { ViewAsButton(it) }
                         IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
                     }
@@ -267,6 +275,8 @@ private fun PlayFrame(
                 if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), Alignment.TopCenter) {
                     val stage = maxHeight
+                    // En las pantallas bajas se aprietan los huecos para que quepa todo.
+                    val low = stage < 540.dp
                     val density = LocalDensity.current
                     var natural by remember { mutableIntStateOf(0) }
                     Column(
@@ -285,8 +295,8 @@ private fun PlayFrame(
                                         .onSizeChanged { natural = it.height }
                                         .widthIn(max = 600.dp)
                                         .fillMaxWidth()
-                                        .padding(16.dp),
-                                    Arrangement.spacedBy(16.dp),
+                                        .padding(horizontal = 16.dp, vertical = if (low) 8.dp else 16.dp),
+                                    Arrangement.spacedBy(if (low) 10.dp else 16.dp),
                                     content = content,
                                 )
                             }
@@ -297,7 +307,7 @@ private fun PlayFrame(
                     Modifier
                         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
                         .widthIn(max = 600.dp)
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                     Arrangement.spacedBy(8.dp),
                     content = actions,
                 )
@@ -346,18 +356,35 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true
     Clock(left, effects, inMinutes)
 }
 
-/** Segundos que quedan, con avisos en los últimos. */
+/** Lo que marca el reloj de la cabecera. */
+class ClockFace(val text: String, val says: String, val low: Boolean)
+
+private val LocalClock = compositionLocalOf<MutableState<ClockFace?>> { mutableStateOf(null) }
+
+/** Segundos que quedan, con avisos en los últimos. Se ven en la cabecera, siempre a la vista y sin quitarle sitio a la mesa. */
 @Composable
 fun Clock(left: Int, effects: Effects, inMinutes: Boolean = false) {
     LaunchedEffect(left) { if (left in 1..5) effects.tick() }
-    val description = pluralStringResource(R.plurals.seconds_left, left, left)
-    Text(
-        "⏳ " + if (inMinutes) "%d:%02d".format(left / 60, left % 60) else "$left",
-        Modifier.fillMaxWidth().semantics { contentDescription = description },
-        color = if (left <= 5) MaterialTheme.colorScheme.error else LocalContentColor.current,
-        textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.displaySmall.copy(fontSize = 48.sp, lineHeight = 52.sp),
-    )
+    val says = pluralStringResource(R.plurals.seconds_left, left, left)
+    val slot = LocalClock.current
+    SideEffect { slot.value = ClockFace(if (inMinutes) "%d:%02d".format(left / 60, left % 60) else "$left", says, left <= 5) }
+    DisposableEffect(slot) { onDispose { slot.value = null } }
+}
+
+@Composable
+private fun ClockPill() {
+    val clock = LocalClock.current.value ?: return
+    Row(
+        Modifier
+            .background(if (clock.low) Color(0xFFFF6B5E) else SoonColor, RoundedCornerShape(50))
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .clearAndSetSemantics { contentDescription = clock.says },
+        Arrangement.spacedBy(6.dp),
+        Alignment.CenterVertically,
+    ) {
+        Text("⏳", color = Ink, style = MaterialTheme.typography.titleMedium)
+        Text(clock.text, Modifier.widthIn(min = 26.dp), color = Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp))
+    }
 }
 
 /** Texto principal de una pantalla de la partida. Con [pop], salta una vez al aparecer, por ejemplo al ganar puntos. */
@@ -472,8 +499,10 @@ fun SecondaryButton(
 /** Botones del final de una partida. */
 @Composable
 fun EndActions(onAgain: () -> Unit, onExit: () -> Unit) {
-    BigButton(stringResource(R.string.play_again), onAgain)
-    SecondaryButton(stringResource(R.string.finish), onExit)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SecondaryButton(stringResource(R.string.finish), onExit, Modifier.weight(1f))
+        BigButton(stringResource(R.string.play_again), onAgain, Modifier.weight(1f))
+    }
 }
 
 /** Cuántos equipos juegan. Con uno, si [range] lo permite, se juega sin rivales. */

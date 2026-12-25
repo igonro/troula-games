@@ -83,7 +83,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        roundTitle()
+        look("show")
         val scale = card.substringAfter(':').split('|')
         if (phase == Phase.RESULT) {
             if (guess.isEmpty()) {
@@ -96,8 +96,8 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             val hits = guess.indices.count { guess[it] == right[it] }
             sound(if (hits > 0) "hit" else "foul", "result$round")
             big(if (hits == speakers.size) "¡Orden perfecto!" else "$hits de ${speakers.size} en su sitio")
-            panel("Así ha ordenado ${names[captain]}", guess.mapIndexed { place, it -> Line("${if (right[place] == it) "✅" else "❌"} ${names[it]}", "tenía un ${numbers[it]}") })
-            hint("Cada acierto vale 1 punto. ${names[captain]} suma 2 si acierta todos, y 1 si acierta al menos la mitad.")
+            hint("Así ha ordenado ${names[captain]}, de menos a más")
+            seats("card", guess.mapIndexed { place, it -> Place(names[it], it, "${numbers[it]}", me = it == player && !onePhone, mark = if (right[place] == it) Mark.RIGHT else Mark.WRONG) })
             ranking(player, gains = gains)
             between(player)
             return
@@ -114,13 +114,13 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
         }
         if (player == captain || onePhone) {
             you(if (onePhone) "${names[captain]} ordena las respuestas" else "Eres el capitán: escucha y ordena")
-            hint("Cada uno improvisa en voz alta, empezando por ${names[speakers.first()]}. Después toca los nombres de menos a más.")
+            hint("Cada uno improvisa, empezando por ${names[speakers.first()]}. Después toca los nombres de menos a más.")
             picker(2, speakers.map { Cell(names[it]) }, speakers.size, numbered = true, flat = true)
             if (!onePhone && seen.isEmpty()) button("Otra situación", act("change" to true))
             return
         }
         you("Improvisa en voz alta una respuesta que valga un $number")
         cards(listOf(Face("$number", sub = "Tu número. No lo digas.", color = Game.DIEZ.color, corner = "$number", fresh = true, id = "diez$round-$player", says = "Tu número: $number. No lo digas.")), size = 2)
-        hint("Empieza ${names[speakers.first()]} y seguís por orden. ${names[captain]} tiene que adivinar quién va de menos a más.")
+        hint("Empieza ${names[speakers.first()]}. ${names[captain]} os ordenará.")
     }
 }

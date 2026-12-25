@@ -1,5 +1,7 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import org.junit.Test
@@ -25,7 +27,7 @@ class ImpostorPlayTest : PlayTest() {
         // La cuenta atrás se detiene y no se pierde.
         wait(600)
         tap("Seguir hablando")
-        shows("⏳ 4:59")
+        rule.onNodeWithContentDescription("Quedan 299 segundos").assertIsDisplayed()
         tap("El espía se arriesga a decir el lugar")
         tap("Ha acertado")
         shows("¡Gana el espía!")

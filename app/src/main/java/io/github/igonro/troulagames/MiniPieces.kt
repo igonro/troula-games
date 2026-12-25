@@ -133,7 +133,7 @@ fun Shredder(block: JSONObject) {
             val cardTop = top - card.height * 0.82f + minOf(step, 30) * 0.4f * density
             drawRoundRect(Color(0xFFFFCB3D), Offset((w - card.width) / 2 + shake, cardTop), card, CornerRadius(12.dp.toPx()))
             drawRoundRect(Ink, Offset((w - card.width) / 2 + shake, cardTop), card, CornerRadius(12.dp.toPx()), style = Stroke(3.dp.toPx()))
-            val text = measurer.measure("$prize 🪙", TextStyle(fontSize = (card.height / 4).toSp(), fontWeight = FontWeight.Black, color = Ink))
+            val text = measurer.measure("$prize 💰", TextStyle(fontSize = (card.height / 4).toSp(), fontWeight = FontWeight.Black, color = Ink))
             drawText(text, topLeft = Offset(w / 2 + shake - text.size.width / 2f, cardTop + card.height * 0.32f - text.size.height / 2f))
         } else {
             for (strip in 0 until 9) drawRect(Color(0xFFFFCB3D), Offset(left + machine.width * (0.18f + strip * 0.075f), top + machine.height), Size(machine.width * 0.04f, h * (0.08f + (strip * 37 % 5) * 0.02f)))

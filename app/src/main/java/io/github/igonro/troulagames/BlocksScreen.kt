@@ -141,7 +141,6 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
                     else -> Hint(text)
                 }
             }
-            // Dos botones secundarios cortos seguidos van en la misma fila, para dejar sitio a la mesa.
             pairButtons(shown.getJSONArray("actions").objects()).forEach { row ->
                 if (row.size == 1) Action(row.single()) else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { Action(it, Modifier.weight(1f)) } }
             }
@@ -217,6 +216,12 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "suitcase" -> Suitcase(block)
         "siren" -> Siren()
         "secret" -> Secret(block)
+        "seats" -> Seats(block)
+        "speech" -> Speech(block)
+        "piles" -> Piles(block, step, send)
+        "sea" -> Sea(block, send)
+        "race" -> Race(block)
+        "case" -> CaseFile(block)
         "progress" -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val value = block.getInt("value")
             val max = block.getInt("max")
@@ -263,13 +268,13 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
     }
 }
 
-/** Junta de dos en dos los botones secundarios cortos que van seguidos. */
+/** Junta de dos en dos los botones cortos que van seguidos, para dejar más sitio a la mesa. */
 fun pairButtons(actions: List<JSONObject>): List<List<JSONObject>> {
     val rows = mutableListOf<MutableList<JSONObject>>()
+    fun short(action: JSONObject) = action.getString("t") != "hint" && action.getString("text").length <= 22
     actions.forEach { action ->
-        val short = action.getString("t") == "button" && action.getString("text").length <= 22
         val last = rows.lastOrNull()
-        if (short && last != null && last.size == 1 && last[0].getString("t") == "button" && last[0].getString("text").length <= 22) last += action else rows += mutableListOf(action)
+        if (last != null && last.size == 1 && last[0].getString("t") == "button" && short(last[0]) && short(action)) last += action else rows += mutableListOf(action)
     }
     return rows
 }
@@ -380,6 +385,8 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         look == "deck" && text.isEmpty() -> Triple(CardBack, Color.White, Color(0xFF6E1A1A))
         look == "deck" && mark == Mark.NONE -> Triple(SolidColor(Color(0xFFFFFBF0)), Ink, Color(0xFFB9B2A0))
         look == "sea" && mark == Mark.NONE && own == null -> Triple(Water, Color.White, null)
+        // Papeleta de apuesta, con una franja del color de su animal.
+        look == "slip" && own != null -> Triple(Brush.verticalGradient(0f to own, 0.16f to own, 0.16f to CardPaper, 1f to Color(0xFFF3E6C2)), Ink, Color(0xFFC9B98C))
         look == "tile" && mark == Mark.NONE && own == null -> Triple(Wood, Ink, Color(0xFFA9783A))
         look == "tile" -> Triple(SolidColor(background), content, lerp(background, Color.Black, 0.3f))
         // Botones de juguete que se encienden: apagados se ven oscuros, no transparentes.
@@ -424,6 +431,9 @@ private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.
     val color = block.color()!!
     val numbers = block.getJSONArray("numbers").ints()
     val reduced = LocalReducedMotion.current
+    val small = block.optBoolean("small")
+    val large = if (small) 56.dp else 84.dp
+    Drum(numbers.hashCode(), if (small) 64.dp else 104.dp)
     numbers.forEachIndexed { index, number ->
         key(number) {
             // La bola nueva llega rodando desde la izquierda, una vez.
@@ -431,22 +441,29 @@ private fun Balls(block: JSONObject) = Row(Modifier.fillMaxWidth(), Arrangement.
             LaunchedEffect(Unit) { roll.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
             Box(
                 Modifier
-                    .size(if (index == 0) 84.dp else 60.dp)
+                    .size(if (index == 0) large else large * 0.72f)
                     .graphicsLayer {
                         translationX = -size.width * 2.5f * (1 - roll.value)
                         rotationZ = -300f * (1 - roll.value)
                     }
                     .shadow(4.dp, CircleShape)
                     .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.45f), color, lerp(color, Color.Black, 0.25f)), center = Offset(60f, 50f)), CircleShape)
-                    .padding(if (index == 0) 12.dp else 9.dp)
+                    .padding(large * if (index == 0) 0.14f else 0.1f)
                     .background(Color.White, CircleShape),
                 Alignment.Center,
             ) {
-                Text("$number", color = Ink, fontSize = with(LocalDensity.current) { (if (index == 0) 36.dp else 24.dp).toSp() }, fontWeight = FontWeight.Black)
+                Text("$number", color = Ink, fontSize = with(LocalDensity.current) { (large * if (index == 0) 0.43f else 0.29f).toSp() }, fontWeight = FontWeight.Black)
             }
         }
     }
-    Text(block.getString("text"), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
+    Column(Modifier.weight(1f, fill = false), Arrangement.spacedBy(4.dp)) {
+        Text(block.getString("text"), style = MaterialTheme.typography.titleMedium)
+        // Las anteriores, de la última a la primera.
+        val before = block.getJSONArray("before").ints()
+        if (before.isNotEmpty()) FlowRow(Modifier.semantics(mergeDescendants = true) { contentDescription = "Antes: ${before.joinToString(", ")}" }, Arrangement.spacedBy(3.dp), Arrangement.spacedBy(3.dp)) {
+            before.forEach { Text("$it", Modifier.size(28.dp).background(Color(0xFFF7E9C8), CircleShape).padding(top = 4.dp).clearAndSetSemantics {}, color = Ink, fontWeight = FontWeight.Bold, fontSize = with(LocalDensity.current) { 14.dp.toSp() }, lineHeight = with(LocalDensity.current) { 18.dp.toSp() }, textAlign = TextAlign.Center) }
+        }
+    }
 }
 
 private val TicketWrong = Color(0xFFFFD866)
@@ -463,7 +480,7 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
     }
     BoxWithConstraints {
         val width = (maxWidth - 1.dp * (columns - 1)) / columns
-        val height = width.coerceIn(42.dp, 56.dp)
+        val height = width.coerceIn(if (block.optBoolean("small")) 36.dp else 42.dp, 56.dp)
         Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
             block.getJSONArray("cells").objects().chunked(columns).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {

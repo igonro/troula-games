@@ -158,8 +158,8 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
 
     override fun ScreenBuilder.show(player: Int) {
         look("felt")
-        roundTitle()
         if (phase == Phase.RESULT) {
+            roundTitle()
             sound("hit", "end$round")
             big("Se acabaron las cartas")
             hint(news)
@@ -173,18 +173,17 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
             phase == Phase.PLACE -> wait(if (chosen.isEmpty()) (if (hands.first().isEmpty()) "Fin de la ronda" else "Enseguida elegís otra carta") else "Colocando: ${chosen.entries.sortedBy { it.value }.joinToString(" · ") { "${names[it.key]} ${it.value}" }}")
             else -> together(player, "Elige una carta")
         }
-        if (news.isNotEmpty()) hint(news)
+        hint(news.ifEmpty { "Llevas ${scores[player]} 💧. Gana quien menos tenga." })
         // Cuatro filas en la mesa. La sexta carta de cada una, en el hueco rojo, se lleva la fila.
         val takes = phase == Phase.TAKE && player == current
         rows.forEachIndexed { index, cards ->
-            val last = if (takes) Face("Coger", "✋", "${cost(index)}💧", Color(0xFFFF7D6E), act("row" to index), says = "Llevarte esta fila: ${cost(index)} puntos malos")
+            val last = if (takes) Face("Coger", "", "${cost(index)}💧", Color(0xFFFF7D6E), act("row" to index), says = "Llevarte esta fila: ${cost(index)} puntos malos")
             else Face("⛔", slot = true, says = "Quien ponga aquí se lleva la fila")
-            cards(cards.map { face(it, mark = if (it == latest) Mark.CHOSEN else Mark.NONE) } + List(FULL - cards.size) { Face(slot = true, says = "Hueco") } + last, size = 0)
+            cards(cards.map { face(it, mark = if (it == latest) Mark.CHOSEN else Mark.NONE) } + List(FULL - cards.size) { Face(slot = true, says = "Hueco") } + last, size = 0, squat = true)
         }
         if (hands[player].isNotEmpty()) {
             val mine = chosen[player]
             cards(hands[player].map { face(it, if (phase == Phase.CHOOSE && mine == null) act("card" to it) else null, if (it == mine) Mark.CHOSEN else Mark.NONE) }, hand = "pringa", play = "Jugar el", size = 0)
         }
-        hint("Llevas ${scores[player]} 💧. Gana quien menos tenga.")
     }
 }

@@ -1,13 +1,11 @@
 package io.github.igonro.troulagames
 
-import androidx.compose.ui.graphics.Color
 import kotlin.math.abs
 import kotlin.random.Random
 import org.json.JSONObject
 
 private const val SEA = 8
 private val Fleet = listOf(4, 3, 3, 2)
-private val Hull = Color(0xFF9AA3B8)
 
 /** Barcos colocados al azar, sin que se toquen ni en diagonal. Cada uno son sus casillas. */
 fun randomFleet(random: Random = Random): List<List<Int>> {
@@ -101,27 +99,27 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         }
     }
 
-    /** Las casillas solo llevan escrita su letra y su número por equipos. */
+    /** Por equipos, la casilla se dice por su letra y su número. */
     private fun at(word: String, cell: Int) = if (names.size > 2) "$word ${spot(cell)}" else ""
     private fun spot(cell: Int) = "${"ABCDEFGH"[cell / SEA]}${cell % SEA + 1}"
 
-    /** El mar de un bando. Con [own] se ven sus barcos y, si no, solo lo que ya se ha disparado. */
-    private fun ScreenBuilder.sea(side: Side, own: Boolean, canShoot: Boolean) = grid(
+    /** El mar de un bando. Con [own] se ven sus barcos y, si no, solo los que ya se han hundido. */
+    private fun ScreenBuilder.sea(side: Side, own: Boolean, canShoot: Boolean, label: String = "") = sea(
         SEA,
         List(SEA * SEA) { cell ->
             val ship = side.ships.firstOrNull { cell in it }
             when {
-                cell in side.shots && ship != null -> if (side.shots.containsAll(ship)) Cell("🔥", mark = Mark.WRONG, says = "${spot(cell)}, hundido") else Cell("💥", color = Hull, says = "${spot(cell)}, tocado")
-                cell in side.shots -> Cell("•", dim = cell != side.latest, mark = if (cell == side.latest) Mark.CHOSEN else Mark.NONE, says = "${spot(cell)}, agua")
-                own && ship != null -> Cell("", color = Hull, says = "${spot(cell)}, barco")
-                // Por equipos, los demás ayudan diciendo la casilla.
-                else -> Cell(if (!own && names.size > 2) spot(cell) else "", if (canShoot) act("cell" to cell) else null, says = spot(cell))
+                cell in side.shots && ship != null -> Cell("", mark = Mark.WRONG, says = "${spot(cell)}, ${if (side.shots.containsAll(ship)) "hundido" else "tocado"}")
+                cell in side.shots -> Cell("", mark = Mark.RIGHT, says = "${spot(cell)}, agua")
+                own && ship != null -> Cell("", says = "${spot(cell)}, barco")
+                else -> Cell("", if (canShoot) act("cell" to cell) else null, says = spot(cell))
             }
         },
-        look = "sea",
+        side.ships.filter { own || it in side.sunk }.map { Boat(it, it in side.sunk) },
+        side.latest,
+        label,
+        if (label.isEmpty()) emptyList() else side.ships.sortedByDescending { it.size }.map { it.size to (it in side.sunk) },
     )
-
-    private fun ScreenBuilder.left(title: String, side: Side) = panel("", listOf(Line(title, side.ships.filter { it !in side.sunk }.joinToString("  ") { "■".repeat(it.size) }.ifEmpty { "ninguno" })))
 
     override fun ScreenBuilder.show(player: Int) {
         look("sea")
@@ -136,8 +134,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
                 player == decides -> you("Coloca tus barcos")
                 else -> wait("${names[decides]} coloca los barcos")
             }
-            hint("Contra ${enemy.members.names()}" + if (mates.isEmpty()) "." else ". Vas con ${mates.names()}.")
-            hint("En gris, ${if (mates.isEmpty()) "tus" else "vuestros"} barcos. El otro bando no los ve.")
+            hint("Contra ${enemy.members.names()}" + if (mates.isEmpty()) ". No ve tus barcos." else ". Vas con ${mates.names()}.")
             sea(own, own = true, canShoot = false)
             if (player == decides && !own.ready) {
                 button("Colocar de otra forma", act("move" to true))
@@ -150,7 +147,6 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         if (moves > 0 && !hit && side != active) {
             frame(2000) {
                 hint(news)
-                title("El mar enemigo")
                 sea(enemy, own = false, canShoot = false)
             }
         }
@@ -163,13 +159,9 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         }
         hint(news)
         if (side == active) {
-            title("El mar enemigo")
-            sea(enemy, own = false, canShoot = shoots)
-            left("Barcos que buscas", enemy)
+            sea(enemy, own = false, canShoot = shoots, label = "Mar enemigo")
         } else {
-            title("Tu mar")
-            sea(own, own = true, canShoot = false)
-            left("Barcos que os quedan".takeIf { mates.isNotEmpty() } ?: "Barcos que te quedan", own)
+            sea(own, own = true, canShoot = false, label = if (mates.isEmpty()) "Tu mar" else "Vuestro mar")
         }
     }
 
@@ -179,9 +171,8 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         sound(if (player in winner.members) "hit" else "timeUp", "end")
         look("sea")
         if (player in winner.members) cheer("end")
-        hint(news)
         big(if (winner.members.size == 1) "¡Gana ${names[winner.members.single()]}!" else "¡Ganan ${winner.members.names()}!")
-        title("Así estaba el otro mar")
+        hint("Así estaba el otro mar")
         sea(sides[1 - side], own = true, canShoot = false)
     }
 }

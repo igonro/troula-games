@@ -90,6 +90,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.zIndex
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.core.graphics.toColorInt
 import kotlin.math.PI
 import kotlin.math.abs
@@ -146,7 +148,7 @@ fun JSONObject.cardSays() = optString("says").ifEmpty {
 
 /** Una carta de papel. Boca abajo enseña el dorso del color de la carta. */
 @Composable
-fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted: Boolean = false) {
+fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted: Boolean = false, squat: Boolean = false) {
     val shape = RoundedCornerShape(width * 0.09f)
     val accent = face.colorOr(Color(0xFF7D769A))
     val mark = face.markOf()
@@ -156,7 +158,7 @@ fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted
         mark == Mark.WRONG -> WaitColor
         else -> null
     }
-    val height = width * 1.4f
+    val height = width * if (squat) 1.02f else 1.4f
     if (face.optBoolean("slot")) {
         // Hueco de la mesa: solo el contorno.
         Box(
@@ -176,7 +178,7 @@ fun PaperCard(face: JSONObject, width: Dp, modifier: Modifier = Modifier, lifted
             .clip(shape)
             .background(if (face.optBoolean("back")) accent else CardPaper),
     ) {
-        if (face.optBoolean("back")) CardBack(face, width) else CardFront(face, width, accent)
+        if (face.optBoolean("back")) CardBack(face, width) else CardFront(face, width, accent, squat)
         if (face.optBoolean("dim")) Box(Modifier.fillMaxSize().background(Color(0x8CFFFFFF)))
         if (mark == Mark.RIGHT || mark == Mark.WRONG) {
             Box(
@@ -210,14 +212,14 @@ private fun softContent() = MaterialTheme.colorScheme.onSurfaceVariant.copy(alph
 private fun sp(size: Dp) = with(LocalDensity.current) { size.toSp() }
 
 @Composable
-private fun BoxScope.CardFront(face: JSONObject, width: Dp, accent: Color) {
+private fun BoxScope.CardFront(face: JSONObject, width: Dp, accent: Color, squat: Boolean) {
     val icon = face.optString("icon")
     val title = face.optString("title")
     val corner = face.optString("corner").ifEmpty { icon }
     val sub = face.optString("sub")
     // Marco interior del color de la carta, como en las barajas.
     Box(Modifier.fillMaxSize().padding(width * 0.05f).border(1.5.dp, accent.copy(alpha = 0.55f), RoundedCornerShape(width * 0.06f)))
-    if (corner.isNotEmpty()) {
+    if (corner.isNotEmpty() && !squat) {
         Text(corner, Modifier.padding(start = width * 0.08f, top = width * 0.06f), color = lerp(accent, Ink, 0.55f), fontSize = sp(width * 0.15f), fontWeight = FontWeight.Black, lineHeight = 1.em)
         Text(
             corner,
@@ -229,7 +231,7 @@ private fun BoxScope.CardFront(face: JSONObject, width: Dp, accent: Color) {
         )
     }
     Column(
-        Modifier.fillMaxSize().padding(horizontal = width * 0.1f, vertical = width * 0.2f),
+        Modifier.fillMaxSize().padding(horizontal = width * 0.1f, vertical = if (squat) 0.dp else width * 0.2f),
         Arrangement.spacedBy(width * 0.03f, Alignment.CenterVertically),
         Alignment.CenterHorizontally,
     ) {
@@ -239,7 +241,7 @@ private fun BoxScope.CardFront(face: JSONObject, width: Dp, accent: Color) {
             Text(
                 title,
                 color = Ink,
-                fontSize = sp(width * if (number) 0.34f else if (icon.isEmpty()) 0.18f else 0.135f),
+                fontSize = sp(width * if (number && squat) 0.42f else if (number) 0.34f else if (icon.isEmpty()) 0.18f else 0.135f),
                 fontFamily = Lilita,
                 lineHeight = 1.05.em,
                 textAlign = TextAlign.Center,
@@ -248,7 +250,7 @@ private fun BoxScope.CardFront(face: JSONObject, width: Dp, accent: Color) {
             )
         }
         if (sub.isNotEmpty() && width >= 120.dp) Text(sub, color = CardSoft, fontSize = sp(width * 0.075f), lineHeight = 1.15.em, textAlign = TextAlign.Center, maxLines = 4)
-        else if (sub.isNotEmpty() && sub.length <= 6) Text(sub, color = CardSoft, fontSize = sp(width * 0.13f), textAlign = TextAlign.Center, maxLines = 1)
+        else if (sub.isNotEmpty() && sub.length <= 6) Text(sub, color = CardSoft, fontSize = sp(width * if (squat) 0.24f else 0.13f), lineHeight = 1.1.em, textAlign = TextAlign.Center, maxLines = 1)
     }
 }
 
@@ -340,7 +342,8 @@ fun Cards(block: JSONObject, step: String, orders: MutableMap<String, List<Strin
                         PaperCard(
                             face,
                             width,
-                            Modifier
+                            squat = block.optBoolean("squat"),
+                            modifier = Modifier
                                 .dealt("$step/${ids[index]}", face.optBoolean("new"))
                                 .clearAndSetSemantics {
                                     contentDescription = face.cardSays()
@@ -392,10 +395,12 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
         val rowWidth = width + step2 * (perRow - 1)
         val rows = (count + perRow - 1) / perRow
         val height = width * 1.4f
+        // La fila de atrás asoma lo justo para leerla.
+        val rowStep = height * 0.66f
         val density = LocalDensity.current
         val stepPx = with(density) { step2.toPx() }
         val full = maxWidth
-        Box(Modifier.fillMaxWidth().height(height * rows + 36.dp + 12.dp * (rows - 1)).padding(top = 22.dp)) {
+        Box(Modifier.fillMaxWidth().height(height + rowStep * (rows - 1) + 36.dp).padding(top = 22.dp)) {
             shown.forEachIndexed { index, id -> key(id) {
                 val face = byId.getValue(id)
                 val row = index / perRow
@@ -405,7 +410,7 @@ private fun Hand(hand: String, faces: List<JSONObject>, ids: List<String>, play:
                 val tilt = if (inRow > 1) (column - middle) * minOf(4f, 20f / inRow) else 0f
                 val isSelected = selected == id
                 val baseX = (full - rowWidth) / 2 + step2 * column
-                val baseY = (height + 12.dp) * row + 2.dp * (column - middle) * (column - middle) * 4f / inRow
+                val baseY = rowStep * row + 2.dp * (column - middle) * (column - middle) * 4f / inRow
                 val x by animateDpAsState(baseX, if (reduced || dragging == id) tween(0) else spring(stiffness = Spring.StiffnessMediumLow), label = "x")
                 val lift by animateDpAsState(if (isSelected) (-20).dp else 0.dp, if (reduced) tween(0) else tween(160), label = "lift")
                 val action = face.optJSONObject("act")
@@ -828,17 +833,23 @@ fun Keycap(text: String, says: String, modifier: Modifier, enabled: Boolean = tr
 
 // ——— Rosco ———
 
-/** Letras en corro, empezando arriba y en el sentido del reloj. La de ahora crece un poco. */
+/** Letras en corro, empezando arriba y en el sentido del reloj. La de ahora crece un poco y su definición sale en medio. */
 @Composable
 fun Ring(block: JSONObject) {
     val cells = block.getJSONArray("cells").objects()
     val says = cells.joinToString(". ") { it.optString("says").ifEmpty { it.getString("text") } }
-    BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, Alignment.Center) {
-        val side = minOf(maxWidth, 330.dp)
+    val title = block.optString("title")
+    val text = block.optString("text")
+    BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = listOf(title, text, says).filter(String::isNotEmpty).joinToString(". ") }, Alignment.Center) {
+        val side = minOf(maxWidth, rememberFill(250.dp, 460.dp))
         val count = cells.size.coerceAtLeast(1)
         // Lo más grandes posible sin que se toquen.
         val dot = side * (PI.toFloat() / (1.1f * count + PI.toFloat()))
         Box(Modifier.size(side)) {
+            Column(Modifier.align(Alignment.Center).size((side - dot * 2.2f) * 0.8f), Arrangement.spacedBy(4.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+                if (title.isNotEmpty()) Text(title, color = Color(0xFFFFCB3D), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+                if (text.isNotEmpty()) Text(text, Modifier.weight(1f, fill = false), autoSize = TextAutoSize.StepBased(12.sp, 24.sp, 1.sp), textAlign = TextAlign.Center, lineHeight = 1.2.em, fontWeight = FontWeight.Medium)
+            }
             cells.forEachIndexed { index, cell ->
                 val angle = 2 * PI * index / count - PI / 2
                 val radius = (side - dot) / 2
@@ -929,6 +940,26 @@ fun Blast(modifier: Modifier = Modifier) {
 
 // ——— Celebraciones ———
 
+/** Un sello que cae sobre el papel, una sola vez. */
+@Composable
+fun Modifier.stamped(id: String): Modifier {
+    val reduced = LocalReducedMotion.current
+    val seen = LocalSeen.current
+    val start = remember(id) { !reduced && seen.first("stamp:$id") }
+    val fall = remember(id) { Animatable(if (start) 0f else 1f) }
+    LaunchedEffect(id) { if (start) fall.animateTo(1f, tween(320, delayMillis = 350, easing = FastOutSlowInEasing)) }
+    return graphicsLayer {
+        rotationZ = -11f
+        val size = 2.4f - 1.4f * fall.value
+        scaleX = size
+        scaleY = size
+        alpha = fall.value
+    }
+}
+
+/** Un papel un poco torcido. */
+fun Modifier.graphicsTilt(degrees: Float) = graphicsLayer { rotationZ = degrees }
+
 /** Confeti que cae una vez, al ganar. Dura poco más de un segundo y medio y no se repite. */
 @Composable
 fun Confetti(id: String, onEnd: () -> Unit) {
@@ -984,7 +1015,9 @@ fun Spots(block: JSONObject, send: (JSONObject) -> Unit) {
     val cells = block.getJSONArray("cells").objects()
     val accent = block.colorOr(Color(0xFF3FD3A5))
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val size = minOf(maxWidth * if (block.optBoolean("big")) 0.86f else 0.56f, if (block.optBoolean("big")) 340.dp else 220.dp)
+        // Las dos cartas se reparten el alto que haya: la que se toca, más grande.
+        val height = LocalStage.current.height
+        val size = if (block.optBoolean("big")) minOf(maxWidth * 0.92f, height * 0.53f, 380.dp) else minOf(maxWidth * 0.66f, height * 0.355f, 260.dp)
         Box(Modifier.size(size).shadow(4.dp, CircleShape).background(accent, CircleShape).padding(size * 0.025f).background(CardPaper, CircleShape)) {
             cells.forEachIndexed { index, cell ->
                 // Siempre igual para el mismo símbolo, para que no baile al volver a pintar.

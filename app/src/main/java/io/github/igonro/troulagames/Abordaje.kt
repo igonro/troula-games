@@ -189,7 +189,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
     override fun ScreenBuilder.show(player: Int) {
         val hand = hands[player]
         val plays = player == active
-        look("felt")
+        look("sea")
         if (moves > 0) sound(noise, moves)
         if (player in outs) wait("Te has hundido. Juega ${names[active]}") else turn(player, orderFrom(active, alive), if (phase == Phase.HIDE) "¡te salvas! Esconde el naufragio" else if (phase == Phase.STEAL) "elige a quién quitarle una carta" else if (turns > 1) "te quedan $turns turnos" else "usa cartas o roba")
         val yours = drawn?.takeIf { it.first == player }?.second
@@ -197,8 +197,8 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         hint(if (yours != null) "Te llevas ${yours.icon} ${yours.title}." else if (taken != null) "Te han quitado ${taken.icon} ${taken.title}." else news)
         if (plays && phase == Phase.HIDE) {
             title("¿Dónde escondes el naufragio?")
-            hint("Nadie lo verá. Quien lo robe tendrá que salvarse.")
-            options(listOf("Encima del todo", "El segundo", "El tercero", "Por la mitad", "Debajo del todo").mapIndexed { index, it -> Cell(it, act("place" to index)) })
+            cards(listOf(Loot.NAUFRAGIO.face()))
+            options(listOf("Encima del todo", "El segundo", "El tercero", "Por la mitad", "Debajo del todo").mapIndexed { index, it -> Cell(it, act("place" to index)) }, 2)
             return
         }
         if (plays && phase == Phase.STEAL) {
@@ -226,21 +226,23 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
                 play = "Usar",
             )
         }
-        if (plays) {
-            main("Robar carta y acabar el turno", act("draw" to true))
-        } else {
-            panel("Tripulación", names.indices.map { Line(names[it], if (it in outs) "hundido" else cards(it), it == player) })
-        }
+        crew(player)
+        if (plays) main("Robar carta y acabar el turno", act("draw" to true))
     }
+
+    /** El barco de cada uno. Los de quienes ya no juegan se van a pique. */
+    private fun ScreenBuilder.crew(player: Int) = seats("boat", names.indices.map { Place(names[it], it, if (it in outs) "hundido" else cards(it), hands[it].size, it == player, it == active && !over, it in outs) })
 
     override fun ScreenBuilder.end(player: Int) {
         val winner = alive.maxBy { hands[it].size }
         sound(if (player == winner) "hit" else noise, "end")
-        look("felt")
+        look("sea")
         cheer("end")
         hint(news)
         big("¡${names[winner]} sigue a flote y gana!")
-        panel("Clasificación", (listOf(winner) + outs.reversed()).mapIndexed { index, it -> Line("${index + 1}. ${names[it]}", if (it == winner) "a flote" else "hundido", it == player) })
+        crew(player)
+        val order = listOf(winner) + outs.reversed()
+        scores("", order.mapIndexed { index, it -> Standing(names[it], if (it == winner) "a flote" else "hundido", index + 1, it, it == player) }, podium = true)
     }
 
     private fun cards(player: Int) = hands[player].size.let { if (it == 1) "1 carta" else "$it cartas" }

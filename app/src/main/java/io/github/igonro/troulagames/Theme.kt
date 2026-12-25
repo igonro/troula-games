@@ -11,6 +11,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 
@@ -97,6 +98,21 @@ private fun onTable(background: Color, soft: Color) = DarkColors.copy(
     outlineVariant = Color(0x40FFFFFF),
 )
 
+/** La mesa de cada juego, para que ninguna de sus pantallas, ni la del final, se quede en blanco. */
+fun gameLook(game: Game) = when (game) {
+    Game.TOCADO, Game.ABORDAJE -> "sea"
+    Game.BINGO -> "hall"
+    Game.BOMBA -> "danger"
+    Game.CATEGORIAS -> "paper"
+    Game.CARRERA, Game.REBANO -> "meadow"
+    Game.ALDEA, Game.MALETA, Game.ESMORGA -> "night"
+    Game.ORDEN -> "slate"
+    Game.HOUSTON, Game.CAOS -> "console"
+    Game.DADOS, Game.SUELTALA, Game.DETECTIVE, Game.DIBUJA, Game.TELEFONO, Game.ARTISTA -> "wood"
+    Game.TORNEO, Game.MINIS, Game.RULETA, Game.ROSCO, Game.CUANTO, Game.DIEZ, Game.PREGUNTAS, Game.GATILLO, Game.FRENTE, Game.RONDAS, Game.PREFIERES, Game.SINTONIA -> "show"
+    else -> if (game.style == Style.MINI) "console" else "felt"
+}
+
 fun lookOf(name: String): Look? = when (name) {
     "felt" -> Look(onTable(Color(0xFF1C5A3F), Color(0xFFCFE6D9)), Brush.radialGradient(listOf(Color(0xFF2F7F59), Color(0xFF1C5A3F), Color(0xFF123D2B)), radius = 1600f))
     "sea" -> Look(onTable(Color(0xFF184A73), Color(0xFFCADDF0)), Brush.verticalGradient(listOf(Color(0xFF1D5A8A), Color(0xFF0F2E4D))))
@@ -111,6 +127,14 @@ fun lookOf(name: String): Look? = when (name) {
     "show" -> Look(onTable(Color(0xFF24104F), Color(0xFFD9CCF5)), Brush.radialGradient(listOf(Color(0xFF4F2D96), Color(0xFF24104F), Color(0xFF12082A)), center = Offset(540f, 300f), radius = 1700f))
     "night" -> Look(onTable(Color(0xFF16204A), Color(0xFFC8D2F0)), Brush.verticalGradient(listOf(Color(0xFF26346B), Color(0xFF0B1020))))
     "meadow" -> Look(onTable(Color(0xFF2F6B3A), Color(0xFFD5ECD0)), Brush.verticalGradient(listOf(Color(0xFF4C9A4E), Color(0xFF24572E))))
+    // Mesa de madera con sus tablones.
+    "wood" -> Look(
+        onTable(Color(0xFF53331D), Color(0xFFEBD9C6)),
+        Brush.verticalGradient(0f to Color(0xFF3A2212), 0.012f to Color(0xFF3A2212), 0.02f to Color(0xFF6B452A), 0.5f to Color(0xFF5C3A22), 1f to Color(0xFF65412A), endY = 420f, tileMode = TileMode.Repeated),
+    )
+    "hall" -> Look(onTable(Color(0xFF5E1230), Color(0xFFF3CFDB)), Brush.radialGradient(listOf(Color(0xFF9C2450), Color(0xFF5E1230), Color(0xFF35081A)), center = Offset(540f, 200f), radius = 1700f))
+    "slate" -> Look(onTable(Color(0xFF26413A), Color(0xFFC9DDD5)), Brush.radialGradient(listOf(Color(0xFF335A4F), Color(0xFF26413A), Color(0xFF1A2E29)), radius = 1500f))
+    "danger" -> Look(onTable(Color(0xFF4A1216), Color(0xFFF4CDC8)), Brush.radialGradient(listOf(Color(0xFF7E2320), Color(0xFF3B0E12), Color(0xFF1B0709)), radius = 1500f))
     "paper" -> Look(PaperColors, Brush.verticalGradient(listOf(Color(0xFFFBF6EA), Color(0xFFF4ECD8))), dark = false)
     else -> null
 }

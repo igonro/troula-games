@@ -73,8 +73,10 @@ fun Scores(block: JSONObject, step: String) {
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
         val podium = block.optBoolean("podium") && entries.size > 1 && entries.any { it.place > 0 }
         if (title.isNotEmpty() && !podium) Text(title, Modifier.semantics { heading() }, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
-        if (podium) Podium(entries.take(3), step)
-        val rest = if (podium) entries.drop(3) else entries
+        // Sin puntos no hay escalón.
+        val top = if (podium) entries.filter { it.place > 0 }.take(3) else emptyList()
+        if (podium) Podium(top, step)
+        val rest = entries - top.toSet()
         if (rest.isNotEmpty()) {
             FlowRow(
                 Modifier.fillMaxWidth(),

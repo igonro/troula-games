@@ -4,11 +4,23 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
@@ -22,6 +34,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -31,13 +44,19 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
@@ -191,7 +210,7 @@ fun RoomScreen(
             val bots = state.players.withIndex().filter { it.value.bot }.map { it.index to it.value.name }
             val viewAs = if (room is HostRoom && bots.isNotEmpty()) ViewAs(bots, state.you, room::viewAs) else null
             saved.SaveableStateProvider("${state.match}-${state.you}") {
-                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs) { RoomGameScreen(state.game, play) }
+                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalPeople provides state.players.map { it.name }) { RoomGameScreen(state.game, play) }
             }
         }
     }
@@ -454,11 +473,38 @@ fun peopleNeeded(game: Game, people: Int): String {
     }
 }
 
-/** Ya se ha respondido y faltan otras personas. */
+/** Quienes están en la sala, en el orden en que se sientan. */
+val LocalPeople = compositionLocalOf { emptyList<String>() }
+
+/** Ya se ha respondido y faltan otras personas: la ficha de cada uno, con un tic si ya está y tres puntos si falta. */
 @Composable
 fun Waiting(names: List<String>) {
-    Headline(stringResource(R.string.room_waiting))
-    Hint(names.joinToString(", "))
+    val people = LocalPeople.current.ifEmpty { names }
+    val reduced = LocalReducedMotion.current
+    val says = stringResource(R.string.room_waiting) + " " + names.joinToString(", ")
+    val beat = if (reduced) 0f else rememberInfiniteTransition(label = "wait").animateFloat(0f, 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "wait").value
+    Text(stringResource(R.string.room_waiting), Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+    FlowRow(
+        Modifier.fillMaxWidth().clearAndSetSemantics {},
+        Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+        Arrangement.spacedBy(12.dp),
+    ) {
+        people.forEachIndexed { index, name ->
+            val missing = name in names
+            val size = if (people.size > 8) 48.dp else 60.dp
+            Column(Modifier.width(size + 16.dp).graphicsLayer { translationY = if (missing) -10f * beat else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Box {
+                    PlayerToken(initialOf(name), sideColor(index % SideCount), size)
+                    Text(
+                        if (missing) "…" else "✓",
+                        Modifier.align(Alignment.TopEnd).offset(6.dp, (-4).dp).background(if (missing) Color.White else GoColor, CircleShape).size(24.dp),
+                        color = Ink, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
 }
 
 /** Sin límite de rondas no se dice cuántas quedan y, si solo hay una, no se dice nada. */
@@ -493,8 +539,10 @@ fun RoomEndActions(play: RoomPlay, onAgain: () -> Unit = play.onAgain) {
     if (play.onBoard) {
         HostNext(play)
     } else if (play.isHost) {
-        BigButton(stringResource(R.string.play_again), onAgain)
-        SecondaryButton(stringResource(R.string.room_other_game), play.onLeave)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton(stringResource(R.string.room_other_game), play.onLeave, Modifier.weight(1f))
+            BigButton(stringResource(R.string.play_again), onAgain, Modifier.weight(1f))
+        }
     } else {
         Hint(stringResource(R.string.host_continues, play.hostName))
     }

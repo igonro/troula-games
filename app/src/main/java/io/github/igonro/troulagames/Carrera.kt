@@ -14,7 +14,6 @@ private val Racers = listOf(
     Racer("🐘", "el elefante", Color(0xFF63BDFF)),
 )
 private const val TRACK = 16
-private const val TRACK_COLUMNS = 8
 private val LegPrizes = listOf(5, 3, 2)
 private val FinalPrizes = listOf(8, 5, 3, 2)
 
@@ -61,7 +60,6 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
 
     private val active get() = turn % names.size
     private val ranked get() = squares.reversed().flatMap { it.reversed() }
-    private val order get() = ranked.joinToString("") { Racers[it].icon }
 
     override val unit get() = " monedas"
     override val secret get() = choosing
@@ -115,10 +113,14 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     private var rolled: Pair<Int, Int>? = null
     private var rolledTurn = -1
 
+    /** Lo que ha sacado cada dado, solo para enseñarlo. */
+    private val rolls = IntArray(Racers.size)
+
     private fun roll() {
         val racer = waiting.random(random)
         waiting.remove(racer)
         val steps = random.nextInt(1, 4)
+        rolls[racer] = steps
         rolled = racer to steps
         rolledTurn = turn + 1
         val square = squares.indexOfFirst { racer in it }
@@ -164,43 +166,33 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         phase = Phase.END
     }
 
-    private fun ScreenBuilder.track() {
-        // Dos mitades. En cada una, tantas filas como el montón más alto.
-        squares.take(TRACK).chunked(TRACK_COLUMNS).forEachIndexed { half, part ->
-            val height = part.maxOf { it.size }.coerceAtLeast(1)
-            grid(
-                TRACK_COLUMNS,
-                (height - 1 downTo 0).flatMap { level ->
-                    part.mapIndexed { column, stack ->
-                        val racer = stack.getOrNull(level)?.let(Racers::get)
-                        val number = "${half * TRACK_COLUMNS + column + 1}"
-                        if (racer != null) Cell(racer.icon, color = racer.color, sub = if (level == 0) number else "", says = "${racer.name}, casilla $number") else Cell("", sub = if (level == 0) number else "", dim = level == 0, blank = level > 0)
-                    }
-                },
-            )
-        }
-    }
+    private fun ScreenBuilder.track() = race(Racers.map { Cell(it.icon, color = it.color, says = it.name) }, squares, Racers.indices.map { if (it in waiting) 0 else rolls[it] }, ranked)
 
     /** El dado del animal que acaba de correr, que rueda una vez. */
     private fun ScreenBuilder.die() = rolled?.takeIf { rolledTurn == turn }?.let { (racer, steps) ->
         dice(listOf(steps), roll = "carrera$moves", color = Racers[racer].color, says = "Dado de ${Racers[racer].name}: $steps")
     }
 
+    /** Cada uno con sus monedas y por quién ha apostado en este tramo. */
+    private fun ScreenBuilder.purses(player: Int) = scores(
+        "",
+        names.indices.map { who -> Standing(names[who], "${scores[who]}".replace('-', '−') + " 💰" + legBets.filter { it.player == who }.joinToString("") { Racers[it.racer].icon }.let { if (it.isEmpty()) "" else " $it" }, 0, who, who == player && !onePhone, if (phase == Phase.TURN) 0 else gains[who]) },
+    )
+
     override fun ScreenBuilder.show(player: Int) {
-        look("felt")
+        look("meadow")
         if (phase != Phase.TURN) {
             val winner = Racers[ranked.first()]
             sound("hit", "$phase$turn")
-            big(if (phase == Phase.LEG) "Fin del tramo: va primero ${winner.icon}" else "🏁 ¡Gana ${winner.name} ${winner.icon}!")
+            big(if (phase == Phase.LEG) "Primero, ${winner.name}" else "🏁 ¡Gana ${winner.name}!")
             hint(news)
             if (phase == Phase.LEG) {
                 track()
-                hint("Orden: $order\nEn la misma casilla va delante el de encima.")
             }
             val bets = names.indices.filter { paid[it].isNotEmpty() }
-            if (bets.isNotEmpty()) panel("Apuestas", bets.map { Line("${names[it]}: ${paid[it].joinToString(" · ")}", strong = it == player && !onePhone) })
+            if (bets.isNotEmpty()) hint(bets.joinToString("\n") { "${names[it]}: ${paid[it].joinToString(" · ")}" })
             if (phase == Phase.END && isLastRound) hint("Gana la partida quien tenga más monedas.")
-            ranking(player, "Monedas", gains.toList())
+            purses(player)
             if (phase == Phase.LEG) {
                 if (player == 0) main("Siguiente tramo", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             } else {
@@ -213,29 +205,27 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         val plays = player == active
         if (moves > 0) sound("tick", moves)
         hint(news)
-        die()
+        if (!plays) die()
         track()
-        hint("Orden: $order\nPor tirar: ${waiting.joinToString("") { Racers[it].icon }}")
         if (plays && choosing) {
             title("¿Quién ganará la carrera?")
             grid(Racers.size, Racers.indices.map { Cell(Racers[it].icon, act("final" to it), Racers[it].color, says = Racers[it].name) })
-            hint("El primero que acierte gana 8 monedas, y los siguientes, 5, 3 y 2. Si fallas, pierdes 1. Solo puedes apostar una vez y nadie verá por quién.")
+            hint("El primero que acierte gana 8 monedas, y los siguientes, 5, 3 y 2. Si fallas, pierdes 1. Es secreto y solo se apuesta una vez.")
             button("Volver", act("choose" to false))
             return
         }
-        title(if (plays) "¿Quién acabará primero el tramo?" else "Apuestas de este tramo")
+        if (plays) hint("Apuesta por el primero del tramo: el segundo paga 1 y los demás quitan 1.")
         grid(
             Racers.size,
             Racers.indices.map { racer ->
                 val prize = legPrize(racer)
-                Cell(Racers[racer].icon, if (plays && prize > 0) act("bet" to racer) else null, Racers[racer].color, sub = if (prize > 0) "gana $prize" else "agotada", dim = prize == 0)
+                Cell(Racers[racer].icon, if (plays && prize > 0) act("bet" to racer) else null, Racers[racer].color, sub = if (prize > 0) "+$prize 💰" else "agotada", dim = prize == 0, says = "${Racers[racer].name}, ${if (prize > 0) "gana $prize" else "agotada"}")
             },
+            look = "slip",
         )
-        if (plays) hint("Si queda segundo, ganas 1. Si no, pierdes 1.")
-        // Cada uno con lo que ha apostado en este tramo.
-        panel("Monedas", names.indices.map { who -> Line("${names[who]} ${legBets.filter { it.player == who }.joinToString("") { Racers[it.racer].icon }}", "${scores[who]}".replace('-', '−'), who == player && !onePhone) })
+        purses(player)
         if (!plays) return
-        if (finalBets.none { it.player == player }) button("🏁 Apostar por el ganador final", act("choose" to true))
-        main("🎲 Tirar un dado (+1 moneda)", act("roll" to true))
+        if (finalBets.none { it.player == player }) button("🏁 Apostar al final", act("choose" to true))
+        main("🎲 Tirar: +1 💰", act("roll" to true))
     }
 }

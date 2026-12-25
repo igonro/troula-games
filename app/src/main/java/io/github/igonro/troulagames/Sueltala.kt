@@ -107,6 +107,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
 
     override fun ScreenBuilder.show(player: Int) {
         val drop = last
+        look("wood")
         if (phase == Phase.RESULT) {
             val winners = names.indices.filter { hands[it].isEmpty() }
             sound(if (player in winners) "hit" else "timeUp", "end$round")
@@ -119,7 +120,8 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         if (phase == Phase.DISPUTE && drop != null) {
             sound("foul", "doubt$moves")
             you("Decididlo entre todos")
-            card("${drop.letter}", "${names[drop.player]} la ha soltado con «${drop.category}»", Game.SUELTALA.color)
+            grid(HAND, listOf(Cell("", blank = true), Cell("", blank = true), Cell("${drop.letter}")), look = "tile")
+            speech(names[drop.player], drop.player, "¡Vale!", "«${drop.category}»")
             hint("${names[accuser]} dice que no vale. Si valía, ${names[accuser]} se lleva una letra más. Si no, ${names[drop.player]} la recupera y se lleva otra.")
             button("No vale", act("valid" to false))
             main("Sí vale", act("valid" to true))
@@ -134,10 +136,9 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         if (moves > 0) sound(if (drop?.player == player) "hit" else "tick", moves)
         card(category, color = Game.SUELTALA.color)
         if (empty) progress("La ronda termina dentro de ${secondsIn(doubtTicks)} s", doubtTicks, ticksIn(DOUBT_SECONDS)) else progress("Otra categoría dentro de ${secondsIn(ticks)} s", ticks, ticksIn(CATEGORY_SECONDS))
-        if (hand.isNotEmpty()) title("Tus letras")
         if (hand.isNotEmpty()) grid(HAND, hand.map { Cell("$it", if (empty) null else act("letter" to "$it", "category" to category)) }, look = "tile")
         if (news.isNotEmpty()) hint(news)
-        panel("Les quedan", names.indices.sortedBy { hands[it].size }.map { Line(names[it], remaining(it), it == player) })
+        seats("rack", (names.indices - player).map { Place(names[it], it, remaining(it), hands[it].size, active = hands[it].size == 1) })
         // El hueco no cambia, para que nadie toque sin querer otra cosa al aparecer el botón.
         val text = if (drop == null) "¡No vale!" else if (drop.player == player) "Has soltado la ${drop.letter}" else "¡No vale la ${drop.letter} de ${names[drop.player]}!"
         button(text, act("doubt" to true, "move" to moves), enabled = drop != null && drop.player != player)

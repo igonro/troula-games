@@ -202,20 +202,29 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         return "Tu última ronda: $how ${shown(last)}"
     }
 
+    private fun ScreenBuilder.results(player: Int) {
+        val standing = standing()
+        val winners = names.indices.filter { standing[it] == standing.max() }
+        big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
+        scores(
+            "Resultados",
+            names.indices.sortedByDescending { standing[it] }.map { Standing(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(total(results[it])), standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player) },
+            podium = true,
+        )
+    }
+
+    override fun ScreenBuilder.end(player: Int) {
+        sound("hit", "end")
+        cheer("end")
+        results(player)
+    }
+
     override fun ScreenBuilder.show(player: Int) {
         look("console")
         val mine = results[player]
         if (pending.isEmpty()) {
             val best = standing().max()
-            val winners = names.indices.filter { standing()[it] == best }
-            big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
-            val order = names.indices.sortedByDescending { standing()[it] }
-            val standing = standing()
-            scores(
-                "Resultados",
-                order.map { Standing(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(total(results[it])), standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player) },
-                podium = true,
-            )
+            results(player)
             if (!onePhone && mine.size == challenges.size) hint(lastRound(player))
             if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Gana el tiempo más corto. Cada fallo suma segundos.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")

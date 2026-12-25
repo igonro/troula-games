@@ -187,7 +187,7 @@ fun ImpostorScreen(play: RoomPlay) {
                 Headline(stringResource(R.string.vote_title))
                 RoomVoteHint(play)
                 if (spy) Hint(stringResource(R.string.impostor_spy_one_vote))
-                Table(view, onChoose = if (play.isHost) ({ send("target", it) }) else null) { Text("🫵", fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {}) }
+                Table(view, onChoose = if (play.isHost) ({ send("target", it) }) else null) { Text("👀", fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {}) }
             }
             Phase.OUT -> {
                 // Un momento de suspense antes de saber qué era.

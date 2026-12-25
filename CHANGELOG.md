@@ -32,12 +32,19 @@
 - En En clave las palabras son cartas sobre el tapete y se dan la vuelta al descubrir su color.
 - Caos cooperativo es una consola de nave: la orden sale en una pantalla verde y los mandos son palancas, pulsadores y teclas.
 - En Teléfono escacharrado, Garabato y Trazo sospechoso se dibuja en una hoja de papel con rotuladores de colores.
-- En el Bingo cada bola nueva llega rodando y tus marcas salen como un sello de rotulador.
+- En el Bingo hay un bombo que da una vuelta con cada bola, las anteriores quedan a la vista, tus marcas salen como un sello de rotulador y, al cantar, se ve el cartón que ha ganado.
+- ¡Tocado! se juega en un mar visto desde arriba, con barcos de verdad: agua, tocado y hundido se distinguen de un vistazo y debajo ves la flota que queda a flote.
+- ¡A la carrera! tiene su pista de ida y vuelta: los animales corren por ella, se suben unos encima de otros y apuestas con papeletas.
+- En Ojo de lince se ven las dos cartas con el símbolo repetido marcado, para comprobar quién tenía razón.
+- El detective lleva cada caso en su carpeta: las pistas se pegan con notas y, al cerrarlo, cae el sello.
+- En Dados mentirosos cada uno tiene su cubilete y las apuestas salen en bocadillos. En ¡Al abordaje!, cada uno tiene su barco, que se va a pique si pierde. En Flores y calaveras, cada uno tiene su tapete con su montón.
 
 ### 🚀 Mejoras
 
-- Cada juego tiene su mesa: tapete verde para las cartas y los dados, mar para ¡Tocado! y consola para Houston.
-- En ¡Lince! las tarjetas son redondas, con los dibujos repartidos como en la mesa.
+- Cada juego tiene su ambiente: tapete verde para las cartas, mesa de madera, mar, prado, sala de bingo, plató de concurso, pizarra, noche o consola de nave.
+- El tiempo que queda va siempre arriba, a la vista, y se pone rojo al final.
+- Mientras se espera a los demás se ven sus fichas, con las de quienes ya han acabado marcadas.
+- En Ojo de lince las tarjetas son redondas, con los dibujos repartidos como en la mesa.
 - En Censurados, las palabras prohibidas salen en rojo y cada carta nueva llega a la mesa.
 - Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
 - Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
