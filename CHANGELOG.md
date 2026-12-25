@@ -10,6 +10,7 @@
 - Los dados ruedan de verdad en Dados mentirosos y en ¡A la carrera!.
 - En Houston cortas los cables tocándolos, pulsas un botón de verdad y escribes el código en un teclado con luces.
 - En El impostor y La aldea, tu carta secreta se da la vuelta al mirarla. En La aldea cada papel tiene su dibujo.
+- En El impostor estáis sentados alrededor de una mesa: tu carta está boca abajo en el centro, quien empieza lleva el micro, se señala tocando a la persona y hay redoble antes de saber qué era.
 - La aldea se ve desde arriba, con una casa por persona: de noche se encienden las ventanas y de día se vota tocando la casa. Se ve quién ha votado ya, a quién ha votado cada uno y qué papel tenía quien cae.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.

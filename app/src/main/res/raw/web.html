@@ -198,6 +198,11 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .corro.sheep .ground { background: #ffffff1f; }
 .corro .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; font-weight: bold; }
 .corro .middle .sky { font-size: 52px; line-height: 1; }
+.tcard { width: 92%; aspect-ratio: 1.45; min-height: 0; padding: 6px; border: 3px solid var(--ink); border-radius: 10px; background: repeating-linear-gradient(-45deg, #ffffff33 0 6px, transparent 6px 16px), var(--game); color: var(--ink); box-shadow: 0 6px 12px #0006; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tcard b { font-size: 30px; font-weight: 900; }
+.tcard.shown { background: #FFFCF3; }
+.tcard.shown b { font-size: 16px; line-height: 1.1; }
+.tcard small { font-size: 11px; line-height: 1.2; }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -1117,6 +1122,12 @@ function corro(seats, shape, lit, center) {
         h('span', { class: 'name', 'aria-hidden': 'true' }, it.name))
     }))
 }
+/** Tu carta boca abajo en el centro de la mesa. Al tocarla se da la vuelta, solo en tu pantalla. */
+function tableCard(front, sub) {
+  const shown = read('tablecard')
+  return h('button', { class: 'tcard' + (shown ? ' shown' : ''), onclick: () => write('tablecard', !shown), 'aria-label': shown ? null : t.room_peek },
+    shown ? [h('b', null, front), sub && h('small', null, sub)] : h('b', { 'aria-hidden': 'true' }, '?'))
+}
 /** Luna con estrellas o sol con rayos, como Moon y Sun en la app. */
 const skyDrawing = night => h('svg', { class: 'sky', viewBox: '-50 -50 100 100', 'aria-hidden': 'true' }, night
   ? [h('circle', { r: 45, fill: '#FFF2B833' }), h('path', { d: 'M8 -28A30 30 0 1 0 22 18A26 26 0 1 1 8 -28Z', fill: '#FFF2B8' }), [[-39, -36], [41, 30], [-30, 41], [35, -44]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 2, fill: '#FFF2B8' }))]
@@ -1535,7 +1546,7 @@ const drawn = {
 }
 
 /** Mesa de los juegos con su propia pantalla, como en la app. */
-const LOOKS = { CODIGO: 'felt' }
+const LOOKS = { CODIGO: 'felt', IMPOSTOR: 'felt' }
 /** Fases con su propia mesa. */
 const PHASE_LOOKS = { CAOS: { PLAY: 'console' } }
 
@@ -1922,6 +1933,19 @@ const screens = {
   IMPOSTOR(view) {
     const { phase, word } = view
     const spy = view.mode === 'SPY'
+    const faces = { INNOCENT: '😇', UNDERCOVER: '🎭', BLANK: '🕵️' }
+    const face = it => h('span', { class: 'sky', 'aria-hidden': 'true' }, it)
+    // Todos alrededor de la mesa, como en la app: quien empieza lleva el micro y al final se descubren los impostores.
+    const table = (center, { revealed, impostors = [] } = {}) => {
+      const last = view.outs[view.outs.length - 1]
+      return corro(view.people.map((person, i) => {
+        const tag = impostors.includes(i) ? '🕵️' : revealed && i === last ? faces[revealed] : phase === 'TALK' && i === view.first ? '🎤' : ''
+        return {
+          name: person.name, color: party.sides[i % party.sides.length], out: person.out && i !== last, me: i === view.me,
+          chosen: phase === 'OUT' && i === last, tag, says: [person.name, tag === '🎤' && f(t.starts, person.name), tag === '🕵️' && t.impostor_tag].filter(Boolean).join('. '),
+        }
+      }), 'CHAIR', false, center)
+    }
     const secret = () => [
       secretCard(word || (spy ? t.impostor_you_spy : t.impostor_you), view.theme),
       hint(view.mode === 'UNDERCOVER' ? t.impostor_secret_undercover
@@ -1945,24 +1969,31 @@ const screens = {
       return {
         content: [
           spy && clock(view.left), big(f(t.starts, view.starts)), hint(spy ? t.impostor_spy_talk : t.impostor_talk),
-          view.alive ? peek('peek', [secret(), spy && !word && button(t.impostor_spy_say, () => write('guessing', true))]) : hint(t.aldea_you_are_out),
+          table(view.alive ? tableCard(word || (spy ? t.impostor_you_spy : t.impostor_you), word ? '' : view.theme) : face('👀')),
+          !view.alive && hint(t.aldea_you_are_out),
+          view.alive && spy && !word && button(t.impostor_spy_say, () => write('guessing', true)),
           spy && panel(title(t.impostor_places), h('p', null, view.places.join(' · '))),
         ],
         actions: hint(f(t.room_host_starts_vote, hostName())),
       }
     }
     if (phase === 'VOTE') {
-      return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), spy && hint(t.impostor_spy_one_vote)] }
+      return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), spy && hint(t.impostor_spy_one_vote), table(face('🫵'))] }
     }
     if (phase === 'OUT') {
       const roles = { INNOCENT: t.impostor_was_innocent, UNDERCOVER: t.impostor_was_undercover, BLANK: t.impostor_was_blank }
-      return { content: [big(view.name), hint(roles[view.role])], actions: hostContinues() }
+      // Un momento de suspense antes de saber qué era, como en la app.
+      const key = 'out' + view.outs.length
+      const shown = reduced() || read(key)
+      if (!shown && firstTime(key)) setTimeout(() => { write(key, true); play(view.role === 'INNOCENT' ? 'foul' : 'hit') }, 1600)
+      return { step: key + shown, content: [big(view.name), table(face(shown ? faces[view.role] : '🥁'), { revealed: shown && view.role }), shown && hint(roles[view.role])], actions: hostContinues() }
     }
     if (phase === 'GUESS') return { content: [big(t.impostor_guess_title), big(view.name), hint(t.impostor_guess_hint)], actions: judge(view) }
     const { impostors } = view
     return {
       content: [
         celebrate(), big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
+        table(face(view.groupWins ? '🎉' : '🕵️'), { impostors: view.impostorIds }),
         card(view.answer),
         panel(view.decoy && h('p', null, f(t.impostor_decoy, view.decoy)),
           h('p', null, spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors))),

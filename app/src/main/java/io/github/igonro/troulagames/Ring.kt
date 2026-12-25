@@ -10,18 +10,26 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -33,17 +41,20 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -225,4 +236,41 @@ fun Sun(modifier: Modifier = Modifier) = Canvas(modifier) {
     }
     drawCircle(Color(0x44FFE08A), r * 1.25f)
     drawCircle(Color(0xFFFFCB3D), r)
+}
+
+/** Tu carta boca abajo en el centro de la mesa. Al tocarla se da la vuelta, solo en tu pantalla. */
+@Composable
+fun TableCard(front: String, back: Color, sub: String = "") {
+    var shown by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(10.dp)
+    val label = stringResource(if (shown) R.string.hide else R.string.room_peek)
+    Box(
+        Modifier
+            .fillMaxWidth(0.92f)
+            .aspectRatio(1.45f)
+            .shadow(6.dp, shape)
+            .background(if (shown) CardPaper else back, shape)
+            .border(3.dp, Ink, shape)
+            .clickable(onClickLabel = label) { shown = !shown }
+            .semantics(mergeDescendants = true) { if (!shown) contentDescription = label }
+            .padding(6.dp),
+        Alignment.Center,
+    ) {
+        if (shown) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(front, color = Ink, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, fontSize = if (front.length > 10) 13.sp else 17.sp, lineHeight = 18.sp)
+                if (sub.isNotEmpty()) Text(sub, color = Ink, textAlign = TextAlign.Center, fontSize = 11.sp, lineHeight = 13.sp)
+            }
+        } else {
+            Canvas(Modifier.fillMaxSize()) {
+                val step = size.minDimension / 5
+                var x = -size.height
+                while (x < size.width) {
+                    drawLine(Color(0x33FFFFFF), Offset(x, size.height), Offset(x + size.height, 0f), step * 0.3f)
+                    x += step
+                }
+            }
+            Text("?", color = Ink, fontWeight = FontWeight.Black, fontSize = 30.sp)
+        }
+    }
 }

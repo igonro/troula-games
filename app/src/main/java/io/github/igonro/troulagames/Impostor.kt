@@ -311,6 +311,11 @@ fun ImpostorPlaces(places: List<String>) {
 @Composable
 fun ImpostorOut(name: String, role: ImpostorRole) {
     Headline(name)
+    ImpostorOutWhy(role)
+}
+
+@Composable
+fun ImpostorOutWhy(role: ImpostorRole) {
     Hint(
         stringResource(
             when (role) {
