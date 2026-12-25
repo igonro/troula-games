@@ -162,6 +162,22 @@ class ScreenBuilder {
     /** Tarjetas colgadas de una línea, de menos a más, con huecos entre ellas para colocar la nueva. */
     fun timeline(cells: List<Cell>, top: String, bottom: String) = add("timeline", "cells" to cells.json(), "top" to top, "bottom" to bottom)
 
+    /** Semáforo de salida: rojo mientras hay que esperar y verde al dar la salida. Se toca entero. */
+    fun signal(green: Boolean, act: JSONObject) = add("signal", "green" to green, "act" to act)
+
+    /** Un cronómetro con el segundo [target] en rojo. Con [second] negativo, la aguja se esconde. */
+    fun stopwatch(second: Int, target: Int, act: JSONObject? = null) = add("stopwatch", "second" to second, "target" to target, "act" to (act ?: JSONObject.NULL))
+
+    /** El premio encima de una trituradora, que tiembla más cuanto más sube. Con [shredded], ya se lo ha comido. */
+    fun shredder(prize: String, step: Int, shredded: Boolean) = add("shredder", "prize" to prize, "step" to step, "shredded" to shredded)
+
+    /** Todos en corro, cada uno con su ficha. [value] va encima de la ficha, como la patata de quien la tiene, y [chosen] sale marcado. */
+    fun corro(people: List<Standing>, center: String, chosen: Int) = add(
+        "corro",
+        "center" to center,
+        "people" to JSONArray(people.map { act("name" to it.name, "tag" to it.value, "me" to it.me, "chosen" to (it.seat == chosen), "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name)) }),
+    )
+
     fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
 
     /** Opciones grandes, una debajo de otra o en dos columnas. */

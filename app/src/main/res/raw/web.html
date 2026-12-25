@@ -282,6 +282,23 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .timeline .fresh > i, .timeline .new > i { background: #3FCF9B; }
 .timeline .fresh { animation: drop .65s ease-out; }
 @keyframes drop { from { transform: translateY(-120px); opacity: .5; } }
+.signal { flex: 1 1 0; min-height: 260px; max-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: none; border: 0; color: var(--text); font: inherit; }
+.signal .housing { flex: 1 1 0; min-height: 0; aspect-ratio: 1 / 2.4; max-width: 45%; background: #1E2228; border: 4px solid #3A414C; border-radius: 22%/9%; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; }
+.signal .housing i { width: 66%; aspect-ratio: 1; border-radius: 50%; }
+.signal .red { background: #FF4D4D; box-shadow: 0 0 24px 6px #FF4D4D88; } .signal .amber { background: #FFB6272e; } .signal .green { background: #3FD37A2e; }
+.signal.go .red { background: #FF4D4D2e; box-shadow: none; } .signal.go .green { background: #3FD37A; box-shadow: 0 0 24px 6px #3FD37A88; }
+.signal b { font-size: 36px; font-weight: 900; } .signal.go b { color: #3FD37A; }
+.stopwatch { align-self: center; width: min(80%, 360px); background: none; border: 0; padding: 0; min-height: 0; }
+.stopwatch svg { display: block; width: 100%; }
+.shredder { position: relative; flex: 1 1 0; min-height: 240px; max-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.shredder .prize { position: absolute; top: calc(10% + var(--sink)); left: 50%; transform: translateX(calc(-50% + var(--shake))); width: 43%; height: 36%; background: #FFCB3D; border: 3px solid var(--ink); border-radius: 12px; color: var(--ink); font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+.shredder .machine { position: relative; width: 70%; height: 36%; margin-bottom: 14%; background: #5A6472; border-radius: 14px; border-top: 12px solid #15171B; }
+.shredder .machine i { position: absolute; right: 10%; top: 25%; width: 14px; height: 14px; border-radius: 50%; background: #3FD37A; }
+.shredder.done .machine i { background: #FF4D4D; }
+.shredder .machine::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 10%; height: 22%; background: repeating-linear-gradient(115deg, #fff0 0 9px, #E8ECF2 9px 12px, #fff0 12px 22px); }
+.shredder .strips { position: absolute; bottom: 0; width: 50%; height: 14%; background: repeating-linear-gradient(90deg, #FFCB3D 0 6px, transparent 6px 12px); }
+.cell.pads { border-radius: 28px !important; box-shadow: 0 5px 0 #0006; background-image: radial-gradient(circle, #fff8 0, #fff0 45%, #0003 100%) !important; border: none; }
+.cell.pads.dim { opacity: 1; filter: brightness(.45); }
 .corro .middle svg.sky { width: 62%; flex: 1 1 0; min-height: 0; }
 .corro .seat { position: absolute; transform: translate(-50%, -38%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; min-height: 0; color: var(--text); font: inherit; }
 .corro button.seat { cursor: pointer; }
@@ -289,7 +306,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .corro .shape svg { width: 86%; height: 86%; display: block; }
 .corro .chosen .shape { background: #FFD36B66; box-shadow: 0 0 0 3px #FFD36B; }
 .corro .out svg { opacity: .45; }
-.corro .tag { position: absolute; right: -10%; top: -8%; font-size: 18px; line-height: 1; }
+.corro .tag { position: absolute; right: -14%; top: -12%; font-size: 26px; line-height: 1; }
 .corro .check { position: absolute; left: 0; top: 0; width: 30%; aspect-ratio: 1; border-radius: 50%; background: #3FCF9B; color: var(--ink); font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
 .corro .marks { position: absolute; top: -10%; display: flex; }
 .corro .marks i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin: 0 -1px; }
@@ -1557,6 +1574,27 @@ const drawn = {
       return h('div', { class: 'stop' + (fresh && !reduced() ? ' fresh' : fresh ? ' new' : ''), role: 'img', 'aria-label': cell.says || cell.text }, h('i'), h('span', { class: 'slip', style: cell.color ? `background:${cell.color}` : '' }, cell.text))
     }),
     it.bottom && h('p', { class: 'end' }, '▼ ' + it.bottom)),
+  // Semáforo de salida, cronómetro de esfera, trituradora y corro: igual que en la app.
+  signal: (it, act) => h('button', { class: 'signal' + (it.green ? ' go' : ''), onclick: () => act(it.act), 'aria-label': it.green ? '¡YA! Toca' : 'Espera, todavía no toques' },
+    h('span', { class: 'housing' }, h('i', { class: 'red' }), h('i', { class: 'amber' }), h('i', { class: 'green' })), h('b', null, it.green ? '¡YA!' : 'Espera…')),
+  stopwatch: (it, act) => {
+    const point = (tick, r) => [50 + r * Math.sin(tick * Math.PI / 6), 54 - r * Math.cos(tick * Math.PI / 6)]
+    return h(it.act ? 'button' : 'div', { class: 'stopwatch', onclick: it.act && (() => act(it.act)), role: it.act ? null : 'img', 'aria-label': it.second >= 0 ? `Segundo ${it.second} de ${it.target}` : `¿En qué segundo vas? Para en el ${it.target}` },
+      h('svg', { viewBox: '0 0 100 100' },
+        h('rect', { x: 44, y: 4, width: 12, height: 8, rx: 2, fill: '#B8C2CF' }), h('circle', { cx: 50, cy: 54, r: 44, fill: '#B8C2CF' }), h('circle', { cx: 50, cy: 54, r: 40, fill: '#FFFCF3' }),
+        Array.from({ length: 12 }, (_, tick) => {
+          const mark = tick === it.target
+          const [x1, y1] = point(tick, mark ? 29 : 33), [x2, y2] = point(tick, 38), [tx, ty] = point(tick, 24)
+          return h('g', null, h('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: mark ? '#E53935' : '#1B1240', 'stroke-width': mark ? 3 : 1.2 }),
+            h('text', { x: tx, y: ty, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 6, 'font-weight': 700, fill: mark ? '#E53935' : '#1B1240' }, tick))
+        }),
+        it.second >= 0 ? h('path', { d: 'M50 59L50 22', stroke: '#E53935', 'stroke-width': 2, transform: `rotate(${it.second * 30} 50 54)` })
+          : h('text', { x: 50, y: 56, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-weight': 900, fill: '#1B124040' }, '?'),
+        h('circle', { cx: 50, cy: 54, r: 2.5, fill: '#1B1240' })))
+  },
+  shredder: it => h('div', { class: 'shredder' + (it.shredded ? ' done' : ''), role: 'img', 'aria-label': it.shredded ? 'Triturado' : it.prize + ' monedas', style: `--shake:${(it.step % 2 ? -1 : 1) * Math.min(it.step, 30) * 0.35}px;--sink:${Math.min(it.step, 30) * 0.4}px` },
+    !it.shredded && h('span', { class: 'prize' }, it.prize + ' 🪙'), h('span', { class: 'machine' }, h('i')), it.shredded && h('span', { class: 'strips' })),
+  corro: it => corro(it.people.map(p => ({ ...p, says: [p.name, p.tag].filter(Boolean).join(', ') })), 'CHAIR', false, h('span', { class: 'sky', 'aria-hidden': 'true' }, it.center)),
   scores: it => {
     const podium = it.podium && it.lines.length > 1
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`

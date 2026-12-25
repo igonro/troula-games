@@ -30,8 +30,8 @@ private val Solos = mapOf(
     Game.SALIDA to SoloSpec(3) { _, random ->
         val wait = random.nextInt(1500, 4500)
         Challenge({ if (it.has("early")) MISS_MS else it.ms() }) {
-            frame(wait) { grid(1, listOf(Cell("Espera…", act("early" to true), WaitColor, sub = "Todavía no toques"))) }
-            grid(1, listOf(Cell("¡YA!", act("go" to true), GoColor)))
+            frame(wait) { signal(false, act("early" to true)) }
+            signal(true, act("go" to true))
         }
     },
     Game.TRAMPOSOS to SoloSpec(8) { index, random ->
@@ -89,7 +89,7 @@ private val Solos = mapOf(
         Challenge({ it.ms() + (it.getJSONArray("picks").ints() - lit).size * MISS_MS }) {
             frame(2200) {
                 hint("Memoriza las casillas iluminadas")
-                grid(4, List(16) { Cell("", color = if (it in lit) Inks[3].second else null) })
+                grid(4, List(16) { Cell("", color = if (it in lit) Inks[3].second else Color(0xFF3A3550), dim = it !in lit) }, look = "pads")
             }
             hint("Toca las $count casillas que se han iluminado")
             picker(4, List(16) { Cell("", says = "Casilla ${it + 1}") }, count)
@@ -97,7 +97,7 @@ private val Solos = mapOf(
     },
     Game.ECO to SoloSpec(3) { index, random ->
         val melody = List(3 + index) { random.nextInt(4) }
-        fun pads(lit: Int) = Inks.mapIndexed { i, (name, color) -> Cell(if (i == lit) "●" else "", color = color, dim = i != lit, says = name.lowercase()) }
+        fun pads(lit: Int) = Inks.mapIndexed { i, (name, color) -> Cell("", color = color, dim = i != lit, says = if (i == lit) "${name.lowercase()}, encendido" else name.lowercase()) }
         Challenge({ sent ->
             val picks = sent.getJSONArray("picks").ints()
             sent.ms() + melody.indices.count { picks.getOrNull(it) != melody[it] } * MISS_MS
@@ -105,15 +105,15 @@ private val Solos = mapOf(
             melody.forEach {
                 frame(350) {
                     hint("Mira el orden de los colores")
-                    grid(2, pads(-1))
+                    grid(2, pads(-1), look = "pads")
                 }
                 frame(650) {
                     hint("Mira el orden de los colores")
-                    grid(2, pads(it))
+                    grid(2, pads(it), look = "pads")
                 }
             }
             hint("Repite los ${melody.size} colores en el mismo orden")
-            picker(2, Inks.map { (name, color) -> Cell("", color = color, says = name.lowercase()) }, melody.size, repeats = true)
+            picker(2, Inks.map { (name, color) -> Cell("", color = color, says = name.lowercase()) }, melody.size, repeats = true, look = "pads")
         }
     },
     Game.CRONO to SoloSpec(3, aim = true) { index, random ->
@@ -123,11 +123,11 @@ private val Solos = mapOf(
             repeat(seen) { second ->
                 frame(1000) {
                     hint("Para el reloj justo en el segundo $target")
-                    big("$second")
+                    stopwatch(second, target)
                 }
             }
             hint("Sigue contando mentalmente y párate en el $target")
-            big("⏱️")
+            stopwatch(-1, target, act("stop" to true))
             main("¡Parar!", act("stop" to true))
         }
     },
@@ -137,11 +137,14 @@ private val Solos = mapOf(
             for (value in 1..steps) {
                 frame(280) {
                     hint("El premio sube hasta que la máquina lo tritura")
-                    card("${value * 5}", "monedas", Inks[3].second)
+                    shredder("${value * 5}", value, false)
                     main("¡Cobrar ya!", act("cash" to value * 5))
                 }
             }
-            frame(1200) { big("💥 ¡Triturado!") }
+            frame(1200) {
+                big("💥 ¡Triturado!")
+                shredder("", steps, true)
+            }
             auto(act("cash" to 0))
         }
     },
@@ -200,13 +203,19 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
     }
 
     override fun ScreenBuilder.show(player: Int) {
+        look("console")
         val mine = results[player]
         if (pending.isEmpty()) {
             val best = standing().max()
             val winners = names.indices.filter { standing()[it] == best }
             big(if (winners.size == 1) "Gana ${winners.names()}" else "Ganan ${winners.names()}")
             val order = names.indices.sortedByDescending { standing()[it] }
-            panel("Resultados", order.map { Line(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(total(results[it])), !onePhone && it == player) })
+            val standing = standing()
+            scores(
+                "Resultados",
+                order.map { Standing(names[it], if (results[it].size < challenges.size && !spec.prize) "sin acabar" else shown(total(results[it])), standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player) },
+                podium = true,
+            )
             if (!onePhone && mine.size == challenges.size) hint(lastRound(player))
             if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Gana el tiempo más corto. Cada fallo suma segundos.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")
@@ -298,17 +307,19 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
     }
 
     override fun ScreenBuilder.show(player: Int) {
+        look("console")
         if (burnt) {
             sound("boom", burns)
             big("🔥 ¡Quema!")
             hint("La tenía ${names[holder]}")
-            panel("Quemaduras", names.indices.map { Line(names[it], "${-scores[it]}", it == player) })
+            // Cada uno con sus quemaduras, y marcado el que se acaba de quemar.
+            corro(names.indices.map { Standing(names[it], if (scores[it] < 0) "🔥${-scores[it]}" else "", 0, it, it == player && !onePhone) }, "💥", holder)
             if (player == 0) main(if (burns + 1 == BURNS) "Ver resultado" else "Patata ${burns + 2} de $BURNS", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
         if (player != holder) {
             wait("${names[holder]} tiene la patata")
-            big("🥔")
+            corro(names.indices.map { Standing(names[it], if (it == holder) "🥔" else "", 0, it, it == player && !onePhone) }, "🔥", holder)
             hint("Puede tocarte en cualquier momento. ¡Atentos!")
             return
         }

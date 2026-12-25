@@ -17,6 +17,8 @@
 - En Menuda trola el dato y las respuestas son cartas. Al descubrirlas, la verdadera lleva un sello verde, cada trola el nombre de quien la escribió y encima las fichas de quienes picaron.
 - En ¿Cuánto es? se ve una recta con la respuesta buena clavada con una chincheta y lo que ha dicho cada uno en su sitio.
 - Sabelotodo y Gatillo rápido parecen un concurso de la tele: cada respuesta tiene su forma y su color, el tiempo se va vaciando en una barra y al descubrir la buena se ven las fichas de quién eligió cada una y cuánto suma cada uno.
+- Los minijuegos parecen juguetes: un semáforo en Salida nula, botones de colores que se iluminan en Eco de colores y Memoria flash, un cronómetro de esfera en Cronómetro ciego, una trituradora de verdad y la patata pasando de mano en mano en un corro.
+- En el Torneo y los minijuegos, al acabar cada prueba sus primeros suben al podio y debajo se ve cómo va la clasificación, con menos texto.
 - En Orden en la sala las tarjetas cuelgan de una línea, de lo primero a lo último. Los huecos son círculos entre ellas y, al resolver, la tarjeta nueva baja hasta su sitio.
 - La aldea se ve desde arriba, con una casa por persona: de noche se encienden las ventanas y de día se vota tocando la casa. Se ve quién ha votado ya, a quién ha votado cada uno y qué papel tenía quien cae.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.

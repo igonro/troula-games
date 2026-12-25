@@ -119,7 +119,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
                 "cards" -> pieces += block.getJSONArray("cards").objects().mapNotNull { it.optJSONObject("act") }
                 "dice" -> block.getJSONArray("acts").let { acts -> pieces += List(acts.length()) { acts.optJSONObject(it) }.filterNotNull() }
                 "wires" -> pieces += block.getJSONArray("wires").objects().mapNotNull { it.optJSONObject("act") }
-                "push" -> block.optJSONObject("act")?.let { pieces += it }
+                "push", "signal", "stopwatch" -> block.optJSONObject("act")?.let { pieces += it }
                 "field", "keypad" -> fields[block.getString("id")] = block
             }
         }

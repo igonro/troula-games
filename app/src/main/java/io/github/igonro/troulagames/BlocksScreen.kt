@@ -209,6 +209,10 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "scores" -> Scores(block, step)
         "line" -> NumberLine(block)
         "timeline" -> Timeline(block, step, send)
+        "signal" -> Signal(block, send)
+        "stopwatch" -> Stopwatch(block, send)
+        "shredder" -> Shredder(block)
+        "corro" -> BlockRing(block)
         "progress" -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val value = block.getInt("value")
             val max = block.getInt("max")
@@ -342,8 +346,8 @@ private val Water = Brush.verticalGradient(listOf(Color(0xFF3E8FC7), Color(0xFF2
 private val Wood = Brush.verticalGradient(listOf(Color(0xFFF5DDAE), Color(0xFFE0B676)))
 
 /**
- * Casilla de una cuadrícula. Con [look] parece otra cosa: «keys» son teclas, «radar» una pantalla de radar, «sea» agua y «tile» fichas
- * de madera.
+ * Casilla de una cuadrícula. Con [look] parece otra cosa: «keys» son teclas, «radar» una pantalla de radar, «sea» agua, «tile» fichas
+ * de madera y «pads» botones de juguete que se encienden.
  */
 @Composable
 private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, height: Dp, largest: Dp, onClick: (() -> Unit)?, modifier: Modifier, look: String) {
@@ -368,12 +372,16 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         look == "sea" && mark == Mark.NONE && own == null -> Triple(Water, Color.White, null)
         look == "tile" && mark == Mark.NONE && own == null -> Triple(Wood, Ink, Color(0xFFA9783A))
         look == "tile" -> Triple(SolidColor(background), content, lerp(background, Color.Black, 0.3f))
+        // Botones de juguete que se encienden: apagados se ven oscuros, no transparentes.
+        look == "pads" && own != null -> (if (cell.optBoolean("dim")) lerp(own, Color.Black, 0.55f) else own).let {
+            Triple(Brush.radialGradient(listOf(lerp(it, Color.White, 0.5f), it, lerp(it, Color.Black, 0.2f))), Ink, lerp(own, Color.Black, 0.5f))
+        }
         else -> Triple(SolidColor(background), content, null)
     }
     val down = edge != null && pressed
     Column(
         modifier
-            .alpha(if (cell.optBoolean("blank")) 0f else if (cell.optBoolean("dim")) 0.45f else 1f)
+            .alpha(if (cell.optBoolean("blank")) 0f else if (cell.optBoolean("dim") && look != "pads") 0.45f else 1f)
             .then(if (edge != null) Modifier.background(edge, CellShape).padding(bottom = if (down) 1.dp else 4.dp).offset(y = if (down) 3.dp else 0.dp) else Modifier)
             .clip(CellShape)
             .background(paint)

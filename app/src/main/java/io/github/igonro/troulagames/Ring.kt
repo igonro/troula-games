@@ -146,7 +146,7 @@ private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, modif
                 }
             }
             if (shape == SeatShape.CHAIR) Text(initialOf(seat.name), color = Ink, fontWeight = FontWeight.Bold, fontSize = font * 1.4f)
-            if (seat.tag.isNotEmpty()) Text(seat.tag, Modifier.align(Alignment.TopEnd).offset(size * 0.1f, -size * 0.08f), fontSize = font * 1.3f)
+            if (seat.tag.isNotEmpty()) Text(seat.tag, Modifier.align(Alignment.TopEnd).offset(size * 0.14f, -size * 0.12f), fontSize = font * 1.8f)
             if (seat.check) Text("✓", Modifier.align(Alignment.TopStart).background(Color(0xFF3FCF9B), CircleShape).size(size * 0.3f), color = Ink, fontSize = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             if (seat.marks.isNotEmpty()) Marks(seat.marks, size, Modifier.align(Alignment.TopCenter).offset(y = -size * 0.1f))
         }
