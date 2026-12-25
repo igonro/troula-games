@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
@@ -22,6 +23,9 @@ class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     var theme by mutableStateOf(ThemeMode.entries.getOrElse(prefs.getInt("theme", 0)) { ThemeMode.SYSTEM })
+        private set
+    /** Tamaño de toda la interfaz, en tanto por ciento. */
+    var scale by mutableIntStateOf(prefs.getInt("scale", 100))
         private set
     var sound by mutableStateOf(prefs.getBoolean("sound", true))
         private set
@@ -55,6 +59,11 @@ class Settings(context: Context) {
     fun changeTheme(value: ThemeMode) {
         theme = value
         prefs.edit { putInt("theme", value.ordinal) }
+    }
+
+    fun changeScale(value: Int) {
+        scale = value
+        prefs.edit { putInt("scale", value) }
     }
 
     fun changeSound(value: Boolean) {

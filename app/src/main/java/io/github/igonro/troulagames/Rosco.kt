@@ -172,7 +172,7 @@ class RoscoRoom(
         text,
     )
 
-    private fun ScreenBuilder.others(player: Int) = scores("", names.indices.map { Standing(names[it], "✅${hits(it)} ❌${misses(it)} ⏱${secondsIn(roscos[it].ticks.coerceAtLeast(0))}", 0, it, it == player && !onePhone) })
+    private fun ScreenBuilder.others(player: Int) = scores("", names.indices.map { Standing(names[it], "✅${hits(it)} ❌${misses(it)} ⏱${secondsIn(roscos[it].ticks.coerceAtLeast(0))}", 0, it, it == player && !onePhone) }, limit = 3)
 
     override fun ScreenBuilder.end(player: Int) {
         val best = standing().max()

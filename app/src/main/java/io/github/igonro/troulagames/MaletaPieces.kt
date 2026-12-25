@@ -66,7 +66,7 @@ fun Siren() {
     val reduced = LocalReducedMotion.current
     val flash by rememberInfiniteTransition(label = "siren").animateFloat(0.25f, 1f, infiniteRepeatable(tween(380), RepeatMode.Reverse), label = "flash")
     val light = if (reduced) 1f else flash
-    Canvas(Modifier.fillMaxWidth().padding(vertical = 4.dp).size(120.dp).clearAndSetSemantics { contentDescription = "Suena la alarma" }) {
+    Canvas(Modifier.fillMaxWidth().padding(vertical = 4.dp).size(88.dp).clearAndSetSemantics { contentDescription = "Suena la alarma" }) {
         val c = Offset(size.width / 2, size.height * 0.62f)
         val r = size.height * 0.34f
         drawCircle(Brush.radialGradient(listOf(Color(0xFFFF3B30).copy(alpha = 0.55f * light), Color.Transparent), c, r * 2.4f), r * 2.4f, c)
@@ -86,9 +86,9 @@ fun Secret(block: JSONObject) {
             .rotate(if (name.isEmpty()) -1.5f else 0f)
             .background(Color(0xFFFFF1A8), RoundedCornerShape(3.dp))
             .padding(horizontal = 14.dp, vertical = 10.dp)
-            .clearAndSetSemantics { contentDescription = (if (name.isEmpty()) "Tu chivatazo: " else "$name sabía: ") + block.optString("text") },
+            .clearAndSetSemantics { contentDescription = (if (name.isEmpty()) "Tu chivatazo: " else "$name: ") + block.optString("text") },
     ) {
         Text(if (name.isEmpty()) "🤫 Tu chivatazo" else name, color = Color(0xFF7A5A00), fontWeight = FontWeight.Bold, fontSize = 13.sp)
-        Text(block.optString("text"), color = Color(0xFF1F2A6B), fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Bold, fontSize = 20.sp, textAlign = TextAlign.Start)
+        Text(block.optString("text"), color = Color(0xFF1F2A6B), fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Bold, fontSize = if (name.isEmpty()) 20.sp else 17.sp, textAlign = TextAlign.Start)
     }
 }

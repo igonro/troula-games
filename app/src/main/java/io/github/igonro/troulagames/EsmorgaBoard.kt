@@ -223,10 +223,10 @@ fun Die(value: Int, size: Dp, rolling: Boolean = false) {
 @Composable
 fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false) {
     fun ahead(side: Int) = game.sides.count { it.stars > game.sides[side].stars || it.stars == game.sides[side].stars && it.coins > game.sides[side].coins }
-    val people = game.sides.indices.sortedBy { if (podium) ahead(it) else 0 }.map { index ->
+    val people = game.sides.indices.sortedBy { if (podium || game.sides.size > 4) ahead(it) else 0 }.map { index ->
         val side = game.sides[index]
         val name = if (game.teams) side.members.joinToString(" + ") { game.names[it] } else game.sideName(index)
         Standing(name, "⭐${side.stars} 💰${side.coins}" + if (side.item != null) " 🎁" else "", if (podium) 1 + ahead(index) else 0, index, gain = gains?.get(index) ?: 0)
     }
-    Scores(ScreenBuilder().apply { scores("", people, podium) }.build().getJSONArray("ui").getJSONObject(0), "esmorga")
+    Scores(ScreenBuilder().apply { scores("", people, podium, limit = if (podium) 3 else 4) }.build().getJSONArray("ui").getJSONObject(0), "esmorga")
 }

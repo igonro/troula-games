@@ -565,7 +565,7 @@ fun DiceRow(block: JSONObject, send: (JSONObject) -> Unit) {
         BoxWithConstraints(Modifier.weight(1f)) {
             val big = block.optBoolean("big")
             val gap = if (acts.isEmpty()) 10.dp else 6.dp
-            val size = minOf(if (big) 84.dp else 56.dp, (maxWidth - gap * (values.size - 1)) / values.size.coerceAtLeast(1))
+            val size = minOf(if (big) 84.dp else if (name.isEmpty()) 56.dp else 46.dp, (maxWidth - gap * (values.size - 1)) / values.size.coerceAtLeast(1))
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(gap, if (name.isEmpty()) Alignment.CenterHorizontally else Alignment.Start)) {
                 faces.forEachIndexed { index, value ->
                     val wobble = if (index % 2 == 0) 1 else -1

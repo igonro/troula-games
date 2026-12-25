@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -55,6 +56,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,6 +70,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
@@ -96,7 +99,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import java.io.Serializable
-import kotlin.math.abs
+import kotlin.math.sqrt
 import kotlinx.coroutines.delay
 
 /** Los temporizadores se detienen mientras se pregunta si salir de la partida. */
@@ -206,8 +209,8 @@ fun Cheer(id: String = "end") {
     LaunchedEffect(id) { cheer(id) }
 }
 
-/** Alto del hueco de la partida y lo que ocupa en él todo menos lo principal, para que lo principal llene el resto. */
-class Stage(val height: Dp, val fill: Fill)
+/** Alto del hueco de la partida, cuánto se ha encogido lo que hay en él para que quepa y lo que ocupa en él todo menos lo principal, para que lo principal llene el resto. */
+class Stage(val height: Dp, val fill: Fill, val zoom: Float = 1f)
 
 /**
  * [size] es lo que mide lo principal en la última composición y [others], lo que ocupa el resto medido con ese mismo tamaño.
@@ -215,6 +218,7 @@ class Stage(val height: Dp, val fill: Fill)
  */
 class Fill {
     var size: Dp? = null
+    var min = 0.dp
     var others by mutableStateOf<Dp?>(null)
 }
 
@@ -232,13 +236,17 @@ fun rememberFill(min: Dp, max: Dp): Dp {
     // Empieza con el tamaño de la pantalla anterior, que suele ser el bueno, para no dar un salto.
     var size by remember { mutableStateOf(lastFill[min to max] ?: min) }
     val others = fill.others
-    LaunchedEffect(stage.height, others, min, max) {
+    LaunchedEffect(stage.height, stage.zoom, others, min, max) {
         if (others == null) return@LaunchedEffect
-        val room = (stage.height - others).coerceAtLeast(min).coerceAtMost(max)
-        if (abs((room - size).value) > 2) size = room
+        val room = (stage.height / stage.zoom - others).coerceAtLeast(min).coerceAtMost(max)
+        // Por un pelo no crece, pero si no cabe sí encoge.
+        if (room < size || room > size + 2.dp) size = room
         lastFill[min to max] = size
     }
-    SideEffect { fill.size = size }
+    SideEffect {
+        fill.size = size
+        fill.min = min
+    }
     DisposableEffect(fill) {
         onDispose {
             fill.size = null
@@ -247,6 +255,9 @@ fun rememberFill(min: Dp, max: Dp): Dp {
     }
     return size
 }
+
+/** Más pequeño no se leería bien: a partir de ahí, se desliza. */
+private const val MIN_SCALE = 0.7f
 
 private val lastFill = mutableMapOf<Pair<Dp, Dp>, Dp>()
 
@@ -303,6 +314,12 @@ private fun PlayFrame(
                     // En las pantallas bajas se aprietan los huecos para que quepa todo.
                     val low = stage < 540.dp
                     val fill = remember { Fill() }
+                    val keyboard = WindowInsets.ime
+                    var zoom by remember(step) { mutableFloatStateOf(1f) }
+                    val settled = remember(step) { BooleanArray(1) }
+                    // Lo que ocupa sin encoger. Lo que crece a la vez que el ancho, como un dibujo, se deja con el ancho de siempre.
+                    val plain = remember(step) { FloatArray(1) }
+                    var widen by remember(step) { mutableStateOf(true) }
                     Column(
                         Modifier
                             .fillMaxSize()
@@ -312,13 +329,38 @@ private fun PlayFrame(
                     ) {
                         // Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba.
                         Box(Modifier.heightIn(min = stage), Alignment.Center) {
-                            CompositionLocalProvider(LocalStage provides Stage(stage, fill)) {
+                            CompositionLocalProvider(LocalStage provides Stage(stage, fill, zoom)) {
                                 Column(
                                     Modifier
+                                        // Durante la partida, lo que no cabe se ve más pequeño para no tener que deslizar. Al encoger caben
+                                        // más cosas a lo ancho, así que se vuelve a medir. En cada pantalla solo puede ir a menos: así no baila.
                                         .layout { measurable, constraints ->
-                                            val all = measurable.measure(constraints)
-                                            fill.size?.let { fill.others = all.height.toDp() - it }
-                                            layout(all.width, all.height) { all.place(0, 0) }
+                                            val all = measurable.measure(constraints.copy(minWidth = 0, maxWidth = if (widen) (constraints.maxWidth / zoom).toInt() else constraints.maxWidth))
+                                            val height = all.height.toDp()
+                                            fill.size?.let { fill.others = height - it }
+                                            // Lo principal todavía puede ceder sitio.
+                                            val least = height - (fill.size?.let { it - fill.min } ?: 0.dp)
+                                            // Al escribir, el teclado deja muy poco sitio: entonces sí se desliza.
+                                            val free = look == null || keyboard.getBottom(this) > 0
+                                            if (zoom == 1f) plain[0] = least.value
+                                            val useless = widen && zoom < 1f && least.value > plain[0]
+                                            if (useless) {
+                                                widen = false
+                                                zoom = (stage.value / plain[0]).coerceIn(MIN_SCALE, 1f)
+                                            }
+                                            val scale = if (free || useless) zoom else (stage / least).coerceAtMost(zoom).coerceAtLeast(MIN_SCALE)
+                                            val tight = zoom - scale > 0.005f
+                                            if (tight) zoom = if (zoom == 1f && widen) sqrt(scale) else scale else if (!useless) settled[0] = true
+                                            val width = (all.width * scale).toInt()
+                                            layout(width, (all.height * scale).toInt()) {
+                                                if (scale == 1f) all.place(0, 0) else all.placeWithLayer((width - all.width) / 2, 0) {
+                                                    scaleX = scale
+                                                    scaleY = scale
+                                                    transformOrigin = TransformOrigin(0.5f, 0f)
+                                                    // Mientras se ajusta, uno o dos fotogramas, no se ve el salto.
+                                                    alpha = if (settled[0]) 1f else 0f
+                                                }
+                                            }
                                         }
                                         .widthIn(max = 600.dp)
                                         .fillMaxWidth()
@@ -542,7 +584,7 @@ fun EndActions(onAgain: () -> Unit, onExit: () -> Unit) {
 /** Cuántos equipos juegan. Con uno, si [range] lo permite, se juega sin rivales. */
 @Composable
 fun TeamsStepper(teams: Int, range: IntRange = TeamCounts, onChange: (Int) -> Unit) {
-    Stepper(stringResource(R.string.teams), teams, range, onChange)
+    Stepper(stringResource(R.string.teams), teams, range, onChange = onChange)
     Text(
         if (teams == 1) stringResource(R.string.cooperative) else stringResource(R.string.teams_need, teams * 2),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -550,17 +592,17 @@ fun TeamsStepper(teams: Int, range: IntRange = TeamCounts, onChange: (Int) -> Un
 }
 
 @Composable
-fun Stepper(label: String, value: Int, range: IntRange, onChange: (Int) -> Unit) {
+fun Stepper(label: String, value: Int, range: IntRange, step: Int = 1, unit: String = "", onChange: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-        StepButton("−", stringResource(R.string.decrease, label), value > range.first) { onChange(value - 1) }
+        StepButton("−", stringResource(R.string.decrease, label), value > range.first) { onChange(value - step) }
         Text(
-            "$value",
+            "$value$unit",
             Modifier.widthIn(min = 36.dp),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge,
         )
-        StepButton("+", stringResource(R.string.increase, label), value < range.last) { onChange(value + 1) }
+        StepButton("+", stringResource(R.string.increase, label), value < range.last) { onChange(value + step) }
     }
 }
 
@@ -802,3 +844,4 @@ fun ThemesChoice(decks: Decks, selected: Set<String>, onChange: (Set<String>) ->
         }
     }
 }
+

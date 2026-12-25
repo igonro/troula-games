@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,17 +17,26 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -77,15 +87,43 @@ fun Scores(block: JSONObject, step: String) {
         val top = if (podium) entries.filter { it.place > 0 }.take(3) else emptyList()
         if (podium) Podium(top, step)
         val rest = entries - top.toSet()
+        // Con mucha gente, solo la ficha propia y las primeras. Las demás, al tocar el botón.
+        val limit = block.optInt("limit", rest.size)
+        val shown = if (rest.size <= limit) rest else rest.filter { it.me } + rest.filter { !it.me }.sortedBy { if (it.place > 0) it.place else Int.MAX_VALUE }
         if (rest.isNotEmpty()) {
+            var open by remember { mutableStateOf(false) }
             FlowRow(
                 Modifier.fillMaxWidth(),
                 Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 Arrangement.spacedBy(8.dp),
-            ) { rest.forEach { ScoreChip(it, step) } }
+            ) {
+                (if (rest.size <= limit) shown else shown.take(limit - 1)).forEach { ScoreChip(it, step) }
+                if (rest.size > limit) FilledTonalButton({ open = true }, contentPadding = PaddingValues(horizontal = 14.dp)) { Text("Ver a los ${entries.size}") }
+            }
+            if (open) AllScores(entries) { open = false }
         }
     }
 }
+
+/** Todos, del primero al último, en una lista. */
+@Composable
+private fun AllScores(entries: List<Entry>, onClose: () -> Unit) = AlertDialog(
+    onDismissRequest = onClose,
+    title = { Text("Cómo vais") },
+    text = {
+        Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
+            entries.sortedBy { if (it.place > 0) it.place else Int.MAX_VALUE }.forEach { entry ->
+                Row(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = entry.says }, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                    PlayerToken(entry.initial, entry.color, 30.dp, me = entry.me)
+                    val weight = if (entry.me) FontWeight.Bold else null
+                    Text(entry.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = weight)
+                    Text(entry.value, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    },
+    confirmButton = { TextButton(onClose) { Text(stringResource(R.string.close)) } },
+)
 
 @Composable
 private fun ScoreChip(entry: Entry, step: String) = Row(

@@ -204,7 +204,7 @@ private fun TeamsScreen(play: RoomPlay, yourTeam: CodeColor, isGuide: Boolean, s
                 Column(Modifier.padding(16.dp), Arrangement.spacedBy(4.dp)) {
                     Text(stringResource(team.label), style = MaterialTheme.typography.titleLarge)
                     if (guide.isNotEmpty()) Text(stringResource(R.string.codigo_is_guide, guide), style = MaterialTheme.typography.titleMedium)
-                    it.getJSONArray("names").strings().forEach { name -> Text(name, style = MaterialTheme.typography.bodyLarge) }
+                    Text(it.getJSONArray("names").strings().joinToString(" · "), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

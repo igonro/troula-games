@@ -38,6 +38,8 @@ Cada juego tiene que parecer lo que es: cartas que son cartas, dados que ruedan,
 Cada juego tiene que pasar una prueba: **si se tapa el título, ¿se sabe a qué se está jugando?** El objeto que da sentido al juego tiene que verse, ser lo más grande de la pantalla y reaccionar a lo que pasa.
 
 - **Lo principal crece o encoge** para llenar el hueco que queda (`rememberFill` en la app, `flex` con topes en la web). Se ha mirado en 360×640, también con letra al 130 %, y en 411×891.
+- **En la partida no se desliza**. Lo que aun así no cabe se encoge hasta el 70 % (`PlayFrame` en la app, `fit()` en la web) y, dentro de la misma pantalla, no vuelve a crecer. Al escribir y en las pantallas de preparación sí se desliza.
+- **Marcadores cortos**. Con mucha gente salen la ficha propia y las primeras, y un botón abre la lista entera (`limit` en `scores`).
 - **Las mesas llegan a los bordes** y cada juego tiene su ambiente.
 - **Esperas, resultados y finales con fichas**, no con tablas. Al acabar, podio.
 - **El tiempo va siempre en la cabecera.**

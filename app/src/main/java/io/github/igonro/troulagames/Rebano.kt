@@ -7,7 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -199,7 +204,7 @@ fun RebanoScreen(play: RoomPlay) {
             Headline(if (winner.isEmpty()) stringResource(R.string.tie) else stringResource(R.string.winner, winner))
             RoomScores(view, podium = true)
             FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
-                names.forEachIndexed { index, name -> SheepTag(Seat(name, sideColor(index % SideCount), name, me = index == me, black = index == black)) }
+                names.forEachIndexed { index, name -> SheepTag(Seat(name, sideColor(index % SideCount), name, me = index == me, black = index == black), names.size > 8) }
             }
             return@PlayScreen
         }
@@ -218,18 +223,28 @@ fun RebanoScreen(play: RoomPlay) {
             else -> {
                 val canMerge = phase == "REVIEW" && play.isHost
                 if (canMerge) Hint(stringResource(R.string.rebano_merge))
-                view.getJSONArray("groups").objects().forEachIndexed { index, group ->
-                    Pen(
-                        group.getString("text"),
-                        group.getJSONArray("ids").ints().map { Seat(names[it], sideColor(it % SideCount), names[it], me = it == me, black = it == black) },
-                        wins = group.getBoolean("wins"),
-                        chosen = merging == index,
-                        onClick = if (canMerge) ({
-                            val first = merging
-                            merging = if (first == null) index else null
-                            if (first != null && first != index) play.send(JSONObject().put("merge", JSONArray(listOf(first, index))))
-                        }) else null,
-                    )
+                val groups = view.getJSONArray("groups").objects()
+                // Con muchas respuestas, los corrales van de dos en dos.
+                val columns = if (groups.size > 3) 2 else 1
+                groups.withIndex().chunked(columns).forEach { row ->
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp)) {
+                        row.forEach { (index, group) ->
+                            Pen(
+                                group.getString("text"),
+                                group.getJSONArray("ids").ints().map { Seat(names[it], sideColor(it % SideCount), names[it], me = it == me, black = it == black) },
+                                wins = group.getBoolean("wins"),
+                                chosen = merging == index,
+                                onClick = if (canMerge) ({
+                                    val first = merging
+                                    merging = if (first == null) index else null
+                                    if (first != null && first != index) play.send(JSONObject().put("merge", JSONArray(listOf(first, index))))
+                                }) else null,
+                                small = names.size > 8,
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
                 }
                 if (phase == "RESULT") {
                     val blackSheep = view.getString("blackSheep")
@@ -269,29 +284,28 @@ private fun Flock(names: List<String>, me: Int, black: Int, answered: List<Int>?
 
 /** Un corral con una respuesta en su cartel y dentro las ovejas de quienes la han dado. */
 @Composable
-private fun Pen(text: String, sheep: List<Seat>, wins: Boolean, chosen: Boolean, onClick: (() -> Unit)?) {
+private fun Pen(text: String, sheep: List<Seat>, wins: Boolean, chosen: Boolean, onClick: (() -> Unit)?, small: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(16.dp)
     val edge = if (wins) Color(0xFFFFD36B) else if (chosen) MaterialTheme.colorScheme.primary else Color(0xFF8B5A2B)
     Column(
-        Modifier
-            .fillMaxWidth()
+        modifier
             .background(Color(0x22FFFFFF), shape)
             .border(5.dp, edge, shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { selected = chosen || wins }
-            .padding(12.dp),
+            .padding(if (small) 8.dp else 12.dp),
         Arrangement.spacedBy(6.dp),
         Alignment.CenterHorizontally,
     ) {
         Text(if (wins) "✓ $text" else text, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            sheep.forEach { SheepTag(it) }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(if (small) 4.dp else 10.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            sheep.forEach { SheepTag(it, small) }
         }
     }
 }
 
 @Composable
-private fun SheepTag(seat: Seat) = Column(Modifier.width(64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-    SheepDrawing(seat, Modifier.size(48.dp))
+private fun SheepTag(seat: Seat, small: Boolean) = Column(Modifier.width(if (small) 50.dp else 64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    SheepDrawing(seat, Modifier.size(if (small) 32.dp else 48.dp))
     Text(seat.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium, fontWeight = if (seat.me) FontWeight.Black else null)
 }

@@ -184,7 +184,8 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     /** Lo que lleva cada uno en este panel, con su ficha. */
     private fun ScreenBuilder.purses(player: Int, amounts: IntArray) = scores(
         "",
-        names.indices.map { Standing(names[it], "${amounts[it]} €", if (amounts[it] > 0 && amounts[it] == amounts.max()) 1 else 0, it, !onePhone && it == player) },
+        names.indices.map { Standing(names[it], "${amounts[it]} €", if (amounts[it] > 0 && amounts[it] == amounts.max()) 1 else 0, it, it == if (onePhone) active else player) },
+        limit = 3,
     )
 
     private fun ScreenBuilder.board(words: List<String>) {

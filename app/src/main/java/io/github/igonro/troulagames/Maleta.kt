@@ -160,9 +160,8 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
                 hint("La alarma era la carta $alarm.")
             }
             track()
-            ranking(player, "Monedas a salvo", names.indices.map { scores[it] - before[it] })
-            title("Lo que sabía cada uno")
-            names.indices.forEach { secret(tips[it], names[it]) }
+            ranking(player, "Monedas a salvo", names.indices.map { scores[it] - before[it] }, limit = 3)
+            secret(names.indices.joinToString("\n") { "${names[it]}: ${tips[it]}" }, "Lo que sabía cada uno")
             between(player, "Siguiente maleta")
             return
         }

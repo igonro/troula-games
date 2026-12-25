@@ -303,7 +303,7 @@ class HostRoom(
             val message = JSONObject().put("players", players).put("you", members.indexOf(looks))
                 .put("match", match).put("game", game?.name.orEmpty())
             val seat = seats.indexOf(looks)
-            if (seat >= 0) message.put("view", engine?.view(seat))
+            if (seat >= 0) message.put("view", engine?.view(seat)?.put("me", seat))
             val text = message.toString()
             if (text == member.lastSent) return@forEachIndexed
             member.lastSent = text

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -270,8 +271,8 @@ fun Tents(tents: List<TentClue>, step: Any, lift: Boolean = false, onToggle: ((I
             val shape = GenericShape { size, _ -> moveTo(size.width * 0.07f, 0f); lineTo(size.width * 0.93f, 0f); lineTo(size.width, size.height); lineTo(0f, size.height); close() }
             Box(
                 Modifier
-                    .width(148.dp)
-                    .height(84.dp)
+                    .width(if (tents.size > 6) 104.dp else 148.dp)
+                    .height(if (tents.size > 6) 64.dp else 84.dp)
                     .graphicsLayer {
                         transformOrigin = TransformOrigin(0.5f, 1f)
                         rotationX = (1 - rise.value) * 85f
@@ -295,8 +296,9 @@ fun Tents(tents: List<TentClue>, step: Any, lift: Boolean = false, onToggle: ((I
                     Modifier.padding(horizontal = 14.dp).padding(bottom = 8.dp),
                     color = Ink,
                     fontWeight = FontWeight.Black,
-                    fontSize = if (tent.text.length > 11) 15.sp else 20.sp,
-                    maxLines = 2,
+                    // Una palabra larga se escribe más pequeña en lugar de partirla.
+                    autoSize = TextAutoSize.StepBased(9.sp, 20.sp, 1.sp),
+                    maxLines = if (' ' in tent.text) 2 else 1,
                     textAlign = TextAlign.Center,
                     textDecoration = if (tent.valid) null else TextDecoration.LineThrough,
                 )

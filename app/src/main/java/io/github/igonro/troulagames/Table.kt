@@ -156,11 +156,13 @@ class ScreenBuilder {
 
     /**
      * Marcador con la ficha de cada persona, del primero al último. Con [podium], el del final: los primeros suben al podio.
+     * Si hay más de [limit] fichas, sin contar las del podio, se ven unas pocas y un botón que las enseña todas.
      */
-    fun scores(title: String, people: List<Standing>, podium: Boolean = false) = add(
+    fun scores(title: String, people: List<Standing>, podium: Boolean = false, limit: Int = if (podium) 3 else 6) = add(
         "scores",
         "title" to title,
         "podium" to podium,
+        "limit" to limit,
         "lines" to JSONArray(
             people.map {
                 act("text" to it.name, "value" to it.value, "place" to it.place, "strong" to it.me, "gain" to it.gain, "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name))
@@ -327,7 +329,7 @@ class ScreenBuilder {
     /** Sirena que destella. */
     fun siren() = add("siren")
 
-    /** Nota secreta escrita a mano. Con [name], la de otra persona. */
+    /** Nota secreta escrita a mano. Con [name], lleva ese título en lugar del de quien mira. */
     fun secret(text: String, name: String = "") = add("secret", "text" to text, "name" to name)
 
     /** Pantalla de cristal oscuro con letras verdes. */
@@ -487,7 +489,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     protected fun List<Int>.names() = map(this@TableGame.names::get).joined()
 
     /** Clasificación, del primero al último. Con [gains], lo que acaba de sumar cada uno, sobran los «puntos» o las «monedas». */
-    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false) {
+    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false, limit: Int = if (podium) 3 else 6) {
         val standing = standing()
         // Sin puntos todavía, nadie va primero.
         val blank = scores.all { it == 0 }
@@ -497,6 +499,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
                 Standing(names[it], "${scores[it]}${if (gains != null && " €" !in unit) "" else if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), if (blank) 0 else standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
             },
             podium,
+            limit,
         )
     }
 

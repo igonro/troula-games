@@ -32,7 +32,7 @@ h1 { font-size: 22px; }
 h2 { font-size: 21px; }
 .big { font-size: 34px; text-align: center; }
 main, footer { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-main { flex: 1; }
+main { flex: 1; transform-origin: top; }
 @media (max-height: 700px) { main { padding: 8px 16px; gap: 10px; } footer { padding: 10px 16px; } }
 /* Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba. */
 main > :first-child { margin-top: auto; }
@@ -286,6 +286,9 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .pen.wins { border-color: #FFD36B; }
 .pen h3 { margin: 0 0 6px; font: 20px Lilita, sans-serif; }
 .flock { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+.corrals { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.corrals.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.corrals.many .pen { padding: 8px; } .corrals.many .flock { gap: 4px; } .corrals.many .lamb { width: 50px; } .corrals.many .lamb svg { width: 32px; height: 32px; }
 .lamb { width: 64px; display: flex; flex-direction: column; align-items: center; font-size: 12px; }
 .lamb svg { width: 48px; height: 48px; }
 .lamb span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -293,8 +296,9 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .tents { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 12px; perspective: 600px; }
 .tent { position: relative; width: 148px; height: 84px; min-height: 0; padding: 0 14px 8px; border: 0; background: none; color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center; font: 900 20px system-ui, sans-serif; filter: drop-shadow(0 4px 4px #0006); transform-origin: 50% 100%; }
 .tent::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent calc(100% - 10px), var(--c) 0), linear-gradient(#FFFCF3, #EDE6D3); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); z-index: -1; box-shadow: inset 0 0 0 3px var(--ink); }
+.tents.many .tent { width: 104px; height: 64px; font-size: 16px; }
 .tent.back::before { background: var(--c); background: linear-gradient(var(--c), color-mix(in srgb, var(--c), #000 25%)); }
-.tent b { overflow-wrap: anywhere; }
+.tent b { overflow-wrap: anywhere; hyphens: auto; }
 .tent.dim { opacity: .5; }
 .tent.struck { transform: rotate(-9deg); opacity: .5; text-decoration: line-through; }
 .tent.struck::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 5px; background: #E53935; transform: rotate(-22deg); }
@@ -316,8 +320,12 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .sheet .line.struck b { text-decoration: line-through; text-decoration-color: #D32F2F; }
 .sheet .line.struck small { color: #D32F2F; }
 .sheet .line i { width: 44px; height: 44px; border: 2.5px solid #D32F2F; border-radius: 50%; color: #D32F2F; font: 900 22px 'Comic Sans MS', cursive; font-style: normal; display: flex; align-items: center; justify-content: center; }
+.sheet.many { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.sheet.many .line { min-height: 48px; } .sheet.many .line .said b { font-size: 17px; } .sheet.many .line i { width: 36px; height: 36px; font-size: 18px; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.acard { min-height: 96px; padding: 12px; background: #FFFCF3; color: var(--ink); border: 2px solid #1B12404d; border-radius: 14px; box-shadow: 0 4px 8px #0005; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: inherit; }
+.answers.many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.answers.crowd { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.acard { min-height: 72px; padding: 8px; background: #FFFCF3; color: var(--ink); border: 2px solid #1B12404d; border-radius: 14px; box-shadow: 0 4px 8px #0005; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: inherit; }
 .acard:disabled { opacity: .45; box-shadow: none; }
 .acard b { font-size: 16px; }
 .acard .stamp { font-style: normal; font-weight: 900; font-size: 13px; padding: 2px 8px; border: 2.5px solid; border-radius: 6px; transform: rotate(-6deg); }
@@ -405,6 +413,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .scores h3 { margin: 0; font-size: 16px; color: var(--soft); }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
+.chips button { width: auto; min-height: 42px; padding: 6px 16px; border-radius: 99px; }
 .chip.me { box-shadow: inset 0 0 0 2px var(--primary); }
 .chip > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.15; }
 .chip b { font-size: 15px; }
@@ -412,6 +421,10 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .ptoken { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
 .ptoken.me { border: 3px solid var(--primary); }
 .chip .ptoken.crown::before { content: '👑'; position: absolute; top: -14px; font-size: 13px; }
+.everyone { display: flex; flex-direction: column; gap: 8px; }
+.everyone .who { display: flex; align-items: center; gap: 10px; }
+.everyone .who > :nth-child(2) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.everyone .who.me { font-weight: 700; }
 .podium { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; }
 .place { width: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .place .ptoken { width: 52px; height: 52px; font-size: 26px; }
@@ -559,13 +572,14 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .suitcase i::after { content: ''; position: absolute; left: 0; right: 0; top: 24%; border-top: 2px solid #5E3B19; }
 .suitcase b { font-size: 18px; }
 .siren { display: flex; justify-content: center; padding: 8px 0 0; }
-.siren i { width: 84px; height: 42px; border-radius: 42px 42px 0 0; background: radial-gradient(circle at 50% 100%, #FFB3AD, #FF3B30 70%); border-bottom: 12px solid #3A3F48; box-shadow: 0 0 40px 18px #FF3B3066; animation: siren .38s ease-in-out infinite alternate; }
+.siren i { width: 64px; height: 32px; border-radius: 42px 42px 0 0; background: radial-gradient(circle at 50% 100%, #FFB3AD, #FF3B30 70%); border-bottom: 12px solid #3A3F48; box-shadow: 0 0 40px 18px #FF3B3066; animation: siren .38s ease-in-out infinite alternate; }
 @keyframes siren { from { opacity: .55; box-shadow: 0 0 10px 4px #FF3B3033; } to { opacity: 1; box-shadow: 0 0 44px 20px #FF3B3077; } }
 @media (prefers-reduced-motion: reduce) { .siren i { animation: none; } }
 .secret { margin: 4px 12px; padding: 10px 14px; background: #FFF1A8; border-radius: 3px; color: #1F2A6B; box-shadow: 0 3px 6px #0004; text-align: left; }
 .secret.mine { transform: rotate(-1.5deg); }
 .secret small { display: block; color: #7A5A00; font-weight: bold; font-size: 13px; }
 .secret span { font: italic bold 20px 'Comic Sans MS', 'Segoe Print', cursive; }
+.secret:not(.mine) span { font-size: 17px; white-space: pre-line; }
 .cell.plate { background: linear-gradient(#E4E8ED, #AEB6C0); color: var(--ink); border: 0; padding: 4px; gap: 0; line-height: 1.2; }
 .cell.radar { background: #072A1B; color: #8CFFB9; border: 1px solid #2E8F5E; }
 button.cell.radar { border: 2px solid #8CFFB9; }
@@ -984,9 +998,9 @@ const waiting = names => [h('h2', { class: 'center', style: 'font-size:26px', 'a
 const roundOf = view => view.rounds === 0 ? hint(f(t.round, view.round)) : view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
 /** El marcador de una sala con la ficha de cada uno, como en la app. */
 const scores = (view, podium) => drawn.scores({
-  podium, lines: view.scores.map((it, seat) => ({ ...it, seat, gain: (view.gains || [])[seat] || 0 })).sort((a, b) => b.points - a.points).map(it => ({
+  podium, limit: 3, lines: view.scores.map((it, seat) => ({ ...it, seat, gain: (view.gains || [])[seat] || 0 })).sort((a, b) => b.points - a.points).map(it => ({
     gain: it.gain,
-    text: it.name, value: String(it.points), place: it.points > 0 ? 1 + view.scores.filter(other => other.points > it.points).length : 0,
+    text: it.name, strong: it.seat === view.me, value: String(it.points), place: it.points > 0 ? 1 + view.scores.filter(other => other.points > it.points).length : 0,
     color: party.sides[it.seat % party.sides.length], initial: initialOf(it.name),
   })),
 })
@@ -1076,7 +1090,7 @@ function track(game, walked, center) {
 function standings(game, gains, podium) {
   const ahead = side => game.sides.filter(it => it.stars > side.stars || it.stars === side.stars && it.coins > side.coins).length
   return drawn.scores({
-    podium, lines: game.sides.map((_, i) => i).sort((a, b) => podium ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
+    podium, limit: podium ? 3 : 4, lines: game.sides.map((_, i) => i).sort((a, b) => podium || game.sides.length > 4 ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
       const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
       return { text: name, value: `⭐${side.stars} 💰${side.coins}${side.item ? ' 🎁' : ''}`, place: podium ? 1 + ahead(side) : 0, gain: gains ? gains[i] : 0, color: party.sides[i], initial: initialOf(name) }
     }),
@@ -1572,18 +1586,20 @@ function handPiece(it, act, state) {
       style: `left:${left}px;margin-top:${top}px;z-index:${dragging ? 200 : selected ? 100 : index};transform:rotate(${dragging || selected ? 0 : tilt}deg)`,
       onpointerdown: e => {
         e.currentTarget.setPointerCapture(e.pointerId)
-        state.drag = { id, x: e.clientX, dx: 0, moved: false }
+        // Si la pantalla está encogida, el dedo recorre más de lo que mide.
+        const main = document.querySelector('#app > main'), grown = main.offsetWidth / main.getBoundingClientRect().width
+        state.drag = { id, grown, x: e.clientX * grown, dx: 0, moved: false }
       },
       onpointermove: e => {
         const now = state.drag
         if (!now || now.id !== id) return
-        now.dx = e.clientX - now.x
+        now.dx = e.clientX * now.grown - now.x
         if (Math.abs(now.dx) > 8) now.moved = true
         if (!now.moved) return
         const at = order.indexOf(id)
         if (step > 0 && Math.abs(now.dx) > step * 0.6) {
           const to = at + Math.sign(now.dx)
-          if (to >= 0 && to < order.length) { move(id, to); now.x += Math.sign(now.dx) * step; now.dx = e.clientX - now.x }
+          if (to >= 0 && to < order.length) { move(id, to); now.x += Math.sign(now.dx) * step; now.dx = e.clientX * now.grown - now.x }
         }
         render()
       },
@@ -1625,7 +1641,7 @@ function dicePiece(it, act, state) {
   const label = [it.label, it.says || it.values.map(v => v || 'tapado').join(', ')].filter(Boolean).join(': ')
   const gap = it.acts && it.acts.length ? 6 : 10
   const room_ = Math.min(innerWidth, 600) - 32 - (it.label ? 98 : 0)
-  const size = Math.min(it.big ? 84 : 56, (room_ - gap * (it.values.length - 1)) / Math.max(1, it.values.length))
+  const size = Math.min(it.big ? 84 : it.label ? 46 : 56, (room_ - gap * (it.values.length - 1)) / Math.max(1, it.values.length))
   const dice = it.values.map((value, i) => {
     const shown = spinning && value ? 1 + Math.floor(Math.random() * 6) : value
     const action = it.acts && it.acts[i]
@@ -2010,7 +2026,7 @@ const drawn = {
   },
   suitcase: it => h('div', { class: 'suitcase', role: 'img', 'aria-label': 'La maleta. ' + it.text }, h('i', { 'aria-hidden': 'true' }), h('b', null, it.text)),
   siren: () => h('div', { class: 'siren', role: 'img', 'aria-label': 'Suena la alarma' }, h('i')),
-  secret: it => h('div', { class: 'secret' + (it.name ? '' : ' mine'), role: 'note', 'aria-label': (it.name ? it.name + ' sabía: ' : 'Tu chivatazo: ') + it.text }, h('small', null, it.name || '🤫 Tu chivatazo'), h('span', null, it.text)),
+  secret: it => h('div', { class: 'secret' + (it.name ? '' : ' mine'), role: 'note', 'aria-label': (it.name ? it.name + ': ' : 'Tu chivatazo: ') + it.text }, h('small', null, it.name || '🤫 Tu chivatazo'), h('span', null, it.text)),
   shredder: it => h('div', { class: 'shredder' + (it.shredded ? ' done' : ''), role: 'img', 'aria-label': it.shredded ? 'Triturado' : it.prize + ' monedas', style: `--shake:${(it.step % 2 ? -1 : 1) * Math.min(it.step, 30) * 0.35}px;--sink:${Math.min(it.step, 30) * 0.4}px` },
     !it.shredded && h('span', { class: 'prize' }, it.prize + ' 💰'), h('span', { class: 'machine' }, h('i')), it.shredded && h('span', { class: 'strips' })),
   corro: it => corro(it.people.map(p => ({ ...p, says: [p.name, p.tag].filter(Boolean).join(', ') })), 'CHAIR', false, h('span', { class: 'sky', 'aria-hidden': 'true' }, it.center)),
@@ -2024,13 +2040,19 @@ const drawn = {
     // Sin puntos no hay escalón.
     const top = podium ? it.lines.filter(line => line.place > 0).slice(0, 3) : []
     const order = [top[1], top[0], top[2]].filter(Boolean)
+    // Con mucha gente, solo la ficha propia y las primeras. Las demás, al tocar el botón.
+    const rest = it.lines.filter(line => !top.includes(line)), limit = it.limit || (podium ? 3 : 6), crowded = rest.length > limit
+    const byPlace = (a, b) => (a.place || 99) - (b.place || 99)
+    const shown = crowded ? [...rest].sort((a, b) => !!b.strong - !!a.strong || byPlace(a, b)).slice(0, limit - 1) : rest
+    if (crowded) everyone = [...it.lines].sort(byPlace).map(line => h('div', { class: 'who' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
+      h('span', { class: 'ptoken' + (line.strong ? ' me' : ''), style: `background:${line.color}` }, line.initial), h('span', null, line.text), h('b', null, line.value)))
     return h('div', { class: 'scores' },
       it.title && !podium && h('h3', null, it.title),
       podium && h('div', { class: 'podium' }, order.map(line => h('div', { class: 'place p' + Math.min(3, line.place), role: 'img', 'aria-label': says(line) },
         line.place === 1 && h('span', { class: 'crown' }, '👑'),
         h('span', { class: 'ptoken' + (line.strong ? ' me' : ''), style: `background:${line.color}` }, line.initial),
         h('b', null, line.text), h('small', null, line.value), gain(line), h('i', null, line.place)))),
-      h('div', { class: 'chips' }, it.lines.filter(line => !top.includes(line)).map(chip)))
+      h('div', { class: 'chips' }, shown.map(chip), crowded && button(`Ver a los ${it.lines.length}`, () => { peeking = true; render() })))
   },
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
   options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
@@ -2362,13 +2384,13 @@ const screens = {
     }
     if (view.phase === 'VOTE') {
       return {
-        content: [top, hint(t.respuestas_vote), h('div', { class: 'answers' }, view.options.map((it, i) => h('button', { class: 'acard', onclick: () => send({ vote: i }), disabled: it.mine }, h('b', null, it.text))))],
+        content: [top, hint(t.respuestas_vote), h('div', { class: view.options.length > 8 ? 'answers many' : 'answers' }, view.options.map((it, i) => h('button', { class: 'acard', onclick: () => send({ vote: i }), disabled: it.mine }, h('b', null, it.text))))],
       }
     }
     // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
     const options = [...view.options.filter(it => !it.authors.length), ...view.options.filter(it => it.authors.length)]
     return {
-      content: [top, h('div', { class: 'answers' }, options.map(it => {
+      content: [top, h('div', { class: options.length > 12 ? 'answers crowd' : options.length > 8 ? 'answers many' : 'answers' }, options.map(it => {
         const truth = !it.authors.length
         const says = [it.text, truth ? t.respuestas_truth : f(t.respuestas_lie, it.authors.join(', ')), it.voters.length && f(t.respuestas_voters, it.voters.join(', '))].filter(Boolean).join('. ')
         // La verdadera lleva un sello verde y cada trola el de quien la escribió, con las fichas de quienes picaron.
@@ -2402,8 +2424,9 @@ const screens = {
       look: 'meadow',
       content: [
         top,
-        view.groups.map(it => h('div', { class: 'pen' + (it.wins ? ' wins' : '') }, h('h3', null, (it.wins ? '✓ ' : '') + it.text),
-          h('div', { class: 'flock' }, it.ids.map(lamb)))),
+        // Con muchas respuestas, los corrales van de dos en dos.
+        h('div', { class: 'corrals' + (view.groups.length > 3 ? ' two' : '') + (view.names.length > 8 ? ' many' : '') }, view.groups.map(it =>
+          h('div', { class: 'pen' + (it.wins ? ' wins' : '') }, h('h3', null, (it.wins ? '✓ ' : '') + it.text), h('div', { class: 'flock' }, it.ids.map(lamb))))),
         view.phase === 'RESULT' && [view.blackSheep && hint(f(t.rebano_black_sheep, view.blackSheep)), view.tied && hint(t.rebano_tied), scores(view)],
       ],
       actions: hostContinues(),
@@ -2413,7 +2436,7 @@ const screens = {
   PISTA(view) {
     const { phase, guesses, word } = view
     // Las pistas en carteles de mesa, como en la app. Las repetidas se tumban tachadas.
-    const tents = (list, { toggle, lift } = {}) => h('div', { class: 'tents' + (lift ? ' lift' : '') }, list.map((it, i) =>
+    const tents = (list, { toggle, lift } = {}) => h('div', { class: 'tents' + (lift ? ' lift' : '') + (list.length > 6 ? ' many' : '') }, list.map((it, i) =>
       h(toggle ? 'button' : 'div', {
         class: ['tent', it.back && 'back', it.dim && 'dim', it.valid === false && 'struck'].filter(Boolean).join(' '), onclick: toggle && (() => toggle(i)),
         style: `--c:${it.seat == null ? 'var(--game)' : party.sides[it.seat % party.sides.length]};animation-delay:${250 + i * 300}ms`,
@@ -2518,7 +2541,7 @@ const screens = {
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
         h('div', { class: 'row center' }, h('span', { style: 'flex:none' }, letter(false)), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
-        h('div', { class: 'sheet' }, view.answers.map((it, i) => h('button', { class: 'line' + (it.objections > 0 ? ' struck' : ''), disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
+        h('div', { class: view.answers.length > 8 ? 'sheet many' : 'sheet' }, view.answers.map((it, i) => h('button', { class: 'line' + (it.objections > 0 ? ' struck' : ''), disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
           h('span', { class: 'ptoken', style: `background:${party.sides[i % party.sides.length]}` }, initialOf(it.name)),
           h('span', { class: 'said' }, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
           h('i', null, it.points)))),
@@ -2677,7 +2700,7 @@ const screens = {
         content: [
           big(t.codigo_teams), hint(t.codigo_teams_help),
           view.teams.map(it => team(codes[it.team], title(codes[it.team].label),
-            it.guide && h('p', null, h('strong', null, f(t.codigo_is_guide, it.guide))), it.names.map(name => h('p', null, name)))),
+            it.guide && h('p', null, h('strong', null, f(t.codigo_is_guide, it.guide))), h('p', null, it.names.join(' · ')))),
           button(f(t.codigo_switch, inText(rival)), () => send({ team: rival })),
           button(t.codigo_be_guide, () => send({ guide: true }), { disabled: isGuide }),
         ],
@@ -2845,7 +2868,41 @@ function outside() {
 }
 
 let lastStep = ''
+// Lista con todas las puntuaciones, cuando no caben en la partida, y si se está mirando.
+let everyone = null
+let peeking = false
+/**
+ * En la partida, lo que no cabe se ve más pequeño para no tener que deslizar. Como al encoger caben más cosas a lo ancho, se prueban
+ * varios tamaños. Al escribir, no se toca: el teclado deja muy poco sitio. En la misma pantalla solo se vuelve a medir si algo no cabe.
+ */
+function fit(fresh) {
+  const app = document.getElementById('app'), main = document.querySelector('#app > main')
+  if (!fresh && app.offsetHeight <= innerHeight) return
+  main.removeAttribute('style')
+  if (!app.className || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return
+  const wide = main.offsetWidth, tall = main.offsetHeight, room = tall - (app.offsetHeight - innerHeight)
+  if (tall <= room) return
+  const shrink = scale => {
+    main.style.cssText = `flex:none;max-width:none;width:${wide / scale}px;margin:0 calc(50% - ${wide / scale / 2}px);transform:scale(${scale})`
+    return main.offsetHeight * scale
+  }
+  let low = Math.max(0.7, room / tall), high = 1
+  for (let i = 0; i < 4; i++) {
+    const middle = (low + high) / 2
+    if (shrink(middle) > room) high = middle
+    else low = middle
+  }
+  // Lo que crece a la vez que el ancho, como un dibujo, se deja con el ancho de siempre.
+  if (shrink(low) > room && room / tall > 0.7) {
+    low = room / tall
+    main.style.cssText = `flex:none;transform:scale(${low})`
+  }
+  main.style.minHeight = `${Math.floor(room / low)}px`
+  main.style.marginBottom = `${main.offsetHeight * (low - 1)}px`
+}
+addEventListener('resize', () => fit(true))
 function render() {
+  everyone = null
   ticking = false
   clockFace = null
   scope = ''
@@ -2870,9 +2927,14 @@ function render() {
     game && reading && h('div', { class: 'dialog', key: 'rules' },
       h('main', null, h('h2', { class: 'big' }, t.game_how_to_play), rules(game)),
       h('footer', null, mainButton(t.close, () => { reading = false; render() }))),
+    everyone && peeking && h('div', { class: 'dialog', key: 'everyone' },
+      h('main', null, h('h2', { class: 'big' }, 'Cómo vais'), h('div', { class: 'everyone' }, everyone)),
+      h('footer', null, mainButton(t.close, () => { peeking = false; render() }))),
   ].filter(Boolean))
   // Al cambiar de pantalla, el contenido vuelve arriba.
   const step = document.querySelector('main').key
+  if (!everyone) peeking = false
+  fit(step !== lastStep)
   if (step !== lastStep) scrollTo(0, 0)
   lastStep = step
 }

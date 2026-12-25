@@ -4,13 +4,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
@@ -65,5 +74,33 @@ class FillTest {
             val room = stage - (change / 2).dp
             assertTrue("Con $change ocupa ${last.last()} de $room", last.last() in room - 60.dp..room)
         }
+    }
+
+    /** Lo que no cabe se encoge lo justo para que no haya que deslizar. */
+    @Test
+    fun aCrowdedTableShrinksInsteadOfScrolling() {
+        rule.setContent {
+            PlayScreen(Game.BINGO, playing = true, onExit = {}, step = 0, actions = {}) {
+                repeat(8) { Box(Modifier.fillMaxWidth().height(80.dp)) }
+                Text("El último")
+            }
+        }
+        rule.onNodeWithText("El último").assertIsDisplayed()
+        rule.onNode(hasScrollAction()).assert(SemanticsMatcher("no se desliza") { it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() == 0f })
+    }
+
+    @Test
+    fun aLongScoreboardFitsAndShowsEveryoneOnDemand() {
+        val people = List(12) { Standing("Persona ${it + 1}", "${20 - it}", it + 1, it, me = it == 8) }
+        val block = ScreenBuilder().apply { scores("", people, limit = 3) }.build().getJSONArray("ui").getJSONObject(0)
+        rule.setContent { Scores(block, "fase") }
+        // Se ven la propia y la primera.
+        rule.onNodeWithContentDescription("9.º Persona 9, 12").assertExists()
+        rule.onNodeWithContentDescription("1.º Persona 1, 20").assertExists()
+        rule.onNodeWithContentDescription("2.º Persona 2, 19").assertDoesNotExist()
+        rule.onNodeWithText("Ver a los 12").performClick()
+        rule.onNodeWithContentDescription("12.º Persona 12, 9").assertExists()
+        rule.onNodeWithText("Cerrar").performClick()
+        rule.onNodeWithContentDescription("12.º Persona 12, 9").assertDoesNotExist()
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -246,8 +247,14 @@ fun CategoriasScreen(play: RoomPlay) {
                 }
                 Hint(stringResource(if (view.getBoolean("two")) R.string.categorias_review_two else R.string.categorias_review))
                 Column(Modifier.fillMaxWidth().ruled()) {
-                    view.getJSONArray("answers").objects().forEachIndexed { index, answer ->
-                        ReviewedAnswer(answer, index) { play.send(JSONObject().put("object", index)) }
+                    val answers = view.getJSONArray("answers").objects()
+                    // Con mucha gente, dos por renglón.
+                    val columns = if (answers.size > 8) 2 else 1
+                    answers.withIndex().chunked(columns).forEach { row ->
+                        Row(Modifier.fillMaxWidth()) {
+                            row.forEach { (index, answer) -> ReviewedAnswer(answer, index, small = columns > 1, Modifier.weight(1f)) { play.send(JSONObject().put("object", index)) } }
+                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
                     }
                 }
             }
@@ -279,7 +286,7 @@ private fun Modifier.ruled() = drawBehind {
 
 /** Una respuesta en su renglón, con los puntos en rojo como los pone quien corrige. Las protestas la tachan. */
 @Composable
-private fun ReviewedAnswer(answer: JSONObject, seat: Int, onObject: () -> Unit) {
+private fun ReviewedAnswer(answer: JSONObject, seat: Int, small: Boolean, modifier: Modifier, onObject: () -> Unit) {
     val text = answer.getString("text")
     val points = answer.getInt("points")
     val objections = answer.getInt("objections")
@@ -287,9 +294,8 @@ private fun ReviewedAnswer(answer: JSONObject, seat: Int, onObject: () -> Unit) 
     val struck = objections > 0
     val enabled = text.isNotEmpty() && answer.getBoolean("canObject")
     Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
+        modifier
+            .heightIn(min = if (small) 48.dp else 56.dp)
             .then(if (enabled) Modifier.clickable(onClick = onObject) else Modifier)
             .drawBehind { drawLine(Color(0x553D7BD9), Offset(0f, size.height), Offset(size.width, size.height), 1.5.dp.toPx()) }
             .padding(start = 20.dp, end = 4.dp),
@@ -303,7 +309,7 @@ private fun ReviewedAnswer(answer: JSONObject, seat: Int, onObject: () -> Unit) 
                 color = PenBlue,
                 fontFamily = FontFamily.Cursive,
                 fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleLarge,
+                style = if (small) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 textDecoration = if (struck) TextDecoration.LineThrough else null,
             )
             Text(
@@ -312,7 +318,7 @@ private fun ReviewedAnswer(answer: JSONObject, seat: Int, onObject: () -> Unit) 
                 style = MaterialTheme.typography.labelMedium,
             )
         }
-        Box(Modifier.size(44.dp).border(2.5.dp, PenRed, CircleShape), Alignment.Center) {
+        Box(Modifier.size(if (small) 36.dp else 44.dp).border(2.5.dp, PenRed, CircleShape), Alignment.Center) {
             Text("$points", color = PenRed, fontWeight = FontWeight.Black, fontFamily = FontFamily.Cursive, style = MaterialTheme.typography.titleLarge)
         }
     }

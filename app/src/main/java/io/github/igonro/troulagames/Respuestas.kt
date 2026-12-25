@@ -219,20 +219,21 @@ fun RespuestasScreen(play: RoomPlay) {
             }
             else -> {
                 // Primero la verdad, que es lo que todos buscan y con muchas mentiras no cabría.
-                Answers(view.getJSONArray("options").objects().sortedByDescending { it.getJSONArray("authors").length() == 0 }.map { { RevealedOption(it) } })
+                Answers(view.getJSONArray("options").objects().sortedByDescending { it.getJSONArray("authors").length() == 0 }.map { { RevealedOption(it) } }, most = 4)
                 RoomScores(view)
             }
         }
     }
 }
 
-/** Las respuestas como cartas sobre la mesa, de dos en dos. */
+/** Las respuestas como cartas sobre la mesa, de dos en dos o, si son muchas, más juntas. */
 @Composable
-private fun Answers(cards: List<@Composable () -> Unit>) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
-    cards.chunked(2).forEach { pair ->
+private fun Answers(cards: List<@Composable () -> Unit>, most: Int = 3) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+    val columns = if (cards.size > 12) most else if (cards.size > 8) 3 else 2
+    cards.chunked(columns).forEach { row ->
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp)) {
-            pair.forEach { Box(Modifier.weight(1f).fillMaxHeight()) { it() } }
-            if (pair.size == 1) Spacer(Modifier.weight(1f))
+            row.forEach { Box(Modifier.weight(1f).fillMaxHeight()) { it() } }
+            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }
@@ -244,7 +245,7 @@ private fun AnswerCard(text: String, says: String = text, dim: Boolean = false, 
     Column(
         Modifier
             .fillMaxSize()
-            .heightIn(min = 96.dp)
+            .heightIn(min = 72.dp)
             .shadow(if (dim) 0.dp else 4.dp, shape)
             .background(if (dim) CardPaper.copy(alpha = 0.45f) else CardPaper, shape)
             .border(2.dp, if (stamp.isNotEmpty()) stampColor else Ink.copy(alpha = 0.3f), shape)
@@ -254,8 +255,8 @@ private fun AnswerCard(text: String, says: String = text, dim: Boolean = false, 
                 if (onClick != null) onClick { onClick(); true }
                 if (dim) disabled()
             }
-            .padding(12.dp),
-        Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+            .padding(8.dp),
+        Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         Alignment.CenterHorizontally,
     ) {
         if (stamp.isNotEmpty()) {

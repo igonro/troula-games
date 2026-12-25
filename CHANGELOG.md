@@ -2,6 +2,16 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- En Ajustes puedes cambiar el tamaño de toda la interfaz, del 70 al 130 %.
+
+### 🚀 Mejoras
+
+- En las partidas todo se ajusta al tamaño de la pantalla y casi nunca hay que deslizar, ni en móviles pequeños ni con mucha gente. También en el navegador.
+- Con muchos jugadores se ven tus puntos y los de quienes van en cabeza. Para ver los de todos hay un botón.
+- En La maleta, lo que sabía cada uno sale en una sola nota. En Pista única, las palabras largas ya no se parten.
+
 ## [0.40.1] - 2026-12-25
 
 ### 🐛 Correcciones

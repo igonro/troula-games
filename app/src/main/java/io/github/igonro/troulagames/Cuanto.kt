@@ -73,7 +73,9 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
         hint(card[0])
         big(worded(solution))
         // Cada respuesta en su sitio de la recta, para ver de un vistazo quién se ha acercado más.
-        numberLine(solution, worded(solution), names.indices.filter { it in answers }.sortedBy(::miss).map { Triple(it, names[it], answers.getValue(it)) })
+        // Con mucha gente, solo quienes más cerca han quedado y quien mira.
+        val closest = names.indices.filter { it in answers }.sortedBy(::miss).let { all -> all.filterIndexed { index, it -> index < 8 || it == player && !onePhone } }
+        numberLine(solution, worded(solution), closest.map { Triple(it, names[it], answers.getValue(it)) })
         if (names.indices.any { miss(it) == 0L }) hint("🎯 ¡Clavado! " + names.indices.filter { miss(it) == 0L }.joinToString(", ") { names[it] })
         val best = minOf(BEST, names.size - 1)
         if (round == 1) hint("Quien más se acerca gana ${if (best == 1) "1 punto" else "$best puntos"}. Clavarlo suma $EXACT más.")

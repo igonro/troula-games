@@ -450,7 +450,7 @@ fun RoomSetup(party: Party, game: Game, names: List<String>, onBack: () -> Unit,
             }
             RoundsChoice(rounds, 3..15, REBANO_GOAL, if (variant == PAIRS) R.string.rounds else R.string.goal_points, ::changeRounds)
         }
-        if (game == Game.PISTA) Panel { Stepper(stringResource(R.string.rounds), rounds, 1..15, ::changeRounds) }
+        if (game == Game.PISTA) Panel { Stepper(stringResource(R.string.rounds), rounds, 1..15, onChange = ::changeRounds) }
         if (game in Tables) TableSetup(game, options.table, names.size, onePhone = false) { change(options.copy(table = it)) }
         when (game) {
             Game.IMPOSTOR -> ImpostorSetup(options.impostor, names.size) { change(options.copy(impostor = it)) }
@@ -600,8 +600,8 @@ fun RoomScores(view: JSONObject, podium: Boolean = false) = Scores(roomScores(vi
 fun roomScores(view: JSONObject, podium: Boolean = false): JSONObject {
     val scores = view.getJSONArray("scores").objects().mapIndexed { seat, it -> Triple(seat, it.getString("name"), it.getInt("points")) }
     val gains = view.optJSONArray("gains")?.ints()
-    val people = scores.sortedByDescending { it.third }.map { (seat, name, points) -> Standing(name, "$points", if (points > 0) 1 + scores.count { it.third > points } else 0, seat, gain = gains?.getOrNull(seat) ?: 0) }
-    return ScreenBuilder().apply { scores("", people, podium) }.build().getJSONArray("ui").getJSONObject(0)
+    val people = scores.sortedByDescending { it.third }.map { (seat, name, points) -> Standing(name, "$points", if (points > 0) 1 + scores.count { it.third > points } else 0, seat, seat == view.optInt("me", -1), gains?.getOrNull(seat) ?: 0) }
+    return ScreenBuilder().apply { scores("", people, podium, limit = 3) }.build().getJSONArray("ui").getJSONObject(0)
 }
 
 /** Marcador final con quien gana, o el empate. */

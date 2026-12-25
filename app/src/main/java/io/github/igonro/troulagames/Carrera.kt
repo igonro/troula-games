@@ -177,6 +177,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     private fun ScreenBuilder.purses(player: Int) = scores(
         "",
         names.indices.map { who -> Standing(names[who], "${scores[who]}".replace('-', '−') + " 💰" + legBets.filter { it.player == who }.joinToString("") { Racers[it.racer].icon }.let { if (it.isEmpty()) "" else " $it" }, 0, who, who == player && !onePhone, if (phase == Phase.TURN) 0 else gains[who]) },
+        limit = 3,
     )
 
     override fun ScreenBuilder.show(player: Int) {

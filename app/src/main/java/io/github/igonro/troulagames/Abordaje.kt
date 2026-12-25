@@ -240,7 +240,6 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         cheer("end")
         hint(news)
         big("¡${names[winner]} sigue a flote y gana!")
-        crew(player)
         val order = listOf(winner) + outs.reversed()
         scores("", order.mapIndexed { index, it -> Standing(names[it], if (it == winner) "a flote" else "hundido", index + 1, it, it == player) }, podium = true)
     }

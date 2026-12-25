@@ -134,5 +134,5 @@ fun RoundsChoice(rounds: Int, range: IntRange, default: Int, @StringRes label: I
         stringResource(if (it) R.string.mode_free else R.string.mode_competition)
     }
     Text(stringResource(if (free) R.string.mode_free_help else R.string.mode_competition_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (!free) Stepper(stringResource(label), rounds, range, onChange)
+    if (!free) Stepper(stringResource(label), rounds, range, onChange = onChange)
 }

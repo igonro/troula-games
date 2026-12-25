@@ -133,6 +133,8 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="settings_scale">Tamaño de la interfaz</string>
+    <string name="settings_scale_help">Más pequeño, cabe más. En las partidas ya se ajusta solo para que no haga falta deslizar.</string>
     <string name="settings_games">En las partidas</string>
     <string name="settings_sound">Sonido</string>
     <string name="settings_vibration">Vibración</string>

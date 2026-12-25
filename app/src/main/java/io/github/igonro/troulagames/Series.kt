@@ -105,7 +105,7 @@ class SeriesRoom(
                 names.indices.sortedByDescending { gains[it] }.map { Standing(names[it], "+${gains[it]}", gains.count { other -> other > gains[it] } + 1, it, !onePhone && it == player) },
                 podium = true,
             )
-            ranking(player, "Clasificación general")
+            ranking(player, "Clasificación general", limit = 3)
             between(player, "Siguiente $kind")
         }
     }
