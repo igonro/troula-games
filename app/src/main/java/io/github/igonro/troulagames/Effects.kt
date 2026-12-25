@@ -23,6 +23,9 @@ class Effects(context: Context, private val settings: Settings) {
     fun pass() = play(20, 440 to 90)
     fun foul() = play(120, 220 to 120, 165 to 220)
     fun tick() = play(0, 880 to 40)
+
+    /** Una clavija de la ruleta pasa por el puntero: un clic corto con un toque suave. */
+    fun peg() = play(6, 1500 to 12)
     fun timeUp() = play(500, 520 to 160, 390 to 160, 260 to 380)
 
     /** Avisa de que hay que hacer algo ya. */

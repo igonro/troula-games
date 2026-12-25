@@ -1,0 +1,143 @@
+package io.github.igonro.troulagames
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.toColorInt
+import org.json.JSONObject
+
+/** Ficha redonda de una persona, con su color y su inicial. */
+@Composable
+fun PlayerToken(initial: String, color: Color, size: Dp, modifier: Modifier = Modifier, me: Boolean = false, dim: Boolean = false) {
+    val font = with(LocalDensity.current) { (size * 0.5f).toSp() }
+    Box(
+        modifier
+            .size(size)
+            .background(if (dim) color.copy(alpha = 0.35f) else color, CircleShape)
+            .border(if (me) 3.dp else 1.5.dp, if (me) MaterialTheme.colorScheme.primary else Ink.copy(alpha = if (dim) 0.4f else 1f), CircleShape),
+        Alignment.Center,
+    ) {
+        Text(initial, color = Ink.copy(alpha = if (dim) 0.5f else 1f), fontSize = font, lineHeight = font, fontWeight = FontWeight.Bold)
+    }
+}
+
+private class Entry(line: JSONObject) {
+    val name: String = line.getString("text")
+    val value: String = line.getString("value")
+    val place = line.getInt("place")
+    val me = line.optBoolean("strong")
+    val gain = line.optInt("gain")
+    val color = Color(line.getString("color").toColorInt())
+    val initial: String = line.getString("initial")
+    val says = if (place > 0) "$place.º $name, $value" else "$name, $value"
+}
+
+/** Marcador: la ficha de cada uno con lo que lleva. Al final, los primeros suben a un podio. */
+@Composable
+fun Scores(block: JSONObject, step: String) {
+    val entries = block.getJSONArray("lines").objects().map(::Entry)
+    val title = block.optString("title")
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
+        val podium = block.optBoolean("podium") && entries.size > 1
+        if (title.isNotEmpty() && !podium) Text(title, Modifier.semantics { heading() }, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
+        if (podium) Podium(entries.take(3), step)
+        val rest = if (podium) entries.drop(3) else entries
+        if (rest.isNotEmpty()) {
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                Arrangement.spacedBy(8.dp),
+            ) { rest.forEach { ScoreChip(it, step) } }
+        }
+    }
+}
+
+@Composable
+private fun ScoreChip(entry: Entry, step: String) = Row(
+    Modifier
+        .background(MaterialTheme.colorScheme.surfaceContainerHighest.let { it.copy(alpha = it.alpha * 0.7f) }, RoundedCornerShape(50))
+        .then(if (entry.me) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(50)) else Modifier)
+        .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)
+        .clearAndSetSemantics { contentDescription = entry.says },
+    Arrangement.spacedBy(8.dp),
+    Alignment.CenterVertically,
+) {
+    Box {
+        PlayerToken(entry.initial, entry.color, 34.dp)
+        if (entry.place == 1) Text("👑", Modifier.align(Alignment.TopCenter).offset(y = (-12).dp), style = MaterialTheme.typography.labelLarge)
+    }
+    Column {
+        Text(entry.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (entry.me) FontWeight.Bold else null, style = MaterialTheme.typography.labelLarge)
+        Text(entry.value, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+    }
+    if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
+}
+
+private val StepHeights = listOf(96.dp, 66.dp, 44.dp)
+private val StepColors = listOf(Color(0xFFFFCB3D), Color(0xFFD9DEE8), Color(0xFFE8A86B))
+
+/** Los tres primeros, cada uno en su escalón: el segundo a la izquierda, el primero en medio y el tercero a la derecha. */
+@Composable
+private fun Podium(top: List<Entry>, step: String) {
+    val reduced = LocalReducedMotion.current
+    val seen = LocalSeen.current
+    val start = remember(step) { !reduced && seen.first("podium:$step") }
+    val grow = remember(step) { Animatable(if (start) 0f else 1f) }
+    LaunchedEffect(step) { grow.animateTo(1f, tween(700, easing = FastOutSlowInEasing)) }
+    val order = listOfNotNull(top.getOrNull(1), top.first(), top.getOrNull(2))
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Alignment.Bottom) {
+        order.forEach { entry ->
+            val rank = (entry.place - 1).coerceIn(0, 2)
+            Column(Modifier.width(104.dp).clearAndSetSemantics { contentDescription = entry.says }, horizontalAlignment = Alignment.CenterHorizontally) {
+                if (entry.place == 1) Text("👑", style = MaterialTheme.typography.headlineSmall)
+                PlayerToken(entry.initial, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
+                Text(entry.name, Modifier.padding(top = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text(entry.value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
+                Box(
+                    Modifier
+                        .padding(top = 6.dp)
+                        .fillMaxWidth()
+                        .height(StepHeights[rank] * grow.value)
+                        .background(StepColors[rank], RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp)),
+                    Alignment.TopCenter,
+                ) {
+                    if (grow.value > 0.6f) Text("${entry.place}", Modifier.padding(top = 4.dp), color = Ink, style = MaterialTheme.typography.headlineMedium)
+                }
+            }
+        }
+    }
+}

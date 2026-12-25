@@ -33,6 +33,9 @@ h2 { font-size: 21px; }
 .big { font-size: 34px; text-align: center; }
 main, footer { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 main { flex: 1; }
+/* Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba. */
+main > :first-child { margin-top: auto; }
+main > :last-child { margin-bottom: auto; }
 footer { position: sticky; bottom: 0; gap: 8px; background: var(--background); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 footer:empty { display: none; }
 p { margin: 0; overflow-wrap: anywhere; }
@@ -122,7 +125,7 @@ button.option:not(:disabled) { border: 1.5px solid var(--soft); }
 .option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
 .pinned { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--background); display: flex; flex-direction: column; gap: 8px; }
-main.console .pinned { background: #262B33; }
+#app.console .pinned { background: #262B33; }
 .strip { background: var(--strong-panel); text-align: center; font: 19px/1.3 Lilita, sans-serif; padding: 8px 16px; position: sticky; top: 0; z-index: 1; }
 .strip.you { background: #3FD3A5; color: var(--ink); }
 .strip.soon { background: #FFCB3D; color: var(--ink); }
@@ -161,7 +164,7 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .option { white-space: pre-line; }
 .letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5vw; background: #1F2A44; border-radius: 14px; padding: 10px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
 .letters > div { display: flex; gap: 3px; }
-.letters span { width: var(--size); height: calc(var(--size) * 1.25); border-radius: 5px; background: #FFFCF3; color: #1B1240; display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; animation: tile .38s ease-out; }
+.letters span { width: var(--size); height: calc(var(--size) * 1.18); border-radius: 5px; background: #FFFCF3; color: #1B1240; display: flex; align-items: center; justify-content: center; font: bold calc(var(--size) * .7) system-ui, sans-serif; animation: tile .38s ease-out; }
 .letters .hidden { background: linear-gradient(#4C7BD9, #2F5DB8); animation: none; }
 @keyframes tile { from { transform: rotateX(90deg); } }
 .option.reply { min-height: 52px; padding-top: 6px; padding-bottom: 6px; font-size: 18px; margin-top: -6px; }
@@ -172,13 +175,51 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 /* ——— Piezas que parecen lo que son ——— */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* Fondos de mesa, iguales con los dos temas. El sombreado lateral los lleva hasta los bordes. */
-main.felt, main.sea, main.console, main.paper { clip-path: inset(0 -100vmax); }
-main.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B); box-shadow: 0 0 0 100vmax #164b34; }
-main.sea { background: linear-gradient(#1D5A8A, #0F2E4D); box-shadow: 0 0 0 100vmax #143f63; }
-main.felt, main.sea { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
-main.sea { --soft: #CADDF0; }
-main.console { background: linear-gradient(#242A32, #14181D); box-shadow: 0 0 0 100vmax #1b1f25; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
-main.paper { background: linear-gradient(#FBF6EA, #F4ECD8); box-shadow: 0 0 0 100vmax #f7f0df; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
+/* La mesa llega a todos los bordes: la cabecera, la franja de turno y los botones están sobre ella. */
+#app.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B) fixed; --edge: #123D2B; }
+#app.sea { background: linear-gradient(#1D5A8A, #0F2E4D) fixed; --edge: #0F2E4D; }
+#app.show { background: radial-gradient(circle at 50% 14%, #4F2D96, #24104F 55%, #12082A) fixed; --edge: #12082A; }
+#app.night { background: linear-gradient(#26346B, #0B1020) fixed; --edge: #0B1020; }
+#app.meadow { background: linear-gradient(#4C9A4E, #24572E) fixed; --edge: #24572E; }
+#app.felt, #app.sea, #app.show, #app.night, #app.meadow { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+#app.sea { --soft: #CADDF0; }
+#app.show { --soft: #D9CCF5; } #app.night { --soft: #C8D2F0; } #app.meadow { --soft: #D5ECD0; }
+#app.console { background: linear-gradient(#242A32, #14181D) fixed; --edge: #14181D; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+#app.paper { background: linear-gradient(#FBF6EA, #F4ECD8) fixed; --edge: #F4ECD8; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
+#app[class] header { background: transparent; }
+#app[class] footer { background: linear-gradient(#0000, var(--edge) 24px); }
+#app[class] .strip.wait { background: var(--strong-panel); color: var(--text); }
+#app[class] .dialog { background: var(--edge); }
+/* La ruleta: gajos, clavijas, buje y puntero. */
+.wheel { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wheel .disc { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 6px 18px #0006; display: block; }
+.wheel .disc text { font-family: system-ui, sans-serif; }
+.wheel .hub { position: absolute; left: 37%; top: 37%; width: 26%; height: 26%; border-radius: 50%; background: radial-gradient(#FFF1C2, #E0B04A); border: 3px solid #3A2A12; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1B1240; font-size: clamp(12px, 4.5vw, 26px); }
+.wheel.live { cursor: pointer; }
+.wheel .pointer { position: absolute; left: 43%; top: -5%; width: 14%; height: 16%; background: #E53935; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 20%; filter: drop-shadow(0 0 1px #3A2A12); }
+/* Marcador: la ficha de cada persona con lo que lleva; al final, un podio. */
+.scores { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.scores h3 { margin: 0; font-size: 16px; color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
+.chip.me { box-shadow: inset 0 0 0 2px var(--primary); }
+.chip > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.15; }
+.chip small { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptoken { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+.ptoken.me { border: 3px solid var(--primary); }
+.chip .ptoken.crown::before { content: '👑'; position: absolute; top: -14px; font-size: 13px; }
+.podium { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; }
+.place { width: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.place .ptoken { width: 52px; height: 52px; font-size: 26px; }
+.place.p1 .ptoken { width: 64px; height: 64px; font-size: 32px; }
+.place .crown { font-size: 24px; }
+.place b { margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place small { color: var(--soft); }
+.place i { font: 28px Lilita, sans-serif; color: var(--ink); width: 100%; margin-top: 6px; border-radius: 10px 10px 0 0; padding-top: 2px; animation: rise .7s ease-out; transform-origin: bottom; }
+.place.p1 i { height: 96px; background: #FFCB3D; }
+.place.p2 i { height: 66px; background: #D9DEE8; }
+.place.p3 i { height: 44px; background: #E8A86B; }
+@keyframes rise { from { transform: scaleY(0); } }
 /* Carta con una palabra: papel con el marco del color del juego. */
 .card { background: #FFFCF3; color: var(--ink); border: 7px solid var(--game); box-shadow: 0 3px 10px #0003; }
 .card.quiet { background: #FFFCF3; color: var(--ink); border-color: var(--strong-panel); }
@@ -326,7 +367,7 @@ const h = (tag, props, ...children) =>
 
 function setProp(el, name, value) {
   if (name === 'key' || name === 'after') return
-  if (name === 'class') el.className = value || ''
+  if (name === 'class') el.setAttribute('class', value || '')
   else if (name === 'value' || name === 'checked') { if (el[name] !== value) el[name] = value }
   else if (name.startsWith('on')) el[name] = value || null
   else if (value == null || value === false) el.removeAttribute(name)
@@ -943,7 +984,7 @@ addEventListener('pointerdown', () => {
     if (audio.state === 'suspended') audio.resume()
   } catch (_) { /* Sin sonido. */ }
 }, true)
-const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], boom: [700, 90, 120, 60, 200, 45, 500], timeUp: [500, 520, 160, 390, 160, 260, 380] }
+const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], peg: [6, 1500, 12], boom: [700, 90, 120, 60, 200, 45, 500], timeUp: [500, 520, 160, 390, 160, 260, 380] }
 function play(name) {
   if (!tunes[name] || document.visibilityState !== 'visible') return
   const [vibration, ...notes] = tunes[name]
@@ -974,6 +1015,66 @@ const alpha = (color, value) => color + Math.round(value * 255).toString(16).pad
 /** Lo que ya se ha animado en esta partida, para hacerlo una sola vez. */
 const animated = new Set()
 const firstTime = id => !animated.has(room.match + id) && !!animated.add(room.match + id)
+
+// ——— La ruleta: se pinta una vez y al girar solo cambia el ángulo. Igual que SpinWheel en Wheel.kt. ———
+let wheelAngle = NaN
+let wheelTurn = null
+let wheelAsked = -1
+const wheelRest = (slot, count, spin) => { const sweep = 360 / count; return -(slot + 0.5) * sweep + ((spin * 7919 % 100) / 100 - 0.5) * sweep * 0.6 }
+/** Luminancia relativa, como la de Compose, para elegir letra clara u oscura. */
+const luminance = color => { const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(color.substr(i, 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+function wheelPiece(it, act) {
+  const count = it.slots.length, sweep = 360 / count
+  const rest = wheelRest(it.at, count, it.spin)
+  const point = (angle, r) => [r * Math.sin(angle * Math.PI / 180), -r * Math.cos(angle * Math.PI / 180)].map(v => v.toFixed(2)).join(' ')
+  const wedges = it.slots.map((slot, i) => {
+    const fill = slot.dim ? mix(slot.color, '#8a8a8a', 0.7) : slot.color
+    const ink = luminance(slot.color) < 0.35 ? '#fff' : '#1B1240'
+    const size = Math.min(62 * sweep * Math.PI / 180 * 0.62, 60 / (slot.text.length * 0.62))
+    return h('g', { key: i },
+      h('path', { d: `M0 0L${point(i * sweep, 94)}A94 94 0 0 1 ${point((i + 1) * sweep, 94)}Z`, fill, stroke: '#3A2A1259', 'stroke-width': 0.8 }),
+      h('text', { transform: `rotate(${(i + 0.5) * sweep}) translate(0 -60) rotate(90)`, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: ink, opacity: slot.dim ? 0.35 : 1, 'font-size': size.toFixed(2), 'font-weight': 900 }, slot.text),
+      h('circle', { cx: point(i * sweep, 97).split(' ')[0], cy: point(i * sweep, 97).split(' ')[1], r: 3.5, fill: '#FFE7A3', stroke: '#3A2A12', 'stroke-width': 0.8 }))
+  })
+  const go = it.act && (() => { if (wheelAsked === it.spin) return; wheelAsked = it.spin; act(it.act); render() })
+  let dragged = 0
+  return h('div', {
+    class: 'wheel' + (it.act ? ' live' : ''), role: it.act ? 'button' : 'img', 'aria-label': it.act ? 'Girar la ruleta. ' + it.says : it.says, tabindex: it.act ? 0 : null,
+    onclick: go, onpointerdown: it.act && (() => { dragged = 0 }), onpointermove: it.act && (e => { if (e.buttons) dragged += Math.abs(e.movementX) + Math.abs(e.movementY) }),
+    onpointerup: it.act && (() => { if (dragged > 40) go() }), after: el => turnWheel(el, it, rest, sweep),
+  },
+  h('svg', { class: 'disc', viewBox: '-100 -100 200 200' }, h('circle', { r: 100, fill: '#3A2A12' }), wedges),
+  h('span', { class: 'hub' }, it.act && wheelAsked !== it.spin ? '¡Gira!' : ''),
+  h('i', { class: 'pointer' }))
+}
+function turnWheel(el, it, rest, sweep) {
+  const disc = el.querySelector('.disc'), pointer = el.querySelector('.pointer')
+  if (wheelTurn && wheelTurn.spin === it.spin) { wheelTurn.disc = disc; wheelTurn.pointer = pointer; return }
+  if (it.spin > 0 && !reduced() && firstTime('wheel' + it.spin)) {
+    const from = isNaN(wheelAngle) ? rest : wheelAngle
+    let to = rest
+    while (to < from + 1080) to += 360
+    const start = performance.now()
+    let peg = Math.floor(from / sweep), heard = 0
+    wheelTurn = { spin: it.spin, disc, pointer }
+    const step = now => {
+      const t = Math.min(1, (now - start) / 2750)
+      const angle = from + (to - from) * (1 - (1 - t) ** 3.5)
+      wheelAngle = angle
+      wheelTurn.disc.style.transform = `rotate(${angle}deg)`
+      const phase = ((angle % sweep) + sweep) % sweep / sweep
+      wheelTurn.pointer.style.transform = t < 1 && phase < 0.3 ? `rotate(${-18 * (1 - phase / 0.3)}deg)` : ''
+      if (Math.floor(angle / sweep) !== peg && now - heard > 70) { play('peg'); heard = now }
+      peg = Math.floor(angle / sweep)
+      if (t < 1) requestAnimationFrame(step)
+      else wheelTurn = null
+    }
+    requestAnimationFrame(step)
+  } else if (!wheelTurn) {
+    wheelAngle = rest
+    disc.style.transform = `rotate(${rest}deg)`
+  }
+}
 
 const cardSays = card => card.says || (card.back ? 'Carta boca abajo' : [card.title, card.sub].filter(Boolean).join('. '))
 function paperCard(card, width, props) {
@@ -1210,26 +1311,40 @@ function blocks(view) {
     state.sent = true
     act(view.auto)
   }
-  const kind = view.turn ? view.turn.kind : ''
+  // Un fotograma puede traer su propia franja y su sonido, para no adelantar lo que pasa después.
+  const turn = shown.turn || view.turn
+  const sound = 'sound' in shown ? shown.sound : view.sound
+  const kind = turn ? turn.kind : ''
   if (kind === 'YOU' && lastTurn !== 'YOU') play('turn')
   lastTurn = kind
-  if (view.sound && view.sound !== lastSound) play(view.sound.split(':')[0])
-  lastSound = view.sound || ''
+  if (sound && sound !== lastSound) play(sound.split(':')[0])
+  lastSound = sound || ''
   const paint = (it, i) => ({ ...drawn[it.t](it, act, state), key: i })
   if (view.cheer) celebrate(view.cheer)
   return {
     step: view.step,
-    turn: view.turn,
+    turn,
     look: view.look,
     content: ['left' in view && seconds(view.left), shown.ui.map(paint)],
     actions: [
-      shown.actions.map(it => it.t === 'hint' ? hint(it.text) : button(it.text,
-        () => act({ ...it.act, ...(it.needs && { [it.needs]: (state.fields[it.needs] || '').trim() }) }),
-        { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || !!it.needs && !(state.fields[it.needs] || '').trim() })),
+      pairButtons(shown.actions).map(row => {
+        const one = it => it.t === 'hint' ? hint(it.text) : button(it.text,
+          () => act({ ...it.act, ...(it.needs && { [it.needs]: (state.fields[it.needs] || '').trim() }) }),
+          { class: it.t === 'main' ? 'main' : '', disabled: !it.enabled || !!it.needs && !(state.fields[it.needs] || '').trim() })
+        return row.length === 1 ? one(row[0]) : h('div', { class: 'pair' }, row.map(one))
+      }),
       view.phase === 'END' && hostContinues(),
     ],
   }
 }
+/** Dos botones secundarios cortos seguidos van en la misma fila, como en la aplicación. */
+const pairButtons = actions => actions.reduce((rows, it) => {
+  const short = a => a.t === 'button' && a.text.length <= 22
+  const last = rows[rows.length - 1]
+  if (short(it) && last && last.length === 1 && short(last[0])) last.push(it)
+  else rows.push([it])
+  return rows
+}, [])
 const dressed = (it, name) => [name, it.mark && it.mark.toLowerCase(), it.dim && 'dim', it.blank && 'blank'].filter(Boolean).join(' ')
 const colored = it => it.color ? `;background:${it.color};color:var(--ink)` : ''
 const drawn = {
@@ -1241,6 +1356,23 @@ const drawn = {
     const tag = line.strong ? 'strong' : 'span'
     return h('div', { class: 'row' }, h(tag, null, line.text), line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null, h(tag, null, line.value))
   })),
+  scores: it => {
+    const podium = it.podium && it.lines.length > 1
+    const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
+    const gain = line => line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null
+    const chip = line => h('div', { class: 'chip' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
+      h('span', { class: 'ptoken' + (line.place === 1 ? ' crown' : ''), style: `background:${line.color}` }, line.initial),
+      h('span', null, h('small', null, line.text), h('b', null, line.value)), gain(line))
+    const top = it.lines.slice(0, 3)
+    const order = [top[1], top[0], top[2]].filter(Boolean)
+    return h('div', { class: 'scores' },
+      it.title && !podium && h('h3', null, it.title),
+      podium && h('div', { class: 'podium' }, order.map(line => h('div', { class: 'place p' + Math.min(3, line.place), role: 'img', 'aria-label': says(line) },
+        line.place === 1 && h('span', { class: 'crown' }, '👑'),
+        h('span', { class: 'ptoken' + (line.strong ? ' me' : ''), style: `background:${line.color}` }, line.initial),
+        h('b', null, line.text), h('small', null, line.value), gain(line), h('i', null, line.place)))),
+      h('div', { class: 'chips' }, (podium ? it.lines.slice(3) : it.lines).map(chip)))
+  },
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
   options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
     option((cell.mark || '').toLowerCase(), { class: cell.dim ? 'dim' : '', onclick: cell.act && (() => act(cell.act)) }, cell.text, cell.sub && h('small', null, cell.sub)))),
@@ -1289,9 +1421,10 @@ const drawn = {
         return h('span', { class: cell.mark === 'CHOSEN' ? 'now' : '', style: `left:${(radius + radius * Math.cos(angle)).toFixed(2)}%;top:${(radius + radius * Math.sin(angle)).toFixed(2)}%;background:${fill};color:${ink}` }, cell.text)
       }))
   },
+  wheel: wheelPiece,
   letters(it) {
     const longest = Math.max(9, ...it.words.map(word => word.length))
-    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(36px, calc((100vw - 52px - ${3 * longest}px) / ${longest}))` },
+    return h('div', { class: 'letters', role: 'img', 'aria-label': it.words.join(' ').replace(/_/g, '·'), style: `--size:min(32px, calc((100vw - 52px - ${3 * longest}px) / ${longest}))` },
       it.words.map(word => h('div', null, [...word].map(letter => h('span', { class: letter === '_' ? 'hidden' : '' }, letter === '_' ? '' : letter)))))
   },
   cards: (it, act, state) => {
@@ -1975,11 +2108,14 @@ function render() {
   const game = inside && room.game && games[screen.game || room.game]
   const view = game && room.view || {}
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
+  const app = document.getElementById('app')
+  if (screen.look) app.className = screen.look
+  else app.removeAttribute('class')
   patch(document.getElementById('app'), [
     h('header', null, game && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
-    h('main', { class: screen.look || '', key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
+    h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),
     game && reading && h('div', { class: 'dialog', key: 'rules' },
       h('main', null, h('h2', { class: 'big' }, t.game_how_to_play), rules(game)),

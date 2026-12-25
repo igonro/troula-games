@@ -8,6 +8,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
@@ -80,7 +81,7 @@ val PaperColors = LightColors.copy(
 )
 
 /** Fondo de la mesa de un juego: un tapete, un cuadro de mandos, una hoja o el mar. Es igual con los dos temas. */
-class Look(val colors: ColorScheme, val backdrop: Brush)
+class Look(val colors: ColorScheme, val backdrop: Brush, val dark: Boolean = true)
 
 private fun onTable(background: Color, soft: Color) = DarkColors.copy(
     primary = Color(0xFFFFD36B),
@@ -107,7 +108,10 @@ fun lookOf(name: String): Look? = when (name) {
         ),
         Brush.verticalGradient(listOf(Color(0xFF242A32), Color(0xFF14181D))),
     )
-    "paper" -> Look(PaperColors, Brush.verticalGradient(listOf(Color(0xFFFBF6EA), Color(0xFFF4ECD8))))
+    "show" -> Look(onTable(Color(0xFF24104F), Color(0xFFD9CCF5)), Brush.radialGradient(listOf(Color(0xFF4F2D96), Color(0xFF24104F), Color(0xFF12082A)), center = Offset(540f, 300f), radius = 1700f))
+    "night" -> Look(onTable(Color(0xFF16204A), Color(0xFFC8D2F0)), Brush.verticalGradient(listOf(Color(0xFF26346B), Color(0xFF0B1020))))
+    "meadow" -> Look(onTable(Color(0xFF2F6B3A), Color(0xFFD5ECD0)), Brush.verticalGradient(listOf(Color(0xFF4C9A4E), Color(0xFF24572E))))
+    "paper" -> Look(PaperColors, Brush.verticalGradient(listOf(Color(0xFFFBF6EA), Color(0xFFF4ECD8))), dark = false)
     else -> null
 }
 

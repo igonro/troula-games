@@ -51,6 +51,8 @@ private val SideColors = TeamColors + listOf(
 
 fun sideColor(side: Int) = SideColors[side]
 
+val SideCount = SideColors.size
+
 @Composable
 fun Esmorga.sideName(side: Int) = if (teams) teamName(side) else names[sides[side].members.single()]
 

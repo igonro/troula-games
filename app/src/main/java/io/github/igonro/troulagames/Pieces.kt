@@ -116,6 +116,9 @@ fun reducedMotion(context: Context) =
 class Seen {
     private val done = HashSet<String>()
     fun first(id: String) = done.add(id)
+
+    /** Dónde se quedó la ruleta, para que el siguiente giro salga de ahí. */
+    var wheel = Float.NaN
 }
 
 /** Cada partida lleva la cuenta de lo que ya se ha animado. */

@@ -12,7 +12,7 @@
 - En El impostor y La aldea, tu carta secreta se da la vuelta al mirarla. En La aldea cada papel tiene su dibujo.
 - Sintonía tiene un dial de verdad, con marcas y aguja roja, y las zonas se abren al descubrirlas.
 - En La bomba ves la bomba con la mecha encendida, estalla con un ¡BUM! y las vidas son corazones.
-- La ruleta tiene un panel de concurso y cada letra se da la vuelta al salir.
+- La ruleta es una ruleta de verdad, en un plató de concurso: la giras tocándola, arrastrándola o con el botón, todos la veis frenar con su tictac y no se sabe qué ha salido hasta que se para. Cada letra del panel se da la vuelta al salir.
 - En De la A a la Z las letras forman un rosco y se ponen verdes o rojas según aciertas o fallas.
 - En ¡Suéltala! tus letras son fichas de madera y en Del 1 al 10 tu número sale en una carta.
 - Los dados del Modo Esmorga parecen de marfil y ruedan torcidos antes de pararse.
@@ -28,6 +28,8 @@
 - En Censurados, las palabras prohibidas salen en rojo y cada carta nueva llega a la mesa.
 - Al ganar puntos se ve cuántos sumas y, al acabar la partida, quien gana lo celebra con confeti.
 - Hay menos textos en pantalla: cada una dice lo justo para saber qué hacer.
+- La mesa de cada juego llega hasta los bordes y lo principal crece para aprovechar la pantalla.
+- Los marcadores enseñan la ficha de color de cada uno y, al acabar, los tres primeros suben al podio.
 
 ### 🐛 Correcciones
 

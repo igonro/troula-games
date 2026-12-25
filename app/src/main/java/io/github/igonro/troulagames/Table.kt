@@ -39,6 +39,12 @@ class Cell(
     val says: String = "",
 )
 
+/** Una persona en el marcador: su puesto, su sitio en la mesa (que da el color de su ficha) y lo que lleva. */
+class Standing(val name: String, val value: String, val place: Int, val seat: Int, val me: Boolean = false, val gain: Int = 0)
+
+/** La letra de la ficha de una persona. De «Jugador 3» interesa el 3, y de «🤖 Lola», la L. */
+fun initialOf(name: String) = "${name.trim().last().takeIf(Char::isDigit) ?: (name.firstOrNull(Char::isLetter) ?: name.firstOrNull() ?: '?').uppercaseChar()}"
+
 /** Una línea de un panel: lo de la izquierda, lo de la derecha y si es la de quien mira. [gain] sale aparte, con un saltito. */
 class Line(val text: String, val value: String = "", val strong: Boolean = false, val gain: Int = 0)
 
@@ -100,7 +106,7 @@ class ScreenBuilder {
         json.put("sound", "$name:$id")
     }
 
-    /** Fondo de la pantalla: «felt» (tapete), «console» (cuadro de mandos), «paper» (papel) o «sea» (mar). */
+    /** Fondo de la pantalla: «felt» (tapete), «console» (cuadro de mandos), «paper» (papel), «sea» (mar), «show» (plató de concurso), «night» (noche) o «meadow» (prado). */
     fun look(name: String) {
         json.put("look", name)
     }
@@ -123,6 +129,20 @@ class ScreenBuilder {
         "panel",
         "title" to title,
         "lines" to JSONArray(lines.map { act("text" to it.text, "value" to it.value, "strong" to it.strong, "gain" to it.gain) }),
+    )
+
+    /**
+     * Marcador con la ficha de cada persona, del primero al último. Con [podium], el del final: los primeros suben al podio.
+     */
+    fun scores(title: String, people: List<Standing>, podium: Boolean = false) = add(
+        "scores",
+        "title" to title,
+        "podium" to podium,
+        "lines" to JSONArray(
+            people.map {
+                act("text" to it.name, "value" to it.value, "place" to it.place, "strong" to it.me, "gain" to it.gain, "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name))
+            },
+        ),
     )
 
     fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
@@ -215,10 +235,17 @@ class ScreenBuilder {
     fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>) =
         add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json())
 
-    /** Panel de letras de La Ruleta. Las ocultas son «_». */
+    /**
+     * Ruleta de la suerte con sus gajos. Se para en [at]; cada [spin] distinto la hace girar una vez antes, igual en todas las
+     * pantallas. Con [act] se gira tocándola o arrastrándola.
+     */
+    fun wheel(slots: List<Cell>, at: Int, spin: Int, act: JSONObject?, says: String) =
+        add("wheel", "slots" to slots.json(), "at" to at, "spin" to spin, "says" to says).also { if (act != null) content.getJSONObject(content.length() - 1).put("act", act) }
+
     /** Letras en corro, como un rosco. La marcada con CHOSEN es la de ahora. */
     fun ring(cells: List<Cell>) = add("ring", "cells" to cells.json())
 
+    /** Panel de letras de La Ruleta. Las ocultas son «_». */
     fun letters(words: List<String>) = add("letters", "words" to JSONArray(words))
 
     /** Texto o número que se escribe. Se envía con el nombre [id] al tocar el botón que lo pide. */
@@ -240,7 +267,8 @@ class ScreenBuilder {
      */
     fun frame(ms: Int, build: ScreenBuilder.() -> Unit) {
         val inner = ScreenBuilder().apply(build)
-        frames.put(act("ms" to ms, "ui" to inner.content, "actions" to inner.actions))
+        // Si lo dice, el fotograma lleva su propia franja de turno y su sonido, para no destripar lo que viene después.
+        frames.put(act("ms" to ms, "ui" to inner.content, "actions" to inner.actions).apply { listOf("turn", "sound").forEach { inner.json.opt(it)?.let { value -> put(it, value) } } })
     }
 
     /** Se envía solo cuando terminan los [frame]. */
@@ -344,7 +372,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         sound("hit", "end")
         cheer("end")
         big(if (winners.size == names.size && winners.size > 1) "¡Empate!" else if (winners.size > 1) "Ganan ${winners.names()}" else "Gana ${names[winners.single()]}")
-        ranking(player)
+        ranking(player, podium = true)
     }
 
     // Piezas que se repiten en casi todos los juegos.
@@ -352,13 +380,14 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     protected fun List<Int>.names() = map(this@TableGame.names::get).joined()
 
     /** Clasificación, del primero al último. */
-    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null) {
+    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false) {
         val standing = standing()
-        panel(
+        scores(
             title,
             names.indices.sortedByDescending { standing[it] }.map {
-                Line("${standing.count { other -> other > standing[it] } + 1}. ${names[it]}", "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), strong = !onePhone && it == player, gain = gains?.get(it) ?: 0)
+                Standing(names[it], "${scores[it]}${if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
             },
+            podium,
         )
     }
 

@@ -99,10 +99,12 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
         play.send(JSONObject(action.toString()).put("ms", SystemClock.elapsedRealtime() - since).put("step", step))
     }
 
-    val turn = view.optJSONObject("turn")?.let { Turn(it.getString("kind"), it.getString("text")) }
+    val shown = frames.getOrNull(frame) ?: view
+    // Un fotograma puede traer su propia franja y su sonido, para no adelantar lo que pasa después.
+    val turn = (shown.optJSONObject("turn") ?: view.optJSONObject("turn"))?.let { Turn(it.getString("kind"), it.getString("text")) }
     val yours = turn?.kind == "YOU"
     LaunchedEffect(yours) { if (yours && !over) effects.turn() }
-    val sound = view.optString("sound")
+    val sound = if (shown.has("sound")) shown.getString("sound") else view.optString("sound")
     LaunchedEffect(sound) { effects.named(sound.substringBefore(':')) }
     if (play.isHost && view.has("say")) {
         val narrator = rememberNarrator()
@@ -110,7 +112,6 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
         LaunchedEffect(text) { if (play.party.settings.sound) narrator.say(text) }
     }
 
-    val shown = frames.getOrNull(frame) ?: view
     // El orden de las cartas de la mano y lo ya animado duran toda la partida.
     val orders = remember { mutableMapOf<String, List<String>>() }
     val seen = remember { Seen() }
@@ -123,7 +124,8 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
         look = view.optString("look"),
         cheer = view.optString("cheer"),
         actions = {
-            shown.getJSONArray("actions").objects().forEach { block ->
+            @Composable
+            fun Action(block: JSONObject, modifier: Modifier = Modifier) {
                 val text = block.getString("text")
                 val needs = block.optString("needs")
                 val onClick = {
@@ -133,10 +135,14 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
                 }
                 val enabled = block.optBoolean("enabled", true) && (needs.isEmpty() || fields[needs].orEmpty().isNotBlank())
                 when (block.getString("t")) {
-                    "main" -> BigButton(text, onClick, enabled = enabled)
-                    "button" -> SecondaryButton(text, onClick, enabled = enabled)
+                    "main" -> BigButton(text, onClick, modifier, enabled = enabled)
+                    "button" -> SecondaryButton(text, onClick, modifier, enabled = enabled)
                     else -> Hint(text)
                 }
+            }
+            // Dos botones secundarios cortos seguidos van en la misma fila, para dejar sitio a la mesa.
+            pairButtons(shown.getJSONArray("actions").objects()).forEach { row ->
+                if (row.size == 1) Action(row.single()) else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { Action(it, Modifier.weight(1f)) } }
             }
             if (over) RoomEndActions(play) else if (view.optBoolean("force")) key(step) { ForceButton(play) }
         },
@@ -200,6 +206,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
                 }
             }
         }
+        "scores" -> Scores(block, step)
         "progress" -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val value = block.getInt("value")
             val max = block.getInt("max")
@@ -220,6 +227,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "balls" -> Balls(block)
         "ticket" -> Ticket(block, send)
         "letters" -> Letters(block.getJSONArray("words").strings())
+        "wheel" -> SpinWheel(block, effects, send)
         "ring" -> Ring(block)
         "cards" -> Cards(block, step, orders, send)
         "dice" -> DiceRow(block, send)
@@ -243,6 +251,17 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
             )
         }
     }
+}
+
+/** Junta de dos en dos los botones secundarios cortos que van seguidos. */
+fun pairButtons(actions: List<JSONObject>): List<List<JSONObject>> {
+    val rows = mutableListOf<MutableList<JSONObject>>()
+    actions.forEach { action ->
+        val short = action.getString("t") == "button" && action.getString("text").length <= 22
+        val last = rows.lastOrNull()
+        if (short && last != null && last.size == 1 && last[0].getString("t") == "button" && last[0].getString("text").length <= 22) last += action else rows += mutableListOf(action)
+    }
+    return rows
 }
 
 private fun JSONObject.color() = optString("color").takeIf(String::isNotEmpty)?.let { Color(it.toColorInt()) }
@@ -461,7 +480,7 @@ private fun Letters(words: List<String>) = BoxWithConstraints(
     // El panel del concurso: un marco oscuro con casillas que se dan la vuelta al salir su letra.
     Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(14.dp)).background(BoardFrame, RoundedCornerShape(14.dp)).padding(10.dp),
 ) {
-    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(36.dp)
+    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(32.dp)
     val reduced = LocalReducedMotion.current
     FlowRow(
         Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = words.joinToString(" ") { it.replace('_', '·') } },
@@ -485,7 +504,7 @@ private fun Letters(words: List<String>) = BoxWithConstraints(
                         val face = if (hidden || turn.value < 0.5f) BoardHidden else SolidColor(CardPaper)
                         Box(
                             Modifier
-                                .size(size, size * 1.25f)
+                                .size(size, size * 1.18f)
                                 .graphicsLayer { rotationX = 180f * (1 - turn.value) }
                                 .background(face, RoundedCornerShape(5.dp)),
                             Alignment.Center,

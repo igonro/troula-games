@@ -1,5 +1,8 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
@@ -15,7 +18,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -79,6 +82,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -193,6 +197,29 @@ fun Cheer(id: String = "end") {
     LaunchedEffect(id) { cheer(id) }
 }
 
+/** Alto del hueco de la partida y cuánto sobra o falta con lo que hay ahora, para que lo principal crezca hasta llenarlo. */
+class Stage(val height: Dp, val spare: Dp)
+
+val LocalStage = compositionLocalOf { Stage(600.dp, 0.dp) }
+
+/**
+ * Tamaño de lo principal de la pantalla: crece con lo que sobra y encoge si no cabe, entre [min] y [max]. Solo una pieza por
+ * pantalla, porque se lleva todo el hueco.
+ */
+@Composable
+fun rememberFill(min: Dp, max: Dp): Dp {
+    val spare = LocalStage.current.spare
+    // Empieza con el tamaño de la pantalla anterior, que suele ser el bueno, para no dar un salto.
+    var size by remember { mutableStateOf(lastFill[min to max] ?: min) }
+    LaunchedEffect(spare) {
+        if (spare > 2.dp || spare < (-2).dp) size = (size + spare).coerceIn(min, max)
+        lastFill[min to max] = size
+    }
+    return size
+}
+
+private val lastFill = mutableMapOf<Pair<Dp, Dp>, Dp>()
+
 @Composable
 private fun PlayFrame(
     game: Game,
@@ -206,58 +233,76 @@ private fun PlayFrame(
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        // El color del juego se queda en su icono, para no competir con lo que importa en cada momento.
-        Surface(Modifier.fillMaxWidth()) {
-            Row(
-                Modifier
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
-                    .padding(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                BackButton(leave)
-                Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
-                    GameIcon(game.icon, Modifier.size(22.dp), Ink)
+    // La mesa llega a todos los bordes: la cabecera y los botones están sobre ella.
+    if (look != null && look.dark) LightStatusIcons()
+    Box(Modifier.fillMaxSize().then(if (look != null) Modifier.background(look.backdrop) else Modifier)) {
+        OnLook(look) {
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // El color del juego se queda en su icono, para no competir con lo que importa en cada momento.
+                Surface(Modifier.fillMaxWidth(), color = if (look != null) Color.Transparent else MaterialTheme.colorScheme.surface) {
+                    Row(
+                        Modifier
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
+                            .padding(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BackButton(leave)
+                        Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
+                            GameIcon(game.icon, Modifier.size(22.dp), Ink)
+                        }
+                        Text(
+                            stringResource(game.title),
+                            Modifier.weight(1f).padding(start = 12.dp).semantics { heading() },
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                        LocalViewAs.current?.let { ViewAsButton(it) }
+                        IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
+                    }
                 }
-                Text(
-                    stringResource(game.title),
-                    Modifier.weight(1f).padding(start = 12.dp).semantics { heading() },
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                LocalViewAs.current?.let { ViewAsButton(it) }
-                IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
-            }
-        }
-        LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
-        if (team != null) TeamBar(team)
-        if (turn != null) TurnStrip(turn)
-        // La mesa ocupa también lo fijo de arriba, para que no quede una franja de otro color.
-        Box(Modifier.weight(1f).fillMaxWidth().then(if (look != null) Modifier.background(look.backdrop) else Modifier), Alignment.TopCenter) {
-            OnLook(look) {
-                Column(Modifier.fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
+                LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
+                if (team != null) TeamBar(team)
+                if (turn != null) TurnStrip(turn)
+                if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), Alignment.TopCenter) {
+                    val stage = maxHeight
+                    val density = LocalDensity.current
+                    var natural by remember { mutableIntStateOf(0) }
                     Column(
                         Modifier
-                            .weight(1f)
+                            .fillMaxSize()
                             .verticalScroll(key(step) { rememberScrollState() })
-                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                            .widthIn(max = 600.dp)
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        Arrangement.spacedBy(16.dp),
-                        content = content,
-                    )
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        // Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba.
+                        Box(Modifier.heightIn(min = stage), Alignment.Center) {
+                            val spare = if (natural == 0) 0.dp else stage - with(density) { natural.toDp() }
+                            CompositionLocalProvider(LocalStage provides Stage(stage, spare)) {
+                                Column(
+                                    Modifier
+                                        .onSizeChanged { natural = it.height }
+                                        .widthIn(max = 600.dp)
+                                        .fillMaxWidth()
+                                        .padding(16.dp),
+                                    Arrangement.spacedBy(16.dp),
+                                    content = content,
+                                )
+                            }
+                        }
+                    }
                 }
+                Column(
+                    Modifier
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                        .widthIn(max = 600.dp)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    Arrangement.spacedBy(8.dp),
+                    content = actions,
+                )
             }
         }
-        Column(
-            Modifier
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                .widthIn(max = 600.dp)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            Arrangement.spacedBy(8.dp),
-            content = actions,
-        )
     }
 }
 
