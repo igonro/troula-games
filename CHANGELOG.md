@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.41.0] - 2026-12-25
+
 ### ✨ Nuevo
 
 - En Ajustes puedes cambiar el tamaño de toda la interfaz, del 70 al 130 %.
