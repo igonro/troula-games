@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.43.0] - 2026-12-26
+
 ### ✨ Nuevo
 
 - En el castro de la isla hay un cofre con entre 9 y 18 monedas. Está justo detrás de la meiga.
