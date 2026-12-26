@@ -117,7 +117,7 @@ class EsmorgaRoom(
             Phase.END -> game.leaders
             else -> emptyList()
         }
-        val view = JSONObject().put("acts", player == game.active).put("name", game.names[game.active]).put("state", game.toJson())
+        val view = JSONObject().put("acts", player == game.active).put("bot", game.active in bots).put("name", game.names[game.active]).put("state", game.toJson())
             .put("tileCoins", game.tileCoins).put("winners", JSONArray(winners)).put("usable", JSONArray(game.usable.distinct().map { it.name }))
             .put("routes", JSONArray(game.routes.map { JSONObject().put("to", it).put("star", EsmorgaMap.starDistance(it, game.stars)).put("toll", EsmorgaMap.toll(game.side.square, it)) }))
         mini?.let { view.put("mini", it.view(player)) }
@@ -159,7 +159,7 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
         } else {
             {
                 Hint(stringResource(if (hostOnly) R.string.host_continues else R.string.esmorga_waiting, if (hostOnly) play.hostName else name))
-                if (play.isHost && !hostOnly) TextButton({ standsIn = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.esmorga_stand_in, name)) }
+                if (play.isHost && !hostOnly && !play.view.optBoolean("bot")) TextButton({ standsIn = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.esmorga_stand_in, name)) }
             }
         },
     )

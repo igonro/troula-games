@@ -259,8 +259,8 @@
 
     <!-- Duelo de reflejos. -->
     <string name="duel_versus">%1$s contra %2$s</string>
-    <string name="duel_help">Poned el móvil entre los dos y tocad vuestra mitad en cuanto se ponga verde. Quien toque antes pierde.</string>
-    <string name="duel_room_help">Tocad la pantalla en cuanto se ponga verde. Quien toque antes pierde.</string>
+    <string name="duel_help">Poned el móvil entre los dos y tocad vuestra mitad en cuanto se ponga verde. Si tocas antes de tiempo, pierdes.</string>
+    <string name="duel_room_help">Tocad la pantalla en cuanto se ponga verde. Si tocas antes de tiempo, pierdes.</string>
     <string name="duel_watch">A ver quién tiene mejores reflejos.</string>
     <string name="duel_time">%1$d milésimas</string>
     <string name="duel_tied">Habéis tardado exactamente lo mismo, así que se repite.</string>
