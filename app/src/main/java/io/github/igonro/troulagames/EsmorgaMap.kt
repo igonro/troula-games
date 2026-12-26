@@ -11,58 +11,67 @@ class Spot(val x: Float, val y: Float, vararg val next: Int)
 
 /** Una ruta que se elige en un cruce, con lo que se suele encontrar en ella. */
 enum class Route(val first: Int, @param:StringRes val title: Int, @param:StringRes val help: Int, val icon: String) {
-    BEACH(5, R.string.route_beach, R.string.route_beach_help, "🏖️"),
-    VILLAGE(9, R.string.route_village, R.string.route_village_help, "🏘️"),
-    SHORE(7, R.string.route_shore, R.string.route_shore_help, "🐚"),
-    BOAT(17, R.string.route_boat, R.string.route_boat_help, "⛵"),
-    FOREST(19, R.string.route_forest, R.string.route_forest_help, "🌲"),
-    CASTRO(25, R.string.route_castro, R.string.route_castro_help, "🧙"),
-    CLIFF(32, R.string.route_cliff, R.string.route_cliff_help, "🌊"),
-    INLAND(36, R.string.route_inland, R.string.route_inland_help, "🛍️"),
+    BEACH(6, R.string.route_beach, R.string.route_beach_help, "🏖️"),
+    VILLAGE(12, R.string.route_village, R.string.route_village_help, "🏘️"),
+    SHORE(8, R.string.route_shore, R.string.route_shore_help, "🐚"),
+    BOAT(20, R.string.route_boat, R.string.route_boat_help, "⛵"),
+    FOREST(24, R.string.route_forest, R.string.route_forest_help, "🌲"),
+    CASTRO(33, R.string.route_castro, R.string.route_castro_help, "🧙"),
+    CLIFF(40, R.string.route_cliff, R.string.route_cliff_help, "🌊"),
+    INLAND(45, R.string.route_inland, R.string.route_inland_help, "🛍️"),
 }
 
-/** La isla del Modo Esmorga. Mide unas 100 unidades de ancho y 130 de alto, con la salida abajo. */
+/** La isla del Modo Esmorga. Mide unas 120 unidades de ancho y 156 de alto, con la salida abajo. */
 object EsmorgaMap {
     /** Casillas en las que se sale y se cobra al pasar. */
     const val START = 0
-    val Shops = listOf(11, 36)
-    const val WITCH = 27
+    val Shops = listOf(15, 45)
+    const val WITCH = 36
+    const val CHEST = 37
 
     /** La barca va por el mar de una casilla a otra. */
-    const val PORT = 6
-    const val LANDING = 17
+    const val PORT = 7
+    const val LANDING = 20
 
     val spots = listOf(
-        Spot(50f, 121f, 1), Spot(38f, 122f, 2), Spot(27f, 118f, 3), Spot(17f, 111f, 4), Spot(11f, 101f, 5, 9),
+        Spot(60f, 145f, 1), Spot(48f, 147f, 2), Spot(37f, 144f, 3),
+        Spot(27f, 139f, 4), Spot(19f, 131f, 5), Spot(13f, 121f, 6, 12),
         // La playa.
-        Spot(7f, 90f, 6), Spot(8f, 78f, 7, 17), Spot(7f, 66f, 8), Spot(10f, 54f, 15),
+        Spot(8f, 108f, 7), Spot(10f, 94f, 8, 20), Spot(8f, 82f, 9),
+        Spot(10f, 72f, 10), Spot(14f, 62f, 11), Spot(22f, 54f, 20),
         // El pueblo, con la primera tienda.
-        Spot(23f, 97f, 10), Spot(34f, 92f, 11), Spot(44f, 85f, 12), Spot(41f, 73f, 13), Spot(31f, 66f, 14), Spot(22f, 57f, 15),
-        Spot(18f, 45f, 16), Spot(20f, 33f, 17), Spot(28f, 23f, 18), Spot(40f, 17f, 19, 25),
+        Spot(24f, 118f, 13), Spot(35f, 113f, 14), Spot(46f, 108f, 15),
+        Spot(53f, 100f, 16), Spot(50f, 89f, 17), Spot(41f, 82f, 18),
+        Spot(32f, 74f, 19), Spot(25f, 65f, 11), Spot(23f, 42f, 21),
+        Spot(29f, 32f, 22), Spot(38f, 25f, 23), Spot(48f, 20f, 24, 33),
         // El bosque.
-        Spot(52f, 12f, 20), Spot(64f, 10f, 21), Spot(76f, 13f, 22), Spot(86f, 21f, 23), Spot(91f, 33f, 24), Spot(90f, 46f, 30),
-        // El castro, donde vive la meiga.
-        Spot(45f, 29f, 26), Spot(54f, 38f, 27), Spot(57f, 50f, 28), Spot(65f, 60f, 29), Spot(76f, 64f, 30),
-        Spot(87f, 60f, 31), Spot(90f, 73f, 32, 36),
+        Spot(59f, 16f, 25), Spot(71f, 12f, 26), Spot(83f, 13f, 27),
+        Spot(94f, 17f, 28), Spot(103f, 26f, 29), Spot(108f, 36f, 30),
+        Spot(109f, 48f, 31), Spot(107f, 60f, 32), Spot(104f, 72f, 39),
+        // El castro, donde vive la meiga, y el cofre que queda detrás.
+        Spot(53f, 32f, 34), Spot(61f, 42f, 35), Spot(67f, 53f, 36),
+        Spot(71f, 65f, 37), Spot(80f, 74f, 38), Spot(93f, 77f, 32), Spot(108f, 88f, 40, 45),
         // El acantilado.
-        Spot(93f, 85f, 33), Spot(91f, 97f, 34), Spot(84f, 108f, 35), Spot(73f, 115f, 39),
+        Spot(111f, 99f, 41), Spot(111f, 112f, 42), Spot(106f, 123f, 43),
+        Spot(98f, 132f, 44), Spot(88f, 138f, 50),
         // El interior, con la segunda tienda.
-        Spot(78f, 80f, 37), Spot(67f, 86f, 38), Spot(64f, 98f, 35), Spot(62f, 119f, 0),
+        Spot(98f, 94f, 46), Spot(87f, 99f, 47), Spot(78f, 106f, 48),
+        Spot(77f, 118f, 49), Spot(82f, 128f, 44), Spot(74f, 143f, 0),
     )
 
     /** Dónde puede aparecer una estrella: repartidas para que cada cruce importe. */
-    val StarSpots = listOf(2, 5, 8, 10, 13, 16, 20, 22, 26, 28, 33, 34, 38)
+    val StarSpots = listOf(2, 6, 10, 13, 18, 21, 25, 28, 34, 38, 41, 43, 48)
 
     /** Qué casillas hay en cada zona. Dentro de ella se barajan, así que cada partida es distinta, pero cada ruta mantiene su carácter. */
     private val zones = mapOf(
-        listOf(5, 6, 7, 8) to listOf(Tile.COINS, Tile.COINS, Tile.GIFT, Tile.SURPRISE),
-        listOf(9, 10, 12, 13, 14) to listOf(Tile.COINS, Tile.DUEL, Tile.QUIZ, Tile.SURPRISE, Tile.LOSE),
-        (19..24).toList() to listOf(Tile.GIFT, Tile.QUIZ, Tile.SURPRISE, Tile.SURPRISE, Tile.LOSE, Tile.LOSE),
-        listOf(25, 26, 28, 29) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ),
-        listOf(32, 33, 34) to listOf(Tile.COINS, Tile.COINS, Tile.LOSE),
-        listOf(37, 38) to listOf(Tile.GIFT, Tile.DUEL),
-        listOf(1, 2, 3, 4, 15, 16, 17, 18, 30, 31, 35, 39) to
-            List(5) { Tile.COINS } + List(2) { Tile.LOSE } + List(2) { Tile.SURPRISE } + Tile.DUEL + Tile.QUIZ + Tile.GIFT,
+        (6..10).toList() to listOf(Tile.COINS, Tile.COINS, Tile.COINS, Tile.GIFT, Tile.SURPRISE),
+        listOf(12, 13, 14, 16, 17, 18, 19) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ, Tile.SURPRISE, Tile.LOSE, Tile.GIFT),
+        (24..31).toList() to listOf(Tile.CHEST, Tile.GIFT, Tile.QUIZ, Tile.SURPRISE, Tile.SURPRISE, Tile.LOSE, Tile.LOSE, Tile.LOSE),
+        listOf(33, 34, 35, 38) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ),
+        (40..43).toList() to listOf(Tile.COINS, Tile.COINS, Tile.COINS, Tile.LOSE),
+        (46..49).toList() to listOf(Tile.GIFT, Tile.DUEL, Tile.COINS, Tile.SURPRISE),
+        listOf(1, 2, 3, 4, 5, 11, 20, 21, 22, 23, 32, 39, 44, 50) to
+            List(6) { Tile.COINS } + List(2) { Tile.LOSE } + List(3) { Tile.SURPRISE } + Tile.DUEL + Tile.QUIZ + Tile.GIFT,
     )
 
     fun board(random: Random): List<Tile> {
@@ -71,6 +80,7 @@ object EsmorgaMap {
         tiles[START] = Tile.START
         Shops.forEach { tiles[it] = Tile.SHOP }
         tiles[WITCH] = Tile.WITCH
+        tiles[CHEST] = Tile.CHEST
         return tiles
     }
 
@@ -102,20 +112,39 @@ object EsmorgaMap {
     fun starDistance(first: Int, stars: Collection<Int>) = if (first in stars) 1 else 1 + way(first, stars).size
 
     /** Contorno de la isla, sus zonas, y lo que hay en ella. Solo sirve para dibujarla. */
-    val shore = pairs("50,133 34,133 20,128 8,119 2,106 -2,92 0,76 -2,62 2,49 9,38 10,26 19,14 33,8 48,3 65,1 80,3 93,12 100,27 100,45 98,58 101,74 103,90 100,104 92,116 80,124 66,130")
-    val sand = pairs("8,119 2,106 -2,92 0,76 -2,62 2,49 12,46 15,56 13,68 15,80 14,92 17,102 24,112 20,128")
-    val woods = pairs("44,5 65,1 80,3 93,12 100,27 100,45 97,53 84,50 82,34 74,23 60,20 46,22")
-    val cliff = pairs("98,58 101,74 103,90 100,104 92,116 85,113 84,95 84,76")
+    val shore = pairs("60,160 41,160 24,154 10,143 2,127 -2,110 4,92 1,78 2,59 15,48 15,33 23,17 40,10 58,4 78,1 96,4 112,14 120,32 120,54 118,70 121,89 124,108 120,125 110,139 96,149 79,156")
+    val sand = pairs("10,143 2,127 -2,110 4,92 1,78 2,59 14,55 18,67 16,82 18,96 17,110 20,122 29,134 24,154")
+    val woods = pairs("53,6 78,1 96,4 112,14 120,32 120,54 116,64 101,60 98,41 89,28 72,24 55,26")
+    val cliff = pairs("118,70 121,89 124,108 120,125 110,139 102,136 101,114 101,91")
 
     val decor = listOf(
-        Decor("tienda", 53f, 82f), Decor("tienda", 86f, 86f), Decor("meiga", 48f, 53f), Decor("faro", 96f, 78f), Decor("barco", -5f, 72f),
-        Decor("house", 27f, 82f), Decor("house2", 14f, 90f), Decor("house", 20f, 74f), Decor("horreo", 31f, 106f), Decor("house2", 53f, 67f),
-        Decor("tree", 58f, 20f), Decor("pine", 70f, 20f), Decor("pine", 79f, 26f), Decor("tree", 82f, 38f), Decor("pine", 70f, 3f), Decor("pine", 58f, 4f),
-        Decor("tree", 88f, 11f), Decor("pine", 98f, 25f), Decor("pine", 98f, 41f), Decor("tree", 75f, 33f), Decor("pine", 66f, 30f), Decor("tree", 72f, 47f),
-        Decor("palm", 1f, 84f), Decor("palm", 1f, 60f), Decor("palm", 3f, 101f), Decor("rock", 36f, 40f), Decor("rock", 47f, 44f), Decor("rock", 66f, 45f),
-        Decor("rock", 99f, 93f), Decor("rock", 95f, 106f), Decor("bush", 32f, 32f), Decor("bush", 28f, 48f), Decor("bush", 74f, 73f), Decor("tree", 33f, 54f),
-        Decor("tree", 55f, 97f), Decor("bush", 47f, 104f), Decor("tree", 75f, 100f), Decor("horreo", 57f, 109f), Decor("bush", 41f, 113f), Decor("tree", 13f, 121f), Decor("bush", 78f, 119f), Decor("tree", 10f, 36f),
+        Decor("tienda", 64f, 96f), Decor("tienda", 83f, 92f), Decor("faro", 117f, 90f), Decor("house", 32f, 98f),
+        Decor("house2", 18f, 108f), Decor("house", 24f, 89f), Decor("horreo", 39f, 133f), Decor("house2", 63f, 81f), Decor("tree", 72f, 30f), Decor("pine", 84f, 32f),
+        Decor("pine", 95f, 36f), Decor("tree", 98f, 46f), Decor("pine", 84f, 4f), Decor("pine", 70f, 5f), Decor("tree", 106f, 13f), Decor("pine", 118f, 30f),
+        Decor("pine", 118f, 49f), Decor("tree", 90f, 42f), Decor("pine", 80f, 38f), Decor("tree", 86f, 56f), Decor("palm", 1f, 101f), Decor("palm", 1f, 72f),
+        Decor("palm", 5f, 124f), Decor("rock", 43f, 48f), Decor("rock", 56f, 53f), Decor("rock", 79f, 54f), Decor("rock", 119f, 112f), Decor("rock", 114f, 127f),
+        Decor("bush", 38f, 38f), Decor("bush", 34f, 58f), Decor("bush", 90f, 88f), Decor("tree", 40f, 65f), Decor("tree", 66f, 116f), Decor("bush", 56f, 125f),
+        Decor("tree", 90f, 120f), Decor("horreo", 68f, 131f), Decor("bush", 49f, 136f), Decor("tree", 17f, 149f), Decor("bush", 94f, 143f), Decor("tree", 12f, 43f),
+        Decor("tree", 16f, 30f), Decor("bush", 39f, 55f), Decor("tree", 45f, 58f), Decor("rock", 86f, 62f), Decor("pine", 90f, 48f), Decor("pine", 64f, 35f),
+        Decor("tree", 98f, 56f), Decor("bush", 63f, 75f), Decor("house", 62f, 88f), Decor("horreo", 38f, 139f), Decor("palm", 2f, 66f), Decor("bush", 94f, 112f),
+        Decor("tree", 64f, 125f), Decor("rock", 118f, 104f), Decor("bush", 31f, 104f),
     )
+
+    /** Trozo de mundo que se pinta, con el mar de alrededor. */
+    const val LEFT = -26f
+    const val TOP = -12f
+    const val WIDTH = 164f
+    const val HEIGHT = 184f
+
+    /** Dónde espera la barca, y dónde se queda al llegar. Siempre en el mar: a tierra se baja de un salto. */
+    val Dock = -5f to 92f
+    val Mooring = 8f to 41f
+
+    /** Por dónde va la barca. [t] va de 0 a 1. */
+    fun sail(t: Float): Pair<Float, Float> {
+        val u = 1 - t
+        return u * u * Dock.first + 2 * u * t * -17f + t * t * Mooring.first to u * u * Dock.second + 2 * u * t * 56f + t * t * Mooring.second
+    }
 
     private fun pairs(text: String) = text.split(' ').map { it.split(',').let { (x, y) -> x.toFloat() to y.toFloat() } }
 }

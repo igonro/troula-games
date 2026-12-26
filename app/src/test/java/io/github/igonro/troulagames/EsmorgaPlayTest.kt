@@ -53,6 +53,7 @@ class EsmorgaPlayTest : PlayTest() {
         }
         shown.forEach { (state, says) ->
             game = state
+            if (state.phase == Phase.GAME) wait(3)
             shows(says)
         }
     }
@@ -89,7 +90,12 @@ class EsmorgaPlayTest : PlayTest() {
                     tap("No quiero nada")
                     wait(8)
                 }
-                has("¡Minijuego!") -> {
+                has("No pagar") -> {
+                    tap("No pagar")
+                    wait(8)
+                }
+                has("Minijuego de final de ronda") || has("Fin de la partida") -> wait(3)
+                has("¿A qué jugáis?") -> {
                     tap("La bomba")
                     repeat(2) {
                         wait(46)

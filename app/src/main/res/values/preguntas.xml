@@ -42,7 +42,7 @@
     <string name="quiz_count_each">Preguntas por persona</string>
     <string name="quiz_seconds">Tiempo para responder</string>
     <string name="quiz_number">Pregunta %1$d de %2$d</string>
-    <string name="quiz_read">Lee la pregunta. Ahora salen las respuestas…</string>
+    <string name="quiz_read">Ahora salen las respuestas…</string>
     <string name="quiz_time_up">¡Tiempo!</string>
     <string name="quiz_answered">Respuesta enviada. Falta: %1$s</string>
     <string name="quiz_points">¡Has acertado! +%1$d</string>
@@ -50,7 +50,7 @@
     <string name="quiz_no_answer">No has respondido</string>
     <string name="quiz_race_point">¡Punto para %1$s!</string>
     <string name="quiz_race_time">Ha tardado %1$s segundos.</string>
-    <string name="quiz_race_late">Tú también has acertado, pero has tardado más.</string>
+    <string name="quiz_race_late">Has acertado, pero más tarde.</string>
     <string name="quiz_race_nobody">No ha acertado nadie</string>
     <string name="quiz_your_turn">Responde %1$s</string>
     <string name="quiz_aloud">Que la lea otra persona. Responde en voz alta antes de ver la solución.</string>
@@ -58,7 +58,7 @@
     <string name="quiz_solution">Solución</string>
     <string name="quiz_right">Ha acertado</string>
     <string name="quiz_missed">Ha fallado</string>
-    <string name="quiz_you_answer">¡Te toca! Responde en voz alta. Los demás ven la solución y dirán si has acertado.</string>
+    <string name="quiz_you_answer">Te toca responder en voz alta. Los demás comprueban si aciertas.</string>
     <string name="quiz_mate_answers">Responde alguien de tu equipo. No le ayudes.</string>
     <string name="quiz_judge">Que no vea tu pantalla. ¿Ha acertado?</string>
 </resources>

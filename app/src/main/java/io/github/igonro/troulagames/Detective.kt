@@ -75,10 +75,10 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
         }
         case(number, title, story, clues.take(shown), if (narrates && (peeked || !onePhone)) solution else "")
         if (!narrates) return
-        if (!peeked && onePhone) button("Ver la solución, solo para ti", act("peek" to true))
+        if (!peeked && onePhone) button("Ver solución (solo tú)", act("peek" to true))
         if (shown < clues.size) button(if (STARS - shown > 1) "🔎 Dar una pista: −1 ⭐" else "🔎 Dar otra pista, gratis", act("clue" to shown + 1))
         button("Se rinden", act("solved" to false))
-        main("¡Lo han resuelto!", act("solved" to true))
+        main("Lo han resuelto", act("solved" to true))
     }
 
     override fun ScreenBuilder.end(player: Int) {
@@ -87,7 +87,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
         if (solved > 0) cheer("end")
         case(
             "ARCHIVO", if (closed == 0) "Fin de la partida" else "Habéis resuelto $solved de $closed",
-            if (closed == 0) "" else "⭐ $total de ${closed * STARS}\n" + if (total == closed * STARS) "¡Sherlock Holmes estaría orgulloso!" else "Cada caso da 3 estrellas. Se pierde una por pista, y todas si os rendís.",
+            if (closed == 0) "" else "⭐ $total de ${closed * STARS}\n" + if (total == closed * STARS) "Pleno de estrellas." else "Cada caso da 3 estrellas. Se pierde una por pista, y todas si os rendís.",
             stamp = "CERRADO", good = solved > 0,
         )
     }

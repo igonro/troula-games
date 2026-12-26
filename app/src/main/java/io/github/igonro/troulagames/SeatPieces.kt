@@ -290,7 +290,7 @@ fun CaseFile(block: JSONObject) {
                     val solution = block.getString("solution")
                     if (solution.isNotEmpty()) {
                         Column(Modifier.fillMaxWidth().border(2.dp, Color(0xFFB3261E), RoundedCornerShape(4.dp)).padding(horizontal = 10.dp, vertical = 8.dp)) {
-                            Text(if (stamp.isEmpty()) "🤫 CONFIDENCIAL. Solo para ti" else "Lo que pasó", color = Color(0xFFB3261E), fontWeight = FontWeight.Black, style = MaterialTheme.typography.labelLarge)
+                            Text(if (stamp.isEmpty()) "Solo para ti" else "Lo que pasó", color = Color(0xFFB3261E), fontWeight = FontWeight.Black, style = MaterialTheme.typography.labelLarge)
                             Text(solution, color = Ink, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyLarge)
                         }
                     }

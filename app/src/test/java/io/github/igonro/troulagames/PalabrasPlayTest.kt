@@ -69,11 +69,11 @@ class PalabrasPlayTest : PlayTest() {
         open("Censurados")
         tap("Empezar partida")
         tap("Empezar turno")
-        tapIcon("Volver")
+        tapIcon("Salir")
         wait(120)
         tap("Seguir jugando")
         shows("Pasar (3)")
-        tapIcon("Volver")
+        tapIcon("Salir")
         tap("Salir")
         shows("Cómo se juega")
     }

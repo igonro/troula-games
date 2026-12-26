@@ -255,7 +255,7 @@ class NavigationTest {
         val guest = guests.single()
         fun phase() = guest.state?.view?.getJSONObject("state")?.getString("phase")
         // Empieza cualquiera. Si le toca a Leo, el anfitrión puede jugar por él.
-        if (guest.state?.view?.getBoolean("acts") == true) tapButton("¿Leo no puede jugar? Hazlo en su lugar")
+        if (guest.state?.view?.getBoolean("acts") == true) tapButton("Jugar por Leo")
         tapButton("Tirar el dado")
         until { phase() == "MOVE" }
         until { phase() != "MOVE" }

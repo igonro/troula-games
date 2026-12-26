@@ -64,7 +64,7 @@ class OndaRoom(names: List<String>, rounds: Int, random: Random = Random, privat
         if (!solved) {
             together(player, "Responde lo mismo que ${partners.names()}")
             if (player in answers) {
-                card(answers.getValue(player), "Es lo que has puesto")
+                card(answers.getValue(player), "Tu respuesta")
             } else {
                 hint("No habléis. Cada pareja que coincide gana un punto.")
                 field("answer", "Tu respuesta", 40)
@@ -73,7 +73,7 @@ class OndaRoom(names: List<String>, rounds: Int, random: Random = Random, privat
             return
         }
         sound(if (pairs.indexOfFirst { player in it } in matched) "hit" else "foul", "solved$round")
-        if (player == 0) hint("Si dos respuestas querían decir lo mismo, toca la pareja para darla por buena.")
+        if (player == 0) hint("Toca una pareja para dar su coincidencia por buena o quitarla.")
         options(
             pairs.mapIndexed { index, pair ->
                 Cell("${pair.names()} · ${scores[pair.first()]}", if (player == 0) act("pair" to index) else null, mark = if (index in matched) Mark.RIGHT else Mark.NONE, sub = pair.joinToString(" / ") { answers[it] ?: "—" })

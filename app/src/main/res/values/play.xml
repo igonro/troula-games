@@ -30,8 +30,8 @@
     <string name="play_mode">Modo de juego</string>
     <string name="mode_free">Libre</string>
     <string name="mode_competition">Competición</string>
-    <string name="mode_free_help">Sin límite: jugáis hasta que queráis parar.</string>
-    <string name="mode_competition_help">Eliges cuánto dura y al final se ve el resultado.</string>
+    <string name="mode_free_help">Sin límite de rondas.</string>
+    <string name="mode_competition_help">Duración fija y clasificación final.</string>
     <string name="end_match">Terminar partida</string>
     <string name="variant">Modalidad</string>
     <string name="series_rounds">Pruebas</string>
@@ -78,7 +78,7 @@
     <string name="pass_left">Pasar (%1$d)</string>
     <string name="outcome_hit">Acierto</string>
     <string name="outcome_pass">Sin acertar</string>
-    <string name="summary_hint">Toca una palabra si hay que corregir su resultado.</string>
+    <string name="summary_hint">Toca una palabra para corregirla.</string>
 
     <string name="players">Jugadores</string>
     <string name="player_number">Jugador %1$d</string>
@@ -90,12 +90,12 @@
     <string name="starts">Empieza %1$s</string>
     <string name="vote">Votar</string>
     <string name="vote_title">¿Quién es?</string>
-    <string name="vote_hint">Contad tres y señalad todos a la vez. Después, tocad a quien tenga más votos. Si hay empate, seguid hablando.</string>
+    <string name="vote_hint">A la de tres, señalad a la vez y tocad al más votado. En empate, seguid hablando.</string>
     <!-- Con un móvil por persona. -->
     <string name="room_secret">Que nadie vea tu pantalla.</string>
     <string name="room_peek">Ver mi carta</string>
-    <string name="room_vote_hint">Contad tres y señalad todos a la vez. %1$s tocará en su móvil a quien tenga más votos.</string>
-    <string name="room_vote_host">Contad tres y señalad todos a la vez. Después, toca tú a quien tenga más votos. Si hay empate, seguid hablando.</string>
+    <string name="room_vote_hint">A la de tres, señalad a la vez. %1$s marcará al más votado.</string>
+    <string name="room_vote_host">A la de tres, señalad a la vez y marca al más votado. En empate, seguid hablando.</string>
     <string name="room_host_starts_vote">Cuando queráis votar, avisad a %1$s.</string>
     <string name="room_skip">Saltar el turno de %1$s</string>
     <string name="keep_talking">Seguir hablando</string>
@@ -106,7 +106,7 @@
 
     <string name="your_turn">Vuestro turno</string>
     <string name="cooperative">Con un solo equipo jugáis todos juntos.</string>
-    <string name="cooperative_end">Entre todos. ¿Podéis superarlo?</string>
+    <string name="cooperative_end">Puntuación del grupo.</string>
     <plurals name="votes">
         <item quantity="one">%1$d voto</item>
         <item quantity="many">%1$d votos</item>
@@ -134,8 +134,8 @@
     <!-- Censurados -->
     <string name="palabras_classic">Clásico</string>
     <string name="palabras_hard">Difícil</string>
-    <string name="palabras_classic_help">Palabras de todos los días, con 5 prohibidas en cada carta.</string>
-    <string name="palabras_hard_help">Ideas y conceptos más enrevesados, con 8 prohibidas en cada carta.</string>
+    <string name="palabras_classic_help">Palabras cotidianas, 5 prohibidas por carta.</string>
+    <string name="palabras_hard_help">Conceptos difíciles, 8 prohibidas por carta.</string>
     <string name="palabras_ready">Una persona del equipo coge el móvil y explica. Alguien de otro equipo mira la pantalla para vigilar.</string>
 
     <!-- El impostor -->
@@ -143,7 +143,7 @@
     <string name="impostor_classic">Clásico</string>
     <string name="impostor_classic_help">El impostor no ve la palabra. Por turnos, cada persona dice una sola palabra relacionada con ella y él tiene que disimular.</string>
     <string name="impostor_undercover">Encubierto</string>
-    <string name="impostor_undercover_help">El impostor ve una palabra parecida y no sabe que lo es. Por turnos, cada persona dice una sola palabra relacionada con la suya.</string>
+    <string name="impostor_undercover_help">El impostor ve una palabra parecida y no sabe que lo es.</string>
     <string name="impostor_spy">El espía</string>
     <string name="impostor_spy_help">Todos saben en qué lugar están menos el espía. Os hacéis preguntas para descubrirle mientras él intenta averiguar dónde estáis.</string>
     <string name="impostor_spy_minutes">Minutos para hablar</string>
@@ -151,12 +151,12 @@
     <string name="impostor_you">Eres el impostor</string>
     <string name="impostor_you_spy">Eres el espía</string>
     <string name="impostor_hint">Tema: %1$s</string>
-    <string name="impostor_secret_innocent">Recuérdalo y no lo digas. Hay alguien que no lo sabe.</string>
+    <string name="impostor_secret_innocent">No lo digas: alguien no lo sabe.</string>
     <string name="impostor_secret_blank">Disimula e intenta averiguar qué saben los demás.</string>
-    <string name="impostor_secret_place">Es el lugar en el que estáis. Recuérdalo y no lo digas: hay un espía que no lo sabe.</string>
-    <string name="impostor_secret_spy">Los demás saben en qué lugar estáis. Averígualo por sus respuestas y, cuando lo tengas claro, para la partida y dilo antes de que te descubran.</string>
-    <string name="impostor_secret_undercover">Recuérdala y no la digas. Puede que no sea la misma que la de los demás.</string>
-    <string name="impostor_talk">Por turnos, decid en voz alta una sola palabra relacionada con la secreta. No seáis demasiado evidentes. Dad las vueltas que queráis y, cuando sospechéis de alguien, votad.</string>
+    <string name="impostor_secret_place">Estáis aquí. No lo digas: el espía no lo sabe.</string>
+    <string name="impostor_secret_spy">Adivina el lugar por sus respuestas y dilo antes de que te descubran.</string>
+    <string name="impostor_secret_undercover">No la digas. Puede que no sea la misma que la del resto.</string>
+    <string name="impostor_talk">Por turnos, decid una palabra relacionada con la secreta. Cuando sospechéis de alguien, votad.</string>
     <string name="impostor_spy_talk">Haz una pregunta a alguien, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente.</string>
     <string name="impostor_spy_phone">Dejad el móvil a la vista de todos.</string>
     <string name="impostor_places">Estáis en uno de estos lugares</string>
@@ -164,10 +164,10 @@
     <string name="impostor_spy_guess_title">¿Dónde estáis?</string>
     <string name="impostor_spy_guess_hint">El espía reconoce que lo es y dice en voz alta un lugar. Si acierta, gana. Si falla, gana el grupo.</string>
     <string name="impostor_spy_say">Decir el lugar</string>
-    <string name="impostor_spy_choose">Elige dónde crees que estáis. Al decirlo se acaba la partida: si aciertas, ganas. Si fallas, gana el grupo.</string>
+    <string name="impostor_spy_choose">Elige el lugar. Si aciertas ganas; si fallas gana el grupo.</string>
     <string name="impostor_spy_said">El espía ha dicho «%1$s».</string>
     <string name="impostor_spy_one_vote">Solo hay una votación. Si señaláis al espía, gana el grupo. Si no, gana el espía.</string>
-    <string name="impostor_spy_vote">Solo hay una votación. Contad tres, señalad todos a la vez y tocad a quien tenga más votos. Si es el espía, gana el grupo. Si no, gana el espía.</string>
+    <string name="impostor_spy_vote">Una sola votación: señalad a la vez y tocad al más votado. Si es el espía gana el grupo; si no, gana él.</string>
     <string name="impostor_spy_no_agreement">No hay acuerdo: gana el espía</string>
     <string name="impostor_spy_wins">¡Gana el espía!</string>
     <string name="impostor_spy_was">El espía era %1$s.</string>
@@ -225,7 +225,7 @@
     </string-array>
     <string-array name="rondas_rules">
         <item>Descripción libre: di lo que quieras menos la palabra o parte de ella.</item>
-        <item>Una sola palabra: di una y nada más. El equipo solo tiene un intento por carta: si falla, toca «Pasar» y la palabra volverá a salir más tarde.</item>
+        <item>Una sola palabra y un solo intento por carta. Si fallan, toca «Pasar».</item>
         <item>Solo mímica: sin hablar ni hacer sonidos.</item>
         <item>Un sonido o una postura: elige uno y no te muevas más.</item>
     </string-array>
@@ -233,28 +233,28 @@
     <!-- En la frente -->
     <string name="frente_style">Pistas</string>
     <string name="frente_any">Libres</string>
-    <string name="frente_any_help">El grupo da pistas como quiera, sin decir la palabra ni parte de ella.</string>
+    <string name="frente_any_help">Cualquier pista, sin decir la palabra ni parte de ella.</string>
     <string name="frente_describe">Descripción</string>
-    <string name="frente_describe_help">El grupo describe la palabra sin decirla y sin hacer gestos.</string>
+    <string name="frente_describe_help">Solo hablando, sin gestos ni decir la palabra.</string>
     <string name="frente_mime">Mímica</string>
-    <string name="frente_mime_help">El grupo solo puede hacer gestos, sin hablar.</string>
+    <string name="frente_mime_help">Solo gestos, sin hablar.</string>
     <string name="frente_sounds">Sonidos</string>
-    <string name="frente_sounds_help">El grupo solo puede hacer sonidos, sin decir palabras.</string>
+    <string name="frente_sounds_help">Solo sonidos, sin palabras.</string>
     <string name="frente_tilt">Inclinar el móvil en vez de usar botones</string>
-    <string name="frente_tilt_help">Quien adivina se pone el móvil en la frente. Al acertar, lo inclina hacia el suelo. Para pasar, hacia el techo. Después, vuelve a la frente.</string>
-    <string name="frente_buttons_help">Quien adivina no puede ver la pantalla. Otra persona sujeta el móvil y marca los aciertos.</string>
+    <string name="frente_tilt_help">Móvil en la frente: hacia el suelo para acertar, hacia el techo para pasar.</string>
+    <string name="frente_buttons_help">Otra persona sujeta el móvil y marca los aciertos.</string>
     <string name="frente_prepare">¡Móvil a la frente!</string>
     <string name="frente_use_buttons">Mejor con botones</string>
     <string name="frente_prepare_buttons">¡Preparados!</string>
 
     <!-- Sintonía -->
-    <string name="sintonia_ready">Un jugador del equipo será el guía. Que coja el móvil y mire el objetivo sin enseñarlo.</string>
+    <string name="sintonia_ready">El guía coge el móvil y mira el objetivo en secreto.</string>
     <string name="sintonia_see_target">Ver el objetivo</string>
     <string name="sintonia_change">Cambiar de escala</string>
-    <string name="sintonia_clue">Piensa algo que encaje justo en el centro, la franja roja, y dilo en voz alta. Después, oculta el objetivo y pasa el móvil.</string>
-    <string name="sintonia_guess">Debatid dónde encaja la pista y arrastrad la aguja. Quien dio la pista no puede hablar ni hacer gestos.</string>
+    <string name="sintonia_clue">Di en voz alta algo que encaje en la franja roja. Luego oculta el objetivo y pasa el móvil.</string>
+    <string name="sintonia_guess">Arrastrad la aguja según la pista. El guía no puede hablar ni hacer gestos.</string>
     <string name="sintonia_lock">Ahí se queda</string>
-    <string name="sintonia_bet">¿Hacia qué lado de la aguja está el objetivo? Si acertáis, os lleváis un punto.</string>
+    <string name="sintonia_bet">¿Está a la izquierda o a la derecha de la aguja? Acertar da 1 punto.</string>
     <string name="sintonia_left">Izquierda</string>
     <string name="sintonia_right">Derecha</string>
     <string name="sintonia_rival_point">El %1$s se lleva un punto.</string>
@@ -274,7 +274,7 @@
     <string name="bomba_normal">Normal</string>
     <string name="bomba_long">Larga</string>
     <string name="bomba_lives">Vidas</string>
-    <string name="bomba_ready">Sentaos en círculo. Empieza quien tenga el móvil. No vale repetir respuestas ni pasar el móvil sin responder.</string>
+    <string name="bomba_ready">En círculo. No vale repetir ni pasar sin responder.</string>
     <string name="bomba_light">Encender la mecha</string>
     <string name="bomba_play">Responde y pasa el móvil.</string>
     <string name="bomba_change">Cambiar de categoría</string>
@@ -319,19 +319,19 @@
     <string name="pista_one_word">Solo una palabra.</string>
     <string name="pista_same_word">No puede contener la palabra secreta.</string>
     <string name="pista_review">Revisad las pistas</string>
-    <string name="pista_review_help">Todos menos %1$s. Las repetidas ya están tachadas. Toca una pista para tacharla o recuperarla.</string>
+    <string name="pista_review_help">Sin %1$s. Las repetidas salen tachadas; toca cualquiera para cambiarla.</string>
     <string name="pista_guess">Di en voz alta qué palabra crees que es. Solo tienes un intento.</string>
     <string name="pista_you_guess">Te toca adivinar</string>
     <string name="pista_reviewing">Los demás están revisando las pistas.</string>
     <string name="pista_which">Como sois tres, cada persona da dos pistas. Esta es la %1$d.ª</string>
     <string name="pista_show">Enseñar a %1$s</string>
-    <string name="pista_none">¡Todas las pistas coincidían! Prueba suerte sin ninguna.</string>
+    <string name="pista_none">Todas las pistas coincidían. Prueba suerte sin pistas.</string>
 
     <!-- La aldea. Las listas siguen el orden de AldeaRole y NightStep. -->
     <string name="aldea_classic">Clásica</string>
-    <string name="aldea_classic_help">Cada noche los lobos eliminan a alguien. De día, la aldea vota a quién echar. Siempre hay lobos y una vidente, que cada noche investiga a alguien.</string>
+    <string name="aldea_classic_help">De noche atacan los lobos y la vidente investiga; de día la aldea vota a quién echar.</string>
     <string name="aldea_one_night">Una noche</string>
-    <string name="aldea_one_night_help">Una sola noche, un debate y una votación. Nadie queda eliminado antes de tiempo y puede que tu papel cambie sin que lo sepas. Quedan tres papeles en el centro: el móvil también los llama, aunque nadie los tenga.</string>
+    <string name="aldea_one_night_help">Una noche, un debate y una votación. Tu papel puede cambiar sin saberlo y quedan tres cartas en el centro que el móvil también llama.</string>
     <string name="aldea_wolves">Lobos</string>
     <string name="aldea_doctor">Médico</string>
     <string name="aldea_hunter">Cazador</string>
@@ -403,8 +403,8 @@
     <string name="aldea_hunter_title">¡El cazador dispara!</string>
     <string name="aldea_hunter_help">Antes de caer, el cazador señala a quién se lleva.</string>
     <string name="aldea_day">Debate</string>
-    <string name="aldea_debate">¿Quién se comporta de forma sospechosa? Quienes están fuera no pueden hablar.</string>
-    <string name="aldea_debate_one_night">Contad la verdad o mentid. Si echáis a un lobo, gana la aldea. Estas son las cartas en juego, contando las tres del centro:</string>
+    <string name="aldea_debate">Debatid quién es lobo. Los eliminados no pueden hablar.</string>
+    <string name="aldea_debate_one_night">Si echáis a un lobo gana la aldea. Cartas en juego (con las tres del centro):</string>
     <string name="aldea_alive">Siguen en la aldea</string>
     <string name="aldea_vote">¿A quién echáis?</string>
     <string name="aldea_nobody">A nadie</string>
@@ -441,7 +441,7 @@
     <string name="codigo_blue">Azul</string>
     <string name="codigo_neutral">Neutral</string>
     <string name="codigo_trap">Trampa</string>
-    <string name="codigo_setup">Haced dos equipos y elegid un guía en cada uno. Los guías ven la clave y dan pistas para que su equipo encuentre todas sus palabras. Quien toque la trampa pierde.</string>
+    <string name="codigo_setup">Dos equipos con un guía cada uno. Los guías ven la clave y dan pistas. Tocar la trampa hace perder.</string>
     <string name="codigo_elsewhere">Ver la clave en otro móvil</string>
     <string name="codigo_elsewhere_help">Los guías abren este juego en su móvil, tocan «Ver la clave de otro móvil» y escriben el código de la partida. No hace falta conexión.</string>
     <string name="codigo_view_key">Ver la clave de otro móvil</string>
@@ -469,7 +469,7 @@
     <string name="codigo_end_turn">Plantarse</string>
     <!-- Con un móvil por persona. -->
     <string name="codigo_teams">Equipos</string>
-    <string name="codigo_teams_help">Hacen falta al menos dos personas en cada uno. El guía es el único que ve la clave y da las pistas.</string>
+    <string name="codigo_teams_help">Mínimo dos por equipo. Solo el guía ve la clave.</string>
     <string name="codigo_is_guide">%1$s · Guía</string>
     <string name="codigo_switch">Ir al equipo %1$s</string>
     <string name="codigo_be_guide">Quiero ser el guía</string>
@@ -494,7 +494,7 @@
     <string name="respuestas_write">Tu mentira</string>
     <string name="respuestas_write_help">Inventa una respuesta creíble. Ganas un punto por cada persona que la elija.</string>
     <string name="respuestas_too_good">¡Esa es la respuesta verdadera! Inventa otra y guarda el secreto.</string>
-    <string name="respuestas_vote">¿Cuál es la verdadera? Acertarla vale dos puntos. La tuya no se puede elegir.</string>
+    <string name="respuestas_vote">Elige la verdadera (+2 puntos). No puedes votar la tuya.</string>
     <string name="respuestas_truth">Es la verdadera</string>
     <string name="respuestas_lie">Mentira de %1$s</string>
     <string name="respuestas_voters">Elegida por %1$s</string>
@@ -503,7 +503,7 @@
     <string name="rebano_answer">Tu respuesta</string>
     <string name="rebano_help_once">Piensa qué responderá la mayoría.</string>
     <string name="rebano_help">Piensa qué responderá la mayoría. Gana quien llegue antes a %1$d puntos.</string>
-    <string name="rebano_merge">¿Hay respuestas que significan lo mismo? Toca una y luego la otra para juntarlas.</string>
+    <string name="rebano_merge">Toca dos respuestas que signifiquen lo mismo para juntarlas.</string>
     <string name="rebano_count">Contar puntos</string>
     <string name="rebano_tied">¡Empate! Seguís jugando hasta que alguien se ponga por delante.</string>
     <string name="rebano_black_sheep">🐑 %1$s es la oveja negra. No puede ganar hasta que otra persona se quede sola con su respuesta.</string>
@@ -512,8 +512,8 @@
     <string name="categorias_stop">¡Arriba España!</string>
     <string name="categorias_stopped">%1$s ha dicho «¡Arriba España!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
-    <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría. Las que nadie más ha puesto valen 10 puntos, y las repetidas, 5.</string>
-    <string name="categorias_review_two">Si una respuesta no vale, tocadla las dos partes para anularla. Si coincidís, vale 5 puntos, y si no, 10.</string>
+    <string name="categorias_review">Toca las respuestas que no valgan (se anulan por mayoría). Única: 10 puntos; repetida: 5.</string>
+    <string name="categorias_review_two">Tocad los dos una respuesta para anularla. Única: 10 puntos; repetida: 5.</string>
     <plurals name="categorias_objections">
         <item quantity="one">%1$d protesta</item>
         <item quantity="many">%1$d protestas</item>
@@ -525,7 +525,7 @@
     <string name="start">Empezar</string>
     <string name="caos_hull">Nave</string>
     <string name="caos_ready">Lee tu orden en voz alta y cumple las que oigas con los mandos de tu móvil. Cada orden sin cumplir daña la nave.</string>
-    <string name="caos_next_level">¡Nivel superado! La nave está algo mejor, pero los mandos han cambiado y hay menos tiempo.</string>
+    <string name="caos_next_level">Nivel superado. Mandos nuevos y menos tiempo.</string>
     <string name="caos_say">Dilo en voz alta. El mando puede estar en cualquier móvil.</string>
     <string name="caos_press">¡Pulsa %1$s!</string>
     <string name="caos_turn_on">¡Enciende %1$s!</string>
@@ -541,11 +541,12 @@
     </plurals>
 
     <!-- Garabato -->
-    <string name="dibuja_ready">Una persona del equipo coge el móvil y dibuja sin hablar, sin letras y sin números. El tiempo empieza al ver la palabra.</string>
+    <string name="dibuja_ready">Dibuja sin hablar, letras ni números. El tiempo empieza al ver la palabra.</string>
     <string name="dibuja_you">Te toca: dibuja</string>
     <string name="dibuja_draws">Dibuja %1$s</string>
     <string name="dibuja_change">Cambiar palabra</string>
     <string name="dibuja_guess">¿Qué es?</string>
+    <string name="dibuja_spoken">Alguien ha acertado</string>
     <string name="dibuja_guessed">¡%1$s ha acertado!</string>
     <string name="dibuja_points">Por orden de acierto: 10, 8, 6 y 5 puntos. %1$s se lleva la media por dibujar.</string>
     <string name="send">Enviar</string>

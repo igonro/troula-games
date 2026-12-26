@@ -144,7 +144,8 @@ class ScreenBuilder {
     fun big(text: String) = add("big", "text" to text)
     fun title(text: String) = add("title", "text" to text)
     fun hint(text: String) = add("hint", "text" to text)
-    fun card(text: String, sub: String = "", color: Color? = null) = add("card", "text" to text, "sub" to sub, "color" to color.css())
+    /** Una carta con el marco de [color] o, con [filled], pintada entera. */
+    fun card(text: String, sub: String = "", color: Color? = null, filled: Boolean = false) = add("card", "text" to text, "sub" to sub, "color" to color.css(), "filled" to filled)
     fun panel(title: String, lines: List<Line>) = add(
         "panel",
         "title" to title,
@@ -508,7 +509,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         when {
             onePhone -> you("Turno de $active$details")
             place == 0 -> you("Te toca$details")
-            place == 1 -> soon("Juega $active. ¡Después vas tú!")
+            place == 1 -> soon("Juega $active. Después vas tú")
             place > 1 -> wait("Juega $active. Te toca dentro de $place turnos")
             else -> wait("Turno de $active")
         }
@@ -550,7 +551,7 @@ private val Prizes = listOf(5, 3, 2, 1)
 fun prizesHelp(gains: List<Int>) = when {
     gains.all { it == 1 } -> "Empate: 1 punto para cada uno."
     gains.all { it == Prizes.first() || it == 0 } -> "Quien gana suma 5 puntos."
-    else -> "El primero gana 5 puntos, ${listOf("el segundo 3", "el tercero 2", "los demás 1").take(gains.size - 2).joinToString(", ")} y el último, nada."
+    else -> "Puntos: 5 al primero, ${listOf("3 al segundo", "2 al tercero", "1 a los demás").take(gains.size - 2).joinToString(", ")} y 0 al último."
 }
 
 /** Puntos según el puesto. El último no se lleva nada y, si empatan todos, cada uno se lleva uno. */

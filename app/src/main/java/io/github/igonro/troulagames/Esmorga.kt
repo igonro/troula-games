@@ -21,10 +21,16 @@ const val QUIZ_PRIZE = 8
 const val ROB_COINS = 8
 const val TRAP_COINS = 5
 
-/** Lo que cobra la meiga por quitarle monedas o una estrella a alguien. */
-const val WITCH_PRICE = 3
+/** Lo que cobra la meiga por quitarle monedas o una estrella a otro. Si está despierta y no se le paga, se lo quita a quien pasa. */
+const val WITCH_PRICE = 5
 const val WITCH_STAR_PRICE = 20
 private val WitchLoot = 4..9
+
+/** Una de cada tantas veces no se conforma con monedas. */
+private const val WITCH_STAR_ODDS = 4
+
+/** Un cofre tiene entre tres y seis veces lo que una casilla de monedas. */
+private val ChestLoot = 3..6
 const val MAX_ITEMS = 3
 private const val SHOP_ITEMS = 3
 
@@ -45,6 +51,7 @@ enum class Tile(@param:StringRes val title: Int, @param:StringRes val help: Int)
     START(R.string.esmorga_start, R.string.esmorga_start_help),
     SHOP(R.string.esmorga_shop, R.string.esmorga_shop_landed),
     WITCH(R.string.esmorga_witch, R.string.esmorga_witch_landed),
+    CHEST(R.string.esmorga_chest, R.string.esmorga_chest_help),
 }
 
 /** Se compran en la tienda o salen en un regalo. Se usa uno por turno, antes de tirar. */
@@ -75,6 +82,9 @@ enum class Event(@param:StringRes val text: Int) {
     SHIELDED(R.string.event_shielded),
     ROBBED(R.string.event_robbed),
     STAR_STOLEN(R.string.event_star_stolen),
+    STAR_LOST(R.string.event_star_lost),
+    CURSED(R.string.event_cursed),
+    CHEST(R.string.event_chest),
     SLOWED(R.string.event_slowed),
     TAXI(R.string.event_taxi),
 }
@@ -140,6 +150,8 @@ data class Esmorga(
     val bonus: Boolean,
     /** Casillas en las que se compra una estrella. */
     val stars: List<Int>,
+    /** Si la meiga está despierta en esta ronda. Dormida, se pasa por delante sin peligro. */
+    val awake: Boolean = false,
     val turn: Int = 0,
     /** Bando que decide ahora: el del turno o, en el minijuego de la ronda, el que va último. */
     val current: Int = 0,
@@ -149,7 +161,7 @@ data class Esmorga(
     val left: Int = 0,
     /** Casillas que se recorren ahora, sin parar. */
     val path: List<Int> = emptyList(),
-    /** Tramos recorridos en la partida, para distinguir uno del siguiente. */
+    /** Tramos recorridos y estrellas celebradas en la partida, para distinguir cada animación de la siguiente. */
     val moves: Int = 0,
     /** Si ya se ha usado un objeto en este turno. */
     val used: Boolean = false,
@@ -175,7 +187,8 @@ data class Esmorga(
     /** Premios finales que quedan por anunciar. El primero es el que se ve. */
     val bonuses: List<Bonus> = emptyList(),
 ) : Serializable {
-    enum class Phase { TURN, MOVE, FORK, STAR, SHOP, WITCH, LAND, DUEL, QUIZ, GAME, MINI, REWARD, BONUS, END }
+    /** En PRIZE se celebra o se lamenta el último de [notes], que es una estrella que cambia de manos. */
+    enum class Phase { TURN, MOVE, PRIZE, FORK, STAR, SHOP, WITCH, LAND, DUEL, QUIZ, GAME, MINI, REWARD, BONUS, END }
 
     val side get() = sides[current]
     val round get() = turn / sides.size + 1
@@ -237,10 +250,11 @@ data class Esmorga(
     /** [games] son los minijuegos con los que se juega. */
     fun act(action: JSONObject, games: List<Game>, random: Random = Random): Esmorga = when (phase) {
         Phase.TURN -> prepare(action, random)
-        Phase.MOVE -> if (action.has("arrived")) arrive(random) else this
+        Phase.MOVE -> if (ends(action)) arrive(random) else this
+        Phase.PRIZE -> if (ends(action)) resume(random) else this
         Phase.FORK -> choosePath(action, random)
         Phase.STAR -> when {
-            action.has("buy") -> change(current) { copy(coins = coins - STAR_PRICE, stars = stars + 1) }.note(Event.STAR).moveStars(listOf(side.square), random).resume(random)
+            action.has("buy") -> change(current) { copy(coins = coins - STAR_PRICE, stars = stars + 1) }.moveStars(listOf(side.square), random).show(Event.STAR)
             action.has("pass") -> resume(random)
             else -> this
         }
@@ -262,11 +276,15 @@ data class Esmorga(
             else -> if (action.has("next")) endTurn(games, random, again = surprise == Surprise.AGAIN) else this
         }
         Phase.GAME -> choices.getOrNull(action.optInt("play", -1))?.let { copy(phase = Phase.MINI, game = it, played = played + 1) } ?: this
-        Phase.REWARD -> if (!action.has("next")) this else if (tile == null) endRound() else endTurn(games, random)
+        Phase.REWARD -> if (!action.has("next")) this else if (tile == null) endRound(random) else endTurn(games, random)
         Phase.BONUS -> if (action.has("next")) award(bonuses.drop(1)) else this
         // Los minijuegos terminan con finishGame, finishDuel y finishQuiz.
         Phase.MINI, Phase.DUEL, Phase.QUIZ, Phase.END -> this
     }
+
+    /** El aviso de que ha terminado una animación lo mandan varios móviles: solo vale el primero de cada una. */
+    private fun ends(action: JSONObject) = action.has("arrived") && action.optInt("arrived", moves) == moves
+    private fun show(event: Event, side: Int = -1) = note(event, side).copy(phase = Phase.PRIZE, moves = moves + 1)
 
     private fun prepare(action: JSONObject, random: Random): Esmorga {
         if (action.has("roll")) return roll(1, random)
@@ -296,33 +314,35 @@ data class Esmorga(
     private fun advance(random: Random, first: Int? = null): Esmorga {
         val path = mutableListOf<Int>()
         var at = side.square
+        var coins = side.coins
         var steps = left
         while (steps > 0) {
             val next = if (path.isEmpty() && first != null) first else EsmorgaMap.next(at).singleOrNull() ?: break
             at = next
             path += at
             steps--
-            if (stops(at)) break
+            // Con lo que se cobra en la salida puede llegar para lo que venga después.
+            if (at == EsmorgaMap.START) coins += START_PASS_COINS
+            if (stops(at, coins)) break
         }
         if (path.isEmpty()) return if (steps > 0) copy(phase = Phase.FORK) else land(random)
         return copy(phase = Phase.MOVE, path = path, left = steps, moves = moves + 1)
     }
 
     /** Si al pasar por [spot] hay algo que decidir. En la última ronda ya no se podrían usar los objetos. */
-    private fun stops(spot: Int) = when {
-        spot in stars -> side.coins >= STAR_PRICE
-        board[spot] == Tile.SHOP -> !isLastRound && side.items.size < MAX_ITEMS && side.coins >= Item.entries.minOf { it.price }
-        board[spot] == Tile.WITCH -> side.coins >= WITCH_PRICE && sides.indices.any { it != current && sides[it].coins > 0 }
+    private fun stops(spot: Int, coins: Int = side.coins) = when {
+        spot in stars -> coins >= STAR_PRICE
+        board[spot] == Tile.SHOP -> !isLastRound && side.items.size < MAX_ITEMS && coins >= Item.entries.minOf { it.price }
+        board[spot] == Tile.WITCH -> awake && (coins > 0 || side.stars > 0)
         else -> false
     }
 
     private fun arrive(random: Random): Esmorga {
         val spot = path.last()
-        val stopped = stops(spot)
         var game = change(current) { copy(square = spot) }.copy(path = emptyList())
         for (passed in path) {
             if (passed == EsmorgaMap.START) game = game.change(current) { earn(START_PASS_COINS) }.note(Event.START, amount = START_PASS_COINS)
-            if (passed in stars && !(passed == spot && stopped)) game = game.note(Event.POOR, amount = STAR_PRICE)
+            if (passed in stars && game.side.coins < STAR_PRICE) game = game.note(Event.POOR, amount = STAR_PRICE)
             val trap = game.traps.find { it.spot == passed && it.side != current } ?: continue
             game = game.copy(traps = game.traps - trap)
             game = if (Item.SHIELD in game.side.items) {
@@ -332,7 +352,7 @@ data class Esmorga(
             }
         }
         // Tras caer en una trampa puede que ya no llegue el dinero.
-        if (!stopped || !game.stops(spot)) return game.resume(random)
+        if (!game.stops(spot)) return game.resume(random)
         return when {
             spot in stars -> game.copy(phase = Phase.STAR)
             board[spot] == Tile.SHOP -> game.copy(phase = Phase.SHOP, shop = Item.entries.shuffled(random).take(SHOP_ITEMS).sortedBy { it.price })
@@ -351,19 +371,29 @@ data class Esmorga(
         return paid.advance(random, next)
     }
 
+    /** Sigue el turno, salvo si hay algo que enseñar antes. */
+    private fun goOn(random: Random) = if (phase == Phase.PRIZE) this else resume(random)
+
     private fun curse(action: JSONObject, random: Random): Esmorga {
         val coins = action.optInt("rob", -1)
         val star = action.optInt("star", -1)
         return when {
-            isRival(coins) && sides[coins].coins > 0 -> {
+            isRival(coins) && sides[coins].coins > 0 && side.coins >= WITCH_PRICE -> {
                 val loot = WitchLoot.random(random)
                 change(current) { earn(-WITCH_PRICE) }.attack(coins) { pay(coins, current, loot).note(Event.ROBBED, coins, loot.coerceAtMost(sides[coins].coins)) }.resume(random)
             }
             isRival(star) && sides[star].stars > 0 && side.coins >= WITCH_STAR_PRICE ->
                 change(current) { earn(-WITCH_STAR_PRICE) }.attack(star) {
-                    change(star) { copy(stars = stars - 1) }.change(current) { copy(stars = stars + 1) }.note(Event.STAR_STOLEN, star)
-                }.resume(random)
-            action.has("pass") -> resume(random)
+                    change(star) { copy(stars = stars - 1) }.change(current) { copy(stars = stars + 1) }.show(Event.STAR_STOLEN, star)
+                }.goOn(random)
+            action.has("pass") -> attack(current) {
+                if (side.stars > 0 && (side.coins == 0 || random.nextInt(WITCH_STAR_ODDS) == 0)) {
+                    change(current) { copy(stars = stars - 1) }.show(Event.STAR_LOST)
+                } else {
+                    val loot = WitchLoot.random(random).coerceAtMost(side.coins)
+                    change(current) { earn(-loot) }.note(Event.CURSED, amount = loot)
+                }
+            }.goOn(random)
             else -> this
         }
     }
@@ -383,6 +413,7 @@ data class Esmorga(
             Tile.LOSE -> landed.change(current) { earn(-tileCoins).copy(badLuck = badLuck + 1) }
             Tile.GIFT -> landed.change(current) { copy(items = items + Item.entries.random(random)) }
             Tile.SURPRISE -> landed.surprised(Surprise.entries.random(random), random)
+            Tile.CHEST -> (ChestLoot.random(random) * TILE_COINS).let { loot -> landed.change(current) { earn(loot) }.note(Event.CHEST, amount = loot) }
             else -> landed
         }
     }
@@ -457,8 +488,8 @@ data class Esmorga(
         return next.copy(phase = Phase.GAME, current = last, tile = null, game = null, choices = pool.shuffled(random).take(2))
     }
 
-    private fun endRound(): Esmorga {
-        val next = fresh().copy(choices = emptyList())
+    private fun endRound(random: Random): Esmorga {
+        val next = fresh().copy(choices = emptyList(), awake = random.nextBoolean())
         if (!isLastRound) return next.copy(turn = turn + 1, current = 0)
         return next.award(if (bonus) Bonus.entries.filter { winnersOf(it).isNotEmpty() } else emptyList())
     }
@@ -490,10 +521,11 @@ fun startEsmorga(names: List<String>, options: EsmorgaOptions, random: Random = 
     options.bonus,
     // Lejos de la salida, para que no toquen en el primer turno.
     stars = EsmorgaMap.StarSpots.filter { it != 2 }.shuffled(random).take(STARS),
+    awake = random.nextBoolean(),
 )
 
 fun Esmorga.toJson(): JSONObject = JSONObject()
-    .put("names", JSONArray(names)).put("rounds", rounds).put("bonus", bonus).put("stars", JSONArray(stars)).put("turn", turn).put("current", current).put("phase", phase.name)
+    .put("names", JSONArray(names)).put("rounds", rounds).put("bonus", bonus).put("stars", JSONArray(stars)).put("awake", awake).put("turn", turn).put("current", current).put("phase", phase.name)
     .put("dice", JSONArray(dice)).put("left", left).put("path", JSONArray(path)).put("moves", moves).put("used", used).put("shop", JSONArray(shop.map { it.name }))
     .put("traps", JSONArray(traps.map { JSONObject().put("spot", it.spot).put("side", it.side) }))
     .put("notes", JSONArray(notes.map { JSONObject().put("event", it.event.name).put("side", it.side).put("amount", it.amount) }))
@@ -528,6 +560,7 @@ fun esmorgaFromJson(json: JSONObject) = Esmorga(
     json.getInt("rounds"),
     json.getBoolean("bonus"),
     json.getJSONArray("stars").ints(),
+    json.getBoolean("awake"),
     json.getInt("turn"),
     json.getInt("current"),
     Esmorga.Phase.valueOf(json.getString("phase")),

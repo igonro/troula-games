@@ -187,7 +187,7 @@ class BingoRoom(
                 if (carried > 0) hint("Hay $carried monedas de la ronda anterior en el bote.")
                 val mine = cards[player]
                 if (mine == null) {
-                    hint("Cada cartón cuesta $price monedas. Cuantos más tengas, más números tendrás que vigilar.")
+                    hint("Cada cartón cuesta $price monedas.")
                     options((1..MAX_CARDS).map { Cell(if (it == 1) "1 cartón" else "$it cartones", act("cards" to it), sub = "${it * price} monedas") })
                 } else {
                     mine.forEachIndexed { index, card -> ticket("Cartón ${index + 1}", "", TicketColors[index], COLUMNS, card.map { Cell(if (it == 0) "" else "$it") }, small = mine.size == MAX_CARDS) }
@@ -235,12 +235,12 @@ class BingoRoom(
         }
         if (drawn == 0) {
             big("¡Empezamos!")
-            hint("Toca en tus cartones los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo. Si te equivocas, tócalo otra vez para quitarlo.")
+            hint("Marca los números según salgan. Toca otra vez para desmarcar.")
         } else {
             val before = if (history) balls.take(drawn - atOnce).takeLast(6).reversed() else emptyList()
             balls(last, "Bola $drawn de ${balls.size}" + if (full) "\n$prizeLine" else "", BallColors[drawn / atOnce % BallColors.size], before, small = own.size == MAX_CARDS)
         }
-        if (drawn == balls.size) progress("Han salido todas. ¡Repasa tus cartones! ${secondsIn(ticks)} s", ticks, ticksIn(LAST_BALL_SECONDS))
+        if (drawn == balls.size) progress("Han salido todas. Repasa tus cartones (${secondsIn(ticks)} s)", ticks, ticksIn(LAST_BALL_SECONDS))
         if (!full) hint(prizeLine)
         own.forEachIndexed { index, card ->
             val left = card.count { it != 0 && it !in marks[player] }

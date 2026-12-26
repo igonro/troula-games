@@ -70,9 +70,13 @@ class EsmorgaTest {
         assertEquals(1 to 25 - STAR_PRICE, bought.side.stars to bought.side.coins)
         // La estrella se va a otro sitio, que no puede estar justo delante.
         assertEquals(2, bought.stars.toSet().size)
-        assertTrue(bought.stars.none { it in setOf(2, 5) })
-        assertEquals(Phase.MOVE to listOf(3, 4), bought.phase to bought.path)
-        assertEquals(Phase.LAND, bought.send("arrived").phase)
+        assertTrue(2 !in bought.stars)
+        // Primero se celebra. El aviso de otra animación no vale.
+        assertEquals(Phase.PRIZE to Event.STAR, bought.phase to bought.notes.last().event)
+        assertSame(bought, bought.send("arrived", offered.moves))
+        val walking = bought.send("arrived", bought.moves)
+        assertEquals(Phase.MOVE to listOf(3, 4), walking.phase to walking.path)
+        assertEquals(Phase.LAND, walking.send("arrived").phase)
 
         val passed = offered.send("pass")
         assertEquals(0 to 25, passed.side.stars to passed.side.coins)
@@ -85,9 +89,9 @@ class EsmorgaTest {
 
     @Test
     fun choosesTheWayAtForks() {
-        val fork = board(Tile.DUEL, ana.copy(square = 2), leo).walk(5)
+        val fork = board(Tile.DUEL, ana.copy(square = 2), leo).walk(6)
         assertEquals(Phase.FORK to 3, fork.phase to fork.left)
-        assertEquals(listOf(5, 9), fork.routes)
+        assertEquals(listOf(6, 12), fork.routes)
         assertSame(fork, fork.send("path", 2))
         // Por la playa hay otro cruce: la barca, que se paga.
         val port = fork.send("path", 0).send("arrived")
@@ -97,19 +101,23 @@ class EsmorgaTest {
         assertEquals(10 - BOAT_PRICE, sailed.side.coins)
         val broke = port.copy(sides = listOf(port.side.copy(coins = BOAT_PRICE - 1), leo))
         assertSame(broke, broke.send("path", 1))
-        assertEquals(listOf(9, 10, 11), fork.send("path", 1).path)
+        assertEquals(listOf(12, 13, 14), fork.send("path", 1).path)
     }
 
     @Test
     fun passingTheStartPays() {
-        val lap = board(Tile.DUEL, ana.copy(square = 39), leo).walk(2)
+        val lap = board(Tile.DUEL, ana.copy(square = 50), leo).walk(2)
         assertEquals(1 to 10 + START_PASS_COINS, lap.side.square to lap.side.coins)
         assertEquals(listOf(Event.START), lap.notes.map { it.event })
+        // Lo que se cobra en la salida ya cuenta para la estrella que hay después.
+        val star = board(Tile.DUEL, ana.copy(square = 50, coins = STAR_PRICE - START_PASS_COINS), leo, stars = listOf(2, 33)).walk(6)
+        assertEquals(Phase.STAR to STAR_PRICE, star.phase to star.side.coins)
+        assertEquals(1, star.send("buy").side.stars)
     }
 
     @Test
     fun shopsSellOneItem() {
-        val start = board(Tile.DUEL, ana.copy(square = 9, coins = 20), leo).let { it.copy(board = it.board.toMutableList().apply { this[11] = Tile.SHOP }) }
+        val start = board(Tile.DUEL, ana.copy(square = 12, coins = 20), leo).let { it.copy(board = it.board.toMutableList().apply { this[14] = Tile.SHOP }) }
         val shop = start.walk(4)
         assertEquals(Phase.SHOP, shop.phase)
         assertEquals(3, shop.shop.size)
@@ -120,12 +128,12 @@ class EsmorgaTest {
         assertEquals(Phase.MOVE, bought.phase)
         // En la última ronda ya no serviría de nada comprar.
         assertEquals(Phase.LAND, start.copy(rounds = 1).walk(4).phase)
-        assertEquals(Phase.LAND, start.copy(sides = listOf(ana.copy(square = 9, coins = 2), leo)).walk(4).phase)
+        assertEquals(Phase.LAND, start.copy(sides = listOf(ana.copy(square = 12, coins = 2), leo)).walk(4).phase)
     }
 
     @Test
     fun theWitchTakesCoinsOrStars() {
-        val start = board(Tile.DUEL, ana.copy(square = 26, coins = 30), leo.copy(coins = 20, stars = 2)).let { it.copy(board = it.board.toMutableList().apply { this[EsmorgaMap.WITCH] = Tile.WITCH }) }
+        val start = board(Tile.DUEL, ana.copy(square = 35, coins = 30), leo.copy(coins = 20, stars = 2)).let { it.copy(awake = true, board = it.board.toMutableList().apply { this[EsmorgaMap.WITCH] = Tile.WITCH }) }
         val witch = start.walk(1)
         assertEquals(Phase.WITCH, witch.phase)
         assertSame(witch, witch.send("rob", 0))
@@ -135,9 +143,27 @@ class EsmorgaTest {
         assertEquals(Phase.LAND, robbed.phase)
         val stolen = witch.send("star", 1)
         assertEquals(listOf(1, 1), stolen.sides.map { it.stars })
+        assertEquals(Phase.PRIZE to Phase.LAND, stolen.phase to stolen.send("arrived").phase)
         assertEquals(30 - WITCH_STAR_PRICE, stolen.side.coins)
         val poor = witch.copy(sides = listOf(witch.side.copy(coins = WITCH_STAR_PRICE - 1), witch.sides[1]))
         assertSame(poor, poor.send("star", 1))
+
+        // Si no se le paga, se lo lleva de quien pasa. Dormida, no hace nada.
+        val cursed = witch.send("pass")
+        assertTrue(30 - cursed.side.coins in 4..9)
+        assertEquals(listOf(Event.CURSED), cursed.notes.map { it.event })
+        val starless = witch.copy(sides = listOf(witch.side.copy(coins = 0, stars = 1), witch.sides[1])).send("pass")
+        assertEquals(Triple(Phase.PRIZE, Event.STAR_LOST, 0), Triple(starless.phase, starless.notes.last().event, starless.side.stars))
+        val safe = witch.copy(sides = listOf(witch.side.copy(items = listOf(Item.SHIELD)), witch.sides[1])).send("pass")
+        assertEquals(30 to emptyList<Item>(), safe.side.coins to safe.side.items)
+        assertEquals(Phase.LAND, start.copy(awake = false).walk(1).phase)
+    }
+
+    @Test
+    fun theChestIsWorthTheRisk() {
+        val chest = board(Tile.CHEST, ana, leo).walk(1)
+        assertTrue(chest.side.coins - 10 in 3 * TILE_COINS..6 * TILE_COINS)
+        assertEquals(chest.side.coins - 10, chest.notes.last().amount)
     }
 
     @Test
@@ -280,7 +306,7 @@ class EsmorgaTest {
         val action = JSONObject()
         return when (game.phase) {
             Phase.TURN -> game.usable.randomOrNull(random)?.takeIf { random.nextBoolean() }?.let { action.put("use", it.name).put("target", other).put("value", DieFaces.random(random)) } ?: action.put("roll", true)
-            Phase.MOVE -> action.put("arrived", true)
+            Phase.MOVE, Phase.PRIZE -> action.put("arrived", game.moves)
             Phase.FORK -> action.put("path", if (EsmorgaMap.toll(game.side.square, game.routes[1]) > game.side.coins) 0 else random.nextInt(2))
             Phase.STAR -> action.put(if (random.nextInt(4) > 0) "buy" else "pass", true)
             Phase.SHOP -> game.shop.filter { it.price <= game.side.coins }.randomOrNull(random)?.let { action.put("buy", it.name) } ?: action.put("pass", true)

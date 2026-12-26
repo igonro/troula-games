@@ -199,13 +199,13 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             sound(if (skullOf >= 0) "boom" else "hit", moves)
             if (skullOf >= 0) {
                 big("$SKULL ¡Calavera de ${names[skullOf]}!")
-                hint("${names[bidder]} quería levantar $bid y pierde una carta para siempre.${if (hands[bidder].size == 0) " Se ha quedado sin ninguna." else ""}")
+                hint("${names[bidder]} pierde una carta.${if (hands[bidder].size == 0) " Queda fuera." else ""}")
             } else {
                 big("$FLOWER ¡${names[bidder]} lo consigue!")
-                hint("Ha levantado ${if (bid == 1) "una flor" else "$bid flores"} sin encontrar una calavera. Con $WINS estrellas se gana.")
+                hint("Suma 1 estrella (${if (bid == 1) "1 flor" else "$bid flores"}). Se gana con $WINS.")
             }
             table(player, flips = false)
-            if (winner >= 0) hint("¡${names[winner]} gana la partida!")
+            if (winner >= 0) hint("Gana ${names[winner]}")
             if (player == 0) main(if (winner >= 0) "Ver resultado" else "Siguiente ronda", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
         }
@@ -219,7 +219,7 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
             hand.size == 0 -> wait("Ya no te quedan cartas")
             phase == Phase.FIRST -> together(player, "Pon una carta boca abajo")
             phase == Phase.FLIP -> if (player == bidder) you("Levanta ${bid - flipped} más: toca un montón") else wait("${names[bidder]} levanta cartas")
-            phase == Phase.BID && player == bidder -> wait("Tu apuesta es la más alta. ${names[active]} la sube o se planta")
+            phase == Phase.BID && player == bidder -> wait("Llevas la apuesta más alta. Decide ${names[active]}")
             phase == Phase.BID && player in passed -> wait("Te has plantado. Decide ${names[active]}")
             else -> turn(player, order, if (phase == Phase.PLACE) "pon otra carta o apuesta" else "sube o plántate")
         }

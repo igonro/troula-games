@@ -2,9 +2,31 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- En el castro de la isla hay un cofre con entre 9 y 18 monedas. Está justo detrás de la meiga.
+- La meiga ahora duerme o está despierta. Con los ojos cerrados se pasa sin peligro. Despierta, o le pagas para que robe a otro o te roba a ti.
+- Conseguir una estrella tiene su propia celebración. Perderla, también.
+- Un silbato avisa del minijuego de cada ronda y del final de la partida.
+- En Garabato, si alguien acierta de viva voz, quien dibuja puede marcarlo.
+- Durante la partida se puede tocar a cualquiera de la lista de jugadores y abrir su perfil de X. También desde el navegador.
+
 ### 🚀 Mejoras
 
 - De la A a la Z tiene ahora más de 1.900 definiciones, seis veces más que antes, para jugar muchos roscos sin que se repitan.
+- La isla del Modo Esmorga es más grande y sus dibujos se ven más nítidos. Las sombras son más reales y acompañan a cada salto.
+- El dado rueda y bota de verdad, y todos los sonidos son nuevos.
+- Las instrucciones y los textos de toda la aplicación van más al grano.
+- La cabecera de las partidas ocupa menos. El botón de la izquierda es una X cuando cierra la partida.
+
+### 🐛 Correcciones
+
+- En Colores tramposos, toda la tarjeta es del color que hay que mirar, no solo el borde.
+- Si las monedas de la salida te llegan para la estrella siguiente, ya puedes comprarla.
+- La barca ya no se mete en tierra: se queda en el agua y el personaje baja de un salto.
+- Cuando salta un personaje, los demás ya no saltan con él.
+- Tras un duelo salen solo los dos que lo han jugado, sin podio.
+- Las gafas ya no tapan el flequillo.
 
 ## [0.42.0] - 2026-12-26
 

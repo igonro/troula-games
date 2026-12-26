@@ -115,7 +115,7 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
         if (solved) {
             val right = guesses.filterValues(::fits).keys.sorted()
             sound(if (player in right || onePhone && right.isNotEmpty()) "hit" else "foul", "solved$turn")
-            big(if (onePhone) (if (right.isEmpty()) "No va ahí" else "¡Muy bien, ${names[right.single()]}!") else if (player in right) "¡Bien colocada!" else if (player in guesses) "No iba ahí" else "Sin responder")
+            big(if (onePhone) (if (right.isEmpty()) "No va ahí" else "Acierto de ${names[right.single()]}") else if (player in right) "Bien colocada" else if (player in guesses) "No iba ahí" else "Sin responder")
             if (!onePhone) hint(if (right.isEmpty()) "No ha acertado nadie." else "${if (right.size == 1) "Acierta" else "Aciertan"} ${right.names()}.")
             // La tarjeta nueva viaja a su sitio de la línea.
             timeline((line + card).sortedBy { it.value }.map { Cell(shown(it), color = CardColor, mark = if (it === card) Mark.RIGHT else Mark.NONE, says = if (it === card) "${shown(it)}, la nueva" else "") }, ends.first, ends.second)

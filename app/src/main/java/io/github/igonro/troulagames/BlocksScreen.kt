@@ -192,7 +192,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "big" -> Headline(text)
         "title" -> Text(text, Modifier.fillMaxWidth().semantics { heading() }, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
         "hint" -> Hint(text)
-        "card" -> WordCard(text, block.color() ?: MaterialTheme.colorScheme.surfaceContainerHighest, if (block.color() == null) MaterialTheme.colorScheme.onSurface else Ink) {
+        "card" -> WordCard(text, block.color() ?: MaterialTheme.colorScheme.surfaceContainerHighest, if (block.color() == null) MaterialTheme.colorScheme.onSurface else Ink, paper = block.color()?.takeIf { block.getBoolean("filled") } ?: CardPaper) {
             val sub = block.getString("sub")
             if (sub.isNotEmpty()) Text(sub, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         }

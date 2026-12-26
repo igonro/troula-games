@@ -103,6 +103,7 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
         RoomMinis,
         play.send,
         play.onLeave,
+        me = play.you,
         endActions = { RoomEndActions(play) },
         waiting = if (canAct) {
             null

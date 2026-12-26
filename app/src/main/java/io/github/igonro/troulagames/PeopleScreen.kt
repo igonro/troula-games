@@ -106,7 +106,7 @@ fun PersonDialog(party: Party, state: RoomState, index: Int, onDismiss: () -> Un
                     if (portrait.photo != null) Face(portrait, sideColor(index % SideCount), 88.dp)
                 }
                 if (player.handle.isNotEmpty()) {
-                    TextButton({ context.openBrowser("https://x.com/${player.handle}") }) { Text("𝕏 @${player.handle}") }
+                    SecondaryButton(stringResource(R.string.person_x, player.handle), { context.openBrowser("https://x.com/${player.handle}") })
                     Text(stringResource(R.string.person_x_unverified), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall)
                 }
                 if (host == null || index == 0) return@Column

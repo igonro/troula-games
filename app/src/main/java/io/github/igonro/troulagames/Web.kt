@@ -99,6 +99,7 @@ val WebStrings = mapOf(
     "dibuja_draws" to R.string.dibuja_draws,
     "dibuja_you" to R.string.dibuja_you,
     "dibuja_guess" to R.string.dibuja_guess,
+    "dibuja_spoken" to R.string.dibuja_spoken,
     "dibuja_guessed" to R.string.dibuja_guessed,
     "dibuja_points" to R.string.dibuja_points,
     "done" to R.string.done,
@@ -284,6 +285,9 @@ val WebStrings = mapOf(
     "esmorga_game" to R.string.esmorga_game,
     "esmorga_game_waiting" to R.string.esmorga_game_waiting,
     "esmorga_game_yours" to R.string.esmorga_game_yours,
+    "esmorga_round_game" to R.string.esmorga_round_game,
+    "esmorga_over" to R.string.esmorga_over,
+    "esmorga_duel_result" to R.string.esmorga_duel_result,
     "esmorga_map_close" to R.string.esmorga_map_close,
     "esmorga_map_whole" to R.string.esmorga_map_whole,
     "esmorga_moving" to R.string.esmorga_moving,
@@ -297,17 +301,26 @@ val WebStrings = mapOf(
     "esmorga_star_far" to R.string.esmorga_star_far,
     "esmorga_star_here" to R.string.esmorga_star_here,
     "esmorga_star_offer" to R.string.esmorga_star_offer,
+    "esmorga_star_won" to R.string.esmorga_star_won,
+    "esmorga_star_taken" to R.string.esmorga_star_taken,
+    "esmorga_star_gone" to R.string.esmorga_star_gone,
+    "esmorga_star_thief" to R.string.esmorga_star_thief,
+    "esmorga_star_witch" to R.string.esmorga_star_witch,
+    "esmorga_star_count" to R.string.esmorga_star_count,
     "esmorga_witch" to R.string.esmorga_witch,
     "esmorga_witch_coins" to R.string.esmorga_witch_coins,
     "esmorga_witch_help" to R.string.esmorga_witch_help,
     "esmorga_witch_star" to R.string.esmorga_witch_star,
     "esmorga_witch_who" to R.string.esmorga_witch_who,
+    "esmorga_witch_awake" to R.string.esmorga_witch_awake,
+    "esmorga_witch_pass" to R.string.esmorga_witch_pass,
     "avatar_color" to R.string.avatar_color,
     "avatar_option" to R.string.avatar_option,
     "avatar_random" to R.string.avatar_random,
     "avatar_title" to R.string.avatar_title,
     "avatar_turn" to R.string.avatar_turn,
     "person_offline" to R.string.person_offline,
+    "person_x" to R.string.person_x,
     "person_x_unverified" to R.string.person_x_unverified,
     "profile_change" to R.string.profile_change,
     "profile_edit_avatar" to R.string.profile_edit_avatar,
@@ -374,7 +387,7 @@ private fun webData(resources: Resources): JSONObject {
     val games = JSONObject()
     val icons = JSONObject().put("STAR", vectorIcon(resources, R.drawable.ic_star)).put("COIN", vectorIcon(resources, R.drawable.ic_coin))
         .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
-        .put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close))
+        .put("WHISTLE", vectorIcon(resources, R.drawable.ic_whistle)).put("GROUP", vectorIcon(resources, R.drawable.ic_group)).put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close))
     // Los demás se pintan de un solo color.
     val dieColors = JSONArray(listOf(Ink.css(), Color.White.css()))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
@@ -401,6 +414,7 @@ private fun webData(resources: Resources): JSONObject {
         .put("looks", looksData(resources))
         .put("island", islandData())
         .put("codes", codes)
+        .put("sounds", JSONObject(Sound.entries.associate { sound -> sound.name to JSONObject().put("vibration", sound.vibrationMs).put("tones", JSONArray(sound.tones.map { JSONArray(listOf(it.from, it.to, it.ms, it.voice.name)) })) }))
         .put("ideas", JSONArray(resources.openRawResource(R.raw.frases).bufferedReader().useLines { parseDeck(it) }.values.flatten().map(::cardTitle)))
         .put(
             "limits",
@@ -419,7 +433,7 @@ private fun partyData(resources: Resources): JSONObject {
         .put("tiles", JSONObject(Tile.entries.associate { it.name to texts(it.title, it.help) }))
         .put("items", JSONObject(Item.entries.associate { it.name to texts(it.title, it.help).put("icon", it.icon).put("price", it.price).put("target", it.needsTarget) }))
         .put("events", JSONObject(Event.entries.associate { it.name to resources.getString(it.text) }))
-        .put("routes", JSONObject(Route.entries.associate { "${it.first}" to texts(it.title, it.help).put("icon", it.icon) }))
+        .put("routes", JSONObject(Route.entries.associate { "${it.first}" to texts(it.title, it.help).put("icon", it.icon).apply { if (it == Route.CASTRO) put("asleep", resources.getString(R.string.route_castro_asleep)) } }))
         .put("surprises", JSONObject(Surprise.entries.associate { it.name to resources.getString(it.text) }))
         .put("bonuses", JSONObject(Bonus.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("icon", bonusIcons[it]) }))
         .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to JSONArray(listOf(false, true).map { resources.getString(mini.help(it)) }) }))
@@ -443,6 +457,10 @@ private fun islandData(): JSONObject {
         .put("spots", JSONArray(EsmorgaMap.spots.map { JSONObject().put("x", it.x).put("y", it.y).put("next", JSONArray(it.next.toList())) }))
         .put("port", EsmorgaMap.PORT).put("landing", EsmorgaMap.LANDING)
         .put("shore", outline(EsmorgaMap.shore)).put("sand", outline(EsmorgaMap.sand)).put("woods", outline(EsmorgaMap.woods)).put("cliff", outline(EsmorgaMap.cliff))
+        .put("witch", EsmorgaMap.WITCH).put("chest", EsmorgaMap.CHEST)
+        .put("world", JSONObject().put("x", EsmorgaMap.LEFT).put("y", EsmorgaMap.TOP).put("width", EsmorgaMap.WIDTH).put("height", EsmorgaMap.HEIGHT))
+        // La ruta de la barca, punto a punto.
+        .put("route", JSONArray((0..40).map { EsmorgaMap.sail(it / 40f) }.map { JSONArray(listOf(it.first, it.second)) }))
         .put("decor", JSONArray(EsmorgaMap.decor.map { JSONObject().put("name", it.name).put("x", it.x).put("y", it.y) }))
         .put("tiles", JSONObject(TileColors.entries.associate { it.key.name to Color(it.value).css() }))
 }

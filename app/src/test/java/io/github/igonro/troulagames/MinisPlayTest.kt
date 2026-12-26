@@ -149,7 +149,7 @@ class MinisPlayTest : PlayTest() {
 
     /** Los dilemas salen al azar, así que se toca por su posición: la primera opción va antes del botón de cambiar. */
     private fun tapFirstOption() =
-        rule.onAllNodes(hasClickAction() and !hasContentDescription("Volver") and !hasContentDescription("Cómo se juega")).onFirst().performClick()
+        rule.onAllNodes(hasClickAction() and !hasContentDescription("Salir") and !hasContentDescription("Cómo se juega")).onFirst().performClick()
 
     @Test
     fun guessesWhatSomeonePrefers() {

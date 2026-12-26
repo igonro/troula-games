@@ -8,12 +8,13 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 
 **2–10 · Individual o por equipos · 1 o varios móviles.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
 
-- **Mapa.** Una isla de 40 casillas con cuatro cruces. Cada zona tiene su carácter, aunque las casillas se barajen en cada partida: la playa es tranquila y tiene una barca que ataja por 3 monedas, el pueblo es más largo pero tiene tienda, el bosque está lleno de sorpresas y calaveras, y por el castro se pasa por la meiga.
+- **Mapa.** Una isla de 51 casillas con cuatro cruces. Cada zona tiene su carácter, aunque las casillas se barajen en cada partida: la playa es tranquila y tiene una barca que ataja por 3 monedas, el pueblo es más largo pero tiene tienda, el bosque está lleno de sorpresas y calaveras, y por el castro se pasa por la meiga y se llega al cofre.
 - **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. También se puede ver la isla entera.
 - **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo a cuántas casillas queda la estrella por cada uno.
 - **Estrellas.** Siempre hay dos en el mapa y cuestan 12 monedas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las monedas desempatan.
 - **Tiendas.** Hay dos y basta con pasar por ellas. Se llevan hasta tres objetos: dado doble, dado trucado, caldero de caracoles, guante de ladrón, cepo, ristra de ajos y taxi.
-- **La meiga.** Al pasar por el castro, por 3 monedas quita entre 4 y 9 a un rival, y por 20 le roba una estrella.
+- **La meiga.** Vive en el castro. En cada ronda puede estar dormida, y entonces se pasa sin más, o despierta. Despierta, por 5 monedas quita entre 4 y 9 a un rival y por 20 le roba una estrella. Si no se le paga, se lo quita a quien pasa: entre 4 y 9 monedas o, una de cada cuatro veces, una estrella.
+- **El cofre.** Está justo detrás de la meiga y da entre 9 y 18 monedas, de tres a seis veces lo que una casilla normal, para que el camino peligroso compense.
 - **Casillas.** Dan o quitan 3 monedas, regalan un objeto, esconden una sorpresa, abren un duelo de reflejos o hacen una pregunta de 8 monedas. Con un móvil por persona, los rivales deciden si la respuesta vale. Si no se puede hablar, sale con opciones.
 - **Ronda.** Al terminar los turnos se juega un minijuego. Elige entre dos quien va último, para que pueda remontar.
 - **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Se juega uno por ronda. Quien no pueda hablar con los demás puede quitar «Podemos hablar», y solo salen los que se juegan en silencio.

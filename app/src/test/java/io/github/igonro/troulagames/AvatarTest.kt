@@ -19,8 +19,8 @@ class AvatarTest {
     @Test
     fun everyOptionCanBeDrawn() {
         val plain = Avatar("0".repeat(Feature.entries.size))
-        for (feature in Feature.entries) for (value in 0 until feature.options) for (facing in Facing.entries) for (jumping in listOf(false, true)) {
-            val image = sprites.avatar(plain.with(feature, value), facing, jumping)
+        for (feature in Feature.entries) for (value in 0 until feature.options) for (facing in Facing.entries) for (pose in Pose.entries) {
+            val image = sprites.avatar(plain.with(feature, value), facing, pose)
             assertEquals(SPRITE_WIDTH, image.width)
         }
     }

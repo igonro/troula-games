@@ -168,7 +168,7 @@ fun PlayScreen(
     // Leer las instrucciones también detiene el tiempo.
     CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading), LocalCheer provides { asked = it }, LocalClock provides clock) {
         Box(Modifier.fillMaxSize()) {
-            PlayFrame(game, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, actions, content)
+            PlayFrame(game, closes = playing || step != null, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, actions, content)
             if (party.isNotEmpty() && party != done && !reduced) Confetti(party) { done = party }
         }
     }
@@ -247,6 +247,8 @@ private val lastFill = mutableMapOf<Pair<Dp, Dp>, Dp>()
 @Composable
 private fun PlayFrame(
     game: Game,
+    /** Si el primer botón cierra la partida. Si no, vuelve a la ficha del juego. */
+    closes: Boolean,
     step: Any?,
     team: Int?,
     turn: Turn?,
@@ -267,25 +269,27 @@ private fun PlayFrame(
                     Row(
                         Modifier
                             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
-                            .padding(4.dp),
+                            .padding(horizontal = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        BackButton(leave)
+                        // Un poco más pequeños que los de otras pantallas: aquí el sitio es para el juego.
+                        val slim = Modifier.size(42.dp)
+                        if (closes) IconButton(leave, slim) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.leave_confirm)) } else BackButton(leave, slim)
                         // Con el reloj en marcha, el icono le deja el sitio.
-                        if (LocalClock.current.value == null) Box(Modifier.padding(start = 4.dp).size(32.dp).background(game.color, CircleShape), Alignment.Center) {
-                            GameIcon(game.icon, Modifier.size(22.dp), Ink)
+                        if (LocalClock.current.value == null) Box(Modifier.padding(start = 4.dp).size(28.dp).background(game.color, CircleShape), Alignment.Center) {
+                            GameIcon(game.icon, Modifier.size(19.dp), Ink)
                         }
                         Text(
                             stringResource(game.title),
-                            Modifier.weight(1f).padding(start = 12.dp).semantics { heading() },
-                            autoSize = TextAutoSize.StepBased(14.sp, 22.sp, 1.sp),
+                            Modifier.weight(1f).padding(start = 10.dp).semantics { heading() },
+                            autoSize = TextAutoSize.StepBased(13.sp, 19.sp, 1.sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.titleLarge,
                         )
                         ClockPill()
-                        LocalShowPeople.current?.let { IconButton(it) { Icon(painterResource(R.drawable.ic_group), stringResource(R.string.lobby_players)) } }
-                        IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
+                        LocalShowPeople.current?.let { IconButton(it, slim) { Icon(painterResource(R.drawable.ic_group), stringResource(R.string.lobby_players)) } }
+                        IconButton(onHelp, slim) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
                     }
                 }
                 LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
@@ -429,7 +433,7 @@ private fun ClockPill() {
     Row(
         Modifier
             .background(if (clock.low) Color(0xFFFF6B5E) else SoonColor, RoundedCornerShape(50))
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(horizontal = 12.dp, vertical = 2.dp)
             .clearAndSetSemantics { contentDescription = clock.says },
         Arrangement.spacedBy(6.dp),
         Alignment.CenterVertically,
@@ -515,9 +519,9 @@ fun OptionCard(
 
 /** Carta con una palabra grande, que encoge si no cabe. */
 @Composable
-fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, deal: Boolean = true, small: Boolean = false, details: @Composable ColumnScope.() -> Unit = {}) {
+fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, deal: Boolean = true, small: Boolean = false, paper: Color = CardPaper, details: @Composable ColumnScope.() -> Unit = {}) {
     // Una carta de papel con el marco del color del juego, igual con los dos temas. Cada carta nueva llega a la mesa.
-    Box(Modifier.dealt("word:$word", deal).fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(CardPaper, RoundedCornerShape(14.dp))) {
+    Box(Modifier.dealt("word:$word", deal).fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(paper, RoundedCornerShape(14.dp))) {
         MaterialTheme(PaperColors, typography = MaterialTheme.typography) {
             CompositionLocalProvider(LocalContentColor provides Ink) {
                 Column(Modifier.fillMaxWidth().padding(if (small) 8.dp else 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {

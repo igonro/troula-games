@@ -349,7 +349,7 @@ class EsmorgaRoomTest {
                     assertEquals(game.phase, state().phase)
                     room.send(0, "next")
                 }
-                Esmorga.Phase.MOVE -> room.send(game.active, "arrived")
+                Esmorga.Phase.MOVE, Esmorga.Phase.PRIZE -> room.send(game.active, "arrived")
                 else -> room.act(game.active, esmorgaPlan(game, random)!!)
             }
         }

@@ -23,12 +23,12 @@ body { margin: 0; background: var(--background); color: var(--text); font: 17px/
 #app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 header {
   background: var(--background); display: flex; align-items: center;
-  padding: calc(8px + env(safe-area-inset-top)) 12px 8px 20px; min-height: 56px;
+  padding: env(safe-area-inset-top) 8px 0 16px; min-height: 44px; gap: 4px;
 }
 header h1 { flex: 1; margin: 0; }
-.badge { width: 32px; height: 32px; margin-right: 12px; border-radius: 50%; background: var(--game); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.badge { width: 28px; height: 28px; margin-right: 6px; border-radius: 50%; background: var(--game); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 h1, h2, .big { font-family: Lilita, sans-serif; font-weight: normal; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
-h1 { font-size: 22px; }
+h1 { font-size: 19px; }
 h2 { font-size: 21px; }
 .big { font-size: 34px; text-align: center; }
 main, footer { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
@@ -62,7 +62,7 @@ button.main { background: var(--primary); color: var(--on-primary); border-color
 button.text { border: 0; color: var(--primary); min-height: 44px; }
 button.struck { text-decoration: line-through; }
 button.small { width: auto; min-height: 44px; }
-button.help { width: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 2px solid; color: inherit; font-size: 20px; }
+button.help { width: 38px; min-height: 38px; padding: 0; border-radius: 50%; border: 0; color: inherit; font-size: 20px; display: flex; align-items: center; justify-content: center; }
 button.answer { background: var(--panel); border: 0; text-align: left; font-weight: normal; }
 button:disabled { opacity: .45; }
 button.answer:disabled { opacity: 1; color: var(--text); }
@@ -145,6 +145,19 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .mapcard { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; padding: 9px 14px; border-radius: 16px; background: #241552E6; color: #fff; font-size: 15px; line-height: 1.3; }
 .mapcard b { font: 21px/1.15 Lilita, sans-serif; }
 .mapcard em { font-style: normal; color: #FFCB3D; }
+.moment { position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(#6A4BD0, #1A0F45); animation: appear .2s; }
+.moment.lost { background: radial-gradient(#4A1530, #0B0610); }
+.moment canvas { position: static; flex: 1; min-height: 0; }
+.moment > div { padding: 12px 14px; background: #120A2EB3; color: #fff; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.moment b { font: 24px/1.15 Lilita, sans-serif; color: #FFCB3D; }
+.moment.lost b { color: #FF9A9A; }
+.notice { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0000008C; animation: appear .2s; }
+.notice > div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 24px; border-radius: 24px; background: #FFCB3D; color: #1B1240; text-align: center; transform: rotate(-3deg); animation: slam .5s cubic-bezier(.3, 1.9, .5, 1); }
+.notice b { font: 28px/1.15 Lilita, sans-serif; }
+.notice svg { animation: shiver .09s 9 alternate; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes slam { from { transform: rotate(-20deg) scale(0); } }
+@keyframes shiver { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 .sides { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: 4px; }
 .sides > div { display: flex; align-items: center; gap: 5px; padding: 4px; border: 2px solid transparent; border-radius: 12px; background: #2A2058; color: #fff; line-height: 1.2; }
 .sides > .turn { justify-content: flex-start; background: #4A3A8C; border-color: var(--side); }
@@ -717,7 +730,7 @@ button.seated { background: none; color: inherit; font: inherit; min-height: 0; 
 <script>
 'use strict'
 // Textos y juegos de la aplicación, que rellena el móvil anfitrión.
-const { t, games, codes, pens, ideas, limits, version, icons, party, looks, island } = /*DATA*/null
+const { t, games, codes, pens, ideas, limits, version, icons, party, looks, island, sounds } = /*DATA*/null
 
 // ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
 
@@ -831,8 +844,8 @@ function dotted(width, height, colors) {
 }
 const drawings = {}
 /** Un personaje visto desde «down», «side» o «up», dibujado una sola vez. */
-function avatarDrawing(code, view = 'down', jumping = false) {
-  const key = code + view + jumping
+function avatarDrawing(code, view = 'down', pose = 'STAND') {
+  const key = code + view + pose
   if (drawings[key]) return drawings[key]
   const look = name => pick(code, name), hair = 'hair' + look('HAIR')
   const palette = hairColor => {
@@ -850,14 +863,24 @@ function avatarDrawing(code, view = 'down', jumping = false) {
   const dyed = (x, y) => streak === 1 ? y >= 14 || y <= 3 : streak === 2 ? view === 'up' ? x < 12 : x >= 12 : streak === 3 && view !== 'up' && x >= 7 && x <= 9
   const pixels = Array(24 * 32).fill('')
   const names = [
-    view !== 'up' && `${hair}.${view}.back`, `${jumping ? 'jump' : 'legs'}${look('LEGS')}.${view}`, `top${look('TOP')}.${view}`, `head.${view}`, `mark${look('MARK')}.${view}`, `mouth${look('MOUTH')}.${view}`,
-    `beard${look('BEARD')}.${view}`, `eyes${look('EYES')}.${view}`, `${hair}.${view}`, `ear${look('EARRING')}.${view}`, `glasses${look('GLASSES')}.${view}`, `hat${look('HAT')}.${view}`,
+    view !== 'up' && `${hair}.${view}.back`, `${pose === 'JUMP' ? 'jump' : 'legs'}${look('LEGS')}.${view}`, `top${look('TOP')}.${view}`, `head.${view}`, `mark${look('MARK')}.${view}`, `mouth${look('MOUTH')}.${view}`,
+    `beard${look('BEARD')}.${view}`, `eyes${look('EYES')}.${view}`, `glasses${look('GLASSES')}.${view}`, `${hair}.${view}`, `ear${look('EARRING')}.${view}`, `hat${look('HAT')}.${view}`,
   ]
+  const arms = []
   for (const name of names) if (layers[name]) eachPixel(layers[name], (x, y, letter) => {
     const at = y * 24 + x
+    // Los brazos son los lados de la ropa: para levantarlos se ponen boca abajo, abriéndose, y se dejan para el final.
+    if (pose === 'CHEER' && name.startsWith('top') && y >= 22 && (x <= 7 || x >= 16)) {
+      const up = y - 22, out = Math.min(4, 1 + up), side = Math.min(23, Math.max(0, x <= 7 ? x - out : x + out))
+      // Cada fila va dos veces, para que lleguen por encima de la cabeza.
+      for (const row of [23, 22]) arms.push([(row - 2 * up) * 24 + side, plain[letter]])
+      if ((x === 7 || x === 16) && y <= 26) pixels[at] = plain.K
+      return
+    }
     // La «x» borra el pelo que aplasta el sombrero y la «c» es un cristal.
     pixels[at] = letter === 'x' ? '' : letter === 'c' ? mix(pixels[at] || '#C8EBFF', '#C8EBFF', 0.5) : (name.startsWith('hair') && dyed(x, y) ? streaks : plain)[letter]
   })
+  for (const [at, color] of arms) pixels[at] = color
   return drawings[key] = dotted(24, 32, pixels)
 }
 /** Algo del mapa. */
@@ -1141,6 +1164,8 @@ function avatarScreen() {
 
 /** Persona de la sala de la que se quiere saber algo más. */
 let person = ''
+/** Si se está mirando quién juega durante la partida. */
+let people = false
 function personScreen() {
   const it = personOf(person)
   if (!it) { person = ''; return null }
@@ -1148,7 +1173,7 @@ function personScreen() {
     title: it.name,
     content: [
       h('div', { class: 'whois' }, h('img', { src: avatarUrl(lookOf(it.name), true), alt: '' }), photos[it.photo] && face(it.name, colorOf(it.name))),
-      it.x && [button('𝕏 @' + it.x, () => online ? tell({ profile: it.x }) : window.open('https://x.com/' + encodeURIComponent(it.x), '_blank', 'noopener')), hint(t.person_x_unverified)],
+      it.x && [button(f(t.person_x, it.x), () => online ? tell({ profile: it.x }) : window.open('https://x.com/' + encodeURIComponent(it.x), '_blank', 'noopener')), hint(t.person_x_unverified)],
     ],
     actions: mainButton(t.close, () => { person = ''; render() }),
   }
@@ -1334,17 +1359,23 @@ const team = (code, ...children) => h('div', { class: 'team', style: `background
 
 // ——— Modo Esmorga: la isla. Se dibuja igual que en Island.kt: un suelo de píxeles en perspectiva y dibujos de pie sobre él. ———
 
-const WORLD = { x: -16, y: -10, width: 132, height: 152, texels: 3 }
+/** El trozo de mundo que se pinta, con cuatro píxeles por unidad. */
+const WORLD = { ...island.world, texels: 4 }
 const PIXEL = 0.34
 const TILE_RADIUS = 4.3
 const HORIZON = 0.52
-const SPIN_MS = 720
-const ROLLED_MS = 650
+const ROLL_MS = 1100
+const ROLL_FACES = 11
+const ROLLED_MS = 700
 const HOP_MS = 330
-const BOAT_MS = 2000
+const SAIL_MS = 2000
 const ARRIVE_MS = 300
 const DARK = '#2B2036'
 const SEA = '#3E9BD6'
+/** Cuánto oscurecen las sombras y hacia dónde caen por cada unidad de altura. */
+const SHADE = 0.49
+const SHADE_X = 0.55
+const SHADE_Y = 0.42
 
 const outline = (points, dy = 0) => {
   const path = new Path2D()
@@ -1354,16 +1385,17 @@ const outline = (points, dy = 0) => {
 }
 const spotAt = index => [island.spots[index].x, island.spots[index].y]
 const sails = (from, to) => from === island.port && to === island.landing
-/** Por dónde va la barca, de 0 a 1. */
+const between = ([x, y], [toX, toY], at) => [x + (toX - x) * at, y + (toY - y) * at]
+/** Por dónde va la barca, de 0, donde espera, a 1. */
 const sail = at => {
-  const [x, y] = spotAt(island.port), [toX, toY] = spotAt(island.landing), u = 1 - at
-  return [u * u * x + 2 * u * at * -16 + at * at * toX, u * u * y + 2 * u * at * 40 + at * at * toY]
+  const place = at * (island.route.length - 1), i = Math.min(island.route.length - 2, Math.floor(place))
+  return between(island.route[i], island.route[i + 1], place - i)
 }
 /** Tumba un dibujo sobre el suelo para que haga de sombra. */
 function castShadow(c, image, x, y, scale, tilt) {
   const u = PIXEL * scale, { width, height } = image
   c.save()
-  c.transform(u, 0, -u * 0.55, u * 0.42 * tilt, x - u * width / 2 + u * 0.55 * height, y - u * 0.42 * tilt * height)
+  c.transform(u, 0, -u * SHADE_X, u * SHADE_Y * tilt, x - u * width / 2 + u * SHADE_X * height, y - u * SHADE_Y * tilt * height)
   c.drawImage(silhouette(image), 0, 0)
   c.restore()
 }
@@ -1373,7 +1405,7 @@ function silhouette(image) {
     const dark = dotted(image.width, image.height, []), c = dark.getContext('2d')
     c.drawImage(image, 0, 0)
     c.globalCompositeOperation = 'source-in'
-    c.fillStyle = 'rgba(16,24,48,.33)'
+    c.fillStyle = '#101830'
     c.fillRect(0, 0, image.width, image.height)
     silhouettes.set(image, dark)
   }
@@ -1422,7 +1454,6 @@ function groundOf(board) {
   c.fillStyle = '#E8F6FF'
   for (let step = 0; step < 26; step++) { const [x, y] = sail((step + 0.5) / 26); c.fillRect(x - 0.5, y - 0.5, 1, 1) }
   c.imageSmoothingEnabled = false
-  island.decor.forEach(it => castShadow(c, scenery(it.name), it.x, it.y, 1, 1))
   island.spots.forEach(({ x, y }, i) => {
     const color = island.tiles[board[i]]
     const disc = (grow, dy, tint) => { c.fillStyle = tint; c.beginPath(); c.arc(x, y + dy, TILE_RADIUS + grow, 0, 7); c.fill() }
@@ -1431,9 +1462,17 @@ function groundOf(board) {
     disc(0.35, 0, DARK)
     disc(0, 0, mix(color, '#FFFFFF', 0.25))
     disc(-0.7, 0.2, color)
-    const sign = scenery('casilla.' + board[i]), size = 0.52
+    const sign = scenery('casilla.' + board[i]), size = 0.5
     c.drawImage(sign, x - sign.width * size / 2, y - sign.height * size / 2, sign.width * size, sign.height * size)
   })
+  // Las sombras van en una capa aparte, para que no se oscurezcan más donde se juntan.
+  const shades = dotted(canvas.width, canvas.height, []), s = shades.getContext('2d')
+  s.setTransform(c.getTransform())
+  s.imageSmoothingEnabled = false
+  island.decor.forEach(it => castShadow(s, scenery(it.name), it.x, it.y, 1, 1))
+  c.setTransform(1, 0, 0, 1, 0, 0)
+  c.globalAlpha = SHADE
+  c.drawImage(shades, 0, 0)
   ground = { key, canvas }
   return canvas
 }
@@ -1441,68 +1480,81 @@ function groundOf(board) {
 /** Lo que se mueve en el mapa, que sigue vivo de una pantalla a otra. */
 let scene = null
 function sceneOf(game) {
-  if (!scene || scene.match !== room.match) scene = { match: room.match, places: game.sides.map(it => spotAt(it.square)), camera: null, time: 0, moves: -1, view: 'down', mirrored: false }
+  if (!scene || scene.match !== room.match) scene = { match: room.match, places: game.sides.map(it => spotAt(it.square)), boat: island.route[0], camera: null, time: 0, moves: -1, view: 'down', mirrored: false }
   return scene
 }
 
 /** Avanza el tramo que se está recorriendo: primero gira el dado y después se salta de casilla en casilla. */
 function walk(now) {
   const { game } = scene
-  Object.assign(scene, { lift: 0, sailing: false, label: '', rolling: false })
+  Object.assign(scene, { lift: 0, sailing: false, label: '', dice: null })
   if (game.phase !== 'MOVE') { scene.view = 'down'; return }
-  if (scene.moves !== game.moves) Object.assign(scene, { moves: game.moves, began: now, hops: 0, arrived: false })
+  if (scene.moves !== game.moves) Object.assign(scene, { moves: game.moves, began: now, heard: '', turn: -1, arrived: false, boat: island.route[0] })
+  /** Cada sonido suena una vez, al empezar lo suyo. */
+  const once = (id, name) => { if (scene.heard !== id) { scene.heard = id; play(name) } }
   const total = game.dice.reduce((a, b) => a + b), missing = game.path.length + game.left
   let passed = now - scene.began
   if (missing === total) {
-    scene.rolling = passed < SPIN_MS + ROLLED_MS
-    if (passed < SPIN_MS && !reduced()) {
-      const turn = Math.floor(passed / 80)
-      if (scene.turn !== turn) { scene.turn = turn; scene.faces = game.dice.map(() => 1 + Math.floor(Math.random() * 10)).join(' '); play('peg') }
-      scene.label = scene.faces
+    const at = reduced() ? 1 : Math.min(1, passed / ROLL_MS), turn = Math.floor(ROLL_FACES * (1 - (1 - at) ** 2))
+    if (at < 1) {
+      if (scene.turn !== turn) { scene.turn = turn; scene.faces = game.dice.map(() => 1 + Math.floor(Math.random() * 10)); play('roll') }
+      scene.dice = scene.faces
+      scene.rolled = at
       return
     }
-    scene.label = game.dice.join('+')
-    if (scene.rolling) return
-    passed -= SPIN_MS + ROLLED_MS
+    once('rolled', 'rolled')
+    if (passed < ROLL_MS + ROLLED_MS) { scene.dice = game.dice; scene.rolled = 1; return }
+    passed -= ROLL_MS + ROLLED_MS
   }
-  let from = game.sides[game.current].square, hops = 0
+  // Cada paso es un salto. Para ir en barca se salta a ella, se navega y se vuelve a saltar a tierra.
+  const steps = []
+  let from = game.sides[game.current].square
   for (const to of game.path) {
-    const boat = sails(from, to), lasts = boat ? BOAT_MS : HOP_MS, start = spotAt(from), end = spotAt(to)
-    const dx = end[0] - start[0], dy = end[1] - start[1]
+    const [start, end] = [spotAt(from), spotAt(to)], [dock, mooring] = [island.route[0], island.route[island.route.length - 1]]
+    if (sails(from, to)) steps.push([start, dock], null, [mooring, end])
+    else steps.push([start, end])
+    steps[steps.length - 1].last = true
+    from = to
+  }
+  let hops = 0, walking = false
+  for (const [i, step] of steps.entries()) {
+    const lasts = step ? HOP_MS : SAIL_MS, at = passed / lasts
+    const [start, end] = step || [[0, 0], [1, 0]], dx = end[0] - start[0], dy = end[1] - start[1]
     scene.view = Math.abs(dx) > Math.abs(dy) * 0.8 ? 'side' : dy > 0 ? 'down' : 'up'
     scene.mirrored = dx > 0
-    if (passed < lasts) {
-      const at = passed / lasts
-      scene.sailing = boat
-      scene.lift = boat || reduced() ? 0 : Math.sin(at * Math.PI) * 5
-      scene.places[game.current] = reduced() ? start : boat ? sail(at) : [start[0] + dx * at, start[1] + dy * at]
+    if (at < 1) {
+      once('step' + i, step ? 'hop' : 'splash')
+      scene.sailing = !step
+      scene.lift = !step || reduced() ? 0 : Math.sin(at * Math.PI) * 5
+      if (!step) scene.boat = sail(at)
+      scene.places[game.current] = !step ? scene.boat : reduced() ? start : between(start, end, at)
+      walking = true
       break
     }
     passed -= lasts
-    scene.places[game.current] = end
-    hops++
-    from = to
+    if (step) scene.places[game.current] = end
+    else scene.boat = island.route[island.route.length - 1]
+    if (step && step.last) hops++
   }
-  if (scene.hops !== hops) { scene.hops = hops; play('tick') }
   scene.label = String(missing - hops || '')
-  if (hops === game.path.length && passed > ARRIVE_MS && !scene.arrived) {
+  if (!walking && passed > ARRIVE_MS && !scene.arrived) {
     scene.arrived = true
-    if (scene.acts) send({ arrived: true })
+    if (scene.acts) send({ arrived: game.moves })
   }
 }
 
 function cameraFor(width, height, scale, whole) {
   const { game, places } = scene
   if (whole) {
-    const zoom = width / 116 * 0.9
-    return { x: 50, y: 66, zoom: Math.min(zoom, height / 86.8), tilt: Math.min(0.95, Math.max(0.6, height * 0.94 / (140 * zoom))) }
+    const zoom = width / 139 * 0.9
+    return { x: 60, y: 80, zoom: Math.min(zoom, height / 104), tilt: Math.min(0.95, Math.max(0.6, height * 0.94 / (168 * zoom))) }
   }
   const [x, y] = places[game.current]
   // En un cruce se aleja un poco para ver a dónde lleva cada camino.
   const zoom = width / (game.phase === 'FORK' ? 75 : 50)
   // El cartel de abajo no puede tapar a quien juega.
   const feet = Math.min(height * HORIZON + 3.3 * zoom, height - 100 * scale)
-  return { x: Math.min(84, Math.max(18, x)), y: y - (feet - height * HORIZON) / (zoom * 0.66), zoom, tilt: 0.66 }
+  return { x: Math.min(102, Math.max(20, x)), y: y - (feet - height * HORIZON) / (zoom * 0.66), zoom, tilt: 0.66 }
 }
 
 function badge(c, text, x, y, size, color) {
@@ -1514,6 +1566,30 @@ function badge(c, text, x, y, size, color) {
   box(0, size * 0.85, color)
   c.fillStyle = DARK
   c.fillText(text, x, y + size * 0.42)
+}
+
+/** Un dado que cae dando vueltas y botes. at es cuánto lleva rodando, de 0 a 1, y size, la mitad de su lado. */
+function die(c, value, x, y, size, at, index) {
+  const left = 1 - at, pop = at < 1 ? 1 : 1.15
+  c.save()
+  c.translate(x + left * left * size * (index ? 3 : -3), y - left * Math.abs(Math.cos(at * Math.PI * 3.5)) * size * 3.4)
+  c.rotate(left * left * (index ? -5 : 5) * Math.PI)
+  c.scale(pop, pop)
+  const side = (grow, dy, color) => { c.fillStyle = color; c.beginPath(); rounded(c, -size - grow, dy - size - grow, 2 * (size + grow), size * 0.35); c.fill() }
+  side(size * 0.14, size * 0.22, DARK)
+  side(size * 0.14, 0, DARK)
+  side(0, size * 0.22, '#D9BC8A')
+  side(0, 0, '#FFFDF5')
+  c.font = `bold ${size * 1.35}px system-ui, sans-serif`
+  c.textAlign = 'center'
+  c.fillStyle = at < 1 ? DARK : '#E5484D'
+  c.fillText(value, 0, size * 0.48)
+  c.restore()
+}
+/** Un cuadrado con las esquinas redondas. No todos los navegadores traen roundRect. */
+function rounded(c, x, y, size, r) {
+  c.moveTo(x + r, y)
+  for (const [a, b, d, e] of [[x + size, y, x + size, y + size], [x + size, y + size, x, y + size], [x, y + size, x, y], [x, y, x + size, y]]) c.arcTo(a, b, d, e, r)
 }
 
 function paintIsland(canvas) {
@@ -1542,10 +1618,18 @@ function paintIsland(canvas) {
     const left = screenX(x, y) - wide / 2, feet = screenY(y) + unit * 0.6
     if (left > width || left + wide < 0 || feet < 0 || feet - tall > height) return
     if (shadow) {
+      // Al saltar, la sombra se separa de los pies, encoge y se aclara.
+      const fade = 1 - Math.min(10, lift) * 0.05
       c.save()
-      c.translate(screenX(x, y), feet)
+      c.fillStyle = '#101830'
+      c.globalAlpha = 0.27 * fade
+      c.beginPath()
+      c.ellipse(screenX(x, y), feet - unit * 0.3 * fade, unit * 2.6 * fade, unit * 0.8 * fade, 0, 0, 7)
+      c.fill()
+      c.globalAlpha = SHADE * fade
+      c.translate(screenX(x, y) + unit * SHADE_X * lift, feet - unit * SHADE_Y * camera.tilt * lift)
       c.scale(unit, unit)
-      castShadow(c, image, 0, 0, scale, camera.tilt)
+      castShadow(c, image, 0, 0, scale * fade, camera.tilt)
       c.restore()
     }
     c.save()
@@ -1555,6 +1639,21 @@ function paintIsland(canvas) {
     c.restore()
   }
   const things = island.decor.map(it => ({ y: it.y, draw: () => stand(scenery(it.name), it.x, it.y) }))
+  const [boatX, boatY] = scene.boat
+  things.push({ y: boatY, draw: () => stand(scenery('barco'), boatX, boatY + 1, { scale: 0.9 }) })
+  // La meiga y el cofre están al fondo de su casilla, para que quepa quien caiga en ella.
+  const [witchX, witchY] = spotAt(island.witch), [chestX, chestY] = spotAt(island.chest)
+  things.push({ y: witchY - 2.8, draw: () => {
+    stand(scenery(game.awake ? 'meiga' : 'meiga.dormida'), witchX, witchY - 2.8, { shadow: true })
+    if (!game.awake) for (let i = 0; i < 3; i++) {
+      const rise = (scene.time * 0.35 + i / 3) % 1, unit = camera.zoom * near(witchY)
+      c.font = `bold ${unit * (1.6 + rise * 1.4)}px system-ui, sans-serif`
+      c.textAlign = 'center'
+      c.fillStyle = `rgba(255,255,255,${1 - rise})`
+      c.fillText('z', screenX(witchX, witchY) + unit * (4.5 + rise * 3), screenY(witchY) - unit * (9 + rise * 6))
+    }
+  } })
+  things.push({ y: chestY - 1.8, draw: () => stand(scenery('cofre'), chestX, chestY - 1.8, { scale: 0.85, shadow: true }) })
   game.traps.forEach(({ spot }) => { const [x, y] = spotAt(spot); things.push({ y: y + 0.1, draw: () => stand(scenery('trampa'), x, y + 2, { scale: 0.9 }) }) })
   game.stars.forEach(star => { const [x, y] = spotAt(star); things.push({ y: y - 0.2, draw: () => stand(scenery('star'), x, y - 1, { scale: scene.whole ? 1.9 : 1.05, lift: 4 + Math.sin(scene.time * 2.4 + star) * 0.8, shadow: true }) }) })
   game.sides.forEach((side, i) => {
@@ -1565,19 +1664,12 @@ function paintIsland(canvas) {
     const look = lookOf(game.names[turn ? memberOf(game, i) : side.members[0]])
     things.push({ y: y + (turn ? 0.3 : 0), draw: () => {
       const unit = camera.zoom * near(y)
-      if (turn && scene.sailing) {
-        stand(scenery('barco'), x, y + 1, { scale: 0.9 })
-        return stand(avatarDrawing(look, scene.view), x, y, { scale: 0.9, lift: 4, mirrored: scene.mirrored })
-      }
-      c.fillStyle = party.sides[i]
-      c.beginPath()
-      c.ellipse(screenX(x, y), screenY(y), unit * 2.9, unit * 2.9 * camera.tilt * 0.8, 0, 0, 7)
-      c.fill()
-      const jumping = turn && scene.lift > 0.6, breath = jumping ? 0 : Math.max(0, Math.sin(scene.time * 3 + i * 1.7)) * 0.25
-      stand(avatarDrawing(look, turn ? scene.view : 'down', jumping), x, y, { scale: turn ? 1.12 : 0.95, lift: (turn ? scene.lift : 0) + breath, mirrored: turn && scene.mirrored, shadow: true })
+      if (turn && scene.sailing) return stand(avatarDrawing(look, scene.view), x, y, { scale: 0.9, lift: 4, mirrored: scene.mirrored })
+      stand(avatarDrawing(look, turn ? scene.view : 'down', turn && scene.lift > 0.6 ? 'JUMP' : 'STAND'), x, y, { scale: turn ? 1.12 : 0.95, lift: turn ? scene.lift : 0, mirrored: turn && scene.mirrored, shadow: true })
       if (!turn) return
       const top = screenY(y) - unit * (14.5 + scene.lift), middle = screenX(x, y)
-      if (scene.label) return badge(c, scene.label, middle, top, unit * (scene.rolling ? 4.6 : 3.4), scene.rolling ? '#FFFDF5' : '#FFCB3D')
+      if (scene.dice) return scene.dice.forEach((value, j) => die(c, value, middle + (j - (scene.dice.length - 1) / 2) * unit * 8, top - unit, unit * 3, scene.rolled, j))
+      if (scene.label) return badge(c, scene.label, middle, top, unit * 3.4, '#FFCB3D')
       if (game.phase !== 'TURN') return
       const drop = Math.sin(scene.time * 5) * unit * 0.5
       c.fillStyle = party.sides[i]
@@ -1649,11 +1741,11 @@ function sideStrip(game) {
     : [h('b', null, '⭐' + side.stars), h('b', null, '💰' + side.coins)]))))
 }
 
-/** Marcador con la ficha de cada bando: sus estrellas y sus monedas. */
-function standings(game, gains, podium) {
+/** Marcador con la ficha de los bandos de only: sus estrellas y sus monedas. Con gains, van por lo que acaban de ganar. */
+function standings(game, gains, podium, only = game.sides.map((_, i) => i)) {
   const ahead = side => game.sides.filter(it => it.stars > side.stars || it.stars === side.stars && it.coins > side.coins).length
   return drawn.scores({
-    podium, limit: podium ? 3 : 4, lines: game.sides.map((_, i) => i).sort((a, b) => podium || game.sides.length > 4 ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
+    podium, limit: podium ? 3 : 4, lines: [...only].sort((a, b) => gains ? gains[b] - gains[a] : podium || game.sides.length > 4 ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
       const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
       return { text: name, value: `⭐${side.stars} 💰${side.coins}`, place: podium ? 1 + ahead(side) : 0, gain: gains ? gains[i] : 0, color: party.sides[i] }
     }),
@@ -1684,9 +1776,9 @@ function turnActions(game, view) {
 function witchActions(game) {
   const key = 'witch' + game.turn, chosen = read(key), { coins } = game.sides[game.current]
   if (!chosen) return [
-    mainButton(f(t.esmorga_witch_coins, limits.witchPrice), () => write(key, 'rob')),
+    coins >= limits.witchPrice && game.sides.some((it, i) => i !== game.current && it.coins > 0) && mainButton(f(t.esmorga_witch_coins, limits.witchPrice), () => write(key, 'rob')),
     coins >= limits.witchStarPrice && game.sides.some((it, i) => i !== game.current && it.stars > 0) && mainButton(f(t.esmorga_witch_star, limits.witchStarPrice), () => write(key, 'star')),
-    button(t.esmorga_pass, () => send({ pass: true })),
+    button(t.esmorga_witch_pass, () => send({ pass: true })),
   ]
   return [hint(t.esmorga_witch_who), rivals(game, i => send({ [chosen]: i }), it => chosen === 'star' ? it.stars > 0 : it.coins > 0), back(() => write(key, ''))]
 }
@@ -1696,7 +1788,7 @@ function mapActions(game, view) {
     case 'TURN': return turnActions(game, view)
     case 'FORK': return view.routes.map((it, i) => {
       const route = party.routes[it.to]
-      return offer(route.icon, `${'AB'[i]}. ${route.title}`, f(route.help, it.toll), f(t.esmorga_star_far, it.star), () => send({ path: i }), it.toll > coins)
+      return offer(route.icon, `${'AB'[i]}. ${route.title}`, f(!game.awake && route.asleep || route.help, it.toll), f(t.esmorga_star_far, it.star), () => send({ path: i }), it.toll > coins)
     })
     case 'STAR': return [mainButton(f(t.esmorga_star_buy, limits.starPrice), () => send({ buy: true })), button(t.esmorga_pass, () => send({ pass: true }))]
     case 'SHOP': return [game.shop.map(it => offer(party.items[it].icon, party.items[it].title, party.items[it].help, '💰' + party.items[it].price, () => send({ buy: it }), party.items[it].price > coins)), button(t.esmorga_shop_leave, () => send({ pass: true }))]
@@ -1715,6 +1807,7 @@ function mapCard(game, view) {
   const landed = () => ({
     COINS: () => f(party.tiles.COINS.help, view.tileCoins), LOSE: () => f(party.tiles.LOSE.help, view.tileCoins), QUIZ: () => f(party.tiles.QUIZ.help, limits.quizPrize), DUEL: () => f(party.tiles.DUEL.help, limits.duelCoins),
     SURPRISE: () => f(party.surprises[game.surprise], game.rival >= 0 ? sideName(game, game.rival) : ''),
+    WITCH: () => game.awake ? t.esmorga_witch_awake : party.tiles.WITCH.help,
     GIFT: () => { const item = party.items[side.items[side.items.length - 1]]; return `${item.icon} ${item.title}. ${item.help}` },
   }[tile] || (() => party.tiles[tile].help))()
   const [name, text] = {
@@ -1726,16 +1819,126 @@ function mapCard(game, view) {
 }
 
 function mapScreen(game, view) {
-  const key = 'whole' + game.turn, whole = !!read(key), moving = game.phase === 'MOVE'
+  const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), moving = game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
   Object.assign(sceneOf(game), { game, routes: view.routes, acts: view.acts, whole: whole && !moving, fresh: true })
   return {
     // La pantalla es siempre la misma, para que la cámara no dé saltos.
     step: 'map',
     content: [sideStrip(game), h('div', { class: 'island' },
       h('canvas', { key: 'island', role: 'img', 'aria-label': t.esmorga_board, after: animate }),
-      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom' }), !moving && !whole && mapCard(game, view))],
-    actions: moving ? hint(f(t.esmorga_moving, view.name)) : view.acts ? mapActions(game, view) : hint(f(t.esmorga_waiting, view.name)),
+      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom' }), !moving && !whole && mapCard(game, view),
+      game.phase === 'PRIZE' && starMoment(game, view),
+      notice && h('div', { class: 'notice', key: notice, role: 'alert' }, h('div', null, icon('WHISTLE', 64), h('b', null, game.phase === 'GAME' ? t.esmorga_round_game : t.esmorga_over))))],
+    actions: notice || game.phase === 'PRIZE' ? null : moving ? hint(f(t.esmorga_moving, view.name)) : view.acts ? mapActions(game, view) : hint(f(t.esmorga_waiting, view.name)),
   }
+}
+
+const NOTICE_MS = 2400
+let noticed = ''
+/** El minijuego de la ronda y el final se avisan antes con un silbato. Devuelve el aviso que hay que enseñar ahora. */
+function noticeOf(game) {
+  const id = game.phase === 'GAME' ? `${room.match}-${game.turn}` : game.phase === 'BONUS' || game.phase === 'END' ? room.match + '-end' : ''
+  if (!id || noticed === id) return ''
+  if (before('notice', id) !== id) {
+    play(game.phase === 'GAME' ? 'whistle' : 'finalWhistle')
+    setTimeout(() => { noticed = id; render() }, NOTICE_MS)
+  }
+  return id
+}
+
+const PRIZE_MS = 4200
+/** Un número que llega a 1 pasándose un poco, como un muelle. */
+const spring = at => at <= 0 ? 0 : 1 - Math.exp(-6 * at) * Math.cos(9 * at)
+
+/** Una estrella que cambia de manos, sobre el mapa. A quien se la roban no lo celebra. Igual que StarMoment en la app. */
+function starMoment(game, view) {
+  const note = game.notes[game.notes.length - 1], stolen = note.event === 'STAR_STOLEN'
+  const robbed = stolen && game.sides[note.side].members.includes(room.view.me), lost = robbed || note.event === 'STAR_LOST'
+  const side = robbed ? note.side : game.current, name = sideName(game, side), look = lookOf(game.names[robbed ? game.sides[side].members[0] : memberOf(game, side)])
+  const id = room.match + '-' + game.moves
+  if (before('prize', id) !== id) {
+    play(lost ? 'starLost' : 'star')
+    setTimeout(() => { if (view.acts) send({ arrived: game.moves }) }, PRIZE_MS)
+  }
+  const paint = canvas => {
+    if (canvas.began) return
+    canvas.began = performance.now()
+    const frame = now => {
+      if (!canvas.isConnected) return
+      const scale = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * scale), height = Math.round(canvas.clientHeight * scale)
+      if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
+      ;(lost ? drawLoss : drawPrize)(canvas.getContext('2d'), width, height, avatarDrawing(look, 'down', lost ? 'STAND' : 'CHEER'), reduced() ? 1.5 : (now - canvas.began) / 1000)
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  }
+  return h('div', { class: 'moment' + (lost ? ' lost' : ''), key: 'moment' + game.moves, role: 'alert' }, h('canvas', { after: paint, 'aria-hidden': 'true' }), h('div', null,
+    h('b', null, lost ? f(t.esmorga_star_gone, name) : stolen ? f(t.esmorga_star_taken, name, sideName(game, note.side)) : f(t.esmorga_star_won, name)),
+    h('span', null, robbed ? f(t.esmorga_star_thief, sideName(game, game.current)) : lost ? t.esmorga_star_witch : f(t.esmorga_star_count, game.sides[side].stars))))
+}
+/** Un dibujo de píxeles con los pies en el punto dado. */
+function sprite(c, image, x, feet, pixel) {
+  c.imageSmoothingEnabled = false
+  c.drawImage(image, x - image.width * pixel / 2, feet - image.height * pixel, image.width * pixel, image.height * pixel)
+}
+function glow(c, x, y, radius, color) {
+  const light = c.createRadialGradient(x, y, 0, x, y, Math.max(1, radius))
+  light.addColorStop(0, color)
+  light.addColorStop(1, color.slice(0, 7) + '00')
+  c.fillStyle = light
+  c.beginPath()
+  c.arc(x, y, Math.max(1, radius), 0, 7)
+  c.fill()
+}
+const footing = (c, x, y, pixel) => { c.fillStyle = '#0006'; c.beginPath(); c.ellipse(x, y - pixel * 0.5, pixel * 9, pixel * 1.7, 0, 0, 7); c.fill() }
+function drawPrize(c, width, height, person, time) {
+  const pixel = height / 62, middle = width / 2, high = height * 0.3, shine = spring(time - 0.45), reach = width + height, star = scenery('star')
+  c.clearRect(0, 0, width, height)
+  // Los rayos de luz salen de la estrella y giran despacio.
+  const light = c.createRadialGradient(middle, high, 0, middle, high, reach * 0.55)
+  light.addColorStop(0, `rgba(255,227,138,${0.75 * Math.min(1, Math.max(0, shine))})`)
+  light.addColorStop(1, 'rgba(255,227,138,0)')
+  c.fillStyle = light
+  for (let i = 0; i < 12; i++) {
+    const angle = time * 0.38 + i * Math.PI / 6
+    c.beginPath()
+    c.moveTo(middle, high)
+    for (const turn of [-0.11, 0.11]) c.lineTo(middle + Math.cos(angle + turn) * reach, high + Math.sin(angle + turn) * reach)
+    c.fill()
+  }
+  glow(c, middle, high, pixel * 18 * shine, '#FFFFFFCC')
+  const jump = time < 0.5 ? 0 : Math.abs(Math.sin((time - 0.5) * 5)) * Math.exp(-(time - 0.5) * 1.6) * pixel * 6, floor = height * 0.98
+  footing(c, middle, floor, pixel)
+  sprite(c, person, middle, floor - jump, pixel)
+  if (shine > 0) sprite(c, star, middle, high + star.height * pixel * 0.5 * shine + Math.sin(time * 3) * pixel, pixel * shine * 1.05)
+  if (time > 0.5) for (let i = 0; i < 18; i++) {
+    const age = ((time - 0.45) * 0.8 + i * 0.13) % 1, far = pixel * (12 + 26 * age), side = pixel * (1.8 - 1.5 * age)
+    c.globalAlpha = 1 - age
+    c.fillStyle = i % 3 ? '#FFE38A' : '#FFFFFF'
+    c.fillRect(middle + Math.cos(i * 2.4) * far - side / 2, high + Math.sin(i * 2.4) * far - side / 2, side, side)
+  }
+  c.globalAlpha = 1
+}
+function drawLoss(c, width, height, person, time) {
+  const pixel = height / 62, middle = width / 2, floor = height * 0.98
+  c.clearRect(0, 0, width, height)
+  c.fillStyle = '#B9A0D055'
+  for (let i = 0; i < 26; i++) c.fillRect(i * 0.618 % 1 * width, (time * (0.7 + i % 5 * 0.12) + i * 0.37) % 1 * height, pixel * 0.5, pixel * 5)
+  c.save()
+  c.translate(Math.sin(time * 60) * Math.exp(-time * 3) * pixel * 4, 0)
+  // La estrella se aleja con la meiga, que se va volando.
+  const flight = Math.min(1, Math.max(0, (time - 0.7) / 2.6)) ** 2, x = middle + width * 0.62 * flight, y = height * 0.36 - height * 0.16 * flight + Math.sin(time * 4) * pixel
+  glow(c, x + pixel * 12, y, pixel * 26, '#C05BFF66')
+  sprite(c, scenery('meiga'), x + pixel * 14, y + pixel * 17, pixel * 0.8)
+  c.save()
+  c.translate(x - pixel * 6, y)
+  c.rotate(Math.sin(time * 9) * 0.25)
+  sprite(c, scenery('star'), 0, pixel * 8, pixel * 0.8)
+  c.restore()
+  footing(c, middle, floor, pixel)
+  c.filter = `grayscale(${Math.min(0.85, Math.max(0, time - 0.2))})`
+  sprite(c, person, middle, floor + pixel * spring(time - 0.6), pixel)
+  c.restore()
 }
 
 /** Quien va último elige entre dos minijuegos. */
@@ -1961,25 +2164,38 @@ addEventListener('pointerdown', () => {
     if (audio.state === 'suspended') audio.resume()
   } catch (_) { /* Sin sonido. */ }
 }, true)
-const tunes = { turn: [70, 590, 90, 880, 130], hit: [40, 660, 90, 990, 140], foul: [250, 220, 280], pass: [30, 440, 80], tick: [0, 880, 40], peg: [6, 1500, 12], boom: [700, 90, 120, 60, 200, 45, 500], timeUp: [500, 520, 160, 390, 160, 260, 380] }
-function play(name) {
-  if (!tunes[name] || document.visibilityState !== 'visible') return
-  const [vibration, ...notes] = tunes[name]
-  if (vibration && navigator.vibrate) navigator.vibrate(vibration)
-  if (!audio || audio.state !== 'running') return
-  let at = audio.currentTime
-  for (let i = 0; i < notes.length; i += 2) {
-    const wave = audio.createOscillator()
-    const volume = audio.createGain()
-    const end = at + notes[i + 1] / 1000
-    wave.frequency.value = notes[i]
-    volume.gain.setValueAtTime(0.2, at)
-    volume.gain.linearRampToValueAtTime(0, end)
-    wave.connect(volume).connect(audio.destination)
-    wave.start(at)
-    wave.stop(end)
-    at = end
+const buffers = {}
+/** Genera un sonido igual que synthesize() en Effects.kt. */
+function synthesize({ tones }) {
+  const rate = audio.sampleRate, buffer = audio.createBuffer(1, Math.ceil(tones.reduce((sum, it) => sum + it[2], 0) * rate / 1000) + tones.length, rate), out = buffer.getChannelData(0)
+  const { sin, exp, min, PI } = Math, noise = () => Math.random() * 1.6 - 0.8
+  let at = 0
+  for (const [from, to, ms, voice] of tones) {
+    const size = Math.floor(rate * ms / 1000)
+    let phase = 0
+    for (let i = 0; i < size; i++) {
+      const s = i / rate, p = i / size, glide = from + (to - from) * p
+      phase += 2 * PI * glide * (voice === 'SPRING' ? 1 + 0.25 * sin(2 * PI * 19 * s) * (1 - p) : voice === 'WHISTLE' ? 1 + 0.025 * sin(2 * PI * 34 * s) : 1) / rate
+      const wave = {
+        BELL: () => (sin(phase) + 0.3 * sin(2 * phase) + 0.12 * sin(4 * phase)) * exp(-3.2 * p),
+        SPRING: () => (sin(phase) + 0.35 * sin(3 * phase)) * (1 - p),
+        KNOCK: () => 0.7 * noise() * exp(-9 * p) + sin(phase) * exp(-5 * p),
+        WHISTLE: () => (sin(phase) + 0.12 * noise()) * (0.6 + 0.2 * sin(2 * PI * 34 * s)),
+      }[voice]()
+      out[at++] = from ? wave * min(1, i / 60, (size - i) / 200) * 0.34 : 0
+    }
   }
+  return buffer
+}
+function play(name) {
+  const sound = sounds[name.replace(/[A-Z]/g, it => '_' + it).toUpperCase()]
+  if (!sound || document.visibilityState !== 'visible') return
+  if (sound.vibration && navigator.vibrate) navigator.vibrate(sound.vibration)
+  if (!audio || audio.state !== 'running') return
+  const source = audio.createBufferSource()
+  source.buffer = buffers[name] = buffers[name] || synthesize(sound)
+  source.connect(audio.destination)
+  source.start()
 }
 
 
@@ -2411,7 +2627,7 @@ function pilesPiece(it, act, state) {
 const casePiece = it => h('div', { class: 'casefile' }, h('b', { class: 'tab' }, it.number),
   h('div', { class: 'folder' + (it.stamp ? ' closed' : '') },
     h('div', { class: 'casepage' }, h('h2', null, it.title), h('p', null, it.text),
-      it.solution && h('div', { class: 'secretly' }, h('b', null, it.stamp ? 'Lo que pasó' : '🤫 CONFIDENCIAL. Solo para ti'), h('p', null, it.solution))),
+      it.solution && h('div', { class: 'secretly' }, h('b', null, it.stamp ? 'Lo que pasó' : 'Solo para ti'), h('p', null, it.solution))),
     it.clues.map(clue => h('p', { class: 'clue' }, '🔎 ' + clue)),
     h('svg', { class: 'clip', viewBox: '0 0 14 40', 'aria-hidden': 'true' }, h('rect', { x: 1.5, y: 1.5, width: 11, height: 37, rx: 5.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 3 }), h('rect', { x: 4.5, y: 8, width: 5, height: 24, rx: 2.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 2.4 })),
     it.stamp && h('div', { class: 'sealed' + (it.good ? ' good' : ''), key: it.stamp }, it.stamp, it.stars > 0 && h('small', null, '⭐'.repeat(it.stars)))))
@@ -2555,7 +2771,7 @@ const drawn = {
   big: it => big(it.text),
   title: it => h('h2', { class: 'center' }, it.text),
   hint: it => hint(it.text),
-  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `border-color:${it.color}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
+  card: it => h('div', { class: it.color ? 'card' : 'card quiet', style: it.color && `border-color:${it.color}${it.filled ? ';background:' + it.color : ''}` }, big(it.text), it.sub && h('p', { class: 'sub' }, it.sub)),
   panel: it => panel(it.title && title(it.title), it.lines.map(line => {
     const tag = line.strong ? 'strong' : 'span'
     return h('div', { class: 'row' }, h(tag, null, line.text), line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null, h(tag, null, line.value))
@@ -2795,12 +3011,17 @@ const screens = {
       return { ...screen, look: screen.look || lookFor(name), game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
     }
     const { phase } = game
-    if (before('moment', phase + game.turn + game.moves) !== phase + game.turn + game.moves) {
-      const { event } = game.notes[game.notes.length - 1] || {}
-      if (phase === 'STAR' || phase === 'BONUS' || phase === 'END' || phase === 'REWARD' && game.hit || phase === 'LAND' && ['COINS', 'GIFT'].includes(game.tile)) play('hit')
-      else if (phase === 'LAND' && game.tile === 'LOSE' || event === 'TRAPPED') play('foul')
+    if (noticeOf(game)) return mapScreen(game, view)
+    const moment = [phase, game.turn, game.moves, game.bonuses.length].join()
+    if (before('moment', moment) !== moment) {
+      const { event } = game.notes[game.notes.length - 1] || {}, landed = phase === 'LAND' && game.tile
+      if (landed === 'CHEST') play('chest')
+      else if (landed === 'COINS') play('coin')
+      else if (phase === 'END') play('star')
+      else if (phase === 'STAR' || phase === 'BONUS' || phase === 'REWARD' && game.hit || landed === 'GIFT') play('hit')
+      else if (landed === 'LOSE' || landed && event === 'CURSED' || event === 'TRAPPED') play('foul')
     }
-    if (['TURN', 'MOVE', 'FORK', 'STAR', 'SHOP', 'WITCH', 'LAND'].includes(phase)) return mapScreen(game, view)
+    if (['PRIZE', 'TURN', 'MOVE', 'FORK', 'STAR', 'SHOP', 'WITCH', 'LAND'].includes(phase)) return mapScreen(game, view)
     const step = [phase, game.turn, game.bonuses.length].join()
     const winners = view.winners.map(it => sideName(game, it)).join(', ')
     if (phase === 'GAME') return { step, content: gameChoice(game, view) }
@@ -2808,7 +3029,7 @@ const screens = {
       const prize = h('div', { class: 'card center', style: 'border-color:#FFCB3D' }, big(f(t.esmorga_quiz_won, sideName(game, game.current), limits.quizPrize)), h('span', { class: 'medal' }, icon('COIN', 60)))
       return { step, content: [game.hit ? prize : big(t.esmorga_quiz_none), standings(game)], actions: hostContinues() }
     }
-    if (phase === 'REWARD') return { step, content: [big(t.esmorga_reward), standings(game, game.gains, game.gains.some(Boolean))], actions: hostContinues() }
+    if (phase === 'REWARD') return { step, content: game.tile === 'DUEL' ? [big(t.esmorga_duel_result), standings(game, game.gains, false, [game.current, game.rival])] : [big(t.esmorga_reward), standings(game, game.gains)], actions: hostContinues() }
     if (phase === 'BONUS') {
       const bonus = party.bonuses[game.bonuses[0]]
       return {
@@ -3053,6 +3274,12 @@ const screens = {
   },
 
   DIBUJA(view) {
+    /** Quien dibuja dice quién lo ha adivinado, si lo han dicho en voz alta o la palabra escrita también vale. */
+    const spokenHit = ({ missing, turn }) => {
+      const key = 'spoken' + turn
+      if (!read(key, false)) return button(t.dibuja_spoken, () => write(key, true))
+      return [hint(t.mini_who_guessed), h('div', { class: missing.length > 6 ? 'two three' : 'two' }, missing.map(it => button(it.name, () => { write(key, false); send({ hit: it.seat }) }))), button(t.back, () => write(key, false), { class: 'text' })]
+    }
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     if (view.phase === 'RESULT') {
       return { content: [roundOf(view), big(view.word), pad(view.strokes, 0, null, true), scores(view), view.scored && hint(f(t.dibuja_points, view.drawer))], actions: hostContinues() }
@@ -3080,7 +3307,7 @@ const screens = {
         ] : pad(view.strokes, 0, null, 'fit'),
         guessChips(view.guesses),
       ],
-      actions: !view.knows && h('form', { class: 'row', onsubmit: guess },
+      actions: view.draws ? spokenHit(view) : !view.knows && h('form', { class: 'row', onsubmit: guess },
         h('input', {
           type: 'text', value: text, maxlength: 40, autocomplete: 'off', enterkeyhint: 'send', placeholder: t.dibuja_guess,
           'aria-label': t.dibuja_guess, oninput: e => write('guess' + view.turn, e.target.value),
@@ -3413,11 +3640,14 @@ function rules(game) {
   return sections.map(it => [it.title && title(it.title), it.steps.length > 1 ? h('ol', null, it.steps.map(step => h('li', null, step))) : h('p', null, it.steps[0])])
 }
 
+/** Quiénes están en la sala. Al tocar a alguien se ve su ficha. */
+const playerRows = () => room.players.map((it, i) => h('button', { class: 'player', onclick: () => { person = it.name; render() } }, face(it.name, party.sides[i % party.sides.length]),
+  h('span', null, h('b', null, it.name), h('small', null, i === 0 ? t.lobby_host : !it.online ? t.person_offline : it.x && '@' + it.x)), '›'))
+
 function lobby() {
   return {
     content: [
-      panel(title(t.lobby_players), room.players.map((it, i) => h('button', { class: 'player', onclick: () => { person = it.name; render() } }, face(it.name, party.sides[i % party.sides.length]),
-        h('span', null, h('b', null, it.name), h('small', null, i === 0 ? t.lobby_host : !it.online ? t.person_offline : it.x && '@' + it.x)), '›'))),
+      panel(title(t.lobby_players), playerRows()),
       hint(f(t.lobby_guest, hostName())),
     ],
     actions: [button(t.profile_change, () => { editing = 'profile'; render() }), button(t.web_leave, () => stop('NAME'), { class: 'text' })],
@@ -3494,8 +3724,9 @@ function render() {
   else app.removeAttribute('class')
   const extra = editing === 'avatar' ? avatarScreen() : editing ? profileScreen() : person ? personScreen() : null
   patch(document.getElementById('app'), [
-    h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 22)), h('h1', null, game ? game.title : 'Troula Games'),
+    h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'),
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), clockFace.text),
+      game && button(icon('GROUP', 22), () => { people = true; render() }, { class: 'help', 'aria-label': t.lobby_players }),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
@@ -3506,6 +3737,8 @@ function render() {
     everyone && peeking && h('div', { class: 'dialog', key: 'everyone' },
       h('main', null, h('h2', { class: 'big' }, 'Cómo vais'), h('div', { class: 'everyone' }, everyone)),
       h('footer', null, mainButton(t.close, () => { peeking = false; render() }))),
+    game && people && h('div', { class: 'dialog', key: 'people' }, h('main', null, h('h2', { class: 'big' }, t.lobby_players), h('div', null, playerRows())),
+      h('footer', null, mainButton(t.close, () => { people = false; render() }))),
     extra && h('div', { class: 'dialog', key: extra.title }, h('main', null, h('h2', { class: 'big' }, extra.title), extra.content), h('footer', null, extra.actions)),
   ].filter(Boolean))
   // Al cambiar de pantalla, el contenido vuelve arriba.

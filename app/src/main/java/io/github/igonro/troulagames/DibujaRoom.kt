@@ -77,6 +77,9 @@ class DibujaRoom(
                 if (player == drawer) {
                     action.optJSONArray("strokes")?.takeIf(::validStrokes)?.let { strokes = it }
                     if (action.has("change") && strokes.length() == 0 && guesses.isEmpty()) word = drawWord()
+                    // Quien lo ha dicho en voz alta o con otras palabras. Vale también para dibujar en un papel.
+                    val spoken = action.optInt("hit", -1)
+                    if (spoken in guessers && spoken !in winners) guesses = guesses + Guess(spoken, word, true)
                 } else if (player in guessers) {
                     guess(player, action.optString("guess").trim().take(MAX_GUESS))
                 }
@@ -129,6 +132,7 @@ class DibujaRoom(
         val draws = player == drawer
         // Por equipos, los rivales ven la palabra para vigilar.
         val knows = player !in guessers || player in winners
+        if (draws) view.put("missing", JSONArray((guessers - winners.toSet()).map { JSONObject().put("seat", it).put("name", names[it]) }))
         return view.put("draws", draws).put("knows", knows).put("word", if (knows) word else masked(word)).put(
             "guesses",
             JSONArray(
@@ -165,6 +169,7 @@ fun DibujaScreen(play: RoomPlay) {
             when {
                 phase == "END" -> RoomEndActions(play)
                 phase == "RESULT" -> HostNext(play, if (view.getBoolean("last")) R.string.see_result else R.string.next_turn)
+                draws -> SpokenHit(view.getJSONArray("missing").objects()) { play.send(JSONObject().put("hit", it)) }
                 !knows -> GuessField(turn) { play.send(JSONObject().put("guess", it)) }
             }
         },
@@ -206,6 +211,25 @@ fun DibujaScreen(play: RoomPlay) {
 
 @Composable
 private fun WatchedDrawing(view: JSONObject, modifier: Modifier = Modifier) = DrawingPad(remember(view) { strokesFromJson(view.getJSONArray("strokes")) }, modifier)
+
+/** Quien dibuja dice quién lo ha adivinado, si lo han dicho en voz alta o la palabra escrita también vale. */
+@Composable
+private fun SpokenHit(missing: List<JSONObject>, onHit: (Int) -> Unit) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    if (!choosing) return SecondaryButton(stringResource(R.string.dibuja_spoken), { choosing = true })
+    Hint(stringResource(R.string.mini_who_guessed))
+    missing.chunked(if (missing.size > 6) 3 else 2).forEach { row ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            row.forEach { person ->
+                SecondaryButton(person.getString("name"), {
+                    choosing = false
+                    onHit(person.getInt("seat"))
+                }, Modifier.weight(1f))
+            }
+        }
+    }
+    TextButton({ choosing = false }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
+}
 
 @Composable
 private fun GuessField(turn: Int, onGuess: (String) -> Unit) {

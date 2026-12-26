@@ -44,7 +44,7 @@ fun esmorgaPlan(game: Esmorga, random: Random): JSONObject? {
         }
         Phase.WITCH -> when {
             side.coins >= WITCH_STAR_PRICE && game.sides[leader].stars > 0 -> act("star" to leader)
-            game.sides[richest].coins > 5 -> act("rob" to richest)
+            side.coins >= WITCH_PRICE && game.sides[richest].coins >= WITCH_PRICE -> act("rob" to richest)
             else -> act("pass" to true)
         }
         Phase.LAND -> when (game.tile) {

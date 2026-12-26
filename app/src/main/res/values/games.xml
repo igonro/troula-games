@@ -11,9 +11,9 @@
         <item>Al acabar el tiempo podéis corregir el resultado de cualquier palabra. Después juega el siguiente equipo.</item>
         <item>Gana el equipo con más puntos al terminar las rondas.</item>
         <item># Clásico</item>
-        <item>Palabras de todos los días, con 5 prohibidas en cada carta. Para empezar, para mezclar edades o para jugar con niños.</item>
+        <item>Palabras cotidianas, con 5 prohibidas por carta. Apto para todas las edades.</item>
         <item># Difícil</item>
-        <item>Ideas y conceptos como «burocracia» o «paradoja», con 8 prohibidas en cada carta.</item>
+        <item>Conceptos como «burocracia» o «paradoja», con 8 prohibidas por carta.</item>
     </string-array>
     <string name="impostor_name">El impostor</string>
     <string name="impostor_tagline">Alguien no sabe de qué habláis.</string>
@@ -33,11 +33,11 @@
         <item>Si pilláis a todos los impostores, gana el grupo. Aquí no hay última oportunidad.</item>
         <item># El espía</item>
         <item>Todos ven el mismo lugar, como «hospital», menos el espía, que solo sabe que lo es.</item>
-        <item>Hay una lista de lugares posibles que puede mirar todo el mundo, también el espía.</item>
+        <item>Todos, incluido el espía, pueden ver la lista de lugares posibles.</item>
         <item>Quien empieza le hace una pregunta a otra persona, como «¿qué ropa llevas aquí?». Quien responde hace la siguiente pregunta a alguien distinto.</item>
         <item>Las respuestas tienen que demostrar que sabes dónde estás sin darle pistas al espía. El espía contesta con vaguedades e intenta averiguar el lugar.</item>
         <item>El espía puede parar la partida cuando quiera, reconocer que lo es y decir el lugar. Si acierta, gana. Si falla, pierde.</item>
-        <item>Le conviene arriesgarse antes de que le descubran: solo hay una votación. Si señaláis al espía, gana el grupo. Si señaláis a otra persona, gana el espía.</item>
+        <item>Solo hay una votación: si señaláis al espía gana el grupo; si no, gana él.</item>
         <item>Cuando se acaba el tiempo hay que votar. Si no os ponéis de acuerdo, gana el espía.</item>
         <item># Con un móvil</item>
         <item>Os lo pasáis para que cada persona mire su carta y la oculte. En El espía, dejadlo después en el centro para que todos vean la lista de lugares.</item>
@@ -71,7 +71,7 @@
         <item>Los demás le dan pistas y tiene que adivinar todas las que pueda antes de que acabe el tiempo.</item>
         <item>Si acierta, inclina el móvil hacia el suelo. Para pasar, lo inclina hacia el techo. Después vuelve a la frente y sale otra palabra.</item>
         <item>Al terminar, revisad la lista por si hay que corregir algo y pasad el móvil.</item>
-        <item>Con un solo equipo jugáis todos juntos para superaros. Con más, gana el que consiga más aciertos.</item>
+        <item>Con un equipo jugáis juntos; con varios, gana el que más acierte.</item>
         <item># Libres</item>
         <item>Podéis dar pistas de cualquier manera, sin decir la palabra ni una parte de ella.</item>
         <item># Descripción</item>
@@ -87,7 +87,7 @@
         <item>Cada persona juega con su móvil. Todos escriben a la vez una frase, cuanto más rara mejor.</item>
         <item>Tu frase pasa a otra persona, que tiene que dibujarla.</item>
         <item>El siguiente solo ve ese dibujo y escribe lo que cree que es. Y así, una vez dibujo y otra frase.</item>
-        <item>Cuando las frases han dado la vuelta, se enseña cómo ha ido cambiando cada una. No hay puntos: se juega para reírse.</item>
+        <item>Al dar la vuelta, se enseña cómo ha cambiado cada historia. No hay puntos.</item>
     </string-array>
     <string name="sintonia_name">Sintonía</string>
     <string name="sintonia_tagline">¿Pensáis en la misma escala?</string>
@@ -139,7 +139,7 @@
         <item># Con un móvil</item>
         <item>Os lo pasáis para que cada persona escriba su pista en secreto. Al final se enseña a quien adivina.</item>
         <item># Con un móvil por persona</item>
-        <item>Todas las pistas se escriben a la vez y nadie tiene que esperar ni dejar de mirar.</item>
+        <item>Todas las pistas se escriben a la vez.</item>
     </string-array>
     <string name="respuestas_name">Menuda trola</string>
     <string name="respuestas_tagline">Miente bien y te votarán.</string>
@@ -225,6 +225,7 @@
         <item>Haced dos equipos o más. Tu equipo adivina en voz alta mientras dibujas y salen todas las palabras que os dé tiempo. Cada una vale un punto.</item>
         <item># Con un móvil por persona</item>
         <item>Cada uno juega por su cuenta. En cada turno dibuja un jugador y los demás escriben lo que creen que es en su móvil.</item>
+        <item>Si estáis juntos, podéis decirlo en voz alta y hasta dibujar en un papel. Quien dibuja pulsa «Alguien ha acertado» y elige quién ha sido.</item>
         <item>Cuanto antes aciertes, más puntos ganas. Quien dibuja también puntúa si le entienden.</item>
     </string-array>
     <string name="prefieres_name">¿Qué prefieres?</string>
@@ -233,14 +234,14 @@
         <item>Salen dos opciones y hay que quedarse con una. No vale decir «ninguna».</item>
         <item>Contad tres y levantad la mano. Tocad cada opción una vez por voto.</item>
         <item>Que empiece a defenderse la minoría. Si convence a alguien, volved a votar.</item>
-        <item>No hay puntos ni ganadores: lo divertido es discutir.</item>
+        <item>No hay puntos ni ganadores.</item>
     </string-array>
     <string name="torneo_name">Torneo Troula</string>
     <string name="torneo_tagline">Varias pruebas y un solo campeón.</string>
     <string-array name="torneo_steps">
-        <item>Es una competición con pruebas cortas de distintos juegos, elegidas al azar entre las que se pueden jugar siendo los que sois.</item>
+        <item>Pruebas cortas al azar de distintos juegos adaptados al tamaño del grupo.</item>
         <item>Antes de cada prueba se explica qué hay que hacer.</item>
-        <item>Al terminar cada una se reparten puntos según el puesto: 5 para el primero, 3 para el segundo, 2 para el tercero y 1 para los siguientes. El último no se lleva nada.</item>
+        <item>Puntos por prueba: 5 al primero, 3 al segundo, 2 al tercero y 1 a los demás. El último no puntúa.</item>
         <item>Si varias personas empatan, se llevan todas los mismos puntos.</item>
         <item>Gana quien más puntos tenga después de la última prueba.</item>
         <item># Libre y competición</item>
@@ -281,7 +282,7 @@
     <string name="tramposos_name">Colores tramposos</string>
     <string name="tramposos_tagline">No hagas lo primero que piensas.</string>
     <string-array name="tramposos_steps">
-        <item>Lee bien qué se pide: unas veces hay que tocar lo contrario y otras, el color de la tarjeta en lugar de lo que pone.</item>
+        <item>Lee bien qué se pide: unas veces hay que tocar lo contrario y otras, el color del que está pintada la tarjeta.</item>
         <item>Cada fallo suma 2 segundos.</item>
         <item>Gana quien menos tiempo sume en 8 pruebas.</item>
     </string-array>
@@ -314,7 +315,7 @@
         <item>Gana quien menos tarde.</item>
     </string-array>
     <string name="memoria_name">Memoria flash</string>
-    <string name="memoria_tagline">Mira, recuerda y toca.</string>
+    <string name="memoria_tagline">Recuerda qué casillas se iluminan.</string>
     <string-array name="memoria_steps">
         <item>Se iluminan varias casillas durante un momento.</item>
         <item>Cuando se apaguen, toca las mismas.</item>
@@ -342,7 +343,7 @@
         <item>Son 3 premios. Gana quien más monedas junte.</item>
     </string-array>
     <string name="bingo_name">Bingo</string>
-    <string name="bingo_tagline">Marca, canta y llévate el bote.</string>
+    <string name="bingo_tagline">Marca los números antes que nadie.</string>
     <string name="bingo_seconds">Segundos entre bolas</string>
     <string name="bingo_history">Ver las últimas bolas</string>
     <string-array name="bingo_steps">
@@ -350,7 +351,7 @@
         <item>Las bolas salen solas y se leen en voz alta. Toca en tus cartones los números que vayan saliendo: nadie los marca por ti.</item>
         <item>El primero que complete una fila canta línea y se lleva el 30 % del bote. El primero que complete un cartón canta bingo y se lleva el resto.</item>
         <item>No hace falta pulsar nada para cantar: se canta en cuanto marcas el último número. Si vas despacio, otro puede adelantarse.</item>
-        <item>Puedes marcar cualquier número, haya salido o no, así que presta atención. Si completas una fila con alguno que no ha salido, la línea es falsa: se borran los que estaban mal y pagas al bote lo que cuesta un cartón. Para quitar una marca, tócala otra vez.</item>
+        <item>Si completas una fila con un número que no ha salido, la línea es falsa: se borran los errores y pagas al bote el precio de un cartón. Toca una marca otra vez para quitarla.</item>
         <item>Se puede seguir jugando con monedas negativas. Gana quien más tenga al final.</item>
         <item>Antes de empezar elegís cuántos segundos pasan entre bolas y si se ven las últimas que han salido o solo la de ahora.</item>
         <item># Loco</item>
@@ -367,7 +368,7 @@
         <item>Entonces se enseñan todos los dados. Si hay tantos como se dijo o más, pierde un dado quien ha dudado. Si hay menos, lo pierde quien lo dijo.</item>
         <item>Quien se queda sin dados queda fuera. Gana el último que tenga alguno.</item>
         <item># Los unos valen por cualquier número</item>
-        <item>Si lo activáis, cada uno cuenta también como si fuera del número que se ha dicho. Hay más de todo y es más difícil calcular.</item>
+        <item>Si lo activáis, los unos valen como comodín para cualquier número.</item>
     </string-array>
     <string name="maleta_name">La maleta</string>
     <string name="maleta_tagline">Un poco más… ¿o te vas ya?</string>
@@ -457,7 +458,7 @@
         <item>Los demás hacéis preguntas que se puedan responder con sí o no, como «¿estaba solo?».</item>
         <item>El narrador solo dice «sí», «no» o «da igual».</item>
         <item>Si os atascáis, puede dar hasta tres pistas. Cada caso vale 3 estrellas y se pierde una por pista, aunque resolverlo siempre da al menos una.</item>
-        <item>Jugáis todos juntos: se trata de reunir las máximas estrellas. En cada caso cambia el narrador.</item>
+        <item>Jugáis juntos para conseguir el máximo de estrellas. El narrador cambia en cada caso.</item>
     </string-array>
     <string name="houston_name">Houston</string>
     <string name="houston_tagline">Uno ve la avería. Los demás se reparten el manual.</string>
@@ -467,7 +468,7 @@
         <item>El astronauta dice de qué es la avería y qué ve. Los demás buscáis la página que toca. Casi siempre hay que juntar varias, y a veces preguntar datos de la nave.</item>
         <item>Por ejemplo: «Es un cable verde con estrella». «Córtalo solo si la serie es par. ¿Qué serie tienes?».</item>
         <item>Nadie puede enseñar su móvil. Si tenéis tres fallos o se acaba el tiempo, la nave explota y lo volvéis a intentar.</item>
-        <item>Jugáis todos juntos: a ver cuántas misiones superáis. En cada una cambian el astronauta y el manual, y cada vez es más difícil.</item>
+        <item>Jugáis juntos. En cada misión cambian el astronauta y el manual, y sube la dificultad.</item>
     </string-array>
     <string name="pringa_name">La sexta pringa</string>
     <string name="pringa_tagline">Coloca tus cartas sin llevarte la fila.</string>

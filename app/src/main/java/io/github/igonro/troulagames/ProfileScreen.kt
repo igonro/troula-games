@@ -180,7 +180,7 @@ fun AvatarScreen(settings: Settings, onBack: () -> Unit) {
                         scaleX = if (turn % 4 == 3) -1f else 1f
                     },
                     facing,
-                    hop,
+                    if (hop) Pose.JUMP else Pose.STAND,
                 )
             }
             Column(Modifier.weight(0.8f), Arrangement.spacedBy(8.dp)) {

@@ -105,11 +105,19 @@ data class Avatar(val code: String) {
     }
 }
 
+/** Quieto, saltando o con los brazos en alto, que solo se ve de frente. */
+enum class Pose { STAND, JUMP, CHEER }
+
 /** Hacia dónde mira. La derecha es el perfil visto en un espejo. */
 enum class Facing(val layer: String) { DOWN("down"), SIDE("side"), UP("up") }
 
 const val SPRITE_WIDTH = 24
 const val SPRITE_HEIGHT = 32
+
+/** Dónde están los brazos en los dibujos de la ropa vistos de frente. */
+private const val ARMS_TOP = 22
+private const val ARM_LEFT = 7
+private const val ARM_RIGHT = 16
 
 /** Parte del personaje que se ve en su foto. */
 private val FaceOffset = IntOffset(2, 1)
@@ -150,23 +158,35 @@ class Sprites private constructor(text: String) {
         }
     }
 
-    fun avatar(avatar: Avatar, facing: Facing = Facing.DOWN, jumping: Boolean = false): ImageBitmap {
-        val key = "${avatar.code}${facing.layer}$jumping"
+    fun avatar(avatar: Avatar, facing: Facing = Facing.DOWN, pose: Pose = Pose.STAND): ImageBitmap {
+        val key = "${avatar.code}${facing.layer}$pose"
         avatars.get(key)?.let { return it }
         val view = facing.layer
         val hair = avatar[Feature.HAIR]
         val names = listOf(
             // De espaldas no queda pelo por detrás.
             if (facing == Facing.UP) "" else "hair$hair.$view.back",
-            (if (jumping) "jump" else "legs") + "${avatar[Feature.LEGS]}.$view", "top${avatar[Feature.TOP]}.$view", "head.$view", "mark${avatar[Feature.MARK]}.$view",
+            (if (pose == Pose.JUMP) "jump" else "legs") + "${avatar[Feature.LEGS]}.$view", "top${avatar[Feature.TOP]}.$view", "head.$view", "mark${avatar[Feature.MARK]}.$view",
             "mouth${avatar[Feature.MOUTH]}.$view", "beard${avatar[Feature.BEARD]}.$view", "eyes${avatar[Feature.EYES]}.$view",
-            "hair$hair.$view", "ear${avatar[Feature.EARRING]}.$view", "glasses${avatar[Feature.GLASSES]}.$view", "hat${avatar[Feature.HAT]}.$view",
+            "glasses${avatar[Feature.GLASSES]}.$view", "hair$hair.$view", "ear${avatar[Feature.EARRING]}.$view", "hat${avatar[Feature.HAT]}.$view",
         )
         val palette = palette(avatar)
         val streaks = palette(avatar.with(Feature.HAIR_COLOR, avatar[Feature.STREAK_COLOR]))
         val pixels = IntArray(SPRITE_WIDTH * SPRITE_HEIGHT)
+        val arms = mutableListOf<Pair<Int, Int>>()
         for (name in names) layers[name]?.paint { x, y, letter ->
             val at = y * SPRITE_WIDTH + x
+            // Los brazos son los lados de la ropa: se ponen boca abajo, abriéndose, y se dejan para el final.
+            if (pose == Pose.CHEER && name.startsWith("top") && y >= ARMS_TOP && (x <= ARM_LEFT || x >= ARM_RIGHT)) {
+                val up = y - ARMS_TOP
+                val out = (1 + up).coerceAtMost(4)
+                val side = (if (x <= ARM_LEFT) x - out else x + out).coerceIn(0, SPRITE_WIDTH - 1)
+                // Cada fila va dos veces, para que lleguen por encima de la cabeza.
+                repeat(2) { arms += (ARMS_TOP + 1 - 2 * up - it) * SPRITE_WIDTH + side to palette.getValue(letter) }
+                if (x != ARM_LEFT && x != ARM_RIGHT || y > ARMS_TOP + 4) return@paint
+                pixels[at] = palette.getValue('K')
+                return@paint
+            }
             val dyed = name.startsWith("hair") && when (avatar[Feature.STREAK]) {
                 1 -> y >= 14 || y <= 3
                 2 -> if (facing == Facing.UP) x < 12 else x >= 12
@@ -181,6 +201,7 @@ class Sprites private constructor(text: String) {
                 else -> (if (dyed) streaks else palette).getValue(letter)
             }
         }
+        arms.forEach { (at, color) -> pixels[at] = color }
         return image(pixels, SPRITE_WIDTH, SPRITE_HEIGHT).also { avatars.put(key, it) }
     }
 
@@ -235,8 +256,8 @@ fun rememberSprites(): Sprites {
 
 /** El personaje sin suavizar los píxeles. [rows] es hasta dónde se ve: si no se dice nada, de cuerpo entero. */
 @Composable
-fun AvatarSprite(avatar: Avatar, modifier: Modifier = Modifier, facing: Facing = Facing.DOWN, jumping: Boolean = false, rows: Int = SPRITE_HEIGHT) {
-    val image = rememberSprites().avatar(avatar, facing, jumping)
+fun AvatarSprite(avatar: Avatar, modifier: Modifier = Modifier, facing: Facing = Facing.DOWN, pose: Pose = Pose.STAND, rows: Int = SPRITE_HEIGHT) {
+    val image = rememberSprites().avatar(avatar, facing, pose)
     Canvas(modifier) {
         val scale = minOf(size.width / SPRITE_WIDTH, size.height / rows)
         val shown = IntSize((SPRITE_WIDTH * scale).toInt(), (rows * scale).toInt())

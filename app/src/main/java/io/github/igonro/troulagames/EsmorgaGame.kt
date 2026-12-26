@@ -149,18 +149,32 @@ fun EsmorgaScreen(
     onAction: (JSONObject) -> Unit,
     onExit: () -> Unit,
     waiting: (@Composable ColumnScope.() -> Unit)? = null,
+    /** El sitio de quien mira, si cada uno tiene su móvil. */
+    me: Int? = null,
     endActions: @Composable ColumnScope.() -> Unit,
 ) {
     fun send(vararg values: Pair<String, Any>) = onAction(JSONObject(values.toMap()))
     val effects = party.effects
-    LaunchedEffect(game.phase, game.turn, game.moves) {
+    // El minijuego de la ronda y el final se avisan antes con un silbato.
+    val notice = when (game.phase) {
+        Phase.GAME -> "game${game.turn}"
+        Phase.BONUS, Phase.END -> "end"
+        else -> ""
+    }
+    var noticed by rememberSaveable { mutableStateOf("") }
+    val announcing = notice.isNotEmpty() && noticed != notice
+    LaunchedEffect(game.phase, game.turn, game.moves, game.bonuses.size, announcing) {
         when {
-            game.phase == Phase.STAR || game.phase == Phase.LAND && game.tile in setOf(Tile.COINS, Tile.GIFT) -> effects.hit()
-            game.phase == Phase.LAND && game.tile == Tile.LOSE || game.notes.lastOrNull()?.event == Event.TRAPPED -> effects.foul()
-            game.phase == Phase.BONUS || game.phase == Phase.END || (game.phase == Phase.REWARD && game.hit) -> effects.hit()
+            announcing -> effects.play(if (game.phase == Phase.GAME) Sound.WHISTLE else Sound.FINAL_WHISTLE)
+            game.phase == Phase.LAND && game.tile == Tile.CHEST -> effects.play(Sound.CHEST)
+            game.phase == Phase.LAND && game.tile == Tile.COINS -> effects.play(Sound.COIN)
+            game.phase == Phase.STAR || game.phase == Phase.LAND && game.tile == Tile.GIFT -> effects.hit()
+            game.phase == Phase.LAND && (game.tile == Tile.LOSE || game.notes.lastOrNull()?.event == Event.CURSED) || game.notes.lastOrNull()?.event == Event.TRAPPED -> effects.foul()
+            game.phase == Phase.END -> effects.play(Sound.STAR)
+            game.phase == Phase.BONUS || game.phase == Phase.REWARD && game.hit -> effects.hit()
         }
     }
-    val onMap = game.phase <= Phase.LAND
+    val onMap = announcing || game.phase <= Phase.LAND
     var whole by rememberSaveable(game.turn) { mutableStateOf(false) }
     PlayScreen(
         Game.ESMORGA,
@@ -169,8 +183,9 @@ fun EsmorgaScreen(
         // En el mapa la pantalla es siempre la misma, para que la cámara no dé saltos.
         step = if (onMap) "map" else listOf(game.phase, game.turn, game.bonuses.size),
         actions = {
-            when (game.phase) {
+            when (if (announcing) Phase.PRIZE else game.phase) {
                 Phase.END -> endActions()
+                Phase.PRIZE -> Hint("")
                 Phase.MOVE -> Hint(stringResource(R.string.esmorga_moving, game.names[game.active]))
                 Phase.MINI, Phase.DUEL, Phase.QUIZ -> Unit
                 else -> if (waiting != null) waiting() else when (game.phase) {
@@ -192,9 +207,12 @@ fun EsmorgaScreen(
         when {
             onMap -> {
                 SideStrip(game)
+                val calm = !announcing && game.phase != Phase.MOVE && game.phase != Phase.PRIZE
                 Box(Modifier.fillMaxWidth().height(rememberFill(180.dp, 900.dp)).clip(RoundedCornerShape(18.dp))) {
-                    Island(game, whole && game.phase != Phase.MOVE, effects, Modifier.fillMaxSize()) { send("arrived" to true) }
-                    if (game.phase != Phase.MOVE) {
+                    Island(game, whole && calm, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
+                    if (game.phase == Phase.PRIZE) key(game.moves) { StarMoment(game, me, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) } }
+                    if (announcing) WhistleNotice(stringResource(if (game.phase == Phase.GAME) R.string.esmorga_round_game else R.string.esmorga_over)) { noticed = notice }
+                    if (calm) {
                         Surface({ whole = !whole }, Modifier.align(Alignment.TopEnd).padding(8.dp), shape = CircleShape, color = Color(0xD9241552), contentColor = Color.White) {
                             Text(stringResource(if (whole) R.string.esmorga_map_close else R.string.esmorga_map_whole), Modifier.padding(12.dp, 8.dp), style = MaterialTheme.typography.labelLarge)
                         }
@@ -211,8 +229,10 @@ fun EsmorgaScreen(
                 }
                 Standings(game)
             } else {
-                Headline(stringResource(R.string.esmorga_reward))
-                Standings(game, gains = game.gains, podium = game.gains.any { it != 0 })
+                // De un duelo, solo quienes lo han jugado.
+                val duel = game.tile == Tile.DUEL
+                Headline(stringResource(if (duel) R.string.esmorga_duel_result else R.string.esmorga_reward))
+                Standings(game, gains = game.gains, only = if (duel) listOf(game.current, game.rival) else game.sides.indices.toList())
             }
             game.phase == Phase.BONUS -> BonusReveal(game)
             game.phase == Phase.END -> {
@@ -266,7 +286,8 @@ private fun landText(game: Esmorga): String = when (val tile = game.tile!!) {
     Tile.DUEL -> stringResource(tile.help, DUEL_COINS)
     Tile.SURPRISE -> stringResource(game.surprise!!.text, if (game.rival >= 0) game.sideName(game.rival) else "")
     Tile.GIFT -> game.side.items.last().let { "${it.icon} ${stringResource(it.title)}. ${stringResource(it.help)}" }
-    Tile.START, Tile.SHOP, Tile.WITCH -> stringResource(tile.help)
+    Tile.WITCH -> stringResource(if (game.awake) R.string.esmorga_witch_awake else tile.help)
+    Tile.START, Tile.SHOP, Tile.CHEST -> stringResource(tile.help)
 }
 
 @Composable
@@ -334,7 +355,7 @@ private fun ForkActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
                 Text(route.icon, style = MaterialTheme.typography.headlineSmall)
                 Column(Modifier.weight(1f)) {
                     Text("${"AB"[index]}. " + stringResource(route.title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(route.help, toll), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(if (route == Route.CASTRO && !game.awake) R.string.route_castro_asleep else route.help, toll), style = MaterialTheme.typography.bodySmall)
                 }
                 Text(stringResource(R.string.esmorga_star_far, far), style = MaterialTheme.typography.titleMedium)
             }
@@ -365,9 +386,9 @@ private fun WitchActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
     val canStar = game.side.coins >= WITCH_STAR_PRICE && game.sides.indices.any { it != game.current && game.sides[it].stars > 0 }
     val chosen = star
     if (chosen == null) {
-        BigButton(stringResource(R.string.esmorga_witch_coins, WITCH_PRICE), { star = false })
+        if (game.side.coins >= WITCH_PRICE && game.sides.indices.any { it != game.current && game.sides[it].coins > 0 }) BigButton(stringResource(R.string.esmorga_witch_coins, WITCH_PRICE), { star = false })
         if (canStar) BigButton(stringResource(R.string.esmorga_witch_star, WITCH_STAR_PRICE), { star = true })
-        SecondaryButton(stringResource(R.string.esmorga_pass), { send("pass" to true) })
+        SecondaryButton(stringResource(R.string.esmorga_witch_pass), { send("pass" to true) })
         return
     }
     Hint(stringResource(R.string.esmorga_witch_who))

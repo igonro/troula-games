@@ -103,7 +103,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
             }
             Loot.ESCAQUEO -> endTurn()
             else -> {
-                news = "⚔️ ¡$name se lanza al abordaje! ${names[next]} juega dos turnos."
+                news = "⚔️ $name usa Al abordaje: ${names[next]} juega dos turnos."
                 active = next
                 turns = 2
             }
@@ -140,7 +140,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
                 hands[active] -= Loot.SALVAVIDAS
                 drawn = null
                 noise = "foul"
-                news = "🌊 ¡Naufragio! ${names[active]} se agarra al salvavidas."
+                news = "🌊 Naufragio: ${names[active]} usa el salvavidas."
                 phase = Phase.HIDE
             }
             else -> {
@@ -227,7 +227,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
             )
         }
         crew(player)
-        if (plays) main("Robar carta y acabar el turno", act("draw" to true))
+        if (plays) main("Robar y acabar turno", act("draw" to true))
     }
 
     /** El barco de cada uno. Los de quienes ya no juegan se van a pique. */
@@ -239,7 +239,7 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
         look("sea")
         cheer("end")
         hint(news)
-        big("¡${names[winner]} sigue a flote y gana!")
+        big("Gana ${names[winner]}")
         val order = listOf(winner) + outs.reversed()
         scores("", order.mapIndexed { index, it -> Standing(names[it], if (it == winner) "a flote" else "hundido", index + 1, it, it == player) }, podium = true)
     }

@@ -245,8 +245,10 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         if (!view.getBoolean("acts")) return null
         val game = esmorgaFromJson(state)
         // Lo que tarda en verse cómo avanza su personaje, con algo de margen por si el móvil va lento.
-        if (game.phase == Esmorga.Phase.MOVE) return BotMove(act("arrived" to true), walkMs(game.side.square, game.path, game.dice.sum() == game.path.size + game.left) + 1_500)
-        return esmorgaPlan(game, random)?.let { BotMove(it, pause(1.5, 3.0)) }
+        if (game.phase == Esmorga.Phase.MOVE) return BotMove(act("arrived" to game.moves), walkMs(game.side.square, game.path, game.dice.sum() == game.path.size + game.left) + 1_500)
+        if (game.phase == Esmorga.Phase.PRIZE) return BotMove(act("arrived" to game.moves), PRIZE_MS + 1_500)
+        // Antes de elegir minijuego hay que dejar que se lea el aviso.
+        return esmorgaPlan(game, random)?.let { BotMove(it, pause(1.5, 3.0) + if (game.phase == Esmorga.Phase.GAME) NOTICE_MS else 0) }
     }
 
     private fun duel(view: JSONObject): BotMove? {

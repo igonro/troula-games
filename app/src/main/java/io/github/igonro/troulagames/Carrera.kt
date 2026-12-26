@@ -211,11 +211,11 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
         if (plays && choosing) {
             title("¿Quién ganará la carrera?")
             grid(Racers.size, Racers.indices.map { Cell(Racers[it].icon, act("final" to it), Racers[it].color, says = Racers[it].name) })
-            hint("El primero que acierte gana 8 monedas, y los siguientes, 5, 3 y 2. Si fallas, pierdes 1. Es secreto y solo se apuesta una vez.")
+            hint("Acertar da 8, 5, 3 o 2 monedas por orden; fallar quita 1. Es secreto y solo una vez.")
             button("Volver", act("choose" to false))
             return
         }
-        if (plays) hint("Apuesta por el primero del tramo: el segundo paga 1 y los demás quitan 1.")
+        if (plays) hint("Apuesta al primero del tramo. Segundo: +1; resto: −1.")
         grid(
             Racers.size,
             Racers.indices.map { racer ->

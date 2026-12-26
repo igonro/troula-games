@@ -36,11 +36,11 @@ val SideCount = SideColors.size
 @Composable
 fun Esmorga.sideName(side: Int) = if (teams) teamName(side) else names[sides[side].members.single()]
 
-/** Marcador con la ficha de cada bando. [gains] son las monedas que acaba de ganar o perder cada uno. */
+/** Marcador con la ficha de los bandos de [only]. [gains] son las monedas que acaba de ganar o perder cada uno, y entonces van por ellas. */
 @Composable
-fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false) {
+fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false, only: List<Int> = game.sides.indices.toList()) {
     fun ahead(side: Int) = game.sides.count { it.stars > game.sides[side].stars || it.stars == game.sides[side].stars && it.coins > game.sides[side].coins }
-    val people = game.sides.indices.sortedBy { if (podium || game.sides.size > 4) ahead(it) else 0 }.map { index ->
+    val people = only.sortedBy { if (gains != null) -gains[it] else if (podium || game.sides.size > 4) ahead(it) else 0 }.map { index ->
         val side = game.sides[index]
         val name = if (game.teams) side.members.joinToString(" + ") { game.names[it] } else game.sideName(index)
         Standing(name, "⭐${side.stars} 💰${side.coins}", if (podium) 1 + ahead(index) else 0, index, gain = gains?.get(index) ?: 0)

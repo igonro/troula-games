@@ -62,6 +62,20 @@ class DibujaRoomTest {
     }
 
     @Test
+    fun theDrawerCanAcceptSpokenAnswers() {
+        send(1, "hit", 2)
+        assertEquals(3, game.view(0).getJSONArray("missing").length())
+        send(0, "hit", 2)
+        send(0, "hit", 2)
+        send(0, "hit", 0)
+        assertEquals(listOf(1, 3), game.view(0).getJSONArray("missing").objects().map { it.getInt("seat") })
+        send(1, "guess", "Oso 0")
+        send(0, "hit", 3)
+        assertEquals("RESULT", phase())
+        assertEquals(listOf(8, 8, 10, 6), scores())
+    }
+
+    @Test
     fun timeUpEndsTheTurnAndEveryoneDrawsOnce() {
         send(1, "timeUp")
         assertEquals("DRAW", phase())

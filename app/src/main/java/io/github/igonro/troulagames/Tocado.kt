@@ -78,7 +78,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val ship = enemy.ships.firstOrNull { cell in it }
         hit = ship != null
         news = when {
-            ship == null -> "💧 $name dispara${at(" a", cell)} y… ¡agua!"
+            ship == null -> "💧 $name dispara${at(" a", cell)}: agua."
             enemy.shots.containsAll(ship) -> "🔥 ¡$name hunde un barco de ${ship.size}!"
             else -> "💥 ¡Tocado${at(" en", cell)}! $name sigue disparando."
         }
@@ -138,7 +138,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
             sea(own, own = true, canShoot = false)
             if (player == decides && !own.ready) {
                 button("Colocar de otra forma", act("move" to true))
-                main("¡Listos para la batalla!", act("ready" to true))
+                main("Listo", act("ready" to true))
             }
             return
         }
@@ -154,7 +154,7 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         when {
             shoots -> you("Te toca: dispara")
             side == active -> wait("Dispara ${names[shooter]}, de tu equipo. Dile dónde")
-            own.members[own.next % own.members.size] == player -> soon("Dispara ${names[shooter]}. ¡Después vas tú!")
+            own.members[own.next % own.members.size] == player -> soon("Dispara ${names[shooter]}. Después vas tú")
             else -> wait("Dispara ${names[shooter]}")
         }
         hint(news)

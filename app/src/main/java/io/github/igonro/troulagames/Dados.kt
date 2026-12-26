@@ -165,9 +165,9 @@ class DadosRoom(
         if (player in alive) turn(player, orderFrom(active, alive), if (said == null) "empieza la apuesta" else "sube o di que es mentira") else wait("Te has quedado sin dados. Juega ${names[active]}")
         if (turns > 0) sound("tick", turns)
         if (said == null) {
-            hint("${if (hand > 1) "Nueva tirada. " else ""}Entre todos tenéis $total dados.")
+            hint("${if (hand > 1) "Nueva tirada · " else ""}$total dados en juego.")
         } else {
-            speech(names[said.player], said.player, "Hay ${said.text}", "entre los $total dados de todos")
+            speech(names[said.player], said.player, "Hay ${said.text}", "de $total dados en juego")
         }
         if (player in alive) {
             // Cada mano nueva se agitan los dados.
