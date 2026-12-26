@@ -69,7 +69,8 @@ class EsmorgaRoom(
             else -> emptyList()
         }
         val view = JSONObject().put("acts", player == game.active).put("name", game.names[game.active]).put("state", game.toJson())
-            .put("tileCoins", game.tileCoins).put("canChange", game.canChange).put("winners", JSONArray(winners))
+            .put("tileCoins", game.tileCoins).put("winners", JSONArray(winners)).put("usable", JSONArray(game.usable.distinct().map { it.name }))
+            .put("routes", JSONArray(game.routes.map { JSONObject().put("to", it).put("star", EsmorgaMap.starDistance(it, game.stars)).put("toll", EsmorgaMap.toll(game.side.square, it)) }))
         mini?.let { view.put("mini", it.view(player)) }
         return view
     }
@@ -93,7 +94,7 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
     }
     val name = game.names[game.active]
     // Se renueva en cada turno para no jugar por otra persona sin querer.
-    var standsIn by rememberSaveable(game.turn) { mutableStateOf(false) }
+    var standsIn by rememberSaveable(game.turn, game.current) { mutableStateOf(false) }
     val hostOnly = game.phase == Phase.REWARD || game.phase == Phase.BONUS
     val canAct = if (hostOnly) play.isHost else play.view.getBoolean("acts") || standsIn
     EsmorgaScreen(

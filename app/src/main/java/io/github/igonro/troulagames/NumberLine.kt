@@ -79,7 +79,7 @@ fun NumberLine(block: JSONObject) {
                     Arrangement.spacedBy(5.dp, if (end) Alignment.End else Alignment.Start),
                     Alignment.CenterVertically,
                 ) {
-                    val token = @Composable { PlayerToken(guess.getString("initial"), Color(guess.getString("color").toColorInt()), 28.dp) }
+                    val token = @Composable { PlayerToken(guess.getString("name"), Color(guess.getString("color").toColorInt()), 28.dp) }
                     if (!end) token()
                     Text(guess.getString("text"), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     if (end) token()

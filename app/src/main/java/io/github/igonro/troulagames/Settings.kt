@@ -34,6 +34,23 @@ class Settings(context: Context) {
     var playerName by mutableStateOf(prefs.getString("player_name", null).orEmpty())
         private set
 
+    /** Personaje con el que se juega. La primera vez sale uno al azar. */
+    var avatar by mutableStateOf(prefs.getString("avatar", null)?.let(Avatar::parse) ?: Avatar.random().also { prefs.edit { putString("avatar", it.code) } })
+        private set
+
+    /** Cuenta de X, sin la arroba, o nada. */
+    var handle by mutableStateOf(prefs.getString("x_handle", null).orEmpty())
+        private set
+
+    /** Foto de esa cuenta, ya descargada, y si se quiere enseñar en lugar de la cara del personaje. */
+    var photo by mutableStateOf(prefs.getString("x_photo", null).orEmpty())
+        private set
+    var usePhoto by mutableStateOf(prefs.getBoolean("x_photo_shown", false))
+        private set
+
+    /** Cómo se ve este móvil en las salas. */
+    val profile get() = Profile(cleanName(playerName), avatar, handle, if (usePhoto) photo else "")
+
     /** Identifica este móvil en una sala para que pueda volver si pierde la conexión. */
     val deviceId: String = prefs.getString("device_id", null)
         ?: UUID.randomUUID().toString().also { prefs.edit { putString("device_id", it) } }
@@ -81,6 +98,30 @@ class Settings(context: Context) {
         prefs.edit { putString("player_name", value) }
     }
 
+    fun changeAvatar(value: Avatar) {
+        avatar = value
+        prefs.edit { putString("avatar", value.code) }
+    }
+
+    /** La foto era de la cuenta anterior, así que se olvida. */
+    fun changeHandle(value: String) {
+        if (value == handle) return
+        handle = value
+        prefs.edit { putString("x_handle", value) }
+        changePhoto("")
+        changeUsePhoto(false)
+    }
+
+    fun changePhoto(value: String) {
+        photo = value
+        prefs.edit { putString("x_photo", value) }
+    }
+
+    fun changeUsePhoto(value: Boolean) {
+        usePhoto = value
+        prefs.edit { putBoolean("x_photo_shown", value) }
+    }
+
     fun changeServers(newPage: String, newMailbox: String) {
         webPage = newPage
         mailbox = newMailbox
@@ -104,6 +145,15 @@ class Settings(context: Context) {
             }
         }
     }
+
+    /** La sala con este código la lleva ahora este móvil. */
+    fun adoptRoomCode(code: String) = prefs.edit {
+        putString("room_code", code)
+        putLong("room_code_time", System.currentTimeMillis())
+    }
+
+    /** La próxima sala tendrá otro código, porque este lo conoce ya quien no debe o lo usa otro anfitrión. */
+    fun forgetRoomCode() = prefs.edit { remove("room_code") }
 
     fun changePlayers(value: List<String>) {
         players = value

@@ -34,8 +34,6 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -84,7 +82,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -112,6 +109,9 @@ val LocalInRoom = compositionLocalOf { false }
 class ViewAs(val bots: List<Pair<Int, String>>, val current: Int, val onChange: (Int) -> Unit)
 
 val LocalViewAs = compositionLocalOf<ViewAs?> { null }
+
+/** Enseña quién juega. En una partida de un solo móvil no hace falta. */
+val LocalShowPeople = compositionLocalOf<(() -> Unit)?> { null }
 
 @Composable
 fun isPaused() = LocalPaused.current && !LocalInRoom.current
@@ -170,23 +170,6 @@ fun PlayScreen(
         Box(Modifier.fillMaxSize()) {
             PlayFrame(game, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, actions, content)
             if (party.isNotEmpty() && party != done && !reduced) Confetti(party) { done = party }
-        }
-    }
-}
-
-@Composable
-private fun ViewAsButton(viewAs: ViewAs) = Box {
-    var open by remember { mutableStateOf(false) }
-    IconButton({ open = true }) { Icon(painterResource(R.drawable.ic_bot), stringResource(R.string.view_as)) }
-    DropdownMenu(open, { open = false }) {
-        (listOf(0 to stringResource(R.string.view_as_own)) + viewAs.bots).forEach { (index, name) ->
-            DropdownMenuItem(
-                { Text(name, fontWeight = if (index == viewAs.current) FontWeight.Bold else null) },
-                {
-                    open = false
-                    viewAs.onChange(index)
-                },
-            )
         }
     }
 }
@@ -301,7 +284,7 @@ private fun PlayFrame(
                             style = MaterialTheme.typography.titleLarge,
                         )
                         ClockPill()
-                        LocalViewAs.current?.let { ViewAsButton(it) }
+                        LocalShowPeople.current?.let { IconButton(it) { Icon(painterResource(R.drawable.ic_group), stringResource(R.string.lobby_players)) } }
                         IconButton(onHelp) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
                     }
                 }
@@ -784,7 +767,7 @@ fun PassPhone(name: String, seat: Int) {
             Modifier.padding(vertical = 12.dp).size(104.dp, 172.dp).graphicsLayer { rotationZ = -8f }.shadow(10.dp, RoundedCornerShape(18.dp)).background(Ink, RoundedCornerShape(18.dp))
                 .padding(horizontal = 5.dp, vertical = 12.dp).background(Brush.verticalGradient(listOf(lerp(color, Color.White, 0.65f), color)), RoundedCornerShape(8.dp)),
             Alignment.Center,
-        ) { PlayerToken(initialOf(name), Color.White, 60.dp) }
+        ) { PlayerToken(name, Color.White, 60.dp) }
     }
     Hint(stringResource(R.string.pass_phone))
     Headline(name)

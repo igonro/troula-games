@@ -302,7 +302,7 @@ private fun ReviewedAnswer(answer: JSONObject, seat: Int, small: Boolean, modifi
         Arrangement.spacedBy(10.dp),
         Alignment.CenterVertically,
     ) {
-        PlayerToken(initialOf(name), sideColor(seat % SideCount), 28.dp)
+        PlayerToken(name, sideColor(seat % SideCount), 28.dp)
         Column(Modifier.weight(1f)) {
             Text(
                 text.ifEmpty { "—" },

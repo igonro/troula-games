@@ -16,9 +16,27 @@ Quien entra desde el navegador abre una página publicada en GitHub Pages que so
 
 **Privacidad:** lo que pasa por los buzones va cifrado con una clave que sale del código del enlace. Los buzones no pueden leerlo, pero sí ven las direcciones IP de quienes se conectan, igual que cualquier servicio de internet. Quien tenga el enlace puede entrar en la sala mientras esté abierta. El código cambia a las 12 horas.
 
-**Voz:** estos juegos se hablan, así que a distancia hace falta también una llamada de grupo: El impostor, Trazo sospechoso, Pista única, La aldea, En clave, Caos cooperativo y Modo Esmorga. A los demás se puede jugar en silencio, aunque es más divertido con ella.
+**Voz:** estos juegos se hablan, así que a distancia hace falta también una llamada de grupo: El impostor, Trazo sospechoso, Pista única, La aldea, En clave y Caos cooperativo. El Modo Esmorga se puede jugar sin hablar quitando «Podemos hablar» al prepararlo. A los demás se puede jugar en silencio, aunque es más divertido con ella.
 
 **En segundo plano:** el anfitrión puede salir un momento de la aplicación, por ejemplo a la llamada, y la sala sigue abierta. Mientras tanto, Android muestra una notificación. Desde Android 13 solo se ve si se permiten las notificaciones de la aplicación, pero la sala sigue abierta igualmente.
+
+## Salas públicas
+
+El anfitrión elige en la sala quién puede entrar: **Cualquiera**, **Con el enlace** (lo normal) o **Nadie más**, que no deja pasar ni a quien tenga la invitación. Quien ya estaba dentro siempre puede volver.
+
+Una sala pública se anuncia cada pocos segundos en los mismos buzones, y desaparece de la lista en cuanto deja de hacerlo. No hay ningún servidor que guarde la lista. Se ve en **Conectar móviles → Salas públicas** y en la página web.
+
+- El anuncio va **sin cifrar**: lleva el código de la sala, el nombre y el personaje del anfitrión, cuánta gente hay y a qué se juega. No lleva fotos ni usuarios de X, que solo ven quienes entran.
+- Al jugar, los móviles se conectan directamente entre ellos, así que un desconocido con conocimientos puede averiguar la dirección IP de los demás. La aplicación lo avisa.
+- El código de la sala no cambia al dejar de ser pública. Para que no entre quien ya la haya visto, hay que elegir **Nadie más**.
+- Echar a alguien impide que vuelva desde ese móvil, pero no hay cuentas: si borra sus datos, puede volver a intentarlo. Contra eso también sirve **Nadie más**.
+- No hay moderación. Los nombres los escribe cada uno.
+
+**Ceder la sala.** El anfitrión puede pasarle el puesto a quien use la aplicación. Si acepta, la sala sigue en su móvil con el mismo código y los demás se reconectan solos. Se hace entre partidas, porque la partida en curso vive en el móvil del anfitrión.
+
+## Perfil y foto de X
+
+El nombre, el personaje y el usuario de X se guardan en el móvil de cada uno y solo se envían a la sala en la que se entra. La foto de X se descarga con [unavatar.io](https://unavatar.io), que recibe el usuario y la dirección IP, y solo cuando se elige usarla. Su plan gratuito permite 25 descargas al día por conexión. Después, la foto queda guardada y se pasa de móvil a móvil. **No se comprueba que la cuenta sea de quien la escribe.**
 
 ## Montar tu propio servidor
 
@@ -33,7 +51,7 @@ Todo lo anterior depende de servicios gratuitos de otros. Si algún día fallan,
 
 Solo tiene que hacerlo quien crea las salas. A los demás les llega en el enlace.
 
-Ese servidor es a la vez página y buzón, y se suma a los buzones públicos: si uno falla, se sigue con los demás. No guarda nada, y el plan gratuito da de sobra para jugar.
+Ese servidor es a la vez página y buzón. No sirve para anunciar salas públicas, que siguen saliendo por los buzones de todos. Se suma a los buzones públicos: si uno falla, se sigue con los demás. No guarda nada, y el plan gratuito da de sobra para jugar.
 
 | Ajuste | Cuándo hace falta |
 |---|---|

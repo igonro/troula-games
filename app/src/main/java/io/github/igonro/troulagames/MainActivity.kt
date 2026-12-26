@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private val party: Party by viewModels { viewModelFactory { initializer { Party(application) } } }
@@ -91,6 +92,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Lo que se espera a que se termine de escribir el nombre antes de contárselo a la sala. */
+private const val PROFILE_DELAY_MS = 600L
 private const val STATE_VERSION = "state_version"
 
 private const val HOME = "home"
@@ -98,6 +101,9 @@ private const val CONNECT = "connect"
 private const val ROOM = "room"
 private const val MATCH = "match"
 private const val JOIN = "join"
+private const val FINDER = "finder"
+private const val PROFILE = "profile"
+private const val AVATAR = "avatar"
 private const val SETTINGS = "settings"
 private const val NEWS = "news"
 private const val PLAY = "play:"
@@ -179,6 +185,23 @@ private fun TroulaApp(party: Party) {
     }
     UpdateDialog(party.updater)
 
+    // Al dejar de ser el anfitrión se puede estar en cualquier pantalla, y ahora la sala es una sola.
+    val guest = party.room as? GuestRoom
+    LaunchedEffect(guest) {
+        if (guest != null && ROOM !in stack) {
+            home()
+            open(ROOM)
+        }
+    }
+    val profile = settings.profile
+    LaunchedEffect(profile) {
+        // Mientras se escribe el nombre no hace falta contar cada letra.
+        delay(PROFILE_DELAY_MS)
+        party.room?.introduce(profile)
+    }
+    val portraits = party.room?.portraits() ?: remember(profile) { mapOf(profile.name to Portrait(profile.avatar, decodePhoto(profile.photo))) }
+
+    CompositionLocalProvider(LocalPortraits provides portraits) {
     AnimatedContent(
         targetState = stack.last(),
         // Si se apaga la pantalla, se corta la conexión con los demás.
@@ -198,6 +221,8 @@ private fun TroulaApp(party: Party) {
                     onUpdate = party.updater::ask,
                     onGame = { open(it.name) },
                     onConnect = { open(if (room == null) CONNECT else ROOM) },
+                    me = settings.profile.name,
+                    onProfile = { open(PROFILE) },
                     onSettings = { open(SETTINGS) },
                 )
                 CONNECT -> ConnectScreen(
@@ -210,18 +235,28 @@ private fun TroulaApp(party: Party) {
                         replace(ROOM)
                     },
                     onJoin = { open(JOIN) },
+                    onFind = { open(FINDER) },
+                    onProfile = { open(PROFILE) },
                     onAccept = { invited?.let(::accept) },
                 )
                 JOIN -> JoinScreen(::back, ::accept) { address ->
                     party.joinRoom(address)
                     open(ROOM)
                 }
+                FINDER -> FinderScreen(settings, ::back, ::accept) {
+                    party.createRoom(Access.PUBLIC)
+                    home()
+                    open(ROOM)
+                }
+                PROFILE -> ProfileScreen(settings, ::back) { open(AVATAR) }
+                AVATAR -> AvatarScreen(settings, ::back)
                 ROOM, MATCH -> RoomScreen(
                     party,
                     inMatch = screen == MATCH,
                     chosen = remember { stack.getOrNull(stack.lastIndex - 1)?.let { previous -> Game.entries.find { it.name == previous } } },
                     ::back,
                     ::home,
+                    onProfile = { open(PROFILE) },
                 )
                 SETTINGS -> SettingsScreen(settings, party.updater, roomOpen = party.room != null, ::back) { open(NEWS) }
                 NEWS -> NewsScreen(settings, ::back)
@@ -243,6 +278,7 @@ private fun TroulaApp(party: Party) {
                 }
             }
         }
+    }
     }
 }
 

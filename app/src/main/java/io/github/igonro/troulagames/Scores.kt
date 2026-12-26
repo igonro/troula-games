@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -34,8 +35,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -49,18 +50,20 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import org.json.JSONObject
 
-/** Ficha redonda de una persona, con su color y su inicial. */
+/** Ficha redonda de una persona, con su color y su cara. */
 @Composable
-fun PlayerToken(initial: String, color: Color, size: Dp, modifier: Modifier = Modifier, me: Boolean = false, dim: Boolean = false) {
-    val font = with(LocalDensity.current) { (size * 0.5f).toSp() }
+fun PlayerToken(name: String, color: Color, size: Dp, modifier: Modifier = Modifier, me: Boolean = false, dim: Boolean = false) {
     Box(
         modifier
             .size(size)
+            .clip(CircleShape)
             .background(if (dim) color.copy(alpha = 0.35f) else color, CircleShape)
-            .border(if (me) 3.dp else 1.5.dp, if (me) MaterialTheme.colorScheme.primary else Ink.copy(alpha = if (dim) 0.4f else 1f), CircleShape),
+            .border(if (me) 3.dp else 1.5.dp, if (me) MaterialTheme.colorScheme.primary else Ink.copy(alpha = if (dim) 0.4f else 1f), CircleShape)
+            // El borde de color se ve alrededor de una foto.
+            .padding(if (me) 3.dp else 2.dp),
         Alignment.Center,
     ) {
-        Text(initial, color = Ink.copy(alpha = if (dim) 0.5f else 1f), fontSize = font, lineHeight = font, fontWeight = FontWeight.Bold)
+        PortraitImage(portraitOf(name), Modifier.fillMaxSize().clip(CircleShape), if (dim) 0.5f else 1f)
     }
 }
 
@@ -71,7 +74,6 @@ private class Entry(line: JSONObject) {
     val me = line.optBoolean("strong")
     val gain = line.optInt("gain")
     val color = Color(line.getString("color").toColorInt())
-    val initial: String = line.getString("initial")
     val says = if (place > 0) "$place.º $name, $value" else "$name, $value"
 }
 
@@ -114,7 +116,7 @@ private fun AllScores(entries: List<Entry>, onClose: () -> Unit) = AlertDialog(
         Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
             entries.sortedBy { if (it.place > 0) it.place else Int.MAX_VALUE }.forEach { entry ->
                 Row(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = entry.says }, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                    PlayerToken(entry.initial, entry.color, 30.dp, me = entry.me)
+                    PlayerToken(entry.name, entry.color, 30.dp, me = entry.me)
                     val weight = if (entry.me) FontWeight.Bold else null
                     Text(entry.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = weight)
                     Text(entry.value, fontWeight = FontWeight.Bold)
@@ -136,7 +138,7 @@ private fun ScoreChip(entry: Entry, step: String) = Row(
     Alignment.CenterVertically,
 ) {
     Box {
-        PlayerToken(entry.initial, entry.color, 34.dp)
+        PlayerToken(entry.name, entry.color, 34.dp)
         if (entry.place == 1) Text("👑", Modifier.align(Alignment.TopCenter).offset(y = (-12).dp), style = MaterialTheme.typography.labelLarge)
     }
     Column {
@@ -163,7 +165,7 @@ private fun Podium(top: List<Entry>, step: String) {
             val rank = (entry.place - 1).coerceIn(0, 2)
             Column(Modifier.width(104.dp).clearAndSetSemantics { contentDescription = entry.says }, horizontalAlignment = Alignment.CenterHorizontally) {
                 if (entry.place == 1) Text("👑", style = MaterialTheme.typography.headlineSmall)
-                PlayerToken(entry.initial, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
+                PlayerToken(entry.name, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
                 Text(entry.name, Modifier.padding(top = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 Text(entry.value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")

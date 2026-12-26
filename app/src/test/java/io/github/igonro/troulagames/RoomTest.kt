@@ -27,9 +27,9 @@ class RoomTest {
 
     private val port = java.net.ServerSocket(0).use { it.localPort }
     private val rooms = mutableListOf<Room>()
-    private val host = HostRoom("Ana", port).also { rooms += it }
+    private val host = HostRoom(Profile("Ana"), port).also { rooms += it }
 
-    private fun join(name: String, id: String = name) = GuestRoom(LocalDialer("127.0.0.1", port), name, id).also { rooms += it }
+    private fun join(name: String, id: String = name) = GuestRoom(LocalDialer("127.0.0.1", port), Profile(name), id).also { rooms += it }
 
     private fun waitFor(what: String, condition: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 10_000
@@ -79,7 +79,7 @@ class RoomTest {
         waitFor("entra Leo") { names(host) == listOf("Ana", "Leo") }
         host.addBot { listOf("Tortilla") }
         host.addBot { listOf("Tortilla") }
-        host.removeBot()
+        host.removeBot(3)
         waitFor("Leo ve al bot") { names(leo) == listOf("Ana", "Leo", "🤖 Lola") }
         assertTrue(leo.state!!.players.last().bot && leo.state!!.players.last().online)
 
@@ -141,7 +141,7 @@ class RoomTest {
     @Test
     fun tellsWhenThereIsNoRoom() {
         openHost()
-        val lost = GuestRoom(LocalDialer("127.0.0.1", java.net.ServerSocket(0).use { it.localPort }), "Leo", "Leo").also { rooms += it }
+        val lost = GuestRoom(LocalDialer("127.0.0.1", java.net.ServerSocket(0).use { it.localPort }), Profile("Leo"), "Leo").also { rooms += it }
         waitFor("no hay sala") { lost.status == Room.Status.UNREACHABLE }
     }
 
@@ -149,5 +149,106 @@ class RoomTest {
     fun checksTypedAddresses() {
         assertTrue(validAddress("192.168.1.34"))
         listOf("", "192.168.1", "192.168.1.", "192.168.1.300", "1.2.3.4.5").forEach { assertEquals(it, false, validAddress(it)) }
+    }
+
+    @Test
+    fun repeatedNamesAreToldApart() {
+        openHost()
+        join("ana", "otra")
+        waitFor("entra") { names(host) == listOf("Ana", "ana 2") }
+    }
+
+    @Test
+    fun everyoneSeesTheProfiles() {
+        openHost()
+        val photo = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAA//EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AN//Z"
+        val look = Avatar.of("algo")
+        val leo = GuestRoom(LocalDialer("127.0.0.1", port), Profile("Leo", look, "leo_x", photo), "Leo").also { rooms += it }
+        waitFor("entra Leo") { names(host)?.size == 2 }
+        val sol = join("Sol")
+        waitFor("ven a Leo") { rooms.all { it.state?.players?.size == 3 } }
+        rooms.forEach {
+            val seen = it.state!!.players.single { player -> player.name == "Leo" }
+            assertEquals(look, seen.avatar)
+            assertEquals("leo_x", seen.handle)
+            assertTrue(seen.app)
+        }
+        waitFor("llega la foto") { rooms.all { it.photos.containsKey(it.state!!.players[1].photo) } }
+
+        leo.introduce(Profile("León", look))
+        waitFor("cambia de nombre") { names(sol)?.get(1) == "León" }
+        assertEquals("", sol.state!!.players[1].photo)
+    }
+
+    @Test
+    fun theHostDecidesWhoCanStay() {
+        openHost()
+        val leo = join("Leo")
+        val sol = join("Sol")
+        waitFor("entran") { names(host)?.size == 3 }
+        host.kick(names(host)!!.indexOf("Leo"))
+        waitFor("echan a Leo") { leo.status == Room.Status.KICKED && names(sol) == listOf("Ana", "Sol") }
+        val again = join("Otro", "Leo")
+        waitFor("no vuelve") { again.status == Room.Status.KICKED }
+
+        host.access = Access.CLOSED
+        val eva = join("Eva")
+        waitFor("no entra nadie") { eva.status == Room.Status.LOCKED }
+        assertEquals(Room.Status.CONNECTED, sol.status)
+    }
+
+    @Test
+    fun aBotPlaysForSomeoneWhoLeaves() {
+        openHost()
+        val leo = join("Leo")
+        waitFor("entra Leo") { names(host)?.size == 2 }
+        val sol = join("Sol")
+        waitFor("entran") { names(sol) == listOf("Ana", "Leo", "Sol") }
+        host.start(Game.TELEFONO) { TelefonoRoom(it) }
+        waitFor("empieza") { sol.state?.view != null }
+        leo.close()
+        waitFor("se nota") { !host.state!!.players[1].online }
+        host.standIn(1)
+        waitFor("escribe el bot") { host.state!!.view!!.getJSONArray("waiting").strings() == listOf("Ana", "Sol") }
+        assertTrue(sol.state!!.players[1].bot)
+
+        val back = join("Leo")
+        waitFor("vuelve") { back.state?.view != null && !host.state!!.players[1].bot }
+        host.kick(2)
+        waitFor("otro bot sigue por Sol") { host.state!!.view!!.getJSONArray("waiting").strings() == listOf("Ana") }
+        host.endGame()
+        waitFor("Sol ya no está") { names(host) == listOf("Ana", "Leo") }
+    }
+
+    @Test
+    fun theRoomGoesOnWithAnotherHost() {
+        openHost()
+        val nextPort = java.net.ServerSocket(0).use { it.localPort }
+        var next: HostRoom? = null
+        val leo = GuestRoom(LocalDialer("127.0.0.1", port), Profile("Leo"), "Leo", onPromoted = { handover ->
+            next = HostRoom(Profile("Leo"), nextPort, handover).also { rooms += it }
+        }).also { rooms += it }
+        val sol = GuestRoom(LocalDialer("127.0.0.1", port), Profile("Sol"), "Sol", onMoved = { _, address -> LocalDialer(address, nextPort, patient = true) }).also { rooms += it }
+        waitFor("entran") { names(host)?.size == 3 }
+        val order = names(host)!!
+        host.access = Access.PUBLIC
+        host.addBot { emptyList() }
+        var gone = false
+        host.onHandedOver = { gone = true }
+
+        host.offerHost(order.indexOf("Leo"), null)
+        waitFor("le preguntan") { leo.offered }
+        leo.answerOffer(false)
+        waitFor("dice que no") { host.offering == null }
+        assertEquals(Room.Status.CONNECTED, host.status)
+
+        host.offerHost(order.indexOf("Leo"), null)
+        waitFor("le vuelven a preguntar") { leo.offered }
+        leo.answerOffer(true)
+        waitFor("cambia de móvil") { gone && next?.status == Room.Status.CONNECTED }
+        waitFor("Sol va detrás") { names(sol)?.first() == "Leo" && sol.status == Room.Status.CONNECTED }
+        assertEquals(Access.PUBLIC, next!!.access)
+        assertEquals(listOf("Leo", "Sol"), names(next)!!.filter { !it.startsWith("🤖") })
+        assertEquals(1, next.state!!.players.count { it.bot })
     }
 }

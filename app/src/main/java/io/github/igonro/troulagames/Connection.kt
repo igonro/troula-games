@@ -18,6 +18,8 @@ const val TIMEOUT_MS = 12_000
 
 /** Unión con otro móvil de la sala, sea por la red local o por internet. */
 interface Link {
+    /** Dirección del otro en la red local, o nada si está al otro lado de internet. */
+    val address: String? get() = null
     fun send(message: String)
 
     /** Envía lo que quede pendiente y cierra. */
@@ -36,6 +38,7 @@ class Connection(
     private val onMessage: (Connection, JSONObject) -> Unit,
     private val onClosed: (Connection) -> Unit,
 ) : Link {
+    override val address: String? get() = socket.inetAddress?.hostAddress
     private val writer = Executors.newSingleThreadScheduledExecutor()
     private val output by lazy { DataOutputStream(socket.getOutputStream().buffered()) }
     private val closed = AtomicBoolean()

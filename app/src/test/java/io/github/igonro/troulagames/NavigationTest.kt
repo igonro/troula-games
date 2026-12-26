@@ -172,7 +172,7 @@ class NavigationTest {
         try {
             // De uno en uno, para que el orden sea siempre el mismo.
             names.forEach {
-                guests += GuestRoom(LocalDialer("127.0.0.1"), it, it)
+                guests += GuestRoom(LocalDialer("127.0.0.1"), Profile(it), it)
                 until { guests.last().state != null }
             }
             // El juego ya está elegido.
@@ -258,7 +258,7 @@ class NavigationTest {
         if (guest.state?.view?.getBoolean("acts") == true) tapButton("¿Leo no puede jugar? Hazlo en su lugar")
         tapButton("Tirar el dado")
         until { phase() == "MOVE" }
-        until { phase() == "LAND" }
+        until { phase() != "MOVE" }
     }
 
     @Test

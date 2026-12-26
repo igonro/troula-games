@@ -94,7 +94,7 @@ fun Guesses(guesses: List<JSONObject>) = FlowRow(Modifier.fillMaxWidth(), Arrang
             Arrangement.spacedBy(6.dp),
             Alignment.CenterVertically,
         ) {
-            PlayerToken(initialOf(name), colorOf(name), 26.dp)
+            PlayerToken(name, colorOf(name), 26.dp)
             Text(if (hit) "✓" else text, color = Ink, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
         }
     }
@@ -103,7 +103,7 @@ fun Guesses(guesses: List<JSONObject>) = FlowRow(Modifier.fillMaxWidth(), Arrang
 /** De quién es un papel. */
 @Composable
 fun Author(name: String) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-    PlayerToken(initialOf(name), colorOf(name), 30.dp)
+    PlayerToken(name, colorOf(name), 30.dp)
     Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
 }
 
@@ -201,7 +201,7 @@ fun Versus(names: List<String>, notes: List<String> = listOf("", ""), winner: St
             val lost = winner != null && winner != name
             Column(Modifier.width(112.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(if (winner == name) "👑" else "", style = MaterialTheme.typography.headlineMedium)
-                PlayerToken(initialOf(name), colorOf(name), 92.dp, dim = lost)
+                PlayerToken(name, colorOf(name), 92.dp, dim = lost)
                 Text(name, Modifier.padding(top = 6.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge)
                 if (notes[index].isNotEmpty()) Text(notes[index], textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
             }

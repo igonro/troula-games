@@ -312,12 +312,13 @@ class EsmorgaRoomTest {
     /** Una partida entera con todos los minijuegos sustituidos por uno que acaba enseguida. */
     @Test
     fun boardAndMinigamesTakeTurns() {
-        val start = startEsmorga(names, EsmorgaOptions(rounds = 5), RoomMinis.keys.toList(), Random(4))
+        val start = startEsmorga(names, EsmorgaOptions(rounds = 5), Random(4))
         val room = EsmorgaRoom(
             start,
             RoomMinis.keys.toList(),
             createQuiz = { StarQuizRoom(names, it.active, it.side.members, Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No"))) },
         ) { RaceRoom(names, it.active) { "Carta" } }
+        val random = Random(5)
         fun state() = esmorgaFromJson(room.view(0).getJSONObject("state"))
         val guest = names.indices.first { it != 0 && it != start.active }
         room.send(guest, "roll")
@@ -340,7 +341,7 @@ class EsmorgaRoomTest {
                 }
                 Esmorga.Phase.QUIZ -> {
                     room.send(names.indices.first { it != game.active }, "hit", true)
-                    assertEquals(game.side.stars + 1, state().side.stars)
+                    assertEquals(game.side.coins + QUIZ_PRIZE, state().side.coins)
                 }
                 Esmorga.Phase.REWARD, Esmorga.Phase.BONUS -> {
                     // Las monedas las reparte el anfitrión, para que dé tiempo a verlas.
@@ -348,19 +349,36 @@ class EsmorgaRoomTest {
                     assertEquals(game.phase, state().phase)
                     room.send(0, "next")
                 }
-                else -> room.act(
-                    game.active,
-                    JSONObject().put("roll", true).put("arrived", true).put("play", true).put("next", true).put("rival", (game.current + 1) % names.size),
-                )
+                Esmorga.Phase.MOVE -> room.send(game.active, "arrived")
+                else -> room.act(game.active, esmorgaPlan(game, random)!!)
             }
         }
         assertEquals(state().leaders, room.view(2).getJSONArray("winners").ints())
     }
 
+    /** Sin poder hablar, la pregunta se responde tocando una opción y nadie tiene que juzgarla. */
+    @Test
+    fun questionsCanBeAnsweredWithoutTalking() {
+        fun ask() = StarQuizRoom(names, 1, listOf(1), Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No")), listOf("No", "Sí"))
+        fun RoomGame.solve(choice: Int) = apply {
+            send(0, "hit")
+            send(0, "choice", 1)
+            assertFalse(view(0).has("answer") || view(0).getBoolean("judges"))
+            send(1, "choice", choice)
+            send(1, "choice", 1)
+            assertEquals("Sí", view(2).getString("answer"))
+            assertNull(coins)
+            wait(5)
+        }
+        assertEquals(listOf(0, 1, 0, 0), ask().solve(1).coins)
+        assertEquals(listOf(0, 0, 0, 0), ask().solve(0).coins)
+        assertEquals(listOf(0, 0, 0, 0), ask().apply { wait(60) }.coins)
+    }
+
     @Test
     fun everyMinigameStarts() {
         val decks = Decks(RuntimeEnvironment.getApplication())
-        listOf(0, 2).map { startEsmorga(names, EsmorgaOptions(teams = it), RoomMinis.keys.toList()) }.forEach { start -> RoomMinis.keys.forEach { game ->
+        listOf(0, 2).map { startEsmorga(names, EsmorgaOptions(teams = it)) }.forEach { start -> RoomMinis.keys.forEach { game ->
             val mini = createRoomMini(start.copy(game = game), decks)
             names.indices.forEach { assertTrue(game.name, mini.view(it).getString("phase").isNotEmpty()) }
             assertNull(game.name, mini.coins)

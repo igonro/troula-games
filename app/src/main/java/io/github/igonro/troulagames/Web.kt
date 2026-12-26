@@ -116,13 +116,10 @@ val WebStrings = mapOf(
     "esmorga_duel_start" to R.string.esmorga_duel_start,
     "esmorga_final" to R.string.esmorga_final,
     "esmorga_last_round" to R.string.esmorga_last_round,
-    "esmorga_other_game" to R.string.esmorga_other_game,
     "esmorga_quiz_none" to R.string.esmorga_quiz_none,
     "esmorga_quiz_show" to R.string.esmorga_quiz_show,
-    "esmorga_quiz_star" to R.string.esmorga_quiz_star,
     "esmorga_reward" to R.string.esmorga_reward,
     "esmorga_roll" to R.string.esmorga_roll,
-    "esmorga_star_price" to R.string.esmorga_star_price,
     "esmorga_tie" to R.string.esmorga_tie,
     "esmorga_turn" to R.string.esmorga_turn,
     "esmorga_waiting" to R.string.esmorga_waiting,
@@ -163,9 +160,6 @@ val WebStrings = mapOf(
     "impostor_was_undercover" to R.string.impostor_was_undercover,
     "impostor_you" to R.string.impostor_you,
     "impostor_you_spy" to R.string.impostor_you_spy,
-    "item_choose_number" to R.string.item_choose_number,
-    "item_choose_victim" to R.string.item_choose_victim,
-    "item_later" to R.string.item_later,
     "item_use" to R.string.item_use,
     "join_enter" to R.string.join_enter,
     "keep_talking" to R.string.keep_talking,
@@ -210,7 +204,6 @@ val WebStrings = mapOf(
     "pista_same_word" to R.string.pista_same_word,
     "pista_show" to R.string.pista_show,
     "pista_you_guess" to R.string.pista_you_guess,
-    "play" to R.string.play,
     "prefieres_or" to R.string.prefieres_or,
     "quiz_answered" to R.string.quiz_answered,
     "quiz_judge" to R.string.quiz_judge,
@@ -286,6 +279,49 @@ val WebStrings = mapOf(
     "web_replaced" to R.string.web_replaced,
     "web_welcome" to R.string.web_welcome,
     "winner" to R.string.winner,
+    "esmorga_board" to R.string.esmorga_board,
+    "esmorga_fork" to R.string.esmorga_fork,
+    "esmorga_game" to R.string.esmorga_game,
+    "esmorga_game_waiting" to R.string.esmorga_game_waiting,
+    "esmorga_game_yours" to R.string.esmorga_game_yours,
+    "esmorga_map_close" to R.string.esmorga_map_close,
+    "esmorga_map_whole" to R.string.esmorga_map_whole,
+    "esmorga_moving" to R.string.esmorga_moving,
+    "esmorga_pass" to R.string.esmorga_pass,
+    "esmorga_quiz_won" to R.string.esmorga_quiz_won,
+    "esmorga_shop" to R.string.esmorga_shop,
+    "esmorga_shop_help" to R.string.esmorga_shop_help,
+    "esmorga_shop_leave" to R.string.esmorga_shop_leave,
+    "esmorga_slowed" to R.string.esmorga_slowed,
+    "esmorga_star_buy" to R.string.esmorga_star_buy,
+    "esmorga_star_far" to R.string.esmorga_star_far,
+    "esmorga_star_here" to R.string.esmorga_star_here,
+    "esmorga_star_offer" to R.string.esmorga_star_offer,
+    "esmorga_witch" to R.string.esmorga_witch,
+    "esmorga_witch_coins" to R.string.esmorga_witch_coins,
+    "esmorga_witch_help" to R.string.esmorga_witch_help,
+    "esmorga_witch_star" to R.string.esmorga_witch_star,
+    "esmorga_witch_who" to R.string.esmorga_witch_who,
+    "avatar_color" to R.string.avatar_color,
+    "avatar_option" to R.string.avatar_option,
+    "avatar_random" to R.string.avatar_random,
+    "avatar_title" to R.string.avatar_title,
+    "avatar_turn" to R.string.avatar_turn,
+    "person_offline" to R.string.person_offline,
+    "person_x_unverified" to R.string.person_x_unverified,
+    "profile_change" to R.string.profile_change,
+    "profile_edit_avatar" to R.string.profile_edit_avatar,
+    "profile_photo" to R.string.profile_photo,
+    "profile_photo_avatar" to R.string.profile_photo_avatar,
+    "profile_photo_failed" to R.string.profile_photo_failed,
+    "profile_photo_help" to R.string.profile_photo_help,
+    "profile_photo_loading" to R.string.profile_photo_loading,
+    "profile_photo_x" to R.string.profile_photo_x,
+    "profile_title" to R.string.profile_title,
+    "profile_x" to R.string.profile_x,
+    "profile_x_help" to R.string.profile_x_help,
+    "room_kicked" to R.string.room_kicked,
+    "room_locked" to R.string.room_locked,
 )
 
 @VisibleForTesting
@@ -295,7 +331,7 @@ val WebPlurals = mapOf(
     "caos_total" to R.plurals.caos_total,
     "categorias_objections" to R.plurals.categorias_objections,
     "codigo_guesses" to R.plurals.codigo_guesses,
-    "esmorga_star_bought" to R.plurals.esmorga_star_bought,
+    "esmorga_steps_left" to R.plurals.esmorga_steps_left,
     "hits" to R.plurals.hits,
     "impostor_impostors_win" to R.plurals.impostor_impostors_win,
     "impostor_were" to R.plurals.impostor_were,
@@ -362,13 +398,15 @@ private fun webData(resources: Resources): JSONObject {
         .put("pens", JSONArray(pens))
         .put("icons", icons)
         .put("party", partyData(resources))
+        .put("looks", looksData(resources))
+        .put("island", islandData())
         .put("codes", codes)
         .put("ideas", JSONArray(resources.openRawResource(R.raw.frases).bufferedReader().useLines { parseDeck(it) }.values.flatten().map(::cardTitle)))
         .put(
             "limits",
             JSONObject().put("dibujaSeconds", DIBUJA_SECONDS)
                 .put("clueNumbers", ClueNumbers.last)
-                .put("starPrice", STAR_PRICE).put("tileCoins", TILE_COINS).put("duelCoins", DUEL_COINS)
+                .put("starPrice", STAR_PRICE).put("duelCoins", DUEL_COINS).put("quizPrize", QUIZ_PRIZE).put("witchPrice", WITCH_PRICE).put("witchStarPrice", WITCH_STAR_PRICE)
                 .put("zones", JSONArray(SintoniaZones.map { (distance, color) -> JSONObject().put("distance", distance).put("color", color.css()) })),
         )
 }
@@ -379,13 +417,34 @@ private fun partyData(resources: Resources): JSONObject {
     val bonusIcons = mapOf(Bonus.WINS to Game.ESMORGA.name, Bonus.UNLUCKY to Game.BOMBA.name, Bonus.COINS to "COIN")
     return JSONObject()
         .put("tiles", JSONObject(Tile.entries.associate { it.name to texts(it.title, it.help) }))
-        .put("items", JSONObject(Item.entries.associate { it.name to texts(it.title, it.help) }))
+        .put("items", JSONObject(Item.entries.associate { it.name to texts(it.title, it.help).put("icon", it.icon).put("price", it.price).put("target", it.needsTarget) }))
+        .put("events", JSONObject(Event.entries.associate { it.name to resources.getString(it.text) }))
+        .put("routes", JSONObject(Route.entries.associate { "${it.first}" to texts(it.title, it.help).put("icon", it.icon) }))
         .put("surprises", JSONObject(Surprise.entries.associate { it.name to resources.getString(it.text) }))
         .put("bonuses", JSONObject(Bonus.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("icon", bonusIcons[it]) }))
         .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to JSONArray(listOf(false, true).map { resources.getString(mini.help(it)) }) }))
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
         .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).css() }))
         .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to resources.getString(it.title) }))
+}
+
+/** Los dibujos de píxeles y todo lo que se puede elegir de un personaje. */
+private fun looksData(resources: Resources): JSONObject {
+    val features = Feature.entries.map { JSONObject().put("name", it.name).put("options", it.options).put("colors", it.colors?.let { colors -> JSONArray(colors.map { color -> color.css() }) }) }
+    val groups = FeatureGroup.entries.map { JSONObject().put("label", resources.getString(it.label)).put("features", JSONArray(it.features.map(Feature::name))) }
+    return JSONObject().put("drawings", resources.openRawResource(R.raw.dibujos).bufferedReader().use { it.readText() })
+        .put("features", JSONArray(features)).put("groups", JSONArray(groups)).put("colors", JSONObject(FixedColors.entries.associate { "${it.key}" to it.value.css() }))
+}
+
+/** El mapa del Modo Esmorga. */
+private fun islandData(): JSONObject {
+    fun outline(points: List<Pair<Float, Float>>) = JSONArray(points.flatMap { listOf(it.first, it.second) })
+    return JSONObject()
+        .put("spots", JSONArray(EsmorgaMap.spots.map { JSONObject().put("x", it.x).put("y", it.y).put("next", JSONArray(it.next.toList())) }))
+        .put("port", EsmorgaMap.PORT).put("landing", EsmorgaMap.LANDING)
+        .put("shore", outline(EsmorgaMap.shore)).put("sand", outline(EsmorgaMap.sand)).put("woods", outline(EsmorgaMap.woods)).put("cliff", outline(EsmorgaMap.cliff))
+        .put("decor", JSONArray(EsmorgaMap.decor.map { JSONObject().put("name", it.name).put("x", it.x).put("y", it.y) }))
+        .put("tiles", JSONObject(TileColors.entries.associate { it.key.name to Color(it.value).css() }))
 }
 
 /** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */

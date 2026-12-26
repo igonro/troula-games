@@ -71,6 +71,8 @@ fun HomeScreen(
     onUpdate: () -> Unit,
     onGame: (Game) -> Unit,
     onConnect: () -> Unit,
+    me: String,
+    onProfile: () -> Unit,
     onSettings: () -> Unit,
 ) {
     var style by rememberSaveable { mutableStateOf<Style?>(null) }
@@ -101,6 +103,8 @@ fun HomeScreen(
                     Modifier.weight(1f).semantics { heading() },
                     style = MaterialTheme.typography.displaySmall,
                 )
+                val says = stringResource(R.string.profile_title)
+                IconButton(onProfile, Modifier.semantics { contentDescription = says }) { Face(portraitOf(me), sideColor(0), 40.dp) }
                 IconButton(onSettings) {
                     Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings_title))
                 }

@@ -2,6 +2,22 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Crea tu personaje en Tu perfil: 50 peinados, mechas, ojos, cicatrices, barbas, ropa, gorros y gafas. Es tu cara en todos los juegos, también si entras desde el navegador.
+- Si quieres, añade tu usuario de X y elige si tu foto es la de X o la cara de tu personaje.
+- El Modo Esmorga estrena mapa: una isla en relieve por la que cada uno pasea con su personaje, con la cámara siguiéndolo de cerca.
+- En los cruces de la isla eliges el camino: la playa, el pueblo, el bosque, el castro… Verás a cuántas casillas queda la estrella por cada uno.
+- En el Modo Esmorga hay tiendas con siete objetos, como el cepo, los caracoles o el taxi, y una meiga que roba monedas y estrellas por encargo.
+- Salas públicas: abre la tuya a cualquiera o entra en la de otra gente. También puedes cerrar la entrada cuando ya estéis todos.
+- El anfitrión puede echar a alguien de la sala o cederle el puesto a otro que tenga la aplicación.
+
+### 🚀 Mejoras
+
+- En el Modo Esmorga se juega un minijuego al final de cada ronda, y elige entre dos quien va último.
+- Si no podéis hablar entre vosotros, el Modo Esmorga puede dejar fuera los minijuegos en los que hace falta.
+- Si alguien se marcha a mitad de partida, el anfitrión puede dejar a un bot en su sitio.
+
 ## [0.41.1] - 2026-12-25
 
 ### 🐛 Correcciones

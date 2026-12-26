@@ -10,11 +10,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import io.github.igonro.troulagames.Esmorga.Phase
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class EsmorgaPlayTest : PlayTest() {
-    private fun has(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+    private fun has(text: String, part: Boolean = false) = rule.onAllNodesWithText(text, substring = part).fetchSemanticsNodes().isNotEmpty()
 
     @Test
     fun choosesTeamsAndGames() {
@@ -30,25 +31,29 @@ class EsmorgaPlayTest : PlayTest() {
         rule.onNodeWithText("Empezar partida").assertIsNotEnabled()
     }
 
-    /** Todas las casillas y sorpresas, también las que mueven la ficha a otra casilla. */
+    /** Todo lo que puede salir en el mapa, con lo que se explica en cada caso. */
     @Test
     fun explainsEverythingThatCanHappen() {
-        val games = OnePhoneMinis.keys.toList()
-        val start = startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions(), games)
-        val landed = Tile.entries.filter { it != Tile.SURPRISE }.map { tile ->
-            val game = if (tile == Tile.GAME) Game.BOMBA else null
-            start.copy(phase = Esmorga.Phase.LAND, dice = listOf(3), tile = tile, game = game, sides = start.sides.map { it.copy(item = Item.ROB) })
-        } + start.copy(phase = Esmorga.Phase.LAND, dice = listOf(3), tile = Tile.SURPRISE).let { game ->
-            Surprise.entries.flatMap { surprise -> (0 until BOARD_SIZE / 4).map { step -> game.copy(sides = game.sides.map { it.copy(square = step) }).surprised(surprise) } }
-        }
-        var shown by mutableStateOf(landed.first())
+        val start = startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions()).let { game -> game.copy(sides = game.sides.map { it.copy(coins = 25, stars = 1, items = listOf(Item.ROB)) }) }
+        val text = { id: Int -> rule.activity.getString(id) }
+        val landed = start.copy(phase = Phase.LAND, dice = listOf(3))
+        val shown = Tile.entries.filter { it != Tile.SURPRISE }.map { landed.copy(tile = it) to text(it.title) } +
+            Surprise.entries.map { landed.copy(tile = Tile.SURPRISE).surprised(it) to text(R.string.esmorga_surprise) } +
+            listOf(
+                start.copy(phase = Phase.FORK, left = 2, sides = start.sides.map { it.copy(square = EsmorgaMap.PORT) }) to "Te quedan 2 pasos.",
+                start.copy(phase = Phase.STAR) to "Comprar la estrella por 12 💰",
+                start.copy(phase = Phase.SHOP, shop = Item.entries.take(3)) to "No quiero nada",
+                start.copy(phase = Phase.WITCH) to "Robar una estrella por 20 💰",
+                start.copy(phase = Phase.GAME, choices = listOf(Game.BOMBA, Game.PALABRAS)) to text(Game.PALABRAS.title),
+            ) + Event.entries.map { start.copy(notes = listOf(Note(it, 1, 3))) to "• " + rule.activity.getString(it.text, start.names[start.sides[1].members.single()], 3) }
+        var game by mutableStateOf(start)
         rule.runOnUiThread {
             val party = Party(rule.activity.application)
-            rule.activity.setContent { TroulaTheme(dark = false) { EsmorgaScreen(party, shown, OnePhoneMinis, onAction = {}, onExit = {}) {} } }
+            rule.activity.setContent { TroulaTheme(dark = false) { EsmorgaScreen(party, game, OnePhoneMinis, onAction = {}, onExit = {}) {} } }
         }
-        landed.forEach {
-            shown = it
-            shows(rule.activity.getString(it.game?.title ?: it.tile!!.title))
+        shown.forEach { (state, says) ->
+            game = state
+            shows(says)
         }
     }
 
@@ -57,7 +62,7 @@ class EsmorgaPlayTest : PlayTest() {
     fun playsAWholeGame() {
         open("Modo Esmorga")
         repeat(2) { tapIcon("Reducir: Jugadores") }
-        repeat(3) { tapIcon("Reducir: Rondas") }
+        repeat(4) { tapIcon("Reducir: Rondas") }
         scrollTo("Ninguno").performClick()
         scrollTo("La bomba").performClick()
         tap("Empezar partida")
@@ -72,8 +77,20 @@ class EsmorgaPlayTest : PlayTest() {
                     tap("Tirar el dado")
                     wait(8)
                 }
-                has("Jugar") -> {
-                    tap("Jugar")
+                has("⭐ a", part = true) -> {
+                    rule.onAllNodes(hasText("⭐ a", substring = true)).onFirst().performClick()
+                    wait(8)
+                }
+                has("Pasar de largo") -> {
+                    tap("Pasar de largo")
+                    wait(8)
+                }
+                has("No quiero nada") -> {
+                    tap("No quiero nada")
+                    wait(8)
+                }
+                has("¡Minijuego!") -> {
+                    tap("La bomba")
                     repeat(2) {
                         wait(46)
                         shows("¡BUM!")

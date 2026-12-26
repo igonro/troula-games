@@ -112,9 +112,9 @@ private fun SeatAt(person: JSONObject, kind: String, width: Dp, send: (JSONObjec
                     Text(value, color = Ink, fontFamily = Lilita, fontSize = with(density) { 30.dp.toSp() })
                     if (mark.isNotEmpty()) Text(if (mark == "RIGHT") "✓" else "✗", Modifier.align(Alignment.TopEnd).padding(end = 5.dp), color = if (mark == "RIGHT") Color(0xFF1E8E5A) else Color(0xFFD32F2F), fontWeight = FontWeight.Black, fontSize = with(density) { 15.dp.toSp() })
                 }
-                "boat" -> PlayerToken(person.getString("initial"), color, 24.dp, Modifier.offset(x = 2.dp, y = (-7).dp), dim = out)
-                "cup" -> PlayerToken(person.getString("initial"), color, 24.dp, Modifier.offset(y = (-6).dp), dim = out)
-                "rack" -> PlayerToken(person.getString("initial"), color, 26.dp, Modifier.align(Alignment.TopCenter), dim = out)
+                "boat" -> PlayerToken(person.getString("name"), color, 24.dp, Modifier.offset(x = 2.dp, y = (-7).dp), dim = out)
+                "cup" -> PlayerToken(person.getString("name"), color, 24.dp, Modifier.offset(y = (-6).dp), dim = out)
+                "rack" -> PlayerToken(person.getString("name"), color, 26.dp, Modifier.align(Alignment.TopCenter), dim = out)
             }
         }
         val me = person.getBoolean("me")
@@ -195,7 +195,7 @@ fun Speech(block: JSONObject) = Row(
 ) {
     val color = block.paint()
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        PlayerToken(block.getString("initial"), color, 48.dp)
+        PlayerToken(block.getString("name"), color, 48.dp)
         Text(block.getString("name"), Modifier.width(76.dp), textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
     }
     Canvas(Modifier.size(14.dp, 22.dp)) {
@@ -245,7 +245,7 @@ fun Piles(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                         Arrangement.spacedBy(6.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            PlayerToken(person.getString("initial"), color, 22.dp)
+                            PlayerToken(person.getString("name"), color, 22.dp)
                             Text(
                                 person.getString("name"), Modifier.weight(1f).padding(start = 6.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 fontWeight = if (person.getBoolean("me")) FontWeight.Black else FontWeight.Medium,

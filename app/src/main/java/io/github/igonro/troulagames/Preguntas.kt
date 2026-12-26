@@ -495,7 +495,7 @@ private fun AnswerButton(index: Int, text: String, mark: Mark, dimmed: Boolean, 
         Text(QuizShapes[index % QuizShapes.size], color = ink, fontSize = 24.sp)
         Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
             Text(text, color = ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 1.2.em))
-            if (seats.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) { seats.forEachIndexed { i, it -> PlayerToken(initialOf(names[i]), sideColor(it % SideCount), 22.dp) } }
+            if (seats.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) { seats.forEachIndexed { i, it -> PlayerToken(names[i], sideColor(it % SideCount), 22.dp) } }
         }
         if (mark == Mark.RIGHT || mark == Mark.WRONG) Text(if (mark == Mark.RIGHT) "✓" else "✗", color = ink, fontSize = 26.sp, fontWeight = FontWeight.Black)
     }
@@ -511,28 +511,54 @@ private fun TimeBar(left: Int, seconds: Int) {
     }
 }
 
+/** Lo que se ve la solución cuando nadie tiene que decir si ha acertado. */
+private const val SOLVED_TICKS = 6
+
 /** Casilla de pregunta: responde en voz alta quien ha caído y los rivales, que ven la solución, dicen si ha acertado. */
-class StarQuizRoom(private val names: List<String>, private val active: Int, private val team: List<Int>, private val question: Question) : RoomGame {
-    private var ticks = (SPOKEN_SECONDS * 1000 / MINI_TICK_MS).toInt()
+class StarQuizRoom(
+    private val names: List<String>,
+    private val active: Int,
+    private val team: List<Int>,
+    private val question: Question,
+    /** Si no se oyen, responde tocando una de estas opciones y nadie tiene que juzgarlo. */
+    private val options: List<String> = emptyList(),
+) : RoomGame {
+    private var ticks = ticksIn(SPOKEN_SECONDS)
     private var hit: Boolean? = null
+
+    /** La opción que ha tocado, que se enseña un momento con la buena antes de seguir. */
+    private var chosen = -1
+    private var shown = 0
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = hit?.let { right -> names.indices.map { if (it == active && right) 1 else 0 } }
 
     /** Si se acaba el tiempo ya da igual que lo vea todo el mundo, y el anfitrión también puede decidir. */
-    private fun judges(player: Int) = player !in team || (ticks == 0 && player == 0)
+    private fun judges(player: Int) = options.isEmpty() && (player !in team || (ticks == 0 && player == 0))
 
     override fun tick() {
-        if (ticks > 0) ticks--
+        if (chosen < 0 && ticks > 0) {
+            ticks--
+        } else if (options.isNotEmpty() && ++shown == SOLVED_TICKS) {
+            hit = options.getOrNull(chosen) == question.answer
+        }
     }
 
+    private val solved get() = chosen >= 0 || ticks == 0 && options.isNotEmpty()
+
     override fun act(player: Int, action: JSONObject) {
+        val choice = action.optInt("choice", -1)
+        if (player == active && !solved && choice in options.indices) chosen = choice
         if (judges(player) && action.has("hit")) hit = action.optBoolean("hit")
     }
 
     override fun view(player: Int): JSONObject {
         val view = JSONObject().put("phase", "ASK").put("name", names[active]).put("answers", player == active).put("judges", judges(player))
             .put("left", (ticks + 1) * MINI_TICK_MS / 1000).put("category", question.category.name).put("question", question.text)
+        if (options.isNotEmpty()) {
+            view.put("options", JSONArray(options)).put("chosen", chosen)
+            return if (solved) view.put("answer", question.answer) else view
+        }
         return if (player !in team || ticks == 0) view.put("answer", question.answer) else view
     }
 }
@@ -547,6 +573,11 @@ fun StarQuizScreen(play: RoomPlay) {
         play.onLeave,
         step = null,
         actions = {
+            view.optJSONArray("options")?.strings()?.forEachIndexed { index, option ->
+                val right = view.has("answer") && option == view.getString("answer")
+                val marked = right || index == view.getInt("chosen")
+                SecondaryButton(if (right) "✓ $option" else if (marked) "✗ $option" else option, { play.send(JSONObject().put("choice", index)) }, enabled = marked || view.getBoolean("answers") && !view.has("answer"))
+            }
             if (!judges) return@PlayScreen
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SecondaryButton(stringResource(R.string.quiz_missed), { play.send(JSONObject().put("hit", false)) }, Modifier.weight(1f))
@@ -558,6 +589,6 @@ fun StarQuizScreen(play: RoomPlay) {
         Clock(view.getInt("left"), play.party.effects)
         QuestionCard(QuizCategory.valueOf(view.getString("category")), view.getString("question"))
         if (view.has("answer")) Solution(view.getString("answer"))
-        Hint(stringResource(if (judges) R.string.quiz_judge else if (view.getBoolean("answers")) R.string.quiz_you_answer else R.string.quiz_mate_answers))
+        if (!view.has("options")) Hint(stringResource(if (judges) R.string.quiz_judge else if (view.getBoolean("answers")) R.string.quiz_you_answer else R.string.quiz_mate_answers))
     }
 }

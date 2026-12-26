@@ -8,25 +8,29 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 
 **2–10 · Individual o por equipos · 1 o varios móviles.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
 
-- **Tablero.** Tiene 24 casillas en círculo. La mitad son minijuegos y el resto dan o quitan monedas, esconden sorpresas, regalan objetos, abren un duelo de reflejos o hacen una pregunta.
-- **Turno.** Se tira un dado del 1 al 10. Antes se puede usar el objeto guardado: dado doble, dado trucado o guante de ladrón.
-- **Estrellas.** Siempre hay dos en el tablero y cuestan 10 monedas. Se compran al pasar por ellas y después cambian de sitio. Gana quien tenga más y las monedas desempatan.
-- **Pregunta de estrella.** Quien cae en la casilla responde en voz alta y sin opciones. Si acierta, se lleva una estrella gratis. Con un móvil por persona, los rivales ven la solución y deciden si vale.
-- **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Al empezar se eligen los que entran y, si el que toca no apetece, se puede pedir otro al azar, una vez por casilla.
+- **Mapa.** Una isla de 40 casillas con cuatro cruces. Cada zona tiene su carácter, aunque las casillas se barajen en cada partida: la playa es tranquila y tiene una barca que ataja por 3 monedas, el pueblo es más largo pero tiene tienda, el bosque está lleno de sorpresas y calaveras, y por el castro se pasa por la meiga.
+- **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. También se puede ver la isla entera.
+- **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo a cuántas casillas queda la estrella por cada uno.
+- **Estrellas.** Siempre hay dos en el mapa y cuestan 12 monedas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las monedas desempatan.
+- **Tiendas.** Hay dos y basta con pasar por ellas. Se llevan hasta tres objetos: dado doble, dado trucado, caldero de caracoles, guante de ladrón, cepo, ristra de ajos y taxi.
+- **La meiga.** Al pasar por el castro, por 3 monedas quita entre 4 y 9 a un rival, y por 20 le roba una estrella.
+- **Casillas.** Dan o quitan 3 monedas, regalan un objeto, esconden una sorpresa, abren un duelo de reflejos o hacen una pregunta de 8 monedas. Con un móvil por persona, los rivales deciden si la respuesta vale. Si no se puede hablar, sale con opciones.
+- **Ronda.** Al terminar los turnos se juega un minijuego. Elige entre dos quien va último, para que pueda remontar.
+- **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Se juega uno por ronda. Quien no pueda hablar con los demás puede quitar «Podemos hablar», y solo salen los que se juegan en silencio.
   - **Incentivos.** Nadie debe salir ganando por hacerlo mal a propósito. Cuando alguien da pistas, cobra por cada acierto, y hay varias personas compitiendo por acertar. Frenar entre todos a quien va ganando sí forma parte del juego.
   - Con un móvil: Censurados, El impostor, De más a menos (solo mímica), En la frente, La bomba, Trazo sospechoso, Garabato, Sabelotodo y ¿Qué prefieres? Por equipos, también Sintonía.
   - Con un móvil por persona: los mismos, Sintonía, Menuda trola, Oveja negra, Arriba España y Gatillo rápido.
   - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una moneda por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
   - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
-  - En ¿Qué prefieres?, quien cae elige en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
-  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien cae gana hasta 4 monedas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
+  - En ¿Qué prefieres?, quien ha elegido el juego responde en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
+  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 monedas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
   - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Arriba España y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
   - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Arriba España, las protestas cuentan por equipos.
   - Si un equipo tiene más gente, en cada minijuego solo se suman los mejores resultados de tantas personas como haya en el equipo más pequeño.
   - Pista única queda fuera del tablero, porque a quien escribe las pistas le conviene que no se acierte.
 - **Final.** La última ronda da el doble de monedas. Después se reparten hasta tres estrellas de premio, que se pueden desactivar.
 
-El dado del 1 al 10 y las dos estrellas salen de simular miles de partidas. Con un dado de 6 y una sola estrella, en una partida de 6 rondas más de la mitad de la gente se quedaba sin ninguna.
+Los precios y el mapa salen de simular miles de partidas. Quien decide con cabeza en el mapa gana claramente más que quien juega al azar, aunque los minijuegos salgan igual para todos. `EsmorgaTest` lo comprueba.
 
 ## Ranking general
 

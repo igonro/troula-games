@@ -7,7 +7,9 @@ import org.json.JSONObject
 private val BotNames = listOf("Lola", "Pepe", "Rocío", "Manolo", "Carmen", "Paco", "Lucía", "Toño", "Marta", "Xoán", "Nuria", "Chema", "Elena", "Iker", "Sara", "Rafa", "Alba", "Uxía", "Quique")
 
 /** Nombre para otro bot, que se distinga a simple vista de las personas. */
-fun botName(taken: List<String>) = BotNames.map { "🤖 $it" }.firstOrNull { it !in taken } ?: "🤖 Bot ${taken.size}"
+const val BOT_ICON = "🤖"
+
+fun botName(taken: List<String>) = BotNames.map { "$BOT_ICON $it" }.firstOrNull { it !in taken } ?: "$BOT_ICON Bot ${taken.size}"
 
 /** Por si no hay mazos a mano. */
 private val SpareWords = listOf("Casa", "Perro", "Playa", "Tortilla", "Guitarra", "Bicicleta", "Montaña", "Paraguas", "Reloj", "Pulpo", "Tren", "Sol")
@@ -241,18 +243,10 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
             }
         }
         if (!view.getBoolean("acts")) return null
-        val sides = state.getJSONArray("sides").length()
-        return when (phase) {
-            "TURN" -> send(pause(1.5, 3.0), "roll" to true)
-            // Lo que tarda en ver cómo avanza su ficha.
-            "MOVE" -> send(pause(2.5, 4.0), "arrived" to true)
-            "LAND" -> when (state.getString("tile")) {
-                "GAME", "QUIZ" -> send(pause(2.0, 4.0), "play" to true)
-                "DUEL" -> send(pause(2.0, 4.0), "rival" to ((0 until sides) - state.getInt("turn") % sides).random(random))
-                else -> send(pause(2.0, 4.0), "next" to true)
-            }
-            else -> null
-        }
+        val game = esmorgaFromJson(state)
+        // Lo que tarda en verse cómo avanza su personaje, con algo de margen por si el móvil va lento.
+        if (game.phase == Esmorga.Phase.MOVE) return BotMove(act("arrived" to true), walkMs(game.side.square, game.path, game.dice.sum() == game.path.size + game.left) + 1_500)
+        return esmorgaPlan(game, random)?.let { BotMove(it, pause(1.5, 3.0)) }
     }
 
     private fun duel(view: JSONObject): BotMove? {
@@ -457,7 +451,7 @@ private const val BOT_RETRY_MS = 15_000L
 class BotTable(
     private val game: Game,
     private val engine: RoomGame,
-    private val bots: Map<Int, Bot>,
+    bots: Map<Int, Bot>,
     private val clock: () -> Long,
     private val post: (Long, () -> Unit) -> (() -> Unit),
     private val act: (Int, JSONObject) -> Unit,
@@ -468,11 +462,27 @@ class BotTable(
         var actedAt = Long.MIN_VALUE
     }
 
+    private val bots = bots.toMutableMap()
     private val plans = mutableMapOf<Int, Plan>()
 
     init {
         bots.forEach { (seat, bot) -> bot.seat = seat }
     }
+
+    /** Un bot ocupa el sitio de alguien que se ha ido. */
+    fun add(seat: Int, bot: Bot) {
+        bot.seat = seat
+        bots[seat] = bot
+        update()
+    }
+
+    /** Y se lo devuelve si vuelve. */
+    fun remove(seat: Int) {
+        bots -= seat
+        plans.remove(seat)?.cancel?.invoke()
+        if (puppet == seat) puppet = -1
+    }
+
     private val seen = mutableMapOf<Int, Seen>()
     private var stopped = false
 

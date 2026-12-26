@@ -17,12 +17,14 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.SecureRandom
 import kotlin.concurrent.thread
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
 /** Página con la que entran los invitados. Cualquiera puede publicar una copia y ponerla en los ajustes. */
 const val DEFAULT_PAGE = "igonro.github.io/troula-games"
 private const val CODE_LENGTH = 22
+private const val MAX_TITLE_LENGTH = 40
 private const val PAGE_TIMEOUT_MS = 6_000
 
 /** Lo que tarda online.js en despedirse de los demás, con algo de margen. */
@@ -94,9 +96,12 @@ fun isTroulaPage(address: String): Boolean {
  * Conexión con otros móviles por internet. Todo lo hace online.js, el mismo código que usa la página de los invitados, en un
  * navegador que no se ve. Así no hace falta añadir a la aplicación una biblioteca de varios megas. Se usa desde el hilo principal.
  */
-class Online(context: Context, private val invitation: Invitation, private val hosting: Boolean, private val onEvent: (Event, String, String) -> Unit) {
+class Online(context: Context, private val options: JSONObject, private val open: String = "Troula", private val onEvent: (Event, String, String) -> Unit) {
+    constructor(context: Context, invitation: Invitation, hosting: Boolean, onEvent: (Event, String, String) -> Unit) :
+        this(context, JSONObject().put("code", invitation.code).put("mailbox", invitation.mailbox).put("hosting", hosting), onEvent = onEvent)
+
     /** Los de online.js y [GONE], cuando Android cierra el navegador y se pierden todas las conexiones. */
-    enum class Event { READY, OPEN, MESSAGE, CLOSED, GONE }
+    enum class Event { READY, OPEN, MESSAGE, CLOSED, ROOMS, GONE }
 
     private val context = context.applicationContext
     private val handler = Handler(Looper.getMainLooper())
@@ -136,12 +141,11 @@ class Online(context: Context, private val invitation: Invitation, private val h
         }
         addJavascriptInterface(Bridge(), "app")
         val transport = context.assets.open("online.js").bufferedReader().use { it.readText() }
-        val options = JSONObject().put("code", invitation.code).put("mailbox", invitation.mailbox).put("hosting", hosting)
         val script = """
             let room
             function start() {
               if (room) room.end()
-              const mine = Troula({ ...$options, emit: (...event) => { if (room === mine) app.emit(...event) } })
+              const mine = $open({ ...$options, emit: (...event) => { if (room === mine) app.emit(...event) } })
               room = mine
             }
             start()
@@ -152,6 +156,9 @@ class Online(context: Context, private val invitation: Invitation, private val h
 
     fun send(peer: String, message: String) = call("room.send", peer, message)
     fun close(peer: String) = call("room.close", peer)
+
+    /** Anuncia la sala a cualquiera con [text], o deja de hacerlo si está vacío. */
+    fun announce(text: String) = call("room.announce", text)
 
     private fun call(function: String, vararg arguments: String) {
         if (!closed) web?.evaluateJavascript("$function(${arguments.joinToString(transform = JSONObject::quote)})", null)
@@ -181,6 +188,7 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
         private set
     private var page by mutableStateOf(DEFAULT_PAGE.takeIf { ownPage.isEmpty() })
     private var ready by mutableStateOf(false)
+    private var announcement = ""
     private val handler = Handler(Looper.getMainLooper())
     private val links = HashMap<String, OnlineLink>()
     private val online = Online(context, invitation, hosting = true, ::receive)
@@ -201,7 +209,10 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
 
     private fun receive(event: Online.Event, peer: String, text: String) {
         when (event) {
-            Online.Event.READY -> ready = text.isNotEmpty()
+            Online.Event.READY -> {
+                ready = text.isNotEmpty()
+                online.announce(announcement)
+            }
             Online.Event.OPEN -> OnlineLink(online, peer).let {
                 links[peer] = it
                 room.welcome(it)
@@ -213,6 +224,7 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
                 links.values.toList().also { links.clear() }.forEach(room::lost)
                 handler.postDelayed(online::start, RETRY_MS)
             }
+            Online.Event.ROOMS -> Unit
         }
     }
 
@@ -226,6 +238,52 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
         thread(name = "page") {
             val page = gamePage
             handler.post { link.send(page) }
+        }
+    }
+
+    /** Con [room], la sala sale en la lista de salas públicas. */
+    fun announce(room: PublicRoom?) {
+        announcement = room?.json()?.toString().orEmpty()
+        online.announce(announcement)
+    }
+
+    fun close() = online.close()
+}
+
+/** Lo que se ve de una sala pública antes de entrar. [game] es el título del juego de ahora, si se está jugando. */
+data class PublicRoom(val invitation: Invitation, val host: String, val avatar: Avatar, val players: Int, val max: Int, val game: String) {
+    constructor(json: JSONObject) : this(
+        Invitation(json.getString("code"), json.getString("mailbox")),
+        cleanName(json.getString("host")).ifEmpty { "?" },
+        Avatar.parse(json.getString("avatar")) ?: Avatar.of(json.getString("host")),
+        json.getInt("players"),
+        json.getInt("max"),
+        json.getString("game").take(MAX_TITLE_LENGTH),
+    )
+
+    fun json(): JSONObject = JSONObject().put("code", invitation.code).put("mailbox", invitation.mailbox)
+        .put("host", host).put("avatar", avatar.code).put("players", players).put("max", max).put("game", game)
+}
+
+/** Busca salas públicas mientras está abierto. Lo que llega puede haberlo escrito cualquiera: online.js ya ha quitado lo que no vale. */
+class RoomFinder(context: Context, mailbox: String) {
+    var rooms by mutableStateOf(emptyList<PublicRoom>())
+        private set
+    var reachable by mutableStateOf(false)
+        private set
+    private val handler = Handler(Looper.getMainLooper())
+    private val online = Online(context, JSONObject().put("mailbox", mailbox), "Troula.search", ::receive)
+
+    init {
+        handler.postDelayed(online::start, START_DELAY_MS)
+    }
+
+    private fun receive(event: Online.Event, peer: String, text: String) {
+        when (event) {
+            Online.Event.READY -> reachable = text.isNotEmpty()
+            Online.Event.ROOMS -> rooms = JSONArray(text).objects().map(::PublicRoom)
+            Online.Event.GONE -> handler.postDelayed(online::start, RETRY_MS)
+            else -> Unit
         }
     }
 
@@ -249,7 +307,7 @@ class OnlineDialer(context: Context, invitation: Invitation) : Dialer {
 
     private fun receive(event: Online.Event, peer: String, text: String) {
         when (event) {
-            Online.Event.READY -> Unit
+            Online.Event.READY, Online.Event.ROOMS -> Unit
             Online.Event.OPEN -> onOpen(OnlineLink(online, peer))
             Online.Event.MESSAGE -> try {
                 onMessage(JSONObject(text))

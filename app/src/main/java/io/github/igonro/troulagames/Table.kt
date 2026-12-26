@@ -44,9 +44,6 @@ class Cell(
 /** Una persona en el marcador: su puesto, su sitio en la mesa (que da el color de su ficha) y lo que lleva. */
 class Standing(val name: String, val value: String, val place: Int, val seat: Int, val me: Boolean = false, val gain: Int = 0)
 
-/** La letra de la ficha de una persona. De «Jugador 3» interesa el 3, y de «🤖 Lola», la L. */
-fun initialOf(name: String) = "${name.trim().last().takeIf(Char::isDigit) ?: (name.firstOrNull(Char::isLetter) ?: name.firstOrNull() ?: '?').uppercaseChar()}"
-
 /** Una línea de un panel: lo de la izquierda, lo de la derecha y si es la de quien mira. [gain] sale aparte, con un saltito. */
 class Line(val text: String, val value: String = "", val strong: Boolean = false, val gain: Int = 0)
 
@@ -165,7 +162,7 @@ class ScreenBuilder {
         "limit" to limit,
         "lines" to JSONArray(
             people.map {
-                act("text" to it.name, "value" to it.value, "place" to it.place, "strong" to it.me, "gain" to it.gain, "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name))
+                act("text" to it.name, "value" to it.value, "place" to it.place, "strong" to it.me, "gain" to it.gain, "color" to sideColor(it.seat % SideCount).css())
             },
         ),
     )
@@ -177,7 +174,7 @@ class ScreenBuilder {
         "label" to label,
         "guesses" to JSONArray(
             guesses.map { (seat, name, value) ->
-                act("name" to name, "value" to value, "text" to spaced(value), "color" to sideColor(seat % SideCount).css(), "initial" to initialOf(name))
+                act("name" to name, "value" to value, "text" to spaced(value), "color" to sideColor(seat % SideCount).css())
             },
         ),
     )
@@ -198,7 +195,7 @@ class ScreenBuilder {
     fun corro(people: List<Standing>, center: String, chosen: Int) = add(
         "corro",
         "center" to center,
-        "people" to JSONArray(people.map { act("name" to it.name, "tag" to it.value, "me" to it.me, "chosen" to (it.seat == chosen), "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name)) }),
+        "people" to JSONArray(people.map { act("name" to it.name, "tag" to it.value, "me" to it.me, "chosen" to (it.seat == chosen), "color" to sideColor(it.seat % SideCount).css()) }),
     )
 
     fun progress(label: String, value: Int, max: Int) = add("progress", "label" to label, "value" to value, "max" to max)
@@ -248,7 +245,7 @@ class ScreenBuilder {
         map {
             act(
                 "name" to it.name, "value" to it.value, "count" to it.count, "me" to it.me, "active" to it.active, "out" to it.out,
-                "mark" to if (it.mark == Mark.NONE) "" else it.mark.name, "color" to sideColor(it.seat % SideCount).css(), "initial" to initialOf(it.name),
+                "mark" to if (it.mark == Mark.NONE) "" else it.mark.name, "color" to sideColor(it.seat % SideCount).css(),
                 "cards" to JSONArray(it.faces.map { face -> face.json() }),
             ).putOpt("act", it.act)
         },
@@ -262,7 +259,7 @@ class ScreenBuilder {
 
     /** Lo que ha dicho alguien, en un bocadillo que sale de su ficha. */
     fun speech(name: String, seat: Int, text: String, sub: String = "") =
-        add("speech", "name" to name, "text" to text, "sub" to sub, "color" to sideColor(seat % SideCount).css(), "initial" to initialOf(name))
+        add("speech", "name" to name, "text" to text, "sub" to sub, "color" to sideColor(seat % SideCount).css())
 
     /**
      * El mar con sus barcos. En [cells] van las casillas: WRONG es un impacto y RIGHT, agua. [latest] es el último disparo y [fleet],

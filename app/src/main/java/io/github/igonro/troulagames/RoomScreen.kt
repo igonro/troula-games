@@ -1,7 +1,5 @@
 package io.github.igonro.troulagames
 
-import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.RepeatMode
@@ -16,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,8 +22,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -36,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -47,7 +43,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -58,7 +53,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -129,6 +123,7 @@ fun RoomScreen(
     chosen: Game?,
     onBack: () -> Unit,
     onHome: () -> Unit,
+    onProfile: () -> Unit,
 ) {
     val context = LocalContext.current
     val room = party.room
@@ -138,6 +133,8 @@ fun RoomScreen(
         Room.Status.UNREACHABLE -> if (room is HostRoom) R.string.room_failed else R.string.room_unreachable
         Room.Status.OTHER_VERSION -> R.string.room_other_version
         Room.Status.FULL -> R.string.room_full
+        Room.Status.LOCKED -> R.string.room_locked
+        Room.Status.KICKED -> R.string.room_kicked
         else -> null
     }
     // Conserva lo que se estaba escribiendo o dibujando si se pierde la conexión un momento.
@@ -146,6 +143,7 @@ fun RoomScreen(
         party.leaveRoom()
         onHome()
     }
+    if (room is GuestRoom && room.offered && state != null) OfferDialog(room, state.players.first().name)
     when {
         message != null -> DetailScreen(stringResource(R.string.lobby_title), leave) {
             BackHandler(onBack = leave)
@@ -171,14 +169,15 @@ fun RoomScreen(
         }
         // La partida ha terminado y ya se está volviendo al inicio.
         state.game == null && inMatch -> Unit
-        state.game == null && room is HostRoom -> HostLobby(state, party.online, chosen, onBack, onClose = leave, onAddBot = { room.addBot(party::botWords) }, onRemoveBot = room::removeBot)
+        state.game == null && room is HostRoom -> HostLobby(party, room, state, chosen, onBack, onClose = leave, onProfile)
         state.game == null -> LeaveGuard(playing = true, leave) { askLeave ->
             DetailScreen(
                 stringResource(R.string.lobby_title),
                 askLeave,
                 actions = { SecondaryButton(stringResource(R.string.web_leave), leave) },
             ) {
-                Players(state)
+                Players(party, state)
+                SecondaryButton(stringResource(R.string.profile_change), onProfile)
                 Hint(stringResource(R.string.lobby_guest, state.players.first().name))
             }
         }
@@ -209,8 +208,10 @@ fun RoomScreen(
             )
             val bots = state.players.withIndex().filter { it.value.bot }.map { it.index to it.value.name }
             val viewAs = if (room is HostRoom && bots.isNotEmpty()) ViewAs(bots, state.you, room::viewAs) else null
+            var people by remember { mutableStateOf(false) }
+            if (people) PeopleDialog(party, state) { people = false }
             saved.SaveableStateProvider("${state.match}-${state.you}") {
-                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalPeople provides state.players.map { it.name }) { RoomGameScreen(state.game, play) }
+                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }) { RoomGameScreen(state.game, play) }
             }
         }
     }
@@ -273,8 +274,12 @@ fun createRoomGame(game: Game, names: List<String>, options: RoomOptions, decks:
 private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions, decks: Decks, short: Boolean): RoomGame = when (game) {
     Game.ESMORGA -> {
         val games = esmorgaGames(RoomMinis, options.esmorga, names.size)
-        val start = startEsmorga(names, options.esmorga.copy(teams = esmorgaTeams(options.esmorga, names.size)), games)
-        EsmorgaRoom(start, games, { StarQuizRoom(names, it.active, it.side.members, drawQuestion(decks)) }) { createRoomMini(it, decks) }
+        val start = startEsmorga(names, options.esmorga.copy(teams = esmorgaTeams(options.esmorga, names.size)))
+        val quiz = { state: Esmorga ->
+            val question = drawQuestion(decks)
+            StarQuizRoom(names, state.active, state.side.members, question, if (options.esmorga.voice) emptyList() else (question.wrong + question.answer).shuffled())
+        }
+        EsmorgaRoom(start, games, quiz) { createRoomMini(it, decks) }
     }
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, options.table.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
@@ -296,33 +301,38 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
     else -> error("$game no se juega con varios móviles")
 }
 
-/** Quién hay en la sala. El anfitrión puede añadir y quitar bots. */
+/** Quién hay en la sala. El anfitrión puede añadir bots. */
 @Composable
-private fun Players(state: RoomState, onAddBot: (() -> Unit)? = null, onRemoveBot: () -> Unit = {}) = Panel {
+private fun Players(party: Party, state: RoomState, onAddBot: (() -> Unit)? = null) = Panel {
+    var person by rememberSaveable { mutableIntStateOf(-1) }
     Text(stringResource(R.string.lobby_players), style = MaterialTheme.typography.titleLarge)
-    val lastBot = state.players.indexOfLast { it.bot }
-    state.players.forEachIndexed { index, player ->
-        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-            Icon(painterResource(if (player.bot) R.drawable.ic_bot else R.drawable.ic_phone), null)
-            // El icono ya dice que es un bot.
-            Text(if (player.bot) player.name.removePrefix("🤖 ") else player.name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            if (index == 0) Text(stringResource(R.string.lobby_host), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (index == lastBot && onAddBot != null) IconButton(onRemoveBot) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.lobby_remove_bot, player.name)) }
-        }
-    }
+    PeopleList(state) { person = it }
     if (state.players.size == 1) Text(stringResource(R.string.lobby_waiting), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (person >= 0) PersonDialog(party, state, person) { person = -1 }
     if (onAddBot == null) return@Panel
     if (state.players.none { it.bot }) Text(stringResource(R.string.lobby_bots_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (state.players.size < MAX_ROOM_PLAYERS) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), onAddBot)
 }
 
+/** Quién puede entrar en la sala. Se puede cambiar en cualquier momento. */
+@Composable
+private fun AccessPanel(party: Party, room: HostRoom) = Panel {
+    // Quien la ha visto en la lista conserva su código.
+    var wasPublic by rememberSaveable { mutableStateOf(false) }
+    if (room.access == Access.PUBLIC) wasPublic = true
+    Choice(stringResource(R.string.access_title), Access.entries, room.access, party::changeAccess) { stringResource(it.label) }
+    Text(stringResource(room.access.help), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (wasPublic && room.access == Access.PRIVATE) Text(stringResource(R.string.access_was_public), color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
 /** Quién ha entrado y cómo invitar a los demás. Al volver al inicio, la sala sigue abierta. */
 @Composable
-private fun HostLobby(state: RoomState, online: OnlineRoom?, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit, onAddBot: () -> Unit, onRemoveBot: () -> Unit) {
+private fun HostLobby(party: Party, room: HostRoom, state: RoomState, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit, onProfile: () -> Unit) {
     var closing by rememberSaveable { mutableStateOf(false) }
     val next = if (chosen == null) stringResource(R.string.lobby_choose_game) else stringResource(R.string.lobby_continue, stringResource(chosen.title))
     DetailScreen(stringResource(R.string.lobby_title), onBack, actions = { BigButton(next, onBack) }) {
-        Players(state, onAddBot, onRemoveBot)
+        room.offering?.let { Hint(stringResource(R.string.offer_waiting, it)) }
+        Players(party, state) { room.addBot(party::botWords) }
         // Puede cambiar de red mientras espera a los demás.
         val addresses by produceState(remember { localAddresses() }) {
             while (true) {
@@ -330,7 +340,9 @@ private fun HostLobby(state: RoomState, online: OnlineRoom?, chosen: Game?, onBa
                 value = withContext(Dispatchers.IO) { localAddresses() }
             }
         }
-        InvitePanel(online, addresses)
+        if (room.access != Access.CLOSED) InvitePanel(party.online, addresses)
+        AccessPanel(party, room)
+        TextButton(onProfile, Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_change)) }
         TextButton({ closing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lobby_close)) }
     }
     if (closing) {
@@ -408,13 +420,6 @@ private fun LocalInvitation(addresses: List<String>) {
 @Composable
 private fun CenteredQrCode(text: String) =
     Box(Modifier.fillMaxWidth(), Alignment.Center) { QrCode(text, stringResource(R.string.lobby_qr)) }
-
-/** Abre un enlace en el navegador aunque también lo pueda abrir esta aplicación. */
-private fun Context.openBrowser(link: String) = try {
-    startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER).setData(link.toUri()))
-} catch (_: ActivityNotFoundException) {
-    // No hay ningún navegador.
-}
 
 /** Lo que se puede elegir antes de empezar una partida en la sala. */
 @Composable
@@ -494,7 +499,7 @@ fun Waiting(names: List<String>) {
             val size = if (people.size > 8) 48.dp else 60.dp
             Column(Modifier.width(size + 16.dp).graphicsLayer { translationY = if (missing) -10f * beat else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Box {
-                    PlayerToken(initialOf(name), sideColor(index % SideCount), size)
+                    PlayerToken(name, sideColor(index % SideCount), size)
                     Text(
                         if (missing) "…" else "✓",
                         Modifier.align(Alignment.TopEnd).offset(6.dp, (-4).dp).background(if (missing) Color.White else GoColor, CircleShape).size(24.dp),

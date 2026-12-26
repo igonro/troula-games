@@ -1,23 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="esmorga_name">Modo Esmorga</string>
-    <string name="esmorga_tagline">Todos los juegos en un tablero. Tira el dado y ve a por las estrellas.</string>
+    <string name="esmorga_tagline">Recorre la isla con tu personaje, elige tu camino y hazte con las estrellas.</string>
     <string-array name="esmorga_steps">
-        <item>Tirad el dado por turnos y avanzad por el tablero. Gana quien tenga más estrellas al terminar las rondas. Si hay empate, cuentan las monedas.</item>
-        <item>Siempre hay dos estrellas en el tablero y cuestan 10 monedas cada una. Si pasas por una y te llega el dinero, la compras sin tener que parar. Después aparece en otra casilla.</item>
-        <item>Las monedas se consiguen sobre todo en los minijuegos, que son versiones cortas de los juegos que elijáis al empezar.</item>
-        <item>En la última ronda, las casillas y los minijuegos dan el doble de monedas, y los regalos también son monedas.</item>
+        <item>Tirad el dado por turnos y recorred la isla con vuestro personaje. Gana quien tenga más estrellas al terminar las rondas. Si hay empate, cuentan las monedas.</item>
+        <item>Siempre hay dos estrellas en el mapa y cuestan 12 monedas cada una. Al pasar por una, puedes comprarla. Después aparece en otro sitio.</item>
+        <item>En los cruces eliges por dónde seguir. Verás cuánto falta hasta la estrella más cercana por cada camino y qué te puedes encontrar.</item>
+        <item>Al final de cada ronda se juega un minijuego para ganar monedas. Quien va último elige entre dos.</item>
+        <item>Cada vez que pasas por la salida ganas 5 monedas. En la última ronda, las casillas y el minijuego dan el doble.</item>
         <item># Las casillas</item>
-        <item>Las que tienen el dibujo de un juego son minijuegos. Son la mitad del tablero.</item>
-        <item>Las de +3 y −3 dan o quitan monedas.</item>
+        <item>La moneda te da 3 monedas y la calavera te las quita.</item>
         <item>La interrogación es una sorpresa. Puede ser buena o mala.</item>
         <item>El rayo es un duelo de reflejos contra quien elijas. El que gana se queda hasta 5 monedas del otro.</item>
-        <item>El bocadillo con una interrogación es una pregunta sin opciones. Si la aciertas, te llevas una estrella gratis.</item>
-        <item>El regalo da un objeto que puedes usar antes de tirar: un dado doble, un dado en el que eliges el número o un guante para robar monedas.</item>
+        <item>El bocadillo es una pregunta. Si la aciertas, ganas 8 monedas.</item>
+        <item>El regalo te da un objeto al azar.</item>
+        <item># La tienda y la meiga</item>
+        <item>Al pasar por una tienda puedes comprar un objeto. Puedes llevar tres y usar uno en cada turno, antes de tirar.</item>
+        <item>La meiga vive en el castro. Por 3 monedas le quita entre 4 y 9 a quien le digas. Por 20 le roba una estrella.</item>
+        <item># Los objetos</item>
+        <item>🎲 Dado doble: tiras dos dados a la vez.</item>
+        <item>🎯 Dado trucado: eliges el número.</item>
+        <item>🐌 Caldero de caracoles: un rival solo podrá sacar 1, 2 o 3 en su próxima tirada.</item>
+        <item>🧤 Guante de ladrón: robas hasta 8 monedas a quien quieras.</item>
+        <item>🪤 Cepo: se queda en tu casilla. El primer rival que pase por ella te paga 5 monedas.</item>
+        <item>🧄 Ristra de ajos: se gasta sola y te libra de un robo, un cepo, los caracoles o la meiga.</item>
+        <item>🚕 Taxi: te lleva justo antes de la estrella más cercana.</item>
         <item># Con un móvil por persona</item>
         <item>Cada persona juega desde el suyo. Algunos minijuegos cambian, porque hay juegos que solo funcionan así.</item>
+        <item>Si no os podéis oír, quitad «Podemos hablar» al preparar la partida. Así solo salen minijuegos en los que no hace falta.</item>
         <item># Por equipos</item>
-        <item>Cada equipo comparte ficha, monedas y estrellas, y en cada ronda tira una persona distinta.</item>
+        <item>Cada equipo comparte personaje, monedas, estrellas y objetos, y en cada ronda tira una persona distinta.</item>
         <item>En los minijuegos se suman las monedas de cada equipo. Si uno tiene más gente, solo cuentan sus mejores resultados.</item>
         <item># Premios finales</item>
         <item>Al terminar se reparten tres estrellas más: para quien haya ganado más minijuegos, para quien haya caído más veces en casillas que quitan monedas y para quien tenga más monedas. Podéis quitarlas en los ajustes.</item>
@@ -38,17 +50,15 @@
 
     <!-- Tablero. -->
     <string name="esmorga_board">Tablero</string>
-    <string name="esmorga_turn">Le toca a</string>
+    <string name="esmorga_turn">Le toca a %1$s</string>
     <string name="esmorga_last_round">¡Última ronda! Monedas dobles</string>
     <string name="esmorga_roll">Tirar el dado</string>
-    <plurals name="esmorga_star_bought">
-        <item quantity="one">¡Estrella por 10 monedas!</item>
-        <item quantity="many">¡%1$d estrellas por 10 monedas cada una!</item>
-        <item quantity="other">¡%1$d estrellas por 10 monedas cada una!</item>
+    <plurals name="esmorga_steps_left">
+        <item quantity="one">Te queda %1$d paso.</item>
+        <item quantity="many">Te quedan %1$d pasos.</item>
+        <item quantity="other">Te quedan %1$d pasos.</item>
     </plurals>
-    <string name="esmorga_star_price">Una ⭐ al pasar cuesta %1$d monedas</string>
-    <string name="esmorga_game">Minijuego</string>
-    <string name="esmorga_other_game">Otro juego</string>
+    <string name="esmorga_game">¡Minijuego!</string>
     <string name="esmorga_coins">¡Monedas!</string>
     <string name="esmorga_coins_help">Ganas %1$d monedas.</string>
     <string name="esmorga_lose">¡Mala suerte!</string>
@@ -59,11 +69,10 @@
     <string name="esmorga_duel_choose">Elige a quién retas.</string>
     <string name="esmorga_duel_start">Retar a %1$s</string>
     <string name="esmorga_gift">¡Un regalo!</string>
-    <string name="esmorga_quiz">Pregunta de estrella</string>
-    <string name="esmorga_quiz_help">Te hacen una pregunta y no hay opciones para elegir. Si aciertas, te llevas una estrella gratis.</string>
+    <string name="esmorga_quiz">Pregunta</string>
+    <string name="esmorga_quiz_help">Si aciertas, ganas %1$d monedas.</string>
     <string name="esmorga_quiz_show">Ver la pregunta</string>
-    <string name="esmorga_quiz_star">¡Estrella para %1$s!</string>
-    <string name="esmorga_quiz_none">Esta vez no hay estrella</string>
+    <string name="esmorga_quiz_none">Esta vez no hay premio</string>
     <string name="esmorga_reward">Reparto de monedas</string>
     <string name="esmorga_final">Premios finales</string>
     <string name="esmorga_bonus_star">Una estrella más para %1$s</string>
@@ -72,26 +81,89 @@
     <string name="esmorga_waiting">Le toca jugar a %1$s</string>
     <string name="esmorga_stand_in">¿%1$s no puede jugar? Hazlo en su lugar</string>
 
+    <string name="esmorga_slowed">Vas con caracoles: esta vez solo puedes sacar 1, 2 o 3.</string>
+    <string name="esmorga_moving">Avanza %1$s…</string>
+    <string name="esmorga_map_whole">Ver el mapa</string>
+    <string name="esmorga_map_close">Acercar</string>
+    <string name="esmorga_fork">¿Por dónde vas?</string>
+    <string name="esmorga_star_far">⭐ a %1$d</string>
+    <string name="esmorga_pass">Pasar de largo</string>
+    <string name="esmorga_star_here">¡Una estrella!</string>
+    <string name="esmorga_star_offer">Cuesta %1$d monedas y tienes %2$d.</string>
+    <string name="esmorga_star_buy">Comprar la estrella por %1$d 💰</string>
+    <string name="esmorga_shop">El furancho</string>
+    <string name="esmorga_shop_help">Elige un objeto. Tienes %1$d monedas.</string>
+    <string name="esmorga_shop_landed">Aquí puedes descansar sin que te pase nada.</string>
+    <string name="esmorga_shop_leave">No quiero nada</string>
+    <string name="esmorga_witch">La meiga</string>
+    <string name="esmorga_witch_help">«¿A quién le echo el mal de ojo?» Tienes %1$d monedas.</string>
+    <string name="esmorga_witch_landed">La meiga te mira, pero hoy no te hace nada.</string>
+    <string name="esmorga_witch_coins">Robar monedas por %1$d 💰</string>
+    <string name="esmorga_witch_star">Robar una estrella por %1$d 💰</string>
+    <string name="esmorga_witch_who">¿A quién?</string>
+    <string name="esmorga_start">La salida</string>
+    <string name="esmorga_start_help">¡Una vuelta más!</string>
+    <string name="esmorga_game_yours">%1$s, vas en último lugar, así que eliges tú.</string>
+    <string name="esmorga_game_waiting">%1$s va en último lugar y elige.</string>
+    <string name="esmorga_quiz_won">¡%2$d monedas para %1$s!</string>
+    <string name="esmorga_voice">Podemos hablar</string>
+    <string name="esmorga_voice_help">Porque estáis juntos o en una llamada. Si no, solo salen minijuegos en los que no hace falta.</string>
+    <string name="item_slow">Caldero de caracoles</string>
+    <string name="item_slow_help">Un rival solo podrá sacar 1, 2 o 3 en su próxima tirada.</string>
+    <string name="item_trap">Cepo</string>
+    <string name="item_trap_help">Se queda en tu casilla. El primer rival que pase te paga 5 monedas.</string>
+    <string name="item_shield">Ristra de ajos</string>
+    <string name="item_shield_help">Se gasta sola y te libra de un robo, un cepo, los caracoles o la meiga.</string>
+    <string name="item_taxi">Taxi</string>
+    <string name="item_taxi_help">Te lleva justo antes de la estrella más cercana.</string>
     <!-- Objetos. -->
     <string name="item_double">Dado doble</string>
     <string name="item_double_help">Tiras dos dados a la vez.</string>
     <string name="item_choose">Dado trucado</string>
     <string name="item_choose_help">Eliges qué número sale.</string>
     <string name="item_rob">Guante de ladrón</string>
-    <string name="item_rob_help">Le quitas hasta 5 monedas a quien quieras.</string>
-    <string name="item_use">Usar: %1$s</string>
-    <string name="item_later">Puedes usarlo en tu próximo turno, antes de tirar.</string>
-    <string name="item_choose_number">¿Qué número quieres?</string>
-    <string name="item_choose_victim">¿A quién le robas?</string>
+    <string name="item_rob_help">Le robas hasta 8 monedas a quien quieras.</string>
+    <string name="item_use">Usar</string>
+
+    <!-- Lo que pasa de camino. El primer hueco es el rival y el segundo, las monedas. -->
+    <string name="event_start">Pasas por la salida: +%2$d 💰</string>
+    <string name="event_boat">Pagas la barca: −%2$d 💰</string>
+    <string name="event_star">¡Compras una estrella! ⭐</string>
+    <string name="event_poor">No llegas a las %2$d monedas de la estrella.</string>
+    <string name="event_trapped">¡Caes en el cepo de %1$s! −%2$d 💰</string>
+    <string name="event_trap_set">Dejas un cepo en tu casilla.</string>
+    <string name="event_shielded">La ristra de ajos protege a %1$s.</string>
+    <string name="event_robbed">Le quitas %2$d 💰 a %1$s.</string>
+    <string name="event_star_stolen">¡Le robas una estrella a %1$s!</string>
+    <string name="event_slowed">%1$s irá a paso de caracol.</string>
+    <string name="event_taxi">El taxi te deja a un paso de la estrella.</string>
+
+    <!-- Caminos. -->
+    <string name="route_beach">La playa</string>
+    <string name="route_beach_help">Tranquila y con monedas. Tiene barca.</string>
+    <string name="route_village">El pueblo</string>
+    <string name="route_village_help">Más largo, pero hay tienda, duelos y preguntas.</string>
+    <string name="route_shore">Seguir por la arena</string>
+    <string name="route_shore_help">Se pasa por dos casillas de la playa más.</string>
+    <string name="route_boat">La barca</string>
+    <string name="route_boat_help">Un atajo de un solo paso. Cuesta %1$d monedas.</string>
+    <string name="route_forest">El bosque</string>
+    <string name="route_forest_help">Sorpresas y regalos, pero también calaveras.</string>
+    <string name="route_castro">El castro</string>
+    <string name="route_castro_help">Más corto, y pasas por la meiga.</string>
+    <string name="route_cliff">El acantilado</string>
+    <string name="route_cliff_help">Monedas junto al faro.</string>
+    <string name="route_inland">El interior</string>
+    <string name="route_inland_help">Pasas por la segunda tienda.</string>
 
     <!-- Sorpresas. -->
-    <string name="surprise_star">¡Las estrellas se han ido a otras casillas!</string>
+    <string name="surprise_star">¡Las estrellas se han ido a otros sitios!</string>
     <string name="surprise_rain">¡Lluvia de monedas! Todo el mundo gana 3.</string>
     <string name="surprise_tax">%1$s, que tiene más monedas, te da 3.</string>
     <string name="surprise_swap">Cambias de sitio con %1$s.</string>
     <string name="surprise_again">¡Tiras otra vez!</string>
     <string name="surprise_treat">Invitas tú: das 1 moneda a cada uno.</string>
-    <string name="surprise_taxi">¡Taxi! Te lleva justo antes de una estrella.</string>
+    <string name="surprise_taxi">¡Taxi gratis! Te lleva justo antes de una estrella.</string>
 
     <!-- Premios finales. -->
     <string name="bonus_wins">Más minijuegos ganados</string>

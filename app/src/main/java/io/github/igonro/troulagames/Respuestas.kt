@@ -294,7 +294,7 @@ private fun RevealedOption(option: JSONObject) {
         // Las fichas de quienes la han elegido, pegadas a la carta.
         if (voterIds.isNotEmpty()) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
-                voterIds.forEachIndexed { i, it -> PlayerToken(initialOf(voters[i]), sideColor(it % SideCount), 26.dp) }
+                voterIds.forEachIndexed { i, it -> PlayerToken(voters[i], sideColor(it % SideCount), 26.dp) }
             }
         }
     }

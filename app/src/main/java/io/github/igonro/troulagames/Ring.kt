@@ -145,7 +145,7 @@ private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, modif
                     SeatShape.SHEEP -> sheep(seat.color, seat.black)
                 }
             }
-            if (shape == SeatShape.CHAIR) Text(initialOf(seat.name), color = Ink, fontWeight = FontWeight.Bold, fontSize = font * 1.4f)
+            if (shape == SeatShape.CHAIR) PortraitImage(portraitOf(seat.name), Modifier.size(size * 0.5f), if (seat.out) 0.45f else 1f)
             if (seat.tag.isNotEmpty()) Text(seat.tag, Modifier.align(Alignment.TopEnd).offset(size * 0.14f, -size * 0.12f), fontSize = font * 1.8f)
             if (seat.check) Text("✓", Modifier.align(Alignment.TopStart).background(Color(0xFF3FCF9B), CircleShape).size(size * 0.3f), color = Ink, fontSize = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             if (seat.marks.isNotEmpty()) Marks(seat.marks, size, Modifier.align(Alignment.TopCenter).offset(y = -size * 0.1f))

@@ -9,7 +9,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /** Lo que comparten todas las partidas. Sobrevive a los cambios de configuración, como el tema o el idioma. */
 class Party(private val application: Application) : ViewModel() {
@@ -30,6 +33,7 @@ class Party(private val application: Application) : ViewModel() {
     /** Partida que se juega pasando este móvil, si es de uno de los juegos de [Tables]. */
     var table by mutableStateOf<OnePhoneTable?>(null)
     private var announcement: RoomAnnouncement? = null
+    private var advert: Job? = null
 
     /** Entrada por internet a la sala de este móvil. */
     var online by mutableStateOf<OnlineRoom?>(null)
@@ -47,14 +51,64 @@ class Party(private val application: Application) : ViewModel() {
         if (!BuildConfig.DEBUG) updater.checkIfDue()
     }
 
-    fun createRoom() {
+    /** El código de una sala pública lo ve cualquiera, así que solo vale para ella. */
+    fun createRoom(access: Access = Access.PRIVATE) =
+        openRoom(Handover(access, emptyList(), 0, Invitation(if (access == Access.PUBLIC) newRoomCode() else settings.roomCode(), settings.mailbox.ifEmpty { pageMailbox(settings.webPage) })))
+
+    /** Entre desconocidos, lo normal es que no se oigan. Se puede cambiar al preparar la partida. */
+    private fun expectVoice(access: Access) {
+        roomOptions = roomOptions.copy(esmorga = roomOptions.esmorga.copy(voice = access != Access.PUBLIC))
+    }
+
+    private fun openRoom(handover: Handover) {
         leaveRoom()
-        val host = HostRoom(settings.playerName.trim(), webFile = { webFile(application, it) })
+        expectVoice(handover.access)
+        val host = HostRoom(settings.profile, handover = handover) { webFile(application, it) }
+        host.onHandedOver = ::follow
         room = host
-        if (canUseLocalNetwork(application)) announcement = RoomAnnouncement(application, settings.playerName.trim())
-        val invitation = Invitation(settings.roomCode(), settings.mailbox.ifEmpty { pageMailbox(settings.webPage) })
-        online = OnlineRoom(application, host, invitation, settings.webPage) { onlinePage(application) }
+        if (canUseLocalNetwork(application)) announcement = RoomAnnouncement(application, settings.profile.name)
+        val invitation = handover.invitation ?: return createRoom(handover.access)
+        val entrance = OnlineRoom(application, host, invitation, settings.webPage) { onlinePage(application) }
+        online = entrance
+        advert = viewModelScope.launch { snapshotFlow { advertOf(host, invitation) }.collect(entrance::announce) }
         RoomService.start(application)
+    }
+
+    private fun advertOf(room: HostRoom, invitation: Invitation): PublicRoom? {
+        if (room.access != Access.PUBLIC) return null
+        val state = room.state ?: return null
+        // Los bots dejan su sitio a quien entre.
+        return PublicRoom(invitation, state.players.first().name, state.players.first().avatar, state.players.count { !it.bot }, MAX_ROOM_PLAYERS, state.game?.let { application.getString(it.title) }.orEmpty())
+    }
+
+    fun changeAccess(access: Access) {
+        (room as? HostRoom)?.access = access
+        if (access == Access.PUBLIC) settings.forgetRoomCode()
+        expectVoice(access)
+    }
+
+    fun offerHost(player: Int) {
+        (room as? HostRoom)?.offerHost(player, online?.takeIf { it.link != null }?.invitation)
+    }
+
+    /** La sala la lleva ya otro móvil: este entra en ella como los demás. El código ya no es suyo. */
+    private fun follow(address: String?) {
+        val invitation = online?.invitation
+        settings.forgetRoomCode()
+        if (address != null) join(LocalDialer(address, patient = true)) else if (invitation != null) joinRoom(invitation)
+    }
+
+    /** Ahora la sala la lleva este móvil. Con el mismo código, los demás vuelven solos. */
+    private fun promoted(handover: Handover) {
+        handover.invitation?.takeIf { handover.access != Access.PUBLIC }?.let { settings.adoptRoomCode(it.code) }
+        openRoom(handover)
+    }
+
+    /** Por internet se llega igual que antes, porque el código es el mismo. Por la red local ha cambiado la dirección. */
+    private fun moved(handover: Handover, address: String): Dialer? = when {
+        joined != null -> null
+        address.isNotEmpty() -> LocalDialer(address, patient = true)
+        else -> handover.invitation?.let { OnlineDialer(application, it) }
     }
 
     fun joinRoom(address: String) = join(LocalDialer(address))
@@ -66,13 +120,15 @@ class Party(private val application: Application) : ViewModel() {
 
     private fun join(dialer: Dialer) {
         leaveRoom()
-        room = GuestRoom(dialer, settings.playerName.trim(), settings.deviceId)
+        room = GuestRoom(dialer, settings.profile, settings.deviceId, ::moved, ::promoted)
     }
 
     /** Si [invitation] es de la sala en la que ya está este móvil. */
     fun isIn(invitation: Invitation) = room != null && invitation.code == (online?.invitation ?: joined)?.code
 
     fun leaveRoom() {
+        advert?.cancel()
+        advert = null
         announcement?.stop()
         announcement = null
         room?.close()
