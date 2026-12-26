@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- De la A a la Z tiene ahora más de 1.900 definiciones, seis veces más que antes, para jugar muchos roscos sin que se repitan.
+
 ## [0.42.0] - 2026-12-26
 
 ### ✨ Nuevo

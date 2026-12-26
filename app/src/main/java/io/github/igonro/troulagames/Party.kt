@@ -171,9 +171,10 @@ class Decks(private val context: Context) {
     /** Saca varias cartas distintas. [key] es lo que se guarda para recordar cada una. */
     fun draw(name: String, cards: List<String>, count: Int, key: (String) -> String = ::cardTitle): List<String> {
         val used = seen.getStringSet(name, null).orEmpty()
-        val (repeated, fresh) = cards.shuffled().partition { key(it) in used }
+        // Las versiones anteriores guardaban algunas cartas enteras.
+        val (repeated, fresh) = cards.shuffled().partition { key(it) in used || it in used }
         val drawn = (fresh + repeated).take(count)
-        val kept = if (fresh.size < count) used - cards.map(key).toSet() else used
+        val kept = if (fresh.size < count) used - cards.map(key).toSet() - cards.toSet() else used
         seen.edit { putStringSet(name, kept + drawn.map(key)) }
         return drawn
     }

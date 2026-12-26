@@ -110,7 +110,8 @@ val Tables: Map<Game, TableSpec> = mapOf(
         help = "En el corto son 12 letras y un minuto por persona. En el completo, 25 letras y algo más de dos minutos.",
     ) { names, options, decks, _ ->
         val cards = decks.sections(R.raw.rosco)
-        RoscoRoom(names, short = options.variant == 0) { letter, count -> decks.draw("rosco$letter", cards.getValue(letter), count) }
+        // Basta con recordar las respuestas. Guardar también las definiciones ocuparía mucho.
+        RoscoRoom(names, short = options.variant == 0) { letter, count -> decks.draw("rosco$letter", cards.getValue(letter), count) { it.substringAfter('|') } }
     },
     Game.RULETA to TableSpec(TableOptions(rounds = 3), 1..10, R.string.panels) { names, options, decks, _ ->
         val cards = decks.sections(R.raw.ruleta).flatMap { (clue, panels) -> panels.map { clue to it } }.associateBy { it.second }

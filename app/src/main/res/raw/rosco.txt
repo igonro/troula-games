@@ -12,6 +12,69 @@ Aparato que sube y baja pisos dentro de un edificio|Ascensor
 Fruto seco con el que se hace el turrón|Almendra
 Madre de tu madre|Abuela
 Pieza pesada que se echa al mar para que el barco no se mueva|Ancla
+Lo contrario de abajo|Arriba
+Lo que respiramos y llena los globos|Aire
+Persona que defiende a alguien en un juicio|Abogado
+Ave rapaz enorme que sale en muchos escudos|Águila
+Planta de tronco alto con ramas y hojas|Árbol
+Prenda gruesa y larga para salir a la calle en invierno|Abrigo
+Conjunto ordenado de todas las letras|Abecedario
+Juego de tablero en el que se da jaque mate|Ajedrez
+Lugar en el que despegan y aterrizan los aviones|Aeropuerto
+Vehículo con sirena que lleva a los enfermos al hospital|Ambulancia
+Cereal con el que se hace la paella|Arroz
+Bulbo con dientes que ahuyenta a los vampiros|Ajo
+Sale con siete colores cuando llueve y hace sol a la vez|Arcoíris
+Tela gruesa que cubre el suelo del salón|Alfombra
+País cuya capital es Berlín|Alemania
+Continente en el que está Egipto|África
+Océano que separa España de América|Atlántico
+Octavo mes del año|Agosto
+Persona que diseña casas y edificios|Arquitecto
+Vehículo con alas y motores que lleva pasajeros por el cielo|Avión
+Persona que trabaja en películas haciendo de otra|Actor
+Objeto fino de metal por el que pasa el hilo de coser|Aguja
+Vehículo con muchos asientos que hace paradas por la ciudad|Autobús
+Pariente del caballo con orejas largas y fama de terco|Asno
+Persona que lleva el silbato en un partido de fútbol|Árbitro
+Capital de los Países Bajos, llena de canales y bicicletas|Ámsterdam
+Capital de Grecia|Atenas
+Ciudad castellana rodeada por una muralla medieval|Ávila
+Terraza en lo más alto de un edificio|Azotea
+Fruta verde de hueso grande con la que se hace el guacamole|Aguacate
+Polvo dulce y blanco que se echa al café|Azúcar
+Pez pequeño y salado que se mete dentro de las aceitunas|Anchoa
+Pez grande que se come mucho en lata y en bocadillo|Atún
+Líquido sin color, olor ni sabor|Agua
+Borde de la calle por el que caminan los peatones|Acera
+Primer hombre, según la Biblia|Adán
+Ser con alas y aureola que vive en el cielo|Ángel
+Metal ligero con el que se hacen las latas de refresco|Aluminio
+Lo contrario de cerrado|Abierto
+Lo contrario de dulce, como el sabor del café solo|Amargo
+Color del limón y de los pollitos|Amarillo
+Persona que te cae muy bien y con la que quedas a menudo|Amigo
+Sentimiento que se celebra en San Valentín|Amor
+Arma con la que se disparan flechas|Arco
+Lo que hay en la playa y se mete en los zapatos|Arena
+Parte del coche en la que te sientas|Asiento
+Ave gigante que corre mucho y no vuela|Avestruz
+Animal con cuernos ramificados que vive en el norte, parecido al reno|Alce
+Cuaderno en el que se apuntan las citas y las tareas de cada día|Agenda
+Instrumento con fuelle y teclas que se toca colgado del pecho|Acordeón
+Insecto con aguijón, de cintura fina, que no hace miel|Avispa
+Comunidad autónoma en la que están Sevilla y Málaga|Andalucía
+País de los canguros y los koalas|Australia
+País de Messi y del tango|Argentina
+Pintura que se mezcla con agua y se usa con pincel|Acuarela
+Gran masa de nieve que baja de golpe, o de gente que sale a la vez|Avalancha
+Sitio con peces y tiburones en grandes tanques de cristal|Acuario
+Persona que cultiva los campos|Agricultor
+Hermano de Caín|Abel
+Objeto que se despliega y se agita con la mano para darse fresco|Abanico
+Utensilio con el que se abre una conserva|Abrelatas
+Encontró una lámpara maravillosa con un genio dentro|Aladín
+Cereal de los copos que se desayunan con leche o en gachas|Avena
 # B
 Mamífero más grande del mundo|Ballena
 Vehículo de dos ruedas y pedales|Bicicleta
@@ -26,6 +89,65 @@ Objeto de cristal que se enrosca en una lámpara y da luz|Bombilla
 Deporte en el que se meten canastas|Baloncesto
 Recipiente alto de vidrio para el agua o el vino|Botella
 Aparato que sirve para saber cuánto pesas|Báscula
+Tela con los colores de un país|Bandera
+Lo contrario de alto|Bajo
+Lo contrario de caro|Barato
+Color de la nieve|Blanco
+Capital de Alemania|Berlín
+Ciudad de la Sagrada Familia|Barcelona
+Ciudad del museo Guggenheim|Bilbao
+País más grande de América del Sur|Brasil
+Capital de Bélgica|Bruselas
+Objeto redondo con el que se juega al fútbol|Balón
+Vehículo que navega por el mar|Barco
+Asiento largo de los parques|Banco
+Parte de la cara con la que se come y se habla|Boca
+Pan partido por la mitad con algo dentro|Bocadillo
+Calzado que cubre el pie y parte de la pierna|Bota
+Parte del cuerpo que va del hombro a la mano|Brazo
+Mujer con escoba voladora y sombrero de pico|Bruja
+Instrumento con una aguja que señala el norte|Brújula
+Ave nocturna de ojos enormes que gira mucho la cabeza|Búho
+Persona que acaba de nacer|Bebé
+Pescado azul del norte cuyo nombre también significa «guapo»|Bonito
+Pescado en salazón típico de la Semana Santa|Bacalao
+Lugar con muchos árboles en el que se perdieron Hansel y Gretel|Bosque
+Lo que se da con los labios|Beso
+Prenda blanca de los médicos y los científicos|Bata
+Traje de baño de dos piezas|Bikini
+Parte de la casa que sobresale y tiene barandilla|Balcón
+Persona que sirve copas y prepara cócteles|Barman
+Ladrón que asalta caminos en la sierra|Bandolero
+Juego de cartones y números en el que se canta línea|Bingo
+Juego en el que se tira una bola para derribar los palos|Bolos
+Persona que baila en un teatro con zapatillas de punta|Bailarina
+Verdura verde que parece un árbol pequeño|Brócoli
+Hortaliza morada y alargada que se come rebozada con miel|Berenjena
+Animal de carga, terco, que rebuzna|Burro
+Hombre murciélago de los cómics|Batman
+Muñeca rubia casi siempre vestida de rosa|Barbie
+Hijo travieso de Homer Simpson|Bart
+Recipiente grande de madera en el que se guarda el vino|Barril
+Grupo de música de Liverpool que cantaba «Yellow Submarine»|Beatles
+Utensilio con tinta que usas para escribir en clase|Bolígrafo
+Masa dulce y esponjosa que se hace al horno y se moja en la leche|Bizcocho
+Lo que se te acaba en el móvil si no lo cargas|Batería
+Gesto de abrir mucho la boca cuando tienes sueño|Bostezo
+Pieza redonda que se pasa por el ojal de la camisa|Botón
+Pelo que crece entre la nariz y la boca|Bigote
+Prenda que se le pone a un niño para que no se manche al comer|Babero
+Proyectil de una pistola|Bala
+Lucha en la que se enfrentan dos ejércitos|Batalla
+Electrodoméstico con cuchillas para hacer purés y gazpacho|Batidora
+Bebida de leche con fruta o chocolate, bien mezclada|Batido
+Lugar en el que se guardan las botellas de vino|Bodega
+Palo curvo australiano que vuelve cuando lo lanzas|Bumerán
+Sacramento en el que te echan agua en la cabeza|Bautizo
+Libro sagrado de los cristianos|Biblia
+Sistema de ceros y unos que usan los ordenadores|Binario
+Bolita de gas que sube en un refresco|Burbuja
+Escrito en el que cuentan la vida de alguien|Biografía
+Papel con notas que da el colegio|Boletín
 # C
 Animal del desierto con jorobas|Camello
 Órgano que bombea la sangre|Corazón
@@ -40,6 +162,70 @@ País cuya capital es Ottawa|Canadá
 Hortaliza que hace llorar al cortarla|Cebolla
 Mueble en el que se duerme|Cama
 Número que va detrás del noventa y nueve|Cien
+Vehículo de cuatro ruedas para ir por carretera|Coche
+Lo contrario de frío|Calor
+Lo que se cuelga en la pared para ver los días y los meses|Calendario
+Aparato que suma, resta y multiplica por ti|Calculadora
+Animal de mar con pinzas que camina de lado|Cangrejo
+Animal muy lento que lleva la casa a cuestas|Caracol
+Animal que salta y lleva a su cría en una bolsa|Canguro
+Animal con cuernos y perilla que trepa por las rocas|Cabra
+Animal rosado que se revuelca en el barro|Cerdo
+Animal de orejas largas que sale de la chistera del mago|Conejo
+Ave blanca de cuello largo que de pequeña fue un patito feo|Cisne
+Ave negra que, si la crías, te sacará los ojos, según el refrán|Cuervo
+Juguete que vuela con el viento sujeto por un hilo|Cometa
+Adorno de oro que lleva un rey en la cabeza|Corona
+Tira de tela que se anuda al cuello con el traje|Corbata
+Prenda de vestir con cuello y botones por delante|Camisa
+Prenda que se pone en el pie antes del zapato|Calcetín
+Tira de cuero que sujeta los pantalones|Cinturón
+Cubierto con el que se toma la sopa|Cuchara
+Bebida oscura que espabila por la mañana|Café
+Dulce que se hace con cacao|Chocolate
+Masa frita y alargada que se moja en chocolate|Churro
+Bola rebozada de bechamel con jamón o pollo|Croqueta
+Animal de mar que se come a la romana en aros|Calamar
+Bebida con alcohol hecha de cebada|Cerveza
+Hortaliza naranja que se vacía en Halloween|Calabaza
+Fruta tropical dura y peluda con agua dentro|Coco
+Fruta de la que se hacen pasas muy buenas para ir al baño|Ciruela
+Verdura blanca que huele fuerte al cocerla|Coliflor
+Polvo gris que queda después de quemar leña|Ceniza
+Lugar en el que se entierra a los muertos|Cementerio
+Lugar en el que encierran a los delincuentes|Cárcel
+Espectáculo con payasos y trapecistas bajo una carpa|Circo
+Lo que suena en la torre de una iglesia|Campana
+Iglesia principal de una ciudad, donde está el obispo|Catedral
+Hueco en la roca en el que vivían los hombres prehistóricos|Cueva
+Salto de agua de un río|Cascada
+Persona que reparte sobres y paquetes por los buzones|Cartero
+Persona que trabaja la madera|Carpintero
+Médico que opera|Cirujano
+País de la Gran Muralla|China
+Isla del Caribe cuya capital es La Habana|Cuba
+País cuya capital es Bogotá|Colombia
+Capital de Dinamarca|Copenhague
+Ciudad andaluza famosa por su mezquita|Córdoba
+Ciudad andaluza famosa por sus chirigotas|Cádiz
+Navegante que llegó a América en 1492|Colón
+Autor de «Don Quijote de la Mancha»|Cervantes
+Reina de Egipto que se enamoró de Marco Antonio|Cleopatra
+Perdió un zapato de cristal al salir del baile|Cenicienta
+Niña que llevaba una cesta a su abuelita por el bosque|Caperucita
+Punta de metal que se mete en la madera con un martillo|Clavo
+Cierre con dientes de los pantalones y las mochilas|Cremallera
+Marca que deja una herida en la piel|Cicatriz
+Parte por la que se dobla el brazo|Codo
+Parte del cuerpo que une la cabeza con el tronco|Cuello
+Pelos que hay encima de cada ojo|Ceja
+Órgano que está dentro del cráneo y con el que pensamos|Cerebro
+Asiento colgado de cuerdas que se balancea en el parque|Columpio
+Cama pequeña con barrotes para un bebé|Cuna
+Nave que despega hacia el espacio|Cohete
+Máquina de la calle de la que se saca dinero|Cajero
+Planta del desierto con pinchos|Cactus
+Persona que no puede ver|Ciego
 # D
 Persona que te arregla las muelas|Dentista
 Cubo con puntos que se tira en muchos juegos|Dado
@@ -54,6 +240,72 @@ Mamífero marino muy listo que da saltos|Delfín
 Ropa que te pones para parecer otra cosa en Carnaval|Disfraz
 Primera comida del día|Desayuno
 Billetes y monedas|Dinero
+Día de la semana que va antes del lunes|Domingo
+Lo contrario de noche|Día
+Reloj que suena por la mañana|Despertador
+Lo que te das para lavarte de pie bajo el agua|Ducha
+Pieza dura y blanca que muerde y mastica|Diente
+Objeto que protege la yema al coser|Dedal
+Juego de fichas blancas con puntos negros que se unen por números|Dominó
+Proyectil pequeño con punta que se lanza a una diana|Dardo
+Vampiro más famoso, conde de Transilvania|Drácula
+País cuya capital es Copenhague|Dinamarca
+Capital de Irlanda|Dublín
+Ser pequeño y travieso de los cuentos, de orejas puntiagudas|Duende
+Lo contrario de izquierda|Derecha
+Prenda que te pones al cocinar para no mancharte|Delantal
+Persona que investiga crímenes, como Sherlock Holmes|Detective
+Persona que manda en un colegio|Director
+Nota más alta que se puede sacar en un examen|Diez
+Número de meses que tiene un año|Doce
+Conjunto de seis más seis huevos|Docena
+Periodo de diez años|Década
+Parte de la casa bajo el tejado en la que se guardan trastos|Desván
+Separación legal de un matrimonio|Divorcio
+Montaña de arena que forma el viento|Duna
+Perro blanco con manchas negras|Dálmata
+Rosquilla de estilo americano, con agujero y glaseado|Donut
+Producto que evita que huelan las axilas|Desodorante
+Fruto dulce de algunas palmeras|Dátil
+Jugador de fútbol que se encarga de meter goles|Delantero
+Cuaderno íntimo en el que escribes lo que te ha pasado|Diario
+Tareas del colegio que se hacen en casa|Deberes
+Jabón que se echa en la lavadora|Detergente
+Dinero que le tienes que devolver a alguien|Deuda
+Pasta que se pone en el cepillo para limpiarse la boca|Dentífrico
+Persona que no lleva zapatos|Descalzo
+Persona que no lleva ropa|Desnudo
+Lo contrario de fuerte|Débil
+Lo contrario de fácil|Difícil
+Lo que haces en la cama por la noche|Dormir
+Hacer figuras con un lápiz en un papel|Dibujar
+Hacer la operación contraria a multiplicar|Dividir
+Lo que sientes cuando te das un golpe|Dolor
+Lo que sigue quien quiere adelgazar|Dieta
+Moneda de Estados Unidos|Dólar
+Título en papel que te dan al terminar un curso|Diploma
+Lluvia larguísima de la que se salvó Noé|Diluvio
+Demonio con cuernos, rabo y tridente|Diablo
+Gobernante que manda él solo y sin elecciones|Dictador
+Marido de la duquesa|Duque
+Lo contrario de deprisa|Despacio
+Lo contrario de fuera|Dentro
+Lo contrario de encima|Debajo
+Lo contrario de antes|Después
+Lo contrario de gordo|Delgado
+Lo contrario de blando|Duro
+Fiesta antes de una boda, o momento de decir adiós|Despedida
+Lo contrario de victoria|Derrota
+Persona que confunde algunos colores, como el rojo y el verde|Daltónico
+Animal parecido al camello pero con una sola joroba|Dromedario
+Aparato volador sin piloto a bordo que se maneja a distancia|Dron
+Dos vocales juntas en la misma sílaba|Diptongo
+Elefante de Disney que volaba con las orejas|Dumbo
+Pintor de los relojes blandos y el bigote de punta|Dalí
+Científico que explicó la evolución de las especies|Darwin
+Juego de fichas redondas en un tablero como el de ajedrez|Damas
+Pelea a pistola o espada entre dos rivales|Duelo
+Trampa del deportista que toma sustancias prohibidas|Dopaje
 # E
 Animal enorme con trompa|Elefante
 Primer mes del año|Enero
@@ -67,6 +319,68 @@ Persona que cuida a los enfermos en un hospital, junto a los médicos|Enfermera
 Plato de verduras crudas, casi siempre con lechuga|Ensalada
 Lo contrario de salir|Entrar
 Arma larga de acero que usaban los caballeros|Espada
+Lo que hay en la pared para cargar el móvil|Enchufe
+Persona que hace novelas|Escritor
+País de las pirámides y los faraones|Egipto
+País de las gaitas, las faldas de cuadros y el lago Ness|Escocia
+Línea imaginaria que divide la Tierra en norte y sur|Ecuador
+Montaña más alta del mundo|Everest
+Apellido del ingeniero de la torre más famosa de París|Eiffel
+Lo que ocurre cuando la Luna tapa el Sol|Eclipse
+Lo que repite tu voz cuando gritas en una cueva|Eco
+Construcción alta con muchas viviendas u oficinas|Edificio
+Conjunto de soldados de un país|Ejército
+Votación para escoger a quienes gobiernan|Elecciones
+Energía que llega a casa por los cables|Electricidad
+Estado de la mujer que espera un bebé|Embarazo
+Resultado de un partido que acaba uno a uno|Empate
+Cada uno de los siete amigos de Blancanieves|Enanito
+Obra de muchos tomos que explica todo el saber|Enciclopedia
+Lo contrario de amigo|Enemigo
+Papel que te deja pasar al cine o a un concierto|Entrada
+Persona que dirige a un equipo desde el banquillo|Entrenador
+Lo que ocurre cuando un volcán echa lava|Erupción
+Insecto de caparazón duro que era sagrado en Egipto|Escarabajo
+Animal con pinzas y un aguijón en la cola|Escorpión
+Conjunto de todos los huesos del cuerpo|Esqueleto
+Figura de piedra o bronce que hay en las plazas|Estatua
+Lugar en el que se juegan los partidos de fútbol|Estadio
+Lo que te sale con un «¡achís!»|Estornudo
+Caja o bolsa en la que se llevan los lápices a clase|Estuche
+Tienda en la que se venden tabaco y sellos|Estanco
+Deporte de bajar por la nieve con dos tablas|Esquí
+Parte del teatro en la que actúan los artistas|Escenario
+Piedra preciosa de color verde|Esmeralda
+Traje elegante de hombre que se lleva con pajarita|Esmoquin
+Pasta italiana larga y fina que se enrolla en el tenedor|Espaguetis
+Muñeco que se pone en el campo para ahuyentar a las aves|Espantapájaros
+Verdura alargada que se come blanca o verde, a veces con mayonesa|Espárrago
+Verdura que daba fuerza a Popeye|Espinacas
+Lo blanco que queda encima de la cerveza al servirla|Espuma
+Órgano al que llega la comida que tragamos|Estómago
+Conjunto de maletas que llevas de viaje|Equipaje
+Lesión que te haces al torcerte un tobillo|Esguince
+Lo que hay que mantener para andar por una cuerda floja|Equilibrio
+Lo que pone la policía en las muñecas a un detenido|Esposas
+Carne de la boca que rodea los dientes|Encía
+Persona que arregla los cables y los plomos|Electricista
+Enfermedad que se contagia a muchísima gente a la vez|Epidemia
+Comunidad autónoma de Cáceres y Badajoz|Extremadura
+Rey del rock and roll|Elvis
+Científico de pelo alborotado que ideó la relatividad|Einstein
+Hermana de Anna en «Frozen»|Elsa
+Pecado de quien desea lo que tienen los demás|Envidia
+Ceremonia en la que se da sepultura a un muerto|Entierro
+Utensilio en forma de cono para llenar botellas sin derramar|Embudo
+Masa rellena de atún o carne, muy típica de Galicia|Empanada
+Objeto con el que se protegían los caballeros|Escudo
+Gas que sale por la boca y hace ruido|Eructo
+Poner palabras en un papel|Escribir
+Lo contrario de terminar|Empezar
+Lo contrario de ancho|Estrecho
+Punto cardinal por el que sale el Sol|Este
+Objeto blando que absorbe agua y sirve para lavarse|Esponja
+Representante de un país en otro|Embajador
 # F
 Mes más corto del año|Febrero
 Deporte de once contra once con un balón y dos porterías|Fútbol
@@ -81,6 +395,69 @@ Torre con una luz que guía a los barcos|Faro
 Imagen que se hace con una cámara|Fotografía
 Lugar en el que se fabrican cosas con máquinas|Fábrica
 Instrumento de viento, largo y fino, con agujeros|Flauta
+Padres, hijos, abuelos, tíos y primos|Familia
+Reunión con música y baile para celebrar algo|Fiesta
+Margarita, clavel o tulipán|Flor
+Lo que se dispara con un arco|Flecha
+Animal marino con bigotes que da palmas con las aletas|Foca
+Lo contrario de calor|Frío
+Manzanas, peras y plátanos|Fruta
+Construcción con chorros de agua que adorna las plazas|Fuente
+Pedal que pisas para parar el coche|Freno
+Temperatura demasiado alta del cuerpo cuando estás enfermo|Fiebre
+Electrodoméstico en el que se conservan los yogures y la carne|Frigorífico
+Lo contrario de guapo|Feo
+Último partido, en el que se decide quién gana la copa|Final
+Postre de huevo que tiembla y lleva caramelo por encima|Flan
+Pasta muy fina que se echa en la sopa|Fideo
+Rueda hinchable para no hundirse en el agua|Flotador
+Persona que arregla los grifos y las tuberías|Fontanero
+Línea que separa dos países|Frontera
+Utensilio con palo que se moja en un cubo para limpiar el suelo|Fregona
+Cocinar en aceite muy caliente|Freír
+Parte de la cara que está encima de las cejas|Frente
+Persona que se dedica a pensar, como Platón o Sócrates|Filósofo
+Ciencia de Newton que estudia las fuerzas y el movimiento|Física
+Ciudad italiana en la que está el David de Miguel Ángel|Florencia
+País cuya capital es Helsinki|Finlandia
+País asiático cuya capital es Manila|Filipinas
+Isla canaria con playas muy largas, al lado de Lanzarote|Fuerteventura
+Pelo que cae por delante, encima de los ojos|Flequillo
+Fiestas de Valencia en las que se queman monumentos|Fallas
+Rey del antiguo Egipto|Faraón
+Doctor que creó un monstruo con trozos de muertos|Frankenstein
+Ave que renace de sus cenizas|Fénix
+Resto de un animal prehistórico convertido en piedra|Fósil
+Poste con luz que ilumina la calle|Farola
+Hoja de papel de tamaño normal|Folio
+Ceremonia para despedir a un muerto|Funeral
+Tiempo que está por venir|Futuro
+Lo contrario de verdadero|Falso
+Lo contrario de difícil|Fácil
+Lo contrario de débil|Fuerte
+Persona a la que todos conocen y piden autógrafos|Famoso
+Escapada de una cárcel|Fuga
+Lo que se hace con un cigarrillo|Fumar
+Trozo fino de carne que se hace a la plancha|Filete
+Plato asturiano de alubias con chorizo y morcilla|Fabada
+Fruta pequeña, roja y blanda, parecida a la mora|Frambuesa
+Hueso más largo del cuerpo|Fémur
+Tu nombre escrito a mano al final de un documento|Firma
+Papel en el que pone lo que hay que pagar de luz o de agua|Factura
+Lo que pita el árbitro cuando hay una patada|Falta
+Médico que examina a los muertos para saber de qué murieron|Forense
+Persona que vende ramos de rosas|Florista
+Descubridor de la penicilina|Fleming
+Vehículo cerrado para repartir mercancías, más pequeño que un camión|Furgoneta
+Marca italiana de coches rojos con un caballo|Ferrari
+Barco grande que transporta pasajeros y coches|Ferri
+Animal como el gato, el tigre o el león|Felino
+Isla balear pequeña que está al lado de Ibiza|Formentera
+Tela que cubre la almohada o el sofá|Funda
+Chaqueta de gala con dos colas por detrás|Frac
+Serie de seis amigos de Nueva York que toman café en Central Perk|Friends
+Hobbit que tenía que destruir el anillo|Frodo
+Lo que hace un club cuando contrata a un jugador nuevo|Fichaje
 # G
 Animal doméstico que maúlla|Gato
 Ave que pone huevos en un corral|Gallina
@@ -95,6 +472,69 @@ Personaje de los cuentos de tamaño enorme|Gigante
 Objeto con dos cristales que ayuda a ver mejor|Gafas
 Lugar en el que se guarda el coche|Garaje
 Sopa fría de tomate típica de Andalucía|Gazpacho
+Mono más grande y fuerte, que se golpea el pecho|Gorila
+Animal blando y alargado que sale en las manzanas podridas|Gusano
+Perro muy delgado y veloz que corre detrás de una liebre|Galgo
+Ave blanca que chilla en los puertos y roba bocadillos|Gaviota
+Insecto que canta en las noches de verano|Grillo
+Ave negra y blanca que vuelve en primavera a su nido de barro|Golondrina
+Animal africano muy ágil al que persiguen los leones|Gacela
+Marisco rosa que se hace al ajillo|Gamba
+Comunidad autónoma del pulpo y la torre de Hércules|Galicia
+Ciudad de la Alhambra|Granada
+Peñón británico que está al lado de Cádiz|Gibraltar
+Bebida con la que se hace el gin-tonic|Ginebra
+País británico cuya capital es Cardiff|Gales
+Pintor de «La maja desnuda»|Goya
+Arquitecto de la Sagrada Familia|Gaudí
+Italiano que defendió que la Tierra gira alrededor del Sol|Galileo
+Líder indio de la no violencia|Gandhi
+Parte del cuerpo que te duele cuando tienes anginas|Garganta
+Hermano que nació el mismo día y es igual que tú|Gemelo
+Ser que sale de una lámpara y concede tres deseos|Genio
+Asignatura en la que se aprenden los ríos y las capitales|Geografía
+Lugar al que se va a levantar pesas y a hacer cinta|Gimnasio
+Flor grande y amarilla de la que salen las pipas|Girasol
+Bolsa de goma de colores que se infla en los cumpleaños|Globo
+Deporte de meter una bola en un hoyo con un palo|Golf
+Objeto que borra lo que escribes con lápiz|Goma
+Lo contrario de flaco|Gordo
+Prenda con visera que se pone en la cabeza|Gorra
+Lo que dices cuando te dan un regalo|Gracias
+Unidad en la que se mide la temperatura|Grado
+Cada una de las mil partes de un kilo|Gramo
+Lo contrario de pequeño|Grande
+Bolitas de hielo que caen del cielo|Granizo
+Lugar en el que se crían vacas, cerdos y gallinas|Granja
+Aparato que une varias hojas con una pieza de metal|Grapadora
+Que no cuesta dinero|Gratis
+Lo que abres para que salga agua en el lavabo|Grifo
+Enfermedad del invierno que da fiebre y dolor de cuerpo|Gripe
+Color que sale al mezclar blanco y negro|Gris
+Hablar altísimo cuando te enfadas|Gritar
+Vehículo que se lleva los coches mal aparcados|Grúa
+Lugar en el que se cuida a los niños antes de ir al colegio|Guardería
+Lo contrario de paz|Guerra
+Gesto de cerrar un solo ojo|Guiño
+Bolita verde que viene en una vaina|Guisante
+Texto con lo que tienen que decir los actores|Guion
+Animal que canta al amanecer|Gallo
+Lo que se echa al coche para que ande, si no es diésel|Gasolina
+Instrumento de viento con una bolsa, típico de Asturias y Escocia|Gaita
+Chuchería blanda con forma de oso o de fresa|Gominola
+Dulce con cuadraditos que se come con chocolate, típico de Bélgica|Gofre
+Luchador que peleaba en el circo romano|Gladiador
+Barca alargada de Venecia|Góndola
+Prenda de lana que abriga la cabeza|Gorro
+Conjunto de ministros con su presidente|Gobierno
+Pintada con espray en una pared|Grafiti
+Persona que enseña un museo o una ciudad a los turistas|Guía
+Ave de corral de cuello largo, parecida a un pato grande|Ganso
+Lo que tiene en la piel un adolescente con acné|Granos
+Enanito de Blancanieves que siempre está de mal humor|Gruñón
+Barco antiguo en el que remaban los condenados|Galera
+Monstruo de piedra que echa agua en las catedrales|Gárgola
+Conjunto de miles de millones de estrellas, como la Vía Láctea|Galaxia
 # H
 Agua congelada|Hielo
 Edificio en el que se cura a los enfermos|Hospital
@@ -109,6 +549,71 @@ Pieza dura que forma el esqueleto|Hueso
 Lugar en el que se duerme cuando se va de viaje, con recepción|Hotel
 Parte plana y verde de un árbol|Hoja
 Contracción que te da y que dicen que se quita con un susto|Hipo
+Cuarto de la casa en el que duermes|Habitación
+Decir cosas con la voz|Hablar
+Herramienta con la que se corta leña|Hacha
+Ave rapaz muy rápida que se usaba para cazar|Halcón
+Noche del 31 de octubre en la que se pide truco o trato|Halloween
+Red o tela que se cuelga entre dos árboles para tumbarse|Hamaca
+Ganas de comer|Hambre
+Mascota pequeña que corre en una rueda dentro de su jaula|Hámster
+Polvo blanco de trigo con el que se hace el pan|Harina
+Nombre del mago Potter|Harry
+Islas de Estados Unidos con volcanes, surf y collares de flores|Hawái
+Pieza de metal que cierra el cinturón|Hebilla
+Lo que lanza una bruja con palabras mágicas|Hechizo
+Planta sin flores de hojas muy recortadas que crece en sitios húmedos|Helecho
+Lo contrario de macho|Hembra
+Lo que recibes de un familiar cuando muere|Herencia
+Hijo de tus mismos padres|Hermano
+Persona muy valiente que salva a los demás|Héroe
+Pieza de hierro que llevan los caballos en las patas y da suerte|Herradura
+Persona que trabaja el metal con fuego y martillo|Herrero
+Planta que trepa por las paredes|Hiedra
+Animal africano que parece que se ríe|Hiena
+Planta verde y pequeña que cubre los prados|Hierba
+Planta aromática que lleva el mojito|Hierbabuena
+Metal que se oxida y atrae el imán|Hierro
+Órgano que se daña si bebes demasiado alcohol|Hígado
+Fruto dulce y blando que también se come seco|Higo
+Lo que es Bart para Homer|Hijo
+Lo que se pasa por el ojo de una aguja|Hilo
+Canción oficial de un país|Himno
+Lo que hace un mago con un péndulo para que obedezcas dormido|Hipnosis
+Lugar en el que se hacen las carreras de caballos|Hipódromo
+Animal africano enorme, de boca grandísima, que vive en el agua|Hipopótamo
+Dinero que se debe al banco por comprar una casa|Hipoteca
+Asignatura en la que se estudian los reyes y las guerras|Historia
+Deporte sobre hielo o hierba en el que se usa un palo curvo|Hockey
+Fuego grande de la noche de San Juan|Hoguera
+Barrio de Los Ángeles famoso por el cine|Hollywood
+Parte del cuerpo en la que empieza el brazo|Hombro
+Línea en la que parece que se juntan el cielo y el mar|Horizonte
+Mezcla de cemento, grava, arena y agua para construir|Hormigón
+Aparato de la cocina en el que se asan pollos y se hacen pizzas|Horno
+Predicción según tu signo del zodiaco|Horóscopo
+Pieza que sujeta el pelo de un moño|Horquilla
+Marca que deja el pie en la arena|Huella
+Protesta en la que se deja de trabajar|Huelga
+Niño que no tiene padres|Huérfano
+Terreno pequeño en el que se cultivan tomates y lechugas|Huerto
+Persona que se aloja en un hotel|Huésped
+Viento fortísimo que gira y arrasa islas del Caribe|Huracán
+Superhéroe verde que se pone muy fuerte al enfadarse|Hulk
+Cerdito con ranura para guardar monedas|Hucha
+Provincia andaluza que limita con Portugal y tiene Doñana|Huelva
+Provincia aragonesa pegada a los Pirineos|Huesca
+País cuya capital es Budapest|Hungría
+Padre de familia amarillo que come rosquillas|Homer
+Héroe griego que tuvo que hacer doce trabajos|Hércules
+Gas más ligero, que forma el agua junto al oxígeno|Hidrógeno
+Escapar corriendo de un peligro|Huir
+Día que está entre ayer y mañana|Hoy
+Gas de los globos que suben solos|Helio
+Herramienta curva para segar que se dibuja junto a un martillo|Hoz
+Lo que sale por la chimenea|Humo
+Pérdida grande de sangre|Hemorragia
+Cada mitad de la Tierra, norte o sur|Hemisferio
 # I
 Trozo de tierra rodeado de agua|Isla
 Estación más fría del año|Invierno
@@ -123,6 +628,72 @@ Red mundial por la que navegamos|Internet
 Reptil con cresta que parece un dragón pequeño|Iguana
 Idioma que se habla en Londres|Inglés
 Animal pequeño de seis patas, como la mosca o la hormiga|Insecto
+Lo que tienes cuando se te enciende la bombilla|Idea
+Francés, chino o español|Idioma
+Fuego grande que arrasa un bosque o una casa|Incendio
+País del Taj Mahal|India
+Isla balear famosa por sus discotecas|Ibiza
+País cuya capital es Dublín|Irlanda
+País cuya capital es Reikiavik|Islandia
+Lista de capítulos de un libro|Índice
+Invento de Gutenberg para hacer muchos libros|Imprenta
+Dinero que hay que pagar a Hacienda|Impuesto
+Regalo de los Reyes Magos, junto al oro y la mirra|Incienso
+Ataque grave al corazón|Infarto
+Lugar en el que vive el demonio|Infierno
+Asiento del baño en el que se hacen las necesidades|Inodoro
+Problema de quien no puede dormir|Insomnio
+Lugar en el que se estudia la ESO|Instituto
+Lo son la guitarra, el piano y la flauta|Instrumento
+Lo contrario de derecha|Izquierda
+Medicamento muy común para el dolor, de 400 o 600 miligramos|Ibuprofeno
+Artista que copia la voz y los gestos de los famosos|Imitador
+Que no se puede ver|Invisible
+Persona a la que han pedido que vaya a una boda|Invitado
+Reina Católica, esposa de Fernando|Isabel
+Número como el uno, el tres o el cinco|Impar
+Pinchazo que te ponen con una jeringuilla|Inyección
+Botón de la pared que enciende la luz|Interruptor
+Luz del coche que avisa de que vas a girar|Intermitente
+Que no se puede hacer|Imposible
+Que no tiene final, como los números|Infinito
+Etapa de la vida en la que eres niño|Infancia
+Lo contrario de diferente|Igual
+Nombre del aventurero Jones, con látigo y sombrero|Indiana
+Tubo larguísimo del vientre por el que pasa la comida|Intestino
+Parte de color del ojo|Iris
+Triángulo con dos lados iguales|Isósceles
+Pueblo que construyó Machu Picchu|Incas
+Signo que se pone al principio y al final de una pregunta|Interrogación
+Persona que diseña puentes, máquinas o carreteras|Ingeniero
+Primeras letras de tu nombre y tus apellidos|Iniciales
+Persona que crea cosas que no existían, como Edison|Inventor
+Construcción de cristal o plástico en la que se cultivan plantas|Invernadero
+Ciencia de los ordenadores y los programas|Informática
+Cada cosa que lleva una receta|Ingrediente
+Que va contra la ley|Ilegal
+Persona que no sabe esperar|Impaciente
+Que nunca muere|Inmortal
+Lo contrario de culpable|Inocente
+Persona que paga por vivir en el piso de otro|Inquilino
+Broma del 28 de diciembre|Inocentada
+Entrada por la fuerza de un ejército en otro país|Invasión
+Animal sin columna vertebral|Invertebrado
+Palabra que se dice para ofender|Insulto
+Aguja que se cierra y sujeta la ropa sin pinchar|Imperdible
+Producto en espray para matar moscas y mosquitos|Insecticida
+Futbolista que marcó el gol de la final del Mundial de 2010|Iniesta
+Enfado muy grande que es un pecado capital|Ira
+Persona que traduce en voz alta lo que dice otra|Intérprete
+Que funciona sin cable|Inalámbrico
+El romano lo gobernaron Augusto y Nerón|Imperio
+Persona que se hace pasar por quien no es|Impostor
+Bebida caliente como la manzanilla o el poleo|Infusión
+País cuya capital es Bagdad|Irak
+País cuya capital es Teherán|Irán
+País asiático de las islas de Bali y Java|Indonesia
+Dar algo y recibir otra cosa a cambio|Intercambiar
+Decir lo contrario de lo que piensas en plan de burla|Ironía
 # J
 Animal con el cuello larguísimo|Jirafa
 Pastilla para lavarse las manos|Jabón
@@ -137,6 +708,70 @@ Persona que decide en un juicio|Juez
 Recipiente en el que se ponen las flores|Jarrón
 Objeto con el que se divierten los niños|Juguete
 Felino con manchas que vive en América|Jaguar
+Recipiente con asa para servir agua o sangría|Jarra
+Caja con barrotes en la que vive un canario|Jaula
+Persona que monta a caballo|Jinete
+Verdura verde y alargada, o alubia|Judía
+Arte marcial japonés de derribos, con kimono y cinturón|Judo
+Sexto mes del año|Junio
+Planeta más grande del sistema solar|Júpiter
+Persona mayor que ya no trabaja y cobra pensión|Jubilado
+Música de Louis Armstrong, nacida en Nueva Orleans|Jazz
+Gobernante árabe con petróleo|Jeque
+Persona que manda en el trabajo|Jefe
+Ciudad de Cádiz famosa por su vino y sus caballos|Jerez
+Dibujo con el que escribían los antiguos egipcios|Jeroglífico
+Utensilio con aguja para poner una vacuna|Jeringuilla
+Nació en Belén, según la Biblia|Jesús
+Pájaro cantor con la cara roja|Jilguero
+Cerdo salvaje con colmillos|Jabalí
+Lanza ligera que se arroja en atletismo|Jabalina
+Bañera con burbujas para relajarse|Jacuzzi
+Respirar muy rápido y con la boca abierta, como un perro cansado|Jadear
+Provincia andaluza con más olivos|Jaén
+Chile verde mexicano que pica|Jalapeño
+País de Bob Marley y Usain Bolt|Jamaica
+Aviso en ajedrez de que el rey está en peligro|Jaque
+Persona que cuida las flores y corta el césped|Jardinero
+Dolor de cabeza muy fuerte|Jaqueca
+Flor blanca, pequeña y muy olorosa|Jazmín
+Raíz picante que se echa en infusiones y en platos asiáticos|Jengibre
+Ciudad del Muro de las Lamentaciones|Jerusalén
+Payaso enemigo de Batman|Joker
+País de la ciudad de Petra|Jordania
+Mítico jugador de baloncesto de los Chicago Bulls|Jordan
+Personaje de Victor Hugo que tocaba las campanas de Notre Dame|Jorobado
+Lo contrario de viejo|Joven
+Baile típico de Aragón|Jota
+Tienda en la que se compran anillos y relojes|Joyería
+Bulto que sale en el pie junto al dedo gordo|Juanete
+Acto en el que se decide si alguien es culpable|Juicio
+Enamorada de Romeo|Julieta
+Película en la que un tablero saca animales de la selva|Jumanji
+Selva muy espesa|Jungla
+Grupo de personas que decide quién gana un concurso|Jurado
+Prometer algo poniendo a Dios por testigo|Jurar
+Se representa con una balanza y los ojos vendados|Justicia
+Etapa de la vida que va después de la niñez|Juventud
+Caballero de «Star Wars» con espada láser|Jedi
+Ratón al que persigue Tom|Jerry
+Compañera de Tarzán|Jane
+Apellido de Michael, el cantante de «Thriller»|Jackson
+Apóstol que traicionó a Cristo|Judas
+Divertirse con un balón o con unas cartas|Jugar
+Tienda de muñecas y peluches|Juguetería
+Que tiene mucho líquido, como una naranja|Jugoso
+Nombre del agente secreto Bond|James
+Coche todoterreno que usaba el ejército americano|Jeep
+Profeta al que se tragó una ballena|Jonás
+Forma de hablar propia de un grupo o de una profesión|Jerga
+Líquido de una carne asada o de una fruta|Jugo
+Fiesta ruidosa y alegre|Jolgorio
+Piedra verde muy apreciada en China|Jade
+Flor de primavera muy olorosa, en racimo, que crece de un bulbo|Jacinto
+Cofre pequeño en el que se guardan pendientes y anillos|Joyero
+Bulto en la espalda del camello|Joroba
+Tiempo que trabajas cada día|Jornada
 # L
 Satélite de la Tierra|Luna
 Rey de la selva|León
@@ -151,6 +786,72 @@ Objeto con punta de grafito para escribir|Lápiz
 Aparato que da luz en la mesilla de noche|Lámpara
 Legumbre pequeña y marrón que se come con cuchara|Lenteja
 Lo que sirve para abrir una puerta cerrada|Llave
+Parte de la cara que se pinta de rojo|Labio
+Sitio lleno de caminos en el que es fácil perderse|Laberinto
+Persona que roba|Ladrón
+Reptil pequeño al que le vuelve a crecer la cola|Lagartija
+Agua dulce rodeada de tierra, como el de Sanabria|Lago
+Gota que sale del ojo cuando estás triste|Lágrima
+Material de los jerséis que se saca de las ovejas|Lana
+Marisco caro con antenas muy largas|Langosta
+Envase de metal de los refrescos y las sardinas|Lata
+Lo que usa el domador para hacer ruido ante los leones|Látigo
+Electrodoméstico que limpia la ropa|Lavadora
+Electrodoméstico que limpia los platos|Lavavajillas
+Adorno de cinta que se pone en los regalos y en el pelo|Lazo
+Hoja verde que se echa en la ensalada|Lechuga
+Ave nocturna de cara blanca con forma de corazón|Lechuza
+Lo que se saca para lamer un helado|Lengua
+Lo contrario de cerca|Lejos
+Lo contrario de rápido|Lento
+Cada signo del alfabeto|Letra
+Insecto de cuatro alas largas que vuela sobre los ríos|Libélula
+Moneda del Reino Unido|Libra
+Tienda en la que se compran novelas y cuentos|Librería
+Animal parecido al conejo que corrió contra la tortuga|Liebre
+Competición de fútbol que dura toda la temporada|Liga
+Lo contrario de pesado|Ligero
+Capital de Perú|Lima
+Lo contrario de sucio|Limpio
+Refresco casero de fruta amarilla y ácida|Limonada
+Felino ibérico con pinceles en las orejas|Lince
+Aparato con pilas que alumbra en la oscuridad|Linterna
+Pelo que no tiene rizos|Liso
+Capital de Portugal|Lisboa
+Medida de líquidos que cabe en un brik de leche|Litro
+Anilla de la que cuelgas lo que abre las puertas|Llavero
+Terreno grande y plano|Llanura
+Echar lágrimas|Llorar
+Persona que habla en la radio|Locutor
+Animal alargado que vive bajo tierra y se usa para pescar|Lombriz
+Ave verde que repite lo que dices|Loro
+Sorteo del Gordo de Navidad|Lotería
+Cristal con mango que usan los detectives para ver más grande|Lupa
+Mancha pequeña y oscura de la piel|Lunar
+Lo que entra por la ventana y se va por la noche|Luz
+Lo que se guarda vistiendo de negro tras una muerte|Luto
+Insecto que brilla en la oscuridad|Luciérnaga
+Trozo fino y plano de queso o de jamón de York|Loncha
+Pintor de «La Gioconda», de apellido Da Vinci|Leonardo
+Ciudad gallega con una muralla romana completa|Lugo
+Poeta granadino de «Romancero gitano»|Lorca
+Hermana de Bart que toca el saxofón|Lisa
+Niño pícaro de Tormes que servía a un ciego|Lazarillo
+Historia fantástica que pasa de padres a hijos|Leyenda
+Norma que hacen en el Congreso|Ley
+Lo que haces con una novela|Leer
+Lo que se echa a la masa para que suba|Levadura
+Rotura o esguince que deja a un futbolista sin jugar|Lesión
+Cristal blandito que se pone en el ojo para ver bien|Lentilla
+Pila del baño en la que te limpias las manos|Lavabo
+Lo contrario de corto|Largo
+Piedra de una tumba con el nombre del muerto|Lápida
+Roca líquida y ardiente que sale de un volcán|Lava
+Hoja que se echa al guiso y coronaba a los campeones|Laurel
+Coche larguísimo y elegante con chófer|Limusina
+Porquería que sale en los ojos al despertar|Legaña
+Pescado plano que se hace en filetes para los niños|Lenguado
+Dos camas, una encima de otra|Litera
 # M
 Fruta envenenada que mordió Blancanieves|Manzana
 Animal que trepa por los árboles y come plátanos|Mono
@@ -165,6 +866,71 @@ Mes que va detrás de abril|Mayo
 Edificio en el que se exponen cuadros|Museo
 Salsa blanca hecha con huevo y aceite|Mayonesa
 Dibujo que sirve para no perderse|Mapa
+Mujer que tiene un hijo|Madre
+Persona que da clase a los niños|Maestro
+Persona que saca palomas de una chistera|Mago
+Cereal amarillo con el que se hacen las palomitas|Maíz
+Parte del cuerpo con cinco dedos|Mano
+Pieza de lana que te tapa en la cama o en el sofá|Manta
+Grasa amarilla de la leche que se unta en las tostadas|Mantequilla
+Tela que cubre la mesa a la hora de comer|Mantel
+Planeta rojo|Marte
+Día que va después del lunes|Martes
+Herramienta para golpear clavos|Martillo
+Tercer mes del año|Marzo
+Color del chocolate y de la madera|Marrón
+Persona que trabaja en un barco|Marinero
+Muñeco que se mueve con hilos|Marioneta
+Piedra blanca con la que se hacían estatuas y suelos lujosos|Mármol
+País africano más cercano a España, con capital en Rabat|Marruecos
+Lo que tapa la cara en Carnaval|Máscara
+Persona que arregla coches|Mecánico
+Premio de oro, plata o bronce que se cuelga del cuello|Medalla
+Animal marino transparente que pica a los bañistas|Medusa
+Marisco de concha negra y carne naranja|Mejillón
+Fruta grande y dulce de verano que se come con jamón|Melón
+Fruta de piel suave como el terciopelo y hueso en el centro|Melocotón
+Lo que dice Pinocho cuando le crece la nariz|Mentira
+Lugar con puestos de fruta, carne y pescado|Mercado
+Comida de media tarde|Merienda
+Dulce de fruta cocida que se unta en pan|Mermelada
+Mueble con patas en el que se come|Mesa
+Tren que va por debajo de la ciudad|Metro
+Líquido dulce y dorado que fabrican las abejas|Miel
+Día que está en mitad de la semana laboral|Miércoles
+Electrodoméstico que calienta la leche en un minuto|Microondas
+Aparato para ver células y bichos diminutos|Microscopio
+Aparato al que se acerca un cantante para que se le oiga|Micrófono
+Lo que sientes con una película de terror|Miedo
+Sesenta segundos|Minuto
+Bolsa que se lleva a la espalda para ir a clase|Mochila
+Edificio con aspas que don Quijote confundió con un gigante|Molino
+Muerto envuelto en vendas en una pirámide|Momia
+Dinero de metal|Moneda
+Mujer religiosa que vive en un convento|Monja
+Color de las violetas y de las berenjenas|Morado
+Insecto pesado que se posa en la comida|Mosca
+Insecto que zumba de noche y te chupa la sangre|Mosquito
+Salsa amarilla que se echa en los perritos calientes|Mostaza
+Diente grande del fondo de la boca|Muela
+Lo contrario de vida|Muerte
+Campeonato de fútbol entre países que se juega cada cuatro años|Mundial
+Mamífero que vuela y duerme cabeza abajo|Murciélago
+Arte de los sonidos y las canciones|Música
+Ciudad andaluza en la que nació Picasso|Málaga
+Isla balear más grande|Mallorca
+Compositor austriaco que fue un niño prodigio|Mozart
+Futbolista argentino con más Balones de Oro|Messi
+Monstruo del laberinto, mitad hombre y mitad toro|Minotauro
+Ratón de Disney, novio de Minnie|Mickey
+Niña argentina de los cómics que odia la sopa|Mafalda
+Carrera de algo más de 42 kilómetros|Maratón
+Letra grande que se pone al empezar una frase|Mayúscula
+Placa del coche con números y letras|Matrícula
+Mil veces mil|Millón
+Capital de Rusia|Moscú
+Unión de dos personas que se casan|Matrimonio
+Lo contrario de bueno|Malo
 # N
 Fruta redonda y ácida llena de vitamina C|Naranja
 Parte de la cara con la que se huele|Nariz
@@ -179,6 +945,74 @@ Deporte que se practica en una piscina|Natación
 Electrodoméstico que mantiene fría la comida|Nevera
 Mes en el que se celebra el Día de Todos los Santos|Noviembre
 Planeta más alejado del Sol|Neptuno
+Crema blanca y dulce que se monta para las tartas|Nata
+Persona que sobrevive en una isla desierta tras hundirse su barco|Náufrago
+Cuchillo que se dobla y se guarda en el bolsillo|Navaja
+Vehículo de los marcianos|Nave
+Ir en barco por el mar|Navegar
+Nube pegada al suelo que no deja ver la carretera|Niebla
+Rueda de goma de un coche|Neumático
+Lo que estás antes de un examen, si no estás tranquilo|Nervioso
+Célula del cerebro|Neurona
+Sustancia del tabaco que crea adicción|Nicotina
+País de América Central cuya capital es Managua|Nicaragua
+Río de Egipto|Nilo
+Atracción de feria que es una rueda gigante con cabinas|Noria
+Punto cardinal contrario al sur|Norte
+País cuya capital es Oslo|Noruega
+Do, re o mi|Nota
+Lo que cuentan en el telediario|Noticia
+Libro largo que cuenta una historia inventada|Novela
+Hombre que espera en el altar el día de la boda|Novio
+Lo que haces con los cordones de los zapatos|Nudo
+Fruto seco que parece un cerebro pequeño|Nuez
+Número que va detrás del ocho|Nueve
+Uno, siete o cuarenta|Número
+Parte de atrás del cuello|Nuca
+Lo contrario de usado|Nuevo
+Esposa de tu hijo|Nuera
+Ciudad de la Estatua de la Libertad|Nueva York
+Lo contrario de siempre|Nunca
+Animal de río, parecido al castor pero sin cola plana|Nutria
+Emperador romano al que acusaron de quemar Roma|Nerón
+Científico al que, según cuentan, le cayó una manzana|Newton
+Comunidad autónoma de los Sanfermines|Navarra
+Ciudad italiana en la que nació la pizza|Nápoles
+Emperador francés que perdió en Waterloo|Napoleón
+Premio que se entrega en Suecia a científicos y escritores|Nobel
+Penitente con capirote de Semana Santa|Nazareno
+Salir del vientre de la madre|Nacer
+Tenista español que ganó catorce veces Roland Garros|Nadal
+Carta de la baraja|Naipe
+Canción para dormir a un bebé|Nana
+Cada mitad del culo|Nalga
+Persona de la mitología que se enamoró de su propio reflejo|Narciso
+Voz que cuenta la historia en un relato|Narrador
+Fruta parecida al melocotón, pero de piel lisa|Nectarina
+Líquido dulce de las flores que buscan las abejas|Néctar
+Lo contrario de positivo|Negativo
+Hombre prehistórico que se extinguió en Europa|Neandertal
+Decir que no|Negar
+País que no toma partido en una guerra|Neutral
+Gas más abundante del aire|Nitrógeno
+Persona que no tiene casa fija y va de un lugar a otro|Nómada
+Papel en el que pone tu sueldo de cada mes|Nómina
+Tristeza por algo del pasado que echas de menos|Nostalgia
+Persona ante la que se firma la compra de una casa|Notario
+Lo que va detrás del octavo|Noveno
+Cielo gris que no deja ver el sol|Nublado
+Persona que toma el sol sin ropa|Nudista
+Tipo de energía de las centrales de uranio|Nuclear
+Crema de cacao y avellanas de una marca muy famosa|Nutella
+Persona que te enseña a comer sano y te pone dietas|Nutricionista
+Construyó un arca para salvar a los animales|Noé
+Pez payaso perdido al que busca su padre|Nemo
+Ana, Pedro o Lucía|Nombre
+Última cena del año, con uvas|Nochevieja
+Guerrero japonés vestido de negro que lanza estrellas|Ninja
+Hortaliza blanca parecida a una zanahoria gruesa|Nabo
+Triángulo de maíz que se moja en queso o guacamole|Nacho
+Mujer que daba el pecho a los hijos de otras|Nodriza
 # Ñ
 Persona que nació en España|Español
 Lo que se celebra una vez al año con tarta y velas|Cumpleaños
@@ -193,6 +1027,75 @@ Fruto seco del otoño que se come asado|Castaña
 Planta alta y hueca con la que se hacen flautas y sombrillas de playa|Caña
 Persona que estudia contigo en la misma clase|Compañero
 Juguete con forma de niña o de bebé|Muñeca
+País cuya capital es Madrid|España
+Doce meses|Año
+Dibujo en la carretera que avisa de una curva o un cruce|Señal
+Ganas de dormir|Sueño
+Día que viene después de hoy|Mañana
+Casa pequeña de madera en el bosque|Cabaña
+Seta blanca muy común en la pizza y a la plancha|Champiñón
+Pez de río con dientes que se come a su presa en minutos|Piraña
+Pelo que bordea los ojos|Pestaña
+Cada recuadro de un cómic|Viñeta
+Campo en el que se cultivan uvas|Viñedo
+Arma que dispara bolas de hierro|Cañón
+Tubería por la que va el agua de casa|Cañería
+Carne podrida que comen los buitres|Carroña
+Madera que se echa a la chimenea|Leña
+Persona que corta árboles con un hacha|Leñador
+Recipiente con caramelos que se rompe a palos en un cumpleaños|Piñata
+Semilla pequeña que lleva la salsa pesto|Piñón
+Mano cerrada|Puño
+Arma corta y afilada para clavar|Puñal
+Roca grande de Gibraltar|Peñón
+Grupo de ovejas|Rebaño
+Órgano que limpia la sangre y fabrica la orina|Riñón
+Tratamiento de respeto para un hombre, junto a «don»|Señor
+Bolita italiana de patata que se come con salsa|Ñoqui
+Animal africano parecido al toro que cruza ríos en manada|Ñu
+Persona demasiado cursi y remilgada|Ñoño
+Ave americana parecida al avestruz|Ñandú
+Lo que hace un profesor con sus alumnos|Enseñar
+Prenda para meterse en la piscina|Bañador
+Recipiente grande para lavarse tumbado|Bañera
+Lo que sientes por tu mascota o por un amigo|Cariño
+Ciudad gallega de la torre de Hércules|A Coruña
+Capital de La Rioja|Logroño
+Comunidad autónoma en la que está Barcelona|Cataluña
+Director de cine aragonés de «Un perro andaluz»|Buñuel
+Bola dulce y frita, a veces rellena, típica de Todos los Santos|Buñuelo
+Persona a la que pertenece un perro o una casa|Dueño
+Persona que crea ropa, muebles o logotipos|Diseñador
+Herramienta de mango largo que lleva la muerte|Guadaña
+Acción heroica y difícil|Hazaña
+Plato italiano con capas de pasta, carne y bechamel|Lasaña
+Dedo más pequeño de la mano|Meñique
+Peinado con el pelo recogido en una bola|Moño
+Persona que cuida a los hijos de otros mientras salen|Niñera
+Sacar la leche a una vaca|Ordeñar
+Trapo de cocina|Paño
+Lo que tienen en la pata las vacas y los cerdos|Pezuña
+Talla o volumen de una cosa|Tamaño
+Red en la que quedan atrapadas las moscas|Telaraña
+Cambiar el color del pelo|Teñir
+Persona que construye paredes con ladrillos|Albañil
+Persona que está en la playa o en la piscina en traje de baño|Bañista
+Persona que ha nacido en Río de Janeiro|Brasileño
+Persona que ha nacido en la capital de España|Madrileño
+Clave secreta para entrar en el correo|Contraseña
+Metal con el que se hacían soldaditos|Estaño
+Raro o desconocido|Extraño
+Hacer un ruido ronco, como los cerdos|Gruñir
+Persona que escala el Everest|Montañero
+Cada uno de los escalones de una escalera|Peldaño
+Golpe que da un boxeador|Puñetazo
+Hermano de tu esposa|Cuñado
+Persona que vive sola y apartada del mundo|Ermitaño
+Caricia o mimo que se hace con zalamería|Carantoña
+Suciedad pegada|Roña
+Río gallego que hace frontera con Portugal|Miño
+Lo que haces a un amigo que no quiere ir solo|Acompañar
+Discutir dos hermanos por un juguete|Reñir
 # O
 Animal grande y peludo al que le gusta la miel|Oso
 Número que va detrás del siete|Ocho
@@ -207,6 +1110,72 @@ Agua del mar que se levanta y rompe en la playa|Ola
 Conjunto de músicos con un director|Orquesta
 Mes de la castaña y de Halloween|Octubre
 Lo contrario de amor|Odio
+Lugar con agua y palmeras en medio del desierto|Oasis
+Amigo de Astérix que se cayó en la marmita de pequeño|Obélix
+Monumento egipcio alto y acabado en punta|Obelisco
+Cargo de la Iglesia que lleva mitra y báculo|Obispo
+Ave de un juego de mesa que se tira «porque me toca»|Oca
+Atlántico, Pacífico o Índico|Océano
+Médico que te revisa la vista|Oculista
+Punto cardinal por el que se pone el Sol|Oeste
+Producto rebajado de precio|Oferta
+Lugar con mesas y ordenadores en el que se trabaja|Oficina
+Sentido con el que escuchas|Oído
+Sentido que usas para saber si algo apesta|Olfato
+Árbol de las aceitunas|Olivo
+Recipiente alto en el que se hace el cocido|Olla
+Lo contrario de recordar|Olvidar
+Agujerito que hay en medio de la barriga|Ombligo
+Número de jugadores de un equipo de fútbol|Once
+Obra de teatro cantada, como «Carmen»|Ópera
+Lo que te hacen en un quirófano|Operación
+Tienda en la que se compran gafas|Óptica
+Lo que piensas tú de un tema|Opinión
+Mono naranja de brazos muy largos|Orangután
+Camino que sigue un planeta alrededor del Sol|Órbita
+Animal marino blanco y negro llamado «ballena asesina»|Orca
+Hierba que se echa en la pizza|Orégano
+Instrumento de tubos que suena en las catedrales|Órgano
+Lo que sientes cuando tu hijo hace algo muy bien|Orgullo
+Flor muy delicada que se vende en maceta|Orquídea
+Gusano que se convierte en mariposa|Oruga
+Planta que pica al tocarla|Ortiga
+Reglas para escribir sin faltas|Ortografía
+Lo contrario de claro|Oscuro
+Marisco dentro del que se forma una perla|Ostra
+Nave extraterrestre en forma de platillo|Ovni
+Capital de Asturias|Oviedo
+Capital de Noruega|Oslo
+Ciudad gallega de las aguas termales y As Burgas|Ourense
+Monte en el que vivían los dioses griegos|Olimpo
+Que hace siempre lo que le mandan|Obediente
+Persona que trabaja en la construcción|Obrero
+Ocho veces diez|Ochenta
+Tiempo libre para divertirse|Ocio
+Mancha oscura que sale en la cara por dormir poco|Ojera
+Última letra del alfabeto griego|Omega
+Palabra que imita un sonido, como «miau»|Onomatopeya
+Persona que siempre ve el vaso medio lleno|Optimista
+Arte japonés de doblar papel|Origami
+Líquido amarillo que se echa en el váter|Orina
+Borde del mar o de un río|Orilla
+Persona que escucha la radio|Oyente
+Mamífero con pico de pato que pone huevos|Ornitorrinco
+Viaje de Ulises que contó Homero|Odisea
+Monstruo verde como Shrek|Ogro
+Ciudad portuguesa famosa por su vino|Oporto
+Agujero de la camisa por el que pasa el botón|Ojal
+Universidad inglesa rival de Cambridge|Oxford
+Momento en el que se pone el Sol|Ocaso
+Figura de ocho lados|Octógono
+Gas de la capa que nos protege del sol|Ozono
+Pintura espesa que se usa sobre lienzo|Óleo
+Galleta negra rellena de crema blanca|Oreo
+Premio más famoso del cine|Óscar
+Lo que hay que poner en una habitación llena de trastos|Orden
+Instrumento de viento de madera con doble lengüeta|Oboe
+Celebración deportiva mundial que se hace cada cuatro años|Olimpiadas
+Cada cuadradito de una tableta de chocolate|Onza
 # P
 Ave que no vuela y vive en el hielo|Pingüino
 Lo que se come con todo y se compra en la panadería|Pan
@@ -221,6 +1190,69 @@ Ladrón que asalta barcos y busca tesoros|Pirata
 Lugar con agua en el que se nada en verano, con trampolín|Piscina
 Fruta alargada y amarilla de Canarias|Plátano
 Estación en la que salen las flores|Primavera
+Hombre que tiene un hijo|Padre
+Animal con plumas que canta en las ramas|Pájaro
+Herramienta para cavar o para hacer castillos de arena|Pala
+Árbol de los cocos|Palmera
+Ave gris de las plazas que simboliza la paz|Paloma
+Lo que se come en el cine|Palomitas
+Persona que hace barras y las hornea de madrugada|Panadero
+Prenda con dos perneras|Pantalón
+Felino negro como Bagheera|Pantera
+Material de los folios y los cuadernos|Papel
+Hombre de barba blanca que trae regalos en trineo|Papá Noel
+Lo que se abre al saltar de un avión|Paracaídas
+Lugar con columpios y toboganes|Parque
+Documento para viajar al extranjero|Pasaporte
+Espaguetis, macarrones o tallarines|Pasta
+Medicamento redondo que se traga con agua|Pastilla
+Parte alargada de la casa que lleva a las habitaciones|Pasillo
+Ave con el pico plano que hace «cuac»|Pato
+Tabla con ruedas y manillar para ir por la ciudad|Patinete
+Objeto con púas para arreglarse el pelo|Peine
+Pelo falso|Peluca
+Persona que te corta el pelo|Peluquero
+Hortaliza verde y alargada que lleva el gazpacho|Pepino
+Fruta verde más ancha por abajo que por arriba|Pera
+Líquido que te echas para oler bien|Perfume
+Conjunto de hojas con las noticias del día|Periódico
+Bolita blanca que se encuentra en una ostra|Perla
+Instrumento de teclas blancas y negras|Piano
+Parte del cuerpo que se mete en el zapato|Pie
+Lo que recubre todo el cuerpo|Piel
+Lo que gana a tijera en un juego de manos|Piedra
+Parte del cuerpo que va de la cadera al pie|Pierna
+Ropa para dormir|Pijama
+Polvo negro que acompaña a la sal en la mesa|Pimienta
+Hortaliza roja o verde que se fríe en Padrón|Pimiento
+Objeto con pelos que usa un artista con las témperas|Pincel
+Muñeco de madera al que le crecía la nariz|Pinocho
+Tumba de los faraones con forma de triángulo|Pirámide
+Venus, Marte o Saturno|Planeta
+Metal de la medalla del segundo|Plata
+Persona con uniforme que detiene a los ladrones|Policía
+Hijo de la gallina|Pollo
+País vecino de España por el oeste|Portugal
+Museo de Madrid en el que están «Las meninas»|Prado
+Persona que da clase en un instituto|Profesor
+Construcción para cruzar un río|Puente
+Lo que se abre para entrar en casa|Puerta
+Lugar de la costa en el que atracan los barcos|Puerto
+Animal marino de ocho patas|Pulpo
+Órgano con el que respiramos|Pulmón
+Joya que se lleva en la muñeca|Pulsera
+Juego de encajar piezas para formar una imagen|Puzle
+Pintor del «Guernica»|Picasso
+Capital de la República Checa|Praga
+País de Machu Picchu|Perú
+Ciudad en la que se corren los encierros de San Fermín|Pamplona
+Pikachu es uno de ellos|Pokémon
+Ave con una gran bolsa bajo el pico para guardar peces|Pelícano
+Hierba verde que se pica con ajo para aliñar el pescado|Perejil
+Frase que espera una respuesta|Pregunta
+Dinero de más que se deja al camarero|Propina
+Adorno que cuelga de la oreja|Pendiente
+Producto que sirve para unir dos papeles|Pegamento
 # Q
 Alimento hecho con leche que les gusta a los ratones|Queso
 Número que va detrás del catorce|Quince
@@ -234,6 +1266,70 @@ Apuesta de fútbol con unos, equis y doses|Quiniela
 Capital de Ecuador|Quito
 Cinco hermanos nacidos en el mismo parto|Quintillizos
 Tener mucho cariño a alguien|Querer
+Tortilla mexicana doblada, con relleno fundido por dentro|Quesadilla
+Prender fuego a algo|Quemar
+Protestar de todo|Quejarse
+Que no se mueve|Quieto
+Unidad con la que se mide la pureza del oro|Quilate
+Pieza de abajo del casco de un barco|Quilla
+Monstruo griego con partes de león, cabra y serpiente|Quimera
+Túnica tradicional japonesa|Quimono
+Mitad de mil|Quinientos
+Lo que va detrás del cuarto|Quinto
+Grupo de cinco músicos|Quinteto
+Producto que elimina la suciedad difícil de la ropa|Quitamanchas
+Vehículo que limpia las carreteras en invierno|Quitanieves
+Bulto con líquido que se forma en el cuerpo|Quiste
+Semilla de los Andes que se come en ensaladas|Quinoa
+Tal vez|Quizá
+Ángel con cara de niño|Querubín
+Grupo inglés de «We Will Rock You» y Freddie Mercury|Queen
+Poeta del Siglo de Oro con gafas redondas, rival de Góngora|Quevedo
+Campanero de Notre Dame|Quasimodo
+País árabe en el que se jugó el Mundial de 2022|Qatar
+Lengua de los incas|Quechua
+Deporte de Harry Potter sobre escobas voladoras|Quidditch
+Hueso de la boca que se mueve al masticar|Quijada
+Ave de Guatemala que da nombre a su moneda|Quetzal
+Provincia de Canadá en la que se habla francés|Quebec
+Tratamiento contra el cáncer|Quimioterapia
+Porción triangular que viene en una caja redonda|Quesito
+Persona que se molesta por cualquier detalle|Quisquilloso
+Marisco parecido a una gamba muy pequeña|Quisquilla
+Periodo de dos semanas|Quincena
+Lámpara antigua de petróleo con tubo de cristal|Quinqué
+Mínimo de personas para que una votación valga|Quórum
+Aparato con motor que hace un trabajo por ti|Máquina
+Caja que te trae un mensajero|Paquete
+Objeto con el que juegas al tenis|Raqueta
+Lo contrario de defensa|Ataque
+Comida grande de una boda|Banquete
+Barco de gran tamaño|Buque
+Papel firmado para cobrar dinero en el banco|Cheque
+Prenda con mangas y botones que se pone encima de la camisa|Chaqueta
+Punto en el que se juntan dos calles|Esquina
+Bajar por la nieve con dos tablas|Esquiar
+Papel de la ropa en el que pone el precio|Etiqueta
+Noble que está por debajo del duque|Marqués
+Edificio en el que rezan los musulmanes|Mezquita
+D'Artagnan o Athos|Mosquetero
+Lugar en el que te cortan el pelo|Peluquería
+Vehículo militar con cadenas y cañón|Tanque
+Ventanilla en la que se compran las entradas|Taquilla
+Lo contrario de nervioso|Tranquilo
+País de Estambul|Turquía
+Hombre del Oeste con sombrero y lazo|Vaquero
+Persona que excava ruinas antiguas|Arqueólogo
+Fruta pequeña y naranja con hueso, parecida al melocotón|Albaricoque
+Lo que paga cada mes quien no tiene casa propia|Alquiler
+Golpe entre dos coches|Choque
+Agua con peces y patos en un parque|Estanque
+Lo que se pone en la cara para salir guapo|Maquillaje
+Médico de la mente|Psiquiatra
+Falta de lluvia durante mucho tiempo|Sequía
+Muñeco de los escaparates que lleva la ropa|Maniquí
+Héroe griego con el talón débil|Aquiles
+Hombre de los hielos que pesca en un agujero|Esquimal
 # R
 Animal verde que salta y croa|Rana
 Aparato que da la hora|Reloj
@@ -248,6 +1344,70 @@ Máquina que parece una persona|Robot
 Descarga eléctrica que cae en una tormenta|Rayo
 Lo que se da a alguien por su cumpleaños|Regalo
 Animal con un cuerno en la nariz|Rinoceronte
+Cola de un perro|Rabo
+Enfermedad que transmiten los perros al morder|Rabia
+Aparato en el que se escuchan música y noticias|Radio
+Foto de los huesos|Radiografía
+Parte de la planta que está bajo tierra|Raíz
+Parte del árbol de la que salen las hojas|Rama
+Conjunto de flores que lleva la novia|Ramo
+Lo contrario de lento|Rápido
+Edificio altísimo, como los de Nueva York|Rascacielos
+Herramienta con púas para recoger las hojas del suelo|Rastrillo
+Descanso en el colegio para salir al patio|Recreo
+Lo que usan los pescadores para coger muchos peces|Red
+Bebida con burbujas, como la de cola o naranja|Refresco
+Objeto con centímetros para hacer líneas rectas|Regla
+Recipiente con agujeros para echar agua a las plantas|Regadera
+Mujer de un monarca|Reina
+Lo que haces cuando te cuentan un chiste|Reír
+Luz que se ve en el cielo antes del trueno|Relámpago
+Pala con la que se mueve una barca|Remo
+Hortaliza morada que lo tiñe todo|Remolacha
+Animal que tira del trineo de Papá Noel|Reno
+Lugar en el que un camarero te trae la comida|Restaurante
+Cuadro o foto de la cara de una persona|Retrato
+Publicación con fotos de famosos, como «¡Hola!»|Revista
+Persona que tiene mucho dinero|Rico
+Árbol de las bellotas, fuerte y de hojas onduladas|Roble
+Piedra muy grande|Roca
+Parte por la que se dobla la pierna|Rodilla
+Enamorado de Julieta|Romeo
+Ruido que hace al dormir quien no te deja pegar ojo|Ronquido
+Camisas, pantalones y faldas|Ropa
+Cruce de carreteras en forma de círculo|Rotonda
+Utensilio de punta gruesa para colorear|Rotulador
+Pelo de color amarillo|Rubio
+Pieza redonda que gira debajo de un coche|Rueda
+Deporte con un balón ovalado, de placajes y melés|Rugby
+Lo contrario de silencio|Ruido
+País de Transilvania cuya capital es Bucarest|Rumanía
+País más grande del mundo|Rusia
+Princesa de trenza larguísima encerrada en una torre|Rapunzel
+Futbolista portugués que lleva el 7, Cristiano|Ronaldo
+Cantante española de «Malamente»|Rosalía
+Collar de cuentas para rezar|Rosario
+Coger algo que no es tuyo|Robar
+Instrucciones para preparar un plato|Receta
+Persona retenida en un secuestro|Rehén
+Época en la que las tiendas bajan los precios|Rebajas
+Malestar del día siguiente a beber demasiado|Resaca
+Enfermedad leve con mocos y tos|Resfriado
+Coger y soltar aire|Respirar
+Operación contraria a la suma|Resta
+Producto que se pone en las pestañas|Rímel
+Trozo redondo de tomate o de limón|Rodaja
+Utensilio con agujeros para hacer tiras de queso|Rallador
+Chaqueta fina de punto con botones|Rebeca
+Espejo del coche para ver lo que hay detrás|Retrovisor
+Ardilla, castor o hámster|Roedor
+Juego de saltar a la pata coja por casillas pintadas en el suelo|Rayuela
+Comunidad autónoma famosa por su vino|La Rioja
+Pescado feo de cabeza enorme que se come en sopa|Rape
+Contestar a una pregunta|Responder
+Mechón de pelo en espiral|Rizo
+Lo que queda de un castillo derribado|Ruinas
+Sentimiento de quien no perdona|Rencor
 # S
 Astro que nos da luz y calor|Sol
 Reptil sin patas|Serpiente
@@ -262,6 +1422,67 @@ Fruta muy grande, verde por fuera y roja por dentro|Sandía
 Capital de Galicia|Santiago
 Luces de la calle que mandan parar o pasar|Semáforo
 Siete días|Semana
+Bolsa grande de tela en la que caben patatas|Saco
+Dinero que cobras por trabajar, también llamado salario|Sueldo
+Embutido alargado que va dentro del perrito caliente|Salchicha
+Pescado naranja que sube los ríos|Salmón
+Kétchup, mayonesa o mostaza|Salsa
+Insecto verde que da brincos enormes|Saltamontes
+Líquido rojo que corre por las venas|Sangre
+Animal parecido a la rana con verrugas|Sapo
+Pez pequeño y plateado que se asa en San Juan|Sardina
+Utensilio con mango para freír un huevo|Sartén
+Persona que hace trajes a medida|Sastre
+Planeta con anillos|Saturno
+Aparato que echa aire caliente al pelo|Secador
+Lo que no debes contar a nadie|Secreto
+Ganas de beber agua|Sed
+Tela muy suave que fabrican unos gusanos|Seda
+Cada una de las sesenta partes de un minuto|Segundo
+Mitad de una docena|Seis
+Foto que te haces a ti mismo con el móvil|Selfi
+Papelito que se pega en una carta|Sello
+Bosque tropical como el del Amazonas|Selva
+Lo que se planta para que nazca una planta|Semilla
+Mes de la vuelta al cole|Septiembre
+Ciudad de la Giralda|Sevilla
+Herramienta para cortar madera, y también cadena de montañas|Sierra
+Días que tiene una semana|Siete
+Cien años|Siglo
+Lo que toca el árbitro para pitar|Silbato
+Lo que se pide en una biblioteca|Silencio
+Lo que envuelve una carta|Sobre
+Hijo de tu hermano|Sobrino
+Asiento del salón para varias personas|Sofá
+Persona del ejército|Soldado
+Figura oscura que te sigue cuando hace sol|Sombra
+Objeto que se clava en la playa para no quemarse|Sombrilla
+Parte de la casa que está bajo tierra|Sótano
+Barco que navega bajo el agua|Submarino
+Líquido que sale por la piel cuando tienes calor|Sudor
+Madre de tu marido o de tu mujer|Suegra
+Lo que pisas dentro de casa|Suelo
+Lo que da un trébol de cuatro hojas|Suerte
+País de los relojes, los bancos y el chocolate|Suiza
+País cuya capital es Estocolmo|Suecia
+Hacer la operación contraria a restar|Sumar
+Tienda grande a la que se va con carrito|Supermercado
+Deporte de cabalgar olas sobre una tabla|Surf
+Autor de «Hamlet»|Shakespeare
+Cantante colombiana del «Waka Waka»|Shakira
+Cachorro que llega a ser el Rey León|Simba
+Héroe volador de Krypton con capa roja|Superman
+Ciudad castellana de la rana en la universidad|Salamanca
+Ciudad del acueducto romano|Segovia
+Crece en el bosque en otoño y puede ser venenosa|Seta
+Persona que dice siempre la verdad|Sincero
+Gesto de la boca cuando estás contento|Sonrisa
+Persona que se levanta y camina dormida|Sonámbulo
+Persona que no oye|Sordo
+Lo contrario de limpio|Sucio
+Gato de ojos azules y cara oscura|Siamés
+Utensilio de la mesa con el que se echa el condimento blanco|Salero
+Chaleco o aro que evita que te ahogues en el mar|Salvavidas
 # T
 Animal lento con caparazón|Tortuga
 Hortaliza roja con la que se hace el gazpacho|Tomate
@@ -276,6 +1497,69 @@ Dulce con velas en los cumpleaños|Tarta
 Deporte con raqueta de Rafa Nadal|Tenis
 Lugar en el que se representan obras|Teatro
 Lo que encuentran los piratas en un cofre|Tesoro
+Asiento alto y sin respaldo de los bares|Taburete
+Parte que hace más alto el zapato|Tacón
+Herramienta eléctrica que hace agujeros en la pared|Taladro
+Parte de atrás del pie|Talón
+Instrumento redondo que se golpea en las procesiones|Tambor
+Araña grande y peluda|Tarántula
+Parte del día que va entre la mañana y la noche|Tarde
+Plástico con el que pagas en las tiendas|Tarjeta
+Recipiente con asa en el que se bebe el café|Taza
+Infusión que toman los ingleses a las cinco|Té
+Parte de arriba de una habitación, de la que cuelga la lámpara|Techo
+Lo que cubre la casa por fuera y por donde pasean los gatos|Tejado
+Aparato para llamar|Teléfono
+Aparato para mirar las estrellas|Telescopio
+Cubierto para pinchar la comida|Tenedor
+Aparato que te pones para saber si tienes fiebre|Termómetro
+Lugar de un bar con mesas al aire libre|Terraza
+Persona que vio el crimen y habla en el juicio|Testigo
+Lugar en el que se compran cosas|Tienda
+Lo que tocas para que te abran la puerta|Timbre
+Rueda con la que se dirige un barco|Timón
+Hermana de tu madre|Tía
+Líquido que lleva el bolígrafo|Tinta
+Barco que se hundió al chocar con un iceberg|Titanic
+Parte del cuerpo que une el pie y la pierna|Tobillo
+Tela para secarse después de la ducha|Toalla
+Rampa del parque por la que se tiran los niños|Tobogán
+Ciudad de las tres culturas en la que vivió El Greco|Toledo
+Animal casi ciego que cava túneles|Topo
+Persona con capote y traje de luces|Torero
+Lluvia fuerte con rayos y truenos|Tormenta
+Columna de viento que gira y levanta casas|Tornado
+Pieza de metal que se enrosca con un destornillador|Tornillo
+Animal que embiste con los cuernos en la plaza|Toro
+La de Pisa está inclinada|Torre
+Lo que alivia un jarabe|Tos
+Aparato que calienta el pan del desayuno|Tostadora
+Vehículo lento de ruedas enormes que usan los agricultores|Tractor
+Vehículo eléctrico que va sobre raíles por la calle|Tranvía
+Peinado hecho con tres mechones cruzados|Trenza
+Figura de tres lados|Triángulo
+Vehículo infantil de tres ruedas|Triciclo
+Cereal con el que se hace la harina del pan|Trigo
+Vehículo sin ruedas que se desliza por la nieve|Trineo
+Lo contrario de alegre|Triste
+Instrumento de viento de metal con tres pistones|Trompeta
+Hongo muy caro que buscan los perros y los cerdos|Trufa
+Planta de tres hojas que da suerte si tiene cuatro|Trébol
+Flor típica de Holanda|Tulipán
+Paso por dentro de una montaña|Túnel
+Persona que visita una ciudad con cámara y mapa|Turista
+Dulce de Navidad típico de Jijona|Turrón
+Faraón niño cuya tumba encontró Howard Carter|Tutankamón
+Hombre de la selva que va de liana en liana|Tarzán
+Capital de Japón|Tokio
+Nariz larguísima del elefante|Trompa
+Dibujo con tinta que se queda para siempre en la piel|Tatuaje
+Documento en el que dejas dicho quién hereda tus cosas|Testamento
+Número de cerditos del cuento|Tres
+Sacudida del suelo que derriba edificios|Terremoto
+Ruido fuerte que se oye después de un relámpago|Trueno
+Lugar en el que un mecánico arregla coches|Taller
+Material del pantalón y de la camisa|Tela
 # U
 Fruta con la que se hace el vino|Uva
 Ropa igual que llevan todos en un colegio o en un trabajo|Uniforme
@@ -289,6 +1573,67 @@ País sudamericano cuya capital es Montevideo|Uruguay
 El que llega detrás de todos|Último
 Séptimo planeta del sistema solar|Urano
 Que sirve para algo|Útil
+Ave blanca y negra que roba cosas brillantes|Urraca
+País cuya capital es Kiev|Ucrania
+Metal radiactivo de las centrales nucleares|Uranio
+Pomada que se unta en la piel|Ungüento
+Que es de la ciudad y no del campo|Urbano
+Caja de cristal en la que se meten los votos|Urna
+Mundo perfecto que no puede existir|Utopía
+Héroe griego que tardó diez años en volver a Ítaca|Ulises
+Lo que hace la fuerza, según el refrán|Unión
+Juntar dos cosas|Unir
+Que no hay otro igual|Único
+Parte de abajo de una puerta que se cruza al entrar|Umbral
+Herida que sale en el estómago|Úlcera
+Decisión en la que todos votan lo mismo|Unánime
+Lo que escribes junto a la contraseña para entrar en una web|Usuario
+Tienda antigua de alimentación de barrio|Ultramarinos
+Rayos del sol que queman la piel|Ultravioleta
+Avioneta muy pequeña y de poco peso|Ultraligero
+Parte de la vaca de la que sale la leche|Ubre
+Lo que mandas por el móvil para que sepan dónde estás|Ubicación
+Emplear algo para lo que sirve|Usar
+Que no puede esperar|Urgente
+Espátula, colador o batidor de cocina|Utensilio
+Palabra que usas en vez de «tú» con quien no conoces|Usted
+País asiático cuya capital es Taskent|Uzbekistán
+País africano cuya capital es Kampala|Uganda
+Bruja del mar en «La Sirenita»|Úrsula
+Lugar de los baños en el que los hombres hacen pis de pie|Urinario
+Médico de la próstata y los riñones|Urólogo
+Alergia que llena la piel de ronchas y picor|Urticaria
+Órgano en el que crece el bebé antes de nacer|Útero
+Guitarra pequeña de Hawái|Ukelele
+Aviso final antes de pasar a la fuerza|Ultimátum
+Lo que va detrás del décimo|Undécimo
+Persona que presta dinero con intereses altísimos|Usurero
+Quitarle a otro el trono sin tener derecho|Usurpar
+Poner mantequilla en el pan|Untar
+Primera letra de «vaca»|Uve
+Ropa que vale para hombre y para mujer|Unisex
+Que vale para todo el mundo y en todas partes|Universal
+Cordillera que separa Europa de Asia|Urales
+Nombre del corredor Bolt|Usain
+Actriz Thurman, protagonista de «Kill Bill»|Uma
+Escritor Eco, autor de «El nombre de la rosa»|Umberto
+Escritor vasco de «Niebla»|Unamuno
+Pueblo de Cádiz famoso por sus artículos de piel|Ubrique
+Ciudad de Jaén por cuyos cerros se va quien se desvía del tema|Úbeda
+Estado de los mormones, en Estados Unidos|Utah
+Organismo que nombra el Patrimonio de la Humanidad|Unesco
+Organización de la ONU que ayuda a los niños|Unicef
+Coche pequeño y práctico|Utilitario
+Conjunto de casas iguales con piscina común|Urbanización
+De segunda mano|Usado
+Decisión que toma una sola de las partes|Unilateral
+Cada una de las diez que forman una decena|Unidad
+Muy orgulloso y satisfecho de sí mismo|Ufano
+Preparar una trama en secreto|Urdir
+Ondas que no oímos y con las que se ve al bebé en una ecografía|Ultrasonidos
+Persona de Montevideo|Uruguayo
+Diseño y planificación de las calles y barrios|Urbanismo
+Cantar todos a la vez las mismas notas es cantar al…|Unísono
 # V
 Animal que da leche|Vaca
 Estación más calurosa|Verano
@@ -303,6 +1648,74 @@ Ciudad italiana con canales y góndolas|Venecia
 Persona que vive en la casa de al lado|Vecino
 Persona que cura a los animales|Veterinario
 Instrumento pequeño de cuerda que se toca con un arco|Violín
+Días libres en los que te vas a la playa|Vacaciones
+Lo contrario de lleno|Vacío
+Pinchazo que evita una enfermedad|Vacuna
+Cada coche de un tren|Vagón
+Ciudad de la paella y las Fallas|Valencia
+Lo contrario de cobarde|Valiente
+Conjunto de platos y tazas|Vajilla
+Obstáculo que se salta en algunas carreras|Valla
+Terreno que está entre montañas|Valle
+Lo que sale del agua cuando hierve|Vapor
+Enfermedad infantil que llena la piel de granos que pican|Varicela
+Palito mágico de Harry Potter|Varita
+País más pequeño del mundo, en el que vive el papa|Vaticano
+Cilindro de cera que se enciende cuando se va la luz|Vela
+Barco que se mueve con el viento|Velero
+Tubo por el que la sangre vuelve al corazón|Vena
+Persona que atiende en una tienda|Vendedor
+Recogida de la uva|Vendimia
+Lo que inyecta una serpiente al morder|Veneno
+Aparato con aspas que da aire en verano|Ventilador
+Diosa romana del amor, y también un planeta|Venus
+Palabra que indica acción, como «correr»|Verbo
+Lo contrario de mentira|Verdad
+Persona que cortaba cabezas en las ejecuciones|Verdugo
+Acelgas, espinacas y judías verdes|Verdura
+Lo que sientes cuando te pones rojo|Vergüenza
+Bulto feo de la piel que se atribuye a las brujas|Verruga
+Miedo a las alturas|Vértigo
+Prenda de una sola pieza que llevan las novias|Vestido
+Lugar en el que se cambian los jugadores|Vestuario
+Ir a otra ciudad o país unos días|Viajar
+Serpiente venenosa que hay en España|Víbora
+Persona que sufre un crimen o un accidente|Víctima
+Lo contrario de derrota|Victoria
+Lo contrario de muerte|Vida
+«Tetris», «Mario Kart» o «Minecraft»|Videojuego
+Material que se tira al contenedor verde|Vidrio
+Lo contrario de joven|Viejo
+Capital de Austria|Viena
+Último día de clase de la semana|Viernes
+País asiático cuya capital es Hanói|Vietnam
+Persona que cuida un museo o un aparcamiento por la noche|Vigilante
+Guerrero nórdico que se dibuja con cuernos en el casco|Vikingo
+Canción que se canta en Navidad|Villancico
+Líquido ácido con el que se aliña la ensalada|Vinagre
+Ser diminuto que causa la gripe|Virus
+Parte de la gorra que da sombra a los ojos|Visera
+Ir a ver a alguien a su casa|Visitar
+Mujer a la que se le ha muerto el marido|Viuda
+Provincia cuya capital es Bilbao|Vizcaya
+Lo que gira el conductor con las manos|Volante
+Lo que hacen los pájaros y los aviones|Volar
+Deporte de pasar un balón con las manos por encima de una red alta|Voleibol
+Lo que sale por la boca cuando te sienta mal la comida|Vómito
+Meter tu papeleta en una urna|Votar
+Lo que pierdes cuando te quedas afónico|Voz
+Ciudad castellana por la que pasa el Pisuerga|Valladolid
+Pintor que se cortó una oreja|Van Gogh
+Pintor de «Las meninas»|Velázquez
+Padre de Luke Skywalker, de nombre Darth|Vader
+Cierre de dos tiras que se pegan y hacen «ras» al abrirse|Velcro
+Letra como la a, la e o la i|Vocal
+Última etapa de la vida|Vejez
+Diez más diez|Veinte
+Tela fina que cubre la cara de la novia|Velo
+Persona que no come carne ni pescado, pero sí huevos y leche|Vegetariano
+País cuya capital es Caracas|Venezuela
+Capital de Polonia|Varsovia
 # X
 Vehículo que te lleva y te cobra por el viaje|Taxi
 Deporte en el que dos personas pelean con guantes en un cuadrilátero|Boxeo
@@ -316,6 +1729,74 @@ Aparato con espuma que sirve para apagar un fuego|Extintor
 Lo contrario de fracaso|Éxito
 Persona que viaja para descubrir lugares desconocidos|Explorador
 Ser de otro planeta|Extraterrestre
+Odio a los extranjeros|Xenofobia
+Instrumento dorado de viento muy usado en el jazz|Saxofón
+Hueco que hay debajo del brazo|Axila
+Que no se equivoca ni un milímetro|Exacto
+Contar las cosas mucho más grandes de lo que son|Exagerar
+Salida del colegio para pasar el día en el campo|Excursión
+Mentira que pones para no hacer algo|Excusa
+Muy bueno, casi perfecto|Excelente
+Máquina con pala que hace agujeros en las obras|Excavadora
+Situación de quien tiene que vivir fuera de su país por política|Exilio
+Ser real|Existir
+Pedir algo de forma muy seria y firme|Exigir
+Persona que sabe muchísimo de un tema|Experto
+Prueba que hace un científico en el laboratorio|Experimento
+Lo que provoca una bomba|Explosión
+Hacer que alguien entienda algo|Explicar
+Muestra de cuadros en un museo|Exposición
+Aparato para hacer zumo de naranja|Exprimidor
+Lo contrario de interior|Exterior
+Que se dobla sin romperse|Flexible
+Lámpara de escritorio con brazo que se dobla|Flexo
+Ejercicio de subir y bajar el cuerpo con los brazos|Flexión
+Lo que va detrás del quinto|Sexto
+Relativo a las telas y la ropa|Textil
+Que envenena|Tóxico
+Parte del cuerpo en la que están las costillas|Tórax
+Capa rojiza que sale en el hierro mojado|Óxido
+Que viene justo después|Próximo
+País pequeño que está entre Bélgica, Francia y Alemania|Luxemburgo
+Aparato antiguo que enviaba papeles por teléfono|Fax
+Tranquilidad que sientes tras un masaje|Relax
+Lo contrario de mínimo|Máximo
+Lo que ocurre cuando no te llega el aire|Asfixia
+Lo que gritas cuando estás en peligro, además de «socorro»|Auxilio
+Trastorno de quien apenas come porque se ve gordo sin estarlo|Anorexia
+Lo que falla cuando se cae internet|Conexión
+Muerte de Cristo, clavado en una cruz|Crucifixión
+Vivienda de dos plantas unidas por una escalera interior|Dúplex
+Conjunto de palabras de un idioma|Léxico
+Material de los guantes de médico|Látex
+Sándwich de jamón y queso a la plancha|Mixto
+Plataforma de series de color rojo|Netflix
+Galo pequeño y rubio, amigo de Obélix|Astérix
+Cada puntito de una pantalla|Píxel
+Piedra con la que se hacían las hachas prehistóricas|Sílex
+Deportista que pelea con guantes en un ring|Boxeador
+Conductor al que pagas al llegar a tu destino|Taxista
+Persona que diseca animales|Taxidermista
+Signo que se pone para gritar por escrito|Exclamación
+Caca, en fino|Excremento
+Que ya no existe, como los dinosaurios|Extinto
+Película de terror de una niña que gira la cabeza, «El…»|Exorcista
+Echar a un jugador con tarjeta roja|Expulsar
+Vender productos a otros países|Exportar
+Café solo, corto y cargado|Expreso
+Estado americano de vaqueros y petróleo|Texas
+Muy cansado|Exhausto
+Bebida mágica que cura o da la juventud|Elixir
+Fruta, planta o lugar raro y lejano|Exótico
+Rechinar los dientes mientras duermes|Bruxismo
+Momento de mayor emoción de una película|Clímax
+Delantero que juega pegado a la banda|Extremo
+Antigua pareja|Ex
+Grupo de seis músicos|Sexteto
+Piedra semipreciosa de color negro|Ónix
+Ciudad valenciana en la que nació el papa Borgia Alejandro VI|Xátiva
+Centrocampista del Barça campeón del mundo, junto a Iniesta|Xavi
+Lo que se hace al pensar algo despacio|Reflexión
 # Y
 Alimento cremoso de leche que se toma de postre en vaso pequeño|Yogur
 Parte amarilla del huevo|Yema
@@ -329,6 +1810,72 @@ Lo contrario de tú|Yo
 Líquido marrón que escuece y se ponía en las heridas|Yodo
 Bloque de hierro sobre el que golpea el herrero|Yunque
 Persona que nació en Nueva York, o en Estados Unidos en general|Yanqui
+Animal grande y peludo del Tíbet, parecido al toro|Yak
+Abuelo, dicho con cariño|Yayo
+Madero que une a dos bueyes para arar|Yugo
+Moneda de Japón|Yen
+País árabe cuya capital es Saná|Yemen
+Lugar en el que se encuentran restos arqueológicos|Yacimiento
+Maestro verde y bajito de «La guerra de las galaxias»|Yoda
+Oso de dibujos que roba cestas en el parque de Yellowstone|Yogui
+Hombre de las nieves del Himalaya|Yeti
+Parte oscura del símbolo chino que se une al yang|Yin
+Raíz tropical que se come frita, parecida a la patata|Yuca
+Península mexicana en la que está Cancún|Yucatán
+Web de vídeos con un botón rojo de «play»|YouTube
+Juego de pruebas por equipos al aire libre|Yincana
+Vena del cuello|Yugular
+País que se dividió en Croacia, Serbia y otros|Yugoslavia
+Terreno en el que no crece nada|Yermo
+Estar tumbado o enterrado|Yacer
+Persona de nariz roja y zapatos enormes|Payaso
+Anillo o collar muy caro|Joya
+Día anterior a hoy|Ayer
+Lo que pides cuando no puedes solo|Ayuda
+Edificio en el que trabaja el alcalde|Ayuntamiento
+No comer nada durante un tiempo|Ayunar
+Río pequeño|Arroyo
+Trapo para limpiar la mesa o la cocina|Bayeta
+Bola que flota en el mar y marca hasta dónde nadar|Boya
+Animal que está con la mula en el portal de Belén|Buey
+Bastón de pastor|Cayado
+Animal que persigue al Correcaminos|Coyote
+Prueba que hace un grupo antes de actuar|Ensayo
+Fruta tropical rosa por dentro con muchas pepitas|Guayaba
+Cordillera del Everest|Himalaya
+Agujero en el que se mete la bola de golf|Hoyo
+Agujerito que sale en la mejilla al sonreír|Hoyuelo
+Pueblo que construyó la pirámide de Chichén Itzá|Mayas
+Lo contrario de menor|Mayor
+Más de la mitad|Mayoría
+Sirviente principal de una mansión, sospechoso en las novelas|Mayordomo
+Fruta tropical naranja con pepitas negras|Papaya
+País cuya capital es Asunción|Paraguay
+Ciudad romana que sepultó el Vesubio|Pompeya
+Plan para hacer algo, como el de fin de carrera|Proyecto
+Aparato que muestra una película en la pared|Proyector
+Bala o flecha que se lanza|Proyectil
+Pez plano con cola larga y aguijón|Raya
+Marcar con una línea lo importante de un texto|Subrayar
+Recorrido entre dos lugares|Trayecto
+Ciudad en la que entró un caballo de madera|Troya
+Que te pertenece a ti|Tuyo
+Que le pertenece a él|Suyo
+Lo que te dan las muletas al andar|Apoyo
+Conjunto de vehículos que viajan juntos y protegidos|Convoy
+Bote que echa pintura o laca al apretar|Espray
+Empresa de Mickey, Elsa y Simba|Disney
+Persona que monta en las carreras de caballos|Jockey
+Animal pequeño con el que se experimenta, conejillo de Indias|Cobaya
+Cuchillo que se pone en la punta del fusil|Bayoneta
+Coro famoso de Händel y canción de Leonard Cohen|Aleluya
+Torre alta para vigilar el horizonte|Atalaya
+Persona que no es noble|Plebeyo
+Frutito como el arándano o la grosella|Baya
+Pérdida del sentido por un mareo|Desmayo
+Gobernador de América en nombre de un monarca|Virrey
+Criado que obedece en todo a su amo|Lacayo
+Persona que echa una mano al mago o al cocinero|Ayudante
 # Z
 Hortaliza naranja que les gusta a los conejos|Zanahoria
 Calzado para salir a la calle|Zapato
@@ -342,3 +1889,62 @@ Ruido que hacen las abejas|Zumbido
 Persona que arregla el calzado|Zapatero
 Calzado cómodo para estar en casa|Zapatilla
 Línea que va de un lado a otro haciendo picos|Zigzag
+Piedra preciosa de color azul|Zafiro
+Ciudad castellana junto al Duero que «no se ganó en una hora»|Zamora
+Agujero largo que se hace en la calle para meter tuberías|Zanja
+Paso muy largo|Zancada
+Lo que haces con el pie para que alguien tropiece|Zancadilla
+Palos altos con los que se camina en los espectáculos|Zancos
+Macho de la abeja|Zángano
+Cambiar de canal todo el rato|Zapeo
+Emperador ruso|Zar
+Pata con garras de un león|Zarpa
+Salir un barco del puerto|Zarpar
+Planta con espinas que da moras|Zarza
+Obra musical española con partes cantadas y habladas|Zarzuela
+Dios griego del rayo|Zeus
+Conjunto de Aries, Tauro, Géminis y los demás|Zodiaco
+Zapato de madera típico de Holanda|Zueco
+Actividad de gimnasio que se baila con ritmos latinos|Zumba
+Arreglar con aguja un calcetín roto|Zurcir
+Bolsa de cuero de los pastores|Zurrón
+Globo alargado con motor, como el Hindenburg|Zepelín
+Tirarse de cabeza al agua|Zambullirse
+Tienda de ropa de Amancio Ortega|Zara
+Futbolista francés que dio un cabezazo en la final de 2006|Zidane
+Ciudad más grande de Suiza|Zúrich
+Mercado marroquí|Zoco
+Persona torpe a la que le cuesta entender|Zoquete
+Persona que busca agua bajo tierra con un palo|Zahorí
+Animal americano que se hace el muerto y lleva a las crías encima|Zarigüeya
+Metal gris que abreviado es Zn|Zinc
+Función de la cámara para acercar la imagen|Zoom
+Parte de un territorio|Zona
+Ciencia que estudia los animales|Zoología
+Señal con la que se dibuja la tumba de un cristiano|Cruz
+Lugar abierto del pueblo en el que está la fuente|Plaza
+Persona que dispara a conejos y perdices|Cazador
+Lugar de clase en el que se escribe con tiza|Pizarra
+Parte del cuerpo que está encima de los hombros|Cabeza
+Ropa interior de hombre|Calzoncillos
+Persona que atiende a los pasajeros del avión|Azafata
+Especia amarilla y cara que lleva la paella|Azafrán
+Pieza de cerámica de las paredes del baño|Azulejo
+Persona que trabaja debajo del agua|Buzo
+Lugar en el que el cartero deja las cartas|Buzón
+Lugar en el que se celebran los juicios|Juzgado
+Tira de madera que cubre la parte baja de la pared|Zócalo
+País africano de las cataratas Victoria, con capital en Lusaka|Zambia
+Pueblo guerrero de Sudáfrica|Zulú
+Mora silvestre|Zarzamora
+Entrada de una casa, junto a la puerta de la calle|Zaguán
+Mover a alguien con fuerza de un lado a otro|Zarandear
+Comer muchísimo y muy deprisa|Zampar
+Chaqueta de piel de los pastores|Zamarra
+Persona empalagosa que halaga para conseguir algo|Zalamero
+Lo que das a alguien al rodearlo con los brazos|Abrazo
+Gancho pequeño en el que pican los peces|Anzuelo
+Flor blanca y muy olorosa del naranjo|Azahar
+Situación de quien no tiene dinero ni para comer|Pobreza
+Lo contrario de guerra|Paz
+Animal con escamas y aletas que respira en el agua|Pez

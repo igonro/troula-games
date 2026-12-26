@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import android.content.Context
 import kotlin.random.Random
 import org.json.JSONArray
 import org.json.JSONObject
@@ -246,10 +247,6 @@ class TablesTest {
 
     @Test
     fun theNewDecksAreWellFormed() {
-        for ((letter, cards) in decks.sections(R.raw.rosco)) {
-            assertTrue(letter, cards.size >= Game.ROSCO.maxPlayers)
-            cards.forEach { assertTrue(it, letter.lowercase() in normalized(it.substringAfter('|'))) }
-        }
         decks.cards(R.raw.cuanto).map { it.split('|') }.forEach { assertTrue("$it", it.size == 3 && it[1].toLong() >= 0) }
         for ((theme, cards) in decks.sections(R.raw.orden)) {
             assertEquals(theme, 2, theme.count { it == '|' })
@@ -258,6 +255,51 @@ class TablesTest {
         // Las palabras más largas no caben en el panel.
         decks.cards(R.raw.ruleta).forEach { panel -> assertTrue(panel, panel.split(' ').all { it.length <= 12 }) }
         decks.cards(R.raw.detective).forEach { assertEquals(it, 6, it.split('|').size) }
+    }
+
+    @Test
+    fun theRoscoDeckIsLargeAndWellFormed() {
+        val sections = decks.sections(R.raw.rosco)
+        assertEquals("ABCDEFGHIJLMNÑOPQRSTUVXYZ".map { "$it" }, sections.keys.toList())
+        for ((letter, cards) in sections) {
+            assertTrue("$letter: ${cards.size}", cards.size >= 60)
+            for (card in cards) {
+                val parts = card.split('|')
+                assertTrue(card, parts.size == 2 && parts.all(String::isNotBlank) && parts[0].length <= 75)
+                val answer = normalized(parts[1])
+                assertTrue(card, if (letter in "ÑQXYZ") letter.lowercase() in answer else answer.startsWith(letter.lowercase()))
+                assertTrue(card, " $answer " !in " ${normalized(parts[0])} ")
+            }
+        }
+        val cards = sections.values.flatten()
+        assertEquals(cards.size, cards.distinctBy { plain(it.substringBefore('|')) }.size)
+        assertEquals(emptyList<String>(), cards.groupBy { plain(it.substringAfter('|')) }.values.filter { it.size > 1 }.flatten())
+    }
+
+    @Test
+    fun roscosDoNotRepeatUntilEachLetterRunsOut() {
+        val context: Context = RuntimeEnvironment.getApplication()
+        val seen = context.getSharedPreferences("decks", Context.MODE_PRIVATE)
+        val cards = decks.sections(R.raw.rosco).getValue("A")
+        // Lo que ya había salido con una versión anterior, que guardaba la carta entera.
+        val old = cards.take(10)
+        seen.edit().putStringSet("roscoA", old.toSet()).commit()
+        fun play(variant: Int) = Tables.getValue(Game.ROSCO).create(everyName.take(4), TableOptions(rounds = 1, variant = variant), Decks(context), false)
+        fun used() = seen.getStringSet("roscoA", null).orEmpty().toSet()
+        // En el corto no salen todas las letras, pero las que salen cuentan también para el completo.
+        var expected = old.size
+        while (expected + 4 <= cards.size) {
+            val before = used()
+            play(variant = expected / 4 % 2)
+            val fresh = used() - before
+            assertTrue(fresh.isEmpty() || fresh.size == 4)
+            assertTrue(fresh.none { answer -> old.any { it.endsWith("|$answer") } })
+            expected += fresh.size
+            assertEquals(expected, used().size)
+        }
+        // Al agotarse se olvida todo, también lo guardado por la versión anterior.
+        while (used().size > 4) play(variant = 1)
+        assertTrue(used().none { '|' in it })
     }
 
     @Test
