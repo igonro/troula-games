@@ -48,12 +48,22 @@ class RoscoRoom(
         roscos = names.indices.map { player -> Rosco(cards.map { it[player % it.size].split('|') }, ticksIn(if (short) SHORT_SECONDS else LONG_SECONDS)) }
     }
 
-    private val reader get() = orderFrom(active + 1).filter { it != active }.let { others -> others.firstOrNull { it !in away } ?: others.first() }
+    private val reader get() = orderFrom(active + 1).filter { it != active }.let { others -> others.firstOrNull { it !in away && it !in bots } ?: others.firstOrNull { it !in away } ?: others.first() }
+
+    /** Un bot no puede contestar en voz alta, así que no juega su rosco. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (!closing && active in value) pass()
+        }
     private fun hits(player: Int) = roscos[player].marks.count { it == Mark.RIGHT }
     private fun misses(player: Int) = roscos[player].marks.count { it == Mark.WRONG }
 
     override val secret get() = false
     override val pending get() = if (closing) emptyList() else listOf(reader)
+
+    /** Con el reloj en marcha, quien lee puede estar esperando a que le contesten: no se le quita antes de que se agote. */
+    override val patience get() = if (running) roscos[active].ticks / ticksIn(1) + 20 else TURN_SECONDS
     override val step get() = "$active-$running-${roscos[active].at}-$closing"
     override fun standing() = names.indices.map { hits(it) * 100 - misses(it) }
 
@@ -112,7 +122,7 @@ class RoscoRoom(
     private fun pass() {
         running = false
         moves++
-        val next = orderFrom(active + 1).firstOrNull { !roscos[it].done }
+        val next = orderFrom(active + 1, peopleIn(everyone(), bots)).firstOrNull { !roscos[it].done }
         if (next == null) closing = true else active = next
     }
 

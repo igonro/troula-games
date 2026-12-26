@@ -26,6 +26,7 @@ import org.json.JSONObject
 const val TEAMS = "TEAMS"
 private val Teams = listOf(CodeColor.BLUE, CodeColor.RED)
 val ClueNumbers = 1..8
+private const val QUIET_TURNS = 4
 
 /** En clave con un móvil por persona: el tablero está en todos y solo los guías ven la clave. */
 class CodigoRoom(private val names: List<String>, private val drawWords: () -> List<String>) : RoomGame {
@@ -36,7 +37,47 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
     private val chosenGuides = mutableMapOf<CodeColor, Int>()
 
     private fun members(team: CodeColor) = names.indices.filter { teams[it] == team }
-    private fun guide(team: CodeColor) = members(team).let { all -> chosenGuides[team]?.takeIf { it in all } ?: all.firstOrNull() }
+    private fun guide(team: CodeColor) = members(team).let { all -> chosenGuides[team]?.takeIf { it in all && it !in bots } ?: peopleIn(all, bots).firstOrNull() }
+
+    /** Un bot no puede decir la pista, así que no hace de guía si hay alguien más en su equipo. */
+    override var bots = emptySet<Int>()
+
+    override val wait: Wait?
+        get() {
+            val current = game ?: return Wait("teams", listOf(0), WRITE_SECONDS, Wait.Kind.GROUP, talk = true)
+            val key = "${current.phase}$clues-${current.open.size}"
+            return when (current.phase) {
+                Phase.PASS, Phase.CLUE -> Wait("CLUE$clues", listOfNotNull(guide(current.team)), SKETCH_SECONDS, talk = true)
+                Phase.GUESS -> Wait(key, peopleIn(members(current.team) - setOfNotNull(guide(current.team)), bots), SKETCH_SECONDS, Wait.Kind.GROUP, talk = true)
+                Phase.END -> null
+            }
+        }
+
+    /** Turnos seguidos en los que no ha jugado nadie. */
+    private var quiet = 0
+
+    /** Pasa el turno al otro equipo. Si ninguno juega, se van descubriendo palabras para que la partida termine. */
+    override fun skip(alone: Boolean) {
+        val current = game
+        if (current == null) {
+            if (!ready) teams.indices.forEach { teams[it] = Teams[it % Teams.size] }
+            return act(0, act("start" to true))
+        }
+        if (++quiet > QUIET_TURNS) {
+            val own = current.words.indices.filter { it !in current.open && current.key.colors[it] == current.team }.random()
+            game = current.clue(1).select(own).reveal().let { if (it.phase == Phase.END) it else it.endTurn() }
+            clues++
+        } else {
+            act(0, act("skip" to current.team.name))
+        }
+    }
+
+    /** Lo que un compañero entendería de la pista: alguna de las palabras de su equipo. */
+    override fun botHint(player: Int): JSONObject? {
+        val current = game?.takeIf { it.phase == Phase.GUESS && teams[player] == it.team } ?: return null
+        return current.words.indices.filter { it !in current.open && current.key.colors[it] == current.team }.randomOrNull()?.let { act("select" to it) }
+    }
+
     private var closed = false
 
     /** Pistas dadas y turnos saltados, para que en el navegador el número vuelva a empezar en cada turno. */
@@ -53,6 +94,7 @@ class CodigoRoom(private val names: List<String>, private val drawWords: () -> L
             if (isHost && action.has("start") && ready) game = Codigo((1000..9999).random(), drawWords(), keyElsewhere = true)
             return
         }
+        if (listOf("clue", "select", "reveal").any(action::has)) quiet = 0
         val isGuide = player == guide(teams[player])
         val plays = teams[player] == current.team
         game = when (current.phase) {

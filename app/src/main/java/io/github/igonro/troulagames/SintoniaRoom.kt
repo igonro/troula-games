@@ -56,6 +56,17 @@ class SintoniaRoom(
         ticks = ticksIn(NEEDLE_SECONDS)
     }
 
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.CLUE -> Wait("clue", listOf(guide), TELL_SECONDS, silent = true)
+            Phase.GUESS -> Wait("guess", guessers - locked, NEEDLE_SECONDS, silent = true)
+            Phase.RESULT -> if (closed) null else nextWait("result")
+        }
+
+    override fun skip(alone: Boolean) = if (phase == Phase.RESULT) act(0, act("next" to true)) else advance()
+
+    override fun botHint(player: Int): JSONObject? = if (phase == Phase.GUESS) act("target" to card.second) else null
+
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (phase) {

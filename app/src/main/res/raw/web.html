@@ -243,6 +243,11 @@ button.option:not(:disabled) { border: 1.5px solid var(--soft); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
 .pinned { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--background); display: flex; flex-direction: column; gap: 8px; }
 #app.console .pinned { background: #262B33; }
+.alarm { background: var(--strong-panel); display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 4px 2px 16px; font-size: 16px; }
+.alarm[hidden], .alarm [hidden] { display: none; }
+.alarm.soon { background: #FFCB3D; color: var(--ink); }
+.alarm span { flex: 1; }
+.alarm button { width: auto; min-height: 40px; margin: 0; padding: 4px 12px; background: none; box-shadow: none; color: inherit; font-size: 16px; }
 .strip { background: var(--strong-panel); text-align: center; font: 19px/1.3 Lilita, sans-serif; padding: 8px 16px; position: sticky; top: 0; z-index: 1; }
 .strip.you { background: #3FD3A5; color: var(--ink); }
 .strip.soon { background: #FFCB3D; color: var(--ink); }
@@ -320,7 +325,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 #app[class] header { background: transparent; }
 #app[class] footer { background: var(--edge); }
 #app[class] footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(#0000, var(--edge)); pointer-events: none; }
-#app[class] .strip.wait { background: var(--strong-panel); color: var(--text); }
+#app[class] .strip.wait, #app[class] .alarm:not(.soon) { background: var(--strong-panel); color: var(--text); }
 #app[class] .dialog { background: var(--edge); }
 /* La ruleta: gajos, clavijas, buje y puntero. */
 .corro { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; }
@@ -994,8 +999,10 @@ function receive(message) {
   if (message.closed) return stop('CLOSED')
   if (message.replaced) return stop('REPLACED')
   if (message.moved) return follow(message.moved)
+  if (message.alarm) { alarm = message.alarm.kind ? { ...message.alarm, until: performance.now() + message.alarm.ms } : null; return paintAlarm() }
   if (message.photo) { photos[message.photo] = message.data; return render() }
   if (!room || room.match !== message.match) boxes = loadBoxes(message.match)
+  if (!message.game) alarm = null
   room = message
   status = 'CONNECTED'
   store('sessionStorage', 'joined', '1')
@@ -1025,6 +1032,7 @@ async function follow({ address }) {
 /** Si ya había entrado, insiste hasta volver. Por internet insiste siempre, porque puede que el anfitrión haya salido un momento. */
 function lost() {
   socket = null
+  alarm = null
   if (!room && !online) return stop('UNREACHABLE')
   status = 'RECONNECTING'
   render()
@@ -1041,13 +1049,43 @@ function stop(reason) {
 }
 
 function join() {
-  playerName = playerName.trim()
+  playerName = nameLetters(playerName).trim()
   if (!playerName) return
   store('localStorage', 'name', playerName)
   status = 'CONNECTING'
   render()
   connect()
 }
+
+/** Lo que avisa la sala de los plazos, como en AlarmStrip. Se pinta aparte para no volver a pintar la partida cada segundo. */
+let alarm = null
+function paintAlarm() {
+  const strip = document.getElementById('alarm')
+  if (!strip) return
+  const shown = alarm && status === 'CONNECTED' && room && room.game
+  const fresh = strip.hidden
+  strip.hidden = !shown
+  if (!shown) return
+  const left = Math.max(0, Math.floor((alarm.until - performance.now()) / 1000)), { kind, yours, names, away } = alarm
+  const text = away ? t.alarm_away : kind === 'NEXT' ? f(t.alarm_next, left)
+    : kind === 'READY' ? yours || names.length > 3 ? f(t.alarm_start, left) : f(t.alarm_missing, names.join(', '), left)
+      : kind === 'GROUP' || names.length > 1 && !yours ? f(t.alarm_left, left) : yours ? f(t.alarm_yours, left) : f(t.alarm_one, names.join(', '), left)
+  strip.className = 'alarm' + (away || yours && kind !== 'READY' && kind !== 'NEXT' ? ' soon' : '')
+  const [label, more] = strip.children
+  if (label.textContent !== text) label.textContent = text
+  more.hidden = !alarm.more || away
+  more.textContent = kind === 'READY' ? t.alarm_more_ready : t.alarm_more
+  if (fresh) fit()
+}
+setInterval(() => { if (alarm) paintAlarm() }, 250)
+/** Cualquier toque vale para saber que hay alguien delante, aunque solo esté leyendo. No hace falta avisar de todos. */
+let lastHere = -5000
+const here = () => {
+  if (!room || !room.game || performance.now() - lastHere < 5000 && !(alarm && alarm.away)) return
+  lastHere = performance.now()
+  send({ room: 'here' })
+}
+for (const event of ['pointerdown', 'input']) addEventListener(event, here, true)
 
 const send = action => { if (socket && socket.readyState === 1) socket.send(JSON.stringify({ act: action })) }
 
@@ -1112,12 +1150,14 @@ async function downloadPhoto() {
 /** Al terminar, los demás ven los cambios. */
 function closeProfile() {
   editing = ''
-  playerName = playerName.trim() || stored('localStorage', 'name') || playerName
+  playerName = nameLetters(playerName).trim() || stored('localStorage', 'name') || playerName
   store('localStorage', 'name', playerName)
   if (room && socket && socket.readyState === 1) socket.send(JSON.stringify({ profile: introduction() }))
   render()
 }
-const nameField = props => field(t.connect_name, playerName, 20, it => { playerName = it }, { autocomplete: 'nickname', ...props })
+/** Lo mismo que nameLetters() en Profile.kt: ni emojis ni caracteres invisibles. */
+const nameLetters = text => text.replace(/[\p{C}\p{So}\p{Me}\p{Zl}\p{Zp}\uFE00-\uFE0F\u{10000}-\u{10FFFF}]/gu, '')
+const nameField = props => field(t.connect_name, playerName, 20, it => { playerName = nameLetters(it) }, { autocomplete: 'nickname', ...props })
 
 function profileScreen() {
   const handle = cleanHandle(profile.x)
@@ -2768,6 +2808,7 @@ const pairButtons = actions => actions.reduce((rows, it) => {
 const dressed = (it, name) => [name, it.mark && it.mark.toLowerCase(), it.dim && 'dim', it.blank && 'blank'].filter(Boolean).join(' ')
 const colored = it => it.color ? `;background:${it.color};color:var(--ink)` : ''
 const drawn = {
+  waiting: it => waiting(it.names),
   big: it => big(it.text),
   title: it => h('h2', { class: 'center' }, it.text),
   hint: it => hint(it.text),
@@ -3357,7 +3398,7 @@ const screens = {
     else if (view.fulfilled > doneBefore) play('hit')
     const hull = [h('p', null, t.caos_hull), bar(view.hull, 100)]
     if (view.phase === 'READY') {
-      return { content: [rocket(false), big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: hostContinues() }
+      return { content: [rocket(false), big(f(t.caos_level, view.level)), hint(view.level === 1 ? t.caos_ready : t.caos_next_level), hull], actions: view.done ? hint(t.ready_wait) : mainButton(t.done, () => send({ ready: true })) }
     }
     if (view.phase === 'END') {
       return { content: [rocket(true), big(t.caos_end), hint(f(t.caos_reached, view.level)), hint(plural(t.caos_total, view.total))], actions: hostContinues() }
@@ -3642,7 +3683,7 @@ function rules(game) {
 
 /** Quiénes están en la sala. Al tocar a alguien se ve su ficha. */
 const playerRows = () => room.players.map((it, i) => h('button', { class: 'player', onclick: () => { person = it.name; render() } }, face(it.name, party.sides[i % party.sides.length]),
-  h('span', null, h('b', null, it.name), h('small', null, i === 0 ? t.lobby_host : !it.online ? t.person_offline : it.x && '@' + it.x)), '›'))
+  h('span', null, h('b', null, it.name), h('small', null, i === 0 ? t.lobby_host : !it.online ? t.person_offline : it.replaced ? t.person_replaced : it.away ? t.person_away : it.x && '@' + it.x)), '›'))
 
 function lobby() {
   return {
@@ -3728,6 +3769,8 @@ function render() {
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), clockFace.text),
       game && button(icon('GROUP', 22), () => { people = true; render() }, { class: 'help', 'aria-label': t.lobby_players }),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
+    // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
+    h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', null), h('button', { onclick: () => send({ room: 'more' }) })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),
@@ -3742,6 +3785,7 @@ function render() {
     extra && h('div', { class: 'dialog', key: extra.title }, h('main', null, h('h2', { class: 'big' }, extra.title), extra.content), h('footer', null, extra.actions)),
   ].filter(Boolean))
   // Al cambiar de pantalla, el contenido vuelve arriba.
+  paintAlarm()
   const step = document.querySelector('main').key
   if (!everyone) peeking = false
   fit(step !== lastStep)

@@ -363,6 +363,9 @@ class ScreenBuilder {
         actions.put(act("t" to type, "text" to text, "act" to act, "needs" to needs, "enabled" to enabled))
     }
 
+    /** A quién se espera, con la ficha de todos. */
+    fun waiting(names: List<String>) = add("waiting", "names" to JSONArray(names))
+
     /** Indicación junto a los botones. */
     fun note(text: String) {
         actions.put(act("t" to "hint", "text" to text))
@@ -427,6 +430,26 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     /** Gana quien menos puntos tenga. */
     protected open val lowWins get() = false
     protected open val unit get() = ""
+
+    /** Segundos que tiene cada uno cuando se le espera. */
+    protected open val patience get() = TURN_SECONDS
+
+    /** Se decide hablando, así que se puede pedir más tiempo todas las veces que haga falta. */
+    protected open val talks get() = false
+
+    /** El juego ya enseña cuánto queda. */
+    protected open val ownClock get() = false
+
+    override val wait: Wait?
+        get() = when {
+            over -> null
+            pending.isNotEmpty() -> Wait(step, pending, patience, talk = talks, silent = ownClock)
+            // Si el anfitrión tiene un botón para seguir, se está viendo un resultado.
+            ScreenBuilder().apply { show(0) }.build().getJSONArray("actions").objects().any { it.optJSONObject("act")?.has("next") == true } -> nextWait(step)
+            else -> null
+        }
+
+    override fun skip(alone: Boolean) = if (pending.isNotEmpty()) force() else act(0, act((if (alone && rounds == FREE_ROUNDS) "finish" else "next") to true))
 
     protected val isLastRound get() = rounds != FREE_ROUNDS && round >= rounds
     protected fun everyone() = names.indices.toList()

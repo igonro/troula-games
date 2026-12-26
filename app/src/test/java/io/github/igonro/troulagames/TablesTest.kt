@@ -5,6 +5,7 @@ import kotlin.random.Random
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -141,7 +142,7 @@ class TablesTest {
     fun houstonCountsEachCutWireOnce() = repeat(50) { seed ->
         val room = HoustonRoom(listOf("Ana", "Leo"), calm = false, random = Random(seed))
         val astronaut = (0..1).first { "Eres el astronauta" in room.view(it).toString() }
-        room.act(astronaut, act("start" to true))
+        repeat(2) { room.act(it, act("ready" to true)) }
         fun screen() = room.view(astronaut).toString()
         if ("Hay que cortar varios cables" !in screen()) return@repeat
         repeat(3) { room.act(astronaut, act("wire" to 0)) }
@@ -414,7 +415,7 @@ class TablesTest {
         val room = HoustonRoom(listOf("Ana", "Leo", "Sol"), calm = false, random = Random(3))
         val astronaut = (0..2).first { "Eres el astronauta" in room.view(it).toString() }
         val reader = (0..2).first { it != astronaut }
-        room.act(astronaut, act("start" to true))
+        repeat(3) { room.act(it, act("ready" to true)) }
         val index = room.view(reader).toString()
         room.act(reader, act("page" to 0))
         assertTrue("Índice" in room.view(reader).toString())
@@ -428,7 +429,12 @@ class TablesTest {
     fun theHostCanAlwaysSkipInATournament() {
         val names = listOf("Ana", "Leo", "Sol")
         val room = SeriesRoom(names, 1, { listOf(SeriesGame(Game.CUANTO, "", "", emptyList())) }) { CuantoRoom(names, 1) { "¿Cuántas son?|100|" } }
+        // Las instrucciones, no: hasta que no están todos, no empieza.
+        room.act(0, act("force" to true))
         room.act(0, act("next" to true))
+        assertFalse("¿Cuántas son?" in room.view(1).toString())
+        repeat(3) { room.act(it, act("ready" to true)) }
+        assertTrue("¿Cuántas son?" in room.view(1).toString())
         assertTrue(room.pending.isNotEmpty())
         room.act(0, act("force" to true))
         assertTrue(room.pending.isEmpty())

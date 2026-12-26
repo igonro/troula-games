@@ -103,7 +103,7 @@ private fun RoomActions(game: Game, people: Int, onPlay: () -> Unit, onInvite: (
     if (game.playsOnOnePhone) SecondaryButton(stringResource(R.string.play_one_phone), onPlay)
     if (people < game.minPlayers) {
         // Quien está solo puede completar la mesa con bots para ver cómo es el juego.
-        if (onAddBot != null) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), onAddBot)
+        if (onAddBot != null) SecondaryButton(stringResource(R.string.lobby_add_bot), onAddBot)
         BigButton(stringResource(R.string.invite), onInvite)
     }
 }

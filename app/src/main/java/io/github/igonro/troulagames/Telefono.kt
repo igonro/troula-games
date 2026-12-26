@@ -60,6 +60,18 @@ class TelefonoRoom(private val names: List<String>) : RoomGame {
     private fun chainOf(player: Int, step: Int) = Math.floorMod(player - step, names.size)
     private fun authorOf(chain: Int, step: Int) = (chain + step) % names.size
 
+    override val wait: Wait?
+        get() = when {
+            step < steps -> Wait("step$step", names.indices - done.keys, if (step % 2 == 0) WRITE_SECONDS else SKETCH_SECONDS)
+            chain == chains.lastIndex && shown == steps -> null
+            else -> nextWait("$chain-$shown")
+        }
+
+    override fun skip(alone: Boolean) = act(0, act((if (step < steps) "force" else "next") to true))
+
+    /** Un bot no sabe dibujar ni describir, así que pasa lo mismo que le llegó a quien va antes y la cadena no se estropea. */
+    override fun botHint(player: Int): JSONObject? = if (step !in 2 until steps) null else chains[chainOf(player, step)][step - 2]
+
     override fun act(player: Int, action: JSONObject) {
         when {
             step == steps -> if (player == 0 && action.has("next")) showNext()

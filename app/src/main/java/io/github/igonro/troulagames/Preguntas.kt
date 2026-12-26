@@ -73,6 +73,9 @@ enum class QuizCategory(@param:StringRes val title: Int, @param:RawRes val file:
     SPORTS(R.string.quiz_sports, R.raw.preguntas_deportes),
 }
 
+/** Lo difícil que es una pregunta para un bot, de 0 a 1. Los mazos no lo dicen, así que se saca de su texto y siempre es lo mismo. */
+fun hardness(question: String) = Math.floorMod(question.hashCode(), 101) / 100.0
+
 data class Question(val category: QuizCategory, val text: String, val answer: String, val wrong: List<String>) : Serializable
 
 fun parseQuestion(category: QuizCategory, line: String): Question {
@@ -283,6 +286,19 @@ class QuizRoom(
     override fun tick() {
         if (phase == Phase.ASK && --ticks <= 0) finish()
     }
+
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.ASK -> Wait("ask$round", names.indices - answers.keys, (readMs + LATE_MS) / 1000 + seconds, silent = true)
+            Phase.RESULT -> nextWait("result$round", TURN_SECONDS / 2)
+            Phase.END -> null
+        }
+
+    override fun skip(alone: Boolean) = if (phase == Phase.ASK) act(0, act("force" to true)) else carryOn(alone)
+
+    /** La buena y lo difícil que es, de 0 a 1. Siempre es igual de difícil, para que lo sea para todos los bots. */
+    override fun botHint(player: Int): JSONObject? =
+        if (phase == Phase.ASK) act("choice" to choices.indexOf(question.answer), "hard" to hardness(question.text)) else null
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
@@ -545,6 +561,15 @@ class StarQuizRoom(
     }
 
     private val solved get() = chosen >= 0 || ticks == 0 && options.isNotEmpty()
+
+    /** El reloj ya se ve. Al agotarse, falta que alguien diga si ha acertado. */
+    override val wait: Wait? get() = if (options.isEmpty() && ticks == 0) Wait("judge", names.indices - team.toSet() + 0, TURN_SECONDS, Wait.Kind.GROUP, talk = true) else null
+
+    override fun skip(alone: Boolean) {
+        hit = false
+    }
+
+    override fun botHint(player: Int): JSONObject? = if (options.isEmpty()) null else act("choice" to options.indexOf(question.answer), "hard" to hardness(question.text))
 
     override fun act(player: Int, action: JSONObject) {
         val choice = action.optInt("choice", -1)

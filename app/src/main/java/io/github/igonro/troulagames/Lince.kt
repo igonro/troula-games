@@ -5,6 +5,8 @@ import kotlin.random.Random
 import org.json.JSONObject
 
 private const val ORDER = 7
+/** Lo que se busca en una carta antes de pasar a otra. */
+private const val LOOK_SECONDS = 60
 private const val BLOCK_SECONDS = 2
 private const val SHOW_SECONDS = 3
 
@@ -76,12 +78,20 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
         } else {
             hands[winner] = center
             winner = -1
-            found.clear()
-            blocked.fill(0)
-            center = deck.filter { it !in hands }.random(random)
-            nextRound()
+            nextCard()
         }
     }
+
+    private fun nextCard() {
+        found.clear()
+        blocked.fill(0)
+        center = deck.filter { it !in hands && it != center }.random(random)
+        nextRound()
+    }
+
+    /** Basta con que alguien lo encuentre. Si no, se cambia la carta. */
+    override val wait get() = if (over || winner >= 0 || found.isNotEmpty()) null else Wait(step, everyone(), LOOK_SECONDS, Wait.Kind.GROUP)
+    override fun skip(alone: Boolean) = if (alone && rounds == FREE_ROUNDS) finish() else nextCard()
 
     override fun force() = Unit
 

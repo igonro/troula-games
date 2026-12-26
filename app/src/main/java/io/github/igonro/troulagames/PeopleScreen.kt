@@ -68,7 +68,8 @@ fun PeopleList(state: RoomState, onPerson: (Int) -> Unit) = Column(verticalArran
                     val about = when {
                         index == 0 -> stringResource(R.string.lobby_host)
                         !player.online -> stringResource(R.string.person_offline)
-                        player.bot && !player.name.startsWith(BOT_ICON) -> stringResource(R.string.person_replaced)
+                        player.replaced -> stringResource(R.string.person_replaced)
+                        player.away -> stringResource(R.string.person_away)
                         player.handle.isNotEmpty() -> "@${player.handle}"
                         else -> null
                     }

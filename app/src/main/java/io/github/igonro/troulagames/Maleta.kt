@@ -95,6 +95,8 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     override val pending get() = if (done) emptyList() else inside.filter { it !in stays }.sorted()
     override val step get() = "$round-$turn-$done"
 
+    override val patience get() = CHOICE_SECONDS
+    override val ownClock get() = true
     override val tickMs = MINI_TICK_MS
 
     override fun tick() {

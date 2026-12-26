@@ -23,7 +23,10 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
 
     override val unit get() = " puntos"
     override val pending get() = if (solved) emptyList() else everyone() - answers.keys
+    override val patience get() = WRITE_SECONDS
     override val step get() = "$round$solved" + if (onePhone) answers.size else ""
+
+    override fun botHint(player: Int): JSONObject? = if (player in pending) act("number" to solution, "year" to ("qué año" in card[0])) else null
 
     override fun play(player: Int, action: JSONObject) {
         if (solved) {

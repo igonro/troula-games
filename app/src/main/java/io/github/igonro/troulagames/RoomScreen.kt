@@ -1,6 +1,7 @@
 package io.github.igonro.troulagames
 
 import android.content.Intent
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -8,11 +9,14 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -42,6 +46,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -53,11 +59,11 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.json.JSONArray
+import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
 
 /** Juegos de sala en los que se elige cuántas rondas se juegan. */
 private val GamesWithRounds = setOf(Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJA)
@@ -211,7 +217,21 @@ fun RoomScreen(
             var people by remember { mutableStateOf(false) }
             if (people) PeopleDialog(party, state) { people = false }
             saved.SaveableStateProvider("${state.match}-${state.you}") {
-                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }) { RoomGameScreen(state.game, play) }
+                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }, LocalRoomAlarm provides room.alarm?.let { RoomAlarm(it, room::askMore) }) {
+                    // Cualquier toque vale para saber que hay alguien delante, aunque solo esté leyendo. No hace falta avisar de todos.
+                    Box(
+                        Modifier.fillMaxSize().pointerInput(room) {
+                            var last = 0L
+                            awaitEachGesture {
+                                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                val now = SystemClock.elapsedRealtime()
+                                if (now - last < HERE_MS && room.alarm?.away != true) return@awaitEachGesture
+                                last = now
+                                room.here()
+                            }
+                        },
+                    ) { RoomGameScreen(state.game, play) }
+                }
             }
         }
     }
@@ -225,6 +245,9 @@ fun RoomGameScreen(game: Game, play: RoomPlay) {
         else -> OwnRoomScreen(game, play)
     }
 }
+
+/** Cada cuánto se avisa, como mucho, de que se está tocando la pantalla. */
+private const val HERE_MS = 5_000L
 
 /** Los juegos que tienen su propia pantalla. */
 @Composable
@@ -257,8 +280,23 @@ fun canPlay(options: RoomOptions, state: RoomState?): Boolean {
     return players in game.minPlayers..game.maxPlayers && Tables[game]?.canStart(options.table, players, false) != false && (game != Game.ESMORGA || esmorgaGames(RoomMinis, options.esmorga, players).isNotEmpty())
 }
 
+/**
+ * Con [bots] desde el principio, en el Modo Esmorga y en el Torneo no salen los juegos que no saben jugar, si queda alguno. Si un bot
+ * sustituye a alguien que se ha ido a mitad de partida, siguen saliendo todos.
+ */
+fun RoomOptions.withBots(players: Int, bots: Int): RoomOptions {
+    if (bots == 0) return this
+    val easier = copy(table = table.copy(excluded = table.excluded + PersonGames), esmorga = esmorga.copy(excluded = esmorga.excluded + PersonGames))
+    return when (game) {
+        Game.ESMORGA -> if (esmorgaGames(RoomMinis, easier.esmorga, players).isEmpty()) this else easier
+        Game.TORNEO -> if (Tables.getValue(Game.TORNEO).canStart(easier.table, players, onePhone = false)) easier else this
+        else -> this
+    }
+}
+
 fun HostRoom.play(party: Party) {
-    val options = party.roomOptions
+    val players = state?.players.orEmpty()
+    val options = party.roomOptions.withBots(players.size, players.count { it.bot })
     val game = options.game ?: return
     start(game) { names -> createRoomGame(game, names, options, party.decks) }
 }
@@ -275,11 +313,18 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
     Game.ESMORGA -> {
         val games = esmorgaGames(RoomMinis, options.esmorga, names.size)
         val start = startEsmorga(names, options.esmorga.copy(teams = esmorgaTeams(options.esmorga, names.size)))
+        lateinit var room: EsmorgaRoom
         val quiz = { state: Esmorga ->
             val question = drawQuestion(decks)
-            StarQuizRoom(names, state.active, state.side.members, question, if (options.esmorga.voice) emptyList() else (question.wrong + question.answer).shuffled())
+            // Un bot no responde en voz alta ni juzga lo que dicen los demás.
+            val spoken = options.esmorga.voice && state.active !in room.bots && (names.indices - state.side.members.toSet() - room.bots).isNotEmpty()
+            StarQuizRoom(names, state.active, state.side.members, question, if (spoken) emptyList() else (question.wrong + question.answer).shuffled())
         }
-        EsmorgaRoom(start, games, quiz) { createRoomMini(it, decks) }
+        room = EsmorgaRoom(start, games, quiz) { state ->
+            val mini = state.game!!
+            ReadyRoom(names, decks.text(mini.title), decks.text(RoomMinis.getValue(mini).help(state.teams))) { createRoomMini(state, decks, room.bots) }
+        }
+        room
     }
     Game.TELEFONO -> TelefonoRoom(names)
     Game.RESPUESTAS -> RespuestasRoom(names, options.table.rounds) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
@@ -311,7 +356,7 @@ private fun Players(party: Party, state: RoomState, onAddBot: (() -> Unit)? = nu
     if (person >= 0) PersonDialog(party, state, person) { person = -1 }
     if (onAddBot == null) return@Panel
     if (state.players.none { it.bot }) Text(stringResource(R.string.lobby_bots_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (state.players.size < MAX_ROOM_PLAYERS) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), onAddBot)
+    if (state.players.size < MAX_ROOM_PLAYERS) SecondaryButton(stringResource(R.string.lobby_add_bot), onAddBot)
 }
 
 /** Quién puede entrar en la sala. Se puede cambiar en cualquier momento. */
@@ -437,13 +482,14 @@ fun RoomSetup(party: Party, game: Game, names: List<String>, onBack: () -> Unit,
             // Puede haberse ido alguien mientras tanto. Si falta gente, se puede completar con bots.
             if (names.size !in game.minPlayers..game.maxPlayers) Hint(peopleNeeded(game, names.size))
             val room = party.room as? HostRoom
-            if (room != null && names.size < game.minPlayers) SecondaryButton("🤖 " + stringResource(R.string.lobby_add_bot), { room.addBot(party::botWords) })
+            if (room != null && names.size < game.minPlayers) SecondaryButton(stringResource(R.string.lobby_add_bot), { room.addBot(party::botWords) })
             BigButton(stringResource(R.string.start_match), {
                 change(options)
                 onStart()
             }, enabled = canPlay(options, party.room?.state))
         },
     ) {
+        if ((game == Game.ESMORGA || game == Game.TORNEO) && party.room?.state?.players.orEmpty().any { it.bot }) Hint(stringResource(R.string.lobby_bots_skip))
         val rounds = options.table.rounds
         fun changeRounds(value: Int) = change(options.copy(table = options.table.copy(rounds = value)))
         if (game in GamesWithRounds) Panel { RoundsChoice(rounds, 1..15, defaultRounds(game), onChange = ::changeRounds) }

@@ -463,6 +463,20 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
     private var news = ""
     private var noise = "tick"
 
+    /** Quienes ya han leído lo que les toca. */
+    private val ready = mutableSetOf<Int>()
+
+    /** Astronautas que no han aparecido en esta misión. */
+    private var skipped = 0
+
+    /** A un bot no se le puede preguntar nada: ni va en la nave ni tiene manual. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            val changes = value != field
+            field = value
+            if (changes) reseat()
+        }
+
     init {
         prepare()
     }
@@ -474,8 +488,10 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         // Mejor las que no han salido en la misión anterior.
         modules = all.filter { missions > 0 || !it.hard }.sortedBy { it.name in last }.take((missions + 2).coerceAtMost(MOST_MODULES)).shuffled(random)
         // El manual trae también las páginas de las averías que no van a salir.
-        val hands = dealPages(all.map { it.pages }, names.size - 1, random).iterator()
-        manuals = names.indices.map { if (it == astronaut) emptyList() else hands.next() }
+        val readers = peopleIn(everyone() - astronaut, bots)
+        val hands = dealPages(all.map { it.pages }, readers.size, random).iterator()
+        manuals = names.indices.map { if (it in readers) hands.next() else emptyList() }
+        ready.clear()
         open.fill(INDEX)
         fixed = 0
         errors = 0
@@ -489,7 +505,21 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
     private val success get() = fixed == modules.size
     private val seconds get() = secondsIn(ticks)
 
-    override val pending get() = if (phase == Phase.INTRO) listOf(astronaut) else emptyList()
+    override val pending get() = if (phase == Phase.INTRO) everyone() - ready else emptyList()
+    override val wait get() = if (phase == Phase.INTRO) Wait("$step$missions$astronaut", pending, TURN_SECONDS, Wait.Kind.READY) else super.wait
+
+    private fun reseat() {
+        if (phase == Phase.INTRO) {
+            astronaut = orderFrom(astronaut, peopleIn(everyone(), bots)).first()
+            return prepare()
+        }
+        // Las páginas de quien se ha ido se las queda quien menos tenga, detrás de las suyas.
+        val left = everyone().filter { it != astronaut && it !in bots }
+        if (phase == Phase.PLAY && left.isNotEmpty()) bots.filter { manuals[it].isNotEmpty() }.forEach { gone ->
+            val heir = left.minBy { manuals[it].size }
+            manuals = manuals.mapIndexed { player, pages -> if (player == heir) pages + (manuals[gone] - pages.toSet()) else if (player == gone) emptyList() else pages }
+        }
+    }
     override val step get() = "$phase$round"
     override fun stepFor(player: Int) = "$phase$round-$astronaut-" + if (player == astronaut) "$fixed-$errors" else "p${open[player]}"
     override val tickMs = MINI_TICK_MS
@@ -507,10 +537,14 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
 
     override fun play(player: Int, action: JSONObject) {
         when {
-            phase == Phase.INTRO -> if (player == astronaut && action.has("start")) phase = Phase.PLAY
+            phase == Phase.INTRO -> {
+                if (action.has("ready")) ready += player
+                if (pending.isEmpty()) phase = Phase.PLAY
+            }
             phase == Phase.RESULT -> if (player == 0 && action.has("next")) {
+                skipped = 0
                 nextRound()
-                astronaut = (astronaut + 1) % names.size
+                astronaut = orderFrom(astronaut + 1, peopleIn(everyone(), bots)).first()
                 prepare()
             }
             player == astronaut -> touch(action)
@@ -533,9 +567,13 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         }
     }
 
-    /** Si el astronauta se ha ido, le toca al siguiente. */
+    /** Sin manual se puede empezar, pero no sin astronauta: le toca al siguiente, salvo que no quede nadie. */
     override fun force() {
-        astronaut = (astronaut + 1) % names.size
+        if (astronaut in ready || ++skipped >= peopleIn(everyone(), bots).size) {
+            phase = Phase.PLAY
+            return
+        }
+        astronaut = orderFrom(astronaut + 1, peopleIn(everyone(), bots)).first()
         prepare()
     }
 
@@ -559,13 +597,13 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
                 you("Eres el astronauta")
                 card("🧑‍🚀 Tu nave tiene averías", "Tú las ves; los demás tienen el manual", Game.HOUSTON.color)
                 hint("Salen de una en una: di de qué es cada avería, cuenta lo que ves y sigue instrucciones. A los tres fallos, explota.")
-                main("Empezar misión", act("start" to true))
             } else {
                 soon("Tienes el manual")
                 card("📖 $name está en la nave", "No ves las averías; guíalo con el manual", Game.HOUSTON.color)
                 hint((if (names.size > 2) "El manual está repartido entre varios y hay que cruzar páginas. " else "Suele hacer falta cruzar varias páginas del manual. ") + "A los tres fallos, explota.")
             }
             hint("Que nadie enseñe su móvil.")
+            if (player in pending) main("Listo", act("ready" to true)) else note("Empieza cuando ${if (pending.size > 3) "${pending.size} personas" else pending.names()} ${if (pending.size == 1) "esté listo" else "estén listos"}.")
             return
         }
         time(seconds)
@@ -592,6 +630,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         val now = open[player]
         if (now == INDEX) {
             title(if (names.size > 2) "Índice de tus páginas" else "Índice del manual")
+            if (pages.isEmpty()) return hint("Las páginas las tienen los demás. Ayuda de oído hasta la siguiente misión.")
             hint("Pregunta de qué es la avería y busca su página." + if (names.size > 2) " Las que no tienes las tienen los demás." else "")
             grid(2, pages.mapIndexed { index, it -> Cell("${index + 1}. ${it.title}", act("page" to index)) }, flat = true, look = "keys")
             return

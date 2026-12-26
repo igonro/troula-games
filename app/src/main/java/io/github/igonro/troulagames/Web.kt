@@ -17,6 +17,15 @@ private const val DATA_MARK = "/*DATA*/null"
 /** Textos que usa la página, con el mismo nombre que en la aplicación. */
 @VisibleForTesting
 val WebStrings = mapOf(
+    "alarm_away" to R.string.alarm_away,
+    "alarm_left" to R.string.alarm_left,
+    "alarm_missing" to R.string.alarm_missing,
+    "alarm_more" to R.string.alarm_more,
+    "alarm_more_ready" to R.string.alarm_more_ready,
+    "alarm_next" to R.string.alarm_next,
+    "alarm_one" to R.string.alarm_one,
+    "alarm_start" to R.string.alarm_start,
+    "alarm_yours" to R.string.alarm_yours,
     "aldea_dawn" to R.string.aldea_dawn,
     "aldea_day" to R.string.aldea_day,
     "aldea_debate" to R.string.aldea_debate,
@@ -239,6 +248,7 @@ val WebStrings = mapOf(
     "respuestas_voters" to R.string.respuestas_voters,
     "respuestas_write" to R.string.respuestas_write,
     "respuestas_write_help" to R.string.respuestas_write_help,
+    "ready_wait" to R.string.ready_wait,
     "room_closed" to R.string.room_closed,
     "room_connecting" to R.string.room_connecting,
     "room_full" to R.string.room_full,
@@ -319,7 +329,9 @@ val WebStrings = mapOf(
     "avatar_random" to R.string.avatar_random,
     "avatar_title" to R.string.avatar_title,
     "avatar_turn" to R.string.avatar_turn,
+    "person_away" to R.string.person_away,
     "person_offline" to R.string.person_offline,
+    "person_replaced" to R.string.person_replaced,
     "person_x" to R.string.person_x,
     "person_x_unverified" to R.string.person_x_unverified,
     "profile_change" to R.string.profile_change,

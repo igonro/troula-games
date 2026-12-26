@@ -71,6 +71,21 @@ class RebanoRoom(
     override val coins
         get() = if (phase == Phase.END) names.indices.map { if (it == blackSheep) -SHEEP_COINS else scores[it] * HERD_COINS } else null
 
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.WRITE -> Wait("write$round", names.indices - answers.keys, WRITE_SECONDS)
+            Phase.REVIEW -> nextWait("review$round")
+            Phase.RESULT -> nextWait("result$round")
+            Phase.END -> null
+        }
+
+    // Si no responde nadie, tampoco llega nadie a la meta.
+    override fun skip(alone: Boolean) = if (phase == Phase.WRITE) act(0, act("force" to true)) else if (alone && answers.isEmpty()) act(0, act((if (phase == Phase.RESULT) "finish" else "next") to true)) else carryOn(alone)
+
+    /** Un bot piensa como el rebaño: a veces se le ocurre lo mismo que a los demás. */
+    override fun botHint(player: Int): JSONObject? =
+        if (phase == Phase.WRITE) answers.values.groupBy(::normalized).values.maxByOrNull { it.size }?.let { act("answer" to it.first()) } else null
+
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (phase) {

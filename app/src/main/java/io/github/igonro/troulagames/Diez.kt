@@ -20,7 +20,23 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
     /** Cómo las ha ordenado el capitán, de menos a más. */
     private var guess = emptyList<Int>()
     private var gains = emptyList<Int>()
-    private val speakers get() = orderFrom(captain).drop(1)
+    /** Un bot no da pistas ni las oye, así que no juega la ronda y tampoco pierde nada. Quien vuelve, espera a la siguiente. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (phase != Phase.NUMBERS) return
+            if (captain !in players) {
+                captain = orderFrom(captain, players).first()
+                deal()
+            } else if (speakers.any { it !in players }) {
+                speakers = speakers.filter { it in players }
+                changes++
+            }
+        }
+    private val players get() = peopleIn(everyone(), bots, least = 3)
+
+    /** Quienes tienen número en esta ronda. */
+    private var speakers = emptyList<Int>()
     private val right get() = speakers.sortedBy(numbers::getValue)
 
     init {
@@ -29,6 +45,7 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
 
     private fun deal() {
         card = draw()
+        speakers = orderFrom(captain, players) - captain
         numbers = speakers.zip((1..10).shuffled(random)).toMap()
         seen.clear()
         phase = Phase.NUMBERS
@@ -41,13 +58,15 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             Phase.TALK -> listOf(captain)
             Phase.RESULT -> emptyList()
         }
+    override val patience get() = TALK_SECONDS
+    override val talks get() = true
     override val secret get() = phase == Phase.NUMBERS
     override val step get() = if (onePhone) "$phase$round-${seen.size}-$changes" else if (phase == Phase.RESULT) "result$round" else "talk$round-$changes"
 
     override fun play(player: Int, action: JSONObject) {
         if (phase == Phase.RESULT) {
             if (player == 0 && action.has("next") && nextRound()) {
-                captain = (captain + 1) % names.size
+                captain = orderFrom(captain + 1, players).first()
                 deal()
             }
             return
@@ -117,6 +136,11 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
             hint("Cada uno improvisa, empezando por ${names[speakers.first()]}. Después toca los nombres de menos a más.")
             picker(2, speakers.map { Cell(names[it]) }, speakers.size, numbered = true, flat = true)
             if (!onePhone && seen.isEmpty()) button("Otra situación", act("change" to true))
+            return
+        }
+        if (player !in speakers) {
+            wait("Esta ronda la juegan los demás")
+            hint("${names[captain]} los ordenará según lo que digan.")
             return
         }
         you("Improvisa en voz alta una respuesta que valga un $number")

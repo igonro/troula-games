@@ -19,6 +19,7 @@ class OndaRoom(names: List<String>, rounds: Int, random: Random = Random, privat
 
     override val unit get() = " puntos"
     override val pending get() = if (solved) emptyList() else everyone() - answers.keys
+    override val patience get() = WRITE_SECONDS
     override val step get() = "$round$solved"
 
     override fun play(player: Int, action: JSONObject) {

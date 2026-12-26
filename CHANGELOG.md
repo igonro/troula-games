@@ -18,6 +18,12 @@
 - El dado rueda y bota de verdad, y todos los sonidos son nuevos.
 - Las instrucciones y los textos de toda la aplicación van más al grano.
 - La cabecera de las partidas ocupa menos. El botón de la izquierda es una X cuando cierra la partida.
+- Cada prueba del Torneo y del Modo Esmorga empieza cuando todos marcáis «Listo». Se ve quién falta y puedes pedir más tiempo para leer.
+- Nadie detiene la partida: si alguien tarda demasiado, el juego sigue sin él. Antes avisa con una cuenta atrás, y en los debates se puede ampliar.
+- Quien deja pasar dos turnos sin tocar el móvil queda como ausente y se le espera muy poco. Vuelve con solo tocar la pantalla.
+- Los bots juegan más como personas: tienen reflejos normales, se olvidan de cosas y fallan más las preguntas difíciles.
+- A un bot que sustituye a alguien nunca le toca dibujar ni dar pistas. Con bots desde el principio, el Torneo y el Modo Esmorga dejan fuera los juegos de dibujar o hablar.
+- Los bots se llaman «Bot Lola», «Bot Pepe»… y los nombres ya no admiten emojis.
 
 ### 🐛 Correcciones
 

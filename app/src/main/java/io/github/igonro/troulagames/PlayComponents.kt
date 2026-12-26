@@ -57,6 +57,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -183,6 +184,47 @@ private fun ViewAsStrip(viewAs: ViewAs) = Surface(Modifier.fillMaxWidth(), color
     }
 }
 
+/** Lo que avisa la sala de los plazos. [onMore] pide más tiempo. */
+class RoomAlarm(val alarm: Alarm, val onMore: () -> Unit)
+
+val LocalRoomAlarm = compositionLocalOf<RoomAlarm?> { null }
+
+/** Cuenta atrás de lo que se espera a alguien. La lleva cada móvil, para no enviar nada cada segundo. */
+@Composable
+private fun AlarmStrip(room: RoomAlarm) {
+    val alarm = room.alarm
+    val left by produceState(alarm.secondsLeft(), alarm) {
+        while (true) {
+            value = alarm.secondsLeft()
+            delay(250)
+        }
+    }
+    val names = alarm.names.joinToString(", ")
+    val text = when {
+        alarm.away -> stringResource(R.string.alarm_away)
+        alarm.kind == Wait.Kind.NEXT -> stringResource(R.string.alarm_next, left)
+        alarm.kind == Wait.Kind.READY -> if (alarm.yours || alarm.names.size > 3) stringResource(R.string.alarm_start, left) else stringResource(R.string.alarm_missing, names, left)
+        alarm.kind == Wait.Kind.GROUP || alarm.names.size > 1 && !alarm.yours -> stringResource(R.string.alarm_left, left)
+        alarm.yours -> stringResource(R.string.alarm_yours, left)
+        else -> stringResource(R.string.alarm_one, names, left)
+    }
+    val urgent = alarm.away || alarm.yours && alarm.kind != Wait.Kind.READY && alarm.kind != Wait.Kind.NEXT
+    Surface(
+        Modifier.fillMaxWidth(),
+        color = if (urgent) SoonColor else MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = if (urgent) Ink else MaterialTheme.colorScheme.onSurface,
+    ) {
+        Row(Modifier.heightIn(min = 48.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            if (alarm.more && !alarm.away) {
+                TextButton(room.onMore, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)) {
+                    Text(stringResource(if (alarm.kind == Wait.Kind.READY) R.string.alarm_more_ready else R.string.alarm_more))
+                }
+            }
+        }
+    }
+}
+
 private val LocalCheer = staticCompositionLocalOf<(String) -> Unit> { {} }
 
 /** Echa confeti una vez al aparecer, para celebrar el final de una partida. Con otro [id], otra vez. */
@@ -293,6 +335,7 @@ private fun PlayFrame(
                     }
                 }
                 LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
+                LocalRoomAlarm.current?.let { AlarmStrip(it) }
                 if (team != null) TeamBar(team)
                 if (turn != null) TurnStrip(turn)
                 if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
@@ -728,7 +771,7 @@ private fun Settings.playersIn(range: IntRange) = List(players.size.coerceIn(ran
 /** Nombres para la partida. Quien no lo haya escrito es «Jugador N». */
 @Composable
 fun playerNames(settings: Settings, range: IntRange) =
-    settings.playersIn(range).mapIndexed { index, name -> name.trim().ifEmpty { stringResource(R.string.player_number, index + 1) } }
+    settings.playersIn(range).mapIndexed { index, name -> cleanName(name).ifEmpty { stringResource(R.string.player_number, index + 1) } }
 
 /** Cuántas personas juegan y, si se quiere, cómo se llaman. Se recuerda entre juegos. */
 @Composable
@@ -744,7 +787,7 @@ fun PlayersPanel(settings: Settings, range: IntRange) {
                 OutlinedTextField(
                     name,
                     { value ->
-                        val clean = value.replace("\n", "").take(MAX_NAME_LENGTH)
+                        val clean = nameLetters(value)
                         settings.changePlayers(names.mapIndexed { i, old -> if (i == index) clean else old })
                     },
                     Modifier.fillMaxWidth(),

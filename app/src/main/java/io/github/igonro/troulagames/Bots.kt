@@ -1,5 +1,7 @@
 package io.github.igonro.troulagames
 
+import kotlin.math.exp
+import kotlin.math.roundToLong
 import kotlin.random.Random
 import org.json.JSONArray
 import org.json.JSONObject
@@ -7,9 +9,7 @@ import org.json.JSONObject
 private val BotNames = listOf("Lola", "Pepe", "Rocío", "Manolo", "Carmen", "Paco", "Lucía", "Toño", "Marta", "Xoán", "Nuria", "Chema", "Elena", "Iker", "Sara", "Rafa", "Alba", "Uxía", "Quique")
 
 /** Nombre para otro bot, que se distinga a simple vista de las personas. */
-const val BOT_ICON = "🤖"
-
-fun botName(taken: List<String>) = BotNames.map { "$BOT_ICON $it" }.firstOrNull { it !in taken } ?: "$BOT_ICON Bot ${taken.size}"
+fun botName(taken: List<String>) = (BotNames.asSequence() + generateSequence(1) { it + 1 }).map { "Bot $it" }.first { it !in taken }
 
 /** Por si no hay mazos a mano. */
 private val SpareWords = listOf("Casa", "Perro", "Playa", "Tortilla", "Guitarra", "Bicicleta", "Montaña", "Paraguas", "Reloj", "Pulpo", "Tren", "Sol")
@@ -18,10 +18,14 @@ private val SpareWords = listOf("Casa", "Perro", "Playa", "Tortilla", "Guitarra"
 class BotMove(val action: JSONObject, val delayMs: Long, val framesMs: Long = -1)
 
 /**
- * Jugador de mentira para ver los juegos sin más gente. Solo mira su propia pantalla y elige algo que se pueda hacer en ella. Juega
- * regular a propósito: tarda un poco, se equivoca a veces y no corta las partidas. [words] da palabras para escribir.
+ * Jugador de mentira. Mira su propia pantalla y elige algo que se pueda hacer en ella, con los reflejos, la memoria y los despistes de
+ * una persona. [words] da palabras para escribir y [skill], de 0 a 1, lo bien que se le da: cada bot, a lo suyo, y ninguno imbatible.
  */
-class Bot(private val random: Random = Random, private val words: () -> List<String> = { SpareWords }) {
+class Bot(
+    private val random: Random = Random,
+    private val skill: Double = random.nextDouble(0.25, 0.9),
+    private val words: () -> List<String> = { SpareWords },
+) {
     /** Lo que ya ha hecho y no debe repetir. */
     private val done = mutableSetOf<String>()
 
@@ -29,8 +33,8 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
     var seat = -1
 
     /**
-     * Qué hacer con [view], o nada. [again] si ya ha hecho algo en este paso de la partida. [heard] es lo que le dicen en voz alta
-     * los demás, en los juegos en los que unos ven lo que otros tienen que hacer.
+     * Qué hacer con [view], o nada. [again] si ya ha hecho algo en este paso de la partida. [heard] es lo que no sale en su pantalla
+     * ([RoomGame.botHint]): lo que le dicen en voz alta o la respuesta, que acierta más o menos según lo listo que sea.
      */
     fun move(game: Game, view: JSONObject, again: Boolean = false, heard: JSONObject? = null): BotMove? = when {
         view.optString("phase") == "SERIES" -> move(Game.valueOf(view.getString("game")), view.getJSONObject("mini"), again, heard)?.let { move ->
@@ -46,6 +50,17 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
     private fun send(delay: Long, vararg values: Pair<String, Any>) = BotMove(act(*values), delay)
     private fun once(key: String) = done.add(key)
     private fun chance(probability: Double) = random.nextDouble() < probability
+
+    /** Acierta entre [worst] y [best] de las veces, según se le dé. */
+    private fun succeeds(worst: Double, best: Double) = chance(worst + (best - worst) * skill)
+
+    /** Más tarda cuanto peor se le da: entre [quick] y [slow] segundos, cada vez algo distinto. */
+    private fun takes(quick: Double, slow: Double) = ((quick + (slow - quick) * (1 - skill)) * random.nextDouble(0.75, 1.35) * 1000).toLong()
+
+    /** Lo que tarda en tocar cuando algo cambia. De vez en cuando está mirando a otro lado. */
+    private fun reflex() = if (chance(0.08)) random.nextLong(700, 1500) else (takes(0.25, 0.42) + random.nextInt(60)).coerceIn(230, 650)
+
+    private fun gauss() = (random.nextDouble() + random.nextDouble() + random.nextDouble()) * 2 / 3 - 1
 
     private fun pool() = words().ifEmpty { SpareWords }
     private fun word() = pool().random(random)
@@ -74,10 +89,34 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         val frames = view.optJSONArray("frames")?.objects().orEmpty()
         val framesMs = frames.sumOf { it.getLong("ms") }
         val ui = view.getJSONArray("ui").objects()
-        val choices = if (heard != null && chance(0.75)) listOf(Choice(heard, 1.0)) else choices(game, ui, view.getJSONArray("actions").objects())
+        val buttons = view.getJSONArray("actions").objects()
+        // Ya sabe a qué se juega, pero no contesta al instante.
+        buttons.mapNotNull { it.optJSONObject("act") }.firstOrNull { it.has("ready") }?.let {
+            return BotMove(JSONObject(it.toString()).put("step", step), framesMs + pause(1.0, 3.0), framesMs)
+        }
+        if (game == Game.SALIDA && framesMs > 0 && chance(0.04)) return BotMove(act("early" to true, "step" to step), framesMs * 3 / 4)
+        val choices = when {
+            heard?.has("number") == true -> listOf(Choice(act("answer" to "${estimate(heard)}"), 1.0))
+            heard != null && succeeds(0.5, 0.92) -> listOf(Choice(heard, 1.0))
+            else -> choices(game, ui, buttons, frames)
+        }
         if (choices.isEmpty()) return timed(frames, view.optJSONObject("auto"), step)
         val action = JSONObject(pick(choices).toString()).put("step", step)
-        return BotMove(action, framesMs + tempo(game, again), framesMs)
+        val wait = ui.firstOrNull { it.getString("t") == "stopwatch" }?.let { aim(it, frames) } ?: tempo(game, again)
+        return BotMove(action, framesMs + wait, framesMs)
+    }
+
+    /** Un número cerca del bueno. Los años se fallan por décadas, y lo demás, en proporción. */
+    private fun estimate(heard: JSONObject): Long {
+        val number = heard.getLong("number")
+        if (heard.getBoolean("year")) return number + (gauss() * (60 - 50 * skill)).roundToLong()
+        return (number * exp(gauss() * (1.4 - skill))).roundToLong().coerceAtLeast(0)
+    }
+
+    /** Cuenta los segundos de cabeza, más o menos. */
+    private fun aim(stopwatch: JSONObject, frames: List<JSONObject>): Long {
+        val left = stopwatch.getInt("target") * 1000L - frames.filter { frame -> frame.getJSONArray("ui").objects().any { it.getString("t") == "stopwatch" } }.sumOf { it.getLong("ms") }
+        return (left * (1 + gauss() * (0.3 - 0.22 * skill))).toLong().coerceAtLeast(300)
     }
 
     /** Sin nada que tocar al final, quizá se puede tocar durante las animaciones, como en La trituradora. A veces se le pasa. */
@@ -100,25 +139,31 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         game == Game.DIEZ -> pause(8.0, 15.0)
         game == Game.ROSCO -> pause(3.0, 6.0)
         game == Game.SUELTALA -> pause(4.0, 9.0)
-        game == Game.LINCE -> pause(2.0, 6.0)
+        game == Game.LINCE -> takes(2.0, 6.0)
         game == Game.BINGO -> pause(1.5, 4.0)
-        game in SoloGames -> pause(0.5, 1.8)
+        game == Game.CUANTO || game == Game.ORDEN -> takes(4.0, 11.0)
+        game == Game.SALIDA -> reflex()
+        game == Game.TRAMPOSOS -> takes(0.8, 2.2)
+        game == Game.DIFERENTE || game == Game.PATATA -> takes(1.0, 4.0)
+        game == Game.EXPRES -> takes(7.0, 14.0)
+        game == Game.MEMORIA || game == Game.ECO -> takes(1.8, 5.0)
+        game in SoloGames -> takes(0.9, 2.8)
         again -> pause(0.7, 1.6)
         else -> pause(1.0, 3.0)
     }
 
-    /** Volver atrás, cambiar la carta o terminar no hacen avanzar la partida, y lo del anfitrión lo sigue haciendo la persona. */
-    private fun useful(action: JSONObject) = listOf("back", "change", "finish", "force", "next", "pair", "peek", "reset", "undo").none(action::has) &&
+    /** Volver atrás, cambiar la carta o terminar no hacen avanzar la partida, juzgar lo que se ha dicho es cosa de personas, y lo del anfitrión lo sigue haciendo la persona. */
+    private fun useful(action: JSONObject) = listOf("back", "change", "doubt", "finish", "force", "next", "pair", "peek", "reset", "undo", "valid").none(action::has) &&
         action.opt("choose") != false && action.opt("move") != true
 
-    private fun choices(game: Game?, ui: List<JSONObject>, buttons: List<JSONObject>): List<Choice> {
+    private fun choices(game: Game?, ui: List<JSONObject>, buttons: List<JSONObject>, frames: List<JSONObject> = emptyList()): List<Choice> {
         val pieces = mutableListOf<JSONObject>()
         val fields = mutableMapOf<String, JSONObject>()
         for (block in ui) {
             when (block.getString("t")) {
                 "options", "spots", "ticket", "timeline", "sea" -> pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
                 "seats" -> pieces += block.getJSONArray("people").objects().mapNotNull { it.optJSONObject("act") }
-                "grid" -> if (block.optInt("pick") > 0) pieces += picks(block) else pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
+                "grid" -> if (block.optInt("pick") > 0) pieces += picks(block, frames) else pieces += block.getJSONArray("cells").objects().mapNotNull { it.optJSONObject("act") }
                 "piles" -> pieces += block.getJSONArray("people").objects().flatMap { it.getJSONArray("cards").objects() }.mapNotNull { it.optJSONObject("act") }
                 "cards" -> pieces += block.getJSONArray("cards").objects().mapNotNull { it.optJSONObject("act") }
                 "dice" -> block.getJSONArray("acts").let { acts -> pieces += List(acts.length()) { acts.optJSONObject(it) }.filterNotNull() }
@@ -136,7 +181,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         val useful = pieces.filter(::useful)
         // Si se sabe qué está bien, como en los minijuegos, casi siempre acierta.
         val right = useful.filter { it.optBoolean("right") }
-        val tapped = if (right.isNotEmpty() && useful.size > right.size) (if (chance(0.75)) right else useful - right.toSet()) else useful
+        val tapped = if (right.isNotEmpty() && useful.size > right.size) (if (succeeds(0.65, 0.97)) right else useful - right.toSet()) else useful
         val choices = tapped.map { Choice(it, 4.0 / tapped.size) }.toMutableList()
         for (button in buttons) {
             val action = button.optJSONObject("act") ?: continue
@@ -162,18 +207,25 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         else -> word()
     }.take(field?.optInt("max", 40)?.coerceAtLeast(1) ?: 40)
 
-    /** Casillas que se tocan una tras otra: en orden si lo hay, con algún fallo. */
-    private fun picks(block: JSONObject): List<JSONObject> {
+    /** Las casillas que se han iluminado antes, en orden, con algún olvido. */
+    private fun remembered(frames: List<JSONObject>, cells: List<Int>): List<Int> {
+        val pads = frames.flatMap { it.getJSONArray("ui").objects() }.filter { it.getString("t") == "grid" && it.optString("look") == "pads" }
+        return pads.flatMap { grid -> grid.getJSONArray("cells").objects().withIndex().filter { !it.value.optBoolean("dim") }.map { it.index } }
+            .map { if (succeeds(0.78, 0.98)) it else cells.random(random) }
+    }
+
+    /** Casillas que se tocan una tras otra: en orden si lo hay, o las que se acuerda. */
+    private fun picks(block: JSONObject, frames: List<JSONObject>): List<JSONObject> {
         val count = block.getInt("pick")
         val order = block.optJSONArray("order")?.ints().orEmpty()
         val cells = block.getJSONArray("cells").objects().indices.filter { !block.getJSONArray("cells").getJSONObject(it).optBoolean("blank") }
         val picks = when {
             order.isNotEmpty() -> order
-            block.optBoolean("repeats") -> List(count) { cells.random(random) }
-            else -> cells.shuffled(random).take(count)
+            block.optBoolean("repeats") -> remembered(frames, cells).ifEmpty { List(count) { cells.random(random) } }
+            else -> (remembered(frames, cells) + cells.shuffled(random)).distinct().take(count)
         }
         if (picks.size < count) return emptyList()
-        return listOf(act("picks" to JSONArray(picks), "errors" to if (order.isNotEmpty() && chance(0.3)) random.nextInt(1, 3) else 0))
+        return listOf(act("picks" to JSONArray(picks), "errors" to if (order.isNotEmpty() && !succeeds(0.5, 0.9)) random.nextInt(1, 4) else 0))
     }
 
     /** Marca lo que ha salido, con retraso y no siempre. */
@@ -182,7 +234,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         if (tickets.isEmpty()) return null
         val called = ui.filter { it.getString("t") == "balls" }.flatMap { it.getJSONArray("numbers").ints() }.toSet()
         val marks = tickets.flatMap { it.getJSONArray("cells").objects() }.mapNotNull { it.optJSONObject("act") }.filter { it.optInt("mark") in called }
-        return if (chance(0.88)) marks.distinctBy { it.optInt("mark") } else emptyList()
+        return if (succeeds(0.8, 0.97)) marks.distinctBy { it.optInt("mark") } else emptyList()
     }
 
     /** Busca el dibujo que está en las dos tarjetas, aunque a veces se equivoca. */
@@ -192,7 +244,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         if (mine.isEmpty()) return null
         val center = spots.flatMap { it.getJSONArray("cells").objects() }.filter { !it.has("act") }.map { it.getString("text") }.toSet()
         val right = mine.filter { it.getString("text") in center }
-        return (if (right.isNotEmpty() && chance(0.7)) right else mine).map { it.getJSONObject("act") }
+        return (if (right.isNotEmpty() && succeeds(0.6, 0.95)) right else mine).map { it.getJSONObject("act") }
     }
 
     // Juegos con su propia pantalla.
@@ -202,15 +254,15 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         Game.IMPOSTOR -> impostor(view)
         Game.ALDEA -> aldea(view)
         Game.ARTISTA -> artista(view)
-        Game.TELEFONO -> telefono(view)
-        Game.DIBUJA -> dibuja(view)
+        Game.TELEFONO -> telefono(view, heard)
+        Game.DIBUJA -> dibuja(view, heard)
         Game.PISTA -> pista(view)
-        Game.PREGUNTAS, Game.GATILLO -> quiz(view)
-        Game.REBANO -> rebano(view)
-        Game.RESPUESTAS -> respuestas(view)
+        Game.PREGUNTAS, Game.GATILLO -> quiz(view, heard)
+        Game.REBANO -> rebano(view, heard)
+        Game.RESPUESTAS -> respuestas(view, heard)
         Game.CATEGORIAS -> categorias(view)
         Game.CAOS -> caos(view, heard)
-        Game.CODIGO -> codigo(view)
+        Game.CODIGO -> codigo(view, heard)
         Game.PALABRAS, Game.RONDAS -> race(view)
         Game.BOMBA -> if (view.getString("phase") == "PLAY" && view.getBoolean("holds")) send(pause(2.0, 5.0), "pass" to true) else null
         Game.PREFIERES -> if (view.getString("phase") == "WRITE" && !view.optBoolean("done")) {
@@ -225,7 +277,8 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         }
         Game.SINTONIA -> when {
             view.getString("phase") == "CLUE" && view.getBoolean("guides") -> send(pause(4.0, 7.0), "told" to true)
-            view.getString("phase") == "GUESS" && !view.optBoolean("done") -> send(pause(3.0, 7.0), "needle" to random.nextInt(5, 96), "lock" to true)
+            view.getString("phase") == "GUESS" && !view.optBoolean("done") ->
+                send(pause(6.0, 14.0), "needle" to ((heard?.getInt("target") ?: 50) + gauss() * (55 - 40 * skill)).toInt().coerceIn(0, 100), "lock" to true)
             else -> null
         }
         else -> null
@@ -238,7 +291,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         if (mini != null) {
             return when (phase) {
                 "DUEL" -> duel(mini)
-                "QUIZ" -> if (mini.getBoolean("judges")) send(pause(6.0, 12.0), "hit" to random.nextBoolean()) else null
+                "QUIZ" -> if (mini.has("options") && mini.getBoolean("answers") && !mini.has("answer") && heard != null) send(pause(3.0, 8.0), "choice" to answer(heard, mini.getJSONArray("options").length())) else null
                 else -> move(Game.valueOf(state.getString("game")), mini, again, heard)
             }
         }
@@ -255,7 +308,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         if (!view.getBoolean("plays") || view.optBoolean("done")) return null
         return when (view.getString("phase")) {
             "READY" -> send(pause(1.0, 3.0), "done" to true)
-            "GO" -> random.nextInt(280, 900).let { send(it.toLong(), "touch" to it) }
+            "GO" -> reflex().let { send(it, "touch" to it.toInt()) }
             else -> null
         }
     }
@@ -263,7 +316,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
     private fun impostor(view: JSONObject): BotMove? = when (view.getString("phase")) {
         "DEAL" -> if (!view.optBoolean("done")) send(pause(2.0, 5.0), "done" to true) else null
         // Lo que se dice en voz alta lo juzgan antes las personas, si las hay.
-        "GUESS" -> if (!view.optBoolean("caught")) send(pause(8.0, 14.0), "hit" to random.nextBoolean()) else null
+        "GUESS" -> if (!view.optBoolean("caught")) send(pause(30.0, 40.0), "hit" to random.nextBoolean()) else null
         else -> null
     }
 
@@ -295,18 +348,20 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
     private fun artista(view: JSONObject): BotMove? = when (view.getString("phase")) {
         "DEAL" -> if (!view.optBoolean("done")) send(pause(2.0, 5.0), "done" to true) else null
         "DRAW" -> if (view.optBoolean("draws")) send(pause(3.0, 6.0), "done" to JSONArray(listOf(doodle(view.getInt("player"))))) else null
-        "GUESS" -> if (!view.optBoolean("caught")) send(pause(8.0, 14.0), "hit" to random.nextBoolean()) else null
+        "GUESS" -> if (!view.optBoolean("caught")) send(pause(30.0, 40.0), "hit" to random.nextBoolean()) else null
         else -> null
     }
 
-    private fun telefono(view: JSONObject): BotMove? {
+    private fun telefono(view: JSONObject, heard: JSONObject?): BotMove? {
         val step = view.getInt("step")
         if (step >= view.getInt("steps") || view.optBoolean("done")) return null
+        // Pasa lo que le habría llegado a otro, para no estropear la cadena.
+        if (heard != null) return BotMove(JSONObject(heard.toString()).put("step", step), pause(8.0, 16.0))
         if (step % 2 == 0) return send(pause(4.0, 9.0), "step" to step, "text" to word())
         return send(pause(6.0, 12.0), "step" to step, "strokes" to JSONArray(List(random.nextInt(2, 5)) { doodle(random.nextInt(PenColors.size)) }))
     }
 
-    private fun dibuja(view: JSONObject): BotMove? {
+    private fun dibuja(view: JSONObject, heard: JSONObject?): BotMove? {
         if (view.getString("phase") != "DRAW") return null
         if (view.optBoolean("draws")) {
             val strokes = view.getJSONArray("strokes")
@@ -316,14 +371,16 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         if (view.optBoolean("knows")) return null
         // Prueba con palabras del mismo largo, como haría cualquiera mirando los huecos.
         val turn = view.getInt("turn")
-        val tries = (0 until 4).firstOrNull { once("dibuja$turn-$it") } ?: return null
+        val tries = (0 until 6).firstOrNull { once("dibuja$turn-$it") } ?: return null
         val letters = view.getString("word").count { it == '_' }
-        val guess = pool().filter { word -> word.count(Char::isLetterOrDigit) == letters }.takeIf { tries > 0 && it.isNotEmpty() }?.random(random) ?: word()
-        return send(pause(5.0, 10.0), "guess" to guess)
+        // Cuanto más dibujo hay, más fácil es verlo.
+        val sees = heard != null && tries > 0 && succeeds(0.05, 0.2 + 0.05 * tries)
+        val guess = if (sees) heard.getString("word") else pool().filter { word -> word.count(Char::isLetterOrDigit) == letters }.takeIf { tries > 0 && it.isNotEmpty() }?.random(random) ?: word()
+        return send(pause(7.0, 14.0), "guess" to guess)
     }
 
     private fun pista(view: JSONObject): BotMove? {
-        if (view.optBoolean("guesses")) return null
+        if (view.optBoolean("guesses") || view.optBoolean("done")) return null
         val round = view.getInt("round")
         return when (view.getString("phase")) {
             "WRITE" -> if (view.optBoolean("done")) {
@@ -334,32 +391,41 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
                 send(pause(4.0, 8.0), "clues" to JSONArray(clues.ifEmpty { listOf("Pista") }))
             }
             "REVIEW" -> if (once("pista-show-$round")) send(pause(6.0, 10.0), "show" to true) else null
-            "GUESS" -> send(pause(8.0, 14.0), "hit" to random.nextBoolean())
+            "GUESS" -> send(pause(30.0, 40.0), "hit" to random.nextBoolean())
             else -> null
         }
     }
 
-    private fun quiz(view: JSONObject): BotMove? {
+    /** Lo que responde a una pregunta: las difíciles las falla más. */
+    private fun answer(heard: JSONObject, options: Int): Int {
+        val right = heard.getInt("choice")
+        val knows = chance((0.5 + 0.6 * skill - 0.55 * heard.getDouble("hard")).coerceIn(0.2, 0.93))
+        return if (knows) right else ((0 until options) - right).random(random)
+    }
+
+    private fun quiz(view: JSONObject, heard: JSONObject?): BotMove? {
         if (view.getString("phase") != "ASK" || view.optInt("yours", -1) >= 0 || view.optBoolean("failed")) return null
         val read = view.optLong("read")
-        val thinking = pause(2.0, 7.0)
-        return send(read + thinking, "choice" to random.nextInt(view.getJSONArray("choices").length()), "round" to view.getInt("round"), "ms" to thinking)
+        val options = view.getJSONArray("choices").length()
+        val thinking = takes(2.0, 6.0)
+        return send(read + thinking, "choice" to if (heard == null) random.nextInt(options) else answer(heard, options), "round" to view.getInt("round"), "ms" to thinking)
     }
 
     /** Para que a veces coincidan, cada pregunta tiene unas pocas respuestas posibles. */
-    private fun rebano(view: JSONObject): BotMove? {
+    private fun rebano(view: JSONObject, heard: JSONObject?): BotMove? {
         if (view.getString("phase") != "WRITE" || view.optBoolean("done")) return null
         val herd = pool().shuffled(Random(view.getString("question").hashCode())).take(3)
-        return send(pause(4.0, 8.0), "answer" to herd.random(random))
+        return send(pause(10.0, 22.0), "answer" to if (heard != null && chance(0.5)) heard.getString("answer") else herd.random(random))
     }
 
-    private fun respuestas(view: JSONObject): BotMove? = when (view.getString("phase")) {
-        "WRITE" -> if (view.optBoolean("done")) null else send(pause(4.0, 9.0), "answer" to word())
+    private fun respuestas(view: JSONObject, heard: JSONObject?): BotMove? = when (view.getString("phase")) {
+        "WRITE" -> if (view.optBoolean("done")) null else send(pause(8.0, 18.0), "answer" to (heard?.optString("answer").orEmpty().ifEmpty { word() }))
         "VOTE" -> if (view.optBoolean("done")) {
             null
         } else {
             val options = view.getJSONArray("options").objects().withIndex().filter { !it.value.optBoolean("mine") }.map { it.index }
-            options.randomOrNull(random)?.let { send(pause(3.0, 7.0), "vote" to it) }
+            val truth = heard?.optInt("truth", -1)?.takeIf { it in options && succeeds(0.1, 0.5) }
+            (truth ?: options.randomOrNull(random))?.let { send(pause(5.0, 11.0), "vote" to it) }
         }
         else -> null
     }
@@ -386,9 +452,10 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
 
     /** Cumple su orden si el mando es suyo. Si no, toca mandos al azar, porque no oye lo que piden los demás. */
     private fun caos(view: JSONObject, heard: JSONObject?): BotMove? {
+        if (view.getString("phase") == "READY" && !view.optBoolean("done")) return send(pause(1.0, 3.0), "ready" to true)
         if (view.getString("phase") != "PLAY") return null
         // A veces no se entera de lo que le piden.
-        if (heard != null && chance(0.75)) return send(pause(1.5, 4.0), "control" to heard.getInt("control"), "value" to heard.getInt("value"))
+        if (heard != null && succeeds(0.55, 0.9)) return send(pause(1.5, 4.0), "control" to heard.getInt("control"), "value" to heard.getInt("value"))
         val panel = view.getJSONArray("panel").objects()
         val order = view.getJSONObject("order")
         val own = panel.indexOfFirst { it.getString("name") == order.getString("name") }
@@ -399,7 +466,7 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
         return send(pause(2.5, 6.0), "control" to control, "value" to value)
     }
 
-    private fun codigo(view: JSONObject): BotMove? {
+    private fun codigo(view: JSONObject, heard: JSONObject?): BotMove? {
         val phase = view.getString("phase")
         if (phase == TEAMS || view.getString("team") != view.getString("yourTeam")) return null
         val guide = view.getBoolean("isGuide")
@@ -409,7 +476,8 @@ class Bot(private val random: Random = Random, private val words: () -> List<Str
             phase == "PASS" || phase == "CLUE" -> if (guide) send(pause(5.0, 10.0), "clue" to random.nextInt(1, 4)) else null
             phase != "GUESS" || guide -> null
             selected >= 0 && selected !in open -> send(pause(2.0, 4.0), "reveal" to selected)
-            chance(0.85) -> (view.getJSONArray("words").strings().indices - open).randomOrNull(random)?.let { send(pause(4.0, 8.0), "select" to it) }
+            heard != null && succeeds(0.4, 0.85) -> BotMove(heard, pause(5.0, 11.0))
+            chance(0.7) -> (view.getJSONArray("words").strings().indices - open).randomOrNull(random)?.let { send(pause(4.0, 8.0), "select" to it) }
             else -> send(pause(2.0, 4.0), "stop" to true)
         }
     }

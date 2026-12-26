@@ -74,6 +74,8 @@ class OrdenRoom(names: List<String>, rounds: Int, private val random: Random = R
     override val pending get() = if (solved) emptyList() else if (onePhone) listOf(active) else everyone() - guesses.keys
     override val step get() = "$round-$turn-$solved"
 
+    override fun botHint(player: Int): JSONObject? = if (player in pending) act("slot" to (0..line.size).first(::fits)) else null
+
     override fun play(player: Int, action: JSONObject) {
         if (solved) {
             if (player != 0 || !action.has("next")) return

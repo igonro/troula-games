@@ -35,10 +35,15 @@ data class RoomPlayer(
     val photo: String = "",
     /** Juega desde la aplicación, así que podría ser el anfitrión. */
     val app: Boolean = false,
+    /** Es una persona, pero ahora juega un bot en su lugar. */
+    val replaced: Boolean = false,
+    /** Lleva un rato sin tocar nada. */
+    val away: Boolean = false,
 ) {
     constructor(json: JSONObject) : this(
         json.getString("name"), json.getBoolean("online"), json.optBoolean("bot"),
         Avatar.parse(json.optString("avatar")) ?: Avatar.of(json.getString("name")), json.optString("x"), json.optString("photo"), json.optBoolean("app"),
+        json.optBoolean("replaced"), json.optBoolean("away"),
     )
 }
 
@@ -104,8 +109,21 @@ interface RoomGame {
     /** Lo que ordena a cada persona en un torneo, si las monedas no bastan. */
     val places: List<Int>? get() = coins
 
-    /** Lo que los demás le dirían en voz alta a un bot sobre qué hacer, en los juegos en los que unos ven lo que hacen otros. */
+    /**
+     * Lo que un bot no puede saber solo con su pantalla: lo que los demás le dirían en voz alta o la respuesta, que él decide si acierta.
+     */
     fun botHint(player: Int): JSONObject? = null
+
+    /** Sitios en los que juega un bot. No les toca dibujar, dar pistas ni nada que haya que decir en voz alta. */
+    var bots: Set<Int>
+        get() = emptySet()
+        set(_) = Unit
+
+    /** A quién se espera ahora, o nada si el juego avanza solo o ha terminado. */
+    val wait: Wait? get() = null
+
+    /** Se ha agotado el plazo de [wait]: sigue sin quienes faltan. Con [alone], ya no queda nadie delante. */
+    fun skip(alone: Boolean) = Unit
 }
 
 /** Sala a la que está unido este móvil. Todo se usa desde el hilo principal. */
@@ -124,6 +142,10 @@ abstract class Room {
     var offered by mutableStateOf(false)
         protected set
 
+    /** Se acaba el tiempo de alguien, o se ha dado por ausente a quien usa este móvil. */
+    var alarm by mutableStateOf<Alarm?>(null)
+        protected set
+
     private val handler = Handler(Looper.getMainLooper())
 
     protected fun onMain(delayMs: Long = 0, block: () -> Unit) {
@@ -138,6 +160,12 @@ abstract class Room {
     }
 
     abstract fun act(action: JSONObject)
+
+    /** Pide más tiempo. */
+    fun askMore() = act(JSONObject().put("room", "more"))
+
+    /** Avisa de que sigue aquí, aunque no haya jugado. */
+    fun here() = act(JSONObject().put("room", "here"))
 
     /** Cambia cómo se ve este jugador. */
     abstract fun introduce(profile: Profile)
@@ -157,6 +185,7 @@ class HostRoom(
 ) : Room() {
     private class Member(val id: String, var profile: Profile, var connection: Link?, val bot: Boolean = false, val app: Boolean = false) {
         var lastSent = ""
+        var lastAlarm: Alarm? = null
 
         /** Fotos que ya tiene. */
         val photos = mutableSetOf<String>()
@@ -187,6 +216,7 @@ class HostRoom(
 
     /** Los bots solo existen en este móvil. Juegan mientras dura la partida. */
     private var bots: BotTable? = null
+    private var deadlines: Deadlines? = null
     private var botCount = 0
 
     /** Quién puede entrar. */
@@ -291,6 +321,8 @@ class HostRoom(
             known.connection = connection
             known.change(profile.copy(name = freeName(profile.name, known)))
             known.lastSent = ""
+            known.lastAlarm = null
+            deadlines?.here(seats.indexOf(known))
             known.photos.clear()
             if (known.standIn) relieve(known)
             // Si era otra pestaña del navegador, que no vuelva a entrar y a echar a esta.
@@ -334,6 +366,7 @@ class HostRoom(
         val seat = seats.indexOf(member)
         if (seat < 0 || member.automatic || member.connection != null || member === host) return
         member.standIn = true
+        seatBots()
         bots?.add(seat, Bot(words = botWords))
         broadcast()
     }
@@ -341,8 +374,15 @@ class HostRoom(
     private fun relieve(member: Member) {
         member.standIn = false
         if (shown === member) shown = host
+        seatBots()
         bots?.remove(seats.indexOf(member))
     }
+
+    private fun seatBots() {
+        engine?.bots = seats.indices.filter { seats[it].automatic }.toSet()
+    }
+
+    private fun presence(seat: Int) = seats[seat].let { if (it.automatic) Presence.BOT else if (it === host || it.connection != null) Presence.HERE else Presence.OFFLINE }
 
     /** Le pide a alguien que siga con la sala desde su móvil. Solo sin partida, porque la partida vive en este. */
     fun offerHost(player: Int, invitation: Invitation?) {
@@ -423,6 +463,8 @@ class HostRoom(
         match++
         val started = create(seats.map { it.name })
         engine = started
+        seatBots()
+        deadlines = Deadlines(started, seats.map { it.name }, ::presence, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }, onChange = ::broadcast)
         val robots = seats.withIndex().filter { it.value.bot }.associate { it.index to Bot(words = botWords) }
         bots = BotTable(game, started, robots, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }) { seat, action -> act(seats[seat], action) }
         broadcast()
@@ -449,25 +491,43 @@ class HostRoom(
     private fun stopBots() {
         bots?.stop()
         bots = null
+        deadlines?.stop()
+        deadlines = null
         shown = host
     }
 
-    override fun act(action: JSONObject) = act(shown, action)
+    override fun act(action: JSONObject) = act(if (action.has("room")) host else shown, action)
 
     private fun act(member: Member, action: JSONObject) {
         val seat = seats.indexOf(member)
         if (seat < 0) return
+        when (action.optString("room")) {
+            "" -> if (!isAutomatic(seat, action)) deadlines?.acted(seat)
+            "more" -> return deadlines?.more(seat).also { broadcast() } ?: Unit
+            else -> return deadlines?.here(seat).also { broadcast() } ?: Unit
+        }
         // Un mensaje estropeado no puede cerrar la partida de todos.
         runCatching { engine?.act(seat, action) }
         broadcast()
     }
 
+    /** Lo que envía un móvil solo no indica que haya alguien delante. */
+    private fun isAutomatic(seat: Int, action: JSONObject): Boolean {
+        if (action.has("arrived") || action.has("timeUp")) return true
+        val view = engine?.view(seat) ?: return false
+        val auto = (view.optJSONObject("mini") ?: view).optJSONObject("auto") ?: return false
+        return auto.keys().asSequence().all { auto.get(it) == action.opt(it) }
+    }
+
     /** Envía a cada móvil lo que tiene que ver, si ha cambiado. */
     private fun broadcast() {
+        deadlines?.update()
+        val away = deadlines?.away.orEmpty().map(seats::get)
         val players = JSONArray(
             members.map {
                 JSONObject().put("name", it.name).put("online", it === host || it.automatic || it.connection != null).put("bot", it.automatic)
                     .put("avatar", it.profile.avatar.code).put("x", it.profile.handle).put("photo", it.photo).put("app", it.app)
+                    .put("replaced", it.standIn).put("away", it in away)
             },
         )
         val shared = members.filter { it.photo.isNotEmpty() }.associate { it.photo to it.profile.photo }
@@ -484,10 +544,16 @@ class HostRoom(
             val seat = seats.indexOf(looks)
             if (seat >= 0) message.put("view", engine?.view(seat)?.put("me", seat))
             val text = message.toString()
-            if (text == member.lastSent) return@forEachIndexed
-            member.lastSent = text
-            // El anfitrión pasa por el mismo formato que los demás para que no haya diferencias.
-            if (member === host) state = RoomState(JSONObject(text)) else member.connection?.send(text)
+            if (text != member.lastSent) {
+                member.lastSent = text
+                // El anfitrión pasa por el mismo formato que los demás para que no haya diferencias.
+                if (member === host) state = RoomState(JSONObject(text)) else member.connection?.send(text)
+            }
+            // Va aparte, para no volver a pintar la partida con cada aviso.
+            val alarm = seats.indexOf(member).takeIf { it >= 0 }?.let { deadlines?.alarm(it) }
+            if (alarm == member.lastAlarm) return@forEachIndexed
+            member.lastAlarm = alarm
+            if (member === host) this.alarm = alarm else member.connection?.send(JSONObject().put("alarm", alarm?.json(SystemClock.elapsedRealtime()) ?: JSONObject()))
         }
         bots?.update()
     }
@@ -572,6 +638,7 @@ class GuestRoom(
             message.has("offer") -> offered = message.getBoolean("offer")
             message.has("photo") -> decodePhoto(message.getString("data"))?.let { photos[message.getString("photo")] = it }
             message.has("moved") -> moved(message.getJSONObject("moved"))
+            message.has("alarm") -> alarm = message.getJSONObject("alarm").takeIf { it.has("kind") }?.let { Alarm(it, SystemClock.elapsedRealtime()) }
             else -> {
                 state = RoomState(message)
                 status = Status.CONNECTED
@@ -604,6 +671,7 @@ class GuestRoom(
     private fun retry() {
         if (closed) return
         connection = null
+        alarm = null
         if (state == null && !dialer.patient) {
             stop(Status.UNREACHABLE)
         } else {

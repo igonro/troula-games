@@ -69,6 +69,7 @@
     <string name="lobby_waiting">Aquí aparecerán los demás cuando entren.</string>
     <string name="lobby_add_bot">Añadir bot</string>
     <string name="lobby_bots_help">Añade bots para probar los juegos. Juegan solos.</string>
+    <string name="lobby_bots_skip">Con bots no salen juegos de dibujar o hablar.</string>
     <string name="view_as_bot">Ves la pantalla de %1$s y juegas por él</string>
     <string name="view_as_back">Volver a la tuya</string>
     <string name="lobby_choose_game">Elegir juego</string>
@@ -139,6 +140,7 @@
     <string name="access_closed_help">No entra nadie nuevo. Quien ya está dentro puede volver si se le corta la conexión.</string>
     <string name="access_was_public">Quien ya la haya visto en la lista todavía puede entrar. Para evitarlo, elige «Nadie más».</string>
     <string name="person_offline">Sin conexión</string>
+    <string name="person_away">Ausente</string>
     <string name="person_replaced">Un bot juega por él</string>
     <string name="person_x">Abrir @%1$s en 𝕏</string>
     <string name="person_x_unverified">Lo ha escrito él. Puede no ser su cuenta.</string>
@@ -180,6 +182,16 @@
     <string name="room_open_browser">Entrar desde el navegador</string>
     <string name="room_full">La sala está llena.</string>
     <string name="room_wait_game">Hay una partida en curso. Entrarás en la siguiente.</string>
+    <string name="alarm_away">Te hemos dado por ausente. Toca la pantalla para volver.</string>
+    <string name="alarm_left">Quedan %1$d s</string>
+    <string name="alarm_missing">Esperando a %1$s · %2$d s</string>
+    <string name="alarm_more">Más tiempo</string>
+    <string name="alarm_more_ready">Necesito más tiempo</string>
+    <string name="alarm_next">Seguimos dentro de %1$d s</string>
+    <string name="alarm_one">A %1$s le quedan %2$d s</string>
+    <string name="alarm_start">Empieza dentro de %1$d s</string>
+    <string name="alarm_yours">Te quedan %1$d s</string>
+    <string name="ready_wait">Empieza cuando todos estén listos.</string>
     <string name="room_waiting">Esperando a…</string>
     <string name="room_force_names">Continuar sin %1$s</string>
     <string name="room_force">Continuar sin los que faltan</string>

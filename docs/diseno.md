@@ -98,6 +98,34 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | Torneo | Podio después de cada prueba y la clasificación debajo. |
 | Trazo sospechoso | Un mismo dibujo en el cuaderno, con el color de cada persona a la vista. |
 
+## Nadie detiene la partida
+
+Cada juego de sala dice en `RoomGame.wait` a quién espera, cuánto y cómo (`Wait`), y en `skip` qué se hace si se agota. Todo lo demás lo lleva un único mecanismo en el móvil del anfitrión, `Deadlines`: no hay un temporizador por juego. Los `TableGame` ya lo tienen con su `pending` y su `force()`.
+
+| Espera | Plazo | Al agotarse |
+| --- | --- | --- |
+| Turno, voto, elegir en el tablero | 45 s | La jugada neutra del juego (`force`) o pasar |
+| Escribir | 90 s | Se sigue sin su respuesta |
+| Dibujar en Teléfono, guía o equipo de En clave | 150 s | Hoja en blanco o turno para el otro equipo |
+| Debate de La aldea y El impostor | 300 s | Se cuentan los votos que haya o se pasa a votar |
+| Decir si ha acertado (Pista única, El impostor, Trazo sospechoso) | 90 s | Cuenta como fallo |
+| «Continuar» del anfitrión en un resultado | 40 s (12 s si está ausente) | Se continúa |
+| «Listo» antes de una prueba | 20–60 s según lo que haya que leer; 15 s con más de la mitad lista | Empieza |
+
+- La cuenta atrás solo se ve al final (10 s, 15 s al escribir y 30 s al debatir), salvo en «Listo», que se ve siempre. Los juegos que ya enseñan su reloj no llevan otra (`silent`).
+- «Necesito más tiempo» suma 20 s una vez por persona a quien sigue leyendo. En los debates, cualquiera suma 60 s las veces que haga falta.
+- Quien deja pasar dos plazos seguidos sin tocar la pantalla queda «ausente» y se le esperan 5 s. Con cualquier toque vuelve, con su plazo entero. A quien pierde la conexión se le esperan 15 s.
+- En el Modo Esmorga, el movimiento y la celebración de una estrella avanzan solos, y el plazo para elegir minijuego cuenta desde que se quita el aviso.
+- Los bots marcan «Listo» en 1–3 s, pero no cuentan para la mitad: nunca meten prisa a las personas.
+- Sin nadie delante, las partidas sin límite de rondas terminan solas. Los juegos en los que todos esperarían para siempre tienen un final propio: en La ruleta se descubre el panel tras dos vueltas saltadas, en ¡Suéltala! acaba la ronda tras seis categorías sin soltar nada, En clave descubre palabras y en La aldea los lobos siempre atacan.
+- Con un solo móvil no hay plazos.
+
+`DeadlinesTest` prueba las reglas y `BotsTest` juega entera cada partida con personas que nunca tocan nada: el anfitrión, un invitado, los dos y todos.
+
 ## Bots
 
-En el vestíbulo, el anfitrión puede pulsar «🤖 Añadir bot» (también sale en la ficha y en la preparación de un juego si falta gente). Cada bot es un jugador más con nombre de robot, como «🤖 Lola». Solo existe en el móvil del anfitrión y nunca pasa por la red. Si la sala está llena de bots y entra una persona, el último bot le deja el sitio. En la partida, cada bot mira solo su propia vista (`RoomGame.view`) y manda una acción válida tras una pausa de 1 a 3 segundos, más larga en los juegos en los que se habla (`Bots.kt`). En los juegos de `ScreenBuilder` elige entre lo que la pantalla deja tocar. Las salas propias (El impostor, La aldea, Teléfono, Garabato, Pista única, En clave, Caos…) tienen una regla sencilla cada una: palabras de los mazos, garabatos al azar y votos al azar. En Houston, el bot astronauta «oye» la solución con `botHint` y a veces se equivoca; en Caos cooperativo, cada bot oye las órdenes que tocan a sus mandos. Desde el icono del robot de la cabecera, el anfitrión puede mirar la pantalla de un bot y jugar por él mientras el bot se queda quieto. `BotsTest` juega partidas enteras de todos los juegos de sala, con sus variantes, el Torneo, el Modo Esmorga y los minijuegos, con un reloj simulado.
+En el vestíbulo, el anfitrión puede pulsar «Añadir bot» (también sale en la ficha y en la preparación de un juego si falta gente). Cada bot es un jugador más que se llama «Bot Lola», «Bot Pepe»… Solo existe en el móvil del anfitrión y nunca pasa por la red. Para saber si alguien es un bot se mira el dato `bot`, nunca el nombre, y los nombres de las personas no admiten emojis (`cleanName`). Si la sala está llena de bots y entra una persona, el último bot le deja el sitio. En la partida, cada bot mira solo su propia vista (`RoomGame.view`) y manda una acción válida tras una pausa de 1 a 3 segundos, más larga en los juegos en los que se habla (`Bots.kt`). Cada bot tiene su habilidad, al azar entre 0,25 y 0,9: con ella varían sus reflejos (de 230 a 650 ms, con algún despiste de más de 700), lo que recuerda, lo que acierta y lo que tarda. Lo que no puede saber por su pantalla se lo da `botHint`, y él decide si acierta: las preguntas difíciles las falla más. En los juegos de `ScreenBuilder` elige entre lo que la pantalla deja tocar. Las salas propias (El impostor, La aldea, Teléfono, Garabato, Pista única, En clave, Caos…) tienen una regla sencilla cada una: palabras de los mazos, garabatos al azar y votos al azar.
+
+Hay cosas que un bot no puede hacer: dibujar algo que se entienda, hablar o juzgar lo que se dice (`PersonGames`). Si hay bots desde el principio, el Modo Esmorga y el Torneo no sacan esos juegos, salvo que no quede otro. Si un bot sustituye a alguien que se ha ido, siguen saliendo todos, pero dibujar, dar pistas, ser el infiltrado o ir en la nave rota entre las personas (`RoomGame.bots`), y el bot adivina desde su móvil si el juego lo permite o se queda fuera sin restar.
+
+En Houston, el bot astronauta «oye» la solución con `botHint` y a veces se equivoca; en Caos cooperativo, cada bot oye las órdenes que tocan a sus mandos. Desde el icono del robot de la cabecera, el anfitrión puede mirar la pantalla de un bot y jugar por él mientras el bot se queda quieto. `BotsTest` juega partidas enteras de todos los juegos de sala, con sus variantes, el Torneo, el Modo Esmorga y los minijuegos, con un reloj simulado.

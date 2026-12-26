@@ -40,6 +40,11 @@ class AvatarTest {
         assertEquals("troula", cleanHandle("@troula"))
         assertEquals("", cleanHandle("no vale"))
         assertEquals("Ana López", cleanName("  Ana\n\u202e  López "))
+        // Sin emojis, pero con todo lo que puede llevar un nombre.
+        assertEquals("Lola", cleanName("🤖 Lola ❤️👩🏽‍🚀🇪🇸"))
+        assertEquals("1", cleanName("1️⃣"))
+        assertEquals("", cleanName("🎉🎉"))
+        listOf("Xoán", "Begoña", "Mª José", "Núria Güell-Puig", "O'Neill", "Jose\u0301", "Ana 2").forEach { assertEquals(it, cleanName(it)) }
         val profile = Profile.from(JSONObject().put("name", " ").put("avatar", "x").put("x", "javascript:").put("photo", "A".repeat(MAX_PHOTO_LENGTH + 1)))
         assertEquals(Profile("?", Avatar.of("?")), profile)
     }

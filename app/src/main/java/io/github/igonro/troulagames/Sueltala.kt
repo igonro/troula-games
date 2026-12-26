@@ -10,6 +10,9 @@ private const val CATEGORY_SECONDS = 25
 /** Lo que tienen los demás para protestar por la última letra. */
 private const val DOUBT_SECONDS = 6
 
+/** Si no se suelta nada en tantas categorías seguidas, se acaba la ronda. */
+private const val QUIET_CATEGORIES = 6
+
 /** Todos a la vez: se dice en voz alta algo de la categoría y se suelta su inicial. Gana quien se queda sin letras. */
 class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random = Random, private val draw: () -> String) : TableGame(names, rounds) {
     private enum class Phase { PLAY, DISPUTE, RESULT }
@@ -24,6 +27,9 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
     private var last: Drop? = null
     private var doubtTicks = 0
     private var accuser = 0
+
+    /** Categorías seguidas en las que nadie ha soltado nada. */
+    private var quiet = 0
     private var moves = 0
     private var news = ""
     private var gains = emptyList<Int>()
@@ -36,6 +42,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         hands = names.map { POOL.toList().shuffled(random).take(HAND).toMutableList() }
         last = null
         news = ""
+        quiet = 0
         phase = Phase.PLAY
         change()
     }
@@ -47,6 +54,9 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
 
     override val unit get() = " puntos"
     override val pending get() = emptyList<Int>()
+
+    /** Decide cualquiera si valía la palabra. */
+    override val wait get() = if (phase == Phase.DISPUTE) Wait(step, everyone(), WRITE_SECONDS, Wait.Kind.GROUP, talk = true) else super.wait
     override val step get() = if (phase == Phase.DISPUTE) "$phase$moves" else "$phase$round"
     private val empty get() = hands.any { it.isEmpty() }
 
@@ -58,7 +68,8 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
             last = null
             if (empty) endRound()
         } else if (!empty && --ticks <= 0) {
-            change()
+            // Nadie encuentra nada con lo que les queda, o no hay nadie.
+            if (++quiet == QUIET_CATEGORIES) endRound() else change()
         }
     }
 
@@ -77,6 +88,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
                     // Puede haber cambiado justo mientras tocaba.
                     last = Drop(player, letter, action.optString("category", category))
                     doubtTicks = ticksIn(DOUBT_SECONDS)
+                    quiet = 0
                     moves++
                     news = ""
                 }
@@ -95,7 +107,16 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         }
     }
 
-    override fun force() = Unit
+    /** Sin acuerdo, se queda como estaba. */
+    override fun force() {
+        if (phase != Phase.DISPUTE) return
+        news = "No os habéis puesto de acuerdo, así que vale."
+        last = null
+        phase = Phase.PLAY
+        if (empty) endRound()
+    }
+
+    override fun skip(alone: Boolean) = if (phase == Phase.DISPUTE) force() else super.skip(alone)
 
     private fun endRound() {
         gains = prizes(hands.map { -it.size })

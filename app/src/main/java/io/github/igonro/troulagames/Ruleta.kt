@@ -90,10 +90,26 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     private val price get() = if (left(CONSONANTS)) VOWEL_PRICE else 0
     private fun left(letters: String) = panel.any { hidden(it) && bare(it) in letters }
 
+    /** Turnos seguidos que se han saltado. */
+    private var skipped = 0
+
     override val unit get() = " €"
     override val secret get() = false
     override val pending get() = if (phase == Phase.RESULT) emptyList() else listOf(active)
+    override val patience get() = if (phase == Phase.SOLVE) WRITE_SECONDS else TURN_SECONDS
     override val step get() = "$phase$moves"
+
+    /** Con pocas letras por salir ya se adivina el panel. Hasta entonces, se piden letras que probablemente estén. */
+    override fun botHint(player: Int): JSONObject? {
+        val missing = panel.filter(::hidden).map(::bare)
+        return when {
+            player != active -> null
+            phase == Phase.SPIN -> act((if (missing.size * 3 <= panel.count(Char::isLetter) || !left(CONSONANTS)) "solve" else "spin") to true)
+            phase == Phase.SOLVE -> act("answer" to panel)
+            phase == Phase.CONSONANT || phase == Phase.VOWEL -> missing.filter { it in if (phase == Phase.CONSONANT) CONSONANTS else VOWELS }.randomOrNull(random)?.let { act("letter" to "$it") }
+            else -> null
+        }
+    }
 
     override fun play(player: Int, action: JSONObject) {
         if (phase == Phase.RESULT) {
@@ -104,6 +120,7 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
             return
         }
         if (player != active) return
+        skipped = 0
         val letter = action.optString("letter").singleOrNull()
         when {
             action.has("back") && phase != Phase.CONSONANT -> phase = Phase.SPIN
@@ -169,7 +186,13 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     override fun force() {
-        if (phase != Phase.RESULT) lose("Se salta a ${names[active]}.")
+        if (phase == Phase.RESULT) return
+        lose("Se salta a ${names[active]}.")
+        // Nadie va a resolverlo.
+        if (++skipped >= 2 * names.size) {
+            news = "Se han saltado demasiados turnos."
+            phase = Phase.RESULT
+        }
     }
 
     /** La ruleta, con el gajo de doblar apagado si quien juega no tiene dinero. Solo se puede girar desde el móvil de quien juega. */
@@ -197,11 +220,11 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         val words = panel.split(' ')
         look("show")
         if (phase == Phase.RESULT) {
-            sound("hit", moves)
-            big("¡${names[active]} resuelve el panel!")
+            sound(if (skipped > 0) "pass" else "hit", moves)
+            big(if (skipped > 0) "Nadie resuelve el panel" else "¡${names[active]} resuelve el panel!")
             letters(words)
             hint(news)
-            ranking(player, "Dinero", names.indices.map { if (it == active) money[it] else 0 })
+            ranking(player, "Dinero", names.indices.map { if (it == active && skipped == 0) money[it] else 0 })
             between(player, "Siguiente panel")
             return
         }

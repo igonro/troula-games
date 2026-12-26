@@ -94,11 +94,16 @@ class CaosRoom(private val players: Int, private val drawNames: (Int) -> List<St
     private val goal get() = ORDERS_PER_PLAYER * players
 
     override val tickMs = TICK_MS
+    private val ready = mutableSetOf<Int>()
+
+    override val wait get() = if (phase == Phase.READY) Wait("ready$level", (0 until players) - ready, 30, Wait.Kind.READY) else null
+    override fun skip(alone: Boolean) = startLevel()
 
     private fun startLevel() {
         val each = (2 + level).coerceAtMost(MAX_CONTROLS)
         controls = drawNames(each * players).mapIndexed { index, name -> Control(index % players, name) }
         done = 0
+        ready.clear()
         orders = emptyList()
         repeat(players) { orders = orders + newOrder(it) }
         phase = Phase.PLAY
@@ -117,7 +122,11 @@ class CaosRoom(private val players: Int, private val drawNames: (Int) -> List<St
     }
 
     override fun act(player: Int, action: JSONObject) {
-        if (phase == Phase.READY && player == 0 && action.has("next")) startLevel()
+        if (phase == Phase.READY && action.has("ready")) {
+            ready += player
+            if (ready.size == players) startLevel()
+            return
+        }
         if (phase != Phase.PLAY) return
         val control = controls.filter { it.owner == player }.getOrNull(action.optInt("control", -1)) ?: return
         val value = action.optInt("value", -1)
@@ -150,7 +159,7 @@ class CaosRoom(private val players: Int, private val drawNames: (Int) -> List<St
         val view = JSONObject().put("phase", phase.name).put("level", level).put("hull", hull.coerceAtLeast(0))
             .put("fulfilled", fulfilled[player])
         when (phase) {
-            Phase.READY -> Unit
+            Phase.READY -> view.put("done", player in ready)
             Phase.PLAY -> {
                 val order = orders[player]
                 view.put("done", done).put("goal", goal)
@@ -187,7 +196,7 @@ fun CaosScreen(play: RoomPlay) {
         pinned = if (phase == "PLAY") ({ CurrentOrder(view.getJSONObject("order")) }) else null,
         actions = {
             when (phase) {
-                "READY" -> HostNext(play, R.string.start)
+                "READY" -> if (view.getBoolean("done")) Hint(stringResource(R.string.ready_wait)) else BigButton(stringResource(R.string.done), { play.send(JSONObject().put("ready", true)) })
                 "END" -> RoomEndActions(play)
             }
         },

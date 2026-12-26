@@ -70,6 +70,25 @@ class DibujaRoom(
     private val guessers get() = team.ifEmpty { names.indices.toList() } - drawer
     private val winners get() = guesses.filter { it.hit }.map { it.player }
 
+    /** Un bot adivina, pero no dibuja: su turno pasa a la siguiente persona. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (phase == Phase.DRAW && drawer in value && strokes.length() == 0 && value.size < names.size) nextTurn(false, played = false)
+        }
+
+    /** El tiempo se ve en la pantalla y lo lleva el móvil del anfitrión. Esto es por si está bloqueado o quien dibuja no está. */
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.DRAW -> Wait("draw$turn", listOf(drawer), DIBUJA_SECONDS + 3, silent = true)
+            Phase.RESULT -> nextWait("result$turn")
+            Phase.END -> null
+        }
+
+    override fun skip(alone: Boolean) = if (phase == Phase.DRAW) act(0, act("timeUp" to true)) else carryOn(alone)
+
+    override fun botHint(player: Int): JSONObject? = if (phase == Phase.DRAW && player in guessers && strokes.length() > 0) act("word" to word) else null
+
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (phase) {
@@ -83,7 +102,9 @@ class DibujaRoom(
                 } else if (player in guessers) {
                     guess(player, action.optString("guess").trim().take(MAX_GUESS))
                 }
-                if (winners.size == (if (team.isEmpty()) guessers.size else 1) || (isHost && action.has("timeUp"))) finishTurn()
+                // A los bots no se les espera.
+                val guessed = if (team.isEmpty()) winners.containsAll(peopleIn(guessers, bots)) else winners.isNotEmpty()
+                if (guessed || isHost && action.has("timeUp")) finishTurn()
             }
             Phase.RESULT -> if (isHost && (action.has("next") || action.has("finish"))) nextTurn(action.has("finish"))
             Phase.END -> Unit
@@ -109,8 +130,11 @@ class DibujaRoom(
         phase = Phase.RESULT
     }
 
-    private fun nextTurn(finish: Boolean) {
-        if (++turn == turns || finish) {
+    /** Con un solo turno, en el tablero, dibuja otra persona en lugar del bot. */
+    private fun nextTurn(finish: Boolean, played: Boolean = true) {
+        if (turns == 1 && !played) return
+        do turn++ while (turn != turns && drawer in bots && bots.size < names.size)
+        if (turn == turns || finish) {
             phase = Phase.END
             return
         }

@@ -166,6 +166,9 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
     override val pending get() = if (closed) emptyList() else names.indices.filter { results[it].size < challenges.size || onePhone && it !in seen }
     override val step get() = "solo"
 
+    /** Es lo que se da para cada una de las pruebas. */
+    override val patience get() = 40
+
     /** Cada prueba empieza de cero en la pantalla de quien la hace. */
     override fun stepFor(player: Int) = "$step${results[player].size}$closed"
     override fun standing() = results.map { if (spec.prize) it.sum() else if (it.size < challenges.size) Int.MIN_VALUE + it.size else -total(it) }
@@ -275,6 +278,10 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
     }
 
     override val pending get() = if (burnt) emptyList() else listOf(holder)
+
+    /** Más de lo que tarda en quemar. Solo se le quita a quien está ausente. */
+    override val patience get() = 40
+    override val ownClock get() = true
     override val secret get() = false
     override val step get() = "$burns-$passes-$burnt"
     override fun standing() = scores.map { it }

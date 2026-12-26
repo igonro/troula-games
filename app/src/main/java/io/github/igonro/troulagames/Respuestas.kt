@@ -70,6 +70,30 @@ class RespuestasRoom(
 
     private val truth get() = tidy(card.substringAfter(':'))
 
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.WRITE -> Wait("write$round", names.indices - answers.keys, WRITE_SECONDS)
+            Phase.VOTE -> Wait("vote$round", names.indices.filter(::mustVote), TURN_SECONDS + 15)
+            Phase.RESULT -> nextWait("result$round")
+            Phase.END -> null
+        }
+
+    override fun skip(alone: Boolean) = if (phase == Phase.RESULT) carryOn(alone) else act(0, act("force" to true))
+
+    override var bots = emptySet<Int>()
+
+    /** Trolas para los bots: respuestas de otras preguntas, que al menos suenan a respuesta. */
+    private var spare = -1 to emptyList<String>()
+
+    override fun botHint(player: Int): JSONObject? = when {
+        phase == Phase.VOTE -> act("truth" to options.indexOfFirst { it.authors.isEmpty() })
+        phase != Phase.WRITE || player !in bots -> null
+        else -> {
+            if (spare.first != round) spare = round to bots.map { tidy(draw().substringAfter(':')) }
+            act("answer" to spare.second[bots.indexOf(player).coerceIn(spare.second.indices)])
+        }
+    }
+
     override fun act(player: Int, action: JSONObject) {
         val force = player == 0 && action.has("force")
         when (phase) {

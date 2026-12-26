@@ -53,6 +53,25 @@ class AldeaRoom(private val names: List<String>, roles: List<AldeaRole>) : RoomG
     private fun role(player: Int) = game.roles[player]
     private val wolves get() = game.alive.filter { role(it) == AldeaRole.WOLF }
 
+    override val wait: Wait?
+        get() {
+            val key = "${game.phase}${game.night}-${game.alive.size}"
+            return when (game.phase) {
+                Phase.DEAL -> Wait(key, names.indices - ready, TURN_SECONDS)
+                Phase.NIGHT -> Wait(key, game.alive.filter { !slept(it) }, TURN_SECONDS + 15)
+                Phase.HUNTER -> Wait(key, listOfNotNull(hunter()), TURN_SECONDS)
+                Phase.DAY -> Wait(key, game.alive.filter { it !in choices }, TALK_SECONDS, talk = true)
+                Phase.DAWN, Phase.OUT -> nextWait(key)
+                Phase.VOTE, Phase.END -> null
+            }
+        }
+
+    override fun skip(alone: Boolean) {
+        // Los lobos siempre atacan. Si no, con ellos ausentes la partida no terminaría.
+        if (game.phase == Phase.NIGHT && wolves.none(choices::containsKey)) choices[wolves.first()] = targets(wolves.first()).random()
+        act(0, act((if (game.phase == Phase.DAWN || game.phase == Phase.OUT) "next" else "force") to true))
+    }
+
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         val next = isHost && action.has("next")

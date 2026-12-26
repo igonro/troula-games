@@ -42,6 +42,11 @@ class FrenteRoom(
         ticks = ticksIn(CLUE_SECONDS)
     }
 
+    override val wait: Wait?
+        get() = if (closed) null else if (over) nextWait("over") else Wait("clue$clue", listOf(giver), CLUE_SECONDS, silent = true)
+
+    override fun skip(alone: Boolean) = if (over) act(0, act("next" to true)) else missed()
+
     override fun act(player: Int, action: JSONObject) {
         when {
             over -> closed = player == 0 && action.has("next")

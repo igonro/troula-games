@@ -53,17 +53,33 @@ val RoomMinis = mapOf(
     Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
 ) + SoloMinis
 
-fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
+/** Juegos en los que hay que dibujar o decir algo en voz alta, así que un bot no puede hacerlo todo. */
+val PersonGames = TalkGames + setOf(Game.DIBUJA, Game.DIEZ, Game.ROSCO, Game.SUELTALA)
+
+/** Los minijuegos que tienen un protagonista. */
+private val StarringGames = setOf(Game.PALABRAS, Game.RONDAS, Game.FRENTE, Game.SINTONIA, Game.DIBUJA, Game.PREFIERES)
+
+/**
+ * A los [bots] no les toca dibujar ni dar pistas: lo hace una persona de su equipo o, si no puede, otra, y se van turnando.
+ */
+fun createRoomMini(esmorga: Esmorga, decks: Decks, bots: Set<Int> = emptySet()): RoomGame {
     val names = esmorga.names
-    val active = esmorga.active
-    val team = esmorga.side.members
-    val teams = esmorga.teams
+    val own = esmorga.side.members
+    val starring = bots.isNotEmpty() && esmorga.game in StarringGames
+    // Hace falta una pareja de personas. Si no la hay en ningún equipo, juegan todos contra todos.
+    val crew = if (esmorga.teams && starring) (listOf(own) + esmorga.sides.map { it.members }).firstOrNull { (it - bots).size > 1 } else own
+    val teams = esmorga.teams && crew != null
+    val team = crew ?: own
+    val people = (if (teams) team - bots else (own - bots).ifEmpty { names.indices - bots })
+    val active = if (!starring || esmorga.active in people || people.isEmpty()) esmorga.active else people[esmorga.played % people.size]
     val sides = esmorga.sideOf
     // Quienes van después de quien ha caído, en orden. Por equipos, solo los suyos.
     val others = List(names.size - 1) { (active + 1 + it) % names.size }.filter { !teams || it in team }
+    // Los que pueden dar pistas o vigilar.
+    val speakers = peopleIn(others, bots)
     return when (val game = esmorga.game) {
-        Game.PALABRAS -> RaceRoom(names, active, team, watcher = if (teams) -1 else others.random()) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
-        Game.RONDAS -> RaceRoom(names, active, team) { drawMime(decks) }
+        Game.PALABRAS -> RaceRoom(names, active, team, watcher = if (teams || speakers.size < 2) -1 else speakers.random(), bots = bots) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
+        Game.RONDAS -> RaceRoom(names, active, team, bots = bots) { drawMime(decks) }
         Game.BOMBA -> {
             val syllable = Random.nextBoolean()
             BombaRoom(names, active, syllable, List(BOMBS) { BoardFuse.random() }, sides) { drawBomba(decks, syllable) }
@@ -72,8 +88,8 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks): RoomGame {
         Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, ImpostorOptions(), decks).copy(singleVote = true))
         Game.ARTISTA -> ArtistaRoom(dealArtista(names, ArtistaOptions(laps = 1), decks))
         Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, BOARD_QUESTIONS, BOARD_QUESTION_SECONDS, sides = sides) { drawQuestion(decks) }
-        Game.FRENTE -> FrenteRoom(names, active, others, teams, cardTitle(decks.draw("temas", decks.themed(SimpleThemes))))
-        Game.SINTONIA -> SintoniaRoom(names, active, if (teams) others.take(1) else others, teams) { decks.draw("escalas", decks.cards(R.raw.escalas)) to (5..95).random() }
+        Game.FRENTE -> FrenteRoom(names, active, speakers, teams, cardTitle(decks.draw("temas", decks.themed(SimpleThemes))))
+        Game.SINTONIA -> SintoniaRoom(names, active, if (teams) speakers.take(1) else others, teams) { decks.draw("escalas", decks.cards(R.raw.escalas)) to (5..95).random() }
         Game.RESPUESTAS -> RespuestasRoom(names, 1, sides) { decks.draw("curiosidades", decks.cards(R.raw.curiosidades)) }
         Game.REBANO -> RebanoRoom(names, single = true) { decks.draw("rebano", decks.cards(R.raw.rebano)) }
         Game.CATEGORIAS -> CategoriasRoom(names, 1, BOARD_CATEGORIES, BOARD_CATEGORIES_SECONDS, sides) { count ->
@@ -93,11 +109,12 @@ class RaceRoom(
     private val active: Int,
     private val team: List<Int> = listOf(active),
     private val watcher: Int = -1,
+    override var bots: Set<Int> = emptySet(),
     private val draw: () -> String,
 ) : RoomGame {
     private val byTeams = team.size > 1
     private val watchers = if (byTeams) names.indices - team.toSet() else listOf(watcher)
-    private val guessers = if (byTeams) emptyList() else names.indices - active - watcher
+    private val guessers get() = if (byTeams) emptyList() else peopleIn(names.indices - active - watcher, bots)
     private var card = draw()
 
     /** Cartas que han salido. Las acciones dicen a cuál se refieren, por si dos personas tocan a la vez. */
@@ -111,6 +128,12 @@ class RaceRoom(
 
     override fun tick() {
         ticks--
+    }
+
+    override val wait: Wait? get() = if (ticks > 0) Wait("race", listOf(active), MINI_SECONDS, silent = true) else null
+
+    override fun skip(alone: Boolean) {
+        ticks = 0
     }
 
     private fun next() {
@@ -216,6 +239,9 @@ class BombaRoom(
 ) : RoomGame {
     private var prompt = draw()
     private var holder = first
+
+    /** Veces que ha cambiado de manos. */
+    private var passed = 0
     private var losers = emptyList<Int>()
     private var ticks = ticksIn(fuses.first())
 
@@ -224,6 +250,21 @@ class BombaRoom(
 
     override fun tick() {
         if (ticks > 0) ticks--
+    }
+
+    // Con la bomba en la mano no se avisa: ya tiene prisa. A quien no está, le explota o pasa de largo.
+    override val wait: Wait?
+        get() = when {
+            coins != null -> null
+            ticks == 0 -> nextWait("boom${losers.size}")
+            else -> Wait("${losers.size}-$passed", listOf(holder), TURN_SECONDS, silent = true)
+        }
+
+    override fun skip(alone: Boolean) = if (ticks == 0) act(0, act("next" to true)) else pass()
+
+    private fun pass() {
+        holder = (holder + 1) % names.size
+        passed++
     }
 
     override fun act(player: Int, action: JSONObject) {
@@ -238,7 +279,7 @@ class BombaRoom(
             }
             player != holder -> Unit
             action.has("change") -> prompt = draw()
-            action.has("pass") -> holder = (holder + 1) % names.size
+            action.has("pass") -> pass()
         }
     }
 
@@ -301,6 +342,11 @@ class PrefieresRoom(private val names: List<String>, private val active: Int, ca
 
     override val coins
         get() = if (closed) names.indices.map { if (it == active) sharedCoins(hits.size, names.size - 1) else if (it in hits) KNOWN_COINS else 0 } else null
+
+    override val wait: Wait?
+        get() = if (closed) null else if (shown) nextWait("result") else Wait("write", names.indices - choices.keys, TURN_SECONDS)
+
+    override fun skip(alone: Boolean) = act(0, act((if (shown) "next" else "force") to true))
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
@@ -372,6 +418,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
     /** Milisegundos que ha tardado cada persona, o [EARLY] si ha tocado antes de tiempo. */
     private val times = mutableMapOf<Int, Int>()
     private var closed = false
+    private var repeats = 0
 
     /** Los dos han tardado lo mismo: se repite. */
     private val tied get() = times.size == duelists.size && times.values.distinct().size == 1
@@ -381,6 +428,20 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = if (closed) names.indices.map { if (it == winner) 1 else 0 } else null
+
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.READY -> Wait("ready$repeats", duelists - ready, 30, Wait.Kind.READY)
+            Phase.END -> if (closed) null else nextWait("end$repeats")
+            // Lo lleva el reloj del juego.
+            Phase.WAIT, Phase.GO -> null
+        }
+
+    override fun skip(alone: Boolean) {
+        if (phase == Phase.READY) return act(0, act("force" to true))
+        // Dos ausentes empatarían siempre.
+        if (alone && tied) closed = true else act(0, act("next" to true))
+    }
 
     override fun tick() {
         if (phase != Phase.WAIT && phase != Phase.GO) return
@@ -413,6 +474,7 @@ class DuelRoom(private val names: List<String>, private val duelists: List<Int>,
                 if (tied) {
                     ready.clear()
                     times.clear()
+                    repeats++
                     phase = Phase.READY
                 } else {
                     closed = true

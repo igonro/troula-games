@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.igonro.troulagames.Esmorga.Phase
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.random.Random
 
 /** Modo Esmorga con un móvil por persona. Los minijuegos son las partidas de varios móviles de cada juego. */
 class EsmorgaRoom(
@@ -26,6 +27,54 @@ class EsmorgaRoom(
     private var mini: RoomGame? = null
 
     override val tickMs = MINI_TICK_MS
+
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            mini?.bots = value
+        }
+
+    /** Sin nadie que pueda hablar o dibujar, esos juegos no salen. */
+    private val playable get() = if (game.names.size - bots.size >= 2) games else (games - PersonGames).ifEmpty { games }
+
+    override fun botHint(player: Int) = mini?.botHint(player)
+
+    override val wait: Wait?
+        get() {
+            val key = "${game.turn}-${game.moves}-${game.phase}-${game.used}-${game.bonuses.size}-${game.played}"
+            mini?.let { return it.innerWait?.let { inner -> inner.copy(key = "$key-${inner.key}") } }
+            return when (game.phase) {
+                Phase.END, Phase.MINI, Phase.DUEL, Phase.QUIZ -> null
+                Phase.REWARD, Phase.BONUS -> nextWait(key)
+                // Avanzan solos cuando termina la animación en el móvil de quien juega. Esto es por si está bloqueado.
+                Phase.MOVE -> animation(key, walkMs(game.side.square, game.path, true))
+                Phase.PRIZE -> animation(key, PRIZE_MS)
+                // Primero se ve el aviso del minijuego.
+                Phase.GAME -> (NOTICE_MS.toInt() / 1000 + 1).let { Wait(key, listOf(game.active), TURN_SECONDS + it, away = AWAY_SECONDS + it) }
+                else -> Wait(key, listOf(game.active), TURN_SECONDS)
+            }
+        }
+
+    private fun animation(key: String, ms: Long) = ((ms / 1000).toInt() + 6).let { Wait(key, listOf(game.active), it, Wait.Kind.AUTO, silent = true, away = it) }
+
+    /** El tablero lo juega como un bot. */
+    override fun skip(alone: Boolean) {
+        val inner = mini
+        if (inner != null) {
+            inner.innerSkip(alone)
+            return finishMini()
+        }
+        act(
+            0,
+            when (game.phase) {
+                Phase.TURN -> act("roll" to true)
+                Phase.MOVE, Phase.PRIZE -> act("arrived" to game.moves)
+                Phase.SHOP, Phase.WITCH -> act("pass" to true)
+                Phase.REWARD, Phase.BONUS -> act("next" to true)
+                else -> esmorgaPlan(game, Random) ?: return
+            },
+        )
+    }
 
     override fun tick() {
         // Los que no llevan el tiempo en el anfitrión no hacen nada.
@@ -43,13 +92,13 @@ class EsmorgaRoom(
         val isHost = player == 0
         // El anfitrión puede jugar por quien haya perdido la conexión. Las monedas las reparte solo él.
         if (!isHost && (player != game.active || game.phase == Phase.REWARD || game.phase == Phase.BONUS)) return
-        game = game.act(action, games)
+        game = game.act(action, playable)
         mini = when (game.phase) {
             Phase.MINI -> createMini(game)
             Phase.DUEL -> DuelRoom(game.names, listOf(game.active, game.rivalPlayer))
             Phase.QUIZ -> createQuiz(game)
             else -> null
-        }
+        }?.also { it.bots = bots }
     }
 
     private fun finishMini() {

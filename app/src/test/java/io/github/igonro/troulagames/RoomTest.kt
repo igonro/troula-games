@@ -80,7 +80,7 @@ class RoomTest {
         host.addBot { listOf("Tortilla") }
         host.addBot { listOf("Tortilla") }
         host.removeBot(3)
-        waitFor("Leo ve al bot") { names(leo) == listOf("Ana", "Leo", "🤖 Lola") }
+        waitFor("Leo ve al bot") { names(leo) == listOf("Ana", "Leo", "Bot Lola") }
         assertTrue(leo.state!!.players.last().bot && leo.state!!.players.last().online)
 
         host.start(Game.TELEFONO) { TelefonoRoom(it) }
@@ -92,7 +92,23 @@ class RoomTest {
         waitFor("vuelve a la suya") { host.state?.you == 0 }
 
         host.endGame()
-        waitFor("el bot sigue en la sala") { names(leo) == listOf("Ana", "Leo", "🤖 Lola") && leo.state?.game == null }
+        waitFor("el bot sigue en la sala") { names(leo) == listOf("Ana", "Leo", "Bot Lola") && leo.state?.game == null }
+    }
+
+    @Test
+    fun everyoneHasToBeReadyInEveryPhone() {
+        openHost()
+        val leo = join("Leo")
+        waitFor("entra Leo") { names(host) == listOf("Ana", "Leo") }
+        host.start(Game.TELEFONO) { names -> ReadyRoom(names, "Teléfono", "Escribe y dibuja") { TelefonoRoom(names) } }
+        waitFor("ven la cuenta atrás") { host.alarm?.yours == true && leo.alarm?.more == true }
+        val until = leo.alarm!!.until
+        leo.askMore()
+        waitFor("tienen más tiempo") { leo.alarm!!.let { it.until > until + 15_000 && !it.more } && host.alarm!!.more }
+        host.act(act("ready" to true, "step" to "ready"))
+        waitFor("se espera a Leo") { host.alarm?.names == listOf("Leo") && !host.alarm!!.yours }
+        leo.act(act("ready" to true, "step" to "ready"))
+        waitFor("empieza y se quita el aviso") { leo.state?.view?.has("steps") == true && leo.alarm == null && host.alarm == null }
     }
 
     @Test
@@ -248,7 +264,7 @@ class RoomTest {
         waitFor("cambia de móvil") { gone && next?.status == Room.Status.CONNECTED }
         waitFor("Sol va detrás") { names(sol)?.first() == "Leo" && sol.status == Room.Status.CONNECTED }
         assertEquals(Access.PUBLIC, next!!.access)
-        assertEquals(listOf("Leo", "Sol"), names(next)!!.filter { !it.startsWith("🤖") })
+        assertEquals(listOf("Leo", "Sol"), next.state!!.players.filter { !it.bot }.map { it.name })
         assertEquals(1, next.state!!.players.count { it.bot })
     }
 }

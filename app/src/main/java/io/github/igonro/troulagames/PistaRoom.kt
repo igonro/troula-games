@@ -19,21 +19,60 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
     private var clues = emptyList<Clue>()
     private var hits = 0
     private var lastHit = false
-    private val guesser get() = round % names.size
+    private var guesser = 0
 
-    /** Con tres jugadores, cada persona da dos pistas para que no se queden en nada. */
-    private val cluesEach = if (names.size == 3) 2 else 1
+    /** Un bot no puede ni adivinar en voz alta ni dar una pista que sirva, así que se queda fuera mientras haya con quien jugar. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (phase != Phase.WRITE) return
+            if (guesser in value && clues.isEmpty()) chooseGuesser()
+            closeClues()
+        }
+    private val writers get() = peopleIn(names.indices - guesser, bots)
+
+    /** Siendo dos a escribir, cada persona da dos pistas para que no se queden en nada. */
+    private val cluesEach get() = if (writers.size <= 2) 2 else 1
+
+    private fun chooseGuesser() {
+        guesser = names.indices.map { (round + it) % names.size }.let { if (names.size - bots.size < 2) it.first() else it.first { player -> player !in bots } }
+    }
+
+    private fun closeClues(force: Boolean = false) {
+        if (!force && !clues.map { it.player }.containsAll(writers)) return
+        clues = discardRepeated(clues)
+        phase = Phase.REVIEW
+    }
+
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.WRITE -> Wait("write$round", writers - clues.map { it.player }.toSet(), WRITE_SECONDS)
+            Phase.REVIEW -> Wait("review$round", writers, TURN_SECONDS, Wait.Kind.GROUP, talk = true)
+            Phase.GUESS -> Wait("guess$round", writers, WRITE_SECONDS, Wait.Kind.GROUP, talk = true)
+            Phase.RESULT -> nextWait("result$round")
+            Phase.END -> null
+        }
+
+    override fun skip(alone: Boolean) {
+        when (phase) {
+            Phase.WRITE -> closeClues(force = true)
+            Phase.REVIEW -> phase = Phase.GUESS
+            Phase.GUESS -> {
+                lastHit = false
+                phase = Phase.RESULT
+            }
+            Phase.RESULT -> nextRound()
+            Phase.END -> Unit
+        }
+    }
 
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
-        val writes = player != guesser
+        val writes = player in writers
         when (phase) {
             Phase.WRITE -> {
                 if (writes && clues.none { it.player == player }) action.optJSONArray("clues")?.let { write(player, it) }
-                if (clues.size == (names.size - 1) * cluesEach || (isHost && action.has("force"))) {
-                    clues = discardRepeated(clues)
-                    phase = Phase.REVIEW
-                }
+                closeClues(force = isHost && action.has("force"))
             }
             Phase.REVIEW -> if (writes) {
                 val index = action.optInt("toggle", -1)
@@ -63,6 +102,7 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
         word = draw()
         clues = emptyList()
         phase = Phase.WRITE
+        chooseGuesser()
     }
 
     override fun view(player: Int): JSONObject {
@@ -75,10 +115,10 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
         when (phase) {
             Phase.WRITE -> {
                 val done = clues.map { it.player }.toSet()
-                view.put("cluesEach", cluesEach).put("done", player in done)
-                    .put("waiting", JSONArray(names.filterIndexed { index, _ -> index != guesser && index !in done }))
+                view.put("cluesEach", cluesEach).put("done", player in done || player != guesser && player !in writers)
+                    .put("waiting", JSONArray((writers - done).map(names::get)))
                     // Un cartel por cada uno de los que escriben, que se levanta en cuanto termina.
-                    .put("writers", JSONArray(names.indices.filter { it != guesser }.map { JSONObject().put("name", names[it]).put("seat", it).put("done", it in done) }))
+                    .put("writers", JSONArray(writers.map { JSONObject().put("name", names[it]).put("seat", it).put("done", it in done) }))
             }
             Phase.REVIEW -> if (!guesses) view.put("clues", cluesToJson(clues)) else view.put("count", clues.size)
             Phase.GUESS -> view.put("clues", cluesToJson(clues.filter { it.valid }))

@@ -17,7 +17,8 @@ class CaosTest {
 
     private fun view(player: Int = 0) = game.view(player)
     private fun phase() = view().getString("phase")
-    private fun next(player: Int = 0) = game.act(player, JSONObject().put("next", true))
+    private fun ready(player: Int) = game.act(player, JSONObject().put("ready", true))
+    private fun next() = repeat(players, ::ready)
     private fun panel(player: Int) = view(player).getJSONArray("panel").objects()
 
     /** Cumple la orden que lee [reader], esté donde esté el mando. */
@@ -36,17 +37,20 @@ class CaosTest {
     private fun expire(level: Int = 1) = repeat((orderMs(level) / game.tickMs).toInt()) { game.tick() }
 
     @Test
-    fun onlyTheHostStarts() {
-        next(player = 1)
+    fun everyoneHasToBeReady() {
+        ready(0)
+        ready(1)
+        ready(0)
         assertEquals("READY", phase())
-        next()
+        assertEquals(listOf(2), game.wait!!.seats)
+        ready(2)
         assertEquals("PLAY", phase())
     }
 
     @Test
     fun ordersAreDifferentAndNotAlreadyFulfilled() = repeat(50) {
         val game = CaosRoom(4) { count -> List(count) { "el mando $it" } }
-        game.act(0, JSONObject().put("next", true))
+        repeat(4) { game.act(it, JSONObject().put("ready", true)) }
         val views = List(4) { game.view(it) }
         val orders = views.map { it.getJSONObject("order") }
         assertEquals(4, orders.map { it.getString("name") }.toSet().size)

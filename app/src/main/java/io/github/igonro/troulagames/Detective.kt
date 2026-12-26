@@ -24,13 +24,22 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
     private var solved = 0
 
     override val pending get() = if (won == null) listOf(narrator) else emptyList()
+    override val patience get() = TALK_SECONDS
+    override val talks get() = true
+
+    /** Un bot no puede contestar a las preguntas. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (won == null) narrator = orderFrom(narrator, peopleIn(everyone(), value)).first()
+        }
     override val step get() = "$round${won != null}"
 
     override fun play(player: Int, action: JSONObject) {
         if (won != null) {
             if (player == 0 && action.has("next") && nextRound()) {
                 case = draw().split('|')
-                narrator = (narrator + 1) % names.size
+                narrator = orderFrom(narrator + 1, peopleIn(everyone(), bots)).first()
                 shown = 0
                 peeked = false
                 won = null

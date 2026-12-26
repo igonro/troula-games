@@ -128,7 +128,7 @@ fun ProfileScreen(settings: Settings, onBack: () -> Unit, onAvatar: () -> Unit) 
 @Composable
 fun NameField(settings: Settings) = OutlinedTextField(
     value = settings.playerName,
-    onValueChange = { settings.changePlayerName(it.take(MAX_NAME_LENGTH)) },
+    onValueChange = { settings.changePlayerName(nameLetters(it)) },
     modifier = Modifier.fillMaxWidth(),
     label = { Text(stringResource(R.string.connect_name)) },
     singleLine = true,

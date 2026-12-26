@@ -35,9 +35,18 @@ class SeriesRoom(
     private var match: RoomGame? = null
     private val current get() = bag[(round - 1) % bag.size]
 
+    /** Quienes ya saben a qué se juega. */
+    private val ready = mutableSetOf<Int>()
+
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            match?.bots = value
+        }
+
     override var onePhone = false
     private val table get() = match as? TableGame
-    override val pending get() = if (phase == Phase.PLAY) table?.pending.orEmpty() else emptyList()
+    override val pending get() = if (phase == Phase.PLAY) table?.pending.orEmpty() else if (phase == Phase.INTRO && !onePhone) everyone() - ready else emptyList()
     override val secret get() = table?.secret ?: false
     override val step get() = "$phase$round"
     override val unit get() = " puntos"
@@ -45,6 +54,37 @@ class SeriesRoom(
     /** El de la partida, porque hay juegos que cuentan segundos enteros. */
     override val tickMs get() = match?.tickMs?.takeIf { it > 0 } ?: MINI_TICK_MS
     override fun stepFor(player: Int) = table?.stepFor(player) ?: step
+
+    override fun botHint(player: Int) = match?.botHint(player)
+
+    override val wait: Wait?
+        get() = when {
+            over -> null
+            phase == Phase.PLAY -> match?.innerWait?.let { it.copy(key = "$step-${it.key}") }
+            // A la segunda ya saben cómo se juega.
+            phase == Phase.INTRO -> Wait(step, pending, if (round > bag.size) readSeconds(emptyList()) else readSeconds(current.steps + current.tagline), Wait.Kind.READY)
+            else -> nextWait(step)
+        }
+
+    override fun skip(alone: Boolean) {
+        when (phase) {
+            Phase.INTRO -> begin()
+            Phase.PLAY -> {
+                match?.innerSkip(alone)
+                settle()
+            }
+            Phase.TABLE -> act(0, act((if (alone && rounds == FREE_ROUNDS) "finish" else "next") to true))
+        }
+    }
+
+    private fun begin() {
+        ready.clear()
+        match = create(current.game).also {
+            (it as? TableGame)?.onePhone = onePhone
+            it.bots = bots
+        }
+        phase = Phase.PLAY
+    }
 
     override fun tick() {
         match?.tick()
@@ -54,9 +94,9 @@ class SeriesRoom(
     override fun play(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (phase) {
-            Phase.INTRO -> if (isHost && action.has("next")) {
-                match = create(current.game).also { (it as? TableGame)?.onePhone = onePhone }
-                phase = Phase.PLAY
+            Phase.INTRO -> {
+                if (action.has("ready")) ready += player
+                if (if (onePhone) action.has("next") else pending.isEmpty()) begin()
             }
             Phase.PLAY -> {
                 match?.act(player, action)
@@ -69,6 +109,7 @@ class SeriesRoom(
         }
     }
 
+    /** Las instrucciones no se las puede saltar uno por los demás: de eso ya se encarga el tiempo. */
     override fun force() {
         match?.act(0, act("force" to true))
         settle()
@@ -82,7 +123,7 @@ class SeriesRoom(
     }
 
     override fun view(player: Int): JSONObject {
-        val playing = match ?: return super.view(player)
+        val playing = match ?: return super.view(player).put("force", false)
         return act("phase" to "SERIES", "step" to step, "game" to current.game.name, "mini" to playing.view(player))
     }
 
@@ -91,10 +132,11 @@ class SeriesRoom(
         look("show")
         if (phase == Phase.INTRO) {
             hint(if (isLastRound) "¡Última $kind!" else kind.replaceFirstChar(Char::uppercase) + if (rounds == FREE_ROUNDS) " $round" else " $round de $rounds")
+            if (!onePhone) return readyCheck(current.title, current.tagline, current.steps, names, pending, player)
             big(current.title)
             hint(current.tagline)
             panel("Cómo se juega", current.steps.map { Line(it) })
-            if (player == 0) main("Jugar", act("next" to true)) else note("Empezará cuando lo diga ${names[0]}.")
+            main("Jugar", act("next" to true))
         } else {
             val winners = names.indices.filter { gains[it] == gains.max() }
             hint(current.title)

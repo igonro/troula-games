@@ -88,6 +88,17 @@ class CategoriasRoom(
 
     private fun blankAnswers() = List(names.size) { MutableList(size) { "" } }
 
+    /** El reloj se ve en la pantalla y lo lleva el móvil del anfitrión. Esto es por si está bloqueado. */
+    override val wait: Wait?
+        get() = when (phase) {
+            Phase.WRITE -> Wait("write$round", names.indices.toList(), seconds + 3, Wait.Kind.AUTO, silent = true)
+            Phase.REVIEW -> nextWait("review$round-$category")
+            Phase.RESULT -> nextWait("result$round")
+            Phase.END -> null
+        }
+
+    override fun skip(alone: Boolean) = if (phase == Phase.WRITE) act(0, act("timeUp" to true)) else carryOn(alone)
+
     override fun act(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (phase) {

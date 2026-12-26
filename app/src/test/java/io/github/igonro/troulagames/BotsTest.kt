@@ -24,28 +24,37 @@ class BotsTest {
 
     /**
      * Juega hasta el final. En el sitio 0 también hay un bot, y además hace lo que solo puede hacer el anfitrión cuando todo está
-     * parado: seguir, votar, avisar de que se acaba el tiempo o continuar sin los que faltan. Devuelve los minutos que ha durado.
+     * parado: seguir, votar, avisar de que se acaba el tiempo o continuar sin los que faltan. En los sitios de [idle] hay personas que
+     * nunca tocan nada: entonces nadie hace de anfitrión y son los plazos de la sala los que tienen que llevar la partida hasta el final.
      */
-    private fun play(game: Game, players: Int, options: RoomOptions, seed: Int): Long {
+    private fun play(game: Game, players: Int, options: RoomOptions, seed: Int, idle: Set<Int> = emptySet()) {
         val random = Random(seed)
         val names = List(players) { "P$it" }
         val engine = createRoomGame(game, names, options, decks)
         var now = 0L
         var order = 0L
         val timers = PriorityQueue<Timer>(compareBy<Timer> { it.at }.thenBy { it.order })
+        val robots = names.indices - idle
+        engine.bots = robots.toSet()
         lateinit var table: BotTable
+        var deadlines: Deadlines? = null
         var actions = 0
-        fun changed() = table.update()
+        fun changed() {
+            deadlines?.update()
+            table.update()
+        }
+        fun post(delay: Long, block: () -> Unit): () -> Unit {
+            val timer = Timer(now + delay, order++, block)
+            timers += timer
+            return { timer.cancelled = true }
+        }
+        if (idle.isNotEmpty()) deadlines = Deadlines(engine, names, { if (it in idle) Presence.HERE else Presence.BOT }, { now }, ::post, ::changed)
         table = BotTable(
             game,
             engine,
-            names.indices.associateWith { Bot(Random(seed * 100 + it)) { words } },
+            robots.associateWith { Bot(Random(seed * 100 + it)) { words } },
             clock = { now },
-            post = { delay, block ->
-                val timer = Timer(now + delay, order++, block)
-                timers += timer
-                ({ timer.cancelled = true })
-            },
+            post = ::post,
         ) { seat, action ->
             actions++
             engine.act(seat, action)
@@ -56,14 +65,15 @@ class BotsTest {
         var last = views()
         var since = 0L
         var nextTick = engine.tickMs.takeIf { it > 0 } ?: Long.MAX_VALUE
-        var nextHost = 2_000L
+        var nextHost = if (idle.isEmpty()) 2_000L else Long.MAX_VALUE
         var hostTries = 0
         changed()
         while (!finished(engine)) {
             val nextTimer = timers.peek()?.at ?: Long.MAX_VALUE
             now = minOf(nextTimer, nextTick, nextHost)
+            if (now == Long.MAX_VALUE) fail("$game con $players se ha parado: ${engine.view(0)}")
             when (now) {
-                nextTimer -> timers.poll().let { if (!it.cancelled) it.block() }
+                nextTimer -> timers.poll()!!.let { if (!it.cancelled) it.block() }
                 nextTick -> {
                     engine.tick()
                     nextTick = now + engine.tickMs
@@ -87,9 +97,8 @@ class BotsTest {
             }
             if (now > 4 * 3_600_000) fail("$game con $players no termina: ${engine.view(0)}")
         }
-        assertTrue("En $game con $players los bots no han hecho nada", actions > 0)
-        println("$game, $players jugadores, semilla $seed: ${now / 60_000} min, $actions jugadas")
-        return now / 60_000
+        if (idle.isEmpty()) assertTrue("En $game con $players los bots no han hecho nada", actions > 0)
+        println("$game, $players jugadores, semilla $seed${if (idle.isEmpty()) "" else ", sin tocar nada $idle"}: ${now / 60_000} min, $actions jugadas")
     }
 
     private fun finished(engine: RoomGame): Boolean {
@@ -173,5 +182,82 @@ class BotsTest {
         check(Game.ESMORGA, RoomOptions(Game.ESMORGA, esmorga = EsmorgaOptions(teams = 2, rounds = 2)), sizes = listOf(4), seeds = 1)
         check(Game.TORNEO, quick(Game.TORNEO, rounds = 4), sizes = listOf(2, 4))
         check(Game.MINIS, quick(Game.MINIS, rounds = 5), sizes = listOf(2, 4))
+    }
+
+    /** Alguien que nunca toca nada, sea o no el anfitrión, y nadie que toque nada: siempre se llega al final. */
+    private fun idle(options: RoomOptions, players: Int) = options.game!!.let { game ->
+        listOf(setOf(0), setOf(1), setOf(0, 1), (0 until players).toSet()).forEachIndexed { seed, idle -> play(game, players, options, seed + 1, idle) }
+    }
+
+    private fun idle(game: Game, rounds: Int = 1) = idle(quick(game, rounds), (game.minPlayers + 1).coerceAtMost(game.maxPlayers))
+
+    @Test
+    fun nobodyStopsATable() = listOf(Game.BINGO, Game.DADOS, Game.MALETA, Game.CARRERA, Game.FLORES, Game.SUELTALA, Game.CUANTO, Game.ORDEN, Game.ROSCO, Game.RULETA, Game.DETECTIVE, Game.PRINGA, Game.LINCE, Game.ABORDAJE, Game.TOCADO, Game.DIEZ)
+        .forEach { idle(it) }
+
+    @Test
+    fun nobodyStopsHouston() {
+        idle(Game.HOUSTON)
+        play(Game.HOUSTON, 3, quick(Game.HOUSTON, FREE_ROUNDS), seed = 1, idle = setOf(0, 1, 2))
+    }
+
+    @Test
+    fun nobodyStopsARoom() {
+        listOf(Game.TELEFONO, Game.PISTA, Game.RESPUESTAS, Game.CATEGORIAS, Game.CAOS, Game.DIBUJA, Game.ALDEA, Game.CODIGO, Game.ARTISTA, Game.IMPOSTOR, Game.PREGUNTAS, Game.GATILLO)
+            .forEach { idle(it, if (it in setOf(Game.ALDEA, Game.CODIGO, Game.ARTISTA, Game.IMPOSTOR)) FREE_ROUNDS else 1) }
+        idle(Game.REBANO, rounds = 3)
+        idle(quick(Game.REBANO, rounds = 3, variant = PAIRS), 4)
+        ImpostorMode.entries.forEach { idle(RoomOptions(Game.IMPOSTOR, TableOptions(FREE_ROUNDS), impostor = ImpostorOptions(it)), 5) }
+        idle(RoomOptions(Game.ARTISTA, TableOptions(2)), 5)
+    }
+
+    @Test
+    fun nobodyStopsTheBoard() {
+        idle(RoomOptions(Game.ESMORGA, esmorga = EsmorgaOptions(rounds = 4)), 4)
+        idle(RoomOptions(Game.ESMORGA, esmorga = EsmorgaOptions(teams = 2, rounds = 4)), 5)
+    }
+
+    @Test
+    fun nobodyStopsATournament() {
+        idle(quick(Game.TORNEO, rounds = 8), 4)
+        idle(quick(Game.MINIS, rounds = 5), 3)
+    }
+
+    /** Todos los minijuegos del tablero, uno a uno, con gente ausente en cada sitio. */
+    @Test
+    fun nobodyStopsAMinigame() {
+        val names = List(4) { "P$it" }
+        for (teams in listOf(0, 2)) for (active in names.indices) {
+            val start = startEsmorga(names, EsmorgaOptions(teams = teams)).let { it.copy(current = it.sideOf[active]) }
+            for (game in RoomMinis.keys) for (bots in listOf(emptySet(), setOf(active), setOf(0, 3))) {
+                val room = ReadyRoom(names, "", "") { createRoomMini(start.copy(game = game), decks, bots) }
+                room.bots = bots
+                var now = 0L
+                val timers = mutableListOf<Timer>()
+                var changes = 0
+                lateinit var deadlines: Deadlines
+                deadlines = Deadlines(room, names, { if (it in bots) Presence.BOT else Presence.HERE }, { now }, { delay, block ->
+                    Timer(now + delay, 0, block).also { timers += it }.let { timer -> { timers -= timer } }
+                }) {
+                    changes++
+                    deadlines.update()
+                }
+                deadlines.update()
+                while (room.coins == null) {
+                    val timer = timers.minByOrNull { it.at }
+                    val tick = (now / MINI_TICK_MS + 1) * MINI_TICK_MS
+                    if (timer != null && timer.at <= tick) {
+                        now = timer.at
+                        timers -= timer
+                        timer.block()
+                    } else {
+                        now = tick
+                        room.tick()
+                        deadlines.update()
+                    }
+                    if (now > 40 * 60_000) fail("$game no termina con $bots: ${room.view(0)}")
+                }
+            }
+        }
     }
 }

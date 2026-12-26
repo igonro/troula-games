@@ -44,6 +44,45 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
 
     override val coins get() = if (closed) names.indices.map { hiddenCoins(game.roles[it] != ImpostorRole.INNOCENT, game.groupWins) } else null
 
+    /** Un bot no habla, así que no puede fingir: si le ha tocado al repartir, se lo queda una persona. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (game.phase != Phase.DEAL || ready.any { it !in value }) return
+            val roles = game.roles.toMutableList()
+            for (bot in value) if (roles[bot] != ImpostorRole.INNOCENT) {
+                val person = names.indices.filter { it !in value && roles[it] == ImpostorRole.INNOCENT }.randomOrNull() ?: break
+                roles[person] = roles[bot]
+                roles[bot] = ImpostorRole.INNOCENT
+            }
+            game = game.copy(roles = roles, starter = peopleIn(names.indices.map { (game.starter + it) % names.size }, value).first())
+        }
+
+    override val wait: Wait?
+        get() {
+            val key = "${game.phase}${game.out.size}"
+            return when (game.phase) {
+                Phase.DEAL -> Wait(key, names.indices - ready, TURN_SECONDS)
+                // El espía juega contra un reloj, que ya se ve.
+                Phase.TALK -> if (game.mode == ImpostorMode.SPY) null else Wait(key, peopleIn(game.alive, bots), TALK_SECONDS, Wait.Kind.GROUP, talk = true)
+                Phase.VOTE -> Wait(key, listOf(0), TALK_SECONDS / 2, Wait.Kind.GROUP, talk = true)
+                Phase.OUT -> nextWait(key)
+                Phase.GUESS -> Wait(key, peopleIn(names.indices - game.out.last(), bots), WRITE_SECONDS, Wait.Kind.GROUP, talk = true)
+                Phase.END -> null
+            }
+        }
+
+    override fun skip(alone: Boolean) {
+        when (game.phase) {
+            Phase.DEAL -> act(0, act("force" to true))
+            Phase.TALK -> act(0, act("vote" to true))
+            // Si nadie marca a quién se echa, sale alguien al azar: así la partida termina.
+            Phase.VOTE -> game = if (game.mode != ImpostorMode.SPY) game.eliminate(game.alive.random()) else if (game.timeUp) game.guess(true) else game.resume()
+            Phase.GUESS -> game = game.guess(false)
+            Phase.OUT, Phase.END -> act(0, act("next" to true))
+        }
+    }
+
     override val tickMs = if (game.mode == ImpostorMode.SPY) 1000L else 0L
 
     override fun tick() {

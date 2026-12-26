@@ -24,7 +24,52 @@ class ArtistaRoom(private var game: Artista) : RoomGame {
 
     override val coins get() = if (closed) names.indices.map { hiddenCoins(it in game.fakes, !game.fakesWin) } else null
 
+    /** Un bot no dibuja ni finge: su turno se salta y, si le ha tocado fingir al repartir, se lo queda una persona. */
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            if (game.phase == Phase.DEAL && ready.none { it !in value }) {
+                val free = (names.indices - value - game.fakes).shuffled().iterator()
+                game = game.copy(fakes = game.fakes.map { if (it in value && free.hasNext()) free.next() else it }.toSet())
+            }
+            skipBots()
+        }
+
+    private fun skipBots() {
+        if (bots.size == names.size) return
+        while (game.phase == Phase.DRAW && game.player in bots) game = game.copy(draft = null).confirmStroke()
+    }
+
+    override val wait: Wait?
+        get() {
+            val key = "${game.phase}${game.turn}"
+            return when (game.phase) {
+                Phase.DEAL -> Wait(key, names.indices - ready, TURN_SECONDS)
+                Phase.DRAW -> Wait(key, listOf(game.player), TURN_SECONDS)
+                Phase.VOTE -> Wait(key, listOf(0), TALK_SECONDS / 2, Wait.Kind.GROUP, talk = true)
+                Phase.GUESS -> Wait(key, peopleIn(names.indices - game.accused!!, bots), WRITE_SECONDS, Wait.Kind.GROUP, talk = true)
+                Phase.END -> null
+            }
+        }
+
+    override fun skip(alone: Boolean) {
+        when (game.phase) {
+            Phase.DEAL -> act(0, act("force" to true))
+            Phase.DRAW -> game = game.copy(draft = null).confirmStroke()
+            // Si nadie marca a quién se acusa, se acusa a alguien al azar: así la partida termina.
+            Phase.VOTE -> game = game.accuse(names.indices.random())
+            Phase.GUESS -> game = game.guess(false)
+            Phase.END -> act(0, act("next" to true))
+        }
+        skipBots()
+    }
+
     override fun act(player: Int, action: JSONObject) {
+        play(player, action)
+        skipBots()
+    }
+
+    private fun play(player: Int, action: JSONObject) {
         val isHost = player == 0
         when (game.phase) {
             Phase.DEAL -> {

@@ -26,10 +26,18 @@ private val Handle = Regex("[A-Za-z0-9_]{1,15}")
 /** Saca el usuario de X de lo que se haya escrito o pegado, o nada si no puede serlo. */
 fun cleanHandle(text: String) = text.trim().substringAfter("x.com/").substringAfter("twitter.com/").substringBefore('?').trimEnd('/').removePrefix("@").takeIf(Handle::matches).orEmpty()
 
-/** Sin saltos de línea ni caracteres invisibles, que sirven para hacerse pasar por otro o descolocar la pantalla. */
-fun cleanName(text: String) = text.filter { it.category !in HiddenLetters }.replace(Regex("\\s+"), " ").trim().take(MAX_NAME_LENGTH)
+/** Lo que vale en un nombre: ni emojis ni caracteres invisibles, que sirven para hacerse pasar por otro o descolocar la pantalla. */
+fun nameLetters(text: String) = text.filter { it.category !in OtherSymbols && it !in VariationSelectors }.take(MAX_NAME_LENGTH)
 
-private val HiddenLetters = setOf(CharCategory.CONTROL, CharCategory.FORMAT, CharCategory.LINE_SEPARATOR, CharCategory.PARAGRAPH_SEPARATOR, CharCategory.PRIVATE_USE, CharCategory.UNASSIGNED)
+/** Lo mismo, sin espacios de más. */
+fun cleanName(text: String) = nameLetters(text.replace(Regex("\\s+"), " ").trim()).replace(Regex(" +"), " ").trim()
+
+/** Los emojis son casi todos parejas de [CharCategory.SURROGATE]. */
+private val OtherSymbols = setOf(
+    CharCategory.CONTROL, CharCategory.FORMAT, CharCategory.LINE_SEPARATOR, CharCategory.PARAGRAPH_SEPARATOR, CharCategory.PRIVATE_USE, CharCategory.UNASSIGNED,
+    CharCategory.SURROGATE, CharCategory.OTHER_SYMBOL, CharCategory.ENCLOSING_MARK,
+)
+private val VariationSelectors = '\uFE00'..'\uFE0F'
 
 /** Cómo se presenta alguien en una sala. [photo] es un JPEG en Base64, o nada si prefiere la cara de su personaje. */
 data class Profile(val name: String, val avatar: Avatar = Avatar.of(name), val handle: String = "", val photo: String = "") {
