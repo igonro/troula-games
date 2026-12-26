@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.42.0] - 2026-12-26
+
 ### ✨ Nuevo
 
 - Crea tu personaje en Tu perfil: 50 peinados, mechas, ojos, cicatrices, barbas, ropa, gorros y gafas. Es tu cara en todos los juegos, también si entras desde el navegador.
