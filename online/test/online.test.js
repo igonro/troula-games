@@ -154,3 +154,60 @@ test('un buzón caído no hace repetir lo que ya ha salido por otro', async t =>
   await sleep(1800)
   assert.strictEqual(net.long, 1)
 })
+
+/** Busca salas públicas y apunta las que se ven. */
+function search(t) {
+  const found = { rooms: [], ready: false }
+  const finder = Troula.search({ emit: (type, _, text) => { if (type === 'rooms') found.rooms = JSON.parse(text); else found.ready = !!text } })
+  t.after(() => finder.end())
+  return found
+}
+const advert = { code: 'A'.repeat(22), mailbox: '', host: 'Ana', avatar: '012', players: 2, max: 20, game: '' }
+
+test('las salas públicas aparecen y desaparecen', async t => {
+  Object.assign(net, { loss: 0, down: [], mute: [], long: 0 })
+  const host = open({ hosting: true })
+  t.after(() => host.end())
+  const found = search(t)
+  await until(() => found.ready && host.has('ready'))
+  host.announce(JSON.stringify(advert))
+  await until(() => found.rooms.length)
+  assert.deepStrictEqual(found.rooms, [advert])
+  // Al cambiar, se vuelve a anunciar enseguida.
+  host.announce(JSON.stringify({ ...advert, players: 3 }))
+  await until(() => found.rooms[0].players === 3, 4)
+  host.announce('')
+  await until(() => !found.rooms.length, 20)
+})
+
+test('los anuncios sin sentido no se muestran', async t => {
+  Object.assign(net, { loss: 0, down: [], mute: [], long: 0 })
+  const found = search(t)
+  const bad = ['no es json', '{}', { ...advert, code: '../../otro' }, { ...advert, players: -1 }, { ...advert, mailbox: 'x"y' }, { ...advert, host: ' ' }, { ...advert, game: 'x'.repeat(3000) }]
+  const hosts = bad.map((it, i) => {
+    const host = open({ hosting: true, code: 'mala' + i })
+    host.announce(typeof it === 'string' ? it : JSON.stringify(it))
+    t.after(() => host.end())
+    return host
+  })
+  const good = open({ hosting: true, code: 'buena' })
+  good.announce(JSON.stringify({ ...advert, host: 'x'.repeat(50) }))
+  t.after(() => good.end())
+  await until(() => hosts.every(it => it.has('ready')) && found.rooms.length)
+  await sleep(2500)
+  assert.deepStrictEqual(found.rooms.map(it => it.host), ['x'.repeat(20)])
+})
+
+test('al cerrar una sala ya no entra nadie, aunque otro la abra con el mismo código', async t => {
+  const { host, guest } = await pair(t)
+  host.end()
+  const next = open({ hosting: true })
+  t.after(() => next.end())
+  await until(() => guest.has('closed') && next.has('ready'))
+  const again = open({})
+  t.after(() => again.end())
+  await until(() => again.has('open') && next.has('open'))
+  next.send(next.peer(), 'hola')
+  await until(() => again.texts().includes('hola'))
+  assert.strictEqual(host.events.filter(it => it.type === 'open').length, 1)
+})

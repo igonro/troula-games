@@ -21,7 +21,7 @@ html, body { height: 100%; margin: 0; }
 body { background: #150938; color: #fff; font: 18px/1.45 system-ui, sans-serif; overflow: hidden; }
 main {
   min-height: 100%; max-width: 480px; margin: 0 auto; padding: 32px 24px; overflow: auto;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 16px; text-align: center;
 }
 main img { width: 160px; height: 160px; }
 .busy img { animation: float 2s ease-in-out infinite alternate; }
@@ -38,7 +38,13 @@ a.quiet { background: none; color: #fff; padding: 8px; }
 body.playing { background: #F5F2FC; }
 @media (prefers-color-scheme: dark) { body.playing { background: #130E29; } }
 iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-[hidden] { display: none; }
+#rooms { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 8px; }
+#rooms h2 { margin: 0; font-size: 20px; }
+#rooms small { color: #B6AED3; font-size: 13px; }
+#list { display: flex; flex-direction: column; gap: 8px; }
+#list a { max-width: none; padding: 10px 16px; text-align: left; background: #332A5C; color: #fff; }
+#list span { display: block; font-size: 14px; font-weight: normal; color: #D9CFFF; }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -46,6 +52,12 @@ iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
   <img src="icono.svg" alt="">
   <h1 id="title">Entrando en la sala…</h1>
   <p id="text" role="status"></p>
+  <section id="rooms" hidden>
+    <h2>Salas públicas</h2>
+    <p id="none"></p>
+    <div id="list"></div>
+    <small>En una sala pública puede entrar cualquiera, y los móviles se conectan directamente entre ellos.</small>
+  </section>
   <a id="download" href="https://github.com/igonro/troula-games/releases/latest" hidden>Descargar para Android</a>
   <a id="source" class="quiet" href="https://github.com/igonro/troula-games" hidden>Ver el proyecto</a>
 </main>
@@ -74,7 +86,7 @@ let hiddenAt = 0
 let lock = null
 
 /** Lo único que el juego puede guardar en este navegador. */
-const STORAGE = { localStorage: ['id', 'name'], sessionStorage: ['joined', 'boxes'] }
+const STORAGE = { localStorage: ['id', 'name', 'avatar', 'x', 'photo', 'usePhoto'], sessionStorage: ['joined', 'boxes'] }
 const area = name => { try { return window[name] } catch (_) { return null } }
 const saved = {}
 for (const [name, keys] of Object.entries(STORAGE)) {
@@ -137,6 +149,9 @@ addEventListener('message', e => {
     const [name, key, value] = message.store
     if (!Object.keys(STORAGE).includes(name) || !STORAGE[name].includes(key)) return
     try { area(name).setItem(key, value) } catch (_) { /* No cabe o no se permite. */ }
+  } else if (message.profile) {
+    // El juego solo puede abrir perfiles de X.
+    if (/^\w{1,15}$/.test(message.profile)) open('https://x.com/' + message.profile, '_blank', 'noopener')
   } else if (message.reload) location.reload()
   else if (message.app) {
     const path = `sala/${code}${mailbox ? '/' + mailbox : ''}`
@@ -164,6 +179,32 @@ document.addEventListener('visibilitychange', () => {
   }
 })
 
+/** Las salas a las que puede entrar cualquiera. Lo que llega lo ha escrito otra gente, así que solo se pinta como texto. */
+function showRooms() {
+  get('rooms').hidden = false
+  const none = text => { get('none').textContent = text }
+  none('Buscando salas…')
+  let ready = false
+  let count = 0
+  const explain = () => none(count ? '' : ready ? 'Ahora mismo no hay ninguna. Crea la primera desde la aplicación.' : 'No se puede conectar. Comprueba que tienes internet.')
+  setTimeout(explain, PATIENCE)
+  Troula.search({ mailbox, emit: (type, _, text) => {
+    if (type === 'ready') { ready = !!text; return }
+    const rooms = JSON.parse(text)
+    count = rooms.length
+    if (count) none('')
+    else explain()
+    get('list').replaceChildren(...rooms.map(it => {
+      const link = document.createElement('a')
+      link.href = `#${it.code}${it.mailbox ? '/' + it.mailbox : ''}`
+      const about = document.createElement('span')
+      about.textContent = `${it.game ? 'Jugando a ' + it.game : 'Eligiendo juego'} · ${it.players} de ${it.max}`
+      link.append('Sala de ' + it.host, about)
+      return link
+    }))
+  } })
+}
+
 function home(title, text) {
   get('cover').className = ''
   get('title').textContent = title
@@ -184,6 +225,7 @@ if (code) {
   home('Falta un trozo del enlace', 'Pide que te lo envíen otra vez y ábrelo entero.')
 } else {
   home('Troula Games', 'Juegos de fiesta para jugar con amigos y familia, juntos o a distancia. El anfitrión crea la sala con la aplicación y los demás entran con un enlace, sin instalar nada.')
+  showRooms()
 }
 addEventListener('hashchange', () => location.reload())
 </script>

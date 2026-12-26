@@ -26,6 +26,13 @@ const Troula = (() => {
   const WINDOW = 32
   const MAX_PEERS = 40
 
+  /** Donde se anuncian las salas públicas, sin cifrar. Cada anuncio se repite mientras la sala siga abierta. */
+  const PUBLIC = 'troula/publicas'
+  const ANNOUNCE = 5000
+  const FORGET = 16000
+  const MAX_ANNOUNCEMENT = 2000
+  const MAX_ROOMS = 50
+
   const encoder = new TextEncoder()
   const decoder = new TextDecoder()
   const random = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), it => (it % 36).toString(36)).join('')
@@ -312,13 +319,16 @@ const Troula = (() => {
    * Avisa con emit(type, peer, text) de: «ready», si hay algún buzón al que se llega (text «1») o no; «open», «message» y
    * «closed», de cada peer. Para un invitado solo hay uno, y al cerrarse hay que volver a entrar.
    */
-  return function Troula({ code, mailbox, hosting, emit }) {
+  function Troula({ code, mailbox, hosting, emit }) {
     const peers = new Map()
     let mailboxes = []
     let topic = ''
     let key = null
     let ready = false
     let ended = false
+    let ending = false
+    let announcement = ''
+    let announced = 0
     const me = random()
 
     const usable = () => mailboxes.filter(it => it.ready)
@@ -345,9 +355,10 @@ const Troula = (() => {
       if (ended) return
       const id = hosting ? frame.p : ''
       let peer = peers.get(id)
-      if (peer === null) return hosting && publish(topic + id, '{"g":1}', mailbox)
+      if (peer === null) return hosting && !ending && publish(topic + id, '{"g":1}', mailbox)
       if (!peer) {
-        if (!hosting || frame.n !== 1 || connected().length >= MAX_PEERS) return
+        // Al irse, no atiende a nadie más: puede que ya haya otro anfitrión con este código.
+        if (!hosting || ending || frame.n !== 1 || connected().length >= MAX_PEERS) return
         peer = add(id, topic + id)
       }
       if (frame.g) peer.end()
@@ -379,13 +390,19 @@ const Troula = (() => {
       const now = Date.now()
       mailboxes.forEach(it => it.tick(now))
       connected().forEach(([, peer]) => peer.tick(now))
+      if (announcement && !ending && now - announced >= ANNOUNCE) {
+        announced = now
+        // En un servidor propio con un buzón por sala no hay ninguno común.
+        usable().filter(it => !it.single).forEach(it => it.publish(PUBLIC, encoder.encode(announcement)))
+      }
     }
 
     Promise.all([sha('tema ' + code), sha('clave ' + code)]).then(async ([name, secret]) => {
       key = await crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['encrypt', 'decrypt'])
       if (ended) return
       topic = 'troula/' + Array.from(name.slice(0, 16), it => it.toString(16).padStart(2, '0')).join('') + '/'
-      const own = mailbox ? [mailbox.includes('/') ? mailbox : `${mailbox}/${topic}`] : []
+      const single = mailbox && !mailbox.includes('/')
+      const own = mailbox ? [single ? `${mailbox}/${topic}` : mailbox] : []
       mailboxes = own.concat(MAILBOXES).map(it => new Mailbox(it, hosting ? topic : topic + me, read, up => {
         changed()
         if (!up) return
@@ -395,6 +412,7 @@ const Troula = (() => {
           peer.pump()
         })
       }))
+      if (single) mailboxes[0].single = true
       // El invitado llama a la puerta con un mensaje vacío.
       if (!hosting) add('', topic).send('')
     })
@@ -409,6 +427,11 @@ const Troula = (() => {
         const peer = peers.get(id)
         if (peer) peer.close()
       },
+      /** Anuncia la sala con text, o deja de hacerlo si está vacío. */
+      announce(text) {
+        if (text !== announcement) announced = 0
+        announcement = text
+      },
       /** Tiempo sin saber nada del anfitrión. */
       get silence() {
         const peer = peers.get('')
@@ -416,6 +439,7 @@ const Troula = (() => {
       },
       /** Se despide de todos y lo deja todo cerrado. */
       end() {
+        ending = true
         const finish = () => {
           ended = true
           clearInterval(timer)
@@ -429,6 +453,54 @@ const Troula = (() => {
       },
     }
   }
+
+  /** Un anuncio puede haberlo escrito cualquiera: se queda solo con lo que se entiende, o con nada. */
+  function publicRoom(bytes) {
+    if (bytes.length > MAX_ANNOUNCEMENT) return null
+    try {
+      const { code, mailbox, host, avatar, players, max, game } = JSON.parse(decoder.decode(bytes))
+      const texts = [code, mailbox, host, avatar, game]
+      if (!texts.every(it => typeof it === 'string') || ![players, max].every(it => Number.isInteger(it) && it > 0 && it < 100)) return null
+      if (!/^[A-Za-z0-9]{22}$/.test(code) || !/^([\w.:/-]*\w)?$/.test(mailbox) || !host.trim()) return null
+      return { code, mailbox, host: host.trim().slice(0, 20), avatar: avatar.slice(0, 20), players, max, game: game.slice(0, 40) }
+    } catch (_) {
+      return null
+    }
+  }
+
+  /** Busca salas públicas. Avisa con emit de «ready», como en una sala, y de «rooms», con todas las que hay en text. */
+  Troula.search = ({ mailbox, emit }) => {
+    const rooms = new Map()
+    let ready = false
+    let shown = '[]'
+    let mailboxes = []
+    mailboxes = (mailbox && mailbox.includes('/') ? [mailbox] : []).concat(MAILBOXES).map(it => new Mailbox(it, PUBLIC, bytes => {
+      const room = publicRoom(bytes)
+      if (room && (rooms.has(room.code) || rooms.size < MAX_ROOMS)) rooms.set(room.code, { room, at: Date.now() })
+    }, changed))
+
+    function changed() {
+      const now = mailboxes.some(it => it.ready)
+      if (now !== ready) emit('ready', '', (ready = now) ? '1' : '')
+    }
+
+    const timer = setInterval(() => {
+      const now = Date.now()
+      mailboxes.forEach(it => it.tick(now))
+      rooms.forEach((it, code) => { if (now - it.at > FORGET) rooms.delete(code) })
+      const text = JSON.stringify(Array.from(rooms.values(), it => it.room))
+      if (text !== shown) emit('rooms', '', shown = text)
+    }, 1000)
+
+    return {
+      end() {
+        clearInterval(timer)
+        mailboxes.forEach(it => it.close())
+      },
+    }
+  }
+
+  return Troula
 })()
 
 if (typeof module !== 'undefined') module.exports = Troula
