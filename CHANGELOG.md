@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🐛 Correcciones
+
+- En las preguntas del Modo Esmorga, la respuesta correcta sale en verde y la fallada en rojo también en la aplicación.
+
 ## [0.43.0] - 2026-12-26
 
 ### ✨ Nuevo

@@ -600,8 +600,11 @@ fun StarQuizScreen(play: RoomPlay) {
         actions = {
             view.optJSONArray("options")?.strings()?.forEachIndexed { index, option ->
                 val right = view.has("answer") && option == view.getString("answer")
-                val marked = right || index == view.getInt("chosen")
-                SecondaryButton(if (right) "✓ $option" else if (marked) "✗ $option" else option, { play.send(JSONObject().put("choice", index)) }, enabled = marked || view.getBoolean("answers") && !view.has("answer"))
+                val mark = if (right) Mark.RIGHT else if (index == view.getInt("chosen")) Mark.WRONG else Mark.NONE
+                val open = view.getBoolean("answers") && !view.has("answer")
+                OptionCard(mark, enabled = open, { play.send(JSONObject().put("choice", index)) }, Modifier.heightIn(min = 52.dp).padding(12.dp, 8.dp)) {
+                    Text(option, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+                }
             }
             if (!judges) return@PlayScreen
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
