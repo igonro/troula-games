@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- Vega, uno de los personajes predefinidos, estrena rizos pelirrojos y ropa verde.
+
 ## [0.45.2] - 2026-12-28
 
 ### 🚀 Mejoras
