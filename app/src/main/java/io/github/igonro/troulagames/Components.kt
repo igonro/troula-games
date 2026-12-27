@@ -79,13 +79,6 @@ fun DetailScreen(title: String, onBack: () -> Unit, actions: (@Composable Column
 }
 
 @Composable
-fun BigButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    Button(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape) {
-        Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-    }
-}
-
-@Composable
 fun Panel(content: @Composable ColumnScope.() -> Unit) {
     Surface(Modifier.fillMaxWidth(), CardShape, MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(16.dp), Arrangement.spacedBy(12.dp), content = content)

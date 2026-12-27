@@ -2,6 +2,18 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Creador de personajes nuevo: más peinados, ropa y accesorios, cualquier color, detalles de la ropa aparte y pendientes en una oreja o en las dos. Tu personaje de antes se conserva.
+- Hay 16 personajes predefinidos para empezar. Puedes guardar los tuyos, pasárselos a otra persona en un archivo e importar los que te manden, también desde el navegador.
+- En el Modo Esmorga, al tocar el marcador se ve a todos por orden de turno y en qué puesto va cada uno.
+
+### 🚀 Mejoras
+
+- Los botones son más gruesos, se hunden al pulsarlos y llevan dibujos hechos a mano en lugar de emojis.
+- Con más de cuatro bandos, la cabecera del Modo Esmorga enseña a quien le toca y a los dos siguientes.
+- Las gafas quedan por debajo del flequillo.
+
 ### 🐛 Correcciones
 
 - En las preguntas del Modo Esmorga, la respuesta correcta sale en verde y la fallada en rojo también en la aplicación.

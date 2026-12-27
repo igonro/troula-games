@@ -10,11 +10,13 @@
   color-scheme: light dark;
   --primary: #4B2FBF; --on-primary: #fff; --background: #F5F2FC; --text: #1B1240; --soft: #5B5478;
   --panel: #fff; --strong-panel: #E4DEF5; --line: #D3CCE8; --error: #BA1A1A; --ink: #1B1240;
+  /* Los botones: el principal y los demás. */
+  --main: #FFCB3D; --second: #6242C2;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --primary: #BFA9FF; --on-primary: #1B1240; --background: #130E29; --text: #F1EDFF; --soft: #B6AED3;
-    --panel: #211A40; --strong-panel: #332A5C; --line: #3F3667; --error: #FFB4AB;
+    --panel: #211A40; --strong-panel: #332A5C; --line: #3F3667; --error: #FFB4AB; --second: #5B3DB8;
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,6 +27,7 @@ header {
   background: var(--background); display: flex; align-items: center;
   padding: env(safe-area-inset-top) 8px 0 16px; min-height: 44px; gap: 4px;
 }
+header.withbar { padding-left: 8px; padding-right: 2px; }
 header h1 { flex: 1; margin: 0; }
 .badge { width: 28px; height: 28px; margin-right: 6px; border-radius: 50%; background: var(--game); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 h1, h2, .big { font-family: Lilita, sans-serif; font-weight: normal; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
@@ -58,7 +61,19 @@ button {
   background: none; color: var(--text); border: 1px solid var(--soft); white-space: pre-line; overflow-wrap: anywhere;
   touch-action: manipulation; cursor: pointer;
 }
-button.main { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+/* Botón grueso que se hunde al pulsarlo. */
+.thick {
+  --face: var(--second); --shade: color-mix(in srgb, var(--face), #1B1240 50%);
+  background: var(--face); color: #fff; border: 0; border-radius: 16px; font: 18px/1.15 Lilita, sans-serif; min-height: 50px; padding: 8px 14px 9px; margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: inset 0 2.5px 0 #ffffff4d, 0 6px 0 var(--shade); transition: transform .07s, box-shadow .07s;
+}
+.thick:active, .thick:disabled { transform: translateY(4px); box-shadow: inset 0 2.5px 0 #ffffff26, 0 2px 0 var(--shade); }
+.thick.main { --face: var(--main); color: var(--ink); }
+.thick.move { --face: #2F62D6; }
+.thick.rival { --face: #C93B47; }
+.thick.add { --face: #26805D; }
+.pix { height: 1.05em; width: auto; image-rendering: pixelated; vertical-align: -.16em; flex: none; }
+.thick > .pix { height: 24px; }
 button.text { border: 0; color: var(--primary); min-height: 44px; }
 button.struck { text-decoration: line-through; }
 button.small { width: auto; min-height: 44px; }
@@ -158,20 +173,27 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes slam { from { transform: rotate(-20deg) scale(0); } }
 @keyframes shiver { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-.sides { display: grid; grid-template-columns: repeat(var(--per), minmax(0, 1fr)); gap: 4px; }
-.sides > div { display: flex; align-items: center; gap: 5px; padding: 4px; border: 2px solid transparent; border-radius: 12px; background: #2A2058; color: #fff; line-height: 1.2; }
-.sides > .turn { justify-content: flex-start; background: #4A3A8C; border-color: var(--side); }
-.sides > div > span:last-child { min-width: 0; display: flex; flex-direction: column; }
-.sides small { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sides b { font-size: 13px; white-space: nowrap; }
-.sides.many b { font-size: 11px; font-weight: normal; }
-.sides.many > div { gap: 3px; padding: 3px 1px 3px 2px; }
-.sides.many .ptoken { width: 20px; height: 20px; }
+.sides { flex: 1; min-width: 0; min-height: 0; padding: 0; border: 0; display: flex; gap: 3px; }
+.sides > span { flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; gap: 3px; padding-left: 3px; border: 2px solid transparent; border-radius: 11px; background: #1C1440; color: #fff; }
+.sides > .turn { background: #4A3A8C; border-color: var(--side); }
+.sides .ptoken { width: 26px; height: 26px; }
+.sides span span:last-child { display: flex; flex-direction: column; align-items: flex-start; }
+.sides b { font: bold 12px/15px system-ui, sans-serif; white-space: nowrap; }
+.sides > .rest { flex: 0 0 42px; justify-content: center; padding: 0; background: #4A3A8C; font-weight: bold; }
+.siderow { display: flex; align-items: center; gap: 10px; padding: 5px 8px; margin-bottom: 6px; border-radius: 11px; background: var(--strong-panel); }
+.siderow.turn { box-shadow: inset 0 0 0 2px var(--primary); }
+.siderow > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; white-space: pre-wrap; }
+.siderow i { font: bold 15px/28px system-ui, sans-serif; width: 38px; text-align: center; border-radius: 8px; }
+.siderow .p1 { background: #FFCB3D; color: var(--ink); } .siderow .p2 { background: #D9DEE8; color: var(--ink); } .siderow .p3 { background: #E8A86B; color: var(--ink); }
+.roundpill { position: absolute; left: 8px; top: 8px; padding: 6px 12px; border-radius: 99px; background: #241552D9; color: #fff; font-size: 14px; font-weight: 600; }
+.menu { position: relative; }
+.menu > div { position: absolute; right: 4px; top: 42px; z-index: 5; min-width: 200px; padding: 6px; border-radius: 14px; background: #2A2058; color: #fff; box-shadow: 0 6px 18px #0008; }
+.menu > div button { display: flex; align-items: center; gap: 10px; min-height: 46px; border: 0; color: inherit; text-align: left; }
 button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
-.offer { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border: 0; border-radius: 16px; background: #3B2A85; color: var(--text); text-align: left; font-weight: normal; }
-.offer i { font-style: normal; font-size: 26px; }
+.thick.offer { justify-content: flex-start; gap: 10px; padding: 6px 12px; text-align: left; }
+.offer > .pix { height: auto; width: 34px; }
 .offer > span, .pickgame > span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
-.offer small { font-size: 13px; }
+.offer small { font: 13px/1.25 system-ui, sans-serif; }
 .offer > b { white-space: nowrap; }
 .pickgame { display: flex; align-items: center; gap: 14px; padding: 16px; border: 0; color: var(--ink); text-align: left; font-weight: normal; }
 .pickgame b { font: 22px/1.2 Lilita, sans-serif; }
@@ -181,29 +203,78 @@ button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
 .figure { display: flex; flex-direction: column; align-items: center; align-self: center; width: 180px; gap: 6px; padding: 10px 10px 8px; border: 0; color: var(--ink); background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); font-size: 15px; }
 form .figure { margin: 0 auto 12px; }
 .figure img { width: 96px; height: 128px; }
-.figure img, .stage img, .samples img, .ptoken img, .photo img, .whois img, .sits { image-rendering: pixelated; }
+.figure img, .ptoken img, .photo img, .whois img, .sits { image-rendering: pixelated; }
 .ptoken img { width: 100%; height: 100%; border-radius: 50%; display: block; }
 .small { font-size: 14px; }
 .photo { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; background: var(--strong-panel); border: 3px solid transparent; font-size: 15px; }
 .photo.chosen { border-color: var(--primary); }
 .photo img, .photo > span { width: 72px; height: 72px; border-radius: 50%; background: #FFCB3D; color: var(--ink); font-size: 32px; line-height: 72px; }
-.stage { display: flex; align-items: center; gap: 12px; }
-.stage img { flex: none; width: 50%; height: 160px; padding: 10px 0; object-fit: contain; object-position: bottom; border-radius: 20px; background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); }
+/* El creador ocupa la pantalla justa: lo que se desplaza va por dentro. */
+.maker { display: flex; flex-direction: column; overflow: hidden; }
+.maker header { background: none; padding-left: 6px; min-height: 48px; }
+.maker header h1 { font-size: 24px; }
+.maker main { min-height: 0; padding: 4px 16px 12px; gap: 10px; }
+.maker main > :first-child { margin-top: 0; }
+.maker main > :last-child { margin-bottom: 0; }
+.stage { display: flex; gap: 12px; height: 164px; flex: none; }
+.stage > * { flex: 1; min-width: 0; }
+.stage .scene { display: flex; align-items: flex-end; justify-content: center; border-radius: 20px; background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); }
+.stage img:not(.pix) { width: 96px; height: 128px; margin-bottom: 16px; }
+.stage .hop { animation: hop .16s ease-out; }
+@keyframes hop { 40% { transform: translateY(-10px); } }
 .stage .mirrored { transform: scaleX(-1); }
-.stage > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; flex: none; scrollbar-width: none; }
-.tabs button { width: auto; flex: none; min-height: 40px; padding: 6px 14px; font-size: 15px; white-space: nowrap; }
-.wardrobe { display: flex; flex-direction: column; gap: 12px; }
-.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-.swatches button { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+.stage > :last-child { display: flex; flex-direction: column; gap: 5px; }
+.stage .thick { flex: 1; min-height: 0; margin-bottom: 5px; padding: 0 12px; justify-content: flex-start; font-size: 16px; }
+.parts { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 8px; }
+.parts button, .samples > button, .mini > button { min-height: 0; min-width: 0; padding: 4px; border: 0; border-radius: 14px; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; line-height: 1.25; }
+.parts span { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.parts small { font-weight: normal; font-size: 11px; color: var(--soft); white-space: nowrap; }
+.maker img, .import img { image-rendering: pixelated; }
+.wardrobe { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.wardrobe > .which { display: flex; align-items: center; }
+.which h2 { flex: 1; text-align: center; }
+.which small { font: 14px system-ui, sans-serif; color: var(--soft); }
+.which .next svg { transform: scaleX(-1); }
+.swatches { display: flex; align-items: center; justify-content: space-between; min-height: 36px; flex: none; }
+.swatches b { font-size: 14px; }
+.swatches b ~ button { width: 27px; min-height: 27px; }
+.swatches p { flex: 1; text-align: center; font-size: 14px; color: var(--soft); }
+.swatches button { width: 32px; min-height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; }
 .swatches .chosen { border: 4px solid var(--primary); }
-.samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px; }
-.samples button { min-height: 84px; padding: 4px; border: 3px solid transparent; border-radius: 14px; background: var(--panel); }
-.samples .chosen { border-color: var(--primary); background: var(--strong-panel); }
-.samples img { width: 54px; height: 72px; display: block; margin: 0 auto; }
-/* Los detalles de la cara no se distinguirían de cuerpo entero. */
-.close button { min-height: 72px; }
-.close img { width: 60px; height: 58px; object-fit: cover; object-position: top; }
+.swatches .free { background: conic-gradient(#f33, #ff3, #3f3, #3ff, #33f, #f3f, #f33); }
+.picker { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 12px; font-size: 14px; flex: none; }
+.picker input[type=range] { appearance: none; -webkit-appearance: none; margin: 0; width: 100%; height: 28px; min-height: 0; padding: 0; border: 0; background: var(--bar) center / 100% 14px no-repeat; border-radius: 14px; }
+.picker input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid #2B2036; }
+.picker input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #2B2036; }
+.ears { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: none; }
+.ears button { min-height: 40px; padding: 4px; border: 3px solid transparent; border-radius: 14px; background: var(--panel); font-size: 14px; }
+/* La barra va por fuera: haya o no, las casillas no se mueven ni cambian de tamaño. */
+.samples { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -16px; padding: 0 16px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: max-content; align-content: start; gap: 8px; scrollbar-gutter: stable both-edges; scrollbar-width: thin; }
+.samples > button, .mini > button { border: 3px solid transparent; }
+.samples > button { aspect-ratio: 1; align-self: start; }
+.samples .chosen, .ears .chosen, .mini .chosen { border-color: var(--primary); background: var(--strong-panel); }
+.people.samples { grid-auto-rows: calc((100% - 40px) / 6); }
+.mini { position: relative; min-height: 84px; }
+.mini > button { width: 100%; height: 100%; }
+.mini > button img:not(.pix) { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; }
+.mini > button .pix { height: 36px; }
+.mini > button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.mini .menu { position: absolute; top: 0; right: 0; }
+.mini .menu > button { width: 30px; min-height: 30px; font-size: 16px; background: var(--background) content-box; padding: 5px; }
+.mini .menu > div { top: 30px; min-width: 150px; }
+.mini:nth-child(4n + 1) .menu > div, .mini:nth-child(4n + 2) .menu > div { right: auto; left: 0; }
+.mini.low .menu > div { top: auto; bottom: 0; }
+.mini .plus { position: static; }
+.mini .plus > div { top: 4px; right: 4px; min-width: 220px; }
+.import { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 0 -16px; padding: 0 16px; }
+.import > * { flex: none; }
+.import > div { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-radius: 14px; background: var(--panel); }
+.import b { flex: 1; }
+.import .thick { width: auto; min-height: 42px; font-size: 16px; }
+.import img { width: 48px; height: 64px; }
+.modal { position: fixed; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0008; }
+.modal > form { width: 100%; max-width: 360px; margin: 0; padding: 20px; border-radius: 20px; background: var(--panel); display: flex; flex-direction: column; gap: 14px; }
+.toast { position: fixed; pointer-events: none; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 7; width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 20px; background: #2A2058; color: #fff; text-align: center; font-size: 15px; box-shadow: 0 4px 14px #0007; }
 .player { display: flex; align-items: center; gap: 12px; padding: 2px 0; min-height: 48px; border: 0; text-align: left; font-weight: normal; }
 .player .ptoken { width: 44px; height: 44px; }
 .player > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -307,21 +378,21 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* Fondos de mesa, iguales con los dos temas. El sombreado lateral los lleva hasta los bordes. */
 /* La mesa llega a todos los bordes: la cabecera, la franja de turno y los botones están sobre ella. */
-#app.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B) fixed; --edge: #123D2B; }
-#app.sea { background: linear-gradient(#1D5A8A, #0F2E4D) fixed; --edge: #0F2E4D; }
-#app.show { background: radial-gradient(circle at 50% 14%, #4F2D96, #24104F 55%, #12082A) fixed; --edge: #12082A; }
-#app.night { background: linear-gradient(#26346B, #0B1020) fixed; --edge: #0B1020; }
-#app.meadow { background: linear-gradient(#4C9A4E, #24572E) fixed; --edge: #24572E; }
-#app.wood { background: repeating-linear-gradient(#3A2212 0 2px, #6B452A 3px, #5C3A22 70px, #65412A 140px) fixed; --edge: #53331D; }
-#app.hall { background: radial-gradient(circle at 50% 14%, #9C2450, #5E1230 55%, #35081A) fixed; --edge: #35081A; }
-#app.slate { background: radial-gradient(circle, #335A4F, #26413A 60%, #1A2E29) fixed; --edge: #1A2E29; }
-#app.danger { background: radial-gradient(circle, #7E2320, #3B0E12 60%, #1B0709) fixed; --edge: #1B0709; }
-#app.felt, #app.sea, #app.show, #app.night, #app.meadow, #app.wood, #app.hall, #app.slate, #app.danger { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
+#app.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B) fixed; --edge: #123D2B; --second: color-mix(in srgb, #1C5A3F, #fff 20%); }
+#app.sea { background: linear-gradient(#1D5A8A, #0F2E4D) fixed; --edge: #0F2E4D; --second: color-mix(in srgb, #184A73, #fff 20%); }
+#app.show { background: radial-gradient(circle at 50% 14%, #4F2D96, #24104F 55%, #12082A) fixed; --edge: #12082A; --second: color-mix(in srgb, #24104F, #fff 20%); }
+#app.night { background: linear-gradient(#26346B, #0B1020) fixed; --edge: #0B1020; --second: color-mix(in srgb, #16204A, #fff 20%); }
+#app.meadow { background: linear-gradient(#4C9A4E, #24572E) fixed; --edge: #24572E; --second: color-mix(in srgb, #2F6B3A, #fff 20%); }
+#app.wood { background: repeating-linear-gradient(#3A2212 0 2px, #6B452A 3px, #5C3A22 70px, #65412A 140px) fixed; --edge: #53331D; --second: color-mix(in srgb, #53331D, #fff 20%); }
+#app.hall { background: radial-gradient(circle at 50% 14%, #9C2450, #5E1230 55%, #35081A) fixed; --edge: #35081A; --second: color-mix(in srgb, #5E1230, #fff 20%); }
+#app.slate { background: radial-gradient(circle, #335A4F, #26413A 60%, #1A2E29) fixed; --edge: #1A2E29; --second: color-mix(in srgb, #26413A, #fff 20%); }
+#app.danger { background: radial-gradient(circle, #7E2320, #3B0E12 60%, #1B0709) fixed; --edge: #1B0709; --second: color-mix(in srgb, #4A1216, #fff 20%); }
+#app.felt, #app.sea, #app.show, #app.night, #app.meadow, #app.wood, #app.hall, #app.slate, #app.danger { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --main: #FFD36B; --error: #FFB4AB; color: var(--text); }
 #app.sea { --soft: #CADDF0; }
 #app.show { --soft: #D9CCF5; } #app.night { --soft: #C8D2F0; } #app.meadow { --soft: #D5ECD0; }
 #app.wood { --soft: #EBD9C6; } #app.hall { --soft: #F3CFDB; } #app.slate { --soft: #C9DDD5; } #app.danger { --soft: #F4CDC8; }
-#app.console { background: linear-gradient(#242A32, #14181D) fixed; --edge: #14181D; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --error: #FFB4AB; color: var(--text); }
-#app.paper { background: linear-gradient(#FBF6EA, #F4ECD8) fixed; --edge: #F4ECD8; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
+#app.console { background: linear-gradient(#242A32, #14181D) fixed; --edge: #14181D; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --main: #7FD4FF; --second: #4A5563; --error: #FFB4AB; color: var(--text); }
+#app.paper { background: linear-gradient(#FBF6EA, #F4ECD8) fixed; --edge: #F4ECD8; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --second: #7A5A3A; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
 #app[class] header { background: transparent; }
 #app[class] footer { background: var(--edge); }
 #app[class] footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(#0000, var(--edge)); pointer-events: none; }
@@ -480,7 +551,8 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .chip small { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ptoken { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
 .ptoken.me { border: 3px solid var(--primary); }
-.chip .ptoken.crown::before { content: '👑'; position: absolute; top: -14px; font-size: 13px; }
+.tokened { position: relative; }
+.tokened .pix { position: absolute; top: -9px; left: 9px; height: 12px; }
 .everyone { display: flex; flex-direction: column; gap: 8px; }
 .everyone .who { display: flex; align-items: center; gap: 10px; }
 .everyone .who > :nth-child(2) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -735,7 +807,7 @@ button.seated { background: none; color: inherit; font: inherit; min-height: 0; 
 <script>
 'use strict'
 // Textos y juegos de la aplicación, que rellena el móvil anfitrión.
-const { t, games, codes, pens, ideas, limits, version, icons, party, looks, island, sounds } = /*DATA*/null
+const { t, games, codes, pens, ideas, limits, version, icons, party, looks, island, sounds, pixels } = /*DATA*/null
 
 // ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
 
@@ -785,16 +857,31 @@ const f = (text, ...args) => text.replace(/%(\d)\$[sd]/g, (_, n) => args[n - 1])
 const plural = (forms, n) => f(forms[n === 1 ? 0 : 1], n)
 const list = (forms, names) => f(forms[names.length === 1 ? 0 : 1], names.join(', '))
 
-const hint = text => h('p', { class: 'hint' }, text)
-const big = text => h('h2', { class: 'big' }, text)
+const hint = text => h('p', { class: 'hint' }, pixelated(text))
+const big = text => h('h2', { class: 'big' }, pixelated(text))
 const title = text => h('h2', null, text)
 const panel = (...children) => h('div', { class: 'panel' }, children)
 /** Opción para elegir. Con mark «right» o «wrong» lleva también un icono, para no depender del color. */
 const option = (mark, props, ...children) => h(props.onclick ? 'button' : 'div', { ...props, class: `option ${mark} ${props.class || ''}` },
   mark === 'right' ? icon('CHECK', 28, t.mark_right) : mark === 'wrong' && icon('CLOSE', 28, t.mark_wrong), children)
 const card = text => h('div', { class: 'card' }, big(text))
-const button = (text, onclick, props) => h('button', { onclick, ...props }, text)
-const mainButton = (text, onclick, disabled) => button(text, onclick, { class: 'main', disabled })
+/** Dibujos de píxeles que se ven en lugar de algunos emojis. */
+const pix = name => h('img', { class: 'pix', src: drawing(name).url, alt: '' })
+const EMOJIS = new RegExp(Object.keys(pixels).join('|'), 'g')
+/** Un texto con sus emojis dibujados. */
+const pixelated = text => {
+  if (typeof text !== 'string') return text
+  const parts = [], found = [...text.matchAll(EMOJIS)]
+  let at = 0
+  for (const it of found) { parts.push(text.slice(at, it.index), h('img', { class: 'pix', src: drawing(pixels[it[0]]).url, alt: it[0] })); at = it.index + it[0].length }
+  return found.length ? [...parts, text.slice(at)] : text
+}
+/** Botón grueso, salvo los que son solo texto. En props, icon es uno de los dibujos «ui». */
+const button = (text, onclick, { icon, ...props } = {}) => {
+  const plain = /\b(text|help|flat)\b/.test(props.class || '')
+  return h('button', { onclick, ...props, class: plain ? props.class : 'thick ' + (props.class || '') }, icon && pix('ui.' + icon), plain || !pixels ? text : h('span', null, pixelated(text)))
+}
+const mainButton = (text, onclick, disabled, icon) => button(text, onclick, { class: 'main', disabled, icon })
 const choice = (text, onclick, chosen) => button(text, onclick, { class: chosen ? 'main' : '' })
 const field = (label, value, maxlength, oninput, props) => h('label', null, label, h('input', {
   type: 'text', value, maxlength, autocomplete: 'off', enterkeyhint: 'done',
@@ -805,26 +892,76 @@ const bar = (value, max) => h('div', { class: 'bar' }, h('div', { style: `width:
 
 // ——— Personajes: los mismos dibujos y colores que en Avatar.kt ———
 
-const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const NIGHT = '#2A1A4A'
-const WHITE_CLOTH = '#F4F0E6'
 const layers = {}
 for (const line of looks.drawings.split('\n').filter(Boolean)) {
   const [name, x, y, rows] = line.split(' ')
   layers[name] = { x: +x, y: +y, rows }
 }
-const slotOf = Object.fromEntries(looks.features.map((it, i) => [it.name, i]))
-const pick = (code, feature) => DIGITS.indexOf(code[slotOf[feature]])
-const withPick = (code, feature, value) => code.slice(0, slotOf[feature]) + DIGITS[value] + code.slice(slotOf[feature] + 1)
-const validLook = code => typeof code === 'string' && code.length === looks.features.length && looks.features.every(it => pick(code, it.name) >= 0 && pick(code, it.name) < it.options)
+/** De cada rasgo, dónde va en el código. Las opciones ocupan dos cifras y los colores, seis. */
+const features = {}
+let codeLength = 0
+for (const it of looks.features) {
+  features[it.name] = { ...it, start: codeLength, length: it.colors ? 6 : 2 }
+  codeLength += it.colors ? 6 : 2
+}
+const PLAIN_LOOK = '0'.repeat(codeLength)
+const slice = (code, name) => code.slice(features[name].start, features[name].start + features[name].length)
+/** El número de una opción o un color como «#ff0000». */
+const pick = (code, name) => features[name].colors ? '#' + slice(code, name) : parseInt(slice(code, name), 36)
+const withPick = (code, name, value) => {
+  const { start, length } = features[name], text = typeof value === 'string' ? value.replace('#', '') : value.toString(36).padStart(2, '0')
+  return code.slice(0, start) + text.toLowerCase() + code.slice(start + length)
+}
+const validLook = code => typeof code === 'string' && code.length === codeLength && /^[0-9a-z]+$/.test(code) &&
+  looks.features.every(it => it.colors ? /^[0-9a-f]{6}$/.test(slice(code, it.name)) : it.options.includes(pick(code, it.name)))
+/** Hasta la 0.43 había una letra por rasgo y los colores eran de una lista. */
+function oldLook(code) {
+  const digits = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', names = looks.features.map(it => it.name).filter(it => !['BEARD_COLOR', 'TRIM_COLOR', 'EAR_SIDE'].includes(it))
+  if (typeof code !== 'string' || code.length !== names.length) return null
+  let look = PLAIN_LOOK
+  names.forEach((name, i) => {
+    const value = digits.indexOf(code[i]), colors = name === 'EYE_COLOR' ? looks.old.eyes : ['HAIR_COLOR', 'STREAK_COLOR'].includes(name) ? looks.old.hair : looks.old.cloth
+    look = withPick(look, name, features[name].colors ? colors[value] || '#000000' : Math.max(0, value))
+  })
+  look = withPick(withPick(look, 'BEARD_COLOR', pick(look, 'HAIR_COLOR')), 'TRIM_COLOR', pick(look, 'TOP_COLOR') === looks.old.cloth[8].toLowerCase() ? looks.old.cloth[5] : features.TRIM_COLOR.colors[0])
+  return validLook(look) ? look : null
+}
 /** Al azar, pero sin exagerar: la mayoría no lleva sombrero, gafas ni barba. */
 function randomLook() {
-  const roll = count => Math.floor(Math.random() * count)
-  return looks.features.map(({ name, options }) => {
-    if (name === 'HAIR_COLOR' && roll(4)) return DIGITS[roll(7)]
-    const plain = ['HAT', 'GLASSES', 'MARK', 'EARRING', 'STREAK'].includes(name) ? roll(4) > 0 : name === 'BEARD' && roll(5) > 0
-    return DIGITS[plain ? 0 : roll(options)]
-  }).join('')
+  const any = list => list[Math.floor(Math.random() * list.length)]
+  let look = PLAIN_LOOK
+  for (const { name, options, colors } of looks.features) {
+    if (['HAT', 'GLASSES', 'MARK', 'EARRING', 'STREAK', 'BEARD'].includes(name) && Math.random() < 0.75) continue
+    look = withPick(look, name, name === 'HAIR_COLOR' && Math.random() < 0.75 ? any(looks.old.hair.slice(0, 7)) : name === 'BEARD_COLOR' ? pick(look, 'HAIR_COLOR') : any(colors || options))
+  }
+  return look
+}
+const BALD = 50
+const coversLegs = code => looks.onePiece.includes(pick(code, 'TOP'))
+/** Si alguna vista de un dibujo se pinta con unas letras, que son las de un color. */
+const uses = (name, letters) => ['down', 'side', 'up'].some(view => layers[`${name}.${view}`] && letters.test(layers[`${name}.${view}`].rows))
+/** Por qué no se puede cambiar algo ahora mismo, o nada. */
+function blocked(code, name) {
+  const bald = pick(code, 'HAIR') === BALD
+  switch (name) {
+    case 'HAIR_COLOR': return bald && t.avatar_no_hair_color
+    case 'STREAK': return bald && t.avatar_no_hair
+    case 'STREAK_COLOR': return !pick(code, 'STREAK') && t.avatar_no_streak
+    case 'EYE_COLOR': return !uses('eyes' + pick(code, 'EYES'), /[Ee]/) && t.avatar_no_iris
+    case 'BEARD_COLOR': return !pick(code, 'BEARD') && t.avatar_no_beard
+    case 'TRIM_COLOR': return !uses('top' + pick(code, 'TOP'), /[Uu]/) && t.avatar_no_trim
+    case 'LEGS': case 'LEGS_COLOR': return coversLegs(code) && t.avatar_no_legs
+    case 'HAT_COLOR': return !pick(code, 'HAT') ? t.avatar_no_hat : !uses('hat' + pick(code, 'HAT'), /[Gg]/) && t.avatar_no_hat_color
+  }
+}
+/** Sin lo que no se ve, para saber si dos son iguales. */
+function visibleLook(code) {
+  const hidden = []
+  if (pick(code, 'HAIR') === BALD) hidden.push('HAIR_COLOR', 'STREAK', 'STREAK_COLOR')
+  for (const [shape, detail] of [['STREAK', 'STREAK_COLOR'], ['BEARD', 'BEARD_COLOR'], ['HAT', 'HAT_COLOR'], ['EARRING', 'EAR_SIDE']]) if (!pick(code, shape)) hidden.push(detail)
+  if (coversLegs(code)) hidden.push('LEGS', 'LEGS_COLOR')
+  return hidden.reduce((look, name) => withPick(look, name, features[name].colors ? '#000000' : 0), code)
 }
 
 /** Recorre los píxeles de un dibujo. Un número delante de una letra es cuántas veces se repite. */
@@ -852,28 +989,38 @@ const drawings = {}
 function avatarDrawing(code, view = 'down', pose = 'STAND') {
   const key = code + view + pose
   if (drawings[key]) return drawings[key]
-  const look = name => pick(code, name), hair = 'hair' + look('HAIR')
+  const look = name => pick(code, name), hair = 'hair' + look('HAIR'), covered = coversLegs(code)
   const palette = hairColor => {
-    const color = name => looks.features[slotOf[name]].colors[look(name)]
-    const [skin, top, legs, hat] = [color('SKIN'), color('TOP_COLOR'), color('LEGS_COLOR'), color('HAT_COLOR')]
-    const dyed = looks.features[slotOf.HAIR_COLOR].colors[look(hairColor)]
-    const trim = top === WHITE_CLOTH ? '#3E7BFA' : looks.colors.W
+    const skin = looks.skins[look('SKIN')], shade = mix(skin, '#8A3A3A', 0.28), dyed = look(hairColor), top = look('TOP_COLOR'), trim = look('TRIM_COLOR'), legs = look('LEGS_COLOR'), hat = look('HAT_COLOR'), eyes = look('EYE_COLOR')
     return {
-      ...looks.colors, S: skin, s: mix(skin, '#8A3A3A', 0.28), m: mix(skin, '#7A2A3A', 0.62),
-      H: dyed, h: mix(dyed, NIGHT, 0.34), L: mix(dyed, '#FFFFFF', 0.4), k: mix(mix(dyed, NIGHT, 0.72), '#1B1226', 0.35),
-      T: top, t: mix(top, NIGHT, 0.34), U: trim, u: mix(trim, NIGHT, 0.22), P: legs, p: mix(legs, NIGHT, 0.34), G: hat, g: mix(hat, NIGHT, 0.34), E: color('EYE_COLOR'),
+      ...looks.colors, S: skin, s: shade, m: mix(skin, '#7A2A3A', 0.62),
+      H: dyed, h: mix(dyed, '#322458', 0.3), L: mix(dyed, '#FFFFFF', 0.32), k: mix(dyed, '#241831', 0.84),
+      T: top, t: mix(top, NIGHT, 0.34), U: trim, u: mix(trim, NIGHT, 0.22), G: hat, g: mix(hat, NIGHT, 0.34), E: eyes, e: mix(eyes, '#FFFFFF', 0.5),
+      // Con una prenda de una pieza se ven las piernas.
+      P: covered ? skin : legs, p: covered ? shade : mix(legs, NIGHT, 0.34),
     }
   }
-  const plain = palette('HAIR_COLOR'), streaks = palette('STREAK_COLOR'), streak = look('STREAK')
-  const dyed = (x, y) => streak === 1 ? y >= 14 || y <= 3 : streak === 2 ? view === 'up' ? x < 12 : x >= 12 : streak === 3 && view !== 'up' && x >= 7 && x <= 9
+  const plain = palette('HAIR_COLOR'), streaks = palette('STREAK_COLOR'), beard = palette('BEARD_COLOR'), streak = look('STREAK'), ear = look('EAR_SIDE')
+  const dyed = (name, x, y) => {
+    switch (streak) {
+      case 1: return y >= 14 || y <= 3
+      case 2: return view === 'up' ? x < 12 : x >= 12
+      case 3: return view !== 'up' && x >= 7 && x <= 9
+      case 4: return ((view === 'up' ? 23 - x : x) + Math.floor(y / 5)) % 6 < 2
+      case 5: return name.endsWith('back') || view !== 'down' && y >= 15
+      case 6: return view === 'down' ? x <= 6 || x >= 17 : view === 'side' && x <= 12 && y >= 10
+    }
+  }
   const pixels = Array(24 * 32).fill('')
   const names = [
-    view !== 'up' && `${hair}.${view}.back`, `${pose === 'JUMP' ? 'jump' : 'legs'}${look('LEGS')}.${view}`, `top${look('TOP')}.${view}`, `head.${view}`, `mark${look('MARK')}.${view}`, `mouth${look('MOUTH')}.${view}`,
+    view !== 'up' && `${hair}.${view}.back`, `${pose === 'JUMP' ? 'jump' : 'legs'}${covered ? 0 : look('LEGS')}.${view}`, `top${look('TOP')}.${view}`, `head.${view}`, `mark${look('MARK')}.${view}`, `mouth${look('MOUTH')}.${view}`,
     `beard${look('BEARD')}.${view}`, `eyes${look('EYES')}.${view}`, `glasses${look('GLASSES')}.${view}`, `${hair}.${view}`, `ear${look('EARRING')}.${view}`, `hat${look('HAT')}.${view}`,
   ]
   const arms = []
   for (const name of names) if (layers[name]) eachPixel(layers[name], (x, y, letter) => {
     const at = y * 24 + x
+    // De perfil se ve su oreja izquierda.
+    if (ear && name.startsWith('ear') && (view === 'side' ? ear === 2 : (ear === 1) !== (view === 'up' ? x < 12 : x >= 12))) return
     // Los brazos son los lados de la ropa: para levantarlos se ponen boca abajo, abriéndose, y se dejan para el final.
     if (pose === 'CHEER' && name.startsWith('top') && y >= 22 && (x <= 7 || x >= 16)) {
       const up = y - 22, out = Math.min(4, 1 + up), side = Math.min(23, Math.max(0, x <= 7 ? x - out : x + out))
@@ -883,21 +1030,24 @@ function avatarDrawing(code, view = 'down', pose = 'STAND') {
       return
     }
     // La «x» borra el pelo que aplasta el sombrero y la «c» es un cristal.
-    pixels[at] = letter === 'x' ? '' : letter === 'c' ? mix(pixels[at] || '#C8EBFF', '#C8EBFF', 0.5) : (name.startsWith('hair') && dyed(x, y) ? streaks : plain)[letter]
+    pixels[at] = letter === 'x' ? '' : letter === 'c' ? mix(pixels[at] || '#C8EBFF', '#C8EBFF', 0.5) : (name.startsWith('hair') && dyed(name, x, y) ? streaks : name.startsWith('beard') ? beard : plain)[letter]
   })
   for (const [at, color] of arms) pixels[at] = color
   return drawings[key] = dotted(24, 32, pixels)
 }
 /** Algo del mapa. */
-function scenery(name) {
-  const key = 'map.' + name
+const scenery = name => drawing('map.' + name)
+/** Un dibujo suelto, recortado. Su url es la misma imagen para ponerla en la página. */
+function drawing(key) {
   if (drawings[key]) return drawings[key]
   const dots = []
   let width = 0, height = 0
   eachPixel(layers[key], (x, y, letter) => { dots.push([x, y, letter]); width = Math.max(width, x + 1); height = Math.max(height, y + 1) })
-  const pixels = Array(width * height).fill('')
-  for (const [x, y, letter] of dots) pixels[y * width + x] = looks.colors[letter]
-  return drawings[key] = dotted(width, height, pixels)
+  const colors = Array(width * height).fill('')
+  for (const [x, y, letter] of dots) colors[y * width + x] = looks.colors[letter]
+  drawings[key] = dotted(width, height, colors)
+  drawings[key].url = drawings[key].toDataURL()
+  return drawings[key]
 }
 
 const faces = {}
@@ -911,13 +1061,22 @@ function avatarUrl(code, whole, view) {
   return faces[key] = face.toDataURL()
 }
 
+/** Un trozo de un personaje, como [x, y, ancho, alto]. */
+function partUrl(code, [x, y, width, height]) {
+  const key = [code, x, y, width, height].join()
+  if (faces[key]) return faces[key]
+  const part = dotted(width, height, [])
+  part.getContext('2d').drawImage(avatarDrawing(code), -x, -y)
+  return faces[key] = part.toDataURL()
+}
+
 /** Fotos de quienes están en la sala, por su clave. */
 const photos = {}
 const personOf = name => (room ? room.players : []).find(it => it.name === name)
 /** El personaje de alguien. De un equipo, el de la primera persona. */
 const lookOf = name => {
   const person = personOf(name) || personOf(name.split(' + ')[0])
-  return person && validLook(person.avatar) ? person.avatar : looks.features.map(it => '0').join('')
+  return person && validLook(person.avatar) ? person.avatar : PLAIN_LOOK
 }
 const portraitUrl = name => {
   const photo = (personOf(name) || personOf(name.split(' + ')[0]) || {}).photo
@@ -952,7 +1111,7 @@ const stored = (area, key) => {
 if (!online && location.hash.length > 1) {
   try {
     const kept = JSON.parse(decodeURIComponent(location.hash.slice(1)))
-    for (const key of ['name', 'avatar', 'x', 'photo', 'usePhoto']) if (typeof kept[key] === 'string') store('localStorage', key, kept[key])
+    for (const key of ['name', 'avatar', 'x', 'photo', 'usePhoto', 'characters']) if (typeof kept[key] === 'string') store('localStorage', key, kept[key])
     store('sessionStorage', 'joined', '1')
   } catch (_) { /* No era eso. */ }
   history.replaceState(null, '', '/')
@@ -1022,7 +1181,7 @@ async function follow({ address }) {
     await new Promise(resolve => setTimeout(resolve, 1500))
     try {
       await fetch(next, { mode: 'no-cors' })
-      const kept = Object.fromEntries(['name', 'avatar', 'x', 'photo', 'usePhoto'].map(key => [key, stored('localStorage', key) || '']))
+      const kept = Object.fromEntries(['name', 'avatar', 'x', 'photo', 'usePhoto', 'characters'].map(key => [key, stored('localStorage', key) || '']))
       return location.replace(next + '#' + encodeURIComponent(JSON.stringify(kept)))
     } catch (_) { /* Todavía no ha abierto la sala. */ }
   }
@@ -1111,7 +1270,7 @@ const PHOTO_SERVICE = 'https://unavatar.io/x/'
 const MAX_PHOTO = 16000
 /** Pantalla del perfil que está abierta: «profile», «avatar» o ninguna. */
 let editing = ''
-const editor = { group: 0, turn: 0, loading: false, failed: false }
+const editor = { loading: false, failed: false }
 const cleanHandle = text => (/^(?:.*(?:x|twitter)\.com\/)?@?([A-Za-z0-9_]{1,15})(?:[/?].*)?$/.exec(text.trim()) || [])[1] || ''
 const profile = { avatar: stored('localStorage', 'avatar'), x: stored('localStorage', 'x') || '', photo: stored('localStorage', 'photo') || '', usePhoto: stored('localStorage', 'usePhoto') === '1' }
 function changeProfile(change) {
@@ -1120,7 +1279,7 @@ function changeProfile(change) {
   render()
 }
 if (!validLook(profile.avatar)) {
-  profile.avatar = randomLook()
+  profile.avatar = oldLook(profile.avatar) || randomLook()
   store('localStorage', 'avatar', profile.avatar)
 }
 /** Cómo se presenta ante los demás. */
@@ -1179,26 +1338,198 @@ function profileScreen() {
   }
 }
 
-/** Arriba, el personaje entero. Debajo, por pestañas, todo lo que se puede cambiar. */
+/** Creador de personajes. Mientras se arrastra un color, draft es cómo queda sin guardarlo todavía. */
+const maker = { turn: 0, group: '', free: '', draft: '', page: 'edit', found: [], menu: '', naming: false, clearing: false, note: '' }
+const go = change => { Object.assign(maker, change); render() }
+let noteTimer = 0
+/** Un aviso que se va solo. */
+function say(note) {
+  clearTimeout(noteTimer)
+  noteTimer = setTimeout(() => go({ note: '' }), 2600)
+  go({ note })
+}
+const wear = avatar => { maker.draft = ''; changeProfile({ avatar }) }
+
+/** Los de un archivo, sin los que no se entienden, o nada si no es de los nuestros. */
+function readCharacters(text) {
+  try {
+    const file = JSON.parse(text)
+    if (file.type !== 'troula-characters') return null
+    return file.characters.slice(0, 500).filter(it => it && validLook(it.look)).map(it => ({ name: nameLetters(String(it.name)).trim().slice(0, 20) || '?', look: it.look, group: String(it.group || '').slice(0, 40) }))
+  } catch (_) { return null }
+}
+const writeCharacters = all => JSON.stringify({ type: 'troula-characters', version: 1, characters: all.map(({ name, group, look }) => ({ name, group: group || undefined, look })) }, null, 1)
+let characters = readCharacters(stored('localStorage', 'characters')) || readCharacters(looks.characters)
+function changeCharacters(all) {
+  characters = all
+  store('localStorage', 'characters', writeCharacters(all))
+  render()
+}
+const twinOf = look => characters.find(it => visibleLook(it.look) === visibleLook(look))
+function keepCharacter(name, look) {
+  const twin = twinOf(look)
+  if (twin) return say(f(t.characters_repeated, twin.name))
+  changeCharacters([...characters, { name, look }])
+  say(f(t.characters_saved, name))
+}
+function saveFile(all) {
+  // El juego que llega por internet va aislado y no puede descargar nada: lo hace la página que lo contiene.
+  if (online) return tell({ save: writeCharacters(all) })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([writeCharacters(all)], { type: 'application/json' }))
+  link.download = 'personajes.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+}
+function openFile() {
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.accept = '.json,application/json'
+  input.onchange = async () => {
+    const file = input.files[0], found = file && file.size < 1e6 && readCharacters(await file.text())
+    if (found && found.length) go({ page: 'import', found })
+    else say(t.characters_unreadable)
+  }
+  input.click()
+}
+
+/** Los tres puntos, o lo que se diga, y lo que se despliega. */
+const dots = (id, label, entries, shown, props) => h('div', { class: 'menu ' + ((props && props.class) || '') },
+  h('button', { class: shown ? 'plus-button' : 'help', 'aria-label': label, 'aria-expanded': String(maker.menu === id), onclick: e => { e.stopPropagation(); go({ menu: maker.menu === id ? '' : id }) } }, shown || '⋮'),
+  maker.menu === id && h('div', null, entries.map(([text, action]) => h('button', { onclick: () => { maker.menu = ''; action(); render() } }, text))))
+addEventListener('click', e => { if (maker.menu && !e.target.closest('.menu')) go({ menu: '' }) })
+
 function avatarScreen() {
-  const code = profile.avatar, group = looks.groups[editor.group]
-  const change = (feature, value) => changeProfile({ avatar: withPick(code, feature, value) })
-  const features = group.features.map(name => looks.features[slotOf[name]])
+  const over = [
+    maker.naming && h('div', { class: 'modal', key: 'naming' }, h('form', { onsubmit: e => {
+      e.preventDefault()
+      const name = nameLetters(e.target.elements[0].value).trim()
+      if (name) { maker.naming = false; keepCharacter(name, profile.avatar) }
+    } }, h('label', null, t.characters_name, h('input', { type: 'text', maxlength: 20, autocomplete: 'off', after: el => el.value || el.focus() })),
+      h('div', { class: 'pair' }, h('button', { type: 'button', class: 'text', onclick: () => go({ naming: false }) }, t.cancel), h('button', { class: 'thick main' }, t.avatar_save)))),
+    maker.clearing && h('div', { class: 'modal', key: 'clearing', role: 'dialog' }, h('form', { onsubmit: e => { e.preventDefault(); maker.clearing = false; changeCharacters([]) } },
+      title(t.characters_delete_all), h('p', null, t.characters_delete_all_ask),
+      h('div', { class: 'pair' }, h('button', { type: 'button', class: 'text', onclick: () => go({ clearing: false }) }, t.cancel), h('button', { class: 'thick rival' }, t.characters_delete_all)))),
+    maker.note && h('div', { class: 'toast', role: 'status', key: 'note' }, maker.note),
+  ]
+  return { ...{ edit: editScreen, presets: presetsScreen, import: importScreen }[maker.page](), over }
+}
+
+const position = (code, group) => `${features[group.shape].options.indexOf(pick(code, group.shape)) + 1}/${features[group.shape].options.length}`
+function editScreen() {
+  const code = maker.draft || profile.avatar, group = looks.groups.find(it => it.shape === maker.group)
+  // Da un saltito cada vez que cambia, menos con los colores.
+  const shape = looks.features.filter(it => !it.colors).map(it => slice(code, it.name)).join('')
   return {
     title: t.avatar_title,
+    back: () => { if (group) go({ group: '', free: '', draft: '' }); else { editing = 'profile'; render() } },
     content: [
-      h('div', { class: 'stage' }, h('img', { src: avatarUrl(code, true, ['down', 'side', 'up', 'side'][editor.turn % 4]), alt: '', class: editor.turn % 4 === 3 ? 'mirrored' : '' }),
-        h('div', null, button('↻ ' + t.avatar_turn, () => { editor.turn++; render() }), button('🎲 ' + t.avatar_random, () => changeProfile({ avatar: randomLook() })))),
-      h('div', { class: 'tabs', role: 'tablist' }, looks.groups.map((it, i) => button(it.label, () => { editor.group = i; render() }, { class: i === editor.group ? 'main' : '', role: 'tab', 'aria-selected': String(i === editor.group) }))),
-      h('div', { class: 'wardrobe', key: 'group' + editor.group },
-        features.filter(it => it.colors).map(it => h('div', { class: 'swatches' }, it.colors.map((color, i) => h('button', { class: pick(code, it.name) === i ? 'chosen' : '', style: `background:${color}`, 'aria-label': f(t.avatar_color, i + 1), onclick: () => change(it.name, i) })))),
-        features.filter(it => !it.colors).map(it => h('div', { class: ['TOP', 'LEGS'].includes(it.name) ? 'samples' : 'samples close' }, Array.from({ length: it.options }, (_, i) => {
-          const sample = withPick(code, it.name, i)
-          // Sin sombrero se ve mejor el peinado.
-          return h('button', { class: pick(code, it.name) === i ? 'chosen' : '', 'aria-label': f(t.avatar_option, group.label, i + 1), onclick: () => change(it.name, i) }, h('img', { src: avatarUrl(it.name === 'HAIR' ? withPick(sample, 'HAT', 0) : sample, true), alt: '' }))
-        })))),
+      h('div', { class: 'stage' },
+        h('div', { class: 'scene' }, h('span', { key: shape, class: 'hop' }, h('img', { src: avatarUrl(code, true, ['down', 'side', 'up', 'side'][maker.turn % 4]), alt: '', class: maker.turn % 4 === 3 ? 'mirrored' : '' }))),
+        h('div', null, button(t.avatar_turn, () => go({ turn: maker.turn + 1 }), { icon: 'girar' }), button(t.avatar_random, () => wear(randomLook()), { icon: 'dado' }),
+          button(t.avatar_presets, () => go({ page: 'presets' }), { icon: 'grupo' }), button(t.avatar_save, () => go({ naming: true }), { icon: 'guardar' }))),
+      group ? wardrobe(code, group) : h('div', { class: 'parts', key: 'parts' }, looks.groups.map(it => {
+        const reason = blocked(code, it.shape), [, , width, height] = it.closeup, scale = Math.min(4, Math.floor(88 / width), Math.floor(42 / height))
+        return h('button', { disabled: !!reason, onclick: () => go({ group: it.shape }) },
+          h('span', null, h('img', { src: partUrl(code, it.closeup), alt: '', style: `width:${width * scale}px;height:${height * scale}px` })), it.label, h('small', null, reason || position(code, it)))
+      })),
     ],
-    actions: mainButton(t.done, () => { editing = 'profile'; render() }),
+  }
+}
+
+/** Los colores y las opciones de un botón del creador. */
+function wardrobe(code, group) {
+  const saved = profile.avatar, all = looks.groups, options = features[group.shape].options
+  const next = step => { let i = all.indexOf(group); do i = (i + step + all.length) % all.length; while (blocked(code, all[i].shape)); go({ group: all[i].shape, free: '', draft: '' }) }
+  return h('div', { class: 'wardrobe', key: group.shape },
+    h('div', { class: 'which' }, button(icon('BACK', 24), () => next(-1), { class: 'help', 'aria-label': t.avatar_previous }), h('h2', null, group.label, ' ', h('small', null, position(code, group))),
+      button(icon('BACK', 24), () => next(1), { class: 'help next', 'aria-label': t.avatar_next }), button(icon('CLOSE', 24), () => go({ group: '', free: '', draft: '' }), { class: 'help', 'aria-label': t.close })),
+    group.colors.map(name => colorRow(code, name)),
+    group.shape === 'EARRING' && pick(code, 'EARRING') > 0 && h('div', { class: 'ears' }, [t.avatar_ear_both, t.avatar_ear_left, t.avatar_ear_right].map((label, side) =>
+      h('button', { class: pick(code, 'EAR_SIDE') === side ? 'chosen' : '', onclick: () => wear(withPick(code, 'EAR_SIDE', side)) }, label))),
+    h('div', { class: 'samples', after: el => {
+      // Al abrir, se ve la opción que se lleva.
+      if (el.seen === group.shape) return
+      el.seen = group.shape
+      const chosen = el.querySelector('.chosen')
+      el.scrollTop = chosen ? chosen.offsetTop - el.offsetTop - 80 : 0
+    } }, options.map((value, i) => {
+      let sample = withPick(saved, group.shape, value)
+      // Sin lo que taparía lo que se está eligiendo.
+      if (group.shape !== 'HAT') sample = withPick(sample, 'HAT', 0)
+      if (group.shape === 'EYES') sample = withPick(sample, 'GLASSES', 0)
+      const [, , width, height] = group.sample, scale = Math.floor(68 / Math.max(width, height))
+      return h('button', { class: pick(saved, group.shape) === value ? 'chosen' : '', 'aria-label': f(t.avatar_option, group.label, i + 1), onclick: () => wear(withPick(code, group.shape, value)) },
+        !value && ['STREAK', 'MARK', 'BEARD', 'EARRING', 'HAT', 'GLASSES'].includes(group.shape) ? t.avatar_none : h('img', { src: partUrl(sample, group.sample), alt: '', style: `width:${width * scale}px;height:${height * scale}px` }))
+    })))
+}
+
+/** Los colores hechos y, si se pide, uno cualquiera. Cuando ese color no se vería, dice por qué. */
+function colorRow(code, name) {
+  const reason = blocked(code, name), now = pick(code, name), made = features[name].colors.map(it => it.toLowerCase()), free = maker.free === name
+  return [
+    h('div', { class: 'swatches' }, name === 'TRIM_COLOR' && h('b', null, t.avatar_details), reason ? h('p', null, reason) : [
+      made.map((color, i) => h('button', { class: color === now ? 'chosen' : '', style: `background:${color}`, 'aria-label': f(t.avatar_color, i + 1), onclick: () => { maker.free = ''; wear(withPick(code, name, color)) } })),
+      h('button', { class: free || !made.includes(now) ? 'free chosen' : 'free', 'aria-label': t.avatar_any_color, 'aria-expanded': String(free), onclick: () => go({ free: free ? '' : name }) }),
+    ]),
+    free && !reason && colorPicker(code, name, now),
+  ]
+}
+/** El último color que se ha hecho a mano, porque un gris no tiene tono al que volver. */
+let mixed = { hex: '', value: [0, 0, 0] }
+function colorPicker(code, name, now) {
+  const [hue, saturation, light] = mixed.hex === now ? mixed.value : toHsv(now)
+  const slider = (label, value, max, bar, put) => [h('span', null, label), h('input', { type: 'range', min: 0, max, value: String(Math.round(value)), 'aria-label': label, style: `--bar:linear-gradient(90deg,${bar})`,
+    oninput: e => { const value = put(+e.target.value); mixed = { hex: toHex(...value), value }; go({ draft: withPick(code, name, mixed.hex) }) }, onchange: () => wear(maker.draft || code) })]
+  return h('div', { class: 'picker' }, slider(t.avatar_hue, hue, 359, '#f33,#ff3,#3f3,#3ff,#33f,#f3f,#f33', it => [it, saturation, light]),
+    slider(t.avatar_saturation, saturation * 100, 100, toHex(hue, 0, light) + ',' + toHex(hue, 1, light), it => [hue, it / 100, light]),
+    slider(t.avatar_light, light * 100, 100, '#000,' + toHex(hue, saturation, 1), it => [hue, saturation, it / 100]))
+}
+function toHex(hue, saturation, light) {
+  const part = n => { const k = (n + hue / 60) % 6; return Math.round((light - light * saturation * Math.max(0, Math.min(k, 4 - k, 1))) * 255).toString(16).padStart(2, '0') }
+  return '#' + part(5) + part(3) + part(1)
+}
+function toHsv(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), light = Math.max(r, g, b), d = light - Math.min(r, g, b)
+  return [d ? 60 * (light === r ? ((g - b) / d + 6) % 6 : light === g ? (b - r) / d + 2 : (r - g) / d + 4) : 0, light ? d / light : 0, light]
+}
+
+function presetsScreen() {
+  const rows = Math.ceil((characters.length + 1) / 4)
+  return {
+    title: t.avatar_presets,
+    back: () => go({ page: 'edit', menu: '' }),
+    menu: dots('all', t.more, [
+      characters.length && [t.characters_export_all, () => saveFile(characters)],
+      [t.characters_restore_all, () => { const mine = characters; characters = readCharacters(looks.characters); changeCharacters([...characters, ...mine.filter(it => !twinOf(it.look))]); say(t.characters_restored) }],
+      characters.length && [t.characters_delete_all, () => { maker.clearing = true }],
+    ].filter(Boolean)),
+    content: h('div', { class: 'samples people' },
+      characters.map((it, i) => h('div', { class: Math.floor(i / 4) === rows - 1 && rows > 1 ? 'mini low' : 'mini', key: it.look },
+        h('button', { class: visibleLook(it.look) === visibleLook(profile.avatar) ? 'chosen' : '', onclick: () => { maker.page = 'edit'; maker.menu = ''; wear(it.look) } }, h('img', { src: avatarUrl(it.look, true), alt: '' }), h('span', null, it.name)),
+        dots(it.look, f(t.characters_options, it.name), [[t.characters_export, () => saveFile([it])], [t.characters_delete, () => changeCharacters(characters.filter(other => other !== it))]]))),
+      h('div', { class: rows > 1 ? 'mini low' : 'mini', key: 'add' }, h('button', { 'aria-label': t.characters_add, onclick: e => { e.stopPropagation(); go({ menu: maker.menu === 'add' ? '' : 'add' }) } }, pix('ui.mas')),
+        maker.menu === 'add' && h('div', { class: 'menu plus' }, h('div', null, h('button', { onclick: () => go({ menu: '', naming: true }) }, t.characters_save_current), h('button', { onclick: () => { go({ menu: '' }); openFile() } }, t.characters_import_file))))),
+  }
+}
+
+/** Los personajes de un archivo, para elegir cuáles se quedan. */
+function importScreen() {
+  const missing = maker.found.filter(it => !twinOf(it.look)), groups = [...new Set(maker.found.map(it => it.group))]
+  return {
+    title: t.characters_import_title,
+    back: () => go({ page: 'presets', found: [] }),
+    content: h('div', { class: 'import' }, groups.map(group => [
+      group && title(group),
+      maker.found.filter(it => it.group === group).map(it => h('div', null, h('img', { src: avatarUrl(it.look, true), alt: '' }), h('b', null, it.name),
+        button(missing.includes(it) ? t.characters_import : t.characters_imported, () => keepCharacter(it.name, it.look), { disabled: !missing.includes(it) }))),
+    ])),
+    actions: mainButton(missing.length ? t.characters_import_all : t.characters_imported, () => {
+      const before = characters.length
+      for (const it of maker.found) if (!twinOf(it.look)) characters = [...characters, it]
+      changeCharacters(characters)
+      say(f(t.characters_import_done, characters.length - before, maker.found.length - characters.length + before))
+    }, !missing.length, 'abrir'),
   }
 }
 
@@ -1206,6 +1537,8 @@ function avatarScreen() {
 let person = ''
 /** Si se está mirando quién juega durante la partida. */
 let people = false
+/** Lo que no cabe en la cabecera del mapa. */
+let menu = false
 function personScreen() {
   const it = personOf(person)
   if (!it) { person = ''; return null }
@@ -1772,38 +2105,47 @@ const sideName = (game, side) => teamNames(game) ? party.teams[side] : game.name
 /** A quién le toca. En los equipos se van turnando. */
 const memberOf = (game, side) => { const { members } = game.sides[side]; return members[Math.floor(game.turn / game.sides.length) % members.length] }
 
-/** Cómo va cada bando, siempre a la vista sobre el mapa. */
-function sideStrip(game) {
-  const few = game.sides.length <= 4
-  return h('div', { class: few ? 'sides' : 'sides many', style: `--per:${few ? 2 : 5}` }, game.sides.map((side, i) => h('div', {
-    class: i === game.current ? 'turn' : '', style: `--side:${party.sides[i]}`, role: 'img', 'aria-label': `${sideName(game, i)}, ⭐ ${side.stars}, 💰 ${side.coins}. ${side.items.map(it => party.items[it].title).join(', ')}`,
-  }, face(game.names[side.members[0]], party.sides[i]), h('span', null, few && h('small', null, sideName(game, i)), few ? h('b', null, `⭐${side.stars} 💰${side.coins} ${side.items.map(it => party.items[it].icon).join('')}`)
-    : [h('b', null, '⭐' + side.stars), h('b', null, '💰' + side.coins)]))))
+/** En qué puesto va cada bando. Con empate, varios comparten el mismo. */
+const placeOf = (game, i) => 1 + game.sides.filter(it => it.stars > game.sides[i].stars || it.stars === game.sides[i].stars && it.coins > game.sides[i].coins).length
+/** En qué orden les toca, empezando por quien juega ahora. */
+const upcoming = game => game.sides.map((_, i) => (game.current + i) % game.sides.length)
+const sideSays = (game, i) => `${placeOf(game, i)}.º ${sideName(game, i)}, ⭐ ${game.sides[i].stars}, 💰 ${game.sides[i].coins}. ${game.sides[i].items.map(it => party.items[it].title).join(', ')}`
+/** Cómo va cada bando, en la cabecera. Si son muchos, quien tiene el turno y los dos siguientes. Al tocarlo se ven todos. */
+function sideBar(game) {
+  const all = game.sides.map((_, i) => i), shown = all.length > 4 ? upcoming(game).slice(0, 3) : all
+  return h('button', { class: 'sides', onclick: () => { peeking = true; render() } }, shown.map(i => h('span', {
+    class: i === game.current ? 'turn' : '', style: `--side:${party.sides[i]}`, role: 'img', 'aria-label': sideSays(game, i),
+  }, face(game.names[game.sides[i].members[0]], party.sides[i]), h('span', null, h('b', null, pixelated('⭐' + game.sides[i].stars)), h('b', null, pixelated('💰' + game.sides[i].coins))))),
+  shown.length < all.length && h('span', { class: 'rest', 'aria-label': t.esmorga_see_all }, '+' + (all.length - shown.length)))
 }
+/** Todos, en el orden en que les toca, con su puesto, lo que tienen y sus objetos. */
+const sideRows = game => upcoming(game).map((i, order) => h('div', { class: order ? 'siderow' : 'siderow turn', role: 'img', 'aria-label': sideSays(game, i) },
+  face(game.names[game.sides[i].members[0]], party.sides[i]),
+  h('span', null, h('b', null, sideName(game, i)), h('span', null, pixelated(`⭐${game.sides[i].stars}  💰${game.sides[i].coins}  ${game.sides[i].items.map(it => party.items[it].icon).join(' ')}`))),
+  h('i', { class: 'p' + placeOf(game, i) }, placeOf(game, i) + '.º')))
 
 /** Marcador con la ficha de los bandos de only: sus estrellas y sus monedas. Con gains, van por lo que acaban de ganar. */
 function standings(game, gains, podium, only = game.sides.map((_, i) => i)) {
-  const ahead = side => game.sides.filter(it => it.stars > side.stars || it.stars === side.stars && it.coins > side.coins).length
   return drawn.scores({
-    podium, limit: podium ? 3 : 4, lines: [...only].sort((a, b) => gains ? gains[b] - gains[a] : podium || game.sides.length > 4 ? ahead(game.sides[a]) - ahead(game.sides[b]) : 0).map(i => {
+    podium, limit: podium ? 3 : 4, lines: [...only].sort((a, b) => gains ? gains[b] - gains[a] : podium || game.sides.length > 4 ? placeOf(game, a) - placeOf(game, b) : 0).map(i => {
       const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
-      return { text: name, value: `⭐${side.stars} 💰${side.coins}`, place: podium ? 1 + ahead(side) : 0, gain: gains ? gains[i] : 0, color: party.sides[i] }
+      return { text: name, value: `⭐${side.stars} 💰${side.coins}`, place: podium ? placeOf(game, i) : 0, gain: gains ? gains[i] : 0, color: party.sides[i] }
     }),
   })
 }
 
 /** Los demás bandos que cumplen allowed, con lo que tienen. */
 const rivals = (game, onSelect, allowed = () => true) => h('div', { class: game.sides.length > 7 ? 'two three' : 'two' }, game.sides.map((_, i) => i).filter(i => i !== game.current && allowed(game.sides[i]))
-  .map(i => button(`${sideName(game, i)} · 💰${game.sides[i].coins}`, () => onSelect(i))))
+  .map(i => button(`${sideName(game, i)} · 💰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
 const back = onclick => button(t.back, onclick, { class: 'text' })
 /** Un camino o un objeto: su dibujo, qué es y lo que cuesta. */
-const offer = (sign, name, help, price, onclick, disabled) => h('button', { class: 'offer', onclick, disabled }, h('i', null, sign), h('span', null, h('b', null, name), h('small', null, help)), h('b', null, price))
+const offer = (sign, name, help, price, onclick, disabled, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled }, pix(pixels[sign]), h('span', null, name, h('small', null, help)), h('span', null, pixelated(price)))
 
 function turnActions(game, view) {
   const key = 'using' + game.turn + game.used, using = read(key)
   if (!using) return [
     view.usable.length > 0 && h('div', { class: 'pair' }, view.usable.map(it => button(`${party.items[it].icon} ${party.items[it].title}`, () => write(key, it), { class: 'item' }))),
-    mainButton(t.esmorga_roll, () => send({ roll: true })),
+    mainButton(t.esmorga_roll, () => send({ roll: true }), false, 'dado'),
   ]
   const item = party.items[using]
   return [
@@ -1828,10 +2170,10 @@ function mapActions(game, view) {
     case 'TURN': return turnActions(game, view)
     case 'FORK': return view.routes.map((it, i) => {
       const route = party.routes[it.to]
-      return offer(route.icon, `${'AB'[i]}. ${route.title}`, f(!game.awake && route.asleep || route.help, it.toll), f(t.esmorga_star_far, it.star), () => send({ path: i }), it.toll > coins)
+      return offer(route.icon, `${'AB'[i]}. ${route.title}`, f(!game.awake && route.asleep || route.help, it.toll), f(t.esmorga_star_far, it.star), () => send({ path: i }), it.toll > coins, 'move')
     })
-    case 'STAR': return [mainButton(f(t.esmorga_star_buy, limits.starPrice), () => send({ buy: true })), button(t.esmorga_pass, () => send({ pass: true }))]
-    case 'SHOP': return [game.shop.map(it => offer(party.items[it].icon, party.items[it].title, party.items[it].help, '💰' + party.items[it].price, () => send({ buy: it }), party.items[it].price > coins)), button(t.esmorga_shop_leave, () => send({ pass: true }))]
+    case 'STAR': return [mainButton(f(t.esmorga_star_buy, limits.starPrice), () => send({ buy: true }), false, 'estrella'), button(t.esmorga_pass, () => send({ pass: true }))]
+    case 'SHOP': return [game.shop.map(it => offer(party.items[it].icon, party.items[it].title, party.items[it].help, party.items[it].price + ' 💰', () => send({ buy: it }), party.items[it].price > coins)), button(t.esmorga_shop_leave, () => send({ pass: true }))]
     case 'WITCH': return witchActions(game)
   }
   if (game.tile === 'QUIZ') return mainButton(t.esmorga_quiz_show, () => send({ play: true }))
@@ -1843,7 +2185,7 @@ function mapActions(game, view) {
 
 /** Lo que está pasando, sobre el mapa. */
 function mapCard(game, view) {
-  const { phase, tile } = game, side = game.sides[game.current], round = Math.floor(game.turn / game.sides.length) + 1
+  const { phase, tile } = game, side = game.sides[game.current]
   const landed = () => ({
     COINS: () => f(party.tiles.COINS.help, view.tileCoins), LOSE: () => f(party.tiles.LOSE.help, view.tileCoins), QUIZ: () => f(party.tiles.QUIZ.help, limits.quizPrize), DUEL: () => f(party.tiles.DUEL.help, limits.duelCoins),
     SURPRISE: () => f(party.surprises[game.surprise], game.rival >= 0 ? sideName(game, game.rival) : ''),
@@ -1851,22 +2193,25 @@ function mapCard(game, view) {
     GIFT: () => { const item = party.items[side.items[side.items.length - 1]]; return `${item.icon} ${item.title}. ${item.help}` },
   }[tile] || (() => party.tiles[tile].help))()
   const [name, text] = {
-    TURN: () => [f(t.esmorga_turn, view.name), side.slowed ? t.esmorga_slowed : round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)],
+    TURN: () => [f(t.esmorga_turn, view.name), side.slowed && t.esmorga_slowed],
     FORK: () => [t.esmorga_fork, plural(t.esmorga_steps_left, game.left)], STAR: () => [t.esmorga_star_here, f(t.esmorga_star_offer, limits.starPrice, side.coins)],
     SHOP: () => [t.esmorga_shop, f(t.esmorga_shop_help, side.coins)], WITCH: () => [t.esmorga_witch, f(t.esmorga_witch_help, side.coins)], LAND: () => [party.tiles[tile].title, landed()],
   }[phase]()
-  return h('div', { class: 'mapcard' }, h('b', null, name), h('span', null, text), game.notes.slice(-3).map(it => h('em', null, '• ' + f(party.events[it.event], it.side >= 0 ? sideName(game, it.side) : '', it.amount))))
+  return h('div', { class: 'mapcard' }, h('b', null, name), text && h('span', null, pixelated(text)), game.notes.slice(-3).map(it => h('em', null, pixelated('• ' + f(party.events[it.event], it.side >= 0 ? sideName(game, it.side) : '', it.amount)))))
 }
 
 function mapScreen(game, view) {
   const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), moving = game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
   Object.assign(sceneOf(game), { game, routes: view.routes, acts: view.acts, whole: whole && !moving, fresh: true })
+  everyone = sideRows(game)
+  const round = Math.floor(game.turn / game.sides.length) + 1
   return {
     // La pantalla es siempre la misma, para que la cámara no dé saltos.
     step: 'map',
-    content: [sideStrip(game), h('div', { class: 'island' },
+    bar: sideBar(game),
+    content: [h('div', { class: 'island' },
       h('canvas', { key: 'island', role: 'img', 'aria-label': t.esmorga_board, after: animate }),
-      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom' }), !moving && !whole && mapCard(game, view),
+      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom flat' }), !whole && !notice && h('div', { class: 'roundpill' }, round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), !moving && !whole && mapCard(game, view),
       game.phase === 'PRIZE' && starMoment(game, view),
       notice && h('div', { class: 'notice', key: notice, role: 'alert' }, h('div', null, icon('WHISTLE', 64), h('b', null, game.phase === 'GAME' ? t.esmorga_round_game : t.esmorga_over))))],
     actions: notice || game.phase === 'PRIZE' ? null : moving ? hint(f(t.esmorga_moving, view.name)) : view.acts ? mapActions(game, view) : hint(f(t.esmorga_waiting, view.name)),
@@ -2878,8 +3223,8 @@ const drawn = {
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
     const gain = line => line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null
     const chip = line => h('div', { class: 'chip' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
-      face(line.text, line.color, line.place === 1 && 'crown'),
-      h('span', null, h('small', null, line.text), h('b', null, line.value)), gain(line))
+      h('span', { class: 'tokened' }, face(line.text, line.color), line.place === 1 && pix('ui.corona')),
+      h('span', null, h('small', null, line.text), h('b', null, pixelated(line.value))), gain(line))
     // Sin puntos no hay escalón.
     const top = podium ? it.lines.filter(line => line.place > 0).slice(0, 3) : []
     const order = [top[1], top[0], top[2]].filter(Boolean)
@@ -2888,13 +3233,13 @@ const drawn = {
     const byPlace = (a, b) => (a.place || 99) - (b.place || 99)
     const shown = crowded ? [...rest].sort((a, b) => !!b.strong - !!a.strong || byPlace(a, b)).slice(0, limit - 1) : rest
     if (crowded) everyone = [...it.lines].sort(byPlace).map(line => h('div', { class: 'who' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
-      face(line.text, line.color, line.strong && 'me'), h('span', null, line.text), h('b', null, line.value)))
+      face(line.text, line.color, line.strong && 'me'), h('span', null, line.text), h('b', null, pixelated(line.value))))
     return h('div', { class: 'scores' },
       it.title && !podium && h('h3', null, it.title),
       podium && h('div', { class: 'podium' }, order.map(line => h('div', { class: 'place p' + Math.min(3, line.place), role: 'img', 'aria-label': says(line) },
-        line.place === 1 && h('span', { class: 'crown' }, '👑'),
+        line.place === 1 && h('span', { class: 'crown' }, pix('ui.corona')),
         face(line.text, line.color, line.strong && 'me'),
-        h('b', null, line.text), h('small', null, line.value), gain(line), h('i', null, line.place)))),
+        h('b', null, line.text), h('small', null, pixelated(line.value)), gain(line), h('i', null, line.place)))),
       h('div', { class: 'chips' }, shown.map(chip), crowded && button(`Ver a los ${it.lines.length}`, () => { peeking = true; render() })))
   },
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
@@ -3765,7 +4110,10 @@ function render() {
   else app.removeAttribute('class')
   const extra = editing === 'avatar' ? avatarScreen() : editing ? profileScreen() : person ? personScreen() : null
   patch(document.getElementById('app'), [
-    h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'),
+    screen.bar ? h('header', { class: 'withbar' }, screen.bar, h('div', { class: 'menu' },
+      button('⋮', () => { menu = !menu; render() }, { class: 'help', 'aria-label': t.more, 'aria-expanded': String(menu) }),
+      menu && h('div', null, h('button', { onclick: () => { menu = false; people = true; render() } }, icon('GROUP', 22), t.lobby_players), h('button', { onclick: () => { menu = false; reading = true; render() } }, h('b', null, '?'), t.game_how_to_play))))
+    : h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'),
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), clockFace.text),
       game && button(icon('GROUP', 22), () => { people = true; render() }, { class: 'help', 'aria-label': t.lobby_players }),
       game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
@@ -3778,11 +4126,13 @@ function render() {
       h('main', null, h('h2', { class: 'big' }, t.game_how_to_play), rules(game)),
       h('footer', null, mainButton(t.close, () => { reading = false; render() }))),
     everyone && peeking && h('div', { class: 'dialog', key: 'everyone' },
-      h('main', null, h('h2', { class: 'big' }, 'Cómo vais'), h('div', { class: 'everyone' }, everyone)),
+      h('main', null, h('h2', { class: 'big' }, screen.bar ? t.esmorga_turn_order : 'Cómo vais'), h('div', { class: 'everyone' }, everyone)),
       h('footer', null, mainButton(t.close, () => { peeking = false; render() }))),
     game && people && h('div', { class: 'dialog', key: 'people' }, h('main', null, h('h2', { class: 'big' }, t.lobby_players), h('div', null, playerRows())),
       h('footer', null, mainButton(t.close, () => { people = false; render() }))),
-    extra && h('div', { class: 'dialog', key: extra.title }, h('main', null, h('h2', { class: 'big' }, extra.title), extra.content), h('footer', null, extra.actions)),
+    extra && h('div', { class: extra.back ? 'dialog maker' : 'dialog', key: extra.title },
+      extra.back && h('header', null, button(icon('BACK', 24), extra.back, { class: 'help', 'aria-label': t.back }), h('h1', null, extra.title), extra.menu),
+      h('main', null, !extra.back && h('h2', { class: 'big' }, extra.title), extra.content), h('footer', null, extra.actions), extra.over),
   ].filter(Boolean))
   // Al cambiar de pantalla, el contenido vuelve arriba.
   paintAlarm()

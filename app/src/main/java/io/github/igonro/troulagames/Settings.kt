@@ -38,6 +38,10 @@ class Settings(context: Context) {
     var avatar by mutableStateOf(prefs.getString("avatar", null)?.let(Avatar::parse) ?: Avatar.random().also { prefs.edit { putString("avatar", it.code) } })
         private set
 
+    /** Los personajes predefinidos: los que trae la aplicación y los que se guardan. */
+    var characters by mutableStateOf(prefs.getString("characters", null)?.let(::readCharacters) ?: exampleCharacters(context))
+        private set
+
     /** Cuenta de X, sin la arroba, o nada. */
     var handle by mutableStateOf(prefs.getString("x_handle", null).orEmpty())
         private set
@@ -101,6 +105,11 @@ class Settings(context: Context) {
     fun changeAvatar(value: Avatar) {
         avatar = value
         prefs.edit { putString("avatar", value.code) }
+    }
+
+    fun changeCharacters(value: List<Character>) {
+        characters = value
+        prefs.edit { putString("characters", writeCharacters(value)) }
     }
 
     /** La foto era de la cuenta anterior, así que se olvida. */

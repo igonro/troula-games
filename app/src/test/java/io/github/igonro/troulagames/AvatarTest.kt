@@ -18,8 +18,8 @@ class AvatarTest {
     /** Cada opción tiene su dibujo y no usa colores que no existen. */
     @Test
     fun everyOptionCanBeDrawn() {
-        val plain = Avatar("0".repeat(Feature.entries.size))
-        for (feature in Feature.entries) for (value in 0 until feature.options) for (facing in Facing.entries) for (pose in Pose.entries) {
+        val plain = Avatar.parse("0".repeat(Avatar.random().code.length))!!
+        for (feature in Feature.entries) for (value in feature.options) for (facing in Facing.entries) for (pose in Pose.entries) {
             val image = sprites.avatar(plain.with(feature, value), facing, pose)
             assertEquals(SPRITE_WIDTH, image.width)
         }
@@ -27,11 +27,39 @@ class AvatarTest {
 
     @Test
     fun codesFromOutsideAreChecked() {
+        repeat(50) { Avatar.random().let { assertEquals(it, Avatar.parse(it.code)) } }
         val avatar = Avatar.random()
-        assertEquals(avatar, Avatar.parse(avatar.code))
-        listOf("", "0", avatar.code + "0", avatar.with(Feature.LEGS, 9).code, "ñ".repeat(avatar.code.length)).forEach { assertNull(it, Avatar.parse(it)) }
+        listOf("", "0", avatar.code + "0", avatar.with(Feature.LEGS, 9).code, avatar.code.dropLast(74 - 10) + "zzzzzz" + avatar.code.drop(16), "ñ".repeat(avatar.code.length)).forEach { assertNull(it, Avatar.parse(it)) }
         assertEquals(Avatar.of("Ana"), Avatar.of("Ana"))
         assertNotEquals(Avatar.of("Ana"), Avatar.of("Leo"))
+    }
+
+    /** Quien ya tenía personaje lo conserva. */
+    @Test
+    fun oldCodesAreConverted() {
+        val avatar = Avatar.parse("3a5120012543201600")!!
+        assertEquals(3, avatar[Feature.SKIN])
+        assertEquals(10, avatar[Feature.HAIR])
+        assertEquals(HairColors[5], avatar.color(Feature.HAIR_COLOR))
+        assertEquals(avatar.color(Feature.HAIR_COLOR), avatar.color(Feature.BEARD_COLOR))
+        assertEquals(avatar, Avatar.parse(avatar.code))
+    }
+
+    @Test
+    fun charactersAreSavedOnlyOnce() {
+        val examples = exampleCharacters(RuntimeEnvironment.getApplication())
+        assertEquals(16, examples.size)
+        assertEquals(16, examples.distinctBy { it.look.visible }.size)
+        assertEquals(examples, readCharacters(writeCharacters(examples)))
+        // El color de lo que no se lleva no los hace distintos.
+        val bare = examples.first().look.with(Feature.HAT, 0)
+        val list = listOf(Character("Ana", bare))
+        assertEquals("Ana", list.like(bare.with(Feature.HAT_COLOR, 0x123456))?.name)
+        assertNull(list.like(bare.with(Feature.TOP_COLOR, 0x123456)))
+        assertEquals(17, list.adding(examples).adding(examples).size)
+        assertNull(readCharacters("[]"))
+        assertNull(readCharacters("""{"type":"otra cosa","characters":[]}"""))
+        assertEquals(emptyList<Character>(), readCharacters("""{"type":"troula-characters","characters":[{"name":"X","look":"no"},7]}"""))
     }
 
     @Test

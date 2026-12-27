@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +35,8 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -154,6 +157,8 @@ fun PlayScreen(
     look: String = "",
     /** Con un texto, cae confeti una vez. Cada texto distinto, otra vez. */
     cheer: String = "",
+    /** Lo que va en la cabecera en lugar del nombre del juego. Lo demás se queda en un menú. */
+    bar: (@Composable RowScope.() -> Unit)? = null,
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) = LeaveGuard(playing, onExit) { leave ->
@@ -169,7 +174,7 @@ fun PlayScreen(
     // Leer las instrucciones también detiene el tiempo.
     CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading), LocalCheer provides { asked = it }, LocalClock provides clock) {
         Box(Modifier.fillMaxSize()) {
-            PlayFrame(game, closes = playing || step != null, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, actions, content)
+            PlayFrame(game, closes = playing || step != null, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, bar, actions, content)
             if (party.isNotEmpty() && party != done && !reduced) Confetti(party) { done = party }
         }
     }
@@ -177,7 +182,7 @@ fun PlayScreen(
 
 /** Para no olvidar que se está jugando por un bot. */
 @Composable
-private fun ViewAsStrip(viewAs: ViewAs) = Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.tertiaryContainer) {
+private fun ViewAsStrip(viewAs: ViewAs) = Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
     Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.view_as_bot, viewAs.bots.find { it.first == viewAs.current }?.second.orEmpty()), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         TextButton({ viewAs.onChange(0) }) { Text(stringResource(R.string.view_as_back)) }
@@ -298,6 +303,7 @@ private fun PlayFrame(
     look: Look?,
     leave: () -> Unit,
     onHelp: () -> Unit,
+    bar: (@Composable RowScope.() -> Unit)?,
     actions: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -317,6 +323,11 @@ private fun PlayFrame(
                         // Un poco más pequeños que los de otras pantallas: aquí el sitio es para el juego.
                         val slim = Modifier.size(42.dp)
                         if (closes) IconButton(leave, slim) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.leave_confirm)) } else BackButton(leave, slim)
+                        if (bar != null) {
+                            bar()
+                            MoreMenu(onHelp, slim)
+                            return@Row
+                        }
                         // Con el reloj en marcha, el icono le deja el sitio.
                         if (LocalClock.current.value == null) Box(Modifier.padding(start = 4.dp).size(28.dp).background(game.color, CircleShape), Alignment.Center) {
                             GameIcon(game.icon, Modifier.size(19.dp), Ink)
@@ -415,6 +426,19 @@ private fun PlayFrame(
     }
 }
 
+/** Lo que no cabe en la cabecera: quién juega y cómo se juega. */
+@Composable
+private fun MoreMenu(onHelp: () -> Unit, modifier: Modifier) = Box {
+    var open by remember { mutableStateOf(false) }
+    IconButton({ open = true }, modifier) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.more)) }
+    DropdownMenu(open, { open = false }) {
+        @Composable
+        fun Entry(text: Int, icon: Int, onClick: () -> Unit) = DropdownMenuItem({ Text(stringResource(text)) }, { open = false; onClick() }, leadingIcon = { Icon(painterResource(icon), null) })
+        LocalShowPeople.current?.let { Entry(R.string.lobby_players, R.drawable.ic_group, it) }
+        Entry(R.string.game_how_to_play, R.drawable.ic_help, onHelp)
+    }
+}
+
 @Composable
 fun RulesDialog(game: Game, onClose: () -> Unit) {
     AlertDialog(
@@ -497,7 +521,7 @@ fun Headline(text: String, pop: String = "") {
     val seen = LocalSeen.current
     val scale = remember(pop) { Animatable(if (pop.isNotEmpty() && !reduced && seen.first("pop:$pop")) 0.6f else 1f) }
     LaunchedEffect(pop) { scale.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
-    Text(
+    PixelText(
         text,
         Modifier.fillMaxWidth().padding(top = 8.dp).graphicsLayer { scaleX = scale.value; scaleY = scale.value }.semantics { heading() },
         textAlign = TextAlign.Center,
@@ -507,7 +531,7 @@ fun Headline(text: String, pop: String = "") {
 
 @Composable
 fun Hint(text: String) {
-    Text(
+    PixelText(
         text,
         Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -583,22 +607,6 @@ fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentCo
                 }
             }
         }
-    }
-}
-
-@Composable
-fun SecondaryButton(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    textDecoration: TextDecoration? = null,
-) {
-    // El color del texto se adapta al fondo, que a veces es el del juego.
-    val colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current)
-    val border = BorderStroke(1.dp, LocalContentColor.current.copy(alpha = if (enabled) 0.4f else 0.15f))
-    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled, CardShape, colors, border = border, contentPadding = PaddingValues(12.dp, 8.dp)) {
-        Text(text, textAlign = TextAlign.Center, textDecoration = textDecoration, style = MaterialTheme.typography.titleMedium)
     }
 }
 

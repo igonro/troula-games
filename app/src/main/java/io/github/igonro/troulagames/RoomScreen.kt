@@ -356,7 +356,7 @@ private fun Players(party: Party, state: RoomState, onAddBot: (() -> Unit)? = nu
     if (person >= 0) PersonDialog(party, state, person) { person = -1 }
     if (onAddBot == null) return@Panel
     if (state.players.none { it.bot }) Text(stringResource(R.string.lobby_bots_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (state.players.size < MAX_ROOM_PLAYERS) SecondaryButton(stringResource(R.string.lobby_add_bot), onAddBot)
+    if (state.players.size < MAX_ROOM_PLAYERS) SecondaryButton(stringResource(R.string.lobby_add_bot), onAddBot, icon = "robot", color = AddColor)
 }
 
 /** Quién puede entrar en la sala. Se puede cambiar en cualquier momento. */

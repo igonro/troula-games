@@ -12,6 +12,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 
@@ -23,6 +24,11 @@ private val LightColors = lightColorScheme(
     onPrimary = Color.White,
     secondaryContainer = Color(0xFF2A1B66),
     onSecondaryContainer = Color.White,
+    // Los botones: el principal y los demás.
+    tertiary = Color(0xFFFFCB3D),
+    onTertiary = Ink,
+    tertiaryContainer = Color(0xFF6242C2),
+    onTertiaryContainer = Color.White,
     background = Color(0xFFF5F2FC),
     onBackground = Ink,
     surface = Color(0xFFF5F2FC),
@@ -39,6 +45,10 @@ private val DarkColors = darkColorScheme(
     onPrimary = Ink,
     secondaryContainer = Color(0xFF3B2A85),
     onSecondaryContainer = Color.White,
+    tertiary = Color(0xFFFFCB3D),
+    onTertiary = Ink,
+    tertiaryContainer = Color(0xFF5B3DB8),
+    onTertiaryContainer = Color.White,
     background = Color(0xFF130E29),
     onBackground = Color(0xFFF1EDFF),
     surface = Color(0xFF130E29),
@@ -72,6 +82,7 @@ fun TroulaTheme(dark: Boolean, content: @Composable () -> Unit) {
 
 /** Lo que va sobre papel, como las cartas o el manual de Houston, se ve igual con los dos temas. */
 val PaperColors = LightColors.copy(
+    tertiaryContainer = Color(0xFF7A5A3A),
     background = Color(0xFFFBF6EA),
     surface = Color(0xFFFBF6EA),
     surfaceContainer = Color(0xFFF3EBD6),
@@ -87,6 +98,7 @@ class Look(val colors: ColorScheme, val backdrop: Brush, val dark: Boolean = tru
 private fun onTable(background: Color, soft: Color) = DarkColors.copy(
     primary = Color(0xFFFFD36B),
     onPrimary = Ink,
+    tertiaryContainer = lerp(background, Color.White, 0.2f),
     background = background,
     surface = background,
     surfaceContainer = Color(0x47000000),
@@ -118,7 +130,7 @@ fun lookOf(name: String): Look? = when (name) {
     "sea" -> Look(onTable(Color(0xFF184A73), Color(0xFFCADDF0)), Brush.verticalGradient(listOf(Color(0xFF1D5A8A), Color(0xFF0F2E4D))))
     "console" -> Look(
         DarkColors.copy(
-            primary = Color(0xFF7FD4FF), onPrimary = Ink, background = Color(0xFF1B1F25), surface = Color(0xFF1B1F25),
+            primary = Color(0xFF7FD4FF), onPrimary = Ink, tertiaryContainer = Color(0xFF4A5563), background = Color(0xFF1B1F25), surface = Color(0xFF1B1F25),
             surfaceContainer = Color(0xFF2A3038), surfaceContainerHighest = Color(0xFF3A414C), onBackground = Color(0xFFEDF2F7),
             onSurface = Color(0xFFEDF2F7), onSurfaceVariant = Color(0xFFB8C2CF), outline = Color(0xFF7C8796), outlineVariant = Color(0xFF3E4652),
         ),

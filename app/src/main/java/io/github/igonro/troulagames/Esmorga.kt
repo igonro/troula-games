@@ -223,6 +223,12 @@ data class Esmorga(
             return sides.indices.filter { standing.compare(sides[it], best) == 0 }
         }
 
+    /** En qué puesto va. Con empate, varios comparten el mismo. */
+    fun placeOf(side: Int) = 1 + sides.count { standing.compare(it, sides[side]) > 0 }
+
+    /** En qué orden les toca, empezando por quien juega ahora. */
+    val upcoming get() = List(sides.size) { (current + it) % sides.size }
+
     fun memberOf(side: Int) = sides[side].members.let { it[(turn / sides.size) % it.size] }
 
     /** Quienes se llevan el premio final [bonus]. Si nadie ha hecho nada para ganarlo, nadie. */

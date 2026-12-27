@@ -54,6 +54,8 @@
     <string name="esmorga_board">Tablero</string>
     <string name="esmorga_turn">Le toca a %1$s</string>
     <string name="esmorga_last_round">¡Última ronda! Monedas dobles</string>
+    <string name="esmorga_see_all">Ver a todos</string>
+    <string name="esmorga_turn_order">Por orden de turno</string>
     <string name="esmorga_roll">Tirar el dado</string>
     <plurals name="esmorga_steps_left">
         <item quantity="one">Te queda %1$d paso.</item>

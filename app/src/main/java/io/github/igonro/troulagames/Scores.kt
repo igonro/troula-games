@@ -119,7 +119,7 @@ private fun AllScores(entries: List<Entry>, onClose: () -> Unit) = AlertDialog(
                     PlayerToken(entry.name, entry.color, 30.dp, me = entry.me)
                     val weight = if (entry.me) FontWeight.Bold else null
                     Text(entry.name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = weight)
-                    Text(entry.value, fontWeight = FontWeight.Bold)
+                    PixelText(entry.value, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -139,11 +139,11 @@ private fun ScoreChip(entry: Entry, step: String) = Row(
 ) {
     Box {
         PlayerToken(entry.name, entry.color, 34.dp)
-        if (entry.place == 1) Text("👑", Modifier.align(Alignment.TopCenter).offset(y = (-12).dp), style = MaterialTheme.typography.labelLarge)
+        if (entry.place == 1) PixelText("👑", Modifier.align(Alignment.TopCenter).offset(y = (-12).dp), style = MaterialTheme.typography.labelLarge)
     }
     Column {
         Text(entry.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (entry.me) FontWeight.Bold else null, style = MaterialTheme.typography.labelLarge)
-        Text(entry.value, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+        PixelText(entry.value, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
     }
     if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
 }
@@ -164,10 +164,10 @@ private fun Podium(top: List<Entry>, step: String) {
         order.forEach { entry ->
             val rank = (entry.place - 1).coerceIn(0, 2)
             Column(Modifier.width(104.dp).clearAndSetSemantics { contentDescription = entry.says }, horizontalAlignment = Alignment.CenterHorizontally) {
-                if (entry.place == 1) Text("👑", style = MaterialTheme.typography.headlineSmall)
+                if (entry.place == 1) PixelText("👑", style = MaterialTheme.typography.headlineSmall)
                 PlayerToken(entry.name, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
                 Text(entry.name, Modifier.padding(top = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-                Text(entry.value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                PixelText(entry.value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
                 Box(
                     Modifier

@@ -182,6 +182,7 @@ fun EsmorgaScreen(
         onExit,
         // En el mapa la pantalla es siempre la misma, para que la cámara no dé saltos.
         step = if (onMap) "map" else listOf(game.phase, game.turn, game.bonuses.size),
+        bar = if (onMap) ({ SideBar(game) }) else null,
         actions = {
             when (if (announcing) Phase.PRIZE else game.phase) {
                 Phase.END -> endActions()
@@ -192,7 +193,7 @@ fun EsmorgaScreen(
                     Phase.TURN -> TurnActions(game) { send(*it) }
                     Phase.FORK -> ForkActions(game) { send(it) }
                     Phase.STAR -> {
-                        BigButton(stringResource(R.string.esmorga_star_buy, STAR_PRICE), { send("buy" to true) })
+                        BigButton(stringResource(R.string.esmorga_star_buy, STAR_PRICE), { send("buy" to true) }, icon = "estrella")
                         SecondaryButton(stringResource(R.string.esmorga_pass), { send("pass" to true) })
                     }
                     Phase.SHOP -> ShopActions(game) { send(it) }
@@ -206,12 +207,15 @@ fun EsmorgaScreen(
     ) {
         when {
             onMap -> {
-                SideStrip(game)
                 val calm = !announcing && game.phase != Phase.MOVE && game.phase != Phase.PRIZE
                 Box(Modifier.fillMaxWidth().height(rememberFill(180.dp, 900.dp)).clip(RoundedCornerShape(18.dp))) {
                     Island(game, whole && calm, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
                     if (game.phase == Phase.PRIZE) key(game.moves) { StarMoment(game, me, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) } }
                     if (announcing) WhistleNotice(stringResource(if (game.phase == Phase.GAME) R.string.esmorga_round_game else R.string.esmorga_over)) { noticed = notice }
+                    if (!announcing && !whole) {
+                        val round = if (game.isLastRound) stringResource(R.string.esmorga_last_round) else stringResource(R.string.round_of, game.round, game.rounds)
+                        Text(round, Modifier.padding(8.dp).background(Color(0xD9241552), CircleShape).padding(12.dp, 8.dp), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                    }
                     if (calm) {
                         Surface({ whole = !whole }, Modifier.align(Alignment.TopEnd).padding(8.dp), shape = CircleShape, color = Color(0xD9241552), contentColor = Color.White) {
                             Text(stringResource(if (whole) R.string.esmorga_map_close else R.string.esmorga_map_whole), Modifier.padding(12.dp, 8.dp), style = MaterialTheme.typography.labelLarge)
@@ -263,9 +267,8 @@ private fun noteText(game: Esmorga, note: Note): String {
 private fun MapCard(game: Esmorga, modifier: Modifier) = Surface(modifier.padding(8.dp).fillMaxWidth(), CardShape, Color(0xE6241552), Color.White) {
     Column(Modifier.padding(14.dp, 10.dp), Arrangement.spacedBy(4.dp)) {
         val name = game.names[game.active]
-        val round = if (game.isLastRound) stringResource(R.string.esmorga_last_round) else stringResource(R.string.round_of, game.round, game.rounds)
         val (title, text) = when (game.phase) {
-            Phase.TURN -> stringResource(R.string.esmorga_turn, name) to (if (game.side.slowed) stringResource(R.string.esmorga_slowed) else round)
+            Phase.TURN -> stringResource(R.string.esmorga_turn, name) to (if (game.side.slowed) stringResource(R.string.esmorga_slowed) else "")
             Phase.FORK -> stringResource(R.string.esmorga_fork) to pluralStringResource(R.plurals.esmorga_steps_left, game.left, game.left)
             Phase.STAR -> stringResource(R.string.esmorga_star_here) to stringResource(R.string.esmorga_star_offer, STAR_PRICE, game.side.coins)
             Phase.SHOP -> stringResource(R.string.esmorga_shop) to stringResource(R.string.esmorga_shop_help, game.side.coins)
@@ -273,8 +276,8 @@ private fun MapCard(game: Esmorga, modifier: Modifier) = Surface(modifier.paddin
             else -> stringResource(game.tile!!.title) to landText(game)
         }
         Text(title, style = MaterialTheme.typography.titleLarge)
-        Text(text, style = MaterialTheme.typography.bodyMedium)
-        game.notes.takeLast(3).forEach { Text("• " + noteText(game, it), color = Gold, style = MaterialTheme.typography.bodyMedium) }
+        if (text.isNotEmpty()) PixelText(text, style = MaterialTheme.typography.bodyMedium)
+        game.notes.takeLast(3).forEach { PixelText("• " + noteText(game, it), color = Gold, style = MaterialTheme.typography.bodyMedium) }
     }
 }
 
@@ -312,7 +315,7 @@ private fun LandActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
 private fun Rivals(game: Esmorga, allowed: (Side) -> Boolean = { true }, onClick: (Int) -> Unit) {
     (game.sides.indices - game.current).filter { allowed(game.sides[it]) }.chunked(if (game.sides.size > 7) 3 else 2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            row.forEach { SecondaryButton(game.sideName(it) + " · 💰${game.sides[it].coins}", { onClick(it) }, Modifier.weight(1f)) }
+            row.forEach { SecondaryButton(game.sideName(it) + " · 💰${game.sides[it].coins}", { onClick(it) }, Modifier.weight(1f), color = RivalColor) }
         }
     }
 }
@@ -327,7 +330,7 @@ private fun TurnActions(game: Esmorga, send: (Array<out Pair<String, Any>>) -> U
         if (usable.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             usable.distinct().forEach { SecondaryButton("${it.icon} ${stringResource(it.title)}", { using = it }, Modifier.weight(1f)) }
         }
-        BigButton(stringResource(R.string.esmorga_roll), { send(arrayOf("roll" to true)) })
+        BigButton(stringResource(R.string.esmorga_roll), { send(arrayOf("roll" to true)) }, icon = "dado")
         return
     }
     Hint(stringResource(item.help))
@@ -350,32 +353,22 @@ private fun ForkActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
         val route = Route.entries.first { it.first == next }
         val toll = EsmorgaMap.toll(game.side.square, next)
         val far = EsmorgaMap.starDistance(next, game.stars)
-        Surface({ send("path" to index) }, Modifier.fillMaxWidth(), enabled = toll <= game.side.coins, shape = CardShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-            Row(Modifier.padding(12.dp, 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                Text(route.icon, style = MaterialTheme.typography.headlineSmall)
-                Column(Modifier.weight(1f)) {
-                    Text("${"AB"[index]}. " + stringResource(route.title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(if (route == Route.CASTRO && !game.awake) R.string.route_castro_asleep else route.help, toll), style = MaterialTheme.typography.bodySmall)
-                }
-                Text(stringResource(R.string.esmorga_star_far, far), style = MaterialTheme.typography.titleMedium)
-            }
-        }
+        OfferButton(
+            route.icon,
+            "${"AB"[index]}. " + stringResource(route.title),
+            stringResource(if (route == Route.CASTRO && !game.awake) R.string.route_castro_asleep else route.help, toll),
+            stringResource(R.string.esmorga_star_far, far),
+            { send("path" to index) },
+            toll <= game.side.coins,
+            MoveColor,
+        )
     }
 }
 
 @Composable
 private fun ShopActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
     game.shop.forEach { item ->
-        Surface({ send("buy" to item.name) }, Modifier.fillMaxWidth().alpha(if (item.price <= game.side.coins) 1f else 0.5f), enabled = item.price <= game.side.coins, shape = CardShape, color = MaterialTheme.colorScheme.secondaryContainer) {
-            Row(Modifier.padding(12.dp, 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                Text(item.icon, style = MaterialTheme.typography.headlineSmall)
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(item.title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(item.help), style = MaterialTheme.typography.bodySmall)
-                }
-                Text("💰${item.price}", style = MaterialTheme.typography.titleMedium)
-            }
-        }
+        OfferButton(item.icon, stringResource(item.title), stringResource(item.help), "${item.price} 💰", { send("buy" to item.name) }, item.price <= game.side.coins)
     }
     SecondaryButton(stringResource(R.string.esmorga_shop_leave), { send("pass" to true) })
 }

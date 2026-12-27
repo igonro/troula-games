@@ -7,6 +7,7 @@ import android.util.Base64
 import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.IntRect
 import org.json.JSONArray
 import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
@@ -62,6 +63,7 @@ val WebStrings = mapOf(
     "artista_wrong" to R.string.artista_wrong,
     "artista_you" to R.string.artista_you,
     "back" to R.string.back,
+    "more" to R.string.more,
     "bomba_boom" to R.string.bomba_boom,
     "bomba_change" to R.string.bomba_change,
     "bomba_change_syllable" to R.string.bomba_change_syllable,
@@ -130,6 +132,8 @@ val WebStrings = mapOf(
     "esmorga_quiz_show" to R.string.esmorga_quiz_show,
     "esmorga_reward" to R.string.esmorga_reward,
     "esmorga_roll" to R.string.esmorga_roll,
+    "esmorga_see_all" to R.string.esmorga_see_all,
+    "esmorga_turn_order" to R.string.esmorga_turn_order,
     "esmorga_tie" to R.string.esmorga_tie,
     "esmorga_turn" to R.string.esmorga_turn,
     "esmorga_waiting" to R.string.esmorga_waiting,
@@ -325,6 +329,49 @@ val WebStrings = mapOf(
     "esmorga_witch_awake" to R.string.esmorga_witch_awake,
     "esmorga_witch_pass" to R.string.esmorga_witch_pass,
     "avatar_color" to R.string.avatar_color,
+    "avatar_presets" to R.string.avatar_presets,
+    "avatar_save" to R.string.avatar_save,
+    "avatar_none" to R.string.avatar_none,
+    "avatar_previous" to R.string.avatar_previous,
+    "avatar_next" to R.string.avatar_next,
+    "avatar_any_color" to R.string.avatar_any_color,
+    "avatar_details" to R.string.avatar_details,
+    "avatar_hue" to R.string.avatar_hue,
+    "avatar_saturation" to R.string.avatar_saturation,
+    "avatar_light" to R.string.avatar_light,
+    "avatar_ear_both" to R.string.avatar_ear_both,
+    "avatar_ear_left" to R.string.avatar_ear_left,
+    "avatar_ear_right" to R.string.avatar_ear_right,
+    "avatar_no_hair" to R.string.avatar_no_hair,
+    "avatar_no_hair_color" to R.string.avatar_no_hair_color,
+    "avatar_no_streak" to R.string.avatar_no_streak,
+    "avatar_no_iris" to R.string.avatar_no_iris,
+    "avatar_no_beard" to R.string.avatar_no_beard,
+    "avatar_no_trim" to R.string.avatar_no_trim,
+    "avatar_no_legs" to R.string.avatar_no_legs,
+    "avatar_no_hat" to R.string.avatar_no_hat,
+    "avatar_no_hat_color" to R.string.avatar_no_hat_color,
+    "characters_add" to R.string.characters_add,
+    "characters_save_current" to R.string.characters_save_current,
+    "characters_import_file" to R.string.characters_import_file,
+    "characters_options" to R.string.characters_options,
+    "characters_export" to R.string.characters_export,
+    "characters_delete" to R.string.characters_delete,
+    "characters_delete_all" to R.string.characters_delete_all,
+    "characters_delete_all_ask" to R.string.characters_delete_all_ask,
+    "characters_restore_all" to R.string.characters_restore_all,
+    "characters_export_all" to R.string.characters_export_all,
+    "characters_name" to R.string.characters_name,
+    "characters_saved" to R.string.characters_saved,
+    "characters_repeated" to R.string.characters_repeated,
+    "characters_restored" to R.string.characters_restored,
+    "characters_unreadable" to R.string.characters_unreadable,
+    "characters_import" to R.string.characters_import,
+    "characters_imported" to R.string.characters_imported,
+    "characters_import_all" to R.string.characters_import_all,
+    "characters_import_title" to R.string.characters_import_title,
+    "characters_import_done" to R.string.characters_import_done,
+    "cancel" to R.string.cancel,
     "avatar_option" to R.string.avatar_option,
     "avatar_random" to R.string.avatar_random,
     "avatar_title" to R.string.avatar_title,
@@ -399,7 +446,7 @@ private fun webData(resources: Resources): JSONObject {
     val games = JSONObject()
     val icons = JSONObject().put("STAR", vectorIcon(resources, R.drawable.ic_star)).put("COIN", vectorIcon(resources, R.drawable.ic_coin))
         .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
-        .put("WHISTLE", vectorIcon(resources, R.drawable.ic_whistle)).put("GROUP", vectorIcon(resources, R.drawable.ic_group)).put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close))
+        .put("WHISTLE", vectorIcon(resources, R.drawable.ic_whistle)).put("GROUP", vectorIcon(resources, R.drawable.ic_group)).put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close)).put("BACK", vectorIcon(resources, R.drawable.ic_back))
     // Los demás se pintan de un solo color.
     val dieColors = JSONArray(listOf(Ink.css(), Color.White.css()))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
@@ -425,6 +472,7 @@ private fun webData(resources: Resources): JSONObject {
         .put("party", partyData(resources))
         .put("looks", looksData(resources))
         .put("island", islandData())
+        .put("pixels", JSONObject(PixelIcons as Map<*, *>))
         .put("codes", codes)
         .put("sounds", JSONObject(Sound.entries.associate { sound -> sound.name to JSONObject().put("vibration", sound.vibrationMs).put("tones", JSONArray(sound.tones.map { JSONArray(listOf(it.from, it.to, it.ms, it.voice.name)) })) }))
         .put("ideas", JSONArray(resources.openRawResource(R.raw.frases).bufferedReader().useLines { parseDeck(it) }.values.flatten().map(::cardTitle)))
@@ -456,10 +504,18 @@ private fun partyData(resources: Resources): JSONObject {
 
 /** Los dibujos de píxeles y todo lo que se puede elegir de un personaje. */
 private fun looksData(resources: Resources): JSONObject {
-    val features = Feature.entries.map { JSONObject().put("name", it.name).put("options", it.options).put("colors", it.colors?.let { colors -> JSONArray(colors.map { color -> color.css() }) }) }
-    val groups = FeatureGroup.entries.map { JSONObject().put("label", resources.getString(it.label)).put("features", JSONArray(it.features.map(Feature::name))) }
+    fun part(rect: IntRect) = JSONArray(listOf(rect.left, rect.top, rect.width, rect.height))
+    val features = Feature.entries.map { feature ->
+        JSONObject().put("name", feature.name).put("options", JSONArray(feature.options)).apply { if (feature.isColor) put("colors", JSONArray(swatches(feature).map { it.css() })) }
+    }
+    val groups = FeatureGroup.entries.map {
+        JSONObject().put("label", resources.getString(it.label)).put("shape", it.shape.name).put("colors", JSONArray(it.colors.map(Feature::name))).put("closeup", part(it.closeup)).put("sample", part(it.sample))
+    }
     return JSONObject().put("drawings", resources.openRawResource(R.raw.dibujos).bufferedReader().use { it.readText() })
-        .put("features", JSONArray(features)).put("groups", JSONArray(groups)).put("colors", JSONObject(FixedColors.entries.associate { "${it.key}" to it.value.css() }))
+        .put("features", JSONArray(features)).put("groups", JSONArray(groups)).put("skins", JSONArray(SkinColors.map { it.css() }))
+        .put("onePiece", JSONArray(OnePiece))
+        .put("old", JSONObject().put("eyes", JSONArray(EyeColors.map { it.css() })).put("hair", JSONArray(HairColors.map { it.css() })).put("cloth", JSONArray(ClothColors.map { it.css() })))
+       .put("characters", resources.openRawResource(R.raw.personajes).bufferedReader().use { it.readText() }).put("colors", JSONObject(FixedColors.entries.associate { "${it.key}" to it.value.css() }))
 }
 
 /** El mapa del Modo Esmorga. */
