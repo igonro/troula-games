@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.45.1] - 2026-12-27
+
 ### 🚀 Mejoras
 
 - El dado del Modo Esmorga ahora es un cubo que gira sobre tu cabeza: saltas, le das y se para en tu número.
