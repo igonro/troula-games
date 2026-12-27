@@ -194,7 +194,9 @@ button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
 .thick.offer { justify-content: flex-start; gap: 10px; padding: 6px 12px; text-align: left; }
 .offer > .pix { height: 34px; width: 34px; object-fit: contain; }
 .offer i { display: flex; gap: 2px; }
-.offer i .pix { height: 16px; }
+.offer i span { flex: 0 1 26px; min-width: 0; padding: 2px; border-radius: 5px; }
+.offer i .lands { background: #FFCB3D; }
+.offer i .pix { width: 100%; }
 .offer > span, .pickgame > span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
 .offer small { font: 13px/1.25 system-ui, sans-serif; }
 .offer > b { flex: none; font-weight: normal; white-space: nowrap; }
@@ -548,6 +550,8 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
 .chips button { width: auto; min-height: 42px; padding: 6px 16px; border-radius: 99px; }
+.chips .rest, .folded .chip.extra { display: none; }
+.folded .chips .rest { display: inline-flex; }
 .chip.me { box-shadow: inset 0 0 0 2px var(--primary); }
 .chip > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.15; }
 .chip b { font-size: 15px; }
@@ -1739,9 +1743,8 @@ const team = (code, ...children) => h('div', { class: 'team', style: `background
 /** Qué parte del mapa se ve de cerca, a lo ancho. En un cruce se ve más. */
 const CLOSE_WIDTH = 0.44
 const FORK_WIDTH = 0.64
-const ROLL_MS = 1100
-const ROLL_FACES = 11
-const ROLLED_MS = 700
+const ROLL_MS = 850
+const ROLLED_MS = 1050
 const HOP_MS = 330
 const RIDE_MS = 1900
 const LEAP_MS = 1000
@@ -1840,15 +1843,13 @@ function walk(now) {
   }
   if (game.phase !== 'MOVE') { scene.view = 'down'; return }
   if (game.rolling) {
-    const at = reduced() ? 1 : Math.min(1, passed / ROLL_MS), turn = Math.floor(ROLL_FACES * (1 - (1 - at) ** 2))
-    if (at < 1) {
-      if (scene.turn !== turn) { scene.turn = turn; scene.faces = game.dice.map(() => 1 + Math.floor(Math.random() * 10)); play('roll') }
-      scene.dice = scene.faces
-      scene.rolled = at
+    if (passed < ROLL_MS + ROLLED_MS) {
+      const turn = dieTurn(passed)
+      Object.assign(scene, { dice: game.dice, rolled: reduced() ? ROLL_MS + ROLLED_MS : passed, lift: reduced() ? 0 : dieJump(passed) * 9 })
+      if (passed >= ROLL_MS) once('rolled', 'rolled')
+      else if (scene.turn !== turn) { scene.turn = turn; if (!reduced()) play('roll') }
       return
     }
-    once('rolled', 'rolled')
-    if (passed < ROLL_MS + ROLLED_MS) { scene.dice = game.dice; scene.rolled = 1; return }
     passed -= ROLL_MS + ROLLED_MS
   }
   let from = game.sides[game.current].square, missing = game.left + (game.leap ? 0 : game.path.length), walking = false
@@ -1906,23 +1907,83 @@ function badge(c, text, x, y, size, color) {
   c.fillText(text, x, y + size * 0.42)
 }
 
-/** Un dado que cae dando vueltas y botes. at es cuánto lleva rodando, de 0 a 1, y size, la mitad de su lado. */
-function die(c, value, x, y, size, at, index) {
-  const left = 1 - at, pop = at < 1 ? 1 : 1.15
-  c.save()
-  c.translate(x + left * left * size * (index ? 3 : -3), y - left * Math.abs(Math.cos(at * Math.PI * 3.5)) * size * 3.4)
-  c.rotate(left * left * (index ? -5 : 5) * Math.PI)
-  c.scale(pop, pop)
-  const side = (grow, dy, color) => { c.fillStyle = color; c.beginPath(); rounded(c, -size - grow, dy - size - grow, 2 * (size + grow), 2 * (size + grow), size * 0.35); c.fill() }
-  side(size * 0.14, size * 0.22, DARK)
-  side(size * 0.14, 0, DARK)
-  side(0, size * 0.22, '#D9BC8A')
-  side(0, 0, '#FFFDF5')
-  c.font = `bold ${size * 1.35}px system-ui, sans-serif`
-  c.textAlign = 'center'
-  c.fillStyle = at < 1 ? DARK : '#E5484D'
-  c.fillText(value, 0, size * 0.48)
-  c.restore()
+/**
+ * El dado: un cubo con volumen que gira sobre la cabeza hasta que quien juega salta y le da. Las mismas cuentas que en EsmorgaDie.kt.
+ * X va a la derecha, y hacia quien mira y z hacia arriba.
+ */
+const DIE_SIDE = 64, DIE_HALF = 1.42, DIE_SPIN = 11, DIE_DOT = 0.155
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const DIE_EYE = [0, Math.cos(41 * Math.PI / 180), Math.sin(41 * Math.PI / 180)], DIE_UP = [0, -DIE_EYE[2], DIE_EYE[1]]
+const facet = (normal, far, up) => ({ normal: normal.map(it => it / Math.hypot(...normal)), far, up })
+const DIE_LIGHT = facet([-0.55, 0.12, 0.83]).normal, DIE_TONES = [[168, 155, 180], [207, 198, 207], [239, 233, 224], [255, 250, 240], [255, 255, 255]], DIE_INK = [43, 32, 54]
+/** Primero las cuatro caras que dan la vuelta, en el orden en que se ven; después, la de arriba y la de abajo, y los cantos. */
+const DIE_FACETS = [...[[0, 1, 0], [-1, 0, 0], [0, -1, 0], [1, 0, 0]].map(it => facet(it, 0.8, [0, 0, 1])), facet([0, 0, 1], 0.8), facet([0, 0, -1], 0.8),
+  ...[-1, 1].flatMap(a => [-1, 1].flatMap(b => [facet([a, b, 0], 1.04), facet([a, 0, b], 1.04), facet([0, a, b], 1.04), facet([a, b, -1], 1.2), facet([a, b, 1], 1.2)]))]
+/** Cifras de 5 por 7. */
+const DIGITS = ['.###.#...##..###.#.###..##...#.###.', '..#...##....#....#....#....#...###.', '.###.#...#....#...#...#...#...#####', '####.....#....#.###.....#....#####.', '...#...##..#.#.#..#.#####...#....#.',
+  '######....####.....#....##...#.###.', '.###.#....#....####.#...##...#.###.', '#####....#...#...#...#....#....#...', '.###.#...##...#.###.#...##...#.###.', '.###.#...##...#.####....#....#.###.']
+/** Un número en siete filas. El uno del 10 es más estrecho. */
+const DIE_NUMBERS = Array.from({ length: 11 }, (_, n) => Array.from({ length: 7 }, (_, y) => [...String(n)].map(it => DIGITS[it].slice(y * 5, y * 5 + 5)).map((it, i) => n > 9 && !i ? it.slice(1, 4) : it).join('.')))
+/** La cara que mira al frente a los ms de empezar a girar, contando vueltas, y lo que salta, de 0 a 1, quien le da al dado. */
+const dieTurn = ms => Math.floor((Math.min(ms, ROLL_MS) / 1000 * DIE_SPIN + Math.PI / 4) / (Math.PI / 2))
+const dieJump = ms => Math.max(0, 1 - ((ms - ROLL_MS) / 200) ** 2)
+
+let dieImage = null
+function paintDie(value, ms, after, seed) {
+  const spin = after ? 0 : ms / 1000 * DIE_SPIN, turn = dieTurn(ms), wobble = after ? Math.sin(after / 45) * Math.exp(-after / 130) * 0.35 : 0, tilt = 0.3 + 0.33 * Math.min(1, after / 120)
+  // Primero gira sobre sí mismo, después se tambalea y al final se inclina hacia quien mira.
+  const turned = ([a, b, c]) => {
+    const x = a * Math.cos(spin) - b * Math.sin(spin), y = a * Math.sin(spin) + b * Math.cos(spin), z = -x * Math.sin(wobble) + c * Math.cos(wobble)
+    return [x * Math.cos(wobble) + c * Math.sin(wobble), y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)]
+  }
+  // Las caras cambian de número cuando no se ven.
+  const number = face => after ? face ? 1 + (seed + face * 3) % 10 : value : 1 + (((Math.floor((turn - face + 2) / 4) * 4 + face) * 7 + seed) % 10 + 10) % 10
+  const shown = DIE_FACETS.map((it, id) => {
+    const n = turned(it.normal), up = it.up && turned(it.up), light = dot(n, DIE_LIGHT)
+    const right = up && [n[1] * up[2] - n[2] * up[1], n[2] * up[0] - n[0] * up[2], n[0] * up[1] - n[1] * up[0]]
+    const flat = v => v && [v[0], dot(v, DIE_UP), dot(v, DIE_EYE)]
+    return { id, far: it.far, n: flat(n), right: flat(right), up: flat(up), rows: id < 4 && DIE_NUMBERS[number(id)], base: 1.1 + light * 2.6 + (it.far > 0.8 ? 0.7 : 0), ink: DIE_INK.map(k => k * (0.8 + 0.2 * Math.max(0, light))) }
+  })
+  const front = shown.filter(it => it.n[2] > 1e-4), back = shown.filter(it => it.n[2] <= 1e-4), step = 2 * DIE_HALF / DIE_SIDE
+  dieImage = dieImage || dotted(DIE_SIDE, DIE_SIDE, [])
+  const c = dieImage.getContext('2d'), image = c.createImageData(DIE_SIDE, DIE_SIDE), seen = new Int8Array(DIE_SIDE * DIE_SIDE).fill(-1)
+  const put = (at, color) => { for (let i = 0; i < 3; i++) image.data[at * 4 + i] = color[i]; image.data[at * 4 + 3] = 255 }
+  for (let y = 0; y < DIE_SIDE; y++) for (let x = 0; x < DIE_SIDE; x++) {
+    const u = (x + 0.5) * step - DIE_HALF, v = DIE_HALF - (y + 0.5) * step
+    if (u * u + v * v > 1.9) continue
+    let near = 9, hit = front[0]
+    for (const it of front) { const z = (it.far - it.n[0] * u - it.n[1] * v) / it.n[2]; if (z < near) { near = z; hit = it } }
+    const point = [u, v, near], at = y * DIE_SIDE + x
+    if (back.some(it => dot(it.n, point) > it.far)) continue
+    seen[at] = hit.id
+    let color = DIE_TONES[clamp(Math.round(hit.base + ((x * 7 + y * 13) % 11 - 5) * 0.025), 0, 4)]
+    if (hit.rows) {
+      const row = hit.rows[Math.floor(-dot(hit.up, point) / DIE_DOT + 3.5)]
+      if (row && row[Math.floor(dot(hit.right, point) / DIE_DOT + row.length / 2)] === '#') color = hit.ink
+    }
+    put(at, color)
+  }
+  // Aristas claras entre las caras y un contorno oscuro alrededor.
+  for (let y = 1; y < DIE_SIDE - 1; y++) for (let x = 1; x < DIE_SIDE - 1; x++) {
+    const at = y * DIE_SIDE + x, id = seen[at], right = seen[at + 1], below = seen[at + DIE_SIDE]
+    if (id >= 0) { if (right >= 0 && right !== id || below >= 0 && below !== id) put(at, [0, 1, 2].map(i => (image.data[at * 4 + i] + 306) / 2.2)) }
+    else if (right >= 0 || below >= 0 || seen[at - 1] >= 0 || seen[at - DIE_SIDE] >= 0) put(at, DIE_INK)
+  }
+  c.putImageData(image, 0, 0)
+  return dieImage
+}
+/** El dado sobre alguien con los pies en feet. pixel es lo que mide un píxel de los personajes. */
+function die(c, value, ms, x, feet, pixel, seed) {
+  const after = Math.max(0, ms - ROLL_MS), pop = after < 260 ? Math.sin(after / 260 * Math.PI) : 0, squash = after && after < 110 ? 0.22 * (1 - after / 110) : 0, half = 23 * pixel
+  // Cerca del borde de arriba baja lo justo para que se vea entero.
+  const y = Math.max(19 * pixel, feet - (50 + pop * 10 + (after ? 0 : Math.sin(ms / 160) * 1.2)) * pixel), spark = after / 280
+  c.drawImage(paintDie(value, ms, after, seed), x - half * (1 + squash), y - half * (1 - squash), 2 * half * (1 + squash), 2 * half * (1 - squash))
+  if (spark > 0 && spark < 1) for (let i = 0; i < 10; i++) {
+    const angle = i * 0.628 + 0.5, far = (12 + 24 * spark) * pixel, size = (1 - spark) * 1.6 * pixel, sparkX = x + Math.cos(angle) * far, sparkY = y + Math.sin(angle) * far
+    c.fillStyle = i % 2 ? '#fff' : '#FFE267'
+    c.fillRect(sparkX - size * 2, sparkY - size / 2, size * 4, size)
+    c.fillRect(sparkX - size / 2, sparkY - size * 2, size, size * 4)
+  }
 }
 /** Un rectángulo con las esquinas redondas. No todos los navegadores traen roundRect. */
 function rounded(c, x, y, width, height, r) {
@@ -2012,9 +2073,11 @@ function paintIsland(canvas) {
     if (left > width || left + 28 * pixel < 0 || top > height || top + 20 * pixel < 0) return
     const tile = scenery('casilla.' + scene.signs[i])
     c.drawImage(tile, left, top, tile.width * pixel, tile.height * pixel)
-    if (!scene.danger.includes(i)) return
-    c.strokeStyle = `rgba(255,75,75,${0.6 + 0.4 * Math.sin(time * 4)})`
-    c.lineWidth = 1.6 * pixel
+    // En rojo, donde se corre peligro. En dorado, donde se cae por cada camino del cruce.
+    const lands = scene.landings.includes(i)
+    if (!lands && !scene.danger.includes(i)) return
+    c.strokeStyle = `rgba(${lands ? '255,203,61' : '255,75,75'},${(lands ? 0.85 : 0.6) + (lands ? 0.15 : 0.4) * Math.sin(time * 4)})`
+    c.lineWidth = (lands ? 2.4 : 1.6) * pixel
     c.beginPath()
     c.ellipse(left + 14 * pixel, top + 9 * pixel, 15.5 * pixel, 10.5 * pixel, 0, 0, 7)
     c.stroke()
@@ -2068,8 +2131,12 @@ function paintIsland(canvas) {
       if (!turn) return
       // El dado, los pasos que quedan o la flecha de quien tiene el turno.
       const middle = screenX(x), size = 2.9 * e * zoom, top = screenY(y) - (39 + lift) * e * zoom
-      if (scene.dice) return scene.dice.forEach((value, j) => die(c, value, middle + (j - (scene.dice.length - 1) / 2) * size * 8, top - size, size * 3, scene.rolled, j))
-      if (scene.label) return badge(c, scene.label, middle, top, size * 3.4, YELLOW)
+      if (scene.dice) return scene.dice.forEach((value, j) => die(c, value, scene.rolled, middle + (j - (scene.dice.length - 1) / 2) * 32 * e * zoom, screenY(y), e * zoom, j * 5))
+      // Al decidir también se ven los pasos que quedan.
+      const label = game.phase === 'FORK' || game.phase === 'ASK' ? game.left || '' : scene.label
+      // En un cruce se aparta hacia donde no hay caminos, para no tapar sus letras.
+      const aside = game.phase !== 'FORK' ? 0 : land.casillas[side.square].a.reduce((sum, it) => sum + land.casillas[it].x - placeX, 0) > 0 ? -1 : 1
+      if (label) return badge(c, label, Math.max(size * 4, middle + aside * size * 6.5), top + Math.abs(aside) * size * 6, size * 3.4, YELLOW)
       if (game.phase !== 'TURN') return
       const drop = Math.sin(time * 5) * size * 0.5
       c.fillStyle = party.sides[i]
@@ -2190,7 +2257,7 @@ const rivals = (game, onSelect, allowed = game.sides.map((_, i) => i).filter(i =
 const back = onclick => button(t.back, onclick, { class: 'text' })
 /** Un camino, un objeto, un trato… con su dibujo, qué es y lo que cuesta. En un cruce, tiles son los dibujos de las casillas a las que lleva. */
 const offer = (it, onclick, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled: !it.enabled }, it.icon && pix(pixels[it.icon] || it.icon),
-  h('span', null, it.name, it.help && h('small', null, pixelated(it.help)), it.tiles.length > 0 && h('i', null, it.tiles.map(pix))), h('b', null, pixelated(it.price)))
+  h('span', null, it.name, it.help && h('small', null, pixelated(it.help)), it.tiles.length > 0 && h('i', null, it.tiles.map((tile, i) => h('span', { class: i === it.lands ? 'lands' : '' }, pix(tile))))), h('b', null, pixelated(it.price)))
 
 function turnActions(game, view) {
   const key = 'using' + game.turn + game.used, using = view.usable.find(it => it.name === read(key))
@@ -2230,7 +2297,7 @@ const mapCard = ({ title, help, notes }) => h('div', { class: 'mapcard' }, h('b'
 
 function mapScreen(game, view) {
   const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), event = game.phase === 'EVENT' && !notice, moving = event || game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
-  Object.assign(sceneOf(game), { game, signs: view.signs, danger: view.danger, acts: view.acts, whole: whole && !moving, fresh: true })
+  Object.assign(sceneOf(game), { game, signs: view.signs, danger: view.danger, landings: view.landings, acts: view.acts, whole: whole && !moving, fresh: true })
   everyone = sideRows(game)
   const round = Math.floor(game.turn / game.sides.length) + 1
   return {
@@ -3250,16 +3317,16 @@ const drawn = {
     const podium = it.podium && it.lines.length > 1 && it.lines.some(line => line.place > 0)
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
     const gain = line => line.gain ? h('span', { class: line.gain > 0 ? 'gain' : 'gain lose' }, line.gain > 0 ? '+' + line.gain : '−' + -line.gain) : null
-    const chip = line => h('div', { class: 'chip' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
+    const chip = (line, extra) => h('div', { class: 'chip' + (line.strong ? ' me' : '') + (extra ? ' extra' : ''), role: 'img', 'aria-label': says(line) },
       h('span', { class: 'tokened' }, face(line.text, line.color), line.place === 1 && pix('ui.corona')),
       h('span', null, h('small', null, line.text), h('b', null, pixelated(line.value))), gain(line))
     // Sin puntos no hay escalón.
     const top = podium ? it.lines.filter(line => line.place > 0).slice(0, 3) : []
     const order = [top[1], top[0], top[2]].filter(Boolean)
-    // Con mucha gente, solo la ficha propia y las primeras. Las demás, al tocar el botón.
+    // Si no caben todas, fit deja solo la ficha propia y las primeras. Las demás, al tocar el botón.
     const rest = it.lines.filter(line => !top.includes(line)), limit = it.limit || (podium ? 3 : 6), crowded = rest.length > limit
     const byPlace = (a, b) => (a.place || 99) - (b.place || 99)
-    const shown = crowded ? [...rest].sort((a, b) => !!b.strong - !!a.strong || byPlace(a, b)).slice(0, limit - 1) : rest
+    const first = [...rest].sort((a, b) => !!b.strong - !!a.strong || byPlace(a, b)).slice(0, limit - 1)
     if (crowded) everyone = [...it.lines].sort(byPlace).map(line => h('div', { class: 'who' + (line.strong ? ' me' : ''), role: 'img', 'aria-label': says(line) },
       face(line.text, line.color, line.strong && 'me'), h('span', null, line.text), h('b', null, pixelated(line.value))))
     return h('div', { class: 'scores' },
@@ -3268,7 +3335,7 @@ const drawn = {
         line.place === 1 && h('span', { class: 'crown' }, pix('ui.corona')),
         face(line.text, line.color, line.strong && 'me'),
         h('b', null, line.text), h('small', null, pixelated(line.value)), gain(line), h('i', null, line.place)))),
-      h('div', { class: 'chips' }, shown.map(chip), crowded && button(`Ver a los ${it.lines.length}`, () => { peeking = true; render() })))
+      h('div', { class: 'chips' }, rest.map(line => chip(line, crowded && !first.includes(line))), crowded && button(`Ver a los ${it.lines.length}`, () => { peeking = true; render() }, { class: 'rest' })))
   },
   progress: it => h('div', null, h('strong', null, it.label), h('div', { class: 'meter' }, h('div', { class: it.value * 4 <= it.max ? 'low' : '', style: `width:${100 * it.value / it.max}%` }))),
   options: (it, act) => h('div', { class: it.columns > 1 ? 'grid columns' : 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:8px` }, it.cells.map(cell =>
@@ -4095,10 +4162,15 @@ let peeking = false
  * En la partida, lo que no cabe se ve más pequeño para no tener que deslizar. Como al encoger caben más cosas a lo ancho, se prueban
  * varios tamaños. Al escribir, no se toca: el teclado deja muy poco sitio. En la misma pantalla solo se vuelve a medir si algo no cabe.
  */
+const FILLS = '.wheel, .corro, .ring, .seaboard, .bigdrum, .sketch.fit, .rocket'
 function fit(fresh) {
   const app = document.getElementById('app'), main = document.querySelector('#app > main')
-  if (!fresh && app.offsetHeight <= innerHeight) return
+  if (!fresh && app.offsetHeight <= innerHeight && main.classList.contains('folded') === !!main.querySelector('.chip.extra')) return
   main.removeAttribute('style')
+  // Un marcador largo se ve entero si cabe. Si no, o si hay algo que llena la pantalla, se pliega antes de encoger lo demás.
+  const long = main.querySelector('.chip.extra')
+  main.classList.toggle('folded', !!long && !!main.querySelector(FILLS))
+  if (long && app.offsetHeight > innerHeight) main.classList.add('folded')
   if (!app.className || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return
   const wide = main.offsetWidth, tall = main.offsetHeight, room = tall - (app.offsetHeight - innerHeight)
   if (tall <= room) return

@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -89,18 +90,25 @@ fun Scores(block: JSONObject, step: String) {
         val top = if (podium) entries.filter { it.place > 0 }.take(3) else emptyList()
         if (podium) Podium(top, step)
         val rest = entries - top.toSet()
-        // Con mucha gente, solo la ficha propia y las primeras. Las demás, al tocar el botón.
         val limit = block.optInt("limit", rest.size)
-        val shown = if (rest.size <= limit) rest else rest.filter { it.me } + rest.filter { !it.me }.sortedBy { if (it.place > 0) it.place else Int.MAX_VALUE }
         if (rest.isNotEmpty()) {
             var open by remember { mutableStateOf(false) }
+            // Si no caben todas, solo la ficha propia y las primeras. Las demás, al tocar el botón.
+            val fold = LocalStage.current.fold
+            val crowded = rest.size > limit
+            DisposableEffect(fold, crowded) {
+                val count = if (crowded) 1 else 0
+                fold.folds += count
+                onDispose { fold.folds -= count }
+            }
+            val folded = crowded && fold.folded
             FlowRow(
                 Modifier.fillMaxWidth(),
                 Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 Arrangement.spacedBy(8.dp),
             ) {
-                (if (rest.size <= limit) shown else shown.take(limit - 1)).forEach { ScoreChip(it, step) }
-                if (rest.size > limit) FilledTonalButton({ open = true }, contentPadding = PaddingValues(horizontal = 14.dp)) { Text("Ver a los ${entries.size}") }
+                (if (folded) rest.sortedWith(compareBy({ !it.me }, { if (it.place > 0) it.place else Int.MAX_VALUE })).take(limit - 1) else rest).forEach { ScoreChip(it, step) }
+                if (folded) FilledTonalButton({ open = true }, contentPadding = PaddingValues(horizontal = 14.dp)) { Text("Ver a los ${entries.size}") }
             }
             if (open) AllScores(entries) { open = false }
         }

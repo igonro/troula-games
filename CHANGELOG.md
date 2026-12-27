@@ -2,6 +2,12 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- El dado del Modo Esmorga ahora es un cubo que gira sobre tu cabeza: saltas, le das y se para en tu número.
+- En los cruces ves cuántos pasos te quedan y en qué casilla caerías por cada camino.
+- Los marcadores enseñan a todo el mundo siempre que haya sitio.
+
 ## [0.45.0] - 2026-12-27
 
 ### ✨ Nuevo

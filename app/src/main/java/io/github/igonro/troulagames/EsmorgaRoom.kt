@@ -121,7 +121,7 @@ class EsmorgaRoom(
             else -> emptyList()
         }
         val view = JSONObject().put("acts", player == game.active).put("bot", game.active in bots).put("name", game.names[game.active]).put("state", game.toJson())
-            .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("faces", game.faces.last)
+            .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("landings", JSONArray(game.landings)).put("faces", game.faces.last)
             .put("usable", JSONArray(game.usable.distinct().map { JSONObject().put("name", it.name).put("rivals", JSONArray(if (it.needsTarget) game.targets(it) else emptyList<Int>())) }))
         mini?.let { view.put("mini", it.view(player)) }
         return view

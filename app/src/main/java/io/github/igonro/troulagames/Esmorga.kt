@@ -235,6 +235,9 @@ data class Esmorga(
     /** Por dónde se puede seguir en el cruce en el que se está. */
     val routes get() = if (phase == Phase.FORK) map.next(side.square) else emptyList()
 
+    /** Dónde se cae por cada camino, si es antes de que se junte con otro o se vuelva a dividir. Si no, −1. */
+    val landings get() = routes.map { map.branch(it).getOrElse(left - 1) { -1 } }
+
     /** Bando o bandos que van ganando: primero cuentan las vieiras y después las castañas. */
     val leaders: List<Int>
         get() {

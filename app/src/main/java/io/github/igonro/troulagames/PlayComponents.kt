@@ -240,7 +240,13 @@ fun Cheer(id: String = "end") {
 }
 
 /** Alto del hueco de la partida, cuánto se ha encogido lo que hay en él para que quepa y lo que ocupa en él todo menos lo principal, para que lo principal llene el resto. */
-class Stage(val height: Dp, val fill: Fill, val zoom: Float = 1f)
+class Stage(val height: Dp, val fill: Fill, val zoom: Float = 1f, val fold: Fold = Fold())
+
+/** Un marcador largo se ve entero si cabe. Si no, antes de encoger la pantalla se pliega: [folds] es cuántos hay que puedan hacerlo. */
+class Fold {
+    var folds = 0
+    var folded by mutableStateOf(false)
+}
 
 /**
  * [size] es lo que mide lo principal en la última composición y [others], lo que ocupa el resto medido con ese mismo tamaño.
@@ -358,6 +364,7 @@ private fun PlayFrame(
                     val keyboard = WindowInsets.ime
                     var zoom by remember(step) { mutableFloatStateOf(1f) }
                     val settled = remember(step) { BooleanArray(1) }
+                    val fold = remember(step) { Fold() }
                     // Lo que ocupa sin encoger. Lo que crece a la vez que el ancho, como un dibujo, se deja con el ancho de siempre.
                     val plain = remember(step) { FloatArray(1) }
                     var widen by remember(step) { mutableStateOf(true) }
@@ -370,7 +377,7 @@ private fun PlayFrame(
                     ) {
                         // Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba.
                         Box(Modifier.heightIn(min = stage), Alignment.Center) {
-                            CompositionLocalProvider(LocalStage provides Stage(stage, fill, zoom)) {
+                            CompositionLocalProvider(LocalStage provides Stage(stage, fill, zoom, fold)) {
                                 Column(
                                     Modifier
                                         // Durante la partida, lo que no cabe se ve más pequeño para no tener que deslizar. Al encoger caben
@@ -383,6 +390,11 @@ private fun PlayFrame(
                                             val least = height - (fill.size?.let { it - fill.min } ?: 0.dp)
                                             // Al escribir, el teclado deja muy poco sitio: entonces sí se desliza.
                                             val free = look == null || keyboard.getBottom(this) > 0
+                                            // Lo principal manda: si hay algo que llena la pantalla, los marcadores largos siempre van plegados.
+                                            if (fold.folds > 0 && !fold.folded && (least > stage || fill.size != null)) {
+                                                fold.folded = true
+                                                return@layout layout(all.width, minOf(all.height, stage.roundToPx())) { all.placeWithLayer(0, 0) { alpha = 0f } }
+                                            }
                                             if (zoom == 1f) plain[0] = least.value
                                             val useless = widen && zoom < 1f && least.value > plain[0]
                                             if (useless) {

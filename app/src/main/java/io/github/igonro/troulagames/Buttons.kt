@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.LocalContentColor
@@ -136,14 +138,16 @@ private fun RowScope.Label(text: String, icon: String, textDecoration: TextDecor
 
 /** Un camino, un objeto… con su dibujo, qué es y lo que cuesta. [tiles] son los dibujos de las casillas a las que lleva. */
 @Composable
-fun OfferButton(icon: String, title: String, help: String, price: String, onClick: () -> Unit, enabled: Boolean, color: Color = MaterialTheme.colorScheme.tertiaryContainer, tiles: List<String> = emptyList()) =
+fun OfferButton(icon: String, title: String, help: String, price: String, onClick: () -> Unit, enabled: Boolean, color: Color = MaterialTheme.colorScheme.tertiaryContainer, tiles: List<String> = emptyList(), lands: Int = -1) =
     ThickButton(onClick, Modifier.fillMaxWidth(), enabled, color, Color.White, PaddingValues(12.dp, 6.dp), Arrangement.spacedBy(10.dp)) {
         if (icon.isNotEmpty()) PixelIcon(PixelIcons[icon] ?: icon, 34.dp)
         Column(Modifier.weight(1f)) {
             Text(title, style = ButtonStyle)
             if (help.isNotEmpty()) PixelText(help, style = MaterialTheme.typography.bodySmall)
-            // Las casillas que vienen, en orden.
-            if (tiles.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { tiles.forEach { PixelIcon(it, 22.dp) } }
+            // Las casillas que vienen, en orden, con un fondo dorado en la que se cae. Si son muchas, encogen.
+            if (tiles.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                tiles.forEachIndexed { i, tile -> PixelIcon(tile, 24.dp, Modifier.weight(1f, fill = false).then(if (i == lands) Modifier.background(Color(0xFFFFCB3D), RoundedCornerShape(5.dp)) else Modifier).padding(1.dp)) }
+            }
         }
         PixelText(price, style = ButtonStyle)
     }

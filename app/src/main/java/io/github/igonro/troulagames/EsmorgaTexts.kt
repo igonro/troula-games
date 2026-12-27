@@ -17,6 +17,8 @@ class Offer(
     val rivals: List<Int> = emptyList(),
     /** En un cruce, los dibujos de las casillas que vienen por ese camino. */
     val tiles: List<String> = emptyList(),
+    /** Cuál de ellas es en la que se cae, o −1. */
+    val lands: Int = -1,
     /** Lo que se hace si no se quiere nada más. */
     val leaves: Boolean = false,
 )
@@ -40,7 +42,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         val (title, help) = when (game.phase) {
             Phase.FORK -> {
                 offers = routes()
-                text(R.string.esmorga_fork) to resources.getQuantityString(R.plurals.esmorga_steps_left, game.left, game.left)
+                resources.getQuantityString(R.plurals.esmorga_fork, game.left, game.left) to if (offers.any { it.lands >= 0 }) text(R.string.esmorga_fork_lands) else ""
             }
             Phase.ASK -> {
                 val ask = game.ask
@@ -76,6 +78,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
     private fun routes() = game.routes.mapIndexed { index, next ->
         val route = game.map.spots[game.side.square].routes.getOrNull(index)
         val toll = game.map.toll(game.side.square, next)
+        val lands = if (game.landings[index] >= 0) game.left - 1 else -1
         Offer(
             "${"ABC"[index]}. ${route?.title.orEmpty()}",
             mapOf("path" to index),
@@ -83,7 +86,8 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
             if (toll > 0) "$toll 🌰" else "",
             text(R.string.esmorga_star_far, game.map.starDistance(next, game.stars)),
             toll <= game.side.coins,
-            tiles = game.map.branch(next).take(SHOWN_TILES).map { "map.casilla.${game.signs[it]}" },
+            tiles = game.map.branch(next).take(maxOf(SHOWN_TILES, lands + 1)).map { "map.casilla.${game.signs[it]}" },
+            lands = lands,
         )
     }
 
@@ -105,7 +109,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         JSONArray(
             offers.map {
                 JSONObject().put("name", it.name).put("action", JSONObject(it.action)).put("icon", it.icon).put("help", it.help).put("price", it.price)
-                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("tiles", JSONArray(it.tiles)).put("leaves", it.leaves)
+                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("tiles", JSONArray(it.tiles)).put("lands", it.lands).put("leaves", it.leaves)
             },
         ),
     )

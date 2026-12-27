@@ -16,12 +16,15 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -93,7 +96,17 @@ class FillTest {
     fun aLongScoreboardFitsAndShowsEveryoneOnDemand() {
         val people = List(12) { Standing("Persona ${it + 1}", "${20 - it}", it + 1, it, me = it == 8) }
         val block = ScreenBuilder().apply { scores("", people, limit = 3) }.build().getJSONArray("ui").getJSONObject(0)
-        rule.setContent { Scores(block, "fase") }
+        var other by mutableStateOf(0.dp)
+        rule.setContent {
+            PlayScreen(Game.BINGO, playing = true, onExit = {}, step = other, actions = {}) {
+                Box(Modifier.height(other))
+                Scores(block, "fase")
+            }
+        }
+        // Si caben, se ven todas.
+        rule.onNodeWithContentDescription("12.º Persona 12, 9").assertIsDisplayed()
+        rule.onNodeWithText("Ver a los 12").assertDoesNotExist()
+        other = rule.onRoot().getUnclippedBoundsInRoot().height * 0.6f
         // Se ven la propia y la primera.
         rule.onNodeWithContentDescription("9.º Persona 9, 12").assertExists()
         rule.onNodeWithContentDescription("1.º Persona 1, 20").assertExists()

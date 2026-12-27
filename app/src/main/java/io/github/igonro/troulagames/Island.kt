@@ -55,10 +55,6 @@ import kotlinx.coroutines.withContext
 private const val CLOSE_WIDTH = 0.44f
 private const val FORK_WIDTH = 0.64f
 
-/** El dado cambia de cara estas veces, cada vez más despacio. */
-private const val ROLL_FACES = 11
-private const val ROLL_MS = 1_100L
-private const val ROLLED_MS = 700L
 const val HOP_MS = 330L
 
 /** Un viaje en dorna o en trineo, y un salto de los grandes. */
@@ -127,7 +123,7 @@ private class Scene(val map: EsmorgaMap, game: Esmorga) {
     /** Los pasos que faltan, que se ven sobre la cabeza. */
     var label = ""
 
-    /** Los dados mientras ruedan sobre la cabeza, y cuánto llevan, de 0 a 1. */
+    /** Los dados que giran sobre la cabeza y cuántos milisegundos llevan. */
     var dice = emptyList<Int>()
     var rolled = 0f
 
@@ -169,7 +165,7 @@ private fun along(points: List<Pair<Float, Float>>, t: Float): Pair<Float, Float
 }
 
 /**
- * El mapa con todos los personajes. De cerca sigue a quien juega y con [whole] se ve entero. Al tirar, el dado gira sobre su cabeza
+ * El mapa con todos los personajes. De cerca sigue a quien juega y con [whole] se ve entero. Al tirar, el dado gira sobre su cabeza hasta que le da
  * y va saltando de casilla en casilla. [covered] son los píxeles que tapa abajo el cartel. [onArrived] avisa al terminar cada tramo y lo que hace el mapa al acabar la ronda.
  */
 @Composable
@@ -234,21 +230,22 @@ fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifi
         if (game.rolling) {
             scene.dice = game.dice
             // Sin animaciones, el dado sale ya quieto.
-            var face = -1
-            glide(if (reduced) 0 else ROLL_MS) { t ->
-                scene.rolled = t
-                val now = (ROLL_FACES * (1 - (1 - t) * (1 - t))).toInt()
-                if (now != face && t < 1f) {
-                    face = now
-                    scene.dice = game.dice.map { DieFaces.random() }
+            scene.rolled = (ROLL_MS + ROLLED_MS).toFloat()
+            var turn = 0
+            var hit = false
+            glide(ROLL_MS + ROLLED_MS) { t ->
+                val ms = t * (ROLL_MS + ROLLED_MS)
+                scene.rolled = ms
+                scene.lift = dieJump(ms) * 9
+                if (ms >= ROLL_MS) {
+                    if (!hit) effects.play(Sound.ROLLED)
+                    hit = true
+                } else if (dieTurn(ms) != turn) {
+                    turn = dieTurn(ms)
                     effects.play(Sound.ROLL)
                 }
             }
-            scene.rolled = 1f
-            scene.dice = game.dice
-            scene.frame++
-            effects.play(Sound.ROLLED)
-            delay(ROLLED_MS)
+            scene.lift = 0f
             scene.dice = emptyList()
         }
         scene.label = if (missing > 0) "$missing" else ""
@@ -360,6 +357,7 @@ private class Tools {
     val shape = Paint().apply { isAntiAlias = true }
     val text = Paint().apply { isAntiAlias = true; typeface = Typeface.DEFAULT_BOLD; textAlign = Paint.Align.CENTER }
     val box = RectF()
+    val dice = List(2) { Die(it * 5) }
 }
 
 private class Standee(val y: Float, val draw: () -> Unit)
@@ -519,11 +517,13 @@ private class Painter(
             tools.matrix.setScale(pixel, pixel)
             tools.matrix.postTranslate(left, top)
             canvas.drawBitmap(sprites.scenery("casilla.${signs[index]}").asAndroidBitmap(), tools.matrix, tools.pixels)
-            if (index in danger) {
+            // En rojo, donde se corre peligro. En dorado, donde se cae por cada camino del cruce.
+            val lands = index in game.landings
+            if (lands || index in danger) {
                 tools.shape.style = Paint.Style.STROKE
-                tools.shape.strokeWidth = 1.6f * pixel
-                tools.shape.color = 0xFFFF4B4B.toInt()
-                tools.shape.alpha = (150 + 100 * sin(scene.time * 4)).toInt()
+                tools.shape.strokeWidth = (if (lands) 2.4f else 1.6f) * pixel
+                tools.shape.color = if (lands) 0xFFFFCB3D.toInt() else 0xFFFF4B4B.toInt()
+                tools.shape.alpha = ((if (lands) 215 else 150) + (if (lands) 40 else 100) * sin(scene.time * 4)).toInt()
                 val grow = 1.5f * pixel
                 tools.box.set(left - grow, top - grow, left + 28 * pixel + grow, top + 18 * pixel + grow)
                 canvas.drawOval(tools.box, tools.shape)
@@ -596,6 +596,7 @@ private class Painter(
             if (side.limit in 1..3) stand("vaca", x + 14 * e, y + 3 * e, 0.8f, shadow = true)
             // El dado, los pasos que quedan o la flecha de quien tiene el turno.
             if (turn) crown(canvas, tools, game, scene, screenX(x), screenY(y) - (39 + scene.lift) * e * camera.zoom, 2.9f * e * camera.zoom)
+            if (turn && scene.dice.isNotEmpty()) scene.dice.forEachIndexed { i, face -> tools.dice[i].draw(canvas, tools.pixels, face, scene.rolled, screenX(x) + (i - (scene.dice.size - 1) / 2f) * 32 * e * camera.zoom, screenY(y), e * camera.zoom) }
         }
     }
 
@@ -630,37 +631,17 @@ private class Painter(
 }
 
 private fun crown(canvas: Canvas, tools: Tools, game: Esmorga, scene: Scene, x: Float, y: Float, unit: Float) {
-    if (scene.dice.isNotEmpty()) return scene.dice.forEachIndexed { i, face -> die(canvas, tools, "$face", x + (i - (scene.dice.size - 1) / 2f) * unit * 8f, y - unit, unit * 3f, scene.rolled, i) }
-    if (scene.label.isNotEmpty()) return badge(canvas, tools, scene.label, x, y, unit * 3.4f, 0xFFFFCB3D.toInt())
+    if (scene.dice.isNotEmpty()) return
+    // Al decidir también se ven los pasos que quedan.
+    val label = if (game.phase == Phase.MOVE) scene.label else if ((game.phase == Phase.FORK || game.phase == Phase.ASK) && game.left > 0) "${game.left}" else ""
+    // En un cruce se aparta hacia donde no hay caminos, para no tapar sus letras.
+    val aside = if (game.phase == Phase.FORK) (if (game.routes.sumOf { scene.map.spots[it].x - scene.places[game.current].first.toDouble() } > 0) -1 else 1) else 0
+    if (label.isNotEmpty()) return badge(canvas, tools, label, (x + aside * unit * 6.5f).coerceAtLeast(unit * 4), y + abs(aside) * unit * 6, unit * 3.4f, 0xFFFFCB3D.toInt())
     if (game.phase != Phase.TURN) return
     val drop = sin(scene.time * 5f) * unit * 0.5f
     tools.shape.color = sideColor(game.current).toArgb()
     val arrow = Path().apply { moveTo(x - unit * 1.8f, y + drop); lineTo(x + unit * 1.8f, y + drop); lineTo(x, y + unit * 2.2f + drop); close() }
     canvas.drawPath(arrow, tools.shape)
-}
-
-/** Un dado de canto que cae dando vueltas y botes. [t] es cuánto lleva rodando, de 0 a 1. [size] es la mitad de su lado. */
-private fun die(canvas: Canvas, tools: Tools, face: String, x: Float, y: Float, size: Float, t: Float, index: Int) {
-    val left = 1 - t
-    val pop = if (t < 1f) 1f else 1.15f
-    canvas.save()
-    canvas.translate(x + left * left * size * (if (index == 0) -3 else 3), y - left * abs(cos(t * PI.toFloat() * 3.5f)) * size * 3.4f)
-    canvas.rotate(left * left * (if (index == 0) 900f else -900f))
-    canvas.scale(pop, pop)
-    fun side(grow: Float, dx: Float, dy: Float, color: Int) {
-        tools.shape.color = color
-        tools.box.set(dx - size - grow, dy - size - grow, dx + size + grow, dy + size + grow)
-        canvas.drawRoundRect(tools.box, size * 0.35f, size * 0.35f, tools.shape)
-    }
-    // El canto le da volumen.
-    side(size * 0.14f, 0f, size * 0.22f, 0xFF2B2036.toInt())
-    side(size * 0.14f, 0f, 0f, 0xFF2B2036.toInt())
-    side(0f, 0f, size * 0.22f, 0xFFD9BC8A.toInt())
-    side(0f, 0f, 0f, 0xFFFFFDF5.toInt())
-    tools.text.textSize = size * 1.35f
-    tools.text.color = if (t < 1f) 0xFF2B2036.toInt() else 0xFFE5484D.toInt()
-    canvas.drawText(face, 0f, size * 0.48f, tools.text)
-    canvas.restore()
 }
 
 /** Un cartelito redondeado con un número o una letra. */

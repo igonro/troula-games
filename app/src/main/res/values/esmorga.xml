@@ -146,11 +146,6 @@
     <string name="esmorga_see_all">Ver a todos</string>
     <string name="esmorga_turn_order">Por orden de turno</string>
     <string name="esmorga_roll">Tirar el dado</string>
-    <plurals name="esmorga_steps_left">
-        <item quantity="one">Te queda %1$d paso.</item>
-        <item quantity="many">Te quedan %1$d pasos.</item>
-        <item quantity="other">Te quedan %1$d pasos.</item>
-    </plurals>
     <string name="esmorga_game">¿A qué jugáis?</string>
     <string name="esmorga_round_game">Minijuego de final de ronda</string>
     <string name="esmorga_over">Fin de la partida</string>
@@ -184,7 +179,12 @@
     <string name="esmorga_moving">Avanza %1$s…</string>
     <string name="esmorga_map_whole">Ver el mapa</string>
     <string name="esmorga_map_close">Acercar</string>
-    <string name="esmorga_fork">¿Por dónde vas?</string>
+    <plurals name="esmorga_fork">
+        <item quantity="one">Te queda %1$d paso. ¿Por dónde vas?</item>
+        <item quantity="many">Te quedan %1$d pasos. ¿Por dónde vas?</item>
+        <item quantity="other">Te quedan %1$d pasos. ¿Por dónde vas?</item>
+    </plurals>
+    <string name="esmorga_fork_lands">En dorado, dónde caes por cada camino.</string>
     <string name="esmorga_star_far">🐚 a %1$d</string>
     <string name="esmorga_star_here">¡Una vieira!</string>
     <string name="esmorga_star_won">¡%1$s consigue una vieira!</string>

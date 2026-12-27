@@ -51,7 +51,7 @@ class EsmorgaPlayTest : PlayTest() {
         val shown = Tile.entries.filter { it != Tile.SURPRISE && it != Tile.PLACE }.map { landed.copy(tile = it) to EsmorgaTexts(landed.copy(tile = it), rule.activity.resources).title } +
             Surprise.entries.map { landed.copy(tile = Tile.SURPRISE).surprised(it) to text(R.string.esmorga_surprise) } +
             listOf(
-                start.copy(phase = Phase.FORK, left = 2).change(0) { copy(square = start.map.places.single()) } to "Te quedan 2 pasos.",
+                start.copy(phase = Phase.FORK, left = 2).change(0) { copy(square = start.map.places.single()) } to "Te quedan 2 pasos. ¿Por dónde vas?",
                 start.copy(phase = Phase.ASK, asking = Asking.STAR).change(0) { copy(square = start.stars.first()) } to "Seguir mi camino",
                 start.copy(phase = Phase.GAME, choices = listOf(Game.BOMBA, Game.PALABRAS)) to text(Game.PALABRAS.title),
             ) + asked + Phrase.entries.take(Phrase.BUY_STAR.ordinal).map { start.copy(notes = listOf(Note(it, listOf(1), 3))) }.map { it to "• " + EsmorgaTexts(it, rule.activity.resources).notes.single() }
