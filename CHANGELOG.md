@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- Cambian algunos de los 16 personajes predefinidos: llegan Gael, Carme, Lúa, Antía, Roi y Maruxa.
+
 ## [0.44.0] - 2026-12-27
 
 ### ✨ Nuevo
