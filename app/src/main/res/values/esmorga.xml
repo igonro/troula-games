@@ -1,59 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="esmorga_name">Modo Esmorga</string>
-    <string name="esmorga_tagline">Recorre la isla con tu personaje y hazte con las estrellas.</string>
+    <string name="esmorga_tagline">Recorre Galicia con tu personaje y hazte con las vieiras.</string>
     <string-array name="esmorga_steps">
-        <item>Tirad el dado por turnos para recorrer la isla. Gana quien tenga más estrellas al final. Si hay empate, cuentan las monedas.</item>
-        <item>Siempre hay dos estrellas en el mapa y cuestan 12 monedas cada una. Al pasar por una, puedes comprarla. Después aparece en otro sitio.</item>
-        <item>En los cruces eliges por dónde seguir. Verás cuánto falta hasta la estrella más cercana por cada camino y qué te puedes encontrar.</item>
-        <item>Al final de cada ronda se juega un minijuego para ganar monedas. Quien va último elige entre dos.</item>
-        <item>Cada vez que pasas por la salida ganas 5 monedas. En la última ronda, las casillas de monedas y el minijuego dan el doble.</item>
+        <item>Tirad el dado por turnos para recorrer el mapa. Gana quien tenga más vieiras al final. Si hay empate, cuentan las castañas.</item>
+        <item>Siempre hay dos vieiras a la vista y cuestan 12 castañas cada una. Al pasar por una, puedes comprarla. Después aparece en otro sitio.</item>
+        <item>En los cruces eliges por dónde seguir. Verás qué casillas vienen por cada camino y a cuántos pasos queda la vieira más cercana.</item>
+        <item>Al final de cada ronda se juega un minijuego para ganar castañas. Quien va último elige entre dos.</item>
+        <item>Cada vez que pasas por la salida ganas 5 castañas. En la última ronda sale otra vieira, y las casillas de castañas y el minijuego dan el doble.</item>
+        <item>De vez en cuando aparece O Apalpador y le deja 5 castañas a quien va último, a ver si espabila.</item>
+        <item># Los mapas</item>
+        <item>Hay trece mapas y podéis elegir uno o dejarlo a la suerte. Cada uno tiene su regla, que se explica al escogerlo y al empezar.</item>
+        <item>En casi todos hay alguien del lugar con el que se puede hacer un trato. Si no te interesa, sigues tu camino y tan amigos.</item>
         <item># Las casillas</item>
-        <item>La moneda te da 3 monedas y la calavera te las quita.</item>
-        <item>Al fondo del castro, justo detrás de la meiga, hay un cofre con entre 9 y 18 monedas.</item>
-        <item>La interrogación es una sorpresa. Puede ser buena o mala.</item>
-        <item>El rayo es un duelo de reflejos contra quien elijas. El que gana se queda hasta 5 monedas del otro.</item>
-        <item>El bocadillo es una pregunta. Si la aciertas, ganas 8 monedas.</item>
-        <item>El regalo te da un objeto al azar.</item>
-        <item># La tienda y la meiga</item>
-        <item>Al pasar por una tienda puedes comprar un objeto. Puedes llevar tres y usar uno en cada turno, antes de tirar.</item>
-        <item>La meiga vive en el castro. Si tiene los ojos cerrados, pasas sin peligro. Pero no te fíes: en cada ronda puede despertarse o volver a dormirse.</item>
-        <item>Si está despierta, por 5 monedas le roba entre 4 y 9 a quien le digas, y por 20 le roba una estrella. Si no le pagas, te lo quita a ti: casi siempre monedas, pero a veces una estrella.</item>
-        <item># Los objetos</item>
-        <item>🎲 Dado doble: tiras dos dados a la vez.</item>
-        <item>🎯 Dado trucado: eliges el número.</item>
-        <item>🐌 Caldero de caracoles: un rival solo podrá sacar 1, 2 o 3 en su próxima tirada.</item>
-        <item>🧤 Guante de ladrón: robas hasta 8 monedas a quien quieras.</item>
-        <item>🪤 Cepo: se queda en tu casilla. El primer rival que pase por ella te paga 5 monedas.</item>
-        <item>🧄 Ristra de ajos: se gasta sola y te libra de un robo, un cepo, los caracoles o la meiga.</item>
-        <item>🚕 Taxi: te lleva justo antes de la estrella más cercana.</item>
+        <item>La castaña te da 3 castañas y el chaparrón te las quita.</item>
+        <item>El trasno te da una sorpresa.</item>
+        <item>Los palos cruzados son un duelo de reflejos contra quien elijas. El que gana se queda hasta 5 castañas del otro.</item>
+        <item>La curuxa te hace una pregunta. Si aciertas, ganas 8 castañas.</item>
+        <item>La cesta te da un objeto al azar.</item>
+        <item>El arca guarda 9 castañas para el primero que llegue. En la ronda siguiente vuelve a estar llena.</item>
+        <item>Las casillas con el borde dorado son las propias de cada mapa.</item>
+        <item># Plantarse</item>
+        <item>En algunos sitios, como el arca, puedes plantarte: te paras ahí aunque te queden pasos y te llevas lo que haya.</item>
+        <item># El furancho y los objetos</item>
+        <item>Al pasar por el furancho puedes comprar un objeto. Puedes llevar tres y usar uno en cada turno, antes de tirar.</item>
+        <item>🥃 Licor café: tiras dos dados y los sumas.</item>
+        <item>🦯 Bastón de peregrino: eliges qué número sale.</item>
+        <item>🐄 Ganadero con frisonas: se le cruzan las vacas a un rival, que solo podrá sacar 1, 2 o 3 en su próxima tirada.</item>
+        <item>🕊️ Gaviota: le quita hasta 8 castañas a quien quieras.</item>
+        <item>🌾 Toxo: se queda en tu casilla. El primer rival que pase se pincha y te paga 5 castañas. Solo puedes tener uno puesto.</item>
+        <item>🧄 Ristra de ajos: se gasta sola y te libra de lo que te haga un rival.</item>
+        <item>🚜 Tractor: te lleva justo antes de la vieira más cercana.</item>
+        <item>🌶️ Pimientos de Padrón: unos pican y otros no. Tiras y avanzas 4 pasos de más… o solo la mitad.</item>
         <item># Con un móvil por persona</item>
         <item>Cada uno juega desde su móvil. Algunos minijuegos cambian, porque hay juegos que solo funcionan así.</item>
         <item>Si no os podéis oír, quitad «Podemos hablar» al preparar la partida. Así solo salen minijuegos en los que no hace falta.</item>
         <item># Por equipos</item>
-        <item>Cada equipo comparte personaje, monedas, estrellas y objetos, y en cada ronda tira una persona distinta.</item>
-        <item>En los minijuegos se suman las monedas de cada equipo. Si uno tiene más gente, solo cuentan sus mejores resultados.</item>
+        <item>Cada equipo comparte personaje, castañas, vieiras y objetos, y en cada ronda tira una persona distinta.</item>
+        <item>En los minijuegos se suman las castañas de cada equipo. Si uno tiene más gente, solo cuentan sus mejores resultados.</item>
         <item># Premios finales</item>
-        <item>Al terminar se reparten tres estrellas más: para quien haya ganado más minijuegos, para quien haya caído más veces en casillas que quitan monedas y para quien tenga más monedas. Podéis quitarlas antes de empezar.</item>
+        <item>Al terminar se reparten dos vieiras más: una para quien haya ganado más minijuegos y otra para quien haya andado más casillas. Ir en dorna, en trineo o en tractor no cuenta. Podéis quitarlas antes de empezar.</item>
     </string-array>
 
     <!-- Preparación. -->
+    <!-- «Ana, Leo y Sol». -->
+    <string name="name_list">%1$s y %2$s</string>
     <string name="esmorga_who">Quién juega contra quién</string>
     <string name="esmorga_everyone">Todos contra todos</string>
     <string name="esmorga_by_teams">Por equipos</string>
     <string name="esmorga_teams_need">Para jugar por equipos hacen falta al menos 4 personas.</string>
-    <string name="esmorga_bonus">Estrellas de premio al final</string>
-    <string name="esmorga_bonus_help">Una más para quien gane más minijuegos, otra para quien tenga más monedas y otra para quien haya caído más veces en casillas que quitan monedas.</string>
+    <string name="esmorga_bonus">Vieiras de premio al final</string>
+    <string name="esmorga_bonus_help">Una más para quien gane más minijuegos y otra para quien ande más casillas.</string>
+    <string name="esmorga_map">Mapa</string>
+    <string name="esmorga_map_random">Al azar</string>
+    <string name="esmorga_map_random_help">Que decida la suerte. Hay trece mapas y cada uno tiene su regla.</string>
+    <string name="esmorga_many">Siendo tantos, los turnos se hacen largos. Probad por equipos o a 5 rondas.</string>
     <plurals name="esmorga_minutes">
         <item quantity="one">Durará más o menos %1$d minuto.</item>
         <item quantity="many">Durará más o menos %1$d minutos.</item>
         <item quantity="other">Durará más o menos %1$d minutos.</item>
     </plurals>
 
+    <!-- Los mapas y su regla, en una frase. -->
+    <string name="land_isla">Isla de la Esmorga</string>
+    <string name="land_isla_rule">En el puerto puedes coger la dorna y ahorrarte un buen trozo por 3 castañas.</string>
+    <string name="land_catedrais">As Catedrais</string>
+    <string name="land_catedrais_rule">En la playa las castañas valen el doble. Pero, ojo: cada pocas rondas sube la marea y a quien pille en la arena le cuesta 5.</string>
+    <string name="land_arousa">As bateas de Arousa</string>
+    <string name="land_arousa_rule">Las bateas engordan 2 castañas en cada ronda, hasta 10. Plántate en una y te las llevas todas.</string>
+    <string name="land_costadamorte">A Costa da Morte</string>
+    <string name="land_costadamorte_rule">En el cabo que ilumina el faro las castañas valen el doble y la vieira cuesta solo 8. La luz cambia en cada ronda.</string>
+    <string name="land_mino">O Miño das xacias</string>
+    <string name="land_mino_rule">Al acabar la ronda, el río arrastra 3 casillas a quien esté en el agua.</string>
+    <string name="land_ancares">Os Ancares</string>
+    <string name="land_ancares_rule">En la cumbre hay siempre una vieira por 8 castañas, y desde allí puedes bajar en trineo de un tirón por 3.</string>
+    <string name="land_ezaro">O Ézaro e o Pindo</string>
+    <string name="land_ezaro_rule">El embalse sube en cada ronda. Cuando rebosa, el agua barre el cañón y se lleva 5 castañas de quien esté dentro.</string>
+    <string name="land_burato">O Burato do Inferno</string>
+    <string name="land_burato_rule">Lo que os quita la lluvia cae al Burato. Al llegar, coge la mitad o juégate el tipo e intenta llevártelo todo.</string>
+    <string name="land_laza">O Entroido de Laza</string>
+    <string name="land_laza_rule">Al pasar por una choca puedes alcanzar gratis al rival que tengas delante, si está cerca.</string>
+    <string name="land_riazor">San Xoán en Riazor</string>
+    <string name="land_riazor_rule">En la primera hoguera de cada turno, caliéntate y gana 2 castañas, o paga 2, sáltala y avanza 3 casillas más.</string>
+    <string name="land_teixido">Santo André de Teixido</string>
+    <string name="land_teixido_rule">Al acabar la ronda, la Santa Compaña avanza 4 casillas y le quita 3 castañas a quien se cruce. En un cruceiro no puede tocarte.</string>
+    <string name="land_termas">As termas de Ourense</string>
+    <string name="land_termas_rule">En una poza puedes plantarte y ganar 2 castañas por cada paso que te sobre, hasta 8.</string>
+    <string name="land_coca">A Coca de Redondela</string>
+    <string name="land_coca_rule">La Coca guarda su cofre. Despierta, le cobra 4 castañas a todo el que pasa. Dormida, el primero que pasa se lo lleva.</string>
+
+    <!-- Las casillas propias de cada mapa. -->
+    <string name="place_isla">El puerto</string>
+    <string name="place_isla_help">Huele a salitre y a empanada. Desde aquí sale la dorna.</string>
+    <string name="place_arousa">La batea</string>
+    <string name="place_arousa_help">A mariscar. Si estaba vacía, en la próxima ronda habrá algo.</string>
+    <string name="place_mino">La corriente</string>
+    <string name="place_mino_help">Déjate llevar: al acabar la ronda, el río te arrastra 3 casillas.</string>
+    <string name="place_ancares">A cume</string>
+    <string name="place_ancares_help">Menudas vistas. Aquí siempre hay una vieira por 8 castañas.</string>
+    <string name="place_ezaro">La compuerta</string>
+    <string name="place_ezaro_help">Desde aquí se controla el embalse, pero solo se puede tocar una vez por ronda.</string>
+    <string name="place_burato">O Burato do Inferno</string>
+    <string name="place_burato_help">No te asomes mucho.</string>
+    <string name="place_laza">La choca</string>
+    <string name="place_laza_help">¡Talán, talán!</string>
+    <string name="place_riazor">La hoguera</string>
+    <string name="place_riazor_help">Se está de maravilla junto al fuego.</string>
+    <string name="place_teixido">O cruceiro</string>
+    <string name="place_teixido_help">Aquí la Santa Compaña no puede hacerte nada.</string>
+    <string name="place_termas">La poza</string>
+    <string name="place_termas_help">El agua está a 40 grados. De aquí no te saca nadie.</string>
+    <string name="place_coca">La guarida de la Coca</string>
+    <string name="place_coca_help">No hagas ruido al salir.</string>
+
+    <!-- Quienes ofrecen un trato. El segundo hueco son las castañas que tiene quien juega. -->
+    <string name="deal_meiga">A meiga</string>
+    <string name="deal_meiga_help">«¿A quién le echamos el mal de ojo?». Tienes %2$d 🌰.</string>
+    <string name="deal_maruxaina">A Maruxaina</string>
+    <string name="deal_maruxaina_help">«Dime a quién y lo traigo a la playa a remojo». Tienes %2$d 🌰.</string>
+    <string name="deal_mariscadora">A mariscadora</string>
+    <string name="deal_mariscadora_help">«¿Te cruzo al otro lado? Sube, que hay sitio». Tienes %2$d 🌰.</string>
+    <string name="deal_farero">O fareiro</string>
+    <string name="deal_farero_help">«¿Qué cabo quieres que ilumine en la próxima ronda?». Tienes %2$d 🌰.</string>
+    <string name="deal_xacia">A xacia</string>
+    <string name="deal_xacia_help">«Ese de ahí, ¿sabe nadar?». Tienes %2$d 🌰.</string>
+    <string name="deal_lobishome">O lobishome</string>
+    <string name="deal_lobishome_help">«Agárrate fuerte, que hoy hay luna llena». Tienes %2$d 🌰.</string>
+    <string name="deal_lupa">A raíña Lupa</string>
+    <string name="deal_lupa_help">«Estas aguas me obedecen a mí». Tienes %2$d 🌰.</string>
+    <string name="deal_touro">O touro dos cornos de ouro</string>
+    <string name="deal_touro_help">Resopla y rasca el suelo. Solo falta decirle a por quién va. Tienes %2$d 🌰.</string>
+    <string name="deal_peliqueiro">O peliqueiro</string>
+    <string name="deal_peliqueiro_help">«Aquí se corre. ¿Tú o el de delante?». Tienes %2$d 🌰.</string>
+    <string name="deal_sardinera">A sardiñeira</string>
+    <string name="deal_sardinera_help">«Llévame estas sardinas a la hoguera, que se enfrían». Tienes %2$d 🌰.</string>
+    <string name="deal_romeira">A romeira</string>
+    <string name="deal_romeira_help">«Ven conmigo, que me sé un atajo hasta el cruceiro». Tienes %2$d 🌰.</string>
+    <string name="deal_avoa">A avoa</string>
+    <string name="deal_avoa_help">«¡Pero qué delgado estás! Come algo antes de seguir». Eso sí, con la barriga llena, en tu próxima tirada no pasarás del 5.</string>
+
     <!-- Tablero. -->
     <string name="esmorga_board">Tablero</string>
     <string name="esmorga_turn">Le toca a %1$s</string>
-    <string name="esmorga_last_round">¡Última ronda! Monedas dobles</string>
+    <string name="esmorga_last_round">¡Última ronda!</string>
     <string name="esmorga_see_all">Ver a todos</string>
     <string name="esmorga_turn_order">Por orden de turno</string>
     <string name="esmorga_roll">Tirar el dado</string>
@@ -65,163 +154,217 @@
     <string name="esmorga_game">¿A qué jugáis?</string>
     <string name="esmorga_round_game">Minijuego de final de ronda</string>
     <string name="esmorga_over">Fin de la partida</string>
-    <string name="esmorga_coins">¡Monedas!</string>
-    <string name="esmorga_coins_help">Ganas %1$d monedas.</string>
-    <string name="esmorga_lose">¡Mala suerte!</string>
-    <string name="esmorga_lose_help">Pierdes hasta %1$d monedas.</string>
-    <string name="esmorga_chest">El cofre</string>
-    <string name="esmorga_chest_help">¡Estaba lleno de monedas!</string>
-    <string name="esmorga_surprise">Sorpresa</string>
+    <string name="esmorga_round_event">Se acaba la ronda</string>
+    <string name="esmorga_coins">¡Castañas!</string>
+    <string name="esmorga_coins_help">Ganas %1$d castañas.</string>
+    <string name="esmorga_lose">¡Menudo chaparrón!</string>
+    <string name="esmorga_lose_help">Pierdes hasta %1$d castañas.</string>
+    <string name="esmorga_chest">El arca</string>
+    <string name="esmorga_chest_help">Ya está vacía. Se vuelve a llenar en la próxima ronda.</string>
+    <string name="esmorga_chest_full">¡Estaba hasta arriba de castañas!</string>
+    <string name="esmorga_surprise">Cosas del trasno</string>
     <string name="esmorga_duel">Duelo de reflejos</string>
-    <string name="esmorga_duel_help">Quien gane se queda hasta %1$d monedas del otro, y siempre se lleva al menos 3.</string>
+    <string name="esmorga_duel_help">Quien gane se queda hasta %1$d castañas del otro, y siempre se lleva al menos 3.</string>
     <string name="esmorga_duel_choose">Elige a quién retas.</string>
     <string name="esmorga_duel_start">Retar a %1$s</string>
     <string name="esmorga_gift">¡Un regalo!</string>
-    <string name="esmorga_quiz">Pregunta</string>
-    <string name="esmorga_quiz_help">Si aciertas, ganas %1$d monedas.</string>
+    <string name="esmorga_quiz">La curuxa pregunta</string>
+    <string name="esmorga_quiz_help">Si aciertas, ganas %1$d castañas.</string>
     <string name="esmorga_quiz_show">Ver la pregunta</string>
     <string name="esmorga_quiz_none">Esta vez no hay premio</string>
-    <string name="esmorga_reward">Reparto de monedas</string>
-    <string name="esmorga_duel_result">Resultado del duelo</string>
+    <string name="esmorga_reward">Reparto de castañas</string>
     <string name="esmorga_final">Premios finales</string>
-    <string name="esmorga_bonus_star">Una estrella más para %1$s</string>
+    <string name="esmorga_duel_result">Resultado del duelo</string>
+    <string name="esmorga_bonus_star">Una vieira más para %1$s</string>
     <string name="esmorga_tie">Empatan %1$s</string>
 
     <string name="esmorga_waiting">Le toca jugar a %1$s</string>
     <string name="esmorga_stand_in">¿%1$s no puede jugar? Hazlo en su lugar</string>
-
-    <string name="esmorga_slowed">Vas con caracoles: esta vez solo puedes sacar 1, 2 o 3.</string>
+    <string name="esmorga_limited">Esta vez solo puedes sacar del 1 al %1$d.</string>
     <string name="esmorga_moving">Avanza %1$s…</string>
     <string name="esmorga_map_whole">Ver el mapa</string>
     <string name="esmorga_map_close">Acercar</string>
     <string name="esmorga_fork">¿Por dónde vas?</string>
-    <string name="esmorga_star_far">⭐ a %1$d</string>
-    <string name="esmorga_pass">Pasar de largo</string>
-    <string name="esmorga_star_here">¡Una estrella!</string>
-    <string name="esmorga_star_won">¡%1$s consigue una estrella!</string>
-    <string name="esmorga_star_taken">¡%1$s le roba una estrella a %2$s!</string>
-    <string name="esmorga_star_gone">¡%1$s pierde una estrella!</string>
+    <string name="esmorga_star_far">🐚 a %1$d</string>
+    <string name="esmorga_star_here">¡Una vieira!</string>
+    <string name="esmorga_star_won">¡%1$s consigue una vieira!</string>
+    <string name="esmorga_star_taken">¡%1$s le roba una vieira a %2$s!</string>
+    <string name="esmorga_star_gone">¡%1$s pierde una vieira!</string>
     <string name="esmorga_star_thief">Se la ha robado %1$s.</string>
-    <string name="esmorga_star_witch">Se la ha llevado la meiga.</string>
-    <string name="esmorga_star_count">Ya lleva %1$d ⭐</string>
-    <string name="esmorga_star_offer">Cuesta %1$d monedas y tienes %2$d.</string>
-    <string name="esmorga_star_buy">Comprar la estrella por %1$d 💰</string>
-    <string name="esmorga_shop">El furancho</string>
-    <string name="esmorga_shop_help">Elige un objeto. Tienes %1$d monedas.</string>
+    <string name="esmorga_star_count">Ya lleva %1$d 🐚</string>
+    <string name="esmorga_shop">El furancho de la pulpeira</string>
     <string name="esmorga_shop_landed">Aquí puedes descansar sin que te pase nada.</string>
-    <string name="esmorga_shop_leave">No quiero nada</string>
-    <string name="esmorga_witch">La meiga</string>
-    <string name="esmorga_witch_help">«¿A quién le echo el mal de ojo? Si no pagas, a ti». Tienes %1$d monedas.</string>
-    <string name="esmorga_witch_landed">La meiga duerme. Pasa de puntillas, no vaya a despertarse.</string>
-    <string name="esmorga_witch_awake">La meiga te mira de reojo, pero contigo no quiere nada más.</string>
-    <string name="esmorga_witch_pass">No pagar</string>
-    <string name="esmorga_witch_coins">Robar monedas por %1$d 💰</string>
-    <string name="esmorga_witch_star">Robar una estrella por %1$d 💰</string>
-    <string name="esmorga_witch_who">¿A quién?</string>
+    <string name="esmorga_deal">Un trato</string>
+    <string name="esmorga_deal_landed">Os saludáis y cada uno a lo suyo.</string>
+    <string name="esmorga_place">Casilla del mapa</string>
     <string name="esmorga_start">La salida</string>
     <string name="esmorga_start_help">¡Una vuelta más!</string>
     <string name="esmorga_game_yours">%1$s, vas en último lugar, así que eliges tú.</string>
     <string name="esmorga_game_waiting">%1$s va en último lugar y elige.</string>
-    <string name="esmorga_quiz_won">¡%2$d monedas para %1$s!</string>
+    <string name="esmorga_quiz_won">¡%2$d castañas para %1$s!</string>
     <string name="esmorga_voice">Podemos hablar</string>
     <string name="esmorga_voice_help">Desactívalo si no estáis juntos o en llamada: solo saldrán minijuegos que no requieren voz.</string>
-    <string name="item_slow">Caldero de caracoles</string>
-    <string name="item_slow_help">Un rival solo podrá sacar 1, 2 o 3 en su próxima tirada.</string>
-    <string name="item_trap">Cepo</string>
-    <string name="item_trap_help">Se queda en tu casilla. El primer rival que pase te paga 5 monedas.</string>
-    <string name="item_shield">Ristra de ajos</string>
-    <string name="item_shield_help">Se gasta sola y te libra de un robo, un cepo, los caracoles o la meiga.</string>
-    <string name="item_taxi">Taxi</string>
-    <string name="item_taxi_help">Te lleva justo antes de la estrella más cercana.</string>
+
+    <!-- Lo que se pregunta. El segundo y el tercer hueco son castañas o pasos. -->
+    <string name="ask_star">Cuesta %2$d 🌰 y tienes %3$d.</string>
+    <string name="ask_shop">«¿Qué te pongo?». Tienes %2$d 🌰.</string>
+    <string name="ask_chest">Dentro hay %2$d 🌰. Si te plantas, son tuyas, pero pierdes los pasos que te quedan (%3$d).</string>
+    <string name="ask_batea">Tiene %2$d 🌰. Si te plantas, te las llevas todas, pero pierdes los pasos que te quedan (%3$d).</string>
+    <string name="ask_pool">¿Te das un baño? Te quedan %3$d pasos: si te plantas, ganas %2$d 🌰.</string>
+    <string name="ask_burato">Hay %2$d 🌰 ahí abajo. La mitad está a mano. Para llevártelas todas tienes que sacar un %3$d o más. Si no, eres tú quien tira 4.</string>
+    <string name="ask_lever">El embalse va por %2$d de %3$d. Si acaba la ronda lleno, el agua baja por el cañón.</string>
+    <string name="ask_cross">La Santa Compaña anda cerca. Si te plantas aquí, no te quitará nada, pero pierdes los pasos que te quedan (%3$d).</string>
+    <string name="ask_fire">¿Te calientas o la saltas?</string>
+    <string name="ask_catch">Suena la choca y %1$s va justo delante.</string>
+
+    <!-- Lo que se puede contestar. -->
+    <string name="pick_star">Comprar la vieira</string>
+    <string name="pick_leave">Seguir mi camino</string>
+    <string name="pick_plant">Plantarme aquí</string>
+    <string name="pick_half">Coger la mitad: %2$d</string>
+    <string name="pick_all">Ir a por todas: %2$d</string>
+    <string name="pick_raise">Subir el agua</string>
+    <string name="pick_lower">Bajar el agua</string>
+    <string name="pick_warm">Calentarme: gano %2$d</string>
+    <string name="pick_jump">Saltar y avanzar %2$d más</string>
+    <string name="pick_catch">Alcanzar a %1$s</string>
+    <string name="pick_curse">Quitarle hasta %2$d castañas a…</string>
+    <string name="pick_curse_star">Quitarle una vieira a…</string>
+    <string name="pick_beach">Llevar a la playa a…</string>
+    <string name="pick_cross_sea">Cruzar en dorna</string>
+    <string name="pick_river">Tirar al río a…</string>
+    <string name="pick_howl">Avanzar %2$d más</string>
+    <string name="pick_ram">Hacer retroceder %2$d casillas a…</string>
+    <string name="pick_push">Empujar %2$d casillas a…</string>
+    <string name="pick_run">Correr yo y avanzar %2$d más</string>
+    <string name="pick_next_fire">Ir a la siguiente hoguera</string>
+    <string name="pick_next_cross">Ir al siguiente cruceiro</string>
+    <string name="pick_eat">Comer y ganar %2$d</string>
+    <string name="pick_who">¿A quién?</string>
+
     <!-- Objetos. -->
-    <string name="item_double">Dado doble</string>
-    <string name="item_double_help">Tiras dos dados a la vez.</string>
-    <string name="item_choose">Dado trucado</string>
-    <string name="item_choose_help">Eliges qué número sale.</string>
-    <string name="item_rob">Guante de ladrón</string>
-    <string name="item_rob_help">Le robas hasta 8 monedas a quien quieras.</string>
+    <string name="item_liqueur">Licor café</string>
+    <string name="item_liqueur_help">Tiras dos dados y los sumas.</string>
+    <string name="item_staff">Bastón de peregrino</string>
+    <string name="item_staff_help">Eliges qué número sale.</string>
+    <string name="item_cows">Ganadero con frisonas</string>
+    <string name="item_cows_help">Se le cruzan las vacas a un rival: en su próxima tirada solo podrá sacar 1, 2 o 3.</string>
+    <string name="item_gull">Gaviota</string>
+    <string name="item_gull_help">Le quita hasta 8 castañas a quien quieras.</string>
+    <string name="item_gorse">Toxo</string>
+    <string name="item_gorse_help">Se queda en tu casilla. El primer rival que pase se pincha y te paga 5 castañas.</string>
+    <string name="item_garlic">Ristra de ajos</string>
+    <string name="item_garlic_help">Se gasta sola y te libra de lo que te haga un rival.</string>
+    <string name="item_tractor">Tractor</string>
+    <string name="item_tractor_help">Te lleva justo antes de la vieira más cercana.</string>
+    <string name="item_peppers">Pimientos de Padrón</string>
+    <string name="item_peppers_help">Unos pican y otros no: tiras y avanzas 4 pasos de más… o solo la mitad.</string>
     <string name="item_use">Usar</string>
 
-    <!-- Lo que pasa de camino. El primer hueco es el rival y el segundo, las monedas. -->
-    <string name="event_start">Pasas por la salida: +%2$d 💰</string>
-    <string name="event_boat">Pagas la barca: −%2$d 💰</string>
-    <string name="event_star">¡Compras una estrella! ⭐</string>
-    <string name="event_poor">No llegas a las %2$d monedas de la estrella.</string>
-    <string name="event_trapped">¡Caes en el cepo de %1$s! −%2$d 💰</string>
-    <string name="event_trap_set">Dejas un cepo en tu casilla.</string>
+    <!-- Lo que pasa de camino. El primer hueco son los nombres y el segundo, las castañas o los pasos. -->
+    <string name="event_start">Pasas por la salida: +%2$d 🌰</string>
+    <string name="event_boat">Pagas la dorna: −%2$d 🌰</string>
+    <string name="event_sled">Pagas el trineo: −%2$d 🌰</string>
+    <string name="event_star">¡Compras una vieira! 🐚</string>
+    <string name="event_poor">No llegas a las %2$d castañas de la vieira.</string>
+    <string name="event_trapped">¡Te pinchas con el toxo de %1$s! −%2$d 🌰</string>
+    <string name="event_trap_set">Dejas un toxo en tu casilla.</string>
     <string name="event_shielded">La ristra de ajos protege a %1$s.</string>
-    <string name="event_robbed">Le quitas %2$d 💰 a %1$s.</string>
-    <string name="event_star_stolen">¡Le robas una estrella a %1$s!</string>
-    <string name="event_star_lost">La meiga se encapricha de tu estrella y se la lleva.</string>
-    <string name="event_cursed">El mal de ojo de la meiga te cuesta %2$d 💰.</string>
-    <string name="event_chest">Encuentras %2$d 💰 en el cofre.</string>
-    <string name="event_slowed">%1$s irá a paso de caracol.</string>
-    <string name="event_taxi">El taxi te deja a un paso de la estrella.</string>
+    <string name="event_robbed">Le quitas %2$d 🌰 a %1$s.</string>
+    <string name="event_star_stolen">¡Le robas una vieira a %1$s!</string>
+    <string name="event_cows">A %1$s se le cruzan las vacas.</string>
+    <string name="event_tractor">El tractor te deja a un paso de la vieira.</string>
+    <string name="event_pepper_mild">¡No picaba! %2$d pasos de más.</string>
+    <string name="event_pepper_hot">¡Pica, pica, pica! Avanzas solo la mitad.</string>
+    <string name="event_chest">Sacas %2$d 🌰 del arca.</string>
+    <string name="event_batea">Sacas %2$d 🌰 de la batea.</string>
+    <string name="event_pool">El baño te sienta de maravilla: +%2$d 🌰</string>
+    <string name="event_burato_fall">Al Burato caen %2$d 🌰.</string>
+    <string name="event_burato_half">Coges %2$d 🌰 del Burato.</string>
+    <string name="event_burato_all">¡Lo has logrado! Sacas %2$d 🌰 del Burato.</string>
+    <string name="event_burato_fail">¡Casi te caes! Se te escapan %2$d 🌰.</string>
+    <string name="event_caught">Alcanzas a %1$s.</string>
+    <string name="event_warmed">Te calientas junto al fuego: +%2$d 🌰</string>
+    <string name="event_jumped">¡Saltas la hoguera! %2$d pasos más.</string>
+    <string name="event_level_up">Sube el agua del embalse.</string>
+    <string name="event_level_down">Baja el agua del embalse.</string>
+    <string name="event_coca_toll">La Coca se despereza y te quita %2$d 🌰.</string>
+    <string name="event_coca_chest">¡Le birlas a la Coca %2$d 🌰 sin despertarla!</string>
+    <string name="event_to_beach">%1$s acaba en la playa.</string>
+    <string name="event_to_river">%1$s se da un chapuzón.</string>
+    <string name="event_crossed">Cruzas la ría en dorna.</string>
+    <string name="event_howled">¡Auuu! %2$d pasos más.</string>
+    <string name="event_rammed">El toro hace retroceder %2$d casillas a %1$s.</string>
+    <string name="event_pushed">%1$s sale corriendo %2$d casillas.</string>
+    <string name="event_ran">¡Corre! %2$d pasos más.</string>
+    <string name="event_blessed">La romeira te acompaña hasta el cruceiro.</string>
+    <string name="event_fed">La avoa te da %2$d 🌰 y un táper.</string>
 
-    <!-- Caminos. -->
-    <string name="route_beach">La playa</string>
-    <string name="route_beach_help">Tranquila y con monedas. Tiene barca.</string>
-    <string name="route_village">El pueblo</string>
-    <string name="route_village_help">Más largo, pero hay tienda, duelos y preguntas.</string>
-    <string name="route_shore">Seguir por la arena</string>
-    <string name="route_shore_help">Te ahorras la barca, pero son cuatro casillas más.</string>
-    <string name="route_boat">La barca</string>
-    <string name="route_boat_help">Un atajo de un solo paso. Cuesta %1$d monedas.</string>
-    <string name="route_forest">El bosque</string>
-    <string name="route_forest_help">Sorpresas y regalos, pero también calaveras.</string>
-    <string name="route_castro">El castro</string>
-    <string name="route_castro_help">Más corto y con un cofre, pero la meiga está despierta.</string>
-    <string name="route_castro_asleep">Más corto y con un cofre. Aprovecha, que la meiga duerme.</string>
-    <string name="route_cliff">El acantilado</string>
-    <string name="route_cliff_help">Monedas junto al faro.</string>
-    <string name="route_inland">El interior</string>
-    <string name="route_inland_help">Pasas por la segunda tienda.</string>
+    <!-- Lo que hace el mapa al acabar la ronda. -->
+    <string name="round_tide">¡Sube la marea! %1$s: −%2$d 🌰 y para arriba.</string>
+    <string name="round_tide_empty">Sube la marea, pero no pilla a nadie.</string>
+    <string name="round_river">El Miño arrastra %2$d casillas a %1$s.</string>
+    <string name="round_flood">¡Riada! El agua barre el cañón. %1$s: −%2$d 🌰</string>
+    <string name="round_flood_empty">¡Riada! Por suerte, no había nadie en el cañón.</string>
+    <string name="round_ghosts">Pasa la Santa Compaña. %1$s: −%2$d 🌰</string>
+    <string name="round_ghosts_empty">Pasa la Santa Compaña. Se oye una campanilla…</string>
+    <string name="round_coca_wakes">La Coca se ha despertado.</string>
+    <string name="round_coca_sleeps">La Coca se ha dormido. ¡Ahora!</string>
+    <string name="round_apalpador">O Apalpador le deja %2$d 🌰 a %1$s.</string>
+    <string name="round_last">¡Última ronda! Sale otra vieira y las castañas valen el doble.</string>
+
+    <!-- Cómo está el mapa. -->
+    <string name="cape_vilan">Luz en el cabo Vilán</string>
+    <string name="cape_muxia">Luz en Muxía</string>
+    <string name="cape_fisterra">Luz en Fisterra</string>
+    <string name="status_tide_now">¡Hoy sube la marea!</string>
+    <string name="status_tide_later">Marea en la ronda %2$d</string>
+    <string name="status_level">Embalse: %2$d de 4</string>
+    <string name="status_level_full">¡El embalse va a rebosar!</string>
+    <string name="status_burato">En el Burato: %2$d 🌰</string>
+    <string name="status_coca_awake">La Coca vigila: %2$d 🌰</string>
+    <string name="status_coca_asleep">La Coca duerme: %2$d 🌰</string>
 
     <!-- Sorpresas. -->
-    <string name="surprise_star">¡Las estrellas se han ido a otros sitios!</string>
-    <string name="surprise_rain">¡Lluvia de monedas! Todo el mundo gana 3.</string>
-    <string name="surprise_tax">%1$s, que tiene más monedas, te da 3.</string>
-    <string name="surprise_swap">Cambias de sitio con %1$s.</string>
-    <string name="surprise_again">¡Tiras otra vez!</string>
-    <string name="surprise_treat">Invitas tú: das 1 moneda a cada uno.</string>
-    <string name="surprise_taxi">¡Taxi gratis! Te lleva justo antes de una estrella.</string>
+    <string name="surprise_rain">¡Llueven castañas! Todo el mundo gana 3.</string>
+    <string name="surprise_tax">%1$s, que tiene más castañas, te da 3.</string>
+    <string name="surprise_tractor">¡Pasa un tractor y te subes! Te deja justo antes de una vieira.</string>
 
     <!-- Premios finales. -->
     <string name="bonus_wins">Más minijuegos ganados</string>
-    <string name="bonus_unlucky">Más casillas que quitan monedas</string>
-    <string name="bonus_coins">Más monedas</string>
+    <string name="bonus_steps">Más casillas andadas</string>
 
     <!-- Minijuegos: qué se hace y cuánto se gana. -->
-    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Cada acierto da 1 moneda a ti y otra a quien lo adivine. Alguien vigila y gana 1 moneda si dices una prohibida o pasas. Solo puedes pasar 3 veces.</string>
-    <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad una sola vez. Si le pilláis y no adivina la palabra, 3 monedas para cada uno. Si no, 5 para él.</string>
-    <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Cada acierto os da 1 moneda a ti y a quien lo adivine.</string>
-    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan por turnos pistas de una sola palabra y respondes después de cada una. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 3 monedas.</string>
-    <string name="mini_bomba">Responded por turnos y pasad el móvil antes de que explote. Hay dos explosiones. En cada una, quien lo tenga pierde 2 monedas y los demás ganan 2.</string>
-    <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si le pilláis y no lo adivina, 3 monedas para cada uno. Si no, 5 para él.</string>
-    <string name="mini_dibuja">Dibuja durante 60 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 monedas a ti y a quien lo adivine.</string>
-    <string name="mini_prefieres">Elige en secreto la opción que prefieres. Los demás intentan adivinarla y ganan 2 monedas si aciertan. Tú ganas hasta 4, según cuánta gente te conozca.</string>
+    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Cada acierto da 1 castaña a ti y otra a quien lo adivine. Alguien vigila y gana 1 castaña si dices una prohibida o pasas. Solo puedes pasar 3 veces.</string>
+    <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad una sola vez. Si le pilláis y no adivina la palabra, 3 castañas para cada uno. Si no, 5 para él.</string>
+    <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Cada acierto os da 1 castaña a ti y a quien lo adivine.</string>
+    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan por turnos pistas de una sola palabra y respondes después de cada una. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 3 castañas.</string>
+    <string name="mini_bomba">Responded por turnos y pasad el móvil antes de que explote. Hay dos explosiones. En cada una, quien lo tenga pierde 2 castañas y los demás ganan 2.</string>
+    <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si le pilláis y no lo adivina, 3 castañas para cada uno. Si no, 5 para él.</string>
+    <string name="mini_dibuja">Dibuja durante 60 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 castañas a ti y a quien lo adivine.</string>
+    <string name="mini_prefieres">Elige en secreto la opción que prefieres. Los demás intentan adivinarla y ganan 2 castañas si aciertan. Tú ganas hasta 4, según cuánta gente te conozca.</string>
     <!-- Lo mismo, pero con un móvil por persona. -->
-    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Hay dos explosiones. En cada una, quien la tenga pierde 2 monedas y los demás ganan 2.</string>
-    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. El primero que acierte gana 3 monedas, el segundo 2 y los siguientes 1. Tú ganas hasta 4, según cuánta gente acierte.</string>
-    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 monedas.</string>
-    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Los demás ponen su aguja a la vez y ganan de 1 a 3 monedas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
-    <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
-    <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 monedas. Si solo hay una persona con una respuesta única, pierde 2.</string>
-    <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 monedas, y las repetidas, 1.</string>
-    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. El primer puesto gana 5 monedas, el segundo 3 y el tercero 1.</string>
-    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 monedas.</string>
-    <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 monedas.</string>
+    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Hay dos explosiones. En cada una, quien la tenga pierde 2 castañas y los demás ganan 2.</string>
+    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. El primero que acierte gana 3 castañas, el segundo 2 y los siguientes 1. Tú ganas hasta 4, según cuánta gente acierte.</string>
+    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 castañas.</string>
+    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Los demás ponen su aguja a la vez y ganan de 1 a 3 castañas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
+    <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
+    <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 castañas. Si solo hay una persona con una respuesta única, pierde 2.</string>
+    <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 castañas, y las repetidas, 1.</string>
+    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. El primer puesto gana 5 castañas, el segundo 3 y el tercero 1.</string>
+    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas.</string>
+    <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 castañas.</string>
     <!-- Por equipos. -->
-    <string name="mini_team_palabras">Explica palabras a tu equipo sin decir las prohibidas durante 45 segundos. Los rivales vigilan. Cada acierto os da 1 moneda. Si dices una prohibida, pasa a la siguiente.</string>
-    <string name="mini_team_rondas">Mímica: tienes 45 segundos para representar palabras a tu equipo sin hablar ni hacer sonidos. Cada acierto os da 1 moneda.</string>
-    <string name="mini_team_frente">Ponte el móvil en la frente y adivina lo que pone con las pistas de tu equipo. Tienes 45 segundos y cada acierto os da 1 moneda.</string>
-    <string name="mini_team_sintonia">Ves un punto secreto en una escala y das una pista para que tu equipo lo encuentre. Ganáis hasta 4 monedas según lo cerca que se quede.</string>
-    <string name="mini_team_dibuja">Dibuja para tu equipo durante 60 segundos sin hablar, sin letras y sin números. Cada acierto os da 2 monedas.</string>
-    <string name="mini_team_room_dibuja">Dibuja para tu equipo sin letras ni números. Solo adivina tu equipo y los rivales vigilan. Si alguien acierta, ganáis 4 monedas.</string>
-    <string name="mini_team_room_frente">Todo el mundo ve una palabra menos tú. Tu equipo te da pistas por turnos, de una sola palabra, y respondes después de cada una. Si aciertas, ganáis 4 monedas.</string>
-    <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Una persona de tu equipo pone la aguja con la ayuda del resto. Ganáis hasta 4 monedas según lo cerca que se quede.</string>
-    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 monedas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
-    <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 monedas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
+    <string name="mini_team_palabras">Explica palabras a tu equipo sin decir las prohibidas durante 45 segundos. Los rivales vigilan. Cada acierto os da 1 castaña. Si dices una prohibida, pasa a la siguiente.</string>
+    <string name="mini_team_rondas">Mímica: tienes 45 segundos para representar palabras a tu equipo sin hablar ni hacer sonidos. Cada acierto os da 1 castaña.</string>
+    <string name="mini_team_frente">Ponte el móvil en la frente y adivina lo que pone con las pistas de tu equipo. Tienes 45 segundos y cada acierto os da 1 castaña.</string>
+    <string name="mini_team_sintonia">Ves un punto secreto en una escala y das una pista para que tu equipo lo encuentre. Ganáis hasta 4 castañas según lo cerca que se quede.</string>
+    <string name="mini_team_dibuja">Dibuja para tu equipo durante 60 segundos sin hablar, sin letras y sin números. Cada acierto os da 2 castañas.</string>
+    <string name="mini_team_room_dibuja">Dibuja para tu equipo sin letras ni números. Solo adivina tu equipo y los rivales vigilan. Si alguien acierta, ganáis 4 castañas.</string>
+    <string name="mini_team_room_frente">Todo el mundo ve una palabra menos tú. Tu equipo te da pistas por turnos, de una sola palabra, y respondes después de cada una. Si aciertas, ganáis 4 castañas.</string>
+    <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 15 segundos para dar una pista en voz alta. Una persona de tu equipo pone la aguja con la ayuda del resto. Ganáis hasta 4 castañas según lo cerca que se quede.</string>
+    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
+    <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
     <string name="mini_team_hit">¡Ha acertado mi equipo!</string>
     <string name="mini_watch_words">Explica %1$s. Vigila que no diga ninguna de las prohibidas.</string>
     <string name="mini_watch_mime">Mímica de %1$s. Vigila que no hable ni haga sonidos.</string>
@@ -270,14 +413,14 @@
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
-    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro, y le quema a quien la tenga cuando se acabe el tiempo. Son tres patatas. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 monedas y el último, ninguna.</string>
-    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 monedas y el último, ninguna.</string>
+    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro, y le quema a quien la tenga cuando se acabe el tiempo. Son tres patatas. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 castañas y el último, ninguna.</string>
 </resources>

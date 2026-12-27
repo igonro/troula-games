@@ -1,105 +1,182 @@
 package io.github.igonro.troulagames
 
+import androidx.annotation.RawRes
 import androidx.annotation.StringRes
+import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.random.Random
+import org.json.JSONArray
+import org.json.JSONObject
 
-/** Lo que cuesta cruzar en la barca. */
-const val BOAT_PRICE = 3
+/** Lo que cuesta ir en dorna o en trineo. */
+const val RIDE_PRICE = 3
 
-/** Un sitio del mapa. [next] son las casillas a las que se puede seguir: si hay varias, se elige. */
-class Spot(val x: Float, val y: Float, vararg val next: Int)
+/** El camino que se elige en un cruce: cómo se llama y el dibujo que lo acompaña. */
+class Route(val title: String, val icon: String)
 
-/** Una ruta que se elige en un cruce, con lo que se suele encontrar en ella. */
-enum class Route(val first: Int, @param:StringRes val title: Int, @param:StringRes val help: Int, val icon: String) {
-    BEACH(6, R.string.route_beach, R.string.route_beach_help, "🏖️"),
-    VILLAGE(12, R.string.route_village, R.string.route_village_help, "🏘️"),
-    SHORE(8, R.string.route_shore, R.string.route_shore_help, "🐚"),
-    BOAT(20, R.string.route_boat, R.string.route_boat_help, "⛵"),
-    FOREST(24, R.string.route_forest, R.string.route_forest_help, "🌲"),
-    CASTRO(33, R.string.route_castro, R.string.route_castro_help, "🧙"),
-    CLIFF(40, R.string.route_cliff, R.string.route_cliff_help, "🌊"),
-    INLAND(45, R.string.route_inland, R.string.route_inland_help, "🛍️"),
+/** Una casilla. [next] son las casillas a las que se puede seguir: si hay varias, se elige. [scale] son los puntos de la imagen que mide ahí cada píxel. */
+class Spot(
+    val x: Float,
+    val y: Float,
+    val scale: Float,
+    val tile: Tile,
+    val next: List<Int>,
+    val routes: List<Route>,
+    /** La playa, el cañón, cada cabo… Lo que hace falta para la regla del mapa. */
+    val zone: String,
+    /** Dónde está el personaje del mapa, si es su casilla. */
+    val person: List<Float>?,
+)
+
+/** Un trozo que no se anda a saltos, sino en la dorna o en trineo. */
+class Ride(val sled: Boolean, val points: List<Pair<Float, Float>>)
+
+/** El trato que ofrece el personaje de cada mapa. Se contrata o se sigue, sin castigo. */
+enum class Deal(val price: Int, @param:StringRes val title: Int, @param:StringRes val help: Int) {
+    MEIGA(4, R.string.deal_meiga, R.string.deal_meiga_help),
+    MARUXAINA(5, R.string.deal_maruxaina, R.string.deal_maruxaina_help),
+    MARISCADORA(3, R.string.deal_mariscadora, R.string.deal_mariscadora_help),
+    FARERO(5, R.string.deal_farero, R.string.deal_farero_help),
+    XACIA(4, R.string.deal_xacia, R.string.deal_xacia_help),
+    LOBISHOME(5, R.string.deal_lobishome, R.string.deal_lobishome_help),
+    LUPA(5, R.string.deal_lupa, R.string.deal_lupa_help),
+    TOURO(4, R.string.deal_touro, R.string.deal_touro_help),
+    PELIQUEIRO(4, R.string.deal_peliqueiro, R.string.deal_peliqueiro_help),
+    SARDINERA(3, R.string.deal_sardinera, R.string.deal_sardinera_help),
+    ROMEIRA(4, R.string.deal_romeira, R.string.deal_romeira_help),
+    AVOA(0, R.string.deal_avoa, R.string.deal_avoa_help),
+    ;
+
+    val sprite get() = "map.npc.${name.lowercase()}"
 }
 
-/** La isla del Modo Esmorga. Mide unas 120 unidades de ancho y 156 de alto, con la salida abajo. */
-object EsmorgaMap {
-    /** Casillas en las que se sale y se cobra al pasar. */
-    const val START = 0
-    val Shops = listOf(15, 45)
-    const val WITCH = 36
-    const val CHEST = 37
+/** Los mapas del Modo Esmorga. Cada uno tiene su regla, que se cuenta en una frase en [rule], y casi todos, un personaje que ofrece un trato. */
+enum class Land(
+    @param:RawRes val image: Int,
+    @param:StringRes val title: Int,
+    @param:StringRes val rule: Int,
+    val deal: Deal?,
+    /** El dibujo, el nombre y la explicación de sus casillas propias, si las tiene. */
+    val sign: String = "",
+    @param:StringRes val place: Int = 0,
+    @param:StringRes val placeHelp: Int = 0,
+) {
+    ISLA(R.raw.mapa_isla, R.string.land_isla, R.string.land_isla_rule, Deal.MEIGA, "puerto", R.string.place_isla, R.string.place_isla_help),
+    CATEDRAIS(R.raw.mapa_catedrais, R.string.land_catedrais, R.string.land_catedrais_rule, Deal.MARUXAINA),
+    AROUSA(R.raw.mapa_arousa, R.string.land_arousa, R.string.land_arousa_rule, Deal.MARISCADORA, "batea", R.string.place_arousa, R.string.place_arousa_help),
+    COSTADAMORTE(R.raw.mapa_costadamorte, R.string.land_costadamorte, R.string.land_costadamorte_rule, Deal.FARERO),
+    MINO(R.raw.mapa_mino, R.string.land_mino, R.string.land_mino_rule, Deal.XACIA, "corriente", R.string.place_mino, R.string.place_mino_help),
+    ANCARES(R.raw.mapa_ancares, R.string.land_ancares, R.string.land_ancares_rule, Deal.LOBISHOME, "trineo", R.string.place_ancares, R.string.place_ancares_help),
+    EZARO(R.raw.mapa_ezaro, R.string.land_ezaro, R.string.land_ezaro_rule, Deal.LUPA, "compuerta", R.string.place_ezaro, R.string.place_ezaro_help),
+    BURATO(R.raw.mapa_burato, R.string.land_burato, R.string.land_burato_rule, Deal.TOURO, "burato", R.string.place_burato, R.string.place_burato_help),
+    LAZA(R.raw.mapa_laza, R.string.land_laza, R.string.land_laza_rule, Deal.PELIQUEIRO, "choca", R.string.place_laza, R.string.place_laza_help),
+    RIAZOR(R.raw.mapa_riazor, R.string.land_riazor, R.string.land_riazor_rule, Deal.SARDINERA, "hoguera", R.string.place_riazor, R.string.place_riazor_help),
+    TEIXIDO(R.raw.mapa_teixido, R.string.land_teixido, R.string.land_teixido_rule, Deal.ROMEIRA, "cruceiro", R.string.place_teixido, R.string.place_teixido_help),
+    TERMAS(R.raw.mapa_termas, R.string.land_termas, R.string.land_termas_rule, Deal.AVOA, "poza", R.string.place_termas, R.string.place_termas_help),
+    COCA(R.raw.mapa_coca, R.string.land_coca, R.string.land_coca_rule, null, "guarida", R.string.place_coca, R.string.place_coca_help),
+    ;
 
-    /** La barca va por el mar de una casilla a otra. */
-    const val PORT = 7
-    const val LANDING = 20
+    val id get() = name.lowercase()
+    val map by lazy { EsmorgaMap(this, JSONObject(mapData(this))) }
+}
 
-    val spots = listOf(
-        Spot(60f, 145f, 1), Spot(48f, 147f, 2), Spot(37f, 144f, 3),
-        Spot(27f, 139f, 4), Spot(19f, 131f, 5), Spot(13f, 121f, 6, 12),
-        // La playa.
-        Spot(8f, 108f, 7), Spot(10f, 94f, 8, 20), Spot(8f, 82f, 9),
-        Spot(10f, 72f, 10), Spot(14f, 62f, 11), Spot(22f, 54f, 20),
-        // El pueblo, con la primera tienda.
-        Spot(24f, 118f, 13), Spot(35f, 113f, 14), Spot(46f, 108f, 15),
-        Spot(53f, 100f, 16), Spot(50f, 89f, 17), Spot(41f, 82f, 18),
-        Spot(32f, 74f, 19), Spot(25f, 65f, 11), Spot(23f, 42f, 21),
-        Spot(29f, 32f, 22), Spot(38f, 25f, 23), Spot(48f, 20f, 24, 33),
-        // El bosque.
-        Spot(59f, 16f, 25), Spot(71f, 12f, 26), Spot(83f, 13f, 27),
-        Spot(94f, 17f, 28), Spot(103f, 26f, 29), Spot(108f, 36f, 30),
-        Spot(109f, 48f, 31), Spot(107f, 60f, 32), Spot(104f, 72f, 39),
-        // El castro, donde vive la meiga, y el cofre que queda detrás.
-        Spot(53f, 32f, 34), Spot(61f, 42f, 35), Spot(67f, 53f, 36),
-        Spot(71f, 65f, 37), Spot(80f, 74f, 38), Spot(93f, 77f, 32), Spot(108f, 88f, 40, 45),
-        // El acantilado.
-        Spot(111f, 99f, 41), Spot(111f, 112f, 42), Spot(106f, 123f, 43),
-        Spot(98f, 132f, 44), Spot(88f, 138f, 50),
-        // El interior, con la segunda tienda.
-        Spot(98f, 94f, 46), Spot(87f, 99f, 47), Spot(78f, 106f, 48),
-        Spot(77f, 118f, 49), Spot(82f, 128f, 44), Spot(74f, 143f, 0),
-    )
+/** Las casillas de un mapa y cómo se va de una a otra. El paisaje es una imagen ya pintada, así que aquí solo está lo que hace falta para jugar. */
+class EsmorgaMap(land: Land, json: JSONObject) {
+    val width = json.getInt("ancho")
+    val height = json.getInt("alto")
 
-    /** Dónde puede aparecer una estrella: repartidas para que cada cruce importe. */
-    val StarSpots = listOf(2, 6, 10, 13, 18, 21, 25, 28, 34, 38, 41, 43, 48)
+    val spots = json.getJSONArray("casillas").objects().map { spot ->
+        val tile = Tile.valueOf(spot.getString("t"))
+        Spot(
+            spot.getDouble("x").toFloat(),
+            spot.getDouble("y").toFloat(),
+            spot.getDouble("e").toFloat(),
+            if (tile == Tile.PLACE && land.place == 0) Tile.COINS else tile,
+            spot.getJSONArray("a").ints(),
+            spot.optJSONArray("rutas")?.objects()?.map { Route(it.getString("n"), it.getString("i")) }.orEmpty(),
+            spot.optString("z"),
+            spot.optJSONArray("npc")?.floats(),
+        )
+    }
 
-    /** Qué casillas hay en cada zona. Dentro de ella se barajan, así que cada partida es distinta, pero cada ruta mantiene su carácter. */
-    private val zones = mapOf(
-        (6..10).toList() to listOf(Tile.COINS, Tile.COINS, Tile.COINS, Tile.GIFT, Tile.SURPRISE),
-        listOf(12, 13, 14, 16, 17, 18, 19) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ, Tile.SURPRISE, Tile.LOSE, Tile.GIFT),
-        (24..31).toList() to listOf(Tile.GIFT, Tile.QUIZ, Tile.SURPRISE, Tile.SURPRISE, Tile.SURPRISE, Tile.LOSE, Tile.LOSE, Tile.LOSE),
-        listOf(33, 34, 35, 38) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ),
-        (40..43).toList() to listOf(Tile.COINS, Tile.COINS, Tile.COINS, Tile.LOSE),
-        (46..49).toList() to listOf(Tile.GIFT, Tile.DUEL, Tile.COINS, Tile.SURPRISE),
-        listOf(1, 2, 3, 4, 5, 11, 20, 21, 22, 23, 32, 39, 44, 50) to
-            List(6) { Tile.COINS } + List(2) { Tile.LOSE } + List(3) { Tile.SURPRISE } + Tile.DUEL + Tile.QUIZ + Tile.GIFT,
-    )
+    private val rides = json.getJSONObject("tramos").let { rides ->
+        rides.keys().asSequence().associate { key ->
+            val (from, to) = key.split('>').map(String::toInt)
+            val ride = rides.getJSONObject(key)
+            (from to to) to Ride(ride.getString("tipo") == "trineo", ride.getJSONArray("por").let { points -> List(points.length()) { i -> points.getJSONArray(i).floats().let { it[0] to it[1] } } })
+        }
+    }
 
+    /** Trozos de la imagen y sitios sueltos en los que pasa algo. Solo sirven para dibujar. */
+    val zones = json.optJSONObject("zonas").pointLists()
+    val points = json.optJSONObject("puntos").let { points -> points?.keys()?.asSequence()?.associateWith { points.getJSONArray(it).floats() }.orEmpty() }
+
+    /** Las casillas propias del mapa. */
+    val places = spots.indices.filter { spots[it].tile == Tile.PLACE }
+
+    private val before = spots.indices.map { spot -> spots.indices.filter { spot in spots[it].next } }
+
+    /** A cuántos pasos de la salida está cada casilla. */
+    private val depth = IntArray(spots.size) { -1 }.also { depth ->
+        depth[START] = 0
+        val queue = ArrayDeque(listOf(START))
+        while (queue.isNotEmpty()) {
+            val spot = queue.removeFirst()
+            next(spot).filter { depth[it] < 0 }.forEach {
+                depth[it] = depth[spot] + 1
+                queue += it
+            }
+        }
+    }
+
+    /** Dónde puede salir una vieira: en cualquier casilla normal que no esté pegada a la salida. */
+    val starSpots = spots.indices.filter { spots[it].tile in PlainTiles && depth[it] > 3 }
+
+    fun next(spot: Int): List<Int> = spots[spot].next
+    fun zone(name: String) = spots.indices.filter { spots[it].zone == name }
+    fun ride(from: Int, to: Int) = rides[from to to]
+    fun toll(from: Int, to: Int) = if (ride(from, to) != null) RIDE_PRICE else 0
+
+    /** Las casillas que se recorren siguiendo recto [steps] pasos. */
+    fun ahead(from: Int, steps: Int) = generateSequence(from) { next(it).first() }.drop(1).take(steps).toList()
+    fun back(from: Int, steps: Int) = generateSequence(from) { spot -> before[spot].minBy { depth[it] } }.elementAt(steps)
+
+    /** De [goals], la que está a la misma altura del recorrido que [from], para que quien acabe allí ni gane ni pierda camino. */
+    fun beside(from: Int, goals: List<Int>) = goals.minBy { abs(depth[it] - depth[from]) }
+    fun farthest(from: Int, goals: List<Int>) = goals.maxBy { hypot(spots[it].x - spots[from].x, spots[it].y - spots[from].y) }
+
+    /** Lo que se encuentra por un camino hasta que se junta con otro o se vuelve a dividir. */
+    fun branch(first: Int) = buildList {
+        var spot = first
+        while (spot != START && (isEmpty() || before[spot].size == 1)) {
+            add(spot)
+            spot = next(spot).singleOrNull() ?: break
+        }
+    }
+
+    /** Las casillas de cada camino se barajan entre ellas, así que cada partida es distinta, pero cada ruta mantiene su carácter. */
     fun board(random: Random): List<Tile> {
-        val tiles = MutableList(spots.size) { Tile.COINS }
-        zones.forEach { (places, pool) -> places.zip(pool.shuffled(random)).forEach { (place, tile) -> tiles[place] = tile } }
-        tiles[START] = Tile.START
-        Shops.forEach { tiles[it] = Tile.SHOP }
-        tiles[WITCH] = Tile.WITCH
-        tiles[CHEST] = Tile.CHEST
+        val tiles = spots.map { it.tile }.toMutableList()
+        val starts = spots.indices.filter { spot -> before[spot].singleOrNull()?.let { next(it).size == 1 } != true }
+        starts.forEach { start ->
+            val plain = generateSequence(start) { spot -> next(spot).singleOrNull()?.takeIf { it !in starts } }.filter { spots[it].tile in PlainTiles }
+            plain.groupBy { spots[it].zone }.values.forEach { group -> group.zip(group.map { spots[it].tile }.shuffled(random)).forEach { (spot, tile) -> tiles[spot] = tile } }
+        }
         return tiles
     }
 
-    fun next(spot: Int): List<Int> = spots[spot].next.toList()
-
-    fun toll(from: Int, to: Int) = if (from == PORT && to == LANDING) BOAT_PRICE else 0
-
     /** El camino más corto de [from] a cualquiera de [goals], sin contar la salida. Con [from] en uno de ellos, da la vuelta entera. */
     fun way(from: Int, goals: Collection<Int>): List<Int> {
-        val before = HashMap<Int, Int>()
+        val came = HashMap<Int, Int>()
         val queue = ArrayDeque(listOf(from))
         while (queue.isNotEmpty()) {
             val spot = queue.removeFirst()
             for (next in next(spot)) {
-                if (next in before) continue
-                before[next] = spot
+                if (next in came) continue
+                came[next] = spot
                 if (next in goals) {
                     val way = mutableListOf(next)
-                    while (before.getValue(way.first()) != from) way.add(0, before.getValue(way.first()))
+                    while (came.getValue(way.first()) != from) way.add(0, came.getValue(way.first()))
                     return way
                 }
                 queue += next
@@ -108,45 +185,17 @@ object EsmorgaMap {
         return emptyList()
     }
 
-    /** Lo que falta hasta la estrella más cercana si se sigue por [first]. */
+    /** Lo que falta hasta la vieira más cercana si se sigue por [first]. */
     fun starDistance(first: Int, stars: Collection<Int>) = if (first in stars) 1 else 1 + way(first, stars).size
 
-    /** Contorno de la isla, sus zonas, y lo que hay en ella. Solo sirve para dibujarla. */
-    val shore = pairs("60,160 41,160 24,154 10,143 2,127 -2,110 4,92 1,78 2,59 15,48 15,33 23,17 40,10 58,4 78,1 96,4 112,14 120,32 120,54 118,70 121,89 124,108 120,125 110,139 96,149 79,156")
-    val sand = pairs("10,143 2,127 -2,110 4,92 1,78 2,59 14,55 18,67 16,82 18,96 17,110 20,122 29,134 24,154")
-    val woods = pairs("53,6 78,1 96,4 112,14 120,32 120,54 116,64 101,60 98,41 89,28 72,24 55,26")
-    val cliff = pairs("118,70 121,89 124,108 120,125 110,139 102,136 101,114 101,91")
-
-    val decor = listOf(
-        Decor("tienda", 64f, 96f), Decor("tienda", 83f, 92f), Decor("faro", 117f, 90f), Decor("house", 32f, 98f),
-        Decor("house2", 18f, 108f), Decor("house", 24f, 89f), Decor("horreo", 39f, 133f), Decor("house2", 63f, 81f), Decor("tree", 72f, 30f), Decor("pine", 84f, 32f),
-        Decor("pine", 95f, 36f), Decor("tree", 98f, 46f), Decor("pine", 84f, 4f), Decor("pine", 70f, 5f), Decor("tree", 106f, 13f), Decor("pine", 118f, 30f),
-        Decor("pine", 118f, 49f), Decor("tree", 90f, 42f), Decor("pine", 80f, 38f), Decor("tree", 86f, 56f), Decor("palm", 1f, 101f), Decor("palm", 1f, 72f),
-        Decor("palm", 5f, 124f), Decor("rock", 43f, 48f), Decor("rock", 56f, 53f), Decor("rock", 79f, 54f), Decor("rock", 119f, 112f), Decor("rock", 114f, 127f),
-        Decor("bush", 38f, 38f), Decor("bush", 34f, 58f), Decor("bush", 90f, 88f), Decor("tree", 40f, 65f), Decor("tree", 66f, 116f), Decor("bush", 56f, 125f),
-        Decor("tree", 90f, 120f), Decor("horreo", 68f, 131f), Decor("bush", 49f, 136f), Decor("tree", 17f, 149f), Decor("bush", 94f, 143f), Decor("tree", 12f, 43f),
-        Decor("tree", 16f, 30f), Decor("bush", 39f, 55f), Decor("tree", 45f, 58f), Decor("rock", 86f, 62f), Decor("pine", 90f, 48f), Decor("pine", 64f, 35f),
-        Decor("tree", 98f, 56f), Decor("bush", 63f, 75f), Decor("house", 62f, 88f), Decor("horreo", 38f, 139f), Decor("palm", 2f, 66f), Decor("bush", 94f, 112f),
-        Decor("tree", 64f, 125f), Decor("rock", 118f, 104f), Decor("bush", 31f, 104f),
-    )
-
-    /** Trozo de mundo que se pinta, con el mar de alrededor. */
-    const val LEFT = -26f
-    const val TOP = -12f
-    const val WIDTH = 164f
-    const val HEIGHT = 184f
-
-    /** Dónde espera la barca, y dónde se queda al llegar. Siempre en el mar: a tierra se baja de un salto. */
-    val Dock = -5f to 92f
-    val Mooring = 8f to 41f
-
-    /** Por dónde va la barca. [t] va de 0 a 1. */
-    fun sail(t: Float): Pair<Float, Float> {
-        val u = 1 - t
-        return u * u * Dock.first + 2 * u * t * -17f + t * t * Mooring.first to u * u * Dock.second + 2 * u * t * 56f + t * t * Mooring.second
+    companion object {
+        /** Casilla en la que se sale y se cobra al pasar. */
+        const val START = 0
+        private val PlainTiles = setOf(Tile.COINS, Tile.LOSE, Tile.SURPRISE, Tile.DUEL, Tile.GIFT, Tile.QUIZ)
     }
-
-    private fun pairs(text: String) = text.split(' ').map { it.split(',').let { (x, y) -> x.toFloat() to y.toFloat() } }
 }
 
-class Decor(val name: String, val x: Float, val y: Float)
+private fun JSONArray.floats() = List(length()) { getDouble(it).toFloat() }
+private fun JSONObject?.pointLists() = this?.keys()?.asSequence()?.associateWith { key ->
+    getJSONArray(key).let { points -> List(points.length()) { i -> points.getJSONArray(i).floats().let { it[0] to it[1] } } }
+}.orEmpty()

@@ -85,7 +85,7 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | La sexta pringa | Las cuatro filas en el tapete y la mano en abanico. |
 | Menuda trola | El dato y las respuestas en cartas, con el sello de la verdadera y la firma de cada trola. |
 | Minijuegos | Un juguete por prueba: semáforo, botones de colores, cronómetro, trituradora, patata… |
-| Modo Esmorga | Una isla gallega en 2,5D, dibujada con píxeles, con sombras y con los personajes de cada uno. |
+| Modo Esmorga | Trece paisajes gallegos en 2,5D, dibujados con píxeles, con sombras y con los personajes de cada uno. Los fondos son imágenes ya pintadas (`tools/mapas.py` las trae junto con sus casillas) y encima se mueve lo demás. |
 | Ojo de lince | Tarjetas redondas con el símbolo repetido marcado al acertar. |
 | Orden en la sala | Tarjetas colgadas de una línea, con huecos donde soltarlas. |
 | Oveja negra | Un prado con corrales. Las respuestas iguales se juntan y la oveja negra se tiñe. |
@@ -115,7 +115,7 @@ Cada juego de sala dice en `RoomGame.wait` a quién espera, cuánto y cómo (`Wa
 - La cuenta atrás solo se ve al final (10 s, 15 s al escribir y 30 s al debatir), salvo en «Listo», que se ve siempre. Los juegos que ya enseñan su reloj no llevan otra (`silent`).
 - «Necesito más tiempo» suma 20 s una vez por persona a quien sigue leyendo. En los debates, cualquiera suma 60 s las veces que haga falta.
 - Quien deja pasar dos plazos seguidos sin tocar la pantalla queda «ausente» y se le esperan 5 s. Con cualquier toque vuelve, con su plazo entero. A quien pierde la conexión se le esperan 15 s.
-- En el Modo Esmorga, el movimiento y la celebración de una estrella avanzan solos, y el plazo para elegir minijuego cuenta desde que se quita el aviso.
+- En el Modo Esmorga, el movimiento, lo que hace el mapa al acabar la ronda y la celebración de una vieira avanzan solos, y el plazo para elegir minijuego cuenta desde que se quita el aviso.
 - Los bots marcan «Listo» en 1–3 s, pero no cuentan para la mitad: nunca meten prisa a las personas.
 - Sin nadie delante, las partidas sin límite de rondas terminan solas. Los juegos en los que todos esperarían para siempre tienen un final propio: en La ruleta se descubre el panel tras dos vueltas saltadas, en ¡Suéltala! acaba la ronda tras seis categorías sin soltar nada, En clave descubre palabras y en La aldea los lobos siempre atacan.
 - Con un solo móvil no hay plazos.

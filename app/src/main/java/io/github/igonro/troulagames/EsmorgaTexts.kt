@@ -1,0 +1,117 @@
+package io.github.igonro.troulagames
+
+import android.content.res.Resources
+import androidx.annotation.StringRes
+import io.github.igonro.troulagames.Esmorga.Phase
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Un botón del mapa: un camino, un trato, un objeto… Al tocarlo se manda [action], con el rival elegido si hay [rivals]. */
+class Offer(
+    val name: String,
+    val action: Map<String, Any>,
+    val icon: String = "",
+    val help: String = "",
+    val price: String = "",
+    val enabled: Boolean = true,
+    val rivals: List<Int> = emptyList(),
+    /** En un cruce, los dibujos de las casillas que vienen por ese camino. */
+    val tiles: List<String> = emptyList(),
+    /** Lo que se hace si no se quiere nada más. */
+    val leaves: Boolean = false,
+)
+
+/** Todo lo que se lee sobre el mapa, ya escrito. Se usa igual en la aplicación y en el navegador, para que digan lo mismo. */
+class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) {
+    private fun text(@StringRes id: Int, vararg values: Any) = resources.getString(id, *values)
+    private fun name(side: Int) = if (game.teams) resources.getStringArray(R.array.team_names)[side] else game.names[game.sides[side].members.single()]
+    private fun names(sides: List<Int>) = sides.map(::name).let { if (it.size < 2) it.joinToString() else text(R.string.name_list, it.dropLast(1).joinToString(", "), it.last()) }
+    private fun line(line: Phrase, who: List<Int>, amount: Int) = text(line.text, names(who), amount)
+    private fun note(note: Note) = line(note.line, note.who, note.amount)
+
+    val status = game.status?.let(::note).orEmpty()
+    val notes = game.notes.map(::note)
+    val title: String
+    val help: String
+    val offers: List<Offer>
+
+    init {
+        var offers = emptyList<Offer>()
+        val (title, help) = when (game.phase) {
+            Phase.FORK -> {
+                offers = routes()
+                text(R.string.esmorga_fork) to resources.getQuantityString(R.plurals.esmorga_steps_left, game.left, game.left)
+            }
+            Phase.ASK -> {
+                val ask = game.ask
+                offers = ask.options.mapIndexed { index, it ->
+                    Offer(
+                        it.item?.let { item -> text(item.title) } ?: line(it.line, it.who, it.amount),
+                        mapOf("ask" to game.asking!!.name, "pick" to index),
+                        it.icon,
+                        it.item?.let { item -> text(item.help) }.orEmpty(),
+                        if (it.price > 0) "${it.price} 🌰" else "",
+                        it.enabled,
+                        it.rivals,
+                        leaves = it.line == Phrase.LEAVE,
+                    )
+                }
+                text(ask.title) to text(ask.text, names(ask.who), ask.amount, ask.more)
+            }
+            Phase.EVENT -> text(R.string.esmorga_round_event) to ""
+            Phase.LAND, Phase.DUEL, Phase.QUIZ -> landed(game.tile!!)
+            else -> text(R.string.esmorga_turn, game.names[game.active]) to when {
+                game.phase != Phase.TURN -> ""
+                game.side.limit > 0 -> text(R.string.esmorga_limited, game.side.limit)
+                // En el primer turno de cada bando se recuerda qué tiene de especial el mapa.
+                game.round == 1 && game.notes.isEmpty() -> text(game.land.rule)
+                else -> ""
+            }
+        }
+        this.title = title
+        this.help = help
+        this.offers = offers
+    }
+
+    private fun routes() = game.routes.mapIndexed { index, next ->
+        val route = game.map.spots[game.side.square].routes.getOrNull(index)
+        val toll = game.map.toll(game.side.square, next)
+        Offer(
+            "${"ABC"[index]}. ${route?.title.orEmpty()}",
+            mapOf("path" to index),
+            when (route?.icon) { "barco" -> "ui.barco"; "trineo" -> "map.trineo"; null -> ""; else -> "ui.ruta.${route.icon}" },
+            if (toll > 0) "$toll 🌰" else "",
+            text(R.string.esmorga_star_far, game.map.starDistance(next, game.stars)),
+            toll <= game.side.coins,
+            tiles = game.map.branch(next).take(SHOWN_TILES).map { "map.casilla.${game.signs[it]}" },
+        )
+    }
+
+    /** Qué es la casilla en la que se ha caído y qué pasa en ella. */
+    private fun landed(tile: Tile): Pair<String, String> = when (tile) {
+        Tile.COINS, Tile.LOSE -> text(tile.title) to text(tile.help, game.tileCoins)
+        Tile.QUIZ -> text(tile.title) to text(tile.help, QUIZ_PRIZE)
+        Tile.DUEL -> text(tile.title) to text(tile.help, DUEL_COINS)
+        Tile.SURPRISE -> text(tile.title) to text(game.surprise!!.text, if (game.rival >= 0) name(game.rival) else "")
+        Tile.GIFT -> text(tile.title) to game.side.items.last().let { "${it.icon} ${text(it.title)}. ${text(it.help)}" }
+        Tile.DEAL -> text(game.land.deal?.title ?: tile.title) to text(tile.help)
+        Tile.CHEST -> text(tile.title) to text(if (game.notes.any { it.line == Phrase.CHEST }) R.string.esmorga_chest_full else tile.help)
+        Tile.PLACE -> text(game.land.place) to text(game.land.placeHelp)
+        Tile.START, Tile.SHOP -> text(tile.title) to text(tile.help)
+    }
+
+    fun toJson(): JSONObject = JSONObject().put("title", title).put("help", help).put("status", status).put("notes", JSONArray(notes)).put(
+        "offers",
+        JSONArray(
+            offers.map {
+                JSONObject().put("name", it.name).put("action", JSONObject(it.action)).put("icon", it.icon).put("help", it.help).put("price", it.price)
+                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("tiles", JSONArray(it.tiles)).put("leaves", it.leaves)
+            },
+        ),
+    )
+
+    private companion object {
+        /** Las que se ven de cada camino. */
+        const val SHOWN_TILES = 8
+    }
+}

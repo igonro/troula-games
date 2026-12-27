@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import android.content.res.Resources
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,6 +22,7 @@ import kotlin.random.Random
 class EsmorgaRoom(
     private var game: Esmorga,
     private val games: List<Game>,
+    private val resources: Resources,
     private val createQuiz: (Esmorga) -> RoomGame,
     private val createMini: (Esmorga) -> RoomGame,
 ) : RoomGame {
@@ -47,8 +49,9 @@ class EsmorgaRoom(
                 Phase.END, Phase.MINI, Phase.DUEL, Phase.QUIZ -> null
                 Phase.REWARD, Phase.BONUS -> nextWait(key)
                 // Avanzan solos cuando termina la animación en el móvil de quien juega. Esto es por si está bloqueado.
-                Phase.MOVE -> animation(key, walkMs(game.side.square, game.path, true))
+                Phase.MOVE -> animation(key, walkMs(game))
                 Phase.PRIZE -> animation(key, PRIZE_MS)
+                Phase.EVENT -> animation(key, EVENT_MS)
                 // Primero se ve el aviso del minijuego.
                 Phase.GAME -> (NOTICE_MS.toInt() / 1000 + 1).let { Wait(key, listOf(game.active), TURN_SECONDS + it, away = AWAY_SECONDS + it) }
                 else -> Wait(key, listOf(game.active), TURN_SECONDS)
@@ -68,8 +71,8 @@ class EsmorgaRoom(
             0,
             when (game.phase) {
                 Phase.TURN -> act("roll" to true)
-                Phase.MOVE, Phase.PRIZE -> act("arrived" to game.moves)
-                Phase.SHOP, Phase.WITCH -> act("pass" to true)
+                Phase.MOVE, Phase.PRIZE, Phase.EVENT -> act("arrived" to game.moves)
+                Phase.ASK -> act("ask" to game.asking!!.name, "pick" to game.ask.options.lastIndex)
                 Phase.REWARD, Phase.BONUS -> act("next" to true)
                 else -> esmorgaPlan(game, Random) ?: return
             },
@@ -118,8 +121,8 @@ class EsmorgaRoom(
             else -> emptyList()
         }
         val view = JSONObject().put("acts", player == game.active).put("bot", game.active in bots).put("name", game.names[game.active]).put("state", game.toJson())
-            .put("tileCoins", game.tileCoins).put("winners", JSONArray(winners)).put("usable", JSONArray(game.usable.distinct().map { it.name }))
-            .put("routes", JSONArray(game.routes.map { JSONObject().put("to", it).put("star", EsmorgaMap.starDistance(it, game.stars)).put("toll", EsmorgaMap.toll(game.side.square, it)) }))
+            .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("faces", game.faces.last)
+            .put("usable", JSONArray(game.usable.distinct().map { JSONObject().put("name", it.name).put("rivals", JSONArray(if (it.needsTarget) game.targets(it) else emptyList<Int>())) }))
         mini?.let { view.put("mini", it.view(player)) }
         return view
     }

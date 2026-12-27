@@ -1,13 +1,17 @@
 package io.github.igonro.troulagames
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import android.graphics.RadialGradient
 import android.graphics.RectF
+import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.background
@@ -15,10 +19,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -29,6 +33,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -37,206 +42,87 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.exp
+import kotlin.math.hypot
 import kotlin.math.sin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-// Dibuja la isla del Modo Esmorga en 2,5D: el suelo es una sola imagen de píxeles vista en perspectiva y todo lo demás son dibujos
-// planos puestos de pie sobre ella. Así cada fotograma cuesta muy poco. En web.html se hace igual.
+// Dibuja el mapa del Modo Esmorga: el paisaje es una imagen ya pintada, con su relieve y sus sombras, y encima van las casillas y todo
+// lo que se mueve, que son dibujos pequeños de píxeles. Así cada fotograma cuesta muy poco. En web.html se hace igual.
 
-/** Píxeles por unidad del suelo. Los dibujos de las casillas ocupan justo dos por cada uno de los suyos. */
-private const val TEXELS = 4f
-private const val SIGN_PIXEL = 0.5f
-
-/** Unidades del mapa que mide cada píxel de los dibujos. */
-private const val PIXEL = 0.34f
-private const val TILE_RADIUS = 4.3f
-
-/** Cuánto mapa se ve de cerca, a lo ancho. */
-private const val CLOSE_WIDTH = 50f
-
-/** Dónde cae en pantalla el centro de la cámara y lo que ocupa abajo el cartel, en dp, que no puede tapar a quien juega. */
-private const val HORIZON = 0.52f
-private const val CARD_HEIGHT = 100
-private const val ISLAND_WIDTH = 139f
-private const val ISLAND_HEIGHT = 168f
+/** Qué parte del mapa se ve de cerca, a lo ancho. En un cruce se ve más, para saber a dónde lleva cada camino. */
+private const val CLOSE_WIDTH = 0.44f
+private const val FORK_WIDTH = 0.64f
 
 /** El dado cambia de cara estas veces, cada vez más despacio. */
 private const val ROLL_FACES = 11
 private const val ROLL_MS = 1_100L
 private const val ROLLED_MS = 700L
 const val HOP_MS = 330L
-private const val SAIL_MS = 2_000L
+
+/** Un viaje en dorna o en trineo, y un salto de los grandes. */
+private const val RIDE_MS = 1_900L
+private const val LEAP_MS = 1_000L
 private const val ARRIVE_MS = 300L
 
-/** Cuánto oscurecen las sombras, de 0 a 255. */
-private const val SHADE = 125
+/** Lo que tarda en llegar el agua, el río o quien sea al acabar la ronda. */
+private const val EVENT_DELAY = 1.3f
+private const val GHOST_STEP = 0.7f
 
-/** Reposo: las estrellas flotan, pero sin gastar batería. */
+/** Cuánto oscurecen las sombras, de 0 a 255, y hacia dónde caen por cada unidad de altura. */
+private const val SHADE = 95
+private const val SHADE_X = 0.55f
+private const val SHADE_Y = 0.3f
+
+/** Reposo: las vieiras flotan, pero sin gastar batería. */
 private const val IDLE_FRAME_MS = 120L
 
-private val Sea = Color(0xFF3E9BD6)
-val TileColors = mapOf(
-    Tile.COINS to 0xFF3FB36B, Tile.LOSE to 0xFFE5484D, Tile.SURPRISE to 0xFF7B55D9, Tile.DUEL to 0xFF4B3A55, Tile.GIFT to 0xFFF07FB5, Tile.QUIZ to 0xFF3E7BFA,
-    Tile.START to 0xFFFFFDF5, Tile.SHOP to 0xFFF7E6C0, Tile.WITCH to 0xFF9BDC6E, Tile.CHEST to 0xFFFFB02E,
-).mapValues { it.value.toInt() }
+private val Edge = Color(0xFF241552)
 
 /** Lo que tarda en recorrerse un tramo en pantalla, para que los bots esperen. */
-fun walkMs(from: Int, path: List<Int>, rolls: Boolean) =
-    (if (rolls) ROLL_MS + ROLLED_MS else 0) + (listOf(from) + path).zipWithNext { a, b -> if (EsmorgaMap.toll(a, b) > 0) SAIL_MS + 2 * HOP_MS else HOP_MS }.sum() + ARRIVE_MS
+fun walkMs(game: Esmorga) =
+    (if (game.rolling) ROLL_MS + ROLLED_MS else 0) + ARRIVE_MS + (listOf(game.side.square) + game.path).zipWithNext { from, to ->
+        if (game.map.ride(from, to) != null) RIDE_MS else if (game.leap) LEAP_MS else HOP_MS
+    }.sum()
 
-/** El suelo de la última partida, que es lo único que tarda en pintarse. */
-private var lastGround: Pair<List<Tile>, Bitmap>? = null
+/** El último paisaje que se ha leído, para no volver a hacerlo en cada pantalla. */
+private var lastLand: Pair<Land, Bitmap>? = null
 
-private fun pathOf(points: List<Pair<Float, Float>>, dy: Float = 0f) = Path().apply {
-    points.forEachIndexed { i, (x, y) -> if (i == 0) moveTo(x, y + dy) else lineTo(x, y + dy) }
-    close()
-}
+fun landImage(context: Context, land: Land, options: BitmapFactory.Options.() -> Unit = {}): Bitmap =
+    BitmapFactory.decodeResource(context.resources, land.image, BitmapFactory.Options().apply { inScaled = false; options() })
 
-/** Pinta la isla vista desde arriba, con sus caminos, sus casillas y las sombras de los decorados. */
-private fun paintGround(sprites: Sprites, board: List<Tile>): Bitmap {
-    val width = (EsmorgaMap.WIDTH * TEXELS).toInt()
-    val height = (EsmorgaMap.HEIGHT * TEXELS).toInt()
-    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(bitmap)
-    val paint = Paint().apply { isAntiAlias = false }
-    fun fill(path: Path, color: Long) {
-        paint.style = Paint.Style.FILL
-        paint.color = color.toInt()
-        canvas.drawPath(path, paint)
-    }
-    fun line(path: Path, color: Long, size: Float) {
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = size
-        paint.color = color.toInt()
-        canvas.drawPath(path, paint)
-    }
-    bitmap.eraseColor(Sea.toArgb())
-    canvas.scale(TEXELS, TEXELS)
-    canvas.translate(-EsmorgaMap.LEFT, -EsmorgaMap.TOP)
-    val shore = pathOf(EsmorgaMap.shore)
-    // La espuma y el corte del terreno, que le dan altura.
-    paint.strokeJoin = Paint.Join.ROUND
-    line(pathOf(EsmorgaMap.shore, 3f), 0xFFBEE6F5, 6f)
-    fill(pathOf(EsmorgaMap.shore, 3f), 0xFF7A5A3A)
-    fill(pathOf(EsmorgaMap.shore, 1.6f), 0xFF9C7648)
-    fill(shore, 0xFF8FCB4E)
-    canvas.save()
-    canvas.clipPath(shore)
-    fill(pathOf(EsmorgaMap.sand), 0xFFF2DDA0)
-    fill(pathOf(EsmorgaMap.woods), 0xFF5DAF45)
-    fill(pathOf(EsmorgaMap.cliff), 0xFFB9BE8E)
-    canvas.restore()
-
-    // Una trama irregular, como de bloques, para que el suelo no sea liso.
-    val pixels = IntArray(width * height)
-    bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-    val sea = Sea.toArgb()
-    for (y in 0 until height) for (x in 0 until width) {
-        val at = y * width + x
-        val noise = ((x * 73_856_093) xor (y * 19_349_663)).let { (it ushr 7) and 63 }
-        val shade = when {
-            pixels[at] == sea -> if (y % 6 == 0 && (x + y * 5) % 19 < 5) 22 else 0
-            noise < 7 -> -20
-            noise > 58 -> 16
-            (x + y) % 2 == 0 -> 4
-            else -> 0
-        }
-        if (shade != 0) pixels[at] = shift(pixels[at], shade)
-    }
-    bitmap.setPixels(pixels, 0, width, 0, 0, width, height)
-
-    val roads = Path()
-    EsmorgaMap.spots.forEachIndexed { index, spot ->
-        spot.next.forEach { next ->
-            if (EsmorgaMap.toll(index, next) == 0) {
-                roads.moveTo(spot.x, spot.y)
-                roads.lineTo(EsmorgaMap.spots[next].x, EsmorgaMap.spots[next].y)
-            }
-        }
-    }
-    paint.strokeCap = Paint.Cap.ROUND
-    line(roads, 0xFF9C7648, 4.6f)
-    line(roads, 0xFFE8CB8C, 3.4f)
-    // La ruta de la barca.
-    repeat(26) { step ->
-        val (x, y) = EsmorgaMap.sail((step + 0.5f) / 26)
-        paint.style = Paint.Style.FILL
-        paint.color = 0xFFE8F6FF.toInt()
-        canvas.drawRect(x - 0.5f, y - 0.5f, x + 0.5f, y + 0.5f, paint)
-    }
-
-    EsmorgaMap.spots.forEachIndexed { index, spot ->
-        val color = TileColors.getValue(board[index])
-        val round = { grow: Float, dy: Float, tint: Int ->
-            paint.style = Paint.Style.FILL
-            paint.color = tint
-            canvas.drawCircle(spot.x, spot.y + dy, TILE_RADIUS + grow, paint)
-        }
-        round(0.7f, 1.3f, 0xFF2B2036.toInt())
-        round(0f, 1.1f, shift(color, -60))
-        round(0.35f, 0f, 0xFF2B2036.toInt())
-        round(0f, 0f, shift(color, 34))
-        round(-0.7f, 0.2f, color)
-        val icon = sprites.scenery("casilla.${board[index].name}").asAndroidBitmap()
-        canvas.drawBitmap(icon, null, RectF(spot.x - icon.width * SIGN_PIXEL / 2, spot.y - icon.height * SIGN_PIXEL / 2, spot.x + icon.width * SIGN_PIXEL / 2, spot.y + icon.height * SIGN_PIXEL / 2), Paint())
-    }
-    // Las sombras van en una capa, para que no se oscurezcan más donde se juntan.
-    val black = Paint().apply { colorFilter = PorterDuffColorFilter(0xFF101830.toInt(), PorterDuff.Mode.SRC_IN) }
-    canvas.saveLayerAlpha(null, SHADE)
-    EsmorgaMap.decor.forEach {
-        val image = sprites.scenery(it.name).asAndroidBitmap()
-        canvas.drawBitmap(image, shadowMatrix(image.width, image.height, it.x, it.y, 1f, 1f), black)
-    }
-    canvas.restore()
-    return bitmap
-}
-
-private fun shift(color: Int, by: Int): Int {
-    fun part(at: Int) = (((color shr at) and 255) + by).coerceIn(0, 255) shl at
-    return (0xFF shl 24) or part(16) or part(8) or part(0)
-}
-
-/** Hacia dónde cae la sombra de cada unidad de altura: a la derecha y hacia el fondo. */
-private const val SHADE_X = 0.55f
-private const val SHADE_Y = 0.42f
-
-/** Tumba un dibujo sobre el suelo para que haga de sombra. [x] e [y] son sus pies. */
-private fun shadowMatrix(width: Int, height: Int, x: Float, y: Float, scale: Float, tilt: Float) = Matrix().apply {
-    val u = PIXEL * scale
-    setValues(floatArrayOf(u, -u * SHADE_X, x - u * width / 2 + u * SHADE_X * height, 0f, u * SHADE_Y * tilt, y - u * SHADE_Y * tilt * height, 0f, 0f, 1f))
-}
-
-/** Desde dónde se mira: el centro, los píxeles por unidad y cuánto se aplasta el suelo. */
-private class Camera(var x: Float, var y: Float, var zoom: Float, var tilt: Float) {
+/** Desde dónde se mira: el centro, en puntos de la imagen, y los píxeles de la pantalla que mide cada uno. */
+private class Camera(var x: Float, var y: Float, var zoom: Float) {
     /** Se acerca a [goal]. Devuelve si ya casi está. */
     fun follow(goal: Camera, amount: Float): Boolean {
-        val still = abs(goal.x - x) + abs(goal.y - y) < 0.1f && abs(goal.zoom / zoom - 1) < 0.004f
+        val still = abs(goal.x - x) + abs(goal.y - y) < 0.4f && abs(goal.zoom / zoom - 1) < 0.004f
         x += (goal.x - x) * amount
         y += (goal.y - y) * amount
         zoom += (goal.zoom - zoom) * amount
-        tilt += (goal.tilt - tilt) * amount
         return still
     }
 }
 
 /** Lo que se mueve en el mapa. Se cambia fuera de Compose y se vuelve a pintar con [frame]. */
-private class Scene(sides: List<Side>) {
+private class Scene(val map: EsmorgaMap, game: Esmorga) {
     var frame by mutableIntStateOf(0)
     var camera: Camera? = null
     var goal: Camera? = null
     var time = 0f
 
+    /** Desde cuándo se ve lo que está pasando ahora. */
+    var began = 0f
+    val age get() = time - began
+
     /** Dónde está el personaje de cada bando. */
-    val places = sides.map { place(it.square) }.toMutableList()
+    val places = game.sides.map { place(it.square) }.toMutableList()
     var facing = Facing.DOWN
     var mirrored = false
 
-    /** Altura del salto, dónde está la barca y si lleva a quien juega. */
+    /** Altura del salto, en píxeles de los dibujos, y en qué viaja quien juega: «dorna», «trineo» o nada. */
     var lift = 0f
-    var boat = EsmorgaMap.Dock
-    var sailing = false
+    var vehicle = ""
 
     /** Los pasos que faltan, que se ven sobre la cabeza. */
     var label = ""
@@ -245,30 +131,67 @@ private class Scene(sides: List<Side>) {
     var dice = emptyList<Int>()
     var rolled = 0f
 
-    fun place(square: Int) = EsmorgaMap.spots[square].let { it.x to it.y }
+    /** Dónde está la Santa Compaña. */
+    var ghosts = map.spots[game.level.coerceIn(map.spots.indices)].let { it.x to it.y }
+
+    fun place(square: Int) = map.spots[square].let { it.x to it.y }
 
     fun look(dx: Float, dy: Float) {
         facing = if (abs(dx) > abs(dy) * 0.8f) Facing.SIDE else if (dy > 0) Facing.DOWN else Facing.UP
         mirrored = dx > 0
     }
+
+    /** Los píxeles crecen hacia abajo, que es lo cercano: entre dos casillas, el tamaño cambia poco a poco. */
+    fun scaleAt(y: Float): Float {
+        var above = map.spots.first()
+        var below = above
+        for (spot in map.spots) {
+            if (spot.y <= y && (above.y > y || spot.y > above.y)) above = spot
+            if (spot.y >= y && (below.y < y || spot.y < below.y)) below = spot
+        }
+        if (above.y > y) return below.scale
+        if (below.y < y) return above.scale
+        return if (below.y == above.y) above.scale else above.scale + (below.scale - above.scale) * (y - above.y) / (below.y - above.y)
+    }
+}
+
+private fun mix(from: Pair<Float, Float>, to: Pair<Float, Float>, t: Float) = from.first + (to.first - from.first) * t to from.second + (to.second - from.second) * t
+
+/** Un sitio de un recorrido de varios puntos. [t] va de 0 a 1. */
+private fun along(points: List<Pair<Float, Float>>, t: Float): Pair<Float, Float> {
+    val lengths = points.zipWithNext { a, b -> hypot(b.first - a.first, b.second - a.second) }
+    var left = lengths.sum() * t
+    lengths.forEachIndexed { i, length ->
+        if (left <= length) return mix(points[i], points[i + 1], if (length > 0) left / length else 1f)
+        left -= length
+    }
+    return points.last()
 }
 
 /**
- * La isla con todos los personajes. De cerca sigue a quien juega y con [whole] se ve entera. Al tirar, el dado gira sobre su cabeza
- * y va saltando de casilla en casilla. [onArrived] avisa al terminar cada tramo.
+ * El mapa con todos los personajes. De cerca sigue a quien juega y con [whole] se ve entero. Al tirar, el dado gira sobre su cabeza
+ * y va saltando de casilla en casilla. [covered] son los píxeles que tapa abajo el cartel. [onArrived] avisa al terminar cada tramo y lo que hace el mapa al acabar la ronda.
  */
 @Composable
-fun Island(game: Esmorga, whole: Boolean, effects: Effects, modifier: Modifier, onArrived: () -> Unit) {
+fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifier: Modifier, onArrived: () -> Unit) {
     val sprites = rememberSprites()
+    val context = LocalContext.current
     val reduced = LocalReducedMotion.current
+    val quality = LocalQuality.current
     val portraits = game.sides.map { side -> portraitOf(game.names[if (side == game.side) game.active else side.members.first()]).avatar }
-    val ground by produceState(lastGround?.takeIf { it.first == game.board }?.second, game.board) {
-        if (value == null) value = withContext(Dispatchers.Default) { paintGround(sprites, game.board) }.also { lastGround = game.board to it }
+    val ground by produceState(lastLand?.takeIf { it.first == game.land }?.second, game.land) {
+        if (value == null) value = withContext(Dispatchers.IO) { landImage(context, game.land) { if (quality == Quality.LIGHT) inPreferredConfig = Bitmap.Config.RGB_565 } }.also { lastLand = game.land to it }
     }
-    val scene = remember { Scene(game.sides) }
+    val scene = remember(game.land) { Scene(game.map, game) }
     val arrived by rememberUpdatedState(onArrived)
 
-    LaunchedEffect(game.moves, game.phase == Phase.MOVE) {
+    LaunchedEffect(game.moves, game.phase == Phase.MOVE, game.phase == Phase.EVENT) {
+        scene.began = scene.time
+        if (game.phase == Phase.EVENT) {
+            if (game.notes.any { it.line == Phrase.TIDE || it.line == Phrase.RIVER || it.line == Phrase.FLOOD }) effects.play(Sound.SPLASH)
+            delay(EVENT_MS)
+            return@LaunchedEffect arrived()
+        }
         if (game.phase != Phase.MOVE) {
             scene.label = ""
             scene.dice = emptyList()
@@ -284,20 +207,31 @@ fun Island(game: Esmorga, whole: Boolean, effects: Effects, modifier: Modifier, 
                 scene.frame++
             } while (t < 1f)
         }
-        suspend fun hop(start: Pair<Float, Float>, end: Pair<Float, Float>) {
+        suspend fun hop(end: Pair<Float, Float>, lasts: Long, height: Float) {
+            val start = scene.places[game.current]
             scene.look(end.first - start.first, end.second - start.second)
             effects.play(Sound.HOP)
-            glide(HOP_MS) { t ->
-                scene.places[game.current] = start.first + (end.first - start.first) * t to start.second + (end.second - start.second) * t
-                scene.lift = sin(t * PI.toFloat()) * 5f
+            glide(lasts) { t ->
+                scene.places[game.current] = mix(start, end, t)
+                scene.lift = sin(t * PI.toFloat()) * height
             }
             scene.lift = 0f
             scene.places[game.current] = end
         }
-        scene.boat = EsmorgaMap.Dock
-        var missing = game.path.size + game.left
-        if (missing == game.dice.sum()) {
-            scene.label = ""
+        suspend fun ride(vehicle: String, points: List<Pair<Float, Float>>) {
+            scene.vehicle = vehicle
+            effects.play(Sound.SPLASH)
+            glide(RIDE_MS) { t ->
+                val now = along(points, t)
+                scene.places[game.current].let { if (abs(now.first - it.first) > 0.1f) scene.look(now.first - it.first, 0f) }
+                scene.places[game.current] = now
+            }
+            scene.vehicle = ""
+            scene.places[game.current] = points.last()
+        }
+        var missing = game.left + if (game.leap) 0 else game.path.size
+        scene.label = ""
+        if (game.rolling) {
             scene.dice = game.dice
             // Sin animaciones, el dado sale ya quieto.
             var face = -1
@@ -317,24 +251,16 @@ fun Island(game: Esmorga, whole: Boolean, effects: Effects, modifier: Modifier, 
             delay(ROLLED_MS)
             scene.dice = emptyList()
         }
-        scene.label = "$missing"
+        scene.label = if (missing > 0) "$missing" else ""
         (listOf(game.side.square) + game.path).zipWithNext().forEach { (from, to) ->
-            if (EsmorgaMap.toll(from, to) > 0) {
-                hop(scene.place(from), EsmorgaMap.Dock)
-                scene.sailing = true
-                scene.look(1f, 0f)
-                effects.play(Sound.SPLASH)
-                glide(SAIL_MS) { t ->
-                    scene.boat = EsmorgaMap.sail(t)
-                    scene.places[game.current] = scene.boat
-                }
-                scene.sailing = false
-                scene.boat = EsmorgaMap.Mooring
-                hop(EsmorgaMap.Mooring, scene.place(to))
-            } else {
-                hop(scene.place(from), scene.place(to))
+            val trip = game.map.ride(from, to)
+            when {
+                trip != null -> ride(if (trip.sled) "trineo" else "dorna", listOf(scene.place(from)) + trip.points + scene.place(to))
+                game.leap && game.notes.lastOrNull()?.line == Phrase.CROSSED -> ride("dorna", listOf(scene.place(from), scene.place(to)))
+                game.leap -> hop(scene.place(to), LEAP_MS, 40f)
+                else -> hop(scene.place(to), HOP_MS, 14f)
             }
-            missing--
+            if (!game.leap) missing--
             scene.label = if (missing > 0) "$missing" else ""
             scene.frame++
         }
@@ -342,33 +268,38 @@ fun Island(game: Esmorga, whole: Boolean, effects: Effects, modifier: Modifier, 
         arrived()
     }
 
-    LaunchedEffect(game, whole, ground) {
+    LaunchedEffect(game, whole, covered, ground, quality) {
         scene.frame++
         if (reduced) return@LaunchedEffect
         var last = 0L
         while (true) {
             val busy = withInfiniteAnimationFrameNanos { now ->
-                val passed = if (last == 0L) 0.016f else ((now - last) / 1e9f).coerceAtMost(0.1f)
+                val passed = if (last == 0L) 0.016f else ((now - last) / 1e9f).coerceAtMost(0.15f)
                 last = now
                 scene.time += passed
-                var still = true
-                // Quien no va andando se desliza hasta su sitio, por si una sorpresa lo ha movido.
+                var still = quality != Quality.PRETTY
+                // Quien no va andando se desliza hasta su sitio, por si lo ha movido alguien o el propio mapa.
+                val waits = game.phase == Phase.EVENT && scene.age < EVENT_DELAY
                 game.sides.forEachIndexed { index, side ->
-                    if (game.phase == Phase.MOVE && index == game.current) return@forEachIndexed
+                    if (waits || game.phase == Phase.MOVE && index == game.current) return@forEachIndexed
                     val (x, y) = scene.places[index]
                     val (toX, toY) = scene.place(side.square)
-                    val amount = 1 - exp(-passed * 6)
-                    if (abs(toX - x) + abs(toY - y) > 0.1f) still = false
-                    scene.places[index] = x + (toX - x) * amount to y + (toY - y) * amount
+                    if (abs(toX - x) + abs(toY - y) > 0.4f) still = false
+                    scene.places[index] = mix(x to y, toX to toY, 1 - exp(-passed * 4))
                 }
+                if (game.land == Land.TEIXIDO) scene.ghosts = if (game.phase == Phase.EVENT && game.path.isNotEmpty()) {
+                    val steps = listOf(game.map.back(game.path.first(), 1)) + game.path
+                    along(steps.map(scene::place), (scene.age / (GHOST_STEP * game.path.size)).coerceIn(0f, 1f))
+                } else scene.place(game.level)
                 val goal = scene.goal
                 if (goal != null && scene.camera?.follow(goal, 1 - exp(-passed * 4)) != true) still = false
                 scene.frame++
-                !still || game.phase == Phase.MOVE
+                !still || game.phase == Phase.MOVE || game.phase == Phase.EVENT || scene.age < 1.5f
             }
             if (!busy) {
-                delay(IDLE_FRAME_MS)
+                delay(if (quality == Quality.LIGHT) IDLE_FRAME_MS * 3 else IDLE_FRAME_MS)
                 last = 0L
+                scene.time += IDLE_FRAME_MS / 1000f
             }
         }
     }
@@ -376,151 +307,326 @@ fun Island(game: Esmorga, whole: Boolean, effects: Effects, modifier: Modifier, 
     val description = stringResource(R.string.esmorga_board)
     val tools = remember { Tools() }
     Spacer(
-        modifier.semantics { contentDescription = description }.background(Sea).drawBehind {
+        modifier.semantics { contentDescription = description }.background(Edge).drawBehind {
             scene.frame
-            if (reduced) game.sides.forEachIndexed { index, side -> if (game.phase != Phase.MOVE || index != game.current) scene.places[index] = scene.place(side.square) }
-            val goal = cameraFor(game, scene, whole)
+            if (reduced) {
+                game.sides.forEachIndexed { index, side -> if (game.phase != Phase.MOVE || index != game.current) scene.places[index] = scene.place(side.square) }
+                if (game.land == Land.TEIXIDO) scene.ghosts = scene.place(game.level)
+            }
+            val goal = if (whole) cameraFor(game, scene, whole = true, covered = 0) else cameraFor(game, scene, game.phase == Phase.EVENT, covered)
             scene.goal = goal
             // La primera vez se llega desde lejos. Sin animaciones, se cambia de golpe.
-            val camera = if (reduced) goal else scene.camera ?: cameraFor(game, scene, whole = true).also { scene.camera = it }
-            drawIntoCanvas { ground?.let { ground -> drawIsland(it.nativeCanvas, ground, sprites, tools, game, scene, camera, whole, portraits) } }
+            val camera = if (reduced) goal else scene.camera ?: cameraFor(game, scene, whole = true, covered = 0).also { scene.camera = it }
+            drawIntoCanvas { ground?.let { ground -> Painter(it.nativeCanvas, this, sprites, tools, game, scene, camera, whole, portraits, quality).paint(ground) } }
         },
     )
 }
 
-private fun DrawScope.cameraFor(game: Esmorga, scene: Scene, whole: Boolean): Camera {
+private fun DrawScope.cameraFor(game: Esmorga, scene: Scene, whole: Boolean, covered: Int): Camera {
+    val width = game.map.width.toFloat()
+    val height = game.map.height.toFloat()
+    val free = size.height - covered
+    val inside = minOf(size.width / width, free / height)
+    val over = maxOf(size.width / width, free / height)
+    // Entero, por encima del cartel si lo hay. Para que no queden bordes se recorta un poco, pero nunca lo bastante como para que se pierda una casilla.
     if (whole) {
-        val zoom = size.width / ISLAND_WIDTH * 0.9f
-        val tilt = (size.height * 0.94f / (ISLAND_HEIGHT * zoom)).coerceIn(0.6f, 0.95f)
-        return Camera(60f, 80f, minOf(zoom, size.height / (ISLAND_HEIGHT * 0.62f)), tilt)
+        val left = game.map.spots.minOf { it.x - 15 * it.scale }
+        val right = game.map.spots.maxOf { it.x + 15 * it.scale }
+        val zoom = minOf(over, maxOf(inside, size.width / (right - left)))
+        val half = size.width / 2 / zoom
+        return Camera(if (half * 2 >= width) width / 2 else ((left + right) / 2).coerceIn(half, width - half), height / 2 + covered / 2 / zoom, zoom)
     }
-    val (x, y) = scene.places[game.current]
-    // En un cruce se aleja un poco para ver a dónde lleva cada camino.
-    val shown = if (game.phase == Phase.FORK) CLOSE_WIDTH * 1.5f else CLOSE_WIDTH
-    val zoom = size.width / shown
-    val feet = minOf(size.height * HORIZON + 3.3f * zoom, size.height - CARD_HEIGHT * density)
-    return Camera(x.coerceIn(20f, 102f), y - (feet - size.height * HORIZON) / (zoom * 0.66f), zoom, 0.66f)
+    // En un cruce se ven quien juega y a dónde lleva cada camino. Si no, solo quien juega.
+    val points = listOf(scene.places[game.current]) + game.routes.map(scene::place)
+    val left = points.minOf { it.first }
+    val right = points.maxOf { it.first }
+    val top = points.minOf { it.second - 34 * scene.scaleAt(it.second) }
+    val bottom = points.maxOf { it.second + 12 * scene.scaleAt(it.second) }
+    val close = size.width / (width * if (game.phase == Phase.FORK) FORK_WIDTH else CLOSE_WIDTH)
+    val zoom = maxOf(over, minOf(close, free * 0.8f / (bottom - top), size.width * 0.8f / (right - left + 1)))
+    // Quedan en el centro de lo que deja libre el cartel. Solo se ve algo de fuera del mapa si hace falta para que no los tape.
+    val halfWidth = size.width / 2 / zoom
+    val halfHeight = size.height / 2 / zoom
+    val middle = ((top + bottom) / 2 + covered / 2 / zoom).coerceIn(halfHeight, (height - halfHeight).coerceAtLeast(halfHeight))
+    return Camera(((left + right) / 2).coerceIn(halfWidth, (width - halfWidth).coerceAtLeast(halfWidth)), middle.coerceAtLeast(bottom + covered / zoom - halfHeight), zoom)
 }
 
 /** Pinceles que se reutilizan en cada fotograma. */
 private class Tools {
     val matrix = Matrix()
     val pixels = Paint().apply { isFilterBitmap = false }
+    val land = Paint().apply { isFilterBitmap = true }
     val shade = Paint().apply { colorFilter = PorterDuffColorFilter(0xFF101830.toInt(), PorterDuff.Mode.SRC_IN) }
     val shape = Paint().apply { isAntiAlias = true }
     val text = Paint().apply { isAntiAlias = true; typeface = Typeface.DEFAULT_BOLD; textAlign = Paint.Align.CENTER }
     val box = RectF()
-    val from = FloatArray(8)
-    val to = FloatArray(8)
 }
 
 private class Standee(val y: Float, val draw: () -> Unit)
 
-private fun DrawScope.drawIsland(canvas: Canvas, ground: Bitmap, sprites: Sprites, tools: Tools, game: Esmorga, scene: Scene, camera: Camera, whole: Boolean, avatars: List<Avatar>) {
-    val middle = size.height * HORIZON
-    val far = 1.9f * size.height / camera.zoom
-    fun near(y: Float) = far / (far - (y - camera.y) * 0.7f).coerceAtLeast(far * 0.2f)
-    fun screenX(x: Float, y: Float) = size.width / 2 + (x - camera.x) * camera.zoom * near(y)
-    fun screenY(y: Float) = middle + (y - camera.y) * camera.zoom * camera.tilt * near(y)
+/** Pinta un fotograma. Las medidas van en puntos de la imagen salvo que se diga otra cosa. */
+private class Painter(
+    private val canvas: Canvas,
+    private val scope: DrawScope,
+    private val sprites: Sprites,
+    private val tools: Tools,
+    private val game: Esmorga,
+    private val scene: Scene,
+    private val camera: Camera,
+    private val whole: Boolean,
+    private val avatars: List<Avatar>,
+    private val quality: Quality,
+) {
+    private val map = game.map
+    private val wide = scope.size.width
+    private val tall = scope.size.height
+    private val event = game.phase == Phase.EVENT
 
-    // El suelo entero es una imagen: basta con decir a dónde van cuatro puntos. Se eligen cerca, donde la perspectiva no se dispara.
-    val top = maxOf(EsmorgaMap.TOP, camera.y - far)
-    val bottom = minOf(EsmorgaMap.TOP + EsmorgaMap.HEIGHT, camera.y + far * 0.8f)
-    listOf(EsmorgaMap.LEFT to top, EsmorgaMap.LEFT + EsmorgaMap.WIDTH to top, EsmorgaMap.LEFT + EsmorgaMap.WIDTH to bottom, EsmorgaMap.LEFT to bottom).forEachIndexed { i, (x, y) ->
-        tools.from[i * 2] = (x - EsmorgaMap.LEFT) * TEXELS
-        tools.from[i * 2 + 1] = (y - EsmorgaMap.TOP) * TEXELS
-        tools.to[i * 2] = screenX(x, y)
-        tools.to[i * 2 + 1] = screenY(y)
+    /** Para las medidas que no dependen de la distancia: el ancho del mapa son 720. */
+    private val unit = map.width / 720f
+    private fun screenX(x: Float) = wide / 2 + (x - camera.x) * camera.zoom
+    private fun screenY(y: Float) = tall / 2 + (y - camera.y) * camera.zoom
+
+    fun paint(ground: Bitmap) {
+        canvas.save()
+        canvas.clipRect(0f, 0f, wide, tall)
+        val zoom = camera.zoom * map.width / ground.width
+        tools.matrix.setScale(zoom, zoom)
+        tools.matrix.postTranslate(screenX(0f), screenY(0f))
+        canvas.drawBitmap(ground, tools.matrix, if (zoom < 1) tools.land else tools.pixels)
+        paintLight()
+        paintWater()
+        paintTiles()
+        standees().sortedBy { it.y }.forEach { it.draw() }
+        paintSigns()
+        canvas.restore()
     }
-    tools.matrix.setPolyToPoly(tools.from, 0, tools.to, 0, 4)
-    canvas.save()
-    canvas.clipRect(0f, 0f, size.width, size.height)
-    canvas.drawBitmap(ground, tools.matrix, tools.pixels)
 
-    /** Un dibujo de pie en el punto dado, levantado [lift] unidades. */
-    fun stand(image: Bitmap, x: Float, y: Float, scale: Float = 1f, lift: Float = 0f, mirrored: Boolean = false, shadow: Boolean = false) {
-        val unit = camera.zoom * near(y)
-        val pixel = unit * PIXEL * scale
-        val left = screenX(x, y) - image.width * pixel / 2
-        val feet = screenY(y) + unit * 0.6f
-        if (left > size.width || left + image.width * pixel < 0 || feet < 0 || feet - image.height * pixel > size.height) return
+    /** Un dibujo con los pies en el punto dado, levantado [lift] píxeles. Los fotogramas de una misma pieza se colocan con el sitio del primero, [base]. */
+    private fun stand(name: String, x: Float, y: Float, scale: Float = 1f, lift: Float = 0f, mirrored: Boolean = false, shadow: Boolean = false, base: String = name, alpha: Int = 255) {
+        val first = sprites.scenery(base)
+        stand(sprites.scenery(name).asAndroidBitmap(), x, y, scale, lift, mirrored, shadow, first.width, first.height, alpha)
+    }
+
+    private fun stand(image: Bitmap, x: Float, y: Float, scale: Float, lift: Float, mirrored: Boolean, shadow: Boolean, width: Int = image.width, height: Int = image.height, alpha: Int = 255) {
+        val pixel = camera.zoom * scene.scaleAt(y) * scale
+        val middle = screenX(x)
+        val feet = screenY(y)
+        val left = middle - width * pixel / 2
+        if (left > wide || left + width * pixel < 0 || feet < 0 || feet - (height + lift) * pixel > tall) return
         if (shadow) {
             // Al saltar, la sombra se separa de los pies, encoge y se aclara.
-            val fade = 1 - lift.coerceAtMost(10f) * 0.05f
+            val fade = 1 - lift.coerceAtMost(40f) * 0.013f
+            val half = width.coerceAtMost(30) * 0.34f * pixel * fade
             tools.shape.color = 0xFF101830.toInt()
-            tools.shape.alpha = (70 * fade).toInt()
-            tools.box.set(screenX(x, y) - unit * 2.6f * fade, feet - unit * 1.1f * fade, screenX(x, y) + unit * 2.6f * fade, feet + unit * 0.5f * fade)
+            tools.shape.alpha = (90 * fade).toInt()
+            tools.box.set(middle - half, feet - half * 0.42f, middle + half, feet + half * 0.36f)
             canvas.drawOval(tools.box, tools.shape)
-            tools.shade.alpha = (SHADE * fade).toInt()
-            canvas.save()
-            canvas.translate(screenX(x, y) + unit * SHADE_X * lift, feet - unit * SHADE_Y * camera.tilt * lift)
-            canvas.scale(unit, unit)
-            canvas.drawBitmap(image, shadowMatrix(image.width, image.height, 0f, 0f, scale * fade, camera.tilt), tools.shade)
-            canvas.restore()
+            if (quality != Quality.LIGHT) {
+                tools.shade.alpha = (SHADE * fade).toInt()
+                val u = pixel * fade
+                tools.matrix.setValues(floatArrayOf(u, -u * SHADE_X, left + u * SHADE_X * height, 0f, u * SHADE_Y, feet - u * SHADE_Y * height, 0f, 0f, 1f))
+                tools.matrix.postTranslate(pixel * SHADE_X * lift, -pixel * SHADE_Y * lift)
+                canvas.drawBitmap(image, tools.matrix, tools.shade)
+            }
         }
-        val base = feet - lift * unit
         tools.matrix.setScale(if (mirrored) -pixel else pixel, pixel)
-        tools.matrix.postTranslate(if (mirrored) left + image.width * pixel else left, base - image.height * pixel)
+        tools.matrix.postTranslate(if (mirrored) left + width * pixel else left, feet - (height + lift) * pixel)
+        tools.pixels.alpha = alpha
         canvas.drawBitmap(image, tools.matrix, tools.pixels)
+        tools.pixels.alpha = 255
     }
 
-    val standees = ArrayList<Standee>(64)
-    EsmorgaMap.decor.forEach { standees += Standee(it.y) { stand(sprites.scenery(it.name).asAndroidBitmap(), it.x, it.y) } }
-    standees += Standee(scene.boat.second) { stand(sprites.scenery("barco").asAndroidBitmap(), scene.boat.first, scene.boat.second + 1f, 0.9f) }
-    // La meiga y el cofre están al fondo de su casilla, para que quepa quien caiga en ella.
-    EsmorgaMap.spots[EsmorgaMap.WITCH].let { spot ->
-        standees += Standee(spot.y - 2.8f) {
-            stand(sprites.scenery(if (game.awake) "meiga" else "meiga.dormida").asAndroidBitmap(), spot.x, spot.y - 2.8f, shadow = true)
-            if (!game.awake) repeat(3) { i ->
-                val rise = (scene.time * 0.35f + i / 3f) % 1f
-                val unit = camera.zoom * near(spot.y)
-                tools.text.textSize = unit * (1.6f + rise * 1.4f)
-                tools.text.color = Color.White.copy(alpha = 1f - rise).toArgb()
-                canvas.drawText("z", screenX(spot.x, spot.y) + unit * (4.5f + rise * 3f), screenY(spot.y) - unit * (9f + rise * 6f), tools.text)
+    private fun zonePath(name: String) = Path().apply {
+        map.zones[name].orEmpty().forEachIndexed { i, (x, y) -> if (i == 0) moveTo(screenX(x), screenY(y)) else lineTo(screenX(x), screenY(y)) }
+        close()
+    }
+
+    private fun glow(x: Float, y: Float, radius: Float, color: Int) {
+        tools.shape.shader = RadialGradient(screenX(x), screenY(y), radius * camera.zoom, color, color and 0xFFFFFF, Shader.TileMode.CLAMP)
+        tools.shape.alpha = 255
+        canvas.drawCircle(screenX(x), screenY(y), radius * camera.zoom, tools.shape)
+        tools.shape.shader = null
+    }
+
+    /** La luz del faro sobre el cabo de esta ronda y la del fuego de las hogueras. */
+    private fun paintLight() {
+        if (game.land == Land.COSTADAMORTE) {
+            val zone = map.zones["cabo${game.level}"] ?: return
+            val shine = if (event) (scene.age / EVENT_DELAY).coerceIn(0f, 1f) else 1f
+            tools.shape.color = 0xFFFFE9A8.toInt()
+            tools.shape.alpha = (70 * shine).toInt()
+            canvas.drawPath(zonePath("cabo${game.level}"), tools.shape)
+            map.points["faro"]?.let { (x, y) ->
+                // El haz va del faro al cabo y tiembla un poco.
+                val sway = sin(scene.time * 0.8f) * 6 * unit
+                val top = zone.minBy { it.second }
+                val low = zone.maxBy { it.second }
+                tools.shape.alpha = (55 * shine).toInt()
+                canvas.drawPath(Path().apply { moveTo(screenX(x), screenY(y)); lineTo(screenX(top.first + sway), screenY(top.second)); lineTo(screenX(low.first + sway), screenY(low.second)); close() }, tools.shape)
+                glow(x, y, 46 * unit, 0xCCFFF3C4.toInt())
+            }
+        }
+        if (game.land == Land.RIAZOR && quality != Quality.LIGHT) fires { x, y -> glow(x, y - 12 * unit, (62 + sin(scene.time * 7 + x) * 3) * unit, 0x66FFA040) }
+    }
+
+    private fun fires(draw: (Float, Float) -> Unit) = map.points.forEach { (name, point) -> if (name.startsWith("hoguera")) draw(point[0], point[1]) }
+
+    /** La marea que sube, la riada y las casillas en las que se corre peligro. */
+    private fun paintWater() {
+        val lines = game.notes.map { it.line }
+        if (event && (Phrase.TIDE in lines || Phrase.TIDE_EMPTY in lines)) flood("praia", up = true)
+        if (event && (Phrase.FLOOD in lines || Phrase.FLOOD_EMPTY in lines)) flood("canon", up = false)
+    }
+
+    private fun flood(zone: String, up: Boolean) {
+        val points = map.zones[zone].orEmpty().ifEmpty { return }
+        val top = points.minOf { it.second }
+        val bottom = points.maxOf { it.second }
+        val come = (scene.age / EVENT_DELAY).coerceIn(0f, 1f)
+        val leave = ((scene.age - 3f) / 1.2f).coerceIn(0f, 1f)
+        val front = if (up) bottom + (top - bottom) * come * (1 - leave) else top + (bottom - top) * come
+        canvas.save()
+        canvas.clipPath(zonePath(zone))
+        tools.shape.color = 0xFF2C86C9.toInt()
+        tools.shape.alpha = (205 * if (up) 1f else 1 - leave).toInt()
+        val from = screenY(if (up) front else top + (bottom - top) * leave)
+        val to = screenY(if (up) bottom + 40 * unit else front)
+        canvas.drawRect(0f, from, wide, to, tools.shape)
+        // La espuma, con ondas.
+        tools.shape.color = 0xFFEAF7FF.toInt()
+        val crest = if (up) from else to
+        val foam = camera.zoom * unit
+        val step = 12 * foam
+        var x = 0f
+        while (x < wide) {
+            val y = crest + sin(x / step + scene.time * 5) * 4 * foam
+            canvas.drawRect(x, y - 4 * foam, x + step / 2, y + 3 * foam, tools.shape)
+            x += step / 2
+        }
+        canvas.restore()
+    }
+
+    private fun paintTiles() {
+        val signs = game.signs
+        val danger = game.danger
+        map.spots.indices.sortedBy { map.spots[it].y }.forEach { index ->
+            val spot = map.spots[index]
+            val pixel = spot.scale * camera.zoom
+            val left = screenX(spot.x) - 14 * pixel
+            val top = screenY(spot.y) - 8.5f * pixel
+            if (left > wide || left + 28 * pixel < 0 || top > tall || top + 20 * pixel < 0) return@forEach
+            tools.matrix.setScale(pixel, pixel)
+            tools.matrix.postTranslate(left, top)
+            canvas.drawBitmap(sprites.scenery("casilla.${signs[index]}").asAndroidBitmap(), tools.matrix, tools.pixels)
+            if (index in danger) {
+                tools.shape.style = Paint.Style.STROKE
+                tools.shape.strokeWidth = 1.6f * pixel
+                tools.shape.color = 0xFFFF4B4B.toInt()
+                tools.shape.alpha = (150 + 100 * sin(scene.time * 4)).toInt()
+                val grow = 1.5f * pixel
+                tools.box.set(left - grow, top - grow, left + 28 * pixel + grow, top + 18 * pixel + grow)
+                canvas.drawOval(tools.box, tools.shape)
+                tools.shape.style = Paint.Style.FILL
             }
         }
     }
-    EsmorgaMap.spots[EsmorgaMap.CHEST].let { spot -> standees += Standee(spot.y - 1.8f) { stand(sprites.scenery("cofre").asAndroidBitmap(), spot.x, spot.y - 1.8f, 0.85f, shadow = true) } }
-    game.traps.forEach { trap ->
-        val spot = EsmorgaMap.spots[trap.spot]
-        standees += Standee(spot.y + 0.1f) { stand(sprites.scenery("trampa").asAndroidBitmap(), spot.x, spot.y + 2f, 0.9f) }
+
+    private fun standees() = buildList {
+        val time = scene.time
+        val frame = (time * 6).toInt()
+        fun thing(y: Float, draw: () -> Unit) = add(Standee(y, draw))
+        map.spots.forEachIndexed { index, spot ->
+            val e = spot.scale
+            if (spot.tile == Tile.DEAL) spot.person?.let { (x, y) -> game.land.deal?.let { deal -> thing(y) { stand("npc.${deal.name.lowercase()}", x, y, shadow = true) } } }
+            // El arca y las vieiras van un poco atrás, para que se vea la casilla.
+            if (spot.tile == Tile.CHEST) thing(spot.y - 4 * e) { stand(if (game.chest) "arca" else "arca.vacia", spot.x, spot.y - 4 * e, 0.8f, shadow = true, base = "arca") }
+            if (index in game.stars) thing(spot.y - 2 * e) {
+                val turn = listOf("vieira", "vieira.2", "vieira.3", "vieira.2")[if (quality == Quality.LIGHT) 0 else (time * 5).toInt().let { if (it % 16 < 4) it % 4 else 0 }]
+                stand(turn, spot.x, spot.y - 2 * e, if (whole) 1.35f else 0.85f, 7 + sin(time * 2.4f + index) * 1.6f, shadow = true, base = "vieira")
+            }
+        }
+        game.traps.forEach { trap -> map.spots[trap.spot].let { spot -> thing(spot.y + 0.2f) { stand("toxo", spot.x, spot.y + 5 * spot.scale) } } }
+        fires { x, y -> thing(y) { stand("hoguera.${1 + frame % 3}", x, y, base = "hoguera.1") } }
+        map.points["coca"]?.let { (x, y) -> thing(y) { stand(if (game.level == 1) "coca" else "coca.dormida", x, y, shadow = true, base = "coca") } }
+        map.points["tesouro"]?.let { (x, y) -> thing(y) { stand(if (game.pots.first() > 0) "tesouro" else "tesouro.vacio", x, y, 0.8f, shadow = true, base = "tesouro") } }
+        if (game.land == Land.TEIXIDO) scene.ghosts.let { (x, y) ->
+            val e = scene.scaleAt(y)
+            thing(y - 3 * e) { stand("compana.${1 + frame / 2 % 2}", x, y - 3 * e, lift = 1 + sin(time * 2), shadow = true, base = "compana.1", alpha = 235) }
+        }
+        // La dorna espera en el puerto.
+        if (game.land == Land.ISLA && scene.vehicle.isEmpty()) map.places.firstOrNull()?.let { port -> map.next(port).firstNotNullOfOrNull { map.ride(port, it) }?.points?.firstOrNull()?.let { (x, y) -> thing(y) { stand("dorna", x, y, 0.9f, sin(time * 1.6f)) } } }
+        game.sides.indices.forEach { person(it) { y, draw -> thing(y, draw) } }
+        // O Apalpador, junto a quien ayuda, y el trasno, junto a quien se lo encuentra.
+        fun visitor(name: String, side: Int, dx: Float) = scene.places[side].let { (x, y) -> scene.scaleAt(y).let { e -> thing(y + 4 * e) { stand(name, x + dx * e, y + 4 * e, 0.9f, shadow = true) } } }
+        if (event && scene.age > EVENT_DELAY) game.notes.find { it.line == Phrase.APALPADOR }?.who?.forEach { visitor("npc.apalpador", it, 17f) }
+        if (game.phase == Phase.LAND && game.tile == Tile.SURPRISE) visitor("npc.trasno", game.current, -17f)
+        if (quality != Quality.LIGHT) gull()?.let(::add)
     }
-    game.stars.forEach { star ->
-        val spot = EsmorgaMap.spots[star]
-        standees += Standee(spot.y - 0.2f) { stand(sprites.scenery("star").asAndroidBitmap(), spot.x, spot.y - 1f, if (whole) 1.9f else 1.05f, 4f + sin(scene.time * 2.4f + star) * 0.8f, shadow = true) }
-    }
-    game.sides.indices.forEach { index ->
-        val turn = index == game.current
-        val (x, y) = scene.places[index]
+
+    private fun person(index: Int, thing: (Float, () -> Unit) -> Unit) {
+        val side = game.sides[index]
+        val turn = index == game.current && !event
+        val (placeX, placeY) = scene.places[index]
+        val e = scene.scaleAt(placeY)
         // Quienes coinciden en una casilla se ponen en corro, y quien juega se queda en el centro.
-        val group = if (turn) emptyList() else game.sides.indices.filter { it != game.current && game.sides[it].square == game.sides[index].square }
-        val place = group.indexOf(index)
-        val around = if (turn) 0f to 0f else ((place - (group.size - 1) / 2f) * 3.4f) to -2.2f - (place % 2) * 1.2f
-        val px = x + around.first
-        val py = y + around.second
-        standees += Standee(py + if (turn) 0.3f else 0f) {
-            val unit = camera.zoom * near(py)
-            if (turn && scene.sailing) {
-                stand(sprites.avatar(avatars[index], scene.facing).asAndroidBitmap(), px, py, 0.9f, 4f, scene.mirrored)
-                return@Standee
-            }
-            val pose = if (turn && scene.lift > 0.6f) Pose.JUMP else Pose.STAND
+        val group = if (turn) emptyList() else game.sides.indices.filter { (event || it != game.current) && game.sides[it].square == side.square }
+        val order = group.indexOf(index)
+        val x = placeX + if (turn) 0f else (order - (group.size - 1) / 2f) * 10 * e
+        val y = placeY + if (turn) 3 * e else (if (group.size > 1) -5 - order % 2 * 4 else if (side.square == game.side.square) -7 else 2) * e
+        thing(y) {
+            val riding = turn && scene.vehicle.isNotEmpty()
+            // Las sorpresas y los objetos que llevan en tractor.
+            val (goalX, goalY) = scene.place(side.square)
+            val driving = turn && game.phase != Phase.MOVE && abs(goalX - placeX) + abs(goalY - placeY) > 6 && (game.surprise == Surprise.TRACTOR || game.notes.lastOrNull()?.line == Phrase.TRACTOR)
+            val pose = if (turn && scene.lift > 1.5f) Pose.JUMP else Pose.STAND
             val image = sprites.avatar(avatars[index], if (turn) scene.facing else Facing.DOWN, pose).asAndroidBitmap()
-            stand(image, px, py, if (turn) 1.12f else 0.95f, if (turn) scene.lift else 0f, turn && scene.mirrored, shadow = true)
+            when {
+                riding && scene.vehicle == "dorna" -> {
+                    stand(image, x + (if (scene.mirrored) -8 else 8) * e, y, 0.85f, 9f, scene.mirrored, false)
+                    stand("dorna", x, y, mirrored = !scene.mirrored)
+                }
+                riding -> {
+                    stand("trineo", x, y, mirrored = !scene.mirrored, shadow = true)
+                    stand(image, x, y - e, 0.9f, 5f, scene.mirrored, false)
+                }
+                driving -> stand("tractor", x, y, 1.2f, mirrored = goalX < placeX, shadow = true)
+                else -> stand(image, x, y, if (turn) 1f else 0.88f, if (turn) scene.lift else 0f, turn && scene.mirrored, true)
+            }
+            if (side.limit in 1..3) stand("vaca", x + 14 * e, y + 3 * e, 0.8f, shadow = true)
             // El dado, los pasos que quedan o la flecha de quien tiene el turno.
-            if (turn) crown(canvas, tools, game, scene, screenX(px, py), screenY(py) - unit * (14.5f + scene.lift), unit)
+            if (turn) crown(canvas, tools, game, scene, screenX(x), screenY(y) - (39 + scene.lift) * e * camera.zoom, 2.9f * e * camera.zoom)
         }
     }
-    standees.sortBy { it.y }
-    standees.forEach { it.draw() }
 
-    // En un cruce, cada camino lleva la letra de su botón.
-    game.routes.forEachIndexed { index, next ->
-        val spot = EsmorgaMap.spots[next]
-        val unit = camera.zoom * near(spot.y)
-        badge(canvas, tools, "AB"[index].toString(), screenX(spot.x, spot.y), screenY(spot.y) - unit * 5f, unit * 3.4f, 0xFFFFCB3D.toInt())
+    /** La gaviota que roba castañas vuela de una persona a otra. Con el mapa bonito, además, pasa alguna de vez en cuando. */
+    private fun gull(): Standee? {
+        val flap = "gaivota.${1 + (scene.time * 5).toInt() % 2}"
+        val robbed = game.notes.lastOrNull()?.takeIf { it.line == Phrase.ROBBED && game.phase == Phase.TURN && it.who.isNotEmpty() }
+        if (robbed != null && scene.age < 1.6f) {
+            val (x, y) = mix(scene.places[robbed.who.first()], scene.places[game.current], scene.age / 1.6f)
+            return Standee(Float.MAX_VALUE) { stand(flap, x, y, lift = 26f, mirrored = scene.places[game.current].first > x, base = "gaivota.1") }
+        }
+        if (quality != Quality.PRETTY) return null
+        val t = scene.time % 14f / 5f
+        if (t > 1) return null
+        val height = map.height * (0.25f + 0.5f * ((scene.time / 14).toInt() * 0.37f % 1f))
+        return Standee(Float.MAX_VALUE) { stand(flap, map.width * (1.1f - 1.2f * t), height + sin(t * 9) * 12 * unit, lift = 60f, shadow = true, base = "gaivota.1") }
     }
-    canvas.restore()
+
+    /** Los números y las letras, siempre a un tamaño que se lea. */
+    private fun paintSigns() {
+        val size = maxOf(10 * scope.density, 7 * unit * camera.zoom)
+        // Las castañas que guarda cada casilla del mapa.
+        if (game.land == Land.AROUSA || game.land == Land.COCA || game.land == Land.BURATO) map.places.forEachIndexed { i, spot ->
+            val point = map.points[if (game.land == Land.COCA) "tesouro" else "bote"]
+            val x = point?.get(0) ?: map.spots[spot].x
+            val y = point?.get(1) ?: map.spots[spot].y
+            badge(canvas, tools, "${game.pots[i]}", screenX(x), screenY(y) + (if (point == null) 15 else 5) * map.spots[spot].scale * camera.zoom, size * 0.85f, 0xFFFFE7B0.toInt())
+        }
+        // En un cruce, cada camino lleva la letra de su botón.
+        game.routes.forEachIndexed { index, next -> map.spots[next].let { spot -> badge(canvas, tools, "ABC"[index].toString(), screenX(spot.x), screenY(spot.y) - 11 * spot.scale * camera.zoom, size * 1.15f, 0xFFFFCB3D.toInt()) } }
+    }
 }
 
 private fun crown(canvas: Canvas, tools: Tools, game: Esmorga, scene: Scene, x: Float, y: Float, unit: Float) {

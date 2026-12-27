@@ -51,10 +51,13 @@ import kotlin.math.exp
 import kotlin.math.sin
 import kotlinx.coroutines.delay
 
-// Los momentos del Modo Esmorga que se llevan toda la atención: una estrella que cambia de manos y los pitidos. En web.html se ven igual.
+// Los momentos del Modo Esmorga que se llevan toda la atención: una vieira que cambia de manos y los pitidos. En web.html se ven igual.
 
-/** Lo que dura celebrar o lamentar una estrella. */
+/** Lo que dura celebrar o lamentar una vieira. */
 const val PRIZE_MS = 4_200L
+
+/** Lo que se ve lo que hace el mapa al acabar la ronda. */
+const val EVENT_MS = 4_500L
 
 /** Lo que tarda en irse un aviso con silbato. */
 const val NOTICE_MS = 2_400L
@@ -81,40 +84,38 @@ private fun rememberTime(lasts: Long, still: Float, onEnd: () -> Unit): Float {
     return time
 }
 
-/** Una estrella que cambia de manos, sobre el mapa. [me] es el sitio de quien mira: a quien se la roban no lo celebra. */
+/** Una vieira que cambia de manos, sobre el mapa. [me] es el sitio de quien mira: a quien se la roban no lo celebra. */
 @Composable
 fun StarMoment(game: Esmorga, me: Int?, effects: Effects, modifier: Modifier, onEnd: () -> Unit) {
     val note = game.notes.last()
-    val robbed = note.event == Event.STAR_STOLEN && me != null && me in game.sides[note.side].members
-    val lost = robbed || note.event == Event.STAR_LOST
-    val index = if (robbed) note.side else game.current
+    val robbed = note.line == Phrase.STAR_STOLEN && me != null && me in game.sides[note.who.single()].members
+    val index = if (robbed) note.who.single() else game.current
     val name = game.sideName(index)
     val title = when {
-        lost -> stringResource(R.string.esmorga_star_gone, name)
-        note.event == Event.STAR_STOLEN -> stringResource(R.string.esmorga_star_taken, name, game.sideName(note.side))
+        robbed -> stringResource(R.string.esmorga_star_gone, name)
+        note.line == Phrase.STAR_STOLEN -> stringResource(R.string.esmorga_star_taken, name, game.sideName(note.who.single()))
         else -> stringResource(R.string.esmorga_star_won, name)
     }
     val text = when {
         robbed -> stringResource(R.string.esmorga_star_thief, game.sideName(game.current))
-        lost -> stringResource(R.string.esmorga_star_witch)
         else -> stringResource(R.string.esmorga_star_count, game.sides[index].stars)
     }
-    LaunchedEffect(Unit) { effects.play(if (lost) Sound.STAR_LOST else Sound.STAR) }
+    LaunchedEffect(Unit) { effects.play(if (robbed) Sound.STAR_LOST else Sound.STAR) }
     val time = rememberTime(PRIZE_MS, 1.5f, onEnd)
     val sprites = rememberSprites()
     val avatar = portraitOf(game.names[if (index == game.current) game.active else game.sides[index].members.first()]).avatar
-    val person = sprites.avatar(avatar, pose = if (lost) Pose.STAND else Pose.CHEER)
-    val star = sprites.scenery("star")
-    val witch = sprites.scenery("meiga")
+    val person = sprites.avatar(avatar, pose = if (robbed) Pose.STAND else Pose.CHEER)
+    val star = sprites.scenery("vieira")
+    val witch = sprites.scenery("npc.meiga")
     Column(
         modifier.graphicsLayer { alpha = (time * 5).coerceAtMost(1f) }
-            .background(Brush.radialGradient(if (lost) listOf(Color(0xFF4A1530), Color(0xFF0B0610)) else listOf(Color(0xFF6A4BD0), Color(0xFF1A0F45)))),
+            .background(Brush.radialGradient(if (robbed) listOf(Color(0xFF4A1530), Color(0xFF0B0610)) else listOf(Color(0xFF6A4BD0), Color(0xFF1A0F45)))),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Canvas(Modifier.weight(1f).fillMaxWidth()) { if (lost) drawLoss(person, star, witch, time) else drawPrize(person, star, time) }
+        Canvas(Modifier.weight(1f).fillMaxWidth()) { if (robbed) drawLoss(person, star, witch, time) else drawPrize(person, star, time) }
         Column(Modifier.fillMaxWidth().background(Color(0xB3120A2E)).padding(14.dp, 12.dp).semantics { liveRegion = LiveRegionMode.Assertive }, Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally) {
-            Text(title, color = if (lost) Color(0xFFFF9A9A) else Gold, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
-            Text(text, color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+            Text(title, color = if (robbed) Color(0xFFFF9A9A) else Gold, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+            PixelText(text, color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -130,7 +131,7 @@ private fun DrawScope.drawPrize(person: ImageBitmap, star: ImageBitmap, time: Fl
     val middle = size.width / 2
     val high = size.height * 0.30f
     val shine = spring(time - 0.45f)
-    // Los rayos de luz salen de la estrella y giran despacio.
+    // Los rayos de luz salen de la vieira y giran despacio.
     val reach = size.width + size.height
     translate(middle, high) {
         rotate(time * 22, Offset.Zero) {
@@ -172,7 +173,7 @@ private fun DrawScope.drawLoss(person: ImageBitmap, star: ImageBitmap, witch: Im
         drawRect(Color(0x55B9A0D0), Offset(x, y), androidx.compose.ui.geometry.Size(pixel * 0.5f, pixel * 5))
     }
     translate(shake, 0f) {
-        // La estrella se aleja con la meiga, que se va volando.
+        // La vieira se aleja con la meiga, que se va volando.
         val away = ((time - 0.7f) / 2.6f).coerceIn(0f, 1f)
         val flight = away * away
         val x = middle + size.width * 0.62f * flight

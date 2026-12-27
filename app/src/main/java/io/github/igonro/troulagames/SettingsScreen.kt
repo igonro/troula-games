@@ -64,6 +64,10 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
             Text(stringResource(R.string.settings_scale_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Panel {
+            Choice(stringResource(R.string.settings_quality), Quality.entries, settings.quality, settings::changeQuality) { stringResource(it.label) }
+            Text(stringResource(R.string.settings_quality_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Panel {
             Text(stringResource(R.string.settings_games), style = MaterialTheme.typography.titleLarge)
             Toggle(stringResource(R.string.settings_sound), settings.sound, settings::changeSound)
             Toggle(stringResource(R.string.settings_vibration), settings.vibration, settings::changeVibration)

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import io.github.igonro.troulagames.Esmorga.Phase
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -34,18 +35,26 @@ class EsmorgaPlayTest : PlayTest() {
     /** Todo lo que puede salir en el mapa, con lo que se explica en cada caso. */
     @Test
     fun explainsEverythingThatCanHappen() {
-        val start = startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions()).let { game -> game.copy(sides = game.sides.map { it.copy(coins = 25, stars = 1, items = listOf(Item.ROB)) }) }
+        fun start(land: Land = Land.ISLA) = startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions(land)).let { game -> game.copy(sides = game.sides.map { it.copy(coins = 25, stars = 1, items = listOf(Item.STAFF)) }, level = 2) }
+        val start = start()
         val text = { id: Int -> rule.activity.getString(id) }
         val landed = start.copy(phase = Phase.LAND, dice = listOf(3))
-        val shown = Tile.entries.filter { it != Tile.SURPRISE }.map { landed.copy(tile = it) to text(it.title) } +
+        // Todo lo que se puede preguntar en cada mapa: al personaje, en las casillas propias, en el arca y en el furancho.
+        val asked = Land.entries.flatMap { land ->
+            val game = start(land).let { it.copy(stars = emptyList(), left = 2, sides = it.sides.mapIndexed { i, side -> if (i == 0) side else side.copy(square = 3) }) }
+            game.board.indices.distinctBy { game.board[it] }.mapNotNull { spot ->
+                val here = game.change(0) { copy(square = spot) }
+                here.question()?.let { asking -> here.copy(phase = Phase.ASK, asking = asking, shop = Item.entries.take(3)) }
+            }.map { it to EsmorgaTexts(it, rule.activity.resources).offers.last().name }
+        }
+        assertEquals(Asking.entries.toSet() - Asking.STAR - Asking.CROSS - Asking.CATCH, asked.map { it.first.asking }.toSet() - Asking.CROSS - Asking.CATCH)
+        val shown = Tile.entries.filter { it != Tile.SURPRISE && it != Tile.PLACE }.map { landed.copy(tile = it) to EsmorgaTexts(landed.copy(tile = it), rule.activity.resources).title } +
             Surprise.entries.map { landed.copy(tile = Tile.SURPRISE).surprised(it) to text(R.string.esmorga_surprise) } +
             listOf(
-                start.copy(phase = Phase.FORK, left = 2, sides = start.sides.map { it.copy(square = EsmorgaMap.PORT) }) to "Te quedan 2 pasos.",
-                start.copy(phase = Phase.STAR) to "Comprar la estrella por 12 💰",
-                start.copy(phase = Phase.SHOP, shop = Item.entries.take(3)) to "No quiero nada",
-                start.copy(phase = Phase.WITCH) to "Robar una estrella por 20 💰",
+                start.copy(phase = Phase.FORK, left = 2).change(0) { copy(square = start.map.places.single()) } to "Te quedan 2 pasos.",
+                start.copy(phase = Phase.ASK, asking = Asking.STAR).change(0) { copy(square = start.stars.first()) } to "Seguir mi camino",
                 start.copy(phase = Phase.GAME, choices = listOf(Game.BOMBA, Game.PALABRAS)) to text(Game.PALABRAS.title),
-            ) + Event.entries.map { start.copy(notes = listOf(Note(it, 1, 3))) to "• " + rule.activity.getString(it.text, start.names[start.sides[1].members.single()], 3) }
+            ) + asked + Phrase.entries.take(Phrase.BUY_STAR.ordinal).map { start.copy(notes = listOf(Note(it, listOf(1), 3))) }.map { it to "• " + EsmorgaTexts(it, rule.activity.resources).notes.single() }
         var game by mutableStateOf(start)
         rule.runOnUiThread {
             val party = Party(rule.activity.application)
@@ -78,23 +87,16 @@ class EsmorgaPlayTest : PlayTest() {
                     tap("Tirar el dado")
                     wait(8)
                 }
-                has("⭐ a", part = true) -> {
-                    rule.onAllNodes(hasText("⭐ a", substring = true)).onFirst().performClick()
+                // En las preguntas, la última opción es la de seguir o la más prudente.
+                listOf("Seguir mi camino", "Calentarme").any { has(it, part = true) } -> {
+                    rule.onAllNodes(hasText("Seguir mi camino", substring = true) or hasText("Calentarme", substring = true)).onFirst().performClick()
                     wait(8)
                 }
-                has("Pasar de largo") -> {
-                    tap("Pasar de largo")
+                has("🐚 a ", part = true) -> {
+                    rule.onAllNodes(hasText("🐚 a ", substring = true)).onFirst().performClick()
                     wait(8)
                 }
-                has("No quiero nada") -> {
-                    tap("No quiero nada")
-                    wait(8)
-                }
-                has("No pagar") -> {
-                    tap("No pagar")
-                    wait(8)
-                }
-                has("Minijuego de final de ronda") || has("Fin de la partida") -> wait(3)
+                has("Minijuego de final de ronda") || has("Se acaba la ronda") || has("Fin de la partida") -> wait(3)
                 has("¿A qué jugáis?") -> {
                     tap("La bomba")
                     repeat(2) {
@@ -108,7 +110,7 @@ class EsmorgaPlayTest : PlayTest() {
                     tap("Ver la solución")
                     tap("Ha acertado")
                 }
-                has("Quien gane se queda hasta 5 monedas del otro, y siempre se lleva al menos 3.") -> {
+                has("Quien gane se queda hasta 5 castañas del otro, y siempre se lleva al menos 3.") -> {
                     rule.onNode(hasText("Retar a", substring = true)).performClick()
                     tap("Empezar")
                     wait(7)

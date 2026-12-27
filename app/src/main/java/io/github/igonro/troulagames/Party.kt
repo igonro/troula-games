@@ -2,6 +2,7 @@ package io.github.igonro.troulagames
 
 import android.app.Application
 import android.content.Context
+import android.content.res.Resources
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
@@ -150,6 +151,7 @@ class Decks(private val context: Context) {
     private val seen = context.getSharedPreferences("decks", Context.MODE_PRIVATE)
     private val loaded = HashMap<Int, Map<String, List<String>>>()
 
+    val resources: Resources get() = context.resources
     fun text(@StringRes id: Int) = context.getString(id)
 
     /** Las instrucciones básicas, sin los apartados de cada modalidad. */

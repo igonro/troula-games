@@ -320,7 +320,7 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
             val spoken = options.esmorga.voice && state.active !in room.bots && (names.indices - state.side.members.toSet() - room.bots).isNotEmpty()
             StarQuizRoom(names, state.active, state.side.members, question, if (spoken) emptyList() else (question.wrong + question.answer).shuffled())
         }
-        room = EsmorgaRoom(start, games, quiz) { state ->
+        room = EsmorgaRoom(start, games, decks.resources, quiz) { state ->
             val mini = state.game!!
             ReadyRoom(names, decks.text(mini.title), decks.text(RoomMinis.getValue(mini).help(state.teams))) { createRoomMini(state, decks, room.bots) }
         }

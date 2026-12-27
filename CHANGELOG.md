@@ -2,8 +2,20 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- El Modo Esmorga estrena trece mapas de Galicia: la isla, As Catedrais, Arousa, la Costa da Morte, el Miño, Os Ancares, el Ézaro, Ons, Laza, Riazor, Teixido, Ourense y Redondela. Elige uno o que salga al azar.
+- Cada mapa tiene su regla. Sube la marea, rebosa el embalse, pasa la Santa Compaña, saltas hogueras, bajas en trineo o le birlas el cofre a la Coca mientras duerme.
+- En casi todos hay alguien con quien hacer un trato: la meiga, el lobishome, el peliqueiro, la xacia, la avoa… Si no te interesa, sigues tu camino y tan amigos.
+- Ahora se juega con castañas y se compran vieiras. En el furancho hay objetos nuevos: licor café, bastón de peregrino, gaviota, vacas, toxo, tractor y pimientos de Padrón, que unos pican y otros no.
+- Puedes plantarte en el arca, en una batea o en una poza aunque te queden pasos, y llevarte lo que haya.
+- En Ajustes eliges cómo se ven los dibujos y las animaciones: ligera, para móviles con pocas fuerzas, normal o bonita.
+
 ### 🚀 Mejoras
 
+- La meiga ya no castiga a quien no quiere nada con ella: solo trabaja para quien le paga.
+- En los cruces ves qué casillas vienen por cada camino.
+- De vez en cuando, O Apalpador le deja unas castañas a quien va último.
 - Cambian algunos de los 16 personajes predefinidos: llegan Gael, Carme, Lúa, Antía, Roi y Maruxa.
 
 ## [0.44.0] - 2026-12-27

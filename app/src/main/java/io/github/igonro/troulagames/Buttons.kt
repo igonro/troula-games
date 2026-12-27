@@ -57,9 +57,9 @@ import androidx.compose.ui.unit.sp
 /** Lo que en los textos se escribe con un emoji y se ve con uno de nuestros dibujos de píxeles. */
 val PixelIcons = mapOf(
     "⭐" to "ui.estrella", "💰" to "ui.moneda", "👑" to "ui.corona", "🎲" to "ui.dado", "🎡" to "ui.ruleta", "🏁" to "ui.meta", "🔎" to "ui.lupa", "🏃" to "ui.marcha", "🎒" to "ui.mochila",
-    // Los objetos y los caminos del Modo Esmorga.
-    "🎯" to "ui.trucado", "🐌" to "ui.caldero", "🧤" to "ui.guante", "🪤" to "map.trampa", "🧄" to "ui.ajos", "🚕" to "ui.taxi",
-    "🏖️" to "ui.playa", "🏘️" to "ui.pueblo", "🐚" to "map.palm", "⛵" to "map.barco", "🌲" to "map.pine", "🧙" to "map.meiga", "🌊" to "map.rock", "🛍️" to "map.tienda",
+    // Las castañas, las vieiras y los objetos del Modo Esmorga.
+    "🌰" to "ui.castana", "🐚" to "ui.vieira", "🥃" to "map.objeto.licorcafe", "🦯" to "map.objeto.bordon", "🐄" to "map.objeto.ganadero", "🕊️" to "map.objeto.gaivota",
+    "🌾" to "map.objeto.toxo", "🧄" to "map.objeto.allos", "🚜" to "map.objeto.tractor", "🌶️" to "map.objeto.pementos",
 )
 
 /** Colores de los botones según lo que hacen. Los demás llevan el de la mesa. */
@@ -134,14 +134,16 @@ private fun RowScope.Label(text: String, icon: String, textDecoration: TextDecor
     PixelText(text, Modifier.weight(1f, fill = false), textAlign = TextAlign.Center, textDecoration = textDecoration, style = ButtonStyle)
 }
 
-/** Un camino, un objeto… con su dibujo, qué es y lo que cuesta. */
+/** Un camino, un objeto… con su dibujo, qué es y lo que cuesta. [tiles] son los dibujos de las casillas a las que lleva. */
 @Composable
-fun OfferButton(icon: String, title: String, help: String, price: String, onClick: () -> Unit, enabled: Boolean, color: Color = MaterialTheme.colorScheme.tertiaryContainer) =
+fun OfferButton(icon: String, title: String, help: String, price: String, onClick: () -> Unit, enabled: Boolean, color: Color = MaterialTheme.colorScheme.tertiaryContainer, tiles: List<String> = emptyList()) =
     ThickButton(onClick, Modifier.fillMaxWidth(), enabled, color, Color.White, PaddingValues(12.dp, 6.dp), Arrangement.spacedBy(10.dp)) {
-        PixelIcons[icon]?.let { PixelIcon(it, 34.dp) }
+        if (icon.isNotEmpty()) PixelIcon(PixelIcons[icon] ?: icon, 34.dp)
         Column(Modifier.weight(1f)) {
             Text(title, style = ButtonStyle)
-            Text(help, style = MaterialTheme.typography.bodySmall)
+            if (help.isNotEmpty()) PixelText(help, style = MaterialTheme.typography.bodySmall)
+            // Las casillas que vienen, en orden.
+            if (tiles.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { tiles.forEach { PixelIcon(it, 22.dp) } }
         }
         PixelText(price, style = ButtonStyle)
     }

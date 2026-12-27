@@ -8,30 +8,48 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 
 **2–10 · Individual o por equipos · 1 o varios móviles.** Es el modo que junta los demás juegos en un tablero, al estilo de Mario Party. Por eso queda fuera del ranking.
 
-- **Mapa.** Una isla de 51 casillas con cuatro cruces. Cada zona tiene su carácter, aunque las casillas se barajen en cada partida: la playa es tranquila y tiene una barca que ataja por 3 monedas, el pueblo es más largo pero tiene tienda, el bosque está lleno de sorpresas y calaveras, y por el castro se pasa por la meiga y se llega al cofre.
-- **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. También se puede ver la isla entera.
-- **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo a cuántas casillas queda la estrella por cada uno.
-- **Estrellas.** Siempre hay dos en el mapa y cuestan 12 monedas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las monedas desempatan.
-- **Tiendas.** Hay dos y basta con pasar por ellas. Se llevan hasta tres objetos: dado doble, dado trucado, caldero de caracoles, guante de ladrón, cepo, ristra de ajos y taxi.
-- **La meiga.** Vive en el castro. En cada ronda puede estar dormida, y entonces se pasa sin más, o despierta. Despierta, por 5 monedas quita entre 4 y 9 a un rival y por 20 le roba una estrella. Si no se le paga, se lo quita a quien pasa: entre 4 y 9 monedas o, una de cada cuatro veces, una estrella.
-- **El cofre.** Está justo detrás de la meiga y da entre 9 y 18 monedas, de tres a seis veces lo que una casilla normal, para que el camino peligroso compense.
-- **Casillas.** Dan o quitan 3 monedas, regalan un objeto, esconden una sorpresa, abren un duelo de reflejos o hacen una pregunta de 8 monedas. Con un móvil por persona, los rivales deciden si la respuesta vale. Si no se puede hablar, sale con opciones.
+- **Mapas.** Hay trece, de unas 35 casillas y con al menos un cruce cerca de la salida. Se elige uno o sale al azar. Las casillas normales se barajan en cada partida, pero sin cambiar de camino, para que cada uno conserve su carácter. Cada mapa tiene una regla que cabe en una frase y, casi siempre, alguien con quien hacer un trato:
+
+  | Mapa | Regla | Trato |
+  |---|---|---|
+  | Isla de la Esmorga | La dorna ataja por 3 castañas. | A meiga quita 7 castañas a un rival por 4, o una vieira por 20. |
+  | As Catedrais | En la playa las castañas valen el doble. Cada pocas rondas sube la marea y cuesta 5. | A Maruxaina lleva a un rival a la playa. |
+  | As bateas de Arousa | Las bateas ganan 2 castañas por ronda, hasta 10, para quien se plante en ellas. | A mariscadora cruza la ría. |
+  | A Costa da Morte | En el cabo iluminado las castañas valen el doble y la vieira cuesta 8. | O fareiro elige el próximo cabo. |
+  | O Miño das xacias | El río arrastra 3 casillas al acabar la ronda. | A xacia tira a un rival al agua. |
+  | Os Ancares | En la cumbre siempre hay una vieira por 8 y se puede bajar en trineo por 3. | O lobishome da 5 pasos más. |
+  | O Ézaro e o Pindo | El embalse sube en cada ronda. Al rebosar, cuesta 5 a quien esté en el cañón. | A raíña Lupa lo sube o lo baja dos niveles. |
+  | O Burato do Inferno | Lo que quita la lluvia cae al Burato. Se coge la mitad o se arriesga por todo. | O touro echa a un rival 5 casillas atrás. |
+  | O Entroido de Laza | En una choca se alcanza gratis al rival de delante, si está cerca. | O peliqueiro empuja a un rival o da 3 pasos más. |
+  | San Xoán en Riazor | En la primera hoguera del turno se ganan 2 castañas o se pagan 2 para avanzar 3 más. | A sardiñeira lleva a la siguiente hoguera. |
+  | Santo André de Teixido | La Santa Compaña avanza 4 casillas por ronda y quita 3. Los cruceiros protegen. | A romeira lleva al siguiente cruceiro. |
+  | As termas de Ourense | En una poza se ganan 2 castañas por paso sobrante, hasta 8. | A avoa da 4 castañas, pero la próxima tirada no pasa de 5. |
+  | A Coca de Redondela | Despierta, cobra 4 a todo el que pasa. Dormida, el primero se lleva su cofre. | La propia Coca, que no negocia. |
+
+- **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. También se puede ver el mapa entero.
+- **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo qué casillas vienen y a cuántas queda la vieira por cada uno.
+- **Vieiras.** Siempre hay dos en el mapa, tres si son siete bandos o más, y una más en la última ronda. Cuestan 12 castañas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las castañas desempatan.
+- **Furancho.** Basta con pasar por él. Se llevan hasta tres objetos: licor café (dos dados), bastón de peregrino (elegir el número), frisonas (un rival tira hasta 3), gaviota (robar 8 castañas), toxo (una trampa), ristra de ajos (protege), tractor (hasta la vieira) y pimientos de Padrón (4 pasos más o la mitad).
+- **Tratos.** Nadie castiga por no querer nada: se paga por el favor o se sigue el camino.
+- **Arca.** Da 9 castañas a quien se plante en ella y se vuelve a llenar en cada ronda.
+- **O Apalpador.** Cada tres rondas, o cada dos en partidas cortas, deja 5 castañas a quien va último.
+- **Casillas.** Dan o quitan 3 castañas, regalan un objeto, esconden una sorpresa del trasno, abren un duelo de reflejos o hacen una pregunta de 8 castañas. Con un móvil por persona, los rivales deciden si la respuesta vale. Si no se puede hablar, sale con opciones.
 - **Ronda.** Al terminar los turnos se juega un minijuego. Elige entre dos quien va último, para que pueda remontar.
 - **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Se juega uno por ronda. Quien no pueda hablar con los demás puede quitar «Podemos hablar», y solo salen los que se juegan en silencio.
   - **Incentivos.** Nadie debe salir ganando por hacerlo mal a propósito. Cuando alguien da pistas, cobra por cada acierto, y hay varias personas compitiendo por acertar. Frenar entre todos a quien va ganando sí forma parte del juego.
   - Con un móvil: Censurados, El impostor, De más a menos (solo mímica), En la frente, La bomba, Trazo sospechoso, Garabato, Sabelotodo y ¿Qué prefieres? Por equipos, también Sintonía.
   - Con un móvil por persona: los mismos, Sintonía, Menuda trola, Oveja negra, Arriba España y Gatillo rápido.
-  - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una moneda por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
+  - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una castaña por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
   - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
   - En ¿Qué prefieres?, quien ha elegido el juego responde en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
-  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 monedas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
+  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 castañas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
   - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Arriba España y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
   - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Arriba España, las protestas cuentan por equipos.
   - Si un equipo tiene más gente, en cada minijuego solo se suman los mejores resultados de tantas personas como haya en el equipo más pequeño.
   - Pista única queda fuera del tablero, porque a quien escribe las pistas le conviene que no se acierte.
-- **Final.** La última ronda da el doble de monedas. Después se reparten hasta tres estrellas de premio, que se pueden desactivar.
+- **Final.** La última ronda da el doble de castañas. Después se reparten dos vieiras de premio, por ganar minijuegos y por andar más casillas, que se pueden desactivar.
 
-Los precios y el mapa salen de simular miles de partidas. Quien decide con cabeza en el mapa gana claramente más que quien juega al azar, aunque los minijuegos salgan igual para todos. `EsmorgaTest` lo comprueba.
+Los precios y las reglas de cada mapa salen de simular miles de partidas. Quien decide con cabeza en el mapa gana claramente más que quien juega al azar, aunque los minijuegos salgan igual para todos. `EsmorgaTest` lo comprueba.
 
 ## Ranking general
 

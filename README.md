@@ -6,7 +6,7 @@ Colección de juegos de fiesta para Android para jugar con amigos y familia, jun
 
 **Salas:** se entra con un enlace, o se abren a cualquiera como salas públicas. El anfitrión puede echar a alguien, cerrar la entrada o ceder el puesto.
 
-**Competiciones:** el Modo Esmorga junta versiones cortas de los juegos en una isla con dado, caminos, tiendas y estrellas, que recorres con el personaje que te hayas creado, todos contra todos o por equipos. El Torneo Troula encadena pruebas al azar con una sola clasificación.
+**Competiciones:** el Modo Esmorga junta versiones cortas de los juegos en trece mapas de Galicia con dado, cruces, furanchos y vieiras, que recorres con el personaje que te hayas creado, todos contra todos o por equipos. El Torneo Troula encadena pruebas al azar con una sola clasificación.
 
 **Minijuegos:** diez piques de reflejos, memoria y puntería de menos de un minuto.
 

@@ -32,6 +32,7 @@ val FixedColors = mapOf(
     'K' to "#2B2036", 'W' to "#FFFDF5", 'w' to "#BEE1FF", 'Y' to "#FFD257", 'y' to "#D79A2B", 'R' to "#E5484D", 'r' to "#A92F45", 'Z' to "#B9C2CC", 'z' to "#8490A0",
     'O' to "#4FB45A", 'o' to "#2F8350", 'l' to "#9BDC6E", 'J' to "#A8713F", 'j' to "#7A4C2C", 'F' to "#F7E6C0", 'f' to "#D9BC8A", 'A' to "#E27B45", 'a' to "#B2522F",
     'i' to "#1F5E42", 'N' to "#3E7BFA", 'n' to "#2A53B8", 'V' to "#7B55D9", 'v' to "#53359E", 'Q' to "#F07FB5", 'q' to "#BF4E88", 'B' to "#4B3A55", 'M' to "#B3364A",
+    'D' to "#F9CDA5", 'd' to "#D99A7A", 'C' to "#9C4A2A", 'b' to "#662C22", 'X' to "#6FD3E8", 'I' to "#54507E", '+' to "#199998", '*' to "#175E70",
 ).mapValues { colors(it.value).single() }
 
 private fun colors(list: String) = list.split(' ').map { Color(0xFF000000 or it.drop(1).toLong(16)) }

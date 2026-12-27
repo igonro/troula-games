@@ -1,5 +1,7 @@
 package io.github.igonro.troulagames
 
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,7 +27,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,16 +39,26 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.igonro.troulagames.Esmorga.Phase
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 private val EsmorgaPlayers = Game.ESMORGA.minPlayers..Game.ESMORGA.maxPlayers
 private const val MIN_TEAM_PLAYERS = 4
+private const val MANY_PLAYERS = 7
 
 /** Lo que duran de media un turno y el minijuego de cada ronda. */
 private const val TURN_MINUTES = 0.6
@@ -50,6 +66,9 @@ private const val MINI_MINUTES = 1.8
 
 /** Hay que hablar para jugarlos. Entre desconocidos que no se oyen, no sirven. */
 val TalkGames = setOf(Game.PALABRAS, Game.RONDAS, Game.BOMBA, Game.FRENTE, Game.SINTONIA, Game.IMPOSTOR, Game.ARTISTA)
+
+/** Lo que suena a cofre lleno. */
+private val Treasures = setOf(Phrase.CHEST, Phrase.BATEA, Phrase.POOL, Phrase.COCA_CHEST, Phrase.BURATO_ALL)
 
 /** Juegos que acaban en el tablero con estos ajustes. */
 fun esmorgaGames(minis: Map<Game, Mini>, options: EsmorgaOptions, players: Int) =
@@ -68,6 +87,7 @@ private fun maxTeams(players: Int) = (players / 2).coerceAtMost(TeamCounts.last)
 @Composable
 fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, Mini>, onChange: (EsmorgaOptions) -> Unit) {
     val teams = esmorgaTeams(options, names.size)
+    LandChoice(options.land) { onChange(options.copy(land = it)) }
     Panel {
         if (names.size < MIN_TEAM_PLAYERS) {
             Text(stringResource(R.string.esmorga_teams_need), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -83,6 +103,7 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
         Stepper(stringResource(R.string.rounds), options.rounds, 3..15) { onChange(options.copy(rounds = it)) }
         val minutes = (((if (teams > 0) teams else names.size) * TURN_MINUTES + MINI_MINUTES) * options.rounds).roundToInt()
         Text(pluralStringResource(R.plurals.esmorga_minutes, minutes, minutes), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (teams == 0 && names.size >= MANY_PLAYERS && options.rounds > 5) Text(stringResource(R.string.esmorga_many), color = MaterialTheme.colorScheme.onSurfaceVariant)
         // En un solo móvil siempre están juntos.
         if (minis === RoomMinis) {
             Toggle(stringResource(R.string.esmorga_voice), options.voice) { onChange(options.copy(voice = it)) }
@@ -92,6 +113,33 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
         if (options.bonus) Text(stringResource(R.string.esmorga_bonus_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     GamesChoice(availableMinis(minis, options, names.size), options.excluded) { onChange(options.copy(excluded = it)) }
+}
+
+/** El mapa, con su paisaje y su regla. Se pasa de uno a otro con las flechas. Sin ninguno, sale al azar. */
+@Composable
+private fun LandChoice(land: Land?, onChange: (Land?) -> Unit) = Panel {
+    val all = listOf(null) + Land.entries
+    val title = stringResource(land?.title ?: R.string.esmorga_map_random)
+    fun turn(by: Int) = onChange(all[(all.indexOf(land) + by).mod(all.size)])
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        StepButton("‹", stringResource(R.string.avatar_previous), true) { turn(-1) }
+        Text(title, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
+        StepButton("›", stringResource(R.string.avatar_next), true) { turn(1) }
+    }
+    if (land != null) LandPicture(land)
+    Text(stringResource(land?.rule ?: R.string.esmorga_map_random_help))
+}
+
+/** El paisaje, a la mitad de su tamaño. */
+@Composable
+private fun LandPicture(land: Land) {
+    val context = LocalContext.current
+    val picture by produceState<ImageBitmap?>(null, land) {
+        value = withContext(Dispatchers.IO) { landImage(context, land) { inSampleSize = 2; inPreferredConfig = Bitmap.Config.RGB_565 }.asImageBitmap() }
+    }
+    Box(Modifier.fillMaxWidth().aspectRatio(1.35f).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+        picture?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+    }
 }
 
 @Composable
@@ -166,15 +214,17 @@ fun EsmorgaScreen(
     LaunchedEffect(game.phase, game.turn, game.moves, game.bonuses.size, announcing) {
         when {
             announcing -> effects.play(if (game.phase == Phase.GAME) Sound.WHISTLE else Sound.FINAL_WHISTLE)
-            game.phase == Phase.LAND && game.tile == Tile.CHEST -> effects.play(Sound.CHEST)
+            game.phase == Phase.LAND && game.notes.lastOrNull()?.line in Treasures -> effects.play(Sound.CHEST)
             game.phase == Phase.LAND && game.tile == Tile.COINS -> effects.play(Sound.COIN)
-            game.phase == Phase.STAR || game.phase == Phase.LAND && game.tile == Tile.GIFT -> effects.hit()
-            game.phase == Phase.LAND && (game.tile == Tile.LOSE || game.notes.lastOrNull()?.event == Event.CURSED) || game.notes.lastOrNull()?.event == Event.TRAPPED -> effects.foul()
+            game.phase == Phase.ASK && game.asking == Asking.STAR || game.phase == Phase.LAND && game.tile == Tile.GIFT -> effects.hit()
+            game.phase == Phase.LAND && game.tile == Tile.LOSE || game.notes.lastOrNull()?.line.let { it == Phrase.TRAPPED || it == Phrase.COCA_TOLL || it == Phrase.BURATO_FAIL } -> effects.foul()
             game.phase == Phase.END -> effects.play(Sound.STAR)
             game.phase == Phase.BONUS || game.phase == Phase.REWARD && game.hit -> effects.hit()
         }
     }
     val onMap = announcing || game.phase <= Phase.LAND
+    val resources = LocalResources.current
+    val texts = remember(game) { EsmorgaTexts(game, resources) }
     var whole by rememberSaveable(game.turn) { mutableStateOf(false) }
     PlayScreen(
         Game.ESMORGA,
@@ -186,18 +236,12 @@ fun EsmorgaScreen(
         actions = {
             when (if (announcing) Phase.PRIZE else game.phase) {
                 Phase.END -> endActions()
-                Phase.PRIZE -> Hint("")
+                Phase.PRIZE, Phase.EVENT -> Hint("")
                 Phase.MOVE -> Hint(stringResource(R.string.esmorga_moving, game.names[game.active]))
                 Phase.MINI, Phase.DUEL, Phase.QUIZ -> Unit
                 else -> if (waiting != null) waiting() else when (game.phase) {
                     Phase.TURN -> TurnActions(game) { send(*it) }
-                    Phase.FORK -> ForkActions(game) { send(it) }
-                    Phase.STAR -> {
-                        BigButton(stringResource(R.string.esmorga_star_buy, STAR_PRICE), { send("buy" to true) }, icon = "estrella")
-                        SecondaryButton(stringResource(R.string.esmorga_pass), { send("pass" to true) })
-                    }
-                    Phase.SHOP -> ShopActions(game) { send(it) }
-                    Phase.WITCH -> WitchActions(game) { send(it) }
+                    Phase.FORK, Phase.ASK -> OfferActions(game, texts.offers) { onAction(JSONObject(it)) }
                     Phase.LAND -> LandActions(game) { send(it) }
                     Phase.GAME -> Unit
                     else -> BigButton(stringResource(R.string.next), { send("next" to true) })
@@ -207,21 +251,27 @@ fun EsmorgaScreen(
     ) {
         when {
             onMap -> {
-                val calm = !announcing && game.phase != Phase.MOVE && game.phase != Phase.PRIZE
+                var covered by remember { mutableIntStateOf(0) }
+                val calm = !announcing && game.phase != Phase.MOVE && game.phase != Phase.PRIZE && game.phase != Phase.EVENT
                 Box(Modifier.fillMaxWidth().height(rememberFill(180.dp, 900.dp)).clip(RoundedCornerShape(18.dp))) {
-                    Island(game, whole && calm, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
+                    Island(game, whole && calm, covered, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
                     if (game.phase == Phase.PRIZE) key(game.moves) { StarMoment(game, me, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) } }
                     if (announcing) WhistleNotice(stringResource(if (game.phase == Phase.GAME) R.string.esmorga_round_game else R.string.esmorga_over)) { noticed = notice }
                     if (!announcing && !whole) {
                         val round = if (game.isLastRound) stringResource(R.string.esmorga_last_round) else stringResource(R.string.round_of, game.round, game.rounds)
-                        Text(round, Modifier.padding(8.dp).background(Color(0xD9241552), CircleShape).padding(12.dp, 8.dp), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                        Column(Modifier.padding(8.dp, 14.dp), Arrangement.spacedBy(5.dp)) {
+                            // La ronda y, debajo, cómo está el mapa.
+                            listOf(round, texts.status).filter(String::isNotEmpty).forEach {
+                                PixelText(it, Modifier.background(Color(0xD9241552), CircleShape).padding(12.dp, 8.dp), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
                     }
                     if (calm) {
                         Surface({ whole = !whole }, Modifier.align(Alignment.TopEnd).padding(8.dp), shape = CircleShape, color = Color(0xD9241552), contentColor = Color.White) {
                             Text(stringResource(if (whole) R.string.esmorga_map_close else R.string.esmorga_map_whole), Modifier.padding(12.dp, 8.dp), style = MaterialTheme.typography.labelLarge)
                         }
-                        if (!whole) MapCard(game, Modifier.align(Alignment.BottomCenter))
                     }
+                    if (calm && !whole || !announcing && game.phase == Phase.EVENT) MapCard(texts, Modifier.align(Alignment.BottomCenter).onSizeChanged { covered = it.height })
                 }
             }
             game.phase == Phase.GAME -> GameChoice(game, minis, waiting == null) { send("play" to it) }
@@ -256,41 +306,14 @@ fun EsmorgaScreen(
     }
 }
 
-@Composable
-private fun noteText(game: Esmorga, note: Note): String {
-    val other = if (note.side >= 0) game.sideName(note.side) else ""
-    return stringResource(note.event.text, other, note.amount)
-}
-
 /** Lo que está pasando, sobre el mapa. */
 @Composable
-private fun MapCard(game: Esmorga, modifier: Modifier) = Surface(modifier.padding(8.dp).fillMaxWidth(), CardShape, Color(0xE6241552), Color.White) {
+private fun MapCard(texts: EsmorgaTexts, modifier: Modifier) = Surface(modifier.padding(8.dp).fillMaxWidth(), CardShape, Color(0xE6241552), Color.White) {
     Column(Modifier.padding(14.dp, 10.dp), Arrangement.spacedBy(4.dp)) {
-        val name = game.names[game.active]
-        val (title, text) = when (game.phase) {
-            Phase.TURN -> stringResource(R.string.esmorga_turn, name) to (if (game.side.slowed) stringResource(R.string.esmorga_slowed) else "")
-            Phase.FORK -> stringResource(R.string.esmorga_fork) to pluralStringResource(R.plurals.esmorga_steps_left, game.left, game.left)
-            Phase.STAR -> stringResource(R.string.esmorga_star_here) to stringResource(R.string.esmorga_star_offer, STAR_PRICE, game.side.coins)
-            Phase.SHOP -> stringResource(R.string.esmorga_shop) to stringResource(R.string.esmorga_shop_help, game.side.coins)
-            Phase.WITCH -> stringResource(R.string.esmorga_witch) to stringResource(R.string.esmorga_witch_help, game.side.coins)
-            else -> stringResource(game.tile!!.title) to landText(game)
-        }
-        Text(title, style = MaterialTheme.typography.titleLarge)
-        if (text.isNotEmpty()) PixelText(text, style = MaterialTheme.typography.bodyMedium)
-        game.notes.takeLast(3).forEach { PixelText("• " + noteText(game, it), color = Gold, style = MaterialTheme.typography.bodyMedium) }
+        Text(texts.title, style = MaterialTheme.typography.titleLarge)
+        if (texts.help.isNotEmpty()) PixelText(texts.help, style = MaterialTheme.typography.bodyMedium)
+        texts.notes.takeLast(3).forEach { PixelText("• $it", color = Gold, style = MaterialTheme.typography.bodyMedium) }
     }
-}
-
-/** Qué pasa en la casilla. */
-@Composable
-private fun landText(game: Esmorga): String = when (val tile = game.tile!!) {
-    Tile.COINS, Tile.LOSE -> stringResource(tile.help, game.tileCoins)
-    Tile.QUIZ -> stringResource(tile.help, QUIZ_PRIZE)
-    Tile.DUEL -> stringResource(tile.help, DUEL_COINS)
-    Tile.SURPRISE -> stringResource(game.surprise!!.text, if (game.rival >= 0) game.sideName(game.rival) else "")
-    Tile.GIFT -> game.side.items.last().let { "${it.icon} ${stringResource(it.title)}. ${stringResource(it.help)}" }
-    Tile.WITCH -> stringResource(if (game.awake) R.string.esmorga_witch_awake else tile.help)
-    Tile.START, Tile.SHOP, Tile.CHEST -> stringResource(tile.help)
 }
 
 @Composable
@@ -300,7 +323,7 @@ private fun LandActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
             val only = game.onlyRival
             if (only == null) {
                 Hint(stringResource(R.string.esmorga_duel_choose))
-                Rivals(game) { send("rival" to it) }
+                Rivals(game, game.rivals.toList()) { send("rival" to it) }
             } else {
                 BigButton(stringResource(R.string.esmorga_duel_start, game.sideName(only)), { send("rival" to only) })
             }
@@ -310,12 +333,12 @@ private fun LandActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
     }
 }
 
-/** Los demás bandos que cumplen [allowed], dos por fila, con lo que tienen. */
+/** Los bandos de [sides], dos por fila, con lo que tienen. */
 @Composable
-private fun Rivals(game: Esmorga, allowed: (Side) -> Boolean = { true }, onClick: (Int) -> Unit) {
-    (game.sides.indices - game.current).filter { allowed(game.sides[it]) }.chunked(if (game.sides.size > 7) 3 else 2).forEach { row ->
+private fun Rivals(game: Esmorga, sides: List<Int>, onClick: (Int) -> Unit) {
+    sides.chunked(if (game.sides.size > 7) 3 else 2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            row.forEach { SecondaryButton(game.sideName(it) + " · 💰${game.sides[it].coins}", { onClick(it) }, Modifier.weight(1f), color = RivalColor) }
+            row.forEach { SecondaryButton(game.sideName(it) + " · 🌰${game.sides[it].coins}", { onClick(it) }, Modifier.weight(1f), color = RivalColor) }
         }
     }
 }
@@ -335,58 +358,34 @@ private fun TurnActions(game: Esmorga, send: (Array<out Pair<String, Any>>) -> U
     }
     Hint(stringResource(item.help))
     when {
-        item == Item.CHOOSE -> DieFaces.chunked(5).forEach { row ->
+        item == Item.STAFF -> game.faces.chunked(5).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { SecondaryButton("$it", { send(arrayOf("use" to item.name, "value" to it)) }, Modifier.weight(1f)) }
             }
         }
-        item.needsTarget -> Rivals(game) { send(arrayOf("use" to item.name, "target" to it)) }
+        item.needsTarget -> Rivals(game, game.targets(item)) { send(arrayOf("use" to item.name, "target" to it)) }
         else -> BigButton(stringResource(R.string.item_use), { send(arrayOf("use" to item.name)) })
     }
     TextButton({ using = null }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
 }
 
-/** Cada camino, con lo que hay en él y lo que falta para la estrella más cercana. */
+/** Los caminos de un cruce o lo que se puede contestar a una pregunta. Si es contra alguien, después se elige a quién. */
 @Composable
-private fun ForkActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
-    game.routes.forEachIndexed { index, next ->
-        val route = Route.entries.first { it.first == next }
-        val toll = EsmorgaMap.toll(game.side.square, next)
-        val far = EsmorgaMap.starDistance(next, game.stars)
-        OfferButton(
-            route.icon,
-            "${"AB"[index]}. " + stringResource(route.title),
-            stringResource(if (route == Route.CASTRO && !game.awake) R.string.route_castro_asleep else route.help, toll),
-            stringResource(R.string.esmorga_star_far, far),
-            { send("path" to index) },
-            toll <= game.side.coins,
-            MoveColor,
-        )
-    }
-}
-
-@Composable
-private fun ShopActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
-    game.shop.forEach { item ->
-        OfferButton(item.icon, stringResource(item.title), stringResource(item.help), "${item.price} 💰", { send("buy" to item.name) }, item.price <= game.side.coins)
-    }
-    SecondaryButton(stringResource(R.string.esmorga_shop_leave), { send("pass" to true) })
-}
-
-@Composable
-private fun WitchActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
-    var star by rememberSaveable(game.turn) { mutableStateOf<Boolean?>(null) }
-    val canStar = game.side.coins >= WITCH_STAR_PRICE && game.sides.indices.any { it != game.current && game.sides[it].stars > 0 }
-    val chosen = star
-    if (chosen == null) {
-        if (game.side.coins >= WITCH_PRICE && game.sides.indices.any { it != game.current && game.sides[it].coins > 0 }) BigButton(stringResource(R.string.esmorga_witch_coins, WITCH_PRICE), { star = false })
-        if (canStar) BigButton(stringResource(R.string.esmorga_witch_star, WITCH_STAR_PRICE), { star = true })
-        SecondaryButton(stringResource(R.string.esmorga_witch_pass), { send("pass" to true) })
+private fun OfferActions(game: Esmorga, offers: List<Offer>, send: (Map<String, Any>) -> Unit) {
+    var against by rememberSaveable(game.turn, game.moves, game.asking) { mutableStateOf<Int?>(null) }
+    val chosen = against?.let(offers::getOrNull)
+    if (chosen != null) {
+        Hint(stringResource(R.string.pick_who))
+        Rivals(game, chosen.rivals) { send(chosen.action + ("rival" to it)) }
+        TextButton({ against = null }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
         return
     }
-    Hint(stringResource(R.string.esmorga_witch_who))
-    Rivals(game, { if (chosen) it.stars > 0 else it.coins > 0 }) { send((if (chosen) "star" else "rob") to it) }
-    TextButton({ star = null }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
+    offers.forEachIndexed { index, it ->
+        val onClick = { if (it.rivals.size > 1) against = index else send(it.action + ("rival" to (it.rivals.singleOrNull() ?: -1))) }
+        if (it.leaves) SecondaryButton(it.name, onClick) else {
+            OfferButton(it.icon, it.name, it.help, it.price, onClick, it.enabled, if (game.phase == Phase.FORK) MoveColor else AddColor, it.tiles)
+        }
+    }
 }
 
 /** Quien va último elige entre dos minijuegos. */

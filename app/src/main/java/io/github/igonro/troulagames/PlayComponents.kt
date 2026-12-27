@@ -645,7 +645,7 @@ fun Stepper(label: String, value: Int, range: IntRange, step: Int = 1, unit: Str
 }
 
 @Composable
-private fun StepButton(sign: String, description: String, enabled: Boolean, onClick: () -> Unit) {
+fun StepButton(sign: String, description: String, enabled: Boolean, onClick: () -> Unit) {
     FilledTonalIconButton(onClick, Modifier.semantics { contentDescription = description }, enabled) {
         Text(sign, style = MaterialTheme.typography.titleLarge)
     }

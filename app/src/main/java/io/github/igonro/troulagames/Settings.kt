@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.core.content.edit
 import java.util.UUID
 import kotlin.time.Duration.Companion.hours
@@ -18,6 +19,15 @@ enum class ThemeMode(@param:StringRes val label: Int) {
     DARK(R.string.theme_dark),
 }
 
+/** Cuánto se esmera el móvil en dibujar los mapas y sus efectos. Lo ligero va fluido hasta en los más modestos. */
+enum class Quality(@param:StringRes val label: Int) {
+    LIGHT(R.string.quality_light),
+    NORMAL(R.string.quality_normal),
+    PRETTY(R.string.quality_pretty),
+}
+
+val LocalQuality = staticCompositionLocalOf { Quality.NORMAL }
+
 /** Preferencias guardadas en el móvil. Cada cambio se refleja al momento en la interfaz. */
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -26,6 +36,8 @@ class Settings(context: Context) {
         private set
     /** Tamaño de toda la interfaz, en tanto por ciento. */
     var scale by mutableIntStateOf(prefs.getInt("scale", 100))
+        private set
+    var quality by mutableStateOf(Quality.entries.getOrElse(prefs.getInt("quality", 1)) { Quality.NORMAL })
         private set
     var sound by mutableStateOf(prefs.getBoolean("sound", true))
         private set
@@ -85,6 +97,11 @@ class Settings(context: Context) {
     fun changeScale(value: Int) {
         scale = value
         prefs.edit { putInt("scale", value) }
+    }
+
+    fun changeQuality(value: Quality) {
+        quality = value
+        prefs.edit { putInt("quality", value.ordinal) }
     }
 
     fun changeSound(value: Boolean) {

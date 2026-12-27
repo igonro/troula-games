@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Base64
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -291,6 +292,8 @@ class HostRoom(
             when {
                 message.has("act") -> message.optJSONObject("act")?.let { act(member, it) }
                 message.has("profile") -> message.optJSONObject("profile")?.let { introduce(member, Profile.from(it)) }
+                // La imagen de un mapa, que quien entra desde el navegador no tiene.
+                message.has("file") -> webFile(message.optString("file"))?.let { file -> connection.send(JSONObject().put("file", message.getString("file")).put("data", Base64.encodeToString(file.bytes, Base64.NO_WRAP))) }
                 message.has("accept") -> if (member === heir) if (message.optBoolean("accept")) handOver(member) else decline()
             }
             return

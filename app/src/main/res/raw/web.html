@@ -154,7 +154,7 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .person.missing .ptoken::after { content: '…'; background: #fff; line-height: 16px; }
 .person > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes beat { to { transform: translateY(-5px); } }
-.island { position: relative; flex: 1 1 0; min-height: 190px; max-height: 900px; border-radius: 18px; overflow: hidden; background: #3E9BD6; }
+.island { position: relative; flex: 1 1 0; min-height: 190px; max-height: 900px; border-radius: 18px; overflow: hidden; background: #241552; }
 .island canvas { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: none; }
 .island .zoom { position: absolute; top: 8px; right: 8px; width: auto; min-height: 38px; padding: 6px 12px; border: 0; border-radius: 99px; background: #241552D9; color: #fff; font-size: 14px; }
 .mapcard { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; padding: 9px 14px; border-radius: 16px; background: #241552E6; color: #fff; font-size: 15px; line-height: 1.3; }
@@ -185,13 +185,16 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .siderow > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; white-space: pre-wrap; }
 .siderow i { font: bold 15px/28px system-ui, sans-serif; width: 38px; text-align: center; border-radius: 8px; }
 .siderow .p1 { background: #FFCB3D; color: var(--ink); } .siderow .p2 { background: #D9DEE8; color: var(--ink); } .siderow .p3 { background: #E8A86B; color: var(--ink); }
-.roundpill { position: absolute; left: 8px; top: 8px; padding: 6px 12px; border-radius: 99px; background: #241552D9; color: #fff; font-size: 14px; font-weight: 600; }
+.pills { position: absolute; left: 8px; top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; color: #fff; font-size: 14px; font-weight: 600; }
+.pills span { padding: 9px 12px; border-radius: 99px; background: #241552D9; line-height: 20px; }
 .menu { position: relative; }
 .menu > div { position: absolute; right: 4px; top: 42px; z-index: 5; min-width: 200px; padding: 6px; border-radius: 14px; background: #2A2058; color: #fff; box-shadow: 0 6px 18px #0008; }
 .menu > div button { display: flex; align-items: center; gap: 10px; min-height: 46px; border: 0; color: inherit; text-align: left; }
 button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
 .thick.offer { justify-content: flex-start; gap: 10px; padding: 6px 12px; text-align: left; }
-.offer > .pix { height: auto; width: 34px; }
+.offer > .pix { height: 34px; width: 34px; object-fit: contain; }
+.offer i { display: flex; gap: 2px; }
+.offer i .pix { height: 16px; }
 .offer > span, .pickgame > span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
 .offer small { font: 13px/1.25 system-ui, sans-serif; }
 .offer > b { flex: none; font-weight: normal; white-space: nowrap; }
@@ -807,7 +810,7 @@ button.seated { background: none; color: inherit; font: inherit; min-height: 0; 
 <script>
 'use strict'
 // Textos y juegos de la aplicación, que rellena el móvil anfitrión.
-const { t, games, codes, pens, ideas, limits, version, icons, party, looks, island, sounds, pixels } = /*DATA*/null
+const { t, games, codes, pens, ideas, limits, version, icons, party, looks, lands, sounds, pixels } = /*DATA*/null
 
 // ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
 
@@ -1159,6 +1162,7 @@ function receive(message) {
   if (message.replaced) return stop('REPLACED')
   if (message.moved) return follow(message.moved)
   if (message.alarm) { alarm = message.alarm.kind ? { ...message.alarm, until: performance.now() + message.alarm.ms } : null; return paintAlarm() }
+  if (message.file) return landscapeCame(message.file, message.data)
   if (message.photo) { photos[message.photo] = message.data; return render() }
   if (!room || room.match !== message.match) boxes = loadBoxes(message.match)
   if (!message.game) alarm = null
@@ -1730,47 +1734,40 @@ const legend = () => h('div', { class: 'board' }, Object.values(codes).map(it =>
   h('button', { disabled: true, style: `font-size:13px;background:${it.color};color:${it.text}` }, it.label)))
 const team = (code, ...children) => h('div', { class: 'team', style: `background:${code.color};color:${code.text}` }, children)
 
-// ——— Modo Esmorga: la isla. Se dibuja igual que en Island.kt: un suelo de píxeles en perspectiva y dibujos de pie sobre él. ———
+// ——— Modo Esmorga: el mapa. Se dibuja igual que en Island.kt: el paisaje es una imagen ya pintada y encima van las casillas y lo que se mueve. ———
 
-/** El trozo de mundo que se pinta, con cuatro píxeles por unidad. */
-const WORLD = { ...island.world, texels: 4 }
-const PIXEL = 0.34
-const TILE_RADIUS = 4.3
-const HORIZON = 0.52
+/** Qué parte del mapa se ve de cerca, a lo ancho. En un cruce se ve más. */
+const CLOSE_WIDTH = 0.44
+const FORK_WIDTH = 0.64
 const ROLL_MS = 1100
 const ROLL_FACES = 11
 const ROLLED_MS = 700
 const HOP_MS = 330
-const SAIL_MS = 2000
+const RIDE_MS = 1900
+const LEAP_MS = 1000
 const ARRIVE_MS = 300
+const EVENT_MS = 4500
+/** Lo que tarda en llegar el agua, el río o quien sea al acabar la ronda, y cada paso de la Santa Compaña, en segundos. */
+const EVENT_DELAY = 1.3
+const GHOST_STEP = 0.7
 const DARK = '#2B2036'
-const SEA = '#3E9BD6'
+const YELLOW = '#FFCB3D'
 /** Cuánto oscurecen las sombras y hacia dónde caen por cada unidad de altura. */
-const SHADE = 0.49
+const SHADE = 0.37
 const SHADE_X = 0.55
-const SHADE_Y = 0.42
+const SHADE_Y = 0.3
 
-const outline = (points, dy = 0) => {
-  const path = new Path2D()
-  for (let i = 0; i < points.length; i += 2) path[i ? 'lineTo' : 'moveTo'](points[i], points[i + 1] + dy)
-  path.closePath()
-  return path
-}
-const spotAt = index => [island.spots[index].x, island.spots[index].y]
-const sails = (from, to) => from === island.port && to === island.landing
 const between = ([x, y], [toX, toY], at) => [x + (toX - x) * at, y + (toY - y) * at]
-/** Por dónde va la barca, de 0, donde espera, a 1. */
-const sail = at => {
-  const place = at * (island.route.length - 1), i = Math.min(island.route.length - 2, Math.floor(place))
-  return between(island.route[i], island.route[i + 1], place - i)
-}
-/** Tumba un dibujo sobre el suelo para que haga de sombra. */
-function castShadow(c, image, x, y, scale, tilt) {
-  const u = PIXEL * scale, { width, height } = image
-  c.save()
-  c.transform(u, 0, -u * SHADE_X, u * SHADE_Y * tilt, x - u * width / 2 + u * SHADE_X * height, y - u * SHADE_Y * tilt * height)
-  c.drawImage(silhouette(image), 0, 0)
-  c.restore()
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
+/** Un sitio de un recorrido de varios puntos. at va de 0 a 1. */
+function along(points, at) {
+  const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]))
+  let left = lengths.reduce((a, b) => a + b, 0) * at
+  for (const [i, length] of lengths.entries()) {
+    if (left <= length) return between(points[i], points[i + 1], length ? left / length : 1)
+    left -= length
+  }
+  return points[points.length - 1]
 }
 const silhouettes = new WeakMap()
 function silhouette(image) {
@@ -1785,89 +1782,64 @@ function silhouette(image) {
   return silhouettes.get(image)
 }
 
-let ground = null
-/** El suelo visto desde arriba. Solo se pinta una vez por partida. */
-function groundOf(board) {
-  const key = board.join()
-  if (ground && ground.key === key) return ground.canvas
-  const { x: left, y: top, width, height, texels } = WORLD
-  const canvas = dotted(width * texels, height * texels, []), c = canvas.getContext('2d', { willReadFrequently: true })
-  const fill = (path, color) => { c.fillStyle = color; c.fill(path) }
-  const line = (path, color, size) => { c.strokeStyle = color; c.lineWidth = size; c.stroke(path) }
-  c.fillStyle = SEA
-  c.fillRect(0, 0, canvas.width, canvas.height)
-  c.scale(texels, texels)
-  c.translate(-left, -top)
-  c.lineJoin = c.lineCap = 'round'
-  const shore = outline(island.shore)
-  line(outline(island.shore, 3), '#BEE6F5', 6)
-  fill(outline(island.shore, 3), '#7A5A3A')
-  fill(outline(island.shore, 1.6), '#9C7648')
-  fill(shore, '#8FCB4E')
-  c.save()
-  c.clip(shore)
-  fill(outline(island.sand), '#F2DDA0')
-  fill(outline(island.woods), '#5DAF45')
-  fill(outline(island.cliff), '#B9BE8E')
-  c.restore()
-  // Una trama irregular, como de bloques, para que el suelo no sea liso.
-  const image = c.getImageData(0, 0, canvas.width, canvas.height), data = image.data
-  for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
-    const at = (y * canvas.width + x) * 4
-    const noise = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663)) >>> 7 & 63
-    const sea = data[at] === 0x3E && data[at + 1] === 0x9B
-    const shade = sea ? y % 6 === 0 && (x + y * 5) % 19 < 5 ? 22 : 0 : noise < 7 ? -20 : noise > 58 ? 16 : (x + y) % 2 ? 0 : 4
-    if (shade) for (let i = 0; i < 3; i++) data[at + i] += shade
+/** Los paisajes pesan, así que se piden a la sala la primera vez que hacen falta. */
+const landscapes = {}
+function landscape(land) {
+  const path = '/mapa/' + lands[land].id, known = landscapes[path]
+  if (known && known.width) return known
+  if ((!known || performance.now() - known.asked > 12000) && socket && socket.readyState === 1) {
+    landscapes[path] = { asked: performance.now() }
+    socket.send(JSON.stringify({ file: path }))
   }
-  c.putImageData(image, 0, 0)
-  const roads = new Path2D()
-  island.spots.forEach((spot, i) => spot.next.forEach(next => { if (!sails(i, next)) { roads.moveTo(...spotAt(i)); roads.lineTo(...spotAt(next)) } }))
-  line(roads, '#9C7648', 4.6)
-  line(roads, '#E8CB8C', 3.4)
-  c.fillStyle = '#E8F6FF'
-  for (let step = 0; step < 26; step++) { const [x, y] = sail((step + 0.5) / 26); c.fillRect(x - 0.5, y - 0.5, 1, 1) }
-  c.imageSmoothingEnabled = false
-  island.spots.forEach(({ x, y }, i) => {
-    const color = island.tiles[board[i]]
-    const disc = (grow, dy, tint) => { c.fillStyle = tint; c.beginPath(); c.arc(x, y + dy, TILE_RADIUS + grow, 0, 7); c.fill() }
-    disc(0.7, 1.3, DARK)
-    disc(0, 1.1, mix(color, '#000000', 0.3))
-    disc(0.35, 0, DARK)
-    disc(0, 0, mix(color, '#FFFFFF', 0.25))
-    disc(-0.7, 0.2, color)
-    const sign = scenery('casilla.' + board[i]), size = 0.5
-    c.drawImage(sign, x - sign.width * size / 2, y - sign.height * size / 2, sign.width * size, sign.height * size)
-  })
-  // Las sombras van en una capa aparte, para que no se oscurezcan más donde se juntan.
-  const shades = dotted(canvas.width, canvas.height, []), s = shades.getContext('2d')
-  s.setTransform(c.getTransform())
-  s.imageSmoothingEnabled = false
-  island.decor.forEach(it => castShadow(s, scenery(it.name), it.x, it.y, 1, 1))
-  c.setTransform(1, 0, 0, 1, 0, 0)
-  c.globalAlpha = SHADE
-  c.drawImage(shades, 0, 0)
-  ground = { key, canvas }
-  return canvas
+  return null
+}
+function landscapeCame(path, data) {
+  const image = new Image()
+  image.onload = () => { landscapes[path] = image; if (scene) scene.fresh = true }
+  image.src = 'data:image/webp;base64,' + data
 }
 
 /** Lo que se mueve en el mapa, que sigue vivo de una pantalla a otra. */
 let scene = null
 function sceneOf(game) {
-  if (!scene || scene.match !== room.match) scene = { match: room.match, places: game.sides.map(it => spotAt(it.square)), boat: island.route[0], camera: null, time: 0, moves: -1, view: 'down', mirrored: false }
+  if (!scene || scene.match !== room.match) {
+    const land = lands[game.land]
+    scene = { match: room.match, land, places: game.sides.map(it => [land.casillas[it.square].x, land.casillas[it.square].y]), camera: null, time: 0, began: 0, stage: '', moves: -1, view: 'down', mirrored: false }
+  }
   return scene
 }
+const spotAt = index => [scene.land.casillas[index].x, scene.land.casillas[index].y]
+const zoneOf = name => scene.land.zonas[name] || []
+const has = line => scene.game.notes.some(it => it.line === line)
+/** Los píxeles crecen hacia abajo, que es lo cercano: entre dos casillas, el tamaño cambia poco a poco. */
+function scaleAt(y) {
+  const spots = scene.land.casillas
+  let above = spots[0], below = spots[0]
+  for (const spot of spots) {
+    if (spot.y <= y && (above.y > y || spot.y > above.y)) above = spot
+    if (spot.y >= y && (below.y < y || spot.y < below.y)) below = spot
+  }
+  if (above.y > y) return below.e
+  if (below.y < y) return above.e
+  return below.y === above.y ? above.e : above.e + (below.e - above.e) * (y - above.y) / (below.y - above.y)
+}
 
-/** Avanza el tramo que se está recorriendo: primero gira el dado y después se salta de casilla en casilla. */
+/** Avanza el tramo que se está recorriendo: primero giran los dados y después se salta de casilla en casilla o se va de un tirón. */
 function walk(now) {
   const { game } = scene
-  Object.assign(scene, { lift: 0, sailing: false, label: '', dice: null })
-  if (game.phase !== 'MOVE') { scene.view = 'down'; return }
-  if (scene.moves !== game.moves) Object.assign(scene, { moves: game.moves, began: now, heard: '', turn: -1, arrived: false, boat: island.route[0] })
+  const stage = game.moves + (game.phase === 'MOVE' ? 'move' : game.phase === 'EVENT' ? 'event' : 'still')
+  if (scene.stage !== stage) Object.assign(scene, { stage, start: now, began: scene.time, heard: '', turn: -1, arrived: false, facing: false })
+  Object.assign(scene, { lift: 0, vehicle: '', label: '', dice: null })
   /** Cada sonido suena una vez, al empezar lo suyo. */
   const once = (id, name) => { if (scene.heard !== id) { scene.heard = id; play(name) } }
-  const total = game.dice.reduce((a, b) => a + b), missing = game.path.length + game.left
-  let passed = now - scene.began
-  if (missing === total) {
+  const arrive = () => { if (!scene.arrived) { scene.arrived = true; if (scene.acts) send({ arrived: game.moves }) } }
+  let passed = now - scene.start
+  if (game.phase === 'EVENT') {
+    if (['TIDE', 'RIVER', 'FLOOD'].some(has)) once('event', 'splash')
+    if (passed > EVENT_MS) arrive()
+  }
+  if (game.phase !== 'MOVE') { scene.view = 'down'; return }
+  if (game.rolling) {
     const at = reduced() ? 1 : Math.min(1, passed / ROLL_MS), turn = Math.floor(ROLL_FACES * (1 - (1 - at) ** 2))
     if (at < 1) {
       if (scene.turn !== turn) { scene.turn = turn; scene.faces = game.dice.map(() => 1 + Math.floor(Math.random() * 10)); play('roll') }
@@ -1879,64 +1851,57 @@ function walk(now) {
     if (passed < ROLL_MS + ROLLED_MS) { scene.dice = game.dice; scene.rolled = 1; return }
     passed -= ROLL_MS + ROLLED_MS
   }
-  // Cada paso es un salto. Para ir en barca se salta a ella, se navega y se vuelve a saltar a tierra.
-  const steps = []
-  let from = game.sides[game.current].square
-  for (const to of game.path) {
-    const [start, end] = [spotAt(from), spotAt(to)], [dock, mooring] = [island.route[0], island.route[island.route.length - 1]]
-    if (sails(from, to)) steps.push([start, dock], null, [mooring, end])
-    else steps.push([start, end])
-    steps[steps.length - 1].last = true
-    from = to
-  }
-  let hops = 0, walking = false
-  for (const [i, step] of steps.entries()) {
-    const lasts = step ? HOP_MS : SAIL_MS, at = passed / lasts
-    const [start, end] = step || [[0, 0], [1, 0]], dx = end[0] - start[0], dy = end[1] - start[1]
-    scene.view = Math.abs(dx) > Math.abs(dy) * 0.8 ? 'side' : dy > 0 ? 'down' : 'up'
-    scene.mirrored = dx > 0
+  let from = game.sides[game.current].square, missing = game.left + (game.leap ? 0 : game.path.length), walking = false
+  for (const [i, to] of game.path.entries()) {
+    const trip = scene.land.tramos[from + '>' + to], [start, end] = [spotAt(from), spotAt(to)], last = game.notes[game.notes.length - 1]
+    const vehicle = trip ? trip.tipo === 'trineo' ? 'trineo' : 'dorna' : game.leap && last && last.line === 'CROSSED' ? 'dorna' : ''
+    const lasts = vehicle ? RIDE_MS : game.leap ? LEAP_MS : HOP_MS, at = passed / lasts
+    const spot = at < 1 ? vehicle ? along([start, ...trip ? trip.por : [], end], at) : between(start, end, at) : end
+    const [x, y] = scene.places[game.current], dx = vehicle ? spot[0] - x : end[0] - start[0], dy = vehicle ? 0 : end[1] - start[1]
+    if (Math.abs(dx) + Math.abs(dy) > 0.1) { scene.view = Math.abs(dx) > Math.abs(dy) * 0.8 ? 'side' : dy > 0 ? 'down' : 'up'; scene.mirrored = dx > 0 }
     if (at < 1) {
-      once('step' + i, step ? 'hop' : 'splash')
-      scene.sailing = !step
-      scene.lift = !step || reduced() ? 0 : Math.sin(at * Math.PI) * 5
-      if (!step) scene.boat = sail(at)
-      scene.places[game.current] = !step ? scene.boat : reduced() ? start : between(start, end, at)
+      once('step' + i, vehicle ? 'splash' : 'hop')
+      scene.vehicle = vehicle
+      scene.lift = vehicle || reduced() ? 0 : Math.sin(at * Math.PI) * (game.leap ? 40 : 14)
+      scene.places[game.current] = reduced() ? start : spot
       walking = true
       break
     }
     passed -= lasts
-    if (step) scene.places[game.current] = end
-    else scene.boat = island.route[island.route.length - 1]
-    if (step && step.last) hops++
+    scene.places[game.current] = end
+    if (!game.leap) missing--
+    from = to
   }
-  scene.label = String(missing - hops || '')
-  if (!walking && passed > ARRIVE_MS && !scene.arrived) {
-    scene.arrived = true
-    if (scene.acts) send({ arrived: game.moves })
-  }
+  scene.label = String(missing || '')
+  if (!walking && passed > ARRIVE_MS) arrive()
 }
 
-function cameraFor(width, height, scale, whole) {
-  const { game, places } = scene
+function cameraFor(width, height, covered, whole) {
+  const { game, land, places } = scene, free = height - covered, inside = Math.min(width / land.ancho, free / land.alto), over = Math.max(width / land.ancho, free / land.alto)
+  // Entero, por encima del cartel si lo hay. Para que no queden bordes se recorta un poco, pero nunca lo bastante como para que se pierda una casilla.
   if (whole) {
-    const zoom = width / 139 * 0.9
-    return { x: 60, y: 80, zoom: Math.min(zoom, height / 104), tilt: Math.min(0.95, Math.max(0.6, height * 0.94 / (168 * zoom))) }
+    const left = Math.min(...land.casillas.map(it => it.x - 15 * it.e)), right = Math.max(...land.casillas.map(it => it.x + 15 * it.e))
+    const zoom = Math.min(over, Math.max(inside, width / (right - left))), half = width / 2 / zoom
+    return { x: half * 2 >= land.ancho ? land.ancho / 2 : clamp((left + right) / 2, half, land.ancho - half), y: land.alto / 2 + covered / 2 / zoom, zoom }
   }
-  const [x, y] = places[game.current]
-  // En un cruce se aleja un poco para ver a dónde lleva cada camino.
-  const zoom = width / (game.phase === 'FORK' ? 75 : 50)
-  // El cartel de abajo no puede tapar a quien juega.
-  const feet = Math.min(height * HORIZON + 3.3 * zoom, height - 100 * scale)
-  return { x: Math.min(102, Math.max(20, x)), y: y - (feet - height * HORIZON) / (zoom * 0.66), zoom, tilt: 0.66 }
+  // En un cruce se ven quien juega y a dónde lleva cada camino. Si no, solo quien juega.
+  const fork = game.phase === 'FORK', points = [places[game.current], ...fork ? land.casillas[game.sides[game.current].square].a.map(spotAt) : []]
+  const left = Math.min(...points.map(it => it[0])), right = Math.max(...points.map(it => it[0]))
+  const top = Math.min(...points.map(it => it[1] - 34 * scaleAt(it[1]))), bottom = Math.max(...points.map(it => it[1] + 12 * scaleAt(it[1])))
+  const zoom = Math.max(over, Math.min(width / (land.ancho * (fork ? FORK_WIDTH : CLOSE_WIDTH)), free * 0.8 / (bottom - top), width * 0.8 / (right - left + 1)))
+  // Quedan en el centro de lo que deja libre el cartel. Solo se ve algo de fuera del mapa si hace falta para que no los tape.
+  const halfWidth = width / 2 / zoom, halfHeight = height / 2 / zoom
+  const middle = clamp((top + bottom) / 2 + covered / 2 / zoom, halfHeight, Math.max(halfHeight, land.alto - halfHeight))
+  return { x: clamp((left + right) / 2, halfWidth, Math.max(halfWidth, land.ancho - halfWidth)), y: Math.max(middle, bottom + covered / zoom - halfHeight), zoom }
 }
 
 function badge(c, text, x, y, size, color) {
   c.font = `bold ${size * 1.15}px system-ui, sans-serif`
   c.textAlign = 'center'
   const half = Math.max(size * 0.85, c.measureText(text).width / 2 + size * 0.35)
-  const box = (grow, high, tint) => { c.fillStyle = tint; c.fillRect(x - half - grow, y - high, 2 * (half + grow), 2 * high) }
-  box(size * 0.12, size * 0.97, DARK)
-  box(0, size * 0.85, color)
+  const box = (grow, high, r, tint) => { c.fillStyle = tint; c.beginPath(); rounded(c, x - half - grow, y - high, 2 * (half + grow), 2 * high, r); c.fill() }
+  box(size * 0.12, size * 0.97, size * 0.4, DARK)
+  box(0, size * 0.85, size * 0.32, color)
   c.fillStyle = DARK
   c.fillText(text, x, y + size * 0.42)
 }
@@ -1948,7 +1913,7 @@ function die(c, value, x, y, size, at, index) {
   c.translate(x + left * left * size * (index ? 3 : -3), y - left * Math.abs(Math.cos(at * Math.PI * 3.5)) * size * 3.4)
   c.rotate(left * left * (index ? -5 : 5) * Math.PI)
   c.scale(pop, pop)
-  const side = (grow, dy, color) => { c.fillStyle = color; c.beginPath(); rounded(c, -size - grow, dy - size - grow, 2 * (size + grow), size * 0.35); c.fill() }
+  const side = (grow, dy, color) => { c.fillStyle = color; c.beginPath(); rounded(c, -size - grow, dy - size - grow, 2 * (size + grow), 2 * (size + grow), size * 0.35); c.fill() }
   side(size * 0.14, size * 0.22, DARK)
   side(size * 0.14, 0, DARK)
   side(0, size * 0.22, '#D9BC8A')
@@ -1959,105 +1924,183 @@ function die(c, value, x, y, size, at, index) {
   c.fillText(value, 0, size * 0.48)
   c.restore()
 }
-/** Un cuadrado con las esquinas redondas. No todos los navegadores traen roundRect. */
-function rounded(c, x, y, size, r) {
+/** Un rectángulo con las esquinas redondas. No todos los navegadores traen roundRect. */
+function rounded(c, x, y, width, height, r) {
   c.moveTo(x + r, y)
-  for (const [a, b, d, e] of [[x + size, y, x + size, y + size], [x + size, y + size, x, y + size], [x, y + size, x, y], [x, y, x + size, y]]) c.arcTo(a, b, d, e, r)
+  for (const [a, b, d, e] of [[x + width, y, x + width, y + height], [x + width, y + height, x, y + height], [x, y + height, x, y], [x, y, x + width, y]]) c.arcTo(a, b, d, e, r)
 }
 
 function paintIsland(canvas) {
-  const c = canvas.getContext('2d'), { width, height } = canvas, { game, camera, places } = scene
-  const middle = height * HORIZON, far = 1.9 * height / camera.zoom
-  const near = y => far / Math.max(far * 0.2, far - (y - camera.y) * 0.7)
-  const screenX = (x, y) => width / 2 + (x - camera.x) * camera.zoom * near(y)
-  const screenY = y => middle + (y - camera.y) * camera.zoom * camera.tilt * near(y)
-  c.imageSmoothingEnabled = false
-  c.fillStyle = SEA
+  const c = canvas.getContext('2d'), { width, height } = canvas, { game, camera, places, land, time } = scene, { zoom } = camera
+  const unit = land.ancho / 720, frame = Math.floor(time * 6), event = game.phase === 'EVENT', age = time - scene.began
+  const screenX = x => width / 2 + (x - camera.x) * zoom, screenY = y => height / 2 + (y - camera.y) * zoom
+  c.fillStyle = '#241552'
   c.fillRect(0, 0, width, height)
-  // El lienzo no sabe de perspectiva, así que el suelo se pinta en franjas, cada una a su tamaño.
-  const land = groundOf(game.board), strip = 2
-  const worldY = at => { const s = (at - middle) / (camera.zoom * camera.tilt); return camera.y + s * far / (far + 0.7 * s) }
-  for (let at = 0; at < height; at += strip) {
-    const from = worldY(at), to = worldY(at + strip)
-    if (!(from >= WORLD.y && to <= WORLD.y + WORLD.height && to > from)) continue
-    const left = screenX(WORLD.x, (from + to) / 2), scale = camera.zoom * near((from + to) / 2)
-    // Solo el trozo que se ve, que de cerca es mucho más pequeño.
-    const seen = Math.max(0, -left / scale), wide = Math.min(WORLD.width, (width - left) / scale) - seen
-    if (wide > 0) c.drawImage(land, seen * WORLD.texels, (from - WORLD.y) * WORLD.texels, wide * WORLD.texels, Math.max(0.01, (to - from) * WORLD.texels), left + seen * scale, at, wide * scale, strip)
-  }
+  const ground = landscape(game.land)
+  if (!ground) return
+  c.imageSmoothingEnabled = zoom < 1
+  c.drawImage(ground, screenX(0), screenY(0), land.ancho * zoom, land.alto * zoom)
+  c.imageSmoothingEnabled = false
 
-  const stand = (image, x, y, { scale = 1, lift = 0, mirrored = false, shadow = false } = {}) => {
-    const unit = camera.zoom * near(y), pixel = unit * PIXEL * scale, wide = image.width * pixel, tall = image.height * pixel
-    const left = screenX(x, y) - wide / 2, feet = screenY(y) + unit * 0.6
-    if (left > width || left + wide < 0 || feet < 0 || feet - tall > height) return
+  /** Un dibujo con los pies en el punto dado, levantado lift píxeles. Los fotogramas de una misma pieza se colocan con el sitio del primero, base. */
+  const stand = (image, x, y, { scale = 1, lift = 0, mirrored = false, shadow = false, base = image } = {}) => {
+    if (typeof image === 'string') return stand(scenery(image), x, y, { scale, lift, mirrored, shadow, base: scenery(base) })
+    const pixel = zoom * scaleAt(y) * scale, left = screenX(x) - base.width * pixel / 2, feet = screenY(y)
+    if (left > width || left + base.width * pixel < 0 || feet < 0 || feet - (base.height + lift) * pixel > height) return
     if (shadow) {
       // Al saltar, la sombra se separa de los pies, encoge y se aclara.
-      const fade = 1 - Math.min(10, lift) * 0.05
+      const fade = 1 - Math.min(40, lift) * 0.013, half = Math.min(30, base.width) * 0.34 * pixel * fade, u = pixel * fade
       c.save()
       c.fillStyle = '#101830'
-      c.globalAlpha = 0.27 * fade
+      c.globalAlpha = 0.35 * fade
       c.beginPath()
-      c.ellipse(screenX(x, y), feet - unit * 0.3 * fade, unit * 2.6 * fade, unit * 0.8 * fade, 0, 0, 7)
+      c.ellipse(screenX(x), feet - half * 0.03, half, half * 0.39, 0, 0, 7)
       c.fill()
       c.globalAlpha = SHADE * fade
-      c.translate(screenX(x, y) + unit * SHADE_X * lift, feet - unit * SHADE_Y * camera.tilt * lift)
-      c.scale(unit, unit)
-      castShadow(c, image, 0, 0, scale * fade, camera.tilt)
+      c.translate(pixel * SHADE_X * lift, -pixel * SHADE_Y * lift)
+      c.transform(u, 0, -u * SHADE_X, u * SHADE_Y, left + u * SHADE_X * base.height, feet - u * SHADE_Y * base.height)
+      c.drawImage(silhouette(image), 0, 0)
       c.restore()
     }
     c.save()
-    c.translate(mirrored ? left + wide : left, feet - lift * unit - tall)
+    c.translate(mirrored ? left + base.width * pixel : left, feet - (base.height + lift) * pixel)
     if (mirrored) c.scale(-1, 1)
-    c.drawImage(image, 0, 0, wide, tall)
+    c.drawImage(image, 0, 0, image.width * pixel, image.height * pixel)
     c.restore()
   }
-  const things = island.decor.map(it => ({ y: it.y, draw: () => stand(scenery(it.name), it.x, it.y) }))
-  const [boatX, boatY] = scene.boat
-  things.push({ y: boatY, draw: () => stand(scenery('barco'), boatX, boatY + 1, { scale: 0.9 }) })
-  // La meiga y el cofre están al fondo de su casilla, para que quepa quien caiga en ella.
-  const [witchX, witchY] = spotAt(island.witch), [chestX, chestY] = spotAt(island.chest)
-  things.push({ y: witchY - 2.8, draw: () => {
-    stand(scenery(game.awake ? 'meiga' : 'meiga.dormida'), witchX, witchY - 2.8, { shadow: true })
-    if (!game.awake) for (let i = 0; i < 3; i++) {
-      const rise = (scene.time * 0.35 + i / 3) % 1, unit = camera.zoom * near(witchY)
-      c.font = `bold ${unit * (1.6 + rise * 1.4)}px system-ui, sans-serif`
-      c.textAlign = 'center'
-      c.fillStyle = `rgba(255,255,255,${1 - rise})`
-      c.fillText('z', screenX(witchX, witchY) + unit * (4.5 + rise * 3), screenY(witchY) - unit * (9 + rise * 6))
-    }
-  } })
-  things.push({ y: chestY - 1.8, draw: () => stand(scenery('cofre'), chestX, chestY - 1.8, { scale: 0.85, shadow: true }) })
-  game.traps.forEach(({ spot }) => { const [x, y] = spotAt(spot); things.push({ y: y + 0.1, draw: () => stand(scenery('trampa'), x, y + 2, { scale: 0.9 }) }) })
-  game.stars.forEach(star => { const [x, y] = spotAt(star); things.push({ y: y - 0.2, draw: () => stand(scenery('star'), x, y - 1, { scale: scene.whole ? 1.9 : 1.05, lift: 4 + Math.sin(scene.time * 2.4 + star) * 0.8, shadow: true }) }) })
+  const outline = name => { c.beginPath(); zoneOf(name).forEach(([x, y]) => c.lineTo(screenX(x), screenY(y))); c.closePath() }
+  const fires = Object.entries(land.puntos).filter(([name]) => name.startsWith('hoguera')).map(([, point]) => point)
+
+  // La luz del faro sobre el cabo de esta ronda y la del fuego de las hogueras.
+  const cape = game.land === 'COSTADAMORTE' && zoneOf('cabo' + game.level)
+  if (cape && cape.length) {
+    const shine = event ? Math.min(1, age / EVENT_DELAY) : 1, sway = Math.sin(time * 0.8) * 6 * unit, [x, y] = land.puntos.faro
+    const top = cape.reduce((a, b) => b[1] < a[1] ? b : a), low = cape.reduce((a, b) => b[1] > a[1] ? b : a)
+    c.fillStyle = `rgba(255,233,168,${0.27 * shine})`
+    outline('cabo' + game.level)
+    c.fill()
+    c.fillStyle = `rgba(255,233,168,${0.21 * shine})`
+    c.beginPath()
+    c.moveTo(screenX(x), screenY(y))
+    for (const [a, b] of [top, low]) c.lineTo(screenX(a + sway), screenY(b))
+    c.fill()
+    glow(c, screenX(x), screenY(y), 46 * unit * zoom, '#FFF3C4CC')
+  }
+  fires.forEach(([x, y]) => glow(c, screenX(x), screenY(y - 12 * unit), (62 + Math.sin(time * 7 + x) * 3) * unit * zoom, '#FFA04066'))
+
+  /** El agua que sube o baja por una zona al acabar la ronda. */
+  const flood = (name, up) => {
+    const points = zoneOf(name)
+    if (!points.length) return
+    const top = Math.min(...points.map(it => it[1])), bottom = Math.max(...points.map(it => it[1])), come = Math.min(1, age / EVENT_DELAY), leave = clamp((age - 3) / 1.2, 0, 1)
+    const from = screenY(up ? bottom + (top - bottom) * come * (1 - leave) : top + (bottom - top) * leave), to = screenY(up ? bottom + 40 * unit : top + (bottom - top) * come)
+    c.save()
+    outline(name)
+    c.clip()
+    c.fillStyle = `rgba(44,134,201,${0.8 * (up ? 1 : 1 - leave)})`
+    c.fillRect(0, from, width, to - from)
+    c.fillStyle = '#EAF7FF'
+    const foam = zoom * unit, step = 6 * foam
+    for (let x = 0; x < width; x += step) c.fillRect(x, (up ? from : to) + Math.sin(x / step / 2 + time * 5) * 4 * foam - 4 * foam, step, 7 * foam)
+    c.restore()
+  }
+  if (event && (has('TIDE') || has('TIDE_EMPTY'))) flood('praia', true)
+  if (event && (has('FLOOD') || has('FLOOD_EMPTY'))) flood('canon', false)
+
+  land.casillas.map((spot, i) => ({ ...spot, i })).sort((a, b) => a.y - b.y).forEach(({ x, y, e, i }) => {
+    const pixel = e * zoom, left = screenX(x) - 14 * pixel, top = screenY(y) - 8.5 * pixel
+    if (left > width || left + 28 * pixel < 0 || top > height || top + 20 * pixel < 0) return
+    const tile = scenery('casilla.' + scene.signs[i])
+    c.drawImage(tile, left, top, tile.width * pixel, tile.height * pixel)
+    if (!scene.danger.includes(i)) return
+    c.strokeStyle = `rgba(255,75,75,${0.6 + 0.4 * Math.sin(time * 4)})`
+    c.lineWidth = 1.6 * pixel
+    c.beginPath()
+    c.ellipse(left + 14 * pixel, top + 9 * pixel, 15.5 * pixel, 10.5 * pixel, 0, 0, 7)
+    c.stroke()
+  })
+
+  const things = [], thing = (y, draw) => things.push({ y, draw })
+  land.casillas.forEach((spot, i) => {
+    const { x, y, e } = spot
+    if (spot.npc && land.npc) thing(spot.npc[1], () => stand(land.npc.slice(4), spot.npc[0], spot.npc[1], { shadow: true }))
+    // El arca y las vieiras van un poco atrás, para que se vea la casilla.
+    if (spot.t === 'CHEST') thing(y - 4 * e, () => stand(game.chest ? 'arca' : 'arca.vacia', x, y - 4 * e, { scale: 0.8, shadow: true, base: 'arca' }))
+    if (game.stars.includes(i)) thing(y - 2 * e, () => {
+      const turn = Math.floor(time * 5) % 16
+      stand(['vieira', 'vieira.2', 'vieira.3', 'vieira.2'][turn < 4 ? turn : 0], x, y - 2 * e, { scale: scene.whole ? 1.35 : 0.85, lift: 7 + Math.sin(time * 2.4 + i) * 1.6, shadow: true, base: 'vieira' })
+    })
+  })
+  game.traps.forEach(({ spot }) => { const { x, y, e } = land.casillas[spot]; thing(y + 0.2, () => stand('toxo', x, y + 5 * e)) })
+  fires.forEach(([x, y]) => thing(y, () => stand('hoguera.' + (1 + frame % 3), x, y, { base: 'hoguera.1' })))
+  const { coca, tesouro, bote } = land.puntos
+  if (coca) thing(coca[1], () => stand(game.level === 1 ? 'coca' : 'coca.dormida', coca[0], coca[1], { shadow: true, base: 'coca' }))
+  if (tesouro) thing(tesouro[1], () => stand(game.pots[0] > 0 ? 'tesouro' : 'tesouro.vacio', tesouro[0], tesouro[1], { scale: 0.8, shadow: true, base: 'tesouro' }))
+  if (scene.ghosts) {
+    const [x, y] = scene.ghosts, feet = y - 3 * scaleAt(y)
+    thing(feet, () => stand('compana.' + (1 + Math.floor(frame / 2) % 2), x, feet, { lift: 1 + Math.sin(time * 2), shadow: true, base: 'compana.1' }))
+  }
+  // La dorna espera en el puerto.
+  const sea = Object.values(land.tramos).find(it => it.tipo !== 'trineo')
+  if (sea && !scene.vehicle) thing(sea.por[0][1], () => stand('dorna', sea.por[0][0], sea.por[0][1], { scale: 0.9, lift: Math.sin(time * 1.6) }))
+
+  const last = game.notes[game.notes.length - 1] || {}
   game.sides.forEach((side, i) => {
-    const turn = i === game.current
+    const turn = i === game.current && !event, [placeX, placeY] = places[i], e = scaleAt(placeY)
     // Quienes coinciden en una casilla se ponen en corro, y quien juega se queda en el centro.
-    const group = game.sides.map((_, other) => other).filter(other => other !== game.current && game.sides[other].square === side.square), place = group.indexOf(i)
-    const x = places[i][0] + (turn ? 0 : (place - (group.length - 1) / 2) * 3.4), y = places[i][1] + (turn ? 0 : -2.2 - place % 2 * 1.2)
+    const group = turn ? [] : game.sides.map((_, other) => other).filter(other => (event || other !== game.current) && game.sides[other].square === side.square), order = group.indexOf(i)
+    const x = placeX + (turn ? 0 : (order - (group.length - 1) / 2) * 10 * e)
+    const y = placeY + (turn ? 3 : group.length > 1 ? -5 - order % 2 * 4 : side.square === game.sides[game.current].square ? -7 : 2) * e
     const look = lookOf(game.names[turn ? memberOf(game, i) : side.members[0]])
-    things.push({ y: y + (turn ? 0.3 : 0), draw: () => {
-      const unit = camera.zoom * near(y)
-      if (turn && scene.sailing) return stand(avatarDrawing(look, scene.view), x, y, { scale: 0.9, lift: 4, mirrored: scene.mirrored })
-      stand(avatarDrawing(look, turn ? scene.view : 'down', turn && scene.lift > 0.6 ? 'JUMP' : 'STAND'), x, y, { scale: turn ? 1.12 : 0.95, lift: turn ? scene.lift : 0, mirrored: turn && scene.mirrored, shadow: true })
+    thing(y, () => {
+      const [goalX, goalY] = spotAt(side.square), { mirrored, vehicle, lift } = scene
+      const driving = turn && game.phase !== 'MOVE' && Math.abs(goalX - placeX) + Math.abs(goalY - placeY) > 6 && (game.surprise === 'TRACTOR' || last.line === 'TRACTOR')
+      const person = avatarDrawing(look, turn ? scene.view : 'down', turn && lift > 1.5 ? 'JUMP' : 'STAND')
+      if (turn && vehicle === 'dorna') {
+        stand(person, x + (mirrored ? -8 : 8) * e, y, { scale: 0.85, lift: 9, mirrored })
+        stand('dorna', x, y, { mirrored: !mirrored })
+      } else if (turn && vehicle) {
+        stand('trineo', x, y, { mirrored: !mirrored, shadow: true })
+        stand(person, x, y - e, { scale: 0.9, lift: 5, mirrored })
+      } else if (driving) stand('tractor', x, y, { scale: 1.2, mirrored: goalX < placeX, shadow: true })
+      else stand(person, x, y, { scale: turn ? 1 : 0.88, lift: turn ? lift : 0, mirrored: turn && mirrored, shadow: true })
+      if (side.limit >= 1 && side.limit <= 3) stand('vaca', x + 14 * e, y + 3 * e, { scale: 0.8, shadow: true })
       if (!turn) return
-      const top = screenY(y) - unit * (14.5 + scene.lift), middle = screenX(x, y)
-      if (scene.dice) return scene.dice.forEach((value, j) => die(c, value, middle + (j - (scene.dice.length - 1) / 2) * unit * 8, top - unit, unit * 3, scene.rolled, j))
-      if (scene.label) return badge(c, scene.label, middle, top, unit * 3.4, '#FFCB3D')
+      // El dado, los pasos que quedan o la flecha de quien tiene el turno.
+      const middle = screenX(x), size = 2.9 * e * zoom, top = screenY(y) - (39 + lift) * e * zoom
+      if (scene.dice) return scene.dice.forEach((value, j) => die(c, value, middle + (j - (scene.dice.length - 1) / 2) * size * 8, top - size, size * 3, scene.rolled, j))
+      if (scene.label) return badge(c, scene.label, middle, top, size * 3.4, YELLOW)
       if (game.phase !== 'TURN') return
-      const drop = Math.sin(scene.time * 5) * unit * 0.5
+      const drop = Math.sin(time * 5) * size * 0.5
       c.fillStyle = party.sides[i]
       c.beginPath()
-      c.moveTo(middle - unit * 1.8, top + drop)
-      c.lineTo(middle + unit * 1.8, top + drop)
-      c.lineTo(middle, top + unit * 2.2 + drop)
+      c.moveTo(middle - size * 1.8, top + drop)
+      c.lineTo(middle + size * 1.8, top + drop)
+      c.lineTo(middle, top + size * 2.2 + drop)
       c.fill()
-    } })
+    })
   })
+  // O Apalpador, junto a quien ayuda, y el trasno, junto a quien se lo encuentra.
+  const visitor = (name, side, dx) => { const [x, y] = places[side], e = scaleAt(y); thing(y + 4 * e, () => stand(name, x + dx * e, y + 4 * e, { scale: 0.9, shadow: true })) }
+  if (event && age > EVENT_DELAY) game.notes.filter(it => it.line === 'APALPADOR').forEach(it => it.who.forEach(side => visitor('npc.apalpador', side, 17)))
+  if (game.phase === 'LAND' && game.tile === 'SURPRISE') visitor('npc.trasno', game.current, -17)
+  // La gaviota que roba castañas vuela de una persona a otra.
+  if (last.line === 'ROBBED' && game.phase === 'TURN' && age < 1.6) {
+    const goal = places[game.current], [x, y] = between(places[last.who[0]], goal, age / 1.6)
+    thing(Infinity, () => stand('gaivota.' + (1 + Math.floor(time * 5) % 2), x, y, { lift: 26, mirrored: goal[0] > x, base: 'gaivota.1' }))
+  }
   things.sort((a, b) => a.y - b.y).forEach(it => it.draw())
+
+  // Los números y las letras, siempre a un tamaño que se lea.
+  const size = Math.max(10 * scene.density, 7 * unit * zoom)
+  if (['AROUSA', 'COCA', 'BURATO'].includes(game.land)) land.casillas.filter(it => it.t === 'PLACE').forEach((spot, i) => {
+    const [x, y] = tesouro || bote || [spot.x, spot.y]
+    badge(c, game.pots[i], screenX(x), screenY(y) + (tesouro || bote ? 5 : 15) * spot.e * zoom, size * 0.85, '#FFE7B0')
+  })
   // En un cruce, cada camino lleva la letra de su botón.
-  scene.routes.forEach(({ to }, i) => {
-    const [x, y] = spotAt(to), unit = camera.zoom * near(y)
-    badge(c, 'AB'[i], screenX(x, y), screenY(y) - unit * 5, unit * 3.4, '#FFCB3D')
+  if (game.phase === 'FORK') land.casillas[game.sides[game.current].square].a.forEach((next, i) => {
+    const { x, y, e } = land.casillas[next]
+    badge(c, 'ABC'[i], screenX(x), screenY(y) - 11 * e * zoom, size * 1.15, YELLOW)
   })
 }
 
@@ -2074,26 +2117,33 @@ function animate(canvas) {
     if (!canvas.isConnected || !scene) { looping = false; return }
     requestAnimationFrame(frame)
     if (still && now - last < 120 && !scene.fresh) return
-    const passed = Math.min(0.1, (now - last) / 1000), calm = reduced()
+    const passed = Math.min(0.15, (now - last) / 1000), calm = reduced(), { game } = scene
     last = now
     scene.fresh = false
     if (!calm) scene.time += passed
     walk(now)
-    still = scene.game.phase !== 'MOVE'
-    const scale = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * scale), height = Math.round(canvas.clientHeight * scale)
+    const age = scene.time - scene.began
+    still = game.phase !== 'MOVE' && game.phase !== 'EVENT' && age > 1.6
+    const scale = scene.density = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * scale), height = Math.round(canvas.clientHeight * scale)
     if (!width || !height) return
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
     const glide = (from, to, speed) => calm ? to : from + (to - from) * (1 - Math.exp(-passed * speed))
-    // Quien no va andando se desliza hasta su sitio, por si una sorpresa lo ha movido.
-    scene.game.sides.forEach((side, i) => {
-      if (scene.game.phase === 'MOVE' && i === scene.game.current) return
+    // Quien no va andando se desliza hasta su sitio, por si lo ha movido alguien o el propio mapa.
+    if (calm || game.phase !== 'EVENT' || age > EVENT_DELAY) game.sides.forEach((side, i) => {
+      if (game.phase === 'MOVE' && i === game.current) return
       const [x, y] = scene.places[i], goal = spotAt(side.square)
-      if (Math.abs(goal[0] - x) + Math.abs(goal[1] - y) > 0.1) still = false
-      scene.places[i] = [glide(x, goal[0], 6), glide(y, goal[1], 6)]
+      if (Math.abs(goal[0] - x) + Math.abs(goal[1] - y) > 0.4) still = false
+      scene.places[i] = [glide(x, goal[0], 4), glide(y, goal[1], 4)]
     })
-    const goal = cameraFor(width, height, scale, scene.whole)
-    const camera = scene.camera = scene.camera || cameraFor(width, height, scale, true)
-    if (Math.abs(goal.x - camera.x) + Math.abs(goal.y - camera.y) > 0.1 || Math.abs(goal.zoom / camera.zoom - 1) > 0.004) still = false
+    if (game.land === 'TEIXIDO') {
+      const before = scene.land.casillas.findIndex(it => it.a[0] === game.path[0])
+      scene.ghosts = game.phase === 'EVENT' && game.path.length && !calm ? along([before, ...game.path].map(spotAt), Math.min(1, age / (GHOST_STEP * game.path.length))) : spotAt(game.level)
+    }
+    const card = canvas.parentNode.querySelector('.mapcard')
+    if (card) scene.covered = card.offsetHeight + 8
+    const covered = (scene.covered || 0) * scale, goal = scene.whole ? cameraFor(width, height, 0, true) : cameraFor(width, height, covered, game.phase === 'EVENT')
+    const camera = scene.camera = scene.camera || cameraFor(width, height, 0, true)
+    if (Math.abs(goal.x - camera.x) + Math.abs(goal.y - camera.y) > 0.4 || Math.abs(goal.zoom / camera.zoom - 1) > 0.004) still = false
     for (const part in goal) camera[part] = glide(camera[part], goal[part], 4)
     paintIsland(canvas)
   }
@@ -2109,73 +2159,65 @@ const memberOf = (game, side) => { const { members } = game.sides[side]; return 
 const placeOf = (game, i) => 1 + game.sides.filter(it => it.stars > game.sides[i].stars || it.stars === game.sides[i].stars && it.coins > game.sides[i].coins).length
 /** En qué orden les toca, empezando por quien juega ahora. */
 const upcoming = game => game.sides.map((_, i) => (game.current + i) % game.sides.length)
-const sideSays = (game, i) => `${placeOf(game, i)}.º ${sideName(game, i)}, ⭐ ${game.sides[i].stars}, 💰 ${game.sides[i].coins}. ${game.sides[i].items.map(it => party.items[it].title).join(', ')}`
+const sideSays = (game, i) => `${placeOf(game, i)}.º ${sideName(game, i)}, 🐚 ${game.sides[i].stars}, 🌰 ${game.sides[i].coins}. ${game.sides[i].items.map(it => party.items[it].title).join(', ')}`
 /** Cómo va cada bando, en la cabecera. Si son muchos, quien tiene el turno y los dos siguientes. Al tocarlo se ven todos. */
 function sideBar(game) {
   const all = game.sides.map((_, i) => i), shown = all.length > 4 ? upcoming(game).slice(0, 3) : all
   return h('button', { class: 'sides', onclick: () => { peeking = true; render() } }, shown.map(i => h('span', {
     class: i === game.current ? 'turn' : '', style: `--side:${party.sides[i]}`, role: 'img', 'aria-label': sideSays(game, i),
-  }, face(game.names[game.sides[i].members[0]], party.sides[i]), h('span', null, h('b', null, pixelated('⭐' + game.sides[i].stars)), h('b', null, pixelated('💰' + game.sides[i].coins))))),
+  }, face(game.names[game.sides[i].members[0]], party.sides[i]), h('span', null, h('b', null, pixelated('🐚' + game.sides[i].stars)), h('b', null, pixelated('🌰' + game.sides[i].coins))))),
   shown.length < all.length && h('span', { class: 'rest', 'aria-label': t.esmorga_see_all }, '+' + (all.length - shown.length)))
 }
 /** Todos, en el orden en que les toca, con su puesto, lo que tienen y sus objetos. */
 const sideRows = game => upcoming(game).map((i, order) => h('div', { class: order ? 'siderow' : 'siderow turn', role: 'img', 'aria-label': sideSays(game, i) },
   face(game.names[game.sides[i].members[0]], party.sides[i]),
-  h('span', null, h('b', null, sideName(game, i)), h('span', null, pixelated(`⭐${game.sides[i].stars}  💰${game.sides[i].coins}  ${game.sides[i].items.map(it => party.items[it].icon).join(' ')}`))),
+  h('span', null, h('b', null, sideName(game, i)), h('span', null, pixelated(`🐚${game.sides[i].stars}  🌰${game.sides[i].coins}  ${game.sides[i].items.map(it => party.items[it].icon).join(' ')}`))),
   h('i', { class: 'p' + placeOf(game, i) }, placeOf(game, i) + '.º')))
 
-/** Marcador con la ficha de los bandos de only: sus estrellas y sus monedas. Con gains, van por lo que acaban de ganar. */
+/** Marcador con la ficha de los bandos de only: sus vieiras y sus castañas. Con gains, van por lo que acaban de ganar. */
 function standings(game, gains, podium, only = game.sides.map((_, i) => i)) {
   return drawn.scores({
     podium, limit: podium ? 3 : 4, lines: [...only].sort((a, b) => gains ? gains[b] - gains[a] : podium || game.sides.length > 4 ? placeOf(game, a) - placeOf(game, b) : 0).map(i => {
       const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
-      return { text: name, value: `⭐${side.stars} 💰${side.coins}`, place: podium ? placeOf(game, i) : 0, gain: gains ? gains[i] : 0, color: party.sides[i] }
+      return { text: name, value: `🐚${side.stars} 🌰${side.coins}`, place: podium ? placeOf(game, i) : 0, gain: gains ? gains[i] : 0, color: party.sides[i] }
     }),
   })
 }
 
-/** Los demás bandos que cumplen allowed, con lo que tienen. */
-const rivals = (game, onSelect, allowed = () => true) => h('div', { class: game.sides.length > 7 ? 'two three' : 'two' }, game.sides.map((_, i) => i).filter(i => i !== game.current && allowed(game.sides[i]))
-  .map(i => button(`${sideName(game, i)} · 💰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
+/** Los demás bandos, o solo los de allowed, con lo que tienen. */
+const rivals = (game, onSelect, allowed = game.sides.map((_, i) => i).filter(i => i !== game.current)) => h('div', { class: game.sides.length > 7 ? 'two three' : 'two' }, allowed
+  .map(i => button(`${sideName(game, i)} · 🌰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
 const back = onclick => button(t.back, onclick, { class: 'text' })
-/** Un camino o un objeto: su dibujo, qué es y lo que cuesta. */
-const offer = (sign, name, help, price, onclick, disabled, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled }, pix(pixels[sign]), h('span', null, name, h('small', null, help)), h('b', null, pixelated(price)))
+/** Un camino, un objeto, un trato… con su dibujo, qué es y lo que cuesta. En un cruce, tiles son los dibujos de las casillas a las que lleva. */
+const offer = (it, onclick, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled: !it.enabled }, it.icon && pix(pixels[it.icon] || it.icon),
+  h('span', null, it.name, it.help && h('small', null, pixelated(it.help)), it.tiles.length > 0 && h('i', null, it.tiles.map(pix))), h('b', null, pixelated(it.price)))
 
 function turnActions(game, view) {
-  const key = 'using' + game.turn + game.used, using = read(key)
+  const key = 'using' + game.turn + game.used, using = view.usable.find(it => it.name === read(key))
   if (!using) return [
-    view.usable.length > 0 && h('div', { class: 'pair' }, view.usable.map(it => button(`${party.items[it].icon} ${party.items[it].title}`, () => write(key, it), { class: 'item' }))),
+    view.usable.length > 0 && h('div', { class: 'pair' }, view.usable.map(({ name }) => button(`${party.items[name].icon} ${party.items[name].title}`, () => write(key, name), { class: 'item' }))),
     mainButton(t.esmorga_roll, () => send({ roll: true }), false, 'dado'),
   ]
-  const item = party.items[using]
+  const use = using.name, item = party.items[use]
   return [
     hint(item.help),
-    using === 'CHOOSE' ? h('div', { class: 'keys' }, Array.from({ length: 10 }, (_, i) => button(i + 1, () => send({ use: using, value: i + 1 }))))
-      : item.target ? rivals(game, target => send({ use: using, target })) : mainButton(t.item_use, () => send({ use: using })),
+    use === 'STAFF' ? h('div', { class: 'keys' }, Array.from({ length: view.faces }, (_, i) => button(i + 1, () => send({ use, value: i + 1 }))))
+      : item.target ? rivals(game, target => send({ use, target }), using.rivals) : mainButton(t.item_use, () => send({ use })),
     back(() => write(key, '')),
   ]
 }
-function witchActions(game) {
-  const key = 'witch' + game.turn, chosen = read(key), { coins } = game.sides[game.current]
-  if (!chosen) return [
-    coins >= limits.witchPrice && game.sides.some((it, i) => i !== game.current && it.coins > 0) && mainButton(f(t.esmorga_witch_coins, limits.witchPrice), () => write(key, 'rob')),
-    coins >= limits.witchStarPrice && game.sides.some((it, i) => i !== game.current && it.stars > 0) && mainButton(f(t.esmorga_witch_star, limits.witchStarPrice), () => write(key, 'star')),
-    button(t.esmorga_witch_pass, () => send({ pass: true })),
-  ]
-  return [hint(t.esmorga_witch_who), rivals(game, i => send({ [chosen]: i }), it => chosen === 'star' ? it.stars > 0 : it.coins > 0), back(() => write(key, ''))]
+/** Los caminos de un cruce o lo que se puede contestar a una pregunta. Si es contra alguien, después se elige a quién. */
+function offers(game, view) {
+  const key = 'against' + game.turn + game.moves + game.asking, all = view.map.offers, against = all[read(key)]
+  if (against) return [hint(t.pick_who), rivals(game, rival => send({ ...against.action, rival }), against.rivals), back(() => write(key, ''))]
+  return all.map((it, i) => {
+    const choose = () => it.rivals.length > 1 ? write(key, String(i)) : send({ ...it.action, rival: it.rivals.length ? it.rivals[0] : -1 })
+    return it.leaves ? button(it.name, choose) : offer(it, choose, game.phase === 'FORK' ? 'move' : 'add')
+  })
 }
 function mapActions(game, view) {
-  const { coins } = game.sides[game.current]
-  switch (game.phase) {
-    case 'TURN': return turnActions(game, view)
-    case 'FORK': return view.routes.map((it, i) => {
-      const route = party.routes[it.to]
-      return offer(route.icon, `${'AB'[i]}. ${route.title}`, f(!game.awake && route.asleep || route.help, it.toll), f(t.esmorga_star_far, it.star), () => send({ path: i }), it.toll > coins, 'move')
-    })
-    case 'STAR': return [mainButton(f(t.esmorga_star_buy, limits.starPrice), () => send({ buy: true }), false, 'estrella'), button(t.esmorga_pass, () => send({ pass: true }))]
-    case 'SHOP': return [game.shop.map(it => offer(party.items[it].icon, party.items[it].title, party.items[it].help, party.items[it].price + ' 💰', () => send({ buy: it }), party.items[it].price > coins)), button(t.esmorga_shop_leave, () => send({ pass: true }))]
-    case 'WITCH': return witchActions(game)
-  }
+  if (game.phase === 'TURN') return turnActions(game, view)
+  if (game.phase === 'FORK' || game.phase === 'ASK') return offers(game, view)
   if (game.tile === 'QUIZ') return mainButton(t.esmorga_quiz_show, () => send({ play: true }))
   if (game.tile !== 'DUEL') return mainButton(t.next, () => send({ next: true }))
   // Si solo hay un rival, no hay que elegir.
@@ -2183,26 +2225,12 @@ function mapActions(game, view) {
     : [hint(t.esmorga_duel_choose), rivals(game, rival => send({ rival }))]
 }
 
-/** Lo que está pasando, sobre el mapa. */
-function mapCard(game, view) {
-  const { phase, tile } = game, side = game.sides[game.current]
-  const landed = () => ({
-    COINS: () => f(party.tiles.COINS.help, view.tileCoins), LOSE: () => f(party.tiles.LOSE.help, view.tileCoins), QUIZ: () => f(party.tiles.QUIZ.help, limits.quizPrize), DUEL: () => f(party.tiles.DUEL.help, limits.duelCoins),
-    SURPRISE: () => f(party.surprises[game.surprise], game.rival >= 0 ? sideName(game, game.rival) : ''),
-    WITCH: () => game.awake ? t.esmorga_witch_awake : party.tiles.WITCH.help,
-    GIFT: () => { const item = party.items[side.items[side.items.length - 1]]; return `${item.icon} ${item.title}. ${item.help}` },
-  }[tile] || (() => party.tiles[tile].help))()
-  const [name, text] = {
-    TURN: () => [f(t.esmorga_turn, view.name), side.slowed && t.esmorga_slowed],
-    FORK: () => [t.esmorga_fork, plural(t.esmorga_steps_left, game.left)], STAR: () => [t.esmorga_star_here, f(t.esmorga_star_offer, limits.starPrice, side.coins)],
-    SHOP: () => [t.esmorga_shop, f(t.esmorga_shop_help, side.coins)], WITCH: () => [t.esmorga_witch, f(t.esmorga_witch_help, side.coins)], LAND: () => [party.tiles[tile].title, landed()],
-  }[phase]()
-  return h('div', { class: 'mapcard' }, h('b', null, name), text && h('span', null, pixelated(text)), game.notes.slice(-3).map(it => h('em', null, pixelated('• ' + f(party.events[it.event], it.side >= 0 ? sideName(game, it.side) : '', it.amount)))))
-}
+/** Lo que está pasando, sobre el mapa. Llega ya escrito, para que diga lo mismo que en la app. */
+const mapCard = ({ title, help, notes }) => h('div', { class: 'mapcard' }, h('b', null, title), help && h('span', null, pixelated(help)), notes.slice(-3).map(it => h('em', null, pixelated('• ' + it))))
 
 function mapScreen(game, view) {
-  const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), moving = game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
-  Object.assign(sceneOf(game), { game, routes: view.routes, acts: view.acts, whole: whole && !moving, fresh: true })
+  const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), event = game.phase === 'EVENT' && !notice, moving = event || game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
+  Object.assign(sceneOf(game), { game, signs: view.signs, danger: view.danger, acts: view.acts, whole: whole && !moving, fresh: true })
   everyone = sideRows(game)
   const round = Math.floor(game.turn / game.sides.length) + 1
   return {
@@ -2211,10 +2239,11 @@ function mapScreen(game, view) {
     bar: sideBar(game),
     content: [h('div', { class: 'island' },
       h('canvas', { key: 'island', role: 'img', 'aria-label': t.esmorga_board, after: animate }),
-      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom flat' }), !whole && !notice && h('div', { class: 'roundpill' }, round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds)), !moving && !whole && mapCard(game, view),
+      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom flat' }), !whole && !notice && h('div', { class: 'pills' }, [round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds), view.map.status].filter(it => it).map(it => h('span', null, pixelated(it)))),
+      (event || !moving && !whole) && mapCard(view.map),
       game.phase === 'PRIZE' && starMoment(game, view),
       notice && h('div', { class: 'notice', key: notice, role: 'alert' }, h('div', null, icon('WHISTLE', 64), h('b', null, game.phase === 'GAME' ? t.esmorga_round_game : t.esmorga_over))))],
-    actions: notice || game.phase === 'PRIZE' ? null : moving ? hint(f(t.esmorga_moving, view.name)) : view.acts ? mapActions(game, view) : hint(f(t.esmorga_waiting, view.name)),
+    actions: notice || event || game.phase === 'PRIZE' ? null : moving ? hint(f(t.esmorga_moving, view.name)) : view.acts ? mapActions(game, view) : hint(f(t.esmorga_waiting, view.name)),
   }
 }
 
@@ -2235,11 +2264,10 @@ const PRIZE_MS = 4200
 /** Un número que llega a 1 pasándose un poco, como un muelle. */
 const spring = at => at <= 0 ? 0 : 1 - Math.exp(-6 * at) * Math.cos(9 * at)
 
-/** Una estrella que cambia de manos, sobre el mapa. A quien se la roban no lo celebra. Igual que StarMoment en la app. */
+/** Una vieira que cambia de manos, sobre el mapa. A quien se la roban no lo celebra. Igual que StarMoment en la app. */
 function starMoment(game, view) {
-  const note = game.notes[game.notes.length - 1], stolen = note.event === 'STAR_STOLEN'
-  const robbed = stolen && game.sides[note.side].members.includes(room.view.me), lost = robbed || note.event === 'STAR_LOST'
-  const side = robbed ? note.side : game.current, name = sideName(game, side), look = lookOf(game.names[robbed ? game.sides[side].members[0] : memberOf(game, side)])
+  const note = game.notes[game.notes.length - 1], stolen = note.line === 'STAR_STOLEN'
+  const lost = stolen && game.sides[note.who[0]].members.includes(room.view.me), side = lost ? note.who[0] : game.current, name = sideName(game, side), look = lookOf(game.names[lost ? game.sides[side].members[0] : memberOf(game, side)])
   const id = room.match + '-' + game.moves
   if (before('prize', id) !== id) {
     play(lost ? 'starLost' : 'star')
@@ -2258,8 +2286,8 @@ function starMoment(game, view) {
     requestAnimationFrame(frame)
   }
   return h('div', { class: 'moment' + (lost ? ' lost' : ''), key: 'moment' + game.moves, role: 'alert' }, h('canvas', { after: paint, 'aria-hidden': 'true' }), h('div', null,
-    h('b', null, lost ? f(t.esmorga_star_gone, name) : stolen ? f(t.esmorga_star_taken, name, sideName(game, note.side)) : f(t.esmorga_star_won, name)),
-    h('span', null, robbed ? f(t.esmorga_star_thief, sideName(game, game.current)) : lost ? t.esmorga_star_witch : f(t.esmorga_star_count, game.sides[side].stars))))
+    h('b', null, lost ? f(t.esmorga_star_gone, name) : stolen ? f(t.esmorga_star_taken, name, sideName(game, note.who[0])) : f(t.esmorga_star_won, name)),
+    h('span', null, lost ? f(t.esmorga_star_thief, sideName(game, game.current)) : pixelated(f(t.esmorga_star_count, game.sides[side].stars)))))
 }
 /** Un dibujo de píxeles con los pies en el punto dado. */
 function sprite(c, image, x, feet, pixel) {
@@ -2277,9 +2305,9 @@ function glow(c, x, y, radius, color) {
 }
 const footing = (c, x, y, pixel) => { c.fillStyle = '#0006'; c.beginPath(); c.ellipse(x, y - pixel * 0.5, pixel * 9, pixel * 1.7, 0, 0, 7); c.fill() }
 function drawPrize(c, width, height, person, time) {
-  const pixel = height / 62, middle = width / 2, high = height * 0.3, shine = spring(time - 0.45), reach = width + height, star = scenery('star')
+  const pixel = height / 62, middle = width / 2, high = height * 0.3, shine = spring(time - 0.45), reach = width + height, star = scenery('vieira')
   c.clearRect(0, 0, width, height)
-  // Los rayos de luz salen de la estrella y giran despacio.
+  // Los rayos de luz salen de la vieira y giran despacio.
   const light = c.createRadialGradient(middle, high, 0, middle, high, reach * 0.55)
   light.addColorStop(0, `rgba(255,227,138,${0.75 * Math.min(1, Math.max(0, shine))})`)
   light.addColorStop(1, 'rgba(255,227,138,0)')
@@ -2311,14 +2339,14 @@ function drawLoss(c, width, height, person, time) {
   for (let i = 0; i < 26; i++) c.fillRect(i * 0.618 % 1 * width, (time * (0.7 + i % 5 * 0.12) + i * 0.37) % 1 * height, pixel * 0.5, pixel * 5)
   c.save()
   c.translate(Math.sin(time * 60) * Math.exp(-time * 3) * pixel * 4, 0)
-  // La estrella se aleja con la meiga, que se va volando.
+  // La vieira se aleja con la meiga, que se va volando.
   const flight = Math.min(1, Math.max(0, (time - 0.7) / 2.6)) ** 2, x = middle + width * 0.62 * flight, y = height * 0.36 - height * 0.16 * flight + Math.sin(time * 4) * pixel
   glow(c, x + pixel * 12, y, pixel * 26, '#C05BFF66')
-  sprite(c, scenery('meiga'), x + pixel * 14, y + pixel * 17, pixel * 0.8)
+  sprite(c, scenery('npc.meiga'), x + pixel * 14, y + pixel * 17, pixel * 0.8)
   c.save()
   c.translate(x - pixel * 6, y)
   c.rotate(Math.sin(time * 9) * 0.25)
-  sprite(c, scenery('star'), 0, pixel * 8, pixel * 0.8)
+  sprite(c, scenery('vieira'), 0, pixel * 8, pixel * 0.8)
   c.restore()
   footing(c, middle, floor, pixel)
   c.filter = `grayscale(${Math.min(0.85, Math.max(0, time - 0.2))})`
@@ -3400,14 +3428,14 @@ const screens = {
     if (noticeOf(game)) return mapScreen(game, view)
     const moment = [phase, game.turn, game.moves, game.bonuses.length].join()
     if (before('moment', moment) !== moment) {
-      const { event } = game.notes[game.notes.length - 1] || {}, landed = phase === 'LAND' && game.tile
-      if (landed === 'CHEST') play('chest')
+      const { line } = game.notes[game.notes.length - 1] || {}, landed = phase === 'LAND' && game.tile
+      if (landed && ['CHEST', 'BATEA', 'POOL', 'COCA_CHEST', 'BURATO_ALL'].includes(line)) play('chest')
       else if (landed === 'COINS') play('coin')
       else if (phase === 'END') play('star')
-      else if (phase === 'STAR' || phase === 'BONUS' || phase === 'REWARD' && game.hit || landed === 'GIFT') play('hit')
-      else if (landed === 'LOSE' || landed && event === 'CURSED' || event === 'TRAPPED') play('foul')
+      else if (phase === 'ASK' && game.asking === 'STAR' || phase === 'BONUS' || phase === 'REWARD' && game.hit || landed === 'GIFT') play('hit')
+      else if (landed === 'LOSE' || ['TRAPPED', 'COCA_TOLL', 'BURATO_FAIL'].includes(line)) play('foul')
     }
-    if (['PRIZE', 'TURN', 'MOVE', 'FORK', 'STAR', 'SHOP', 'WITCH', 'LAND'].includes(phase)) return mapScreen(game, view)
+    if (['PRIZE', 'TURN', 'MOVE', 'FORK', 'ASK', 'EVENT', 'LAND'].includes(phase)) return mapScreen(game, view)
     const step = [phase, game.turn, game.bonuses.length].join()
     const winners = view.winners.map(it => sideName(game, it)).join(', ')
     if (phase === 'GAME') return { step, content: gameChoice(game, view) }

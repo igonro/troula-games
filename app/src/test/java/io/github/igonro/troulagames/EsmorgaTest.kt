@@ -10,6 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -18,39 +19,69 @@ class EsmorgaTest {
     private val random = Random(7)
     private val games = listOf(Game.BOMBA, Game.PALABRAS, Game.PREFIERES)
 
-    private fun Esmorga.send(key: String, value: Any = true) = act(JSONObject().put(key, value), games, random)
+    private fun Esmorga.act(vararg values: Pair<String, Any>) = act(JSONObject(values.toMap()), games, random)
+    private fun Esmorga.send(key: String, value: Any = true) = act(key to value)
 
-    /** Mapa con la misma casilla en todas partes. */
-    private fun board(tile: Tile, vararg sides: Side, stars: List<Int> = listOf(33, 34), rounds: Int = 6, bonus: Boolean = false) = Esmorga(
+    /** Mapa con la misma casilla en todas partes, salvo en las de [special]. */
+    private fun board(tile: Tile, vararg sides: Side, land: Land = Land.ISLA, stars: List<Int> = listOf(30, 31), rounds: Int = 6, bonus: Boolean = false, special: Map<Int, Tile> = emptyMap()) = Esmorga(
         List(sides.sumOf { it.members.size }) { "J$it" },
         sides.toList(),
-        List(EsmorgaMap.spots.size) { tile },
+        land,
+        List(land.map.spots.size) { special[it] ?: tile },
         rounds,
         bonus,
         stars,
     )
 
-    private val ana = Side(listOf(0), items = listOf(Item.CHOOSE))
+    /** El mapa de verdad, con la primera persona justo antes de [spot]. */
+    private fun at(land: Land, spot: Int, vararg sides: Side = arrayOf(ana, leo), rounds: Int = 6) = board(Tile.DUEL, *sides, land = land, rounds = rounds, special = land.map.spots.indices.associateWith { land.map.spots[it].tile }).settled(random)
+        .let { game -> game.copy(stars = game.stars.ifEmpty { listOf(land.map.starSpots.last { it != spot }) }, sides = listOf(game.side.copy(square = land.map.back(spot, 1))) + game.sides.drop(1)) }
+
+    private fun Esmorga.pick(line: Phrase, rival: Int = -1) = act("ask" to asking!!.name, "pick" to ask.options.indexOfFirst { it.line == line }, "rival" to rival)
+
+    private val ana = Side(listOf(0), items = listOf(Item.STAFF))
     private val leo = Side(listOf(1))
 
-    private fun Esmorga.use(item: Item, key: String = "none", value: Int = 0) = act(JSONObject().put("use", item.name).put(key, value), games, random)
-    private fun Esmorga.walk(steps: Int) = use(Item.CHOOSE, "value", steps).send("arrived")
+    private fun Esmorga.use(item: Item, key: String = "none", value: Int = 0) = act("use" to item.name, key to value)
+    private fun Esmorga.walk(steps: Int) = use(Item.STAFF, "value", steps).let { if (it.phase == Phase.FORK) it.send("path", 0) else it }.send("arrived")
     private val Esmorga.coins get() = sides.map { it.coins }
 
     @Test
-    fun theMapHasNoDeadEnds() {
-        val all = EsmorgaMap.spots.indices
-        all.forEach { spot -> assertTrue("$spot", (all - spot).all { EsmorgaMap.way(spot, listOf(it)).isNotEmpty() }) }
-        // Cada camino de un cruce tiene su nombre.
-        val forks = all.filter { EsmorgaMap.next(it).size > 1 }
-        assertEquals(Route.entries.map { it.first }.toSet(), forks.flatMap(EsmorgaMap::next).toSet())
-        assertEquals(1, EsmorgaMap.starDistance(5, listOf(5)))
-        assertEquals(4, EsmorgaMap.starDistance(5, listOf(8)))
+    fun theMapsHaveNoDeadEnds() = Land.entries.forEach { land ->
+        val map = land.map
+        val all = map.spots.indices
+        all.forEach { spot -> assertTrue("$land $spot", (all - spot).all { map.way(spot, listOf(it)).isNotEmpty() }) }
+        // Cada camino de un cruce tiene su nombre, y el primero queda cerca de la salida.
+        val forks = all.filter { map.next(it).size > 1 }
+        forks.forEach { fork -> assertEquals("$land $fork", map.next(fork).size, map.spots[fork].routes.size) }
+        assertTrue("$land", forks.any { it in map.ahead(EsmorgaMap.START, 5) })
+        assertTrue("$land", map.spots.size in 30..45 && map.starSpots.size > 8)
+        assertTrue("$land", map.spots.all { it.x in 0f..map.width.toFloat() && it.y in 0f..map.height.toFloat() })
+        assertEquals("$land", land.deal != null, map.spots.any { it.tile == Tile.DEAL && it.person != null })
+        assertEquals("$land", land.place != 0, map.places.isNotEmpty())
         repeat(20) {
-            val board = EsmorgaMap.board(random)
-            assertEquals(Tile.entries.toSet(), board.toSet())
-            assertTrue(EsmorgaMap.StarSpots.none { board[it] in setOf(Tile.START, Tile.SHOP, Tile.WITCH) })
+            val board = map.board(random)
+            assertEquals(map.spots.map { it.tile }.sorted(), board.sorted())
+            assertEquals(map.places, all.filter { board[it] == Tile.PLACE })
         }
+    }
+
+    @Test
+    fun theRulesHaveWhatTheyNeed() {
+        fun zone(land: Land, name: String) = assertTrue("$land $name", land.map.zone(name).isNotEmpty())
+        zone(Land.CATEDRAIS, "praia")
+        zone(Land.MINO, "rio")
+        zone(Land.EZARO, "canon")
+        zone(Land.AROUSA, "muelle")
+        repeat(3) { zone(Land.COSTADAMORTE, "cabo$it") }
+        listOf(Land.CATEDRAIS to "praia", Land.EZARO to "canon", Land.COSTADAMORTE to "cabo0").forEach { (land, name) -> assertTrue("$land", land.map.zones.getValue(name).size > 2) }
+        listOf(Land.COSTADAMORTE to "faro", Land.COCA to "coca", Land.COCA to "tesouro", Land.BURATO to "bote").forEach { (land, name) -> assertTrue("$land", name in land.map.points) }
+        assertEquals(4, Land.AROUSA.map.places.size)
+        listOf(Land.ANCARES, Land.EZARO, Land.BURATO, Land.COCA).forEach { assertEquals("$it", 1, it.map.places.size) }
+        val summit = Land.ANCARES.map.places.single()
+        assertTrue(Land.ANCARES.map.next(summit).any { Land.ANCARES.map.ride(summit, it)?.sled == true })
+        val port = Land.ISLA.map.places.single()
+        assertEquals(1, Land.ISLA.map.next(port).count { Land.ISLA.map.toll(port, it) == RIDE_PRICE })
     }
 
     @Test
@@ -63,154 +94,142 @@ class EsmorgaTest {
 
     @Test
     fun stopsToOfferStars() {
-        val offered = board(Tile.DUEL, ana.copy(coins = 25), leo, stars = listOf(2, 33)).walk(4)
-        assertEquals(Phase.STAR, offered.phase)
-        assertEquals(2 to 2, offered.side.square to offered.left)
-        val bought = offered.send("buy")
+        val offered = board(Tile.DUEL, ana.copy(coins = 25), leo, stars = listOf(2, 30)).walk(3)
+        assertEquals(Phase.ASK to Asking.STAR, offered.phase to offered.asking)
+        assertEquals(2 to 1, offered.side.square to offered.left)
+        // Un toque pensado para otra pregunta no vale.
+        assertSame(offered, offered.act("ask" to "SHOP", "pick" to 0))
+        val bought = offered.pick(Phrase.BUY_STAR)
         assertEquals(1 to 25 - STAR_PRICE, bought.side.stars to bought.side.coins)
-        // La estrella se va a otro sitio, que no puede estar justo delante.
+        // La vieira se va a otro sitio, que no puede estar justo delante.
         assertEquals(2, bought.stars.toSet().size)
         assertTrue(2 !in bought.stars)
         // Primero se celebra. El aviso de otra animación no vale.
-        assertEquals(Phase.PRIZE to Event.STAR, bought.phase to bought.notes.last().event)
-        assertSame(bought, bought.send("arrived", offered.moves))
+        assertEquals(Phase.PRIZE to Phrase.STAR, bought.phase to bought.notes.last().line)
+        assertSame(bought, bought.send("arrived", bought.moves - 1))
         val walking = bought.send("arrived", bought.moves)
-        assertEquals(Phase.MOVE to listOf(3, 4), walking.phase to walking.path)
-        assertEquals(Phase.LAND, walking.send("arrived").phase)
-
-        val passed = offered.send("pass")
-        assertEquals(0 to 25, passed.side.stars to passed.side.coins)
-        assertEquals(listOf(2, 33), passed.stars)
-
-        val poor = board(Tile.DUEL, ana, leo, stars = listOf(2, 33)).walk(4)
-        assertEquals(Phase.LAND, poor.phase)
-        assertEquals(listOf(Event.POOR), poor.notes.map { it.event })
+        assertEquals(Phase.MOVE to listOf(3), walking.phase to walking.path)
+        val passed = offered.pick(Phrase.LEAVE)
+        assertEquals(listOf(25, 0, 2), listOf(passed.side.coins, passed.side.stars, passed.stars.first()))
+        val poor = board(Tile.DUEL, ana.copy(coins = 5), leo, stars = listOf(2, 30)).walk(3)
+        assertEquals(Phase.LAND to listOf(Phrase.POOR), poor.phase to poor.notes.map { it.line })
     }
 
     @Test
     fun choosesTheWayAtForks() {
-        val fork = board(Tile.DUEL, ana.copy(square = 2), leo).walk(6)
-        assertEquals(Phase.FORK to 3, fork.phase to fork.left)
-        assertEquals(listOf(6, 12), fork.routes)
-        assertSame(fork, fork.send("path", 2))
-        // Por la playa hay otro cruce: la barca, que se paga.
-        val port = fork.send("path", 0).send("arrived")
-        assertEquals(Phase.FORK to 1, port.phase to port.left)
-        val sailed = port.send("path", 1)
-        assertEquals(listOf(EsmorgaMap.LANDING), sailed.path)
-        assertEquals(10 - BOAT_PRICE, sailed.side.coins)
-        val broke = port.copy(sides = listOf(port.side.copy(coins = BOAT_PRICE - 1), leo))
-        assertSame(broke, broke.send("path", 1))
-        assertEquals(listOf(12, 13, 14), fork.send("path", 1).path)
+        val fork = Land.ISLA.map.spots.indices.first { Land.ISLA.map.next(it).size > 1 }
+        val start = board(Tile.DUEL, ana, leo).let { it.copy(sides = listOf(it.side.copy(square = Land.ISLA.map.back(fork, 1)), leo)) }.walk(3)
+        assertEquals(Phase.FORK to 2, start.phase to start.left)
+        assertSame(start, start.send("path", 2))
+        assertEquals(Land.ISLA.map.next(fork)[1], start.send("path", 1).path.first())
+        // En la dorna se paga, y no se puede subir sin dinero ni cuenta como andar.
+        val port = Land.ISLA.map.places.single()
+        val boat = Land.ISLA.map.next(port).indexOfFirst { Land.ISLA.map.toll(port, it) > 0 }
+        val quay = board(Tile.DUEL, ana.copy(square = port), leo).use(Item.STAFF, "value", 3)
+        assertEquals(Phase.FORK, quay.phase)
+        val sailing = quay.send("path", boat)
+        assertEquals(listOf(10 - RIDE_PRICE, 1, 0), listOf(sailing.side.coins, sailing.path.size, sailing.side.steps))
+        val poor = quay.copy(sides = listOf(quay.side.copy(coins = RIDE_PRICE - 1), leo))
+        assertSame(poor, poor.send("path", boat))
     }
 
     @Test
     fun passingTheStartPays() {
-        val lap = board(Tile.DUEL, ana.copy(square = 50), leo).walk(2)
-        assertEquals(1 to 10 + START_PASS_COINS, lap.side.square to lap.side.coins)
-        assertEquals(listOf(Event.START), lap.notes.map { it.event })
-        // Lo que se cobra en la salida ya cuenta para la estrella que hay después.
-        val star = board(Tile.DUEL, ana.copy(square = 50, coins = STAR_PRICE - START_PASS_COINS), leo, stars = listOf(2, 33)).walk(6)
-        assertEquals(Phase.STAR to STAR_PRICE, star.phase to star.side.coins)
-        assertEquals(1, star.send("buy").side.stars)
+        val last = Land.ISLA.map.back(0, 1)
+        val passed = board(Tile.DUEL, ana.copy(square = last), leo).walk(2)
+        assertEquals(10 + START_PASS_COINS, passed.side.coins)
+        assertEquals(listOf(Phrase.START), passed.notes.map { it.line })
+        assertEquals(2, passed.side.steps)
+        // Con eso puede llegar para la vieira que está justo después.
+        assertEquals(Asking.STAR, board(Tile.DUEL, ana.copy(square = last, coins = 8), leo, stars = listOf(1, 30)).walk(2).asking)
     }
 
     @Test
     fun shopsSellOneItem() {
-        val start = board(Tile.DUEL, ana.copy(square = 12, coins = 20), leo).let { it.copy(board = it.board.toMutableList().apply { this[14] = Tile.SHOP }) }
-        val shop = start.walk(4)
-        assertEquals(Phase.SHOP, shop.phase)
-        assertEquals(3, shop.shop.size)
-        assertSame(shop, shop.send("buy", (Item.entries - shop.shop.toSet()).first().name))
+        val start = board(Tile.DUEL, ana.copy(coins = 20), leo, special = mapOf(2 to Tile.SHOP))
+        val shop = start.walk(3)
+        assertEquals(Asking.SHOP to 3, shop.asking to shop.shop.size)
         val item = shop.shop.first()
-        val bought = shop.send("buy", item.name)
+        val bought = shop.act("ask" to "SHOP", "pick" to 0)
         assertEquals(listOf(item) to 20 - item.price, bought.side.items to bought.side.coins)
         assertEquals(Phase.MOVE, bought.phase)
         // En la última ronda ya no serviría de nada comprar.
-        assertEquals(Phase.LAND, start.copy(rounds = 1).walk(4).phase)
-        assertEquals(Phase.LAND, start.copy(sides = listOf(ana.copy(square = 12, coins = 2), leo)).walk(4).phase)
+        assertEquals(Phase.LAND, start.copy(rounds = 1).walk(3).phase)
+        assertEquals(Phase.LAND, start.copy(sides = listOf(ana.copy(coins = 1), leo)).walk(3).phase)
     }
 
     @Test
-    fun theWitchTakesCoinsOrStars() {
-        val start = board(Tile.DUEL, ana.copy(square = 35, coins = 30), leo.copy(coins = 20, stars = 2)).let { it.copy(awake = true, board = it.board.toMutableList().apply { this[EsmorgaMap.WITCH] = Tile.WITCH }) }
-        val witch = start.walk(1)
-        assertEquals(Phase.WITCH, witch.phase)
-        assertSame(witch, witch.send("rob", 0))
-        val robbed = witch.send("rob", 1)
-        assertTrue(20 - robbed.sides[1].coins in 4..9)
-        assertEquals(50 - WITCH_PRICE, robbed.coins.sum())
-        assertEquals(Phase.LAND, robbed.phase)
-        val stolen = witch.send("star", 1)
-        assertEquals(listOf(1, 1), stolen.sides.map { it.stars })
-        assertEquals(Phase.PRIZE to Phase.LAND, stolen.phase to stolen.send("arrived").phase)
-        assertEquals(30 - WITCH_STAR_PRICE, stolen.side.coins)
-        val poor = witch.copy(sides = listOf(witch.side.copy(coins = WITCH_STAR_PRICE - 1), witch.sides[1]))
-        assertSame(poor, poor.send("star", 1))
-
-        // Si no se le paga, se lo lleva de quien pasa. Dormida, no hace nada.
-        val cursed = witch.send("pass")
-        assertTrue(30 - cursed.side.coins in 4..9)
-        assertEquals(listOf(Event.CURSED), cursed.notes.map { it.event })
-        val starless = witch.copy(sides = listOf(witch.side.copy(coins = 0, stars = 1), witch.sides[1])).send("pass")
-        assertEquals(Triple(Phase.PRIZE, Event.STAR_LOST, 0), Triple(starless.phase, starless.notes.last().event, starless.side.stars))
-        val safe = witch.copy(sides = listOf(witch.side.copy(items = listOf(Item.SHIELD)), witch.sides[1])).send("pass")
-        assertEquals(30 to emptyList<Item>(), safe.side.coins to safe.side.items)
-        assertEquals(Phase.LAND, start.copy(awake = false).walk(1).phase)
-    }
-
-    @Test
-    fun theChestIsWorthTheRisk() {
-        val chest = board(Tile.CHEST, ana, leo).walk(1)
-        assertTrue(chest.side.coins - 10 in 3 * TILE_COINS..6 * TILE_COINS)
-        assertEquals(chest.side.coins - 10, chest.notes.last().amount)
+    fun theChestMakesYouStop() {
+        val start = board(Tile.DUEL, ana, leo, special = mapOf(2 to Tile.CHEST))
+        val chest = start.walk(3)
+        assertEquals(Asking.CHEST, chest.asking)
+        val full = chest.pick(Phrase.PLANT)
+        assertEquals(listOf(Phase.LAND, 2, 10 + CHEST_COINS, false), listOf(full.phase, full.side.square, full.side.coins, full.chest))
+        assertEquals(3, chest.pick(Phrase.LEAVE).path.single())
+        // Si se cae justo en ella no hay nada que pensar, y vacía no da nada.
+        assertEquals(10 + CHEST_COINS, start.walk(2).side.coins)
+        assertEquals(10, start.copy(chest = false).walk(2).side.coins)
+        assertEquals(Phase.LAND, start.copy(chest = false).walk(3).phase)
     }
 
     @Test
     fun coinTilesCountDoubleInTheLastRound() {
         assertEquals(13, board(Tile.COINS, ana, leo).walk(1).side.coins)
         assertEquals(16, board(Tile.COINS, ana, leo, rounds = 1).walk(1).side.coins)
-        val unlucky = board(Tile.LOSE, ana.copy(coins = 1), leo).walk(1)
-        assertEquals(0, unlucky.side.coins)
-        assertEquals(1, unlucky.side.badLuck)
+        assertEquals(0, board(Tile.LOSE, ana.copy(coins = 1), leo).walk(1).side.coins)
     }
 
     @Test
     fun oneItemIsUsedInEachTurn() {
-        val start = board(Tile.COINS, ana.copy(items = listOf(Item.CHOOSE, Item.ROB, Item.SHIELD)), leo.copy(coins = 5))
-        assertSame(start, start.use(Item.DOUBLE))
-        assertSame(start, start.use(Item.CHOOSE, "value", 11))
-        assertSame(start, start.use(Item.ROB, "target", 0))
-        assertSame(start, start.use(Item.SHIELD))
-        val robbed = start.use(Item.ROB, "target", 1)
+        val start = board(Tile.COINS, ana.copy(items = listOf(Item.STAFF, Item.GULL, Item.GARLIC)), leo.copy(coins = 5))
+        assertSame(start, start.use(Item.LIQUEUR))
+        assertSame(start, start.use(Item.STAFF, "value", 11))
+        assertSame(start, start.use(Item.GULL, "target", 0))
+        assertSame(start, start.use(Item.GARLIC))
+        val robbed = start.use(Item.GULL, "target", 1)
         assertEquals(listOf(15, 0), robbed.coins)
-        assertEquals(Phase.TURN to listOf(Item.CHOOSE, Item.SHIELD), robbed.phase to robbed.side.items)
-        assertSame(robbed, robbed.use(Item.CHOOSE, "value", 4))
+        assertEquals(Phase.TURN to listOf(Item.STAFF, Item.GARLIC), robbed.phase to robbed.side.items)
+        assertSame(robbed, robbed.use(Item.STAFF, "value", 4))
         assertEquals(Phase.MOVE, robbed.send("roll").phase)
-        assertEquals(2, board(Tile.COINS, ana.copy(items = listOf(Item.DOUBLE)), leo).use(Item.DOUBLE).dice.size)
-        // El taxi deja justo antes de la estrella, así que siempre se pasa por ella.
-        val taxi = board(Tile.COINS, ana.copy(items = listOf(Item.TAXI)), leo, stars = listOf(8, 33)).use(Item.TAXI)
-        assertEquals(7, taxi.side.square)
-        assertEquals(emptyList<Item>(), taxi.copy(sides = listOf(taxi.side.copy(items = listOf(Item.TAXI)), leo), used = false).usable)
+        val two = board(Tile.COINS, ana.copy(items = listOf(Item.LIQUEUR)), leo).use(Item.LIQUEUR)
+        assertEquals(2 to true, two.dice.size to two.rolling)
+        // El tractor deja justo antes de la vieira, así que siempre se pasa por ella.
+        val tractor = board(Tile.COINS, ana.copy(items = listOf(Item.TRACTOR)), leo, stars = listOf(4, 30)).use(Item.TRACTOR)
+        assertEquals(3, tractor.side.square)
+        assertEquals(emptyList<Item>(), tractor.copy(sides = listOf(tractor.side.copy(items = listOf(Item.TRACTOR)), leo), used = false).usable)
     }
 
     @Test
-    fun trapsAndSnailsWaitForTheirVictim() {
-        val start = board(Tile.DUEL, ana.copy(items = listOf(Item.TRAP, Item.SLOW)), Side(listOf(1), items = listOf(Item.CHOOSE)))
-        val set = start.copy(sides = listOf(start.side.copy(square = 3), start.sides[1])).use(Item.TRAP)
-        assertEquals(listOf(Trap(3, 0)), set.traps)
+    fun somePeppersAreHotAndSomeAreNot() {
+        val eaten = List(60) { board(Tile.DUEL, ana.copy(items = listOf(Item.PEPPERS)), leo).use(Item.PEPPERS) }
+        eaten.forEach {
+            val steps = it.left + it.path.size
+            assertEquals(if (it.notes.single().line == Phrase.PEPPER_MILD) it.dice.single() + PEPPER_STEPS else (it.dice.single() + 1) / 2, steps)
+        }
+        assertEquals(2, eaten.map { it.notes.single().line }.toSet().size)
+    }
+
+    @Test
+    fun gorseAndCowsWaitForTheirVictim() {
+        val start = board(Tile.DUEL, ana.copy(square = 2, items = listOf(Item.GORSE, Item.COWS, Item.GORSE)), Side(listOf(1), items = listOf(Item.STAFF)))
+        val set = start.use(Item.GORSE)
+        assertEquals(listOf(Trap(2, 0)), set.traps)
+        // Cada uno puede tener solo uno puesto.
+        assertEquals(listOf(Item.COWS), set.copy(used = false, sides = listOf(set.side.copy(square = 3), set.sides[1])).usable)
         val next = set.copy(current = 1, notes = emptyList(), used = false)
-        val caught = next.walk(4)
+        val caught = next.walk(3)
         assertEquals(listOf(10 + TRAP_COINS, 10 - TRAP_COINS), caught.coins)
         assertEquals(emptyList<Trap>(), caught.traps)
         // La ristra de ajos se gasta en su lugar.
-        val safe = next.copy(sides = listOf(next.sides[0], next.side.copy(items = listOf(Item.CHOOSE, Item.SHIELD)))).walk(4)
+        val safe = next.copy(sides = listOf(next.sides[0], next.side.copy(items = listOf(Item.STAFF, Item.GARLIC)))).walk(3)
         assertEquals(listOf(10, 10) to emptyList<Item>(), safe.coins to safe.side.items)
 
-        val slowed = start.use(Item.SLOW, "target", 1).copy(current = 1)
-        assertTrue(slowed.side.slowed)
-        repeat(20) { assertTrue(slowed.copy(used = false).send("roll").dice.single() in SlowFaces) }
-        assertEquals(false, slowed.send("roll").side.slowed)
+        val slowed = start.use(Item.COWS, "target", 1)
+        assertEquals(emptyList<Int>(), slowed.targets(Item.COWS))
+        val turn = slowed.copy(current = 1, used = false)
+        assertSame(turn, turn.use(Item.STAFF, "value", 4))
+        repeat(20) { assertTrue(turn.send("roll").dice.single() in 1..3) }
+        assertEquals(0, turn.send("roll").side.limit)
     }
 
     /** Partida en la que el bando 0 acaba la ronda y se elige minijuego. */
@@ -271,23 +290,16 @@ class EsmorgaTest {
 
     @Test
     fun surprisesChangeTheGame() {
-        val landed = board(Tile.SURPRISE, ana.copy(square = 4), leo.copy(square = 9, coins = 2))
-        fun after(surprise: Surprise) = landed.surprised(surprise, random)
-        assertTrue(after(Surprise.STAR_MOVES).stars.none { it in landed.stars })
-        assertEquals(listOf(13, 5), after(Surprise.RAIN).coins)
-        assertEquals(listOf(12, 0), after(Surprise.TAX).coins)
-        assertEquals(listOf(9, 3), after(Surprise.TREAT).coins)
-        assertEquals(listOf(9, 4), after(Surprise.SWAP).sides.map { it.square })
-        assertEquals(1, EsmorgaMap.way(after(Surprise.TAXI).side.square, landed.stars).size)
-        // Se tira otra vez sin que pase el turno, y se puede usar otro objeto.
-        val again = after(Surprise.AGAIN).copy(phase = Phase.LAND, tile = Tile.SURPRISE, used = true).send("next")
-        assertEquals(listOf(0, Phase.TURN, false), listOf(again.turn, again.phase, again.used))
-        assertEquals(1, after(Surprise.SWAP).copy(phase = Phase.LAND, tile = Tile.SURPRISE).send("next").turn)
+        val landed = board(Tile.SURPRISE, ana, leo.copy(coins = 2), stars = listOf(4, 30)).copy(phase = Phase.LAND, tile = Tile.SURPRISE)
+        assertEquals(listOf(13, 5), landed.surprised(Surprise.RAIN).coins)
+        assertEquals(listOf(12, 0), landed.surprised(Surprise.TAX).coins)
+        assertEquals(3, landed.surprised(Surprise.TRACTOR).side.square)
+        assertEquals(1, landed.surprised(Surprise.TRACTOR).send("next").turn)
     }
 
     @Test
     fun finalStarsCanChangeTheWinner() {
-        val last = board(Tile.COINS, ana.copy(stars = 1), leo.copy(coins = 30, wins = 1), rounds = 1, bonus = true).copy(phase = Phase.REWARD, turn = 1, current = 1, game = Game.BOMBA)
+        val last = board(Tile.COINS, ana.copy(stars = 1), leo.copy(wins = 1, steps = 9), rounds = 1, bonus = true).copy(phase = Phase.REWARD, turn = 1, current = 1, game = Game.BOMBA)
         val end = generateSequence(last) { it.send("next") }.first { it.phase == Phase.END }
         assertEquals(listOf(1), end.leaders)
         assertEquals(listOf(1, 2), end.sides.map { it.stars })
@@ -297,20 +309,209 @@ class EsmorgaTest {
     fun giftsAreCoinsWhenTheyWouldBeOfNoUse() {
         assertEquals(Tile.COINS to emptyList<Item>(), board(Tile.GIFT, ana, leo, rounds = 1).walk(3).let { it.tile to it.side.items })
         assertEquals(Tile.GIFT to 1, board(Tile.GIFT, ana, leo, rounds = 2).walk(3).let { it.tile to it.side.items.size })
-        assertEquals(Tile.COINS, board(Tile.GIFT, ana.copy(items = List(MAX_ITEMS + 1) { Item.CHOOSE }), leo).walk(3).tile)
+        assertEquals(Tile.COINS, board(Tile.GIFT, ana.copy(items = List(MAX_ITEMS + 1) { Item.STAFF }), leo).walk(3).tile)
+    }
+
+    /** Acaba la ronda [round] sin más. */
+    private fun Esmorga.endRound(round: Int = 1) = copy(phase = Phase.REWARD, tile = null, turn = round * sides.size - 1).send("next")
+
+    @Test
+    fun theBeachIsRichButTheTideRises() {
+        val beach = Land.CATEDRAIS.map.zone("praia")
+        val rich = beach.first { Land.CATEDRAIS.map.spots[it].tile == Tile.COINS }
+        val start = at(Land.CATEDRAIS, rich)
+        assertEquals(2 * TILE_COINS, start.copy(sides = listOf(start.side.copy(square = rich), leo)).tileCoins)
+        val calm = start.copy(sides = listOf(ana.copy(square = rich), leo)).endRound(1)
+        assertEquals(rich to 10, calm.side.square to calm.side.coins)
+        val tide = start.copy(sides = listOf(ana.copy(square = rich), leo)).endRound(3)
+        assertEquals(Phase.EVENT, tide.phase)
+        assertTrue(tide.side.square !in beach)
+        assertTrue(tide.notes.any { it.line == Phrase.TIDE && it.who == listOf(0) })
+        assertEquals(Phase.TURN to emptyList<Note>(), tide.send("arrived", tide.moves).let { it.phase to it.notes })
+    }
+
+    @Test
+    fun mussels() {
+        val batea = Land.AROUSA.map.places.first()
+        val start = at(Land.AROUSA, batea)
+        assertEquals(listOf(6, 6, 6, 6), start.endRound().pots)
+        assertEquals(10, start.endRound().pots.let { start.copy(pots = listOf(10, 9, 8, 7)).endRound().pots.max() })
+        val asked = start.walk(2)
+        assertEquals(Asking.BATEA, asked.asking)
+        val full = asked.pick(Phrase.PLANT)
+        assertEquals(listOf(14, 0, batea), listOf(full.side.coins, full.pots.first(), full.side.square))
+        assertEquals(14, start.walk(1).side.coins)
+    }
+
+    @Test
+    fun theLighthouseMovesAround() {
+        val map = Land.COSTADAMORTE.map
+        val cape = map.zone("cabo1").first { map.spots[it].tile != Tile.PLACE }
+        val start = at(Land.COSTADAMORTE, cape).copy(level = 1, pots = listOf(2), stars = listOf(cape))
+        assertEquals(CHEAP_STAR_PRICE, start.starPrice(cape))
+        assertEquals(1 to 2, start.walk(1).pick(Phrase.BUY_STAR).let { it.side.stars to it.side.coins })
+        val next = start.endRound()
+        assertEquals(2, next.level)
+        assertTrue(next.pots.single() in 0..1)
+        assertEquals(STAR_PRICE, next.starPrice(cape))
+        val keeper = at(Land.COSTADAMORTE, map.spots.indices.first { map.spots[it].tile == Tile.DEAL }).copy(level = 1, pots = listOf(2)).walk(2)
+        assertEquals(listOf(0) to 5, keeper.pick(Phrase.CAPE_0).let { it.pots to it.side.coins })
+        assertSame(keeper, keeper.pick(Phrase.CAPE_2))
+    }
+
+    @Test
+    fun theRiverDragsYou() {
+        val map = Land.MINO.map
+        val wet = map.zone("rio").first()
+        val start = at(Land.MINO, wet)
+        val dragged = start.copy(sides = listOf(ana.copy(square = wet), leo)).endRound()
+        assertEquals(map.ahead(wet, 3).last() to 10, dragged.side.square to dragged.side.coins)
+        assertEquals(0, dragged.sides[1].square)
+        val xacia = at(Land.MINO, map.spots.indices.first { map.spots[it].tile == Tile.DEAL }).walk(2).pick(Phrase.RIVER_PUSH, 1)
+        assertTrue(xacia.sides[1].square in map.zone("rio"))
+    }
+
+    @Test
+    fun theSummitHasItsOwnStar() {
+        val map = Land.ANCARES.map
+        val summit = map.places.single()
+        val start = at(Land.ANCARES, summit)
+        val bought = start.walk(3).pick(Phrase.BUY_STAR)
+        assertEquals(1 to 10 - CHEAP_STAR_PRICE, bought.side.stars to bought.side.coins)
+        assertTrue(summit in bought.stars)
+        // Para bajar en trineo hay que pagar. Sin dinero, toca andar.
+        val fork = bought.send("arrived")
+        assertEquals(Phase.FORK, fork.phase)
+        val sled = fork.routes.indexOfFirst { map.ride(summit, it) != null }
+        assertSame(fork, fork.send("path", sled))
+        val down = fork.copy(sides = listOf(fork.side.copy(coins = 5), leo)).send("path", sled)
+        assertEquals(Triple(Phase.MOVE, 1, 2), Triple(down.phase, down.left, down.side.coins))
+        assertTrue(map.ride(summit, down.path.single())!!.sled)
+        assertEquals(down.path.single(), down.send("arrived").side.square)
+    }
+
+    @Test
+    fun theDamOverflows() {
+        val map = Land.EZARO.map
+        val canyon = map.zone("canon").first()
+        val start = at(Land.EZARO, map.places.single()).let { it.copy(sides = listOf(it.side.copy(square = 0), leo.copy(square = canyon))) }
+        assertEquals(1, start.endRound().level)
+        val flood = start.copy(level = 3).endRound()
+        assertEquals(listOf(0, 10, 5), listOf(flood.level) + flood.coins)
+        // La compuerta solo se toca una vez por ronda, y si no se pasa a nadie le toca la riada.
+        val near = start.copy(level = 3, sides = listOf(start.side.copy(square = map.back(map.places.single(), 1)), start.sides[1]))
+        val lever = near.walk(2)
+        assertEquals(Asking.LEVER, lever.asking)
+        val lowered = lever.pick(Phrase.LOWER)
+        assertEquals(2 to true, lowered.level to lowered.moved)
+        assertEquals(Phase.LAND, near.copy(moved = true).walk(1).phase)
+    }
+
+    @Test
+    fun whatIsLostFallsIntoTheHole() {
+        val map = Land.BURATO.map
+        val hole = map.places.single()
+        val lose = map.spots.indices.first { map.spots[it].tile == Tile.LOSE }
+        assertEquals(9, at(Land.BURATO, lose).walk(1).pots.single())
+        val asked = at(Land.BURATO, hole).walk(1)
+        assertEquals(Asking.BURATO, asked.asking)
+        assertEquals(13 to 3, asked.pick(Phrase.HALF).let { it.side.coins to it.pots.single() })
+        val tries = List(60) { asked.pick(Phrase.ALL) }
+        assertEquals(setOf(16 to 0, 6 to 10), tries.map { it.side.coins to it.pots.single() }.toSet())
+    }
+
+    @Test
+    fun cowbellsCatchUp() {
+        val map = Land.LAZA.map
+        val bell = map.places.first()
+        val ahead = map.ahead(bell, 5).last()
+        val asked = at(Land.LAZA, bell, ana, leo.copy(square = ahead)).walk(3)
+        assertEquals(Asking.CATCH, asked.asking)
+        val caught = asked.pick(Phrase.CATCH)
+        assertEquals(listOf(ahead) to true, caught.path to caught.leap)
+        assertEquals(Phase.LAND, at(Land.LAZA, bell, ana, leo.copy(square = map.back(bell, 3))).walk(1).phase)
+    }
+
+    @Test
+    fun jumpsOneBonfireInEachTurn() {
+        val fire = Land.RIAZOR.map.places.first()
+        val asked = at(Land.RIAZOR, fire).walk(1)
+        assertEquals(Asking.FIRE, asked.asking)
+        assertEquals(12, asked.pick(Phrase.WARM).side.coins)
+        val jumped = asked.pick(Phrase.JUMP)
+        assertEquals(listOf(8, 3, true), listOf(jumped.side.coins, jumped.left + jumped.path.size, jumped.once))
+    }
+
+    @Test
+    fun theHolyCompanyWalks() {
+        val map = Land.TEIXIDO.map
+        val start = at(Land.TEIXIDO, map.places.first())
+        val from = map.spots.indices.first { spot -> map.ahead(spot, 4).let { way -> 0 !in way && way.none { it in map.places } } }
+        val met = start.copy(level = from, sides = listOf(ana.copy(square = map.ahead(from, 2).last()), leo.copy(square = map.places.first()))).endRound()
+        assertEquals(listOf(7, 10), met.coins)
+        assertEquals(map.ahead(from, 4), met.path)
+        // En un cruceiro no puede hacer nada, y por eso ofrece plantarse si anda cerca.
+        val cross = map.places.first()
+        val near = start.copy(level = map.back(cross, 1))
+        assertEquals(Asking.CROSS, near.walk(2).asking)
+        assertEquals(10, near.walk(2).pick(Phrase.PLANT).copy(phase = Phase.LAND).endRound().side.coins)
+        assertTrue(cross !in near.danger)
+    }
+
+    @Test
+    fun hotSprings() {
+        val pool = Land.TERMAS.map.places.first()
+        assertEquals(10 + 6, at(Land.TERMAS, pool).walk(4).pick(Phrase.PLANT).side.coins)
+        assertEquals(10 + 8, at(Land.TERMAS, pool).walk(9).pick(Phrase.PLANT).side.coins)
+        assertEquals(10 + 2, at(Land.TERMAS, pool).walk(1).side.coins)
+        val granny = Land.TERMAS.map.spots.indices.first { Land.TERMAS.map.spots[it].tile == Tile.DEAL }
+        assertEquals(14 to 5, at(Land.TERMAS, granny).walk(1).pick(Phrase.EAT).let { it.side.coins to it.side.limit })
+    }
+
+    @Test
+    fun theCocaSleepsOrCollects() {
+        val lair = Land.COCA.map.places.single()
+        val start = at(Land.COCA, lair)
+        val awake = start.copy(level = 1).walk(2)
+        assertEquals(6 to 16, awake.side.coins to awake.pots.single())
+        assertEquals(Phase.MOVE, awake.phase)
+        val asleep = start.copy(level = 0).walk(2)
+        assertEquals(22 to 0, asleep.side.coins to asleep.pots.single())
+        assertEquals(setOf(0, 1), List(40) { start.endRound().level }.toSet())
+    }
+
+    @Test
+    fun theWitchOnlyHelpsWhoeverPays() {
+        val spot = Land.ISLA.map.spots.indices.first { Land.ISLA.map.spots[it].tile == Tile.DEAL }
+        val witch = at(Land.ISLA, spot, ana.copy(coins = 30), leo.copy(coins = 5, stars = 1)).walk(1)
+        assertEquals(Asking.DEAL, witch.asking)
+        assertSame(witch, witch.pick(Phrase.CURSE))
+        assertEquals(listOf(31, 0), witch.pick(Phrase.CURSE, 1).coins)
+        val stolen = witch.pick(Phrase.CURSE_STAR, 1)
+        assertEquals(Triple(Phase.PRIZE, listOf(1, 0), 10), Triple(stolen.phase, stolen.sides.map { it.stars }, stolen.side.coins))
+        assertEquals(Phase.LAND, stolen.send("arrived").phase)
+        assertEquals(witch.sides, witch.pick(Phrase.LEAVE).sides)
+        val garlic = witch.copy(sides = listOf(witch.side, witch.sides[1].copy(items = listOf(Item.GARLIC)))).pick(Phrase.CURSE_STAR, 1)
+        assertEquals(1 to Phase.LAND, garlic.sides[1].stars to garlic.phase)
+    }
+
+    @Test
+    fun theOneWhoIsLastGetsSomeHelp() {
+        val helped = board(Tile.DUEL, ana.copy(coins = 20), leo).endRound(3)
+        assertEquals(listOf(20, 15), helped.coins)
+        val last = board(Tile.DUEL, ana, leo).endRound(5)
+        assertTrue(last.isLastRound && last.stars.size == 3)
     }
 
     /** Lo que tocaría alguien sin pensar. */
     private fun anything(game: Esmorga, random: Random): JSONObject {
-        val other = (game.sides.indices - game.current).random(random)
+        val other = game.rivals.random(random)
         val action = JSONObject()
         return when (game.phase) {
-            Phase.TURN -> game.usable.randomOrNull(random)?.takeIf { random.nextBoolean() }?.let { action.put("use", it.name).put("target", other).put("value", DieFaces.random(random)) } ?: action.put("roll", true)
-            Phase.MOVE, Phase.PRIZE -> action.put("arrived", game.moves)
-            Phase.FORK -> action.put("path", if (EsmorgaMap.toll(game.side.square, game.routes[1]) > game.side.coins) 0 else random.nextInt(2))
-            Phase.STAR -> action.put(if (random.nextInt(4) > 0) "buy" else "pass", true)
-            Phase.SHOP -> game.shop.filter { it.price <= game.side.coins }.randomOrNull(random)?.let { action.put("buy", it.name) } ?: action.put("pass", true)
-            Phase.WITCH -> if (game.sides[other].coins > 0 && random.nextBoolean()) action.put("rob", other) else action.put("pass", true)
+            Phase.TURN -> game.usable.randomOrNull(random)?.takeIf { random.nextBoolean() }?.let { action.put("use", it.name).put("target", other).put("value", game.faces.random(random)) } ?: action.put("roll", true)
+            Phase.MOVE, Phase.PRIZE, Phase.EVENT -> action.put("arrived", game.moves)
+            Phase.FORK -> action.put("path", game.routes.indices.filter { game.map.toll(game.side.square, game.routes[it]) <= game.side.coins }.random(random))
+            Phase.ASK -> game.ask.options.withIndex().filter { it.value.enabled }.random(random).let { (index, option) -> action.put("ask", game.asking!!.name).put("pick", index).put("rival", option.rivals.randomOrNull(random) ?: -1) }
             Phase.GAME -> action.put("play", random.nextInt(game.choices.size))
             else -> action.put("rival", other).put("play", true).put("next", true)
         }
@@ -321,32 +522,38 @@ class EsmorgaTest {
         var game = startEsmorga(List(players) { "J$it" }, options, random)
         var steps = 0
         while (game.phase != Phase.END) {
-            check(steps++ < 2000) { "No termina" }
+            check(steps++ < 3000) { "No termina" }
             check(game)
-            game = when (game.phase) {
+            val next = when (game.phase) {
                 Phase.MINI -> game.finishGame(List(players) { random.nextInt(0, 6) })
                 Phase.DUEL -> game.finishDuel(random.nextBoolean())
                 Phase.QUIZ -> game.finishQuiz(random.nextBoolean())
                 else -> game.act(decide(game), games, random)
             }
+            check(next !== game || Item.COWS in game.usable) { "Atascado en ${game.phase} ${game.asking} de ${game.land}" }
+            game = next
         }
         return game
     }
 
-    /** Juega partidas enteras al azar y comprueba que ni se atascan ni se rompen al mandarlas a otro móvil. */
+    /** Juega partidas enteras al azar en todos los mapas y comprueba que ni se atascan ni se rompen al mandarlas a otro móvil. */
     @Test
-    fun randomGamesAlwaysEnd() = repeat(300) { seed ->
+    fun randomGamesAlwaysEnd() = repeat(390) { seed ->
         val random = Random(seed)
         val players = 2 + seed % 9
-        val options = EsmorgaOptions(teams = esmorgaTeams(EsmorgaOptions(teams = seed % 5), players), rounds = 3 + seed % 4)
+        val options = EsmorgaOptions(Land.entries[seed % Land.entries.size], esmorgaTeams(EsmorgaOptions(teams = seed % 5), players), rounds = 3 + seed % 4)
+        val texts = RuntimeEnvironment.getApplication().resources
         val end = simulate(random, players, options, check = { game ->
             assertEquals(game, esmorgaFromJson(JSONObject(game.toJson().toString())))
-            assertTrue(game.sides.all { it.coins >= 0 && it.items.size <= MAX_ITEMS && it.square in EsmorgaMap.spots.indices })
-            assertEquals(2, game.stars.toSet().size)
+            assertTrue(game.sides.all { it.coins >= 0 && it.items.size <= MAX_ITEMS && it.square in game.map.spots.indices })
+            assertEquals(game.stars.size, game.stars.toSet().size)
+            assertTrue(game.stars.size in 2..4 && game.pots.all { it >= 0 })
             // Nadie se queda sin turno, tampoco tras los duelos y las preguntas de las últimas rondas.
             if (game.phase == Phase.TURN) assertEquals(game.turn % game.sides.size, game.current)
             if (game.phase == Phase.REWARD && game.tile != Tile.QUIZ) assertEquals(game.sides.size, game.gains.size)
             if (game.phase == Phase.LAND) assertEquals(game.tile == Tile.SURPRISE, game.surprise != null)
+            // Todo lo que se lee está bien escrito.
+            if (seed < 52) EsmorgaTexts(game, texts).let { says -> (says.notes + says.title + says.help + says.status + says.offers.map { it.name + it.help }).forEach { assertTrue(it, '%' !in it && "null" !in it) } }
         }) { anything(it, random) }
         assertEquals(options.rounds, end.round)
     }
@@ -355,9 +562,9 @@ class EsmorgaTest {
     @Test
     fun goodDecisionsWin() {
         val random = Random(1)
-        val games = 600
+        val games = 650
         val wins = (0 until games).sumOf {
-            val end = simulate(random, 4, EsmorgaOptions()) { game -> if (game.active == 0) esmorgaPlan(game, random) ?: anything(game, random) else anything(game, random) }
+            val end = simulate(random, 4, EsmorgaOptions(Land.entries[it % Land.entries.size])) { game -> if (game.active == 0) esmorgaPlan(game, random) ?: anything(game, random) else anything(game, random) }
             val side = end.sideOf[0]
             if (side in end.leaders) 1.0 / end.leaders.size else 0.0
         }

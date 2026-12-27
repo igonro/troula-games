@@ -316,6 +316,7 @@ class EsmorgaRoomTest {
         val room = EsmorgaRoom(
             start,
             RoomMinis.keys.toList(),
+            RuntimeEnvironment.getApplication().resources,
             createQuiz = { StarQuizRoom(names, it.active, it.side.members, Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No"))) },
         ) { RaceRoom(names, it.active) { "Carta" } }
         val random = Random(5)
@@ -349,7 +350,7 @@ class EsmorgaRoomTest {
                     assertEquals(game.phase, state().phase)
                     room.send(0, "next")
                 }
-                Esmorga.Phase.MOVE, Esmorga.Phase.PRIZE -> room.send(game.active, "arrived")
+                Esmorga.Phase.MOVE, Esmorga.Phase.PRIZE, Esmorga.Phase.EVENT -> room.send(game.active, "arrived")
                 else -> room.act(game.active, esmorgaPlan(game, random)!!)
             }
         }

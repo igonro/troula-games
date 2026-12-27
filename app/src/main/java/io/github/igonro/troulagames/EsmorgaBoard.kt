@@ -58,7 +58,7 @@ fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false, 
     val people = only.sortedBy { if (gains != null) -gains[it] else if (podium || game.sides.size > 4) game.placeOf(it) else 0 }.map { index ->
         val side = game.sides[index]
         val name = if (game.teams) side.members.joinToString(" + ") { game.names[it] } else game.sideName(index)
-        Standing(name, "⭐${side.stars} 💰${side.coins}", if (podium) game.placeOf(index) else 0, index, gain = gains?.get(index) ?: 0)
+        Standing(name, "🐚${side.stars} 🌰${side.coins}", if (podium) game.placeOf(index) else 0, index, gain = gains?.get(index) ?: 0)
     }
     Scores(ScreenBuilder().apply { scores("", people, podium, limit = if (podium) 3 else 4) }.build().getJSONArray("ui").getJSONObject(0), "esmorga")
 }
@@ -106,7 +106,7 @@ private fun SideChip(game: Esmorga, index: Int, modifier: Modifier) {
         Face(portraitOf(game.names[side.members.first()]), sideColor(index), 26.dp)
         val size = with(LocalDensity.current) { 12.dp.toSp() }
         Column(Modifier.weight(1f)) {
-            listOf("⭐${side.stars}", "💰${side.coins}").forEach { PixelText(it, color = Color.White, fontSize = size, lineHeight = size * 1.25f, fontWeight = FontWeight.Bold, softWrap = false) }
+            listOf("🐚${side.stars}", "🌰${side.coins}").forEach { PixelText(it, color = Color.White, fontSize = size, lineHeight = size * 1.25f, fontWeight = FontWeight.Bold, softWrap = false) }
         }
     }
 }
@@ -114,7 +114,7 @@ private fun SideChip(game: Esmorga, index: Int, modifier: Modifier) {
 @Composable
 private fun sideSays(game: Esmorga, index: Int): String {
     val side = game.sides[index]
-    return "${game.placeOf(index)}.º ${game.sideName(index)}, ⭐ ${side.stars}, 💰 ${side.coins}. " + side.items.map { stringResource(it.title) }.joinToString(", ")
+    return "${game.placeOf(index)}.º ${game.sideName(index)}, 🐚 ${side.stars}, 🌰 ${side.coins}. " + side.items.map { stringResource(it.title) }.joinToString(", ")
 }
 
 /** Todos, en el orden en que les toca, con su puesto, lo que tienen y sus objetos. */
@@ -137,7 +137,7 @@ private fun SidesDialog(game: Esmorga, onClose: () -> Unit) = AlertDialog(
                     Face(portraitOf(game.names[side.members.first()]), sideColor(index), 34.dp)
                     Column(Modifier.weight(1f)) {
                         Text(game.sideName(index), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
-                        PixelText("⭐${side.stars}  💰${side.coins}  " + side.items.joinToString(" ") { it.icon }, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
+                        PixelText("🐚${side.stars}  🌰${side.coins}  " + side.items.joinToString(" ") { it.icon }, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
                     }
                     Place(game.placeOf(index))
                 }
