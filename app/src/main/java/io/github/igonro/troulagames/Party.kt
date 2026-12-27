@@ -29,6 +29,7 @@ class Party(private val application: Application) : ViewModel() {
 
     /** Palabras que escriben los bots. Se leen la primera vez que hacen falta. */
     private val spareWords by lazy { decks.themed(emptySet()).map(::cardTitle).distinct() }
+    private val defaultCharacters by lazy { exampleCharacters(application) }
     fun botWords() = spareWords
 
     /** Partida que se juega pasando este móvil, si es de uno de los juegos de [Tables]. */
@@ -64,7 +65,7 @@ class Party(private val application: Application) : ViewModel() {
     private fun openRoom(handover: Handover) {
         leaveRoom()
         expectVoice(handover.access)
-        val host = HostRoom(settings.profile, handover = handover) { webFile(application, it) }
+        val host = HostRoom(settings.profile, handover = handover, botCharacters = defaultCharacters) { webFile(application, it) }
         host.onHandedOver = ::follow
         room = host
         if (canUseLocalNetwork(application)) announcement = RoomAnnouncement(application, settings.profile.name)

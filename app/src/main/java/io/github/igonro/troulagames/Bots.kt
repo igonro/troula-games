@@ -8,8 +8,17 @@ import org.json.JSONObject
 
 private val BotNames = listOf("Lola", "Pepe", "Rocío", "Manolo", "Carmen", "Paco", "Lucía", "Toño", "Marta", "Xoán", "Nuria", "Chema", "Elena", "Iker", "Sara", "Rafa", "Alba", "Uxía", "Quique")
 
-/** Nombre para otro bot, que se distinga a simple vista de las personas. */
-fun botName(taken: List<String>) = (BotNames.asSequence() + generateSequence(1) { it + 1 }).map { "Bot $it" }.first { it !in taken }
+/** Perfil de un bot nuevo: un personaje predefinido al azar que no repita nombre ni aspecto, o uno de reserva si se acaban. */
+fun botProfile(taken: List<Profile>, characters: List<Character> = emptyList(), random: Random = Random): Profile {
+    val names = taken.map { it.name.lowercase() }.toSet()
+    val looks = taken.map { it.avatar.visible }.toSet()
+    characters.filter { "Bot ${it.name}".lowercase() !in names && it.look.visible !in looks }
+        .takeIf { it.isNotEmpty() }
+        ?.random(random)
+        ?.let { return Profile("Bot ${it.name}", it.look) }
+    val name = (BotNames.shuffled(random).asSequence() + generateSequence(1) { it + 1 }).map { "Bot $it" }.first { it.lowercase() !in names }
+    return Profile(name, Avatar.random(random))
+}
 
 /** Por si no hay mazos a mano. */
 private val SpareWords = listOf("Casa", "Perro", "Playa", "Tortilla", "Guitarra", "Bicicleta", "Montaña", "Paraguas", "Reloj", "Pulpo", "Tren", "Sol")

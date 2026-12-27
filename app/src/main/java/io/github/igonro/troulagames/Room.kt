@@ -181,6 +181,8 @@ class HostRoom(
     private val port: Int = ROOM_PORT,
     /** Con esto se sigue con la sala de otro. */
     handover: Handover? = null,
+    /** Personajes predefinidos originales entre los que elegir los bots. */
+    private val botCharacters: List<Character> = emptyList(),
     /** Archivos para quien entra desde el navegador. */
     private val webFile: (path: String) -> WebFile? = { null },
 ) : Room() {
@@ -438,7 +440,7 @@ class HostRoom(
     }
 
     private fun seatBot() {
-        members += Member("bot${++botCount}", Profile(botName(members.map { it.name })), null, bot = true)
+        members += Member("bot${++botCount}", botProfile(members.map { it.profile }, botCharacters), null, bot = true)
     }
 
     /** Quita un bot que no esté jugando. */

@@ -80,7 +80,9 @@ class RoomTest {
         host.addBot { listOf("Tortilla") }
         host.addBot { listOf("Tortilla") }
         host.removeBot(3)
-        waitFor("Leo ve al bot") { names(leo) == listOf("Ana", "Leo", "Bot Lola") }
+        waitFor("Leo ve al bot") { names(leo)?.size == 3 && names(leo)?.take(2) == listOf("Ana", "Leo") }
+        val bot = names(leo)!!.last()
+        assertTrue(bot.startsWith("Bot "))
         assertTrue(leo.state!!.players.last().bot && leo.state!!.players.last().online)
 
         host.start(Game.TELEFONO) { TelefonoRoom(it) }
@@ -92,7 +94,7 @@ class RoomTest {
         waitFor("vuelve a la suya") { host.state?.you == 0 }
 
         host.endGame()
-        waitFor("el bot sigue en la sala") { names(leo) == listOf("Ana", "Leo", "Bot Lola") && leo.state?.game == null }
+        waitFor("el bot sigue en la sala") { names(leo) == listOf("Ana", "Leo", bot) && leo.state?.game == null }
     }
 
     @Test
@@ -266,5 +268,28 @@ class RoomTest {
         assertEquals(Access.PUBLIC, next!!.access)
         assertEquals(listOf("Leo", "Sol"), next.state!!.players.filter { !it.bot }.map { it.name })
         assertEquals(1, next.state!!.players.count { it.bot })
+    }
+
+    @Test
+    fun botsPickRandomUniquePresetsExcludingUsedLooks() {
+        val presets = listOf(
+            Character("Xoel", Avatar.of("Xoel")),
+            Character("Kai", Avatar.of("Kai")),
+            Character("Sabela", Avatar.of("Sabela")),
+        )
+        val taken = mutableListOf(Profile("Yo", presets[1].look))
+        val random = kotlin.random.Random(7)
+        val first = botProfile(taken, presets, random)
+        taken += first
+        val second = botProfile(taken, presets, random)
+        taken += second
+
+        val picked = listOf(first, second)
+        assertEquals(setOf("Bot Xoel", "Bot Sabela"), picked.map { it.name }.toSet())
+        assertEquals(setOf(presets[0].look, presets[2].look), picked.map { it.avatar }.toSet())
+
+        val fallback = botProfile(taken, presets, random)
+        assertTrue(fallback.name.startsWith("Bot "))
+        assertTrue(fallback.name !in taken.map { it.name })
     }
 }
