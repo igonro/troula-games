@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Troula Games</title>
-<meta name="description" content="Juegos de fiesta en grupo, cada uno con su móvil y sin instalar nada.">
+<meta name="description" content="Juegos de fiesta para jugar con amigos y familia, cada uno con su móvil. Sin instalar nada.">
 <meta name="theme-color" content="#150938">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="¡Vente a jugar a Troula Games!">
@@ -193,7 +193,7 @@ function showRooms() {
   none('Buscando salas…')
   let ready = false
   let count = 0
-  const explain = () => none(count ? '' : ready ? 'No hay salas públicas ahora mismo. Crea una desde la aplicación.' : 'No se puede conectar. Comprueba que tienes internet.')
+  const explain = () => none(count ? '' : ready ? 'Ahora mismo no hay ninguna. Crea la primera desde la aplicación.' : 'No se puede conectar. Comprueba que tienes internet.')
   setTimeout(explain, PATIENCE)
   Troula.search({ mailbox, emit: (type, _, text) => {
     if (type === 'ready') { ready = !!text; return }
@@ -231,7 +231,7 @@ if (code) {
 } else if (location.hash.length > 1) {
   home('Falta un trozo del enlace', 'Pide que te lo envíen otra vez y ábrelo entero.')
 } else {
-  home('Troula Games', 'Juegos de fiesta juntos o a distancia. El anfitrión crea la sala en la aplicación y los demás entran con un enlace, sin instalar nada.')
+  home('Troula Games', 'Juegos de fiesta para jugar con amigos y familia, juntos o a distancia. El anfitrión crea la sala con la aplicación y los demás entran con un enlace, sin instalar nada.')
   showRooms()
 }
 addEventListener('hashchange', () => location.reload())

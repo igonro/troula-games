@@ -3012,7 +3012,7 @@ function pilesPiece(it, act, state) {
 const casePiece = it => h('div', { class: 'casefile' }, h('b', { class: 'tab' }, it.number),
   h('div', { class: 'folder' + (it.stamp ? ' closed' : '') },
     h('div', { class: 'casepage' }, h('h2', null, it.title), h('p', null, it.text),
-      it.solution && h('div', { class: 'secretly' }, h('b', null, it.stamp ? 'Lo que pasó' : 'Solo para ti'), h('p', null, it.solution))),
+      it.solution && h('div', { class: 'secretly' }, h('b', null, it.stamp ? 'Lo que pasó' : '🤫 CONFIDENCIAL. Solo para ti'), h('p', null, it.solution))),
     it.clues.map(clue => h('p', { class: 'clue' }, '🔎 ' + clue)),
     h('svg', { class: 'clip', viewBox: '0 0 14 40', 'aria-hidden': 'true' }, h('rect', { x: 1.5, y: 1.5, width: 11, height: 37, rx: 5.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 3 }), h('rect', { x: 4.5, y: 8, width: 5, height: 24, rx: 2.5, fill: 'none', stroke: '#6E7885', 'stroke-width': 2.4 })),
     it.stamp && h('div', { class: 'sealed' + (it.good ? ' good' : ''), key: it.stamp }, it.stamp, it.stars > 0 && h('small', null, '⭐'.repeat(it.stars)))))

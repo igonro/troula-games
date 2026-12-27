@@ -78,7 +78,7 @@ val Tables: Map<Game, TableSpec> = mapOf(
         1..15,
         variants = listOf("Normal", "Loco"),
         extra = "Última ronda doble",
-        help = "Loco: bolas de dos en dos y premio por dos líneas.",
+        help = "En Loco salen las bolas de dos en dos y también se cantan dos líneas.",
     ) { names, options, _, _ ->
         BingoRoom(names, options.rounds, options.seconds, crazy = options.variant == 1, options.history, doubleLast = options.extra)
     },
@@ -88,7 +88,7 @@ val Tables: Map<Game, TableSpec> = mapOf(
         R.string.matches,
         variants = listOf("Rápida", "Clásica"),
         extra = "Los unos valen por cualquier número",
-        help = "Rápida: 3 dados. Clásica: 5 dados.",
+        help = "En la rápida empezáis con 3 dados y en la clásica, con 5.",
         short = null,
     ) { names, options, _, _ -> DadosRoom(names, options.rounds, dice = if (options.variant == 0) 3 else 5, wild = options.extra) },
     Game.MALETA to TableSpec(TableOptions(rounds = 5), 1..15, short = TableOptions(rounds = 3)) { names, options, _, _ -> MaletaRoom(names, options.rounds) },
@@ -107,7 +107,7 @@ val Tables: Map<Game, TableSpec> = mapOf(
     },
     Game.ROSCO to TableSpec(
         variants = listOf("Corto", "Completo"),
-        help = "Corto: 12 letras (1 min). Completo: 25 letras (2 min 10 s).",
+        help = "En el corto son 12 letras y un minuto por persona. En el completo, 25 letras y algo más de dos minutos.",
     ) { names, options, decks, _ ->
         val cards = decks.sections(R.raw.rosco)
         // Basta con recordar las respuestas. Guardar también las definiciones ocuparía mucho.
@@ -120,7 +120,7 @@ val Tables: Map<Game, TableSpec> = mapOf(
     Game.DETECTIVE to TableSpec(TableOptions(rounds = 3), 1..15, R.string.cases, short = null) { names, options, decks, _ ->
         DetectiveRoom(names, options.rounds) { decks.draw("detective", decks.cards(R.raw.detective), 1) { it.substringBefore('|') }.first() }
     },
-    Game.HOUSTON to TableSpec(variants = listOf("Normal", "Con calma"), help = "Con calma: 50 % más de tiempo.", short = null) { names, options, _, _ -> HoustonRoom(names, calm = options.variant == 1) },
+    Game.HOUSTON to TableSpec(variants = listOf("Normal", "Con calma"), help = "Con calma tenéis un 50 % más de tiempo.", short = null) { names, options, _, _ -> HoustonRoom(names, calm = options.variant == 1) },
     Game.PRINGA to TableSpec(TableOptions(rounds = 3), 1..10) { names, options, _, _ -> PringaRoom(names, options.rounds) },
     Game.LINCE to TableSpec(TableOptions(rounds = 15), 5..30, R.string.cards, short = TableOptions(rounds = 10)) { names, options, _, _ -> LinceRoom(names, options.rounds) },
     Game.ABORDAJE to TableSpec(short = null) { names, _, _, _ -> AbordajeRoom(names) },

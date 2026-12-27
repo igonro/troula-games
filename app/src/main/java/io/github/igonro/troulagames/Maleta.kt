@@ -177,7 +177,7 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         if (turn == CARDS - 1) {
             hint("¡La siguiente es la alarma, seguro!")
         } else if (round == 1 && turn == 1) {
-            hint("Alarma entre la 2 y la $CARDS. Quien siga dentro lo pierde todo.")
+            hint("La alarma está entre la 2 y la $CARDS. Quien siga dentro cuando salga lo pierde todo.")
         }
         secret(tips[player])
         if (round == 1 && turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")

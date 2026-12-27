@@ -74,7 +74,7 @@ class OndaRoom(names: List<String>, rounds: Int, random: Random = Random, privat
             return
         }
         sound(if (pairs.indexOfFirst { player in it } in matched) "hit" else "foul", "solved$round")
-        if (player == 0) hint("Toca una pareja para dar su coincidencia por buena o quitarla.")
+        if (player == 0) hint("¿Dos respuestas querían decir lo mismo? Toca la pareja para darla por buena o quitarla.")
         options(
             pairs.mapIndexed { index, pair ->
                 Cell("${pair.names()} · ${scores[pair.first()]}", if (player == 0) act("pair" to index) else null, mark = if (index in matched) Mark.RIGHT else Mark.NONE, sub = pair.joinToString(" / ") { answers[it] ?: "—" })

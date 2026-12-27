@@ -68,7 +68,7 @@ private val Solos = mapOf(
         val answers = (listOf(count) + (count - 3..count + 3).filter { it != count && it > 0 }.shuffled(random).take(3)).sorted()
         Challenge({ it.ms() + if (it.optBoolean("right")) 0 else 2 * MISS_MS }) {
             frame(4000) {
-                hint("Memoriza cuántos hay de cada uno.")
+                hint("¡Memoriza! Te preguntaremos cuántos había de uno.")
                 grid(5, cells.map { Cell(it) })
             }
             big("¿Cuántos ${things[0]} había?")
@@ -126,7 +126,7 @@ private val Solos = mapOf(
                     stopwatch(second, target)
                 }
             }
-            hint("Cuenta mentalmente y para en el $target")
+            hint("Sigue contando mentalmente y párate en el $target")
             stopwatch(-1, target, act("stop" to true))
             main("¡Parar!", act("stop" to true))
         }
@@ -136,7 +136,7 @@ private val Solos = mapOf(
         Challenge({ it.optInt("cash").coerceIn(0, steps * 5) }) {
             for (value in 1..steps) {
                 frame(280) {
-                    hint("Cobra antes de que se triture")
+                    hint("El premio sube hasta que la máquina lo tritura")
                     shredder("${value * 5}", value, false)
                     main("¡Cobrar ya!", act("cash" to value * 5))
                 }
@@ -229,7 +229,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
             val best = standing().max()
             results(player)
             if (!onePhone && mine.size == challenges.size) hint(lastRound(player))
-            if (!spec.prize) hint(if (spec.aim) "Desviación total de cada uno." else "Gana el menor tiempo (los fallos suman segundos).")
+            if (!spec.prize) hint(if (spec.aim) "Es lo que se ha desviado cada uno en total." else "Gana el tiempo más corto. Cada fallo suma segundos.")
             sound(if (standing()[player] == best) "hit" else "pass", "solo")
             if (player == 0) main("Continuar", act("next" to true)) else note("${names[0]} continúa cuando estéis listos.")
             return
@@ -238,7 +238,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         val failed = failed(player)
         if (mine.size == challenges.size) {
             hint(lastRound(player))
-            display(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Desviación total" else "Tiempo total (con fallos)")
+            display(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
             if (onePhone) main("Listo", act("seen" to true))
             return
         }
@@ -336,13 +336,13 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
         if (player != holder) {
             wait("${names[holder]} tiene la patata")
             corro(names.indices.map { Standing(names[it], if (it == holder) "🥔" else "", 0, it, it == player && !onePhone) }, "🔥", holder)
-            hint("Atento: puede tocarte en cualquier momento.")
+            hint("Puede tocarte en cualquier momento. ¡Atentos!")
             return
         }
         you(if (onePhone) "¡${names[holder]} tiene la patata!" else "¡Tienes la patata!")
         sound(if (missed) "foul" else "tick", passes)
         big("Busca $target y pásala")
-        if (missed) hint("Ese no era. Busca este.")
+        if (missed) hint("¡Ese no era! Ahora busca este.")
         grid(4, cells.map { Cell(it, act("right" to (it == target))) })
     }
 

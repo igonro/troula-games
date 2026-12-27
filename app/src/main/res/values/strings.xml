@@ -15,7 +15,7 @@
     <string name="home_games">Juegos</string>
     <string name="home_minis">Minijuegos</string>
     <string name="home_one_phone_only">Solo con un móvil</string>
-    <string name="home_none">No hay juegos con estos filtros.</string>
+    <string name="home_none">No hay juegos con estos filtros. Prueba a quitar alguno.</string>
     <string name="style_words">Palabras y creatividad</string>
     <string name="style_quiz">Preguntas</string>
     <string name="style_bluff">Engaño y faroles</string>
@@ -69,7 +69,7 @@
     <string name="lobby_host">Anfitrión</string>
     <string name="lobby_waiting">Aquí aparecerán los demás cuando entren.</string>
     <string name="lobby_add_bot">Añadir bot</string>
-    <string name="lobby_bots_help">Añade bots para probar los juegos. Juegan solos.</string>
+    <string name="lobby_bots_help">¿No hay nadie más? Añade bots para ver cómo es cada juego. Juegan solos en este móvil.</string>
     <string name="lobby_bots_skip">Con bots no salen juegos de dibujar o hablar.</string>
     <string name="view_as_bot">Ves la pantalla de %1$s y juegas por él</string>
     <string name="view_as_back">Volver a la tuya</string>
@@ -85,7 +85,7 @@
     <string name="lobby_link_help">Escanea el código o abre el enlace. No hace falta instalar nada.</string>
     <string name="lobby_send_link">Enviar enlace</string>
     <string name="lobby_message">¡Vente a jugar a Troula Games! Entra en mi sala desde aquí, sin instalar nada: %1$s</string>
-    <string name="lobby_call">Si jugáis a distancia, haced una llamada de grupo para hablar.</string>
+    <string name="lobby_call">¿No estáis juntos? Haced también una llamada de grupo para hablar y reíros.</string>
     <string name="lobby_someone_offline">¿Alguien no tiene internet?</string>
     <string name="lobby_offline">No hemos podido conectar por internet. Podéis jugar si estáis en el mismo wifi o compartís la zona wifi de un móvil.</string>
     <string name="lobby_page_failed">Tu página web no responde y se usa la normal. Puedes revisarla en Ajustes → Avanzado.</string>
@@ -102,7 +102,7 @@
     <string name="lobby_no_network">Sin conexión. Conéctate a internet para invitar a cualquiera, o al mismo wifi (o zona wifi) para jugar en local.</string>
     <string name="join_title">Unirse a una sala</string>
     <string name="join_empty">Buscando salas cercanas…</string>
-    <string name="join_empty_hint">Aquí aparecen las salas de este wifi.</string>
+    <string name="join_empty_hint">Pide a alguien que cree una. Aquí aparecen las de este mismo wifi.</string>
     <string name="join_room">Sala de %1$s</string>
     <string name="join_manual">Pega el enlace de invitación o la dirección de la sala.</string>
     <string name="join_address">Enlace o dirección</string>
@@ -210,7 +210,7 @@
     <string name="finder_create">Crear una sala pública</string>
     <string name="finder_searching">Buscando salas…</string>
     <string name="finder_empty">Ahora mismo no hay ninguna sala pública</string>
-    <string name="finder_empty_hint">Crea una y saldrá aquí.</string>
+    <string name="finder_empty_hint">Crea tú la primera y saldrá aquí para todo el mundo.</string>
     <string name="finder_offline">No se ha podido conectar por internet</string>
     <string name="finder_choosing">Eligiendo juego</string>
     <string name="finder_playing">Jugando a %1$s</string>

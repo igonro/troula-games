@@ -96,7 +96,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
         if (solved > 0) cheer("end")
         case(
             "ARCHIVO", if (closed == 0) "Fin de la partida" else "Habéis resuelto $solved de $closed",
-            if (closed == 0) "" else "⭐ $total de ${closed * STARS}\n" + if (total == closed * STARS) "Pleno de estrellas." else "Cada caso da 3 estrellas. Se pierde una por pista, y todas si os rendís.",
+            if (closed == 0) "" else "⭐ $total de ${closed * STARS}\n" + if (total == closed * STARS) "¡Sherlock Holmes estaría orgulloso!" else "Cada caso da 3 estrellas. Se pierde una por pista, y todas si os rendís.",
             stamp = "CERRADO", good = solved > 0,
         )
     }

@@ -143,7 +143,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
             you("Decididlo entre todos")
             grid(HAND, listOf(Cell("", blank = true), Cell("", blank = true), Cell("${drop.letter}")), look = "tile")
             speech(names[drop.player], drop.player, "¡Vale!", "«${drop.category}»")
-            hint("${names[accuser]} protesta. Si valía, suma una letra; si no, ${names[drop.player]} la recupera y suma otra.")
+            hint("${names[accuser]} dice que no vale. Si valía, ${names[accuser]} se lleva una letra más. Si no, ${names[drop.player]} la recupera y se lleva otra.")
             button("No vale", act("valid" to false))
             main("Sí vale", act("valid" to true))
             return
@@ -152,7 +152,7 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
         when {
             hand.isEmpty() -> wait("¡Te has quedado sin letras!")
             empty -> wait("${names[hands.indexOfFirst { it.isEmpty() }]} se queda sin letras. ¿Vale la última?")
-            else -> you("Di una palabra de la categoría y toca su inicial")
+            else -> you("¡Todos a la vez! Di una palabra y toca su inicial")
         }
         if (moves > 0) sound(if (drop?.player == player) "hit" else "tick", moves)
         card(category, color = Game.SUELTALA.color)

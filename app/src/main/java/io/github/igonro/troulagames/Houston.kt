@@ -90,7 +90,7 @@ private class Cables(random: Random, ship: Ship) : HoustonModule("✂️", "Cabl
 
     override val pages = Paint.entries.map { paint ->
         Page("Cables ${paint.plural}") {
-            hint("Pregunta las marcas de cada cable ${paint.title}. Puede haber varios.")
+            hint("Pregunta qué marcas tiene cada cable ${paint.title}. Puede haber que cortar varios.")
             panel("", listOf("Sin marcas", "⭐ Solo estrella", "💡 Solo bombilla", "⭐💡 Las dos").zip(rules.getValue(paint)).flatMap { (marks, rule) -> listOf(Line(marks, strong = true), Line("➡️ ${rule.text}")) })
         }
     }
@@ -135,7 +135,7 @@ private class Signals(random: Random) : HoustonModule("Ω", "Signos") {
     override val pages = lists.chunked(2).mapIndexed { index, pair ->
         val first = index * 2 + 1
         Page("Signos: listas $first y ${first + 1}") {
-            hint("Busca la lista con los cuatro signos. Debe pulsarlos de arriba abajo.")
+            hint("Solo una lista del manual tiene los cuatro signos. Que los toque en el orden de esa lista, de arriba abajo.")
             grid(2, listOf(Cell("Lista $first", color = Paint.BLUE.color), Cell("Lista ${first + 1}", color = Paint.BLUE.color)) + pair[0].zip(pair[1]).flatMap { (a, b) -> listOf(Cell(a), Cell(b)) }, thin = true)
         }
     }
@@ -150,7 +150,7 @@ private class Signals(random: Random) : HoustonModule("Ω", "Signos") {
     override fun answer() = act("sign" to order[done])
 
     override fun ScreenBuilder.panel() {
-        hint("Describe los signos para que te digan el orden.")
+        hint("Describe los signos. Te dirán en qué orden hay que pulsarlos.")
         grid(2, shown.map { sign -> (sign in order.take(done)).let { Cell(sign, if (it) null else act("sign" to sign), mark = if (it) Mark.RIGHT else Mark.NONE) } }, look = "keys")
     }
 }
@@ -205,7 +205,7 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
 
     override val pages = charts.shuffled(random).mapIndexed { index, chart ->
         Page("Asteroides: mapa ${index + 1}") {
-            hint("Usa el mapa con los dos satélites 🛰️ en el mismo sitio. Guíalo casilla a casilla sin diagonales ni choques.")
+            hint("Solo vale el mapa que tiene los dos satélites 🛰️ donde los ve el astronauta. Guíalo casilla a casilla, sin ir en diagonal ni chocar.")
             grid(SPACE, List(SPACE * SPACE) {
                 when (it) {
                     in chart.rocks -> Cell("☄️", color = Paint.RED.color, says = "${spot(it)}, asteroide")
@@ -230,7 +230,7 @@ private class Asteroids(random: Random) : HoustonModule("☄️", "Asteroides") 
     }
 
     override fun ScreenBuilder.panel() {
-        hint("Lleva 🚀 de ${spot(ship)} a ${spot(goal)} 🏁. Di dónde están los satélites 🛰️ y muévete solo por donde te indiquen.")
+        hint("Lleva la nave 🚀 de ${spot(ship)} a ${spot(goal)} 🏁. Hay asteroides que tú no ves: di dónde están los satélites 🛰️ y ve solo por donde te digan.")
         grid(SPACE, List(SPACE * SPACE) { cell ->
             val go = if (cell in beside(ship)) act("to" to cell) else null
             when (cell) {
@@ -260,11 +260,11 @@ private class Radio(random: Random) : HoustonModule("📻", "Radio", hard = true
 
     override val pages = listOf('A'..'M', 'N'..'Z').map { letters ->
         Page("Morse: de la ${letters.first} a la ${letters.last}") {
-            hint("Busca las letras dictadas. El resto está en la otra página de morse.")
+            hint("Busca las letras que te dicten. Las que falten las tiene la otra página de morse.")
             grid(2, letters.map { Cell("$it   ${Morse[it - 'A']}") }, thin = true)
         }
     } + Page("Radio: frecuencias") {
-        hint("Descifra la palabra en morse y dile su frecuencia.")
+        hint("Primero hay que descifrar la palabra con las páginas de morse. Después, que toque su frecuencia.")
         grid(2, words.flatMap { listOf(Cell(it, color = Paint.BLUE.color), Cell(tunes.getValue(it))) }, thin = true)
     }
 
@@ -272,7 +272,7 @@ private class Radio(random: Random) : HoustonModule("📻", "Radio", hard = true
     override fun answer() = act("tune" to tunes.getValue(word))
 
     override fun ScreenBuilder.panel() {
-        hint("Dicta puntos y rayas; luego sintoniza la frecuencia.")
+        hint("Di cada letra con puntos y rayas. Después, sintoniza la frecuencia que te digan.")
         display(word.toList().joinToString("   ") { Morse[it - 'A'].replace(" ", "") }, "Mensaje recibido, ${word.length} letras")
         grid(3, offered.map { Cell(it, act("tune" to it), sub = "MHz") }, look = "keys")
     }
@@ -308,11 +308,11 @@ private class BigButton(random: Random, private val ship: Ship) : HoustonModule(
 
     override val pages = Paint.entries.chunked(2).map { paints ->
         Page("Botones ${paints.joinToString(" y ") { it.plural }}") {
-            hint("Pregunta color y texto. La letra indica el procedimiento en otra página.")
+            hint("Pregunta de qué color es y qué pone. La letra es su procedimiento, que está en otra página.")
             grid(3, listOf(Cell("Pone…")) + paints.map { Cell(it.title, color = it.color) } + labels.flatMap { label -> listOf(Cell(label)) + paints.map { Cell("${'A' + procedure(it, label)}") } }, flat = true)
         }
     } + Page("Botones: procedimientos") {
-        hint("La letra viene de las páginas de botones.")
+        hint("La letra sale de las páginas de botones, según el color y lo que pone.")
         panel("Cuántas veces se pulsa", procedures.mapIndexed { index, it -> Line("${'A' + index}. ${it.text}") })
     }
 
@@ -326,7 +326,7 @@ private class BigButton(random: Random, private val ship: Ship) : HoustonModule(
     override fun answer() = act((if (pushes < times) "push" else if (pushes == times) "ready" else "reset") to true)
 
     override fun ScreenBuilder.panel() {
-        hint("Di color y texto, pulsa las veces que te digan y toca «Listo».")
+        hint("Di el color y lo que pone. Púlsalo las veces que te digan y toca «Listo».")
         push(paint.color, label, act("push" to true), "$pushes", if (pushes == 1) "vez" else "veces")
         main("Listo", act("ready" to true), enabled = pushes > 0)
         button("Volver a contar desde cero", act("reset" to true), enabled = pushes > 0)
@@ -352,11 +352,11 @@ private class Code(random: Random, private val ship: Ship) : HoustonModule("🔢
 
     override val pages = lights.indices.chunked(2).map { places ->
         Page("Código: luces ${places.joinToString(" y ") { "${it + 1}" }}") {
-            hint("Apunta la cifra de cada color y aplica el ajuste final.")
+            hint("Busca el color de cada luz y apunta su cifra. Antes de probar el código, hay que mirar el ajuste final.")
             grid(3, listOf(Cell("")) + places.map { Cell("Luz ${it + 1}") } + Paint.entries.flatMap { paint -> listOf(Cell(paint.title, color = paint.color)) + places.map { Cell("${digits[it][paint.ordinal]}") } }, flat = true)
         }
     } + Page("Código: ajuste final") {
-        hint("Aplica esto a las cuatro cifras según el modelo de la nave.")
+        hint("Con las cuatro cifras ya apuntadas, pregunta el modelo de la nave.")
         panel("", twists.flatMap { (model, twist) -> listOf(Line(model, strong = true), Line("➡️ ${twist.text}")) })
     }
 
@@ -395,7 +395,7 @@ private class Memory(random: Random) : HoustonModule("🧠", "Memoria", hard = t
 
     override val pages = listOf(1..2, 3..4).map { shown ->
         Page("Memoria: pantallas ${shown.first} y ${shown.last}") {
-            hint("Pregunta el paso y el número en pantalla.")
+            hint("Pregunta en qué paso está y qué número sale en la pantalla.")
             shown.forEach { screen -> panel("Si sale un $screen", rules[screen - 1].mapIndexed { step, it -> Line("Paso ${step + 1}: ${it.text.replaceFirstChar(Char::lowercase)}") }) }
         }
     }
@@ -417,7 +417,7 @@ private class Memory(random: Random) : HoustonModule("🧠", "Memoria", hard = t
         val step = done.size.coerceAtMost(STEPS - 1)
         display("${screens[step]}", "Paso ${step + 1} de $STEPS")
         grid(4, keys[step].mapIndexed { place, it -> Cell("$it", act("key" to place, "at" to step), says = "Tecla $it, ${Places[place]} sitio") }, look = "keys")
-        hint("Di paso y pantalla. Recuerda posición y número de cada tecla que pulses.")
+        hint("Di el paso y la pantalla. Recuerda el sitio y el número de cada tecla que pulses: te los preguntarán.")
     }
 
     private companion object {
@@ -584,7 +584,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
         if (phase == Phase.RESULT) {
             sound(if (success) "hit" else "boom", "end$round")
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")
-            hint(if (success) "Os sobraban $seconds segundos." + if (missions + 1 < MOST_MODULES) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else news)
+            hint(if (success) "Os sobraban $seconds segundos." + if (missions + 1 < MOST_MODULES) " En la siguiente habrá una avería más." else " En la siguiente tendréis menos tiempo." else "$news Con otro astronauta seguro que sale.")
             grid(modules.size, modules.mapIndexed { index, it -> Cell(it.icon, sub = it.name, mark = if (index < fixed) Mark.RIGHT else Mark.WRONG, says = "${it.name}, " + if (index < fixed) "arreglada" else "sin arreglar") }, look = "keys")
             display("$missions", if (missions == 1) "misión superada" else "misiones superadas")
             if (player == 0 && !success) hint("Si alguien se ha ido, sal con la flecha de arriba para empezar sin él.")
@@ -595,12 +595,12 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
             hint("Misión ${missions + 1} · ${modules.size} averías · ${duration(seconds)}")
             if (isAstronaut) {
                 you("Eres el astronauta")
-                card("🧑‍🚀 Tu nave tiene averías", "Tú las ves; los demás tienen el manual", Game.HOUSTON.color)
-                hint("Salen de una en una: di de qué es cada avería, cuenta lo que ves y sigue instrucciones. A los tres fallos, explota.")
+                card("🧑‍🚀 Tu nave tiene averías", "Tú las ves, pero no sabes arreglarlas", Game.HOUSTON.color)
+                hint("Los demás tienen el manual. Las averías salen de una en una: di de qué es cada una, cuenta lo que ves y haz lo que te digan. A los tres fallos, explota.")
             } else {
                 soon("Tienes el manual")
-                card("📖 $name está en la nave", "No ves las averías; guíalo con el manual", Game.HOUSTON.color)
-                hint((if (names.size > 2) "El manual está repartido entre varios y hay que cruzar páginas. " else "Suele hacer falta cruzar varias páginas del manual. ") + "A los tres fallos, explota.")
+                card("📖 $name está en la nave", "Tú sabes arreglarla, pero no la ves", Game.HOUSTON.color)
+                hint((if (names.size > 2) "Tenéis el manual repartido: cada uno ve páginas distintas, y suele hacer falta juntar varias. " else "Tienes el manual entero, y suele hacer falta mirar varias páginas. ") + "Las averías salen de una en una. A los tres fallos, explota.")
             }
             hint("Que nadie enseñe su móvil.")
             if (player in pending) main("Listo", act("ready" to true)) else note("Empieza cuando ${if (pending.size > 3) "${pending.size} personas" else pending.names()} ${if (pending.size == 1) "esté listo" else "estén listos"}.")
@@ -649,7 +649,7 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
     override fun ScreenBuilder.end(player: Int) {
         sound("hit", "end")
         big(if (missions == 1) "Habéis superado 1 misión" else "Habéis superado $missions misiones")
-        hint(if (missions == 0) "Houston, tenemos un problema…" else "Buen trabajo.")
+        hint(if (missions == 0) "Houston, tenemos un problema…" else "¡Buen trabajo, equipo!")
     }
 
     private companion object {

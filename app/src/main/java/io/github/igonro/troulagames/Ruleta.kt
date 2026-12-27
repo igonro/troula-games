@@ -178,7 +178,7 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }
 
     private fun solve() {
-        news = if (money[active] < LEAST_PRIZE) "Mínimo $LEAST_PRIZE € por resolver." else "Se queda el dinero de este panel."
+        news = if (money[active] < LEAST_PRIZE) "Quien resuelve se lleva $LEAST_PRIZE € como mínimo." else "Se queda el dinero que llevaba en este panel."
         money[active] = maxOf(money[active], LEAST_PRIZE)
         scores[active] += money[active]
         phase = Phase.RESULT

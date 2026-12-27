@@ -13,6 +13,7 @@
 - Los botones son más gruesos, se hunden al pulsarlos y llevan dibujos hechos a mano en lugar de emojis.
 - Con más de cuatro bandos, la cabecera del Modo Esmorga enseña a quien le toca y a los dos siguientes.
 - Las gafas quedan por debajo del flequillo.
+- Las explicaciones y lo que pasa durante las partidas vuelven a contarse con más gracia, sobre todo en el Modo Esmorga.
 
 ### 🐛 Correcciones
 
