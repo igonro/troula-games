@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
@@ -45,7 +44,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.sin
@@ -102,17 +100,20 @@ fun StarMoment(game: Esmorga, me: Int?, effects: Effects, modifier: Modifier, on
     }
     LaunchedEffect(Unit) { effects.play(if (robbed) Sound.STAR_LOST else Sound.STAR) }
     val time = rememberTime(PRIZE_MS, 1.5f, onEnd)
-    val sprites = rememberSprites()
-    val avatar = portraitOf(game.names[if (index == game.current) game.active else game.sides[index].members.first()]).avatar
-    val person = sprites.avatar(avatar, pose = if (robbed) Pose.STAND else Pose.CHEER)
-    val star = sprites.scenery("vieira")
-    val witch = sprites.scenery("npc.meiga")
+    // Quien la consigue lo celebra en el propio mapa: lo pinta EsmorgaEffects.kt.
+    val shown = modifier.graphicsLayer { alpha = (time * 5).coerceAtMost(1f) }
     Column(
-        modifier.graphicsLayer { alpha = (time * 5).coerceAtMost(1f) }
-            .background(Brush.radialGradient(if (robbed) listOf(Color(0xFF4A1530), Color(0xFF0B0610)) else listOf(Color(0xFF6A4BD0), Color(0xFF1A0F45)))),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        if (robbed) shown.background(Brush.radialGradient(listOf(Color(0xFF4A1530), Color(0xFF0B0610)))) else shown,
+        Arrangement.Bottom,
+        Alignment.CenterHorizontally,
     ) {
-        Canvas(Modifier.weight(1f).fillMaxWidth()) { if (robbed) drawLoss(person, star, witch, time) else drawPrize(person, star, time) }
+        if (robbed) {
+            val sprites = rememberSprites()
+            val person = sprites.avatar(portraitOf(game.names[game.sides[index].members.first()]).avatar)
+            val star = sprites.scenery("vieira")
+            val witch = sprites.scenery("npc.meiga")
+            Canvas(Modifier.weight(1f).fillMaxWidth()) { drawLoss(person, star, witch, time) }
+        }
         Column(Modifier.fillMaxWidth().background(Color(0xB3120A2E)).padding(14.dp, 12.dp).semantics { liveRegion = LiveRegionMode.Assertive }, Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally) {
             Text(title, color = if (robbed) Color(0xFFFF9A9A) else Gold, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
             PixelText(text, color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
@@ -124,41 +125,6 @@ fun StarMoment(game: Esmorga, me: Int?, effects: Effects, modifier: Modifier, on
 private fun DrawScope.sprite(image: ImageBitmap, feet: Offset, pixel: Float, alpha: Float = 1f, filter: ColorFilter? = null) {
     val shown = IntSize((image.width * pixel).toInt(), (image.height * pixel).toInt())
     drawImage(image, dstOffset = IntOffset((feet.x - shown.width / 2).toInt(), (feet.y - shown.height).toInt()), dstSize = shown, alpha = alpha, colorFilter = filter, filterQuality = FilterQuality.None)
-}
-
-private fun DrawScope.drawPrize(person: ImageBitmap, star: ImageBitmap, time: Float) {
-    val pixel = size.height / 62
-    val middle = size.width / 2
-    val high = size.height * 0.30f
-    val shine = spring(time - 0.45f)
-    // Los rayos de luz salen de la vieira y giran despacio.
-    val reach = size.width + size.height
-    translate(middle, high) {
-        rotate(time * 22, Offset.Zero) {
-            repeat(12) { i ->
-                rotate(i * 30f, Offset.Zero) {
-                    val ray = Path().apply { moveTo(0f, 0f); lineTo(reach, -reach * 0.11f); lineTo(reach, reach * 0.11f); close() }
-                    drawPath(ray, Brush.radialGradient(listOf(Color(0xFFFFE38A).copy(alpha = 0.75f * shine.coerceIn(0f, 1f)), Color(0x00FFE38A)), Offset.Zero, reach * 0.55f))
-                }
-            }
-        }
-        drawCircle(Brush.radialGradient(listOf(Color(0xCCFFFFFF), Color(0x00FFE38A)), Offset.Zero, (pixel * 18 * shine).coerceAtLeast(1f)), (pixel * 18 * shine).coerceAtLeast(1f), Offset.Zero)
-    }
-    // Se agacha para coger impulso y sube los brazos a la vez que aparece.
-    val jump = if (time < 0.5f) 0f else abs(sin((time - 0.5f) * 5f)) * exp(-(time - 0.5f) * 1.6f) * pixel * 6
-    val floor = size.height * 0.98f
-    drawOval(Color(0x66000000), Offset(middle - pixel * 9, floor - pixel * 2.2f), androidx.compose.ui.geometry.Size(pixel * 18, pixel * 3.4f))
-    sprite(person, Offset(middle, floor - jump), pixel)
-    if (shine > 0f) sprite(star, Offset(middle, high + star.height * pixel * 0.5f * shine + sin(time * 3f) * pixel), pixel * shine * 1.05f)
-    // Chispas que salen disparadas y otras que se quedan alrededor.
-    repeat(18) { i ->
-        val angle = i * 2.4f
-        val age = ((time - 0.45f) * 0.8f + i * 0.13f) % 1f
-        if (time < 0.5f) return@repeat
-        val far = pixel * (12 + 26 * age)
-        val side = pixel * (1.8f - 1.5f * age)
-        drawRect(if (i % 3 == 0) Color.White else Color(0xFFFFE38A), Offset(middle + cos(angle) * far - side / 2, high + sin(angle) * far - side / 2), androidx.compose.ui.geometry.Size(side, side), alpha = 1 - age)
-    }
 }
 
 private fun DrawScope.drawLoss(person: ImageBitmap, star: ImageBitmap, witch: ImageBitmap, time: Float) {

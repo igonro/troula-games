@@ -2,6 +2,17 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- El mapa del Modo Esmorga tiene mucha más vida: cae la noche cuando pasa la Santa Compaña, el faro barre la costa hasta dar con su cabo, el agua corre de verdad en la marea, la riada y el Miño, y las hogueras echan chispas.
+- Al comprar una vieira, las castañas vuelan hasta ella y sube girando sobre tu cabeza. Las arcas se abren y sueltan lo que llevan dentro.
+- El tractor te lleva por el camino en lugar de aparecer al final, y las vacas cruzan por delante de quien no puede pasar.
+- Ves sobre cada cabeza cuántas castañas gana o pierde al acabar la ronda.
+
+### 🐛 Correcciones
+
+- Al empezar otra partida del Modo Esmorga en una sala ya no puede quedarse la imagen del mapa anterior.
+
 ## [0.45.1] - 2026-12-27
 
 ### 🚀 Mejoras

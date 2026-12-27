@@ -317,8 +317,8 @@ class Sprites private constructor(text: String) {
         return image(pixels, SPRITE_WIDTH, SPRITE_HEIGHT).also { avatars.put(key, it) }
     }
 
-    /** Algo del mapa, recortado. */
-    fun scenery(name: String) = drawing("map.$name")
+    /** Algo del mapa, recortado, o un icono de los botones. */
+    fun scenery(name: String) = drawing(if (name.startsWith("ui.")) name else "map.$name")
 
     fun drawing(name: String): ImageBitmap = scenery.getOrPut(name) {
         val layer = layers.getValue(name)

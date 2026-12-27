@@ -68,7 +68,7 @@ private const val MINI_MINUTES = 1.8
 val TalkGames = setOf(Game.PALABRAS, Game.RONDAS, Game.BOMBA, Game.FRENTE, Game.SINTONIA, Game.IMPOSTOR, Game.ARTISTA)
 
 /** Lo que suena a cofre lleno. */
-private val Treasures = setOf(Phrase.CHEST, Phrase.BATEA, Phrase.POOL, Phrase.COCA_CHEST, Phrase.BURATO_ALL)
+internal val Treasures = setOf(Phrase.CHEST, Phrase.BATEA, Phrase.POOL, Phrase.COCA_CHEST, Phrase.BURATO_ALL)
 
 /** Juegos que acaban en el tablero con estos ajustes. */
 fun esmorgaGames(minis: Map<Game, Mini>, options: EsmorgaOptions, players: Int) =

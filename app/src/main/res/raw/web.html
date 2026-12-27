@@ -160,7 +160,7 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .mapcard { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; padding: 9px 14px; border-radius: 16px; background: #241552E6; color: #fff; font-size: 15px; line-height: 1.3; }
 .mapcard b { font: 21px/1.15 Lilita, sans-serif; }
 .mapcard em { font-style: normal; color: #FFCB3D; }
-.moment { position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(#6A4BD0, #1A0F45); animation: appear .2s; }
+.moment { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; animation: appear .2s; }
 .moment.lost { background: radial-gradient(#4A1530, #0B0610); }
 .moment canvas { position: static; flex: 1; min-height: 0; }
 .moment > div { padding: 12px 14px; background: #120A2EB3; color: #fff; text-align: center; display: flex; flex-direction: column; gap: 2px; }
@@ -1043,7 +1043,7 @@ function avatarDrawing(code, view = 'down', pose = 'STAND') {
   return drawings[key] = dotted(24, 32, pixels)
 }
 /** Algo del mapa. */
-const scenery = name => drawing('map.' + name)
+const scenery = name => drawing(name.startsWith('ui.') ? name : 'map.' + name)
 /** Un dibujo suelto, recortado. Su url es la misma imagen para ponerla en la página. */
 function drawing(key) {
   if (drawings[key]) return drawings[key]
@@ -1830,8 +1830,8 @@ function scaleAt(y) {
 /** Avanza el tramo que se está recorriendo: primero giran los dados y después se salta de casilla en casilla o se va de un tirón. */
 function walk(now) {
   const { game } = scene
-  const stage = game.moves + (game.phase === 'MOVE' ? 'move' : game.phase === 'EVENT' ? 'event' : 'still')
-  if (scene.stage !== stage) Object.assign(scene, { stage, start: now, began: scene.time, heard: '', turn: -1, arrived: false, facing: false })
+  const stage = game.moves + (game.phase === 'MOVE' ? 'move' : game.phase === 'EVENT' ? 'event' : 'still') + game.notes.length
+  if (scene.stage !== stage) Object.assign(scene, { stage, start: now, began: scene.time, heard: '', turn: -1, arrived: false, facing: false, drive: null, trail: [] })
   Object.assign(scene, { lift: 0, vehicle: '', label: '', dice: null })
   /** Cada sonido suena una vez, al empezar lo suyo. */
   const once = (id, name) => { if (scene.heard !== id) { scene.heard = id; play(name) } }
@@ -1882,8 +1882,10 @@ function cameraFor(width, height, covered, whole) {
   // Entero, por encima del cartel si lo hay. Para que no queden bordes se recorta un poco, pero nunca lo bastante como para que se pierda una casilla.
   if (whole) {
     const left = Math.min(...land.casillas.map(it => it.x - 15 * it.e)), right = Math.max(...land.casillas.map(it => it.x + 15 * it.e))
-    const zoom = Math.min(over, Math.max(inside, width / (right - left))), half = width / 2 / zoom
-    return { x: half * 2 >= land.ancho ? land.ancho / 2 : clamp((left + right) / 2, half, land.ancho - half), y: land.alto / 2 + covered / 2 / zoom, zoom }
+    const zoom = Math.min(over, Math.max(inside, width / (right - left))), half = width / 2 / zoom, high = free / 2 / zoom
+    // De noche se sigue a la Santa Compaña, que puede ir muy arriba o muy abajo.
+    const night = game.phase === 'EVENT' && scene.ghosts && high * 2 < land.alto, y = night ? clamp(scene.ghosts[1] - 20 * scaleAt(scene.ghosts[1]), high, land.alto - high) : land.alto / 2
+    return { x: half * 2 >= land.ancho ? land.ancho / 2 : clamp((left + right) / 2, half, land.ancho - half), y: y + covered / 2 / zoom, zoom }
   }
   // En un cruce se ven quien juega y a dónde lleva cada camino. Si no, solo quien juega.
   const fork = game.phase === 'FORK', points = [places[game.current], ...fork ? land.casillas[game.sides[game.current].square].a.map(spotAt) : []]
@@ -1985,6 +1987,308 @@ function die(c, value, ms, x, feet, pixel, seed) {
     c.fillRect(sparkX - size / 2, sparkY - size * 2, size, size * 4)
   }
 }
+// ——— Lo que da vida al mapa: el agua, la noche, la luz del faro, las chispas, las castañas que vuelan… Igual que en EsmorgaEffects.kt. ———
+
+/** Cuándo echa a andar la Santa Compaña, ya de noche, cuándo deja de girar el faro y cuándo se acaba de pagar una vieira, en segundos. */
+const GHOST_DELAY = 0.9
+const BEAM_STOPS = 2.6
+const PAID = 1.4
+/** Lo que tarda el tractor, lo que se ve cada mota de una estela y lo que tardan en pasar las vacas y las siguientes. */
+const DRIVE = 2.2
+const TRAIL = 0.7
+const COWS_CROSS = 7.5
+const TREASURES = ['CHEST', 'BATEA', 'POOL', 'COCA_CHEST', 'BURATO_ALL']
+/** Un número de 0 a 1 que parece al azar, pero siempre es el mismo. */
+const hash = (i, k) => fraction(Math.sin(i * 12.9898 + k * 78.233) * 43758.547)
+const fraction = x => x - Math.floor(x)
+const part = (value, from, to) => clamp((value - from) / (to - from), 0, 1)
+const smooth = at => at * at * (3 - 2 * at)
+
+/** Agua en bandas de cinco tonos, que se repite sin que se note el corte. */
+const waters = {}
+function water(name, tones) {
+  if (waters[name]) return waters[name]
+  const width = 48, height = 96
+  const noise = (x, y, columns, rows, seed) => {
+    const u = x * columns / width, v = y * rows / height, a = smooth(u % 1), b = smooth(v % 1)
+    const corner = (dx, dy) => hash((Math.floor(v) + dy) % rows * columns + (Math.floor(u) + dx) % columns, seed)
+    return (corner(0, 0) * (1 - a) + corner(1, 0) * a) * (1 - b) + (corner(0, 1) * (1 - a) + corner(1, 1) * a) * b
+  }
+  return waters[name] = dotted(width, height, Array.from({ length: width * height }, (_, at) => {
+    const x = at % width, y = Math.floor(at / width), n = noise(x, y, 9, 6, 4) * 0.66 + noise(x, y, 13, 9, 9) * 0.34
+    return tones[n > 0.7 ? 4 : n > 0.6 ? 3 : n > 0.4 ? 2 : n > 0.24 ? 1 : 0]
+  }))
+}
+
+/** Los efectos de un fotograma. Las medidas van en puntos de la imagen y up, en píxeles de los dibujos. */
+function effectsOf({ c, width, height, screenX, screenY, stand, outline }) {
+  const { game, camera: { zoom }, places, land, time, density } = scene, unit = land.ancho / 720, event = game.phase === 'EVENT', age = ageOf(), foam = zoom * unit
+  const pixelAt = y => zoom * scaleAt(y), here = () => places[game.current]
+  /** Una mota cuadrada, levantada up píxeles. */
+  const mote = (x, y, up, size, color, pixel, alpha = 1) => {
+    if (size <= 0) return
+    c.globalAlpha = clamp(alpha, 0, 1)
+    c.fillStyle = color
+    c.fillRect(screenX(x) - size * pixel / 2, screenY(y) - up * pixel - size * pixel / 2, size * pixel, size * pixel)
+    c.globalAlpha = 1
+  }
+  /** Un texto con borde, que se lee también de lejos. */
+  const sign = (text, x, y, up, color, alpha) => {
+    if (alpha <= 0) return
+    const pixel = pixelAt(y), size = Math.max(18 * density, 9 * pixel)
+    c.save()
+    c.globalAlpha = alpha
+    Object.assign(c, { font: `bold ${size}px system-ui, sans-serif`, textAlign: 'center', lineWidth: size / 4, lineJoin: 'round', strokeStyle: DARK, fillStyle: color })
+    c.strokeText(text, screenX(x), screenY(y) - up * pixel)
+    c.fillText(text, screenX(x), screenY(y) - up * pixel)
+    c.restore()
+  }
+  /** Castañas que saltan de un sitio a otro, una detrás de otra desde el segundo start. */
+  const flow = (from, to, count, start, up, upTo, high = 18) => {
+    for (let i = 0; i < count; i++) {
+      const at = part(age, start + i * 0.09, start + 0.6 + i * 0.09)
+      if (at <= 0 || at >= 1) continue
+      const [x, y] = between(from, to, at), arc = Math.sin(at * Math.PI)
+      stand('ui.castana', x + arc * (hash(i, 1) - 0.5) * 40 * scaleAt(from[1]), y, { scale: 0.5, lift: up + (upTo - up) * at + arc * (high + 10 * hash(i, 2)) })
+    }
+  }
+  /** El número que gana o pierde alguien, que sube desde su cabeza. */
+  const gain = (amount, side, start, up = 40) => {
+    const at = age - start
+    if (at > 0 && at < 2) sign(amount < 0 ? '−' + -amount : '+' + amount, ...places[side], up + at * 7, amount < 0 ? '#FF8A7A' : '#9BDC6E', part(at, 0, 0.15) * (1 - part(at, 1.6, 2)))
+  }
+
+  /** Hasta dónde llega una zona por la izquierda, la derecha, arriba y abajo. */
+  const edges = points => [0, 1].flatMap(i => [Math.min, Math.max].map(best => best(...points.map(it => it[i]))))
+  /** La luz del faro, que da vueltas y se queda en el cabo de esta ronda, y la del fuego de las hogueras. */
+  const light = fires => {
+    fires.forEach(([x, y]) => glow(c, screenX(x), screenY(y - 12 * unit), (62 + Math.sin(time * 7 + x) * 3) * foam, '#FFA04066'))
+    const cape = game.land === 'COSTADAMORTE' ? zoneOf('cabo' + game.level) : []
+    if (!cape.length) return
+    const [x, y] = land.puntos.faro, settled = event ? part(age, BEAM_STOPS - 0.2, BEAM_STOPS + 0.4) : 1
+    const [left, right, top, bottom] = edges(cape), half = (right - left) / 2 * foam, shine = '#FFE9A8' + Math.round((125 + 12 * Math.sin(time * 2)) * settled).toString(16).padStart(2, '0')
+    c.save()
+    c.translate(screenX((left + right) / 2), screenY((top + bottom) / 2))
+    c.scale(1, (bottom - top) / (right - left))
+    glow(c, 0, 0, half * 1.35 / unit, shine)
+    glow(c, 0, 0, half / unit, shine)
+    c.restore()
+    if (settled < 1) {
+      // El mapa se ve inclinado, así que el haz recorre un óvalo. Frena al llegar al cabo.
+      const middle = i => cape.reduce((sum, it) => sum + it[i], 0) / cape.length, rest = 1 - part(age, 0, BEAM_STOPS), far = 900 * unit
+      const angle = Math.atan2((middle(1) - y) / 0.7, middle(0) - x) - rest * (1 + rest) / 2 * 4 * Math.PI
+      const beam = c.createRadialGradient(screenX(x), screenY(y), 0, screenX(x), screenY(y), far * 0.75 * zoom)
+      beam.addColorStop(0, '#FFF3C4D9')
+      beam.addColorStop(1, '#FFF3C400')
+      c.globalAlpha = 1 - settled
+      c.fillStyle = beam
+      c.beginPath()
+      c.moveTo(screenX(x), screenY(y))
+      for (const turn of [-0.2, 0.2]) c.lineTo(screenX(x + Math.cos(angle + turn) * far), screenY(y + Math.sin(angle + turn) * far * 0.7))
+      c.fill()
+      c.globalAlpha = 1
+    }
+    glow(c, screenX(x), screenY(y), 46 * foam, '#FFF3C4CC')
+  }
+
+  /** El agua que sube o baja por una zona al acabar la ronda. */
+  const flood = (name, up) => {
+    const points = zoneOf(name)
+    if (!points.length) return
+    const [left, right, top, bottom] = edges(points), come = smooth(part(age, 0.2, EVENT_DELAY)), leave = part(age, 3.1, 4.3)
+    const from = screenY(up ? bottom + (top - bottom) * come * (1 - leave) : top + (bottom - top) * leave), to = screenY(up ? bottom + 40 * unit : top + (bottom - top) * come)
+    const band = (start, end) => { c.beginPath(); c.rect(0, start, width, Math.max(0, end - start)); c.clip() }
+    c.save()
+    band(from - 8 * foam, to + 8 * foam)
+    if (!up) {
+      // La espuma de las orillas, a saltos.
+      c.save()
+      band(from, to)
+      c.fillStyle = '#EAF7FF'
+      const now = Math.floor(time * 7) % 5
+      points.forEach(([x, y], i) => {
+        const [endX, endY] = points[(i + 1) % points.length], count = Math.max(1, Math.floor(Math.hypot(endX - x, endY - y) / (7 * unit)))
+        for (let at = 0; at < count; at++) {
+          const seed = i * 99 + at, half = (4 + 7 * hash(seed, now)) * foam
+          c.fillRect(screenX(x + (endX - x) * at / count) + (hash(seed, 7) - 0.5) * 8 * foam - half, screenY(y + (endY - y) * at / count) - half, half * 2, half * 2)
+        }
+      })
+      c.restore()
+    }
+    if (!up) { outline(name); c.clip() }
+    // La riada corre hacia abajo muy deprisa y la marea, tumbada, sube despacio.
+    const image = up ? water('sea', ['#1F5F9E', '#2873B4', '#338AC8', '#4BA6DA', '#86CBEA']) : water('wild', ['#3A7A92', '#4F98AA', '#74B6C0', '#A8D8DC', '#FFFFFF'])
+    const wide = (up ? 4.8 : 2.4) * foam * 48, high = (up ? 1.44 : 2.4) * foam * 96, slide = screenY(0) + time * (up ? -12 : 90) * foam % high
+    const pour = (from, to, alpha) => {
+      if (from >= to) return
+      c.save()
+      band(from, to)
+      c.globalAlpha = alpha
+      for (let y = slide + Math.floor((from - slide) / high) * high; y < to; y += high)
+        for (let x = screenX(0) + Math.floor(-screenX(0) / wide) * wide; x < width; x += wide) c.drawImage(image, x, y, wide + 0.5, high + 0.5)
+      c.restore()
+    }
+    // Por abajo se funde a escalones con el mar del dibujo.
+    const fade = 8 * foam, solid = up ? screenY(bottom) : to
+    pour(from, solid, 0.92)
+    if (up) for (let i = 0; i < 4; i++) pour(Math.max(from, solid + i * fade), solid + (i + 1) * fade, 0.92 * (4 - i) / 5)
+    // La cresta, a escalones y con ondas.
+    c.fillStyle = '#EAF7FF'
+    const step = 5 * foam
+    for (let x = 0; x < width; x += step) {
+      const y = (up ? from : to) + Math.sin(x / step * 0.45 + time * 5) * 3 * foam + hash(Math.floor(x / step), Math.floor(time * 6)) * 3 * foam
+      c.fillRect(x, y - 4 * foam, step, 7 * foam)
+      if (up) c.fillRect(x, y + 7 * foam, step * 0.7, 2 * foam)
+    }
+    c.restore()
+    // Salpicaduras.
+    if (come < 1 || leave > 0.5) return
+    const y = up ? top + 6 * unit : bottom - 12 * unit
+    for (let i = 0; i < 26; i++) mote(left + (right - left) * (0.1 + 0.8 * hash(i, 1)), y, Math.sin(fraction(time * 1.6 + hash(i, 3)) * Math.PI) * 16, 1.8, i % 3 ? '#EAF7FF' : '#A8D8DC', pixelAt(y))
+  }
+  /** Reflejos que bajan con la corriente. Al acabar la ronda va mucho más rápido. */
+  const river = rushes => land.casillas.filter(it => it.z === 'rio').flatMap(from => from.a.map(i => land.casillas[i]).filter(it => it.z === 'rio').map(to => [from, to])).forEach(([from, to], index) => {
+    const dx = to.x - from.x, dy = to.y - from.y, long = rushes ? 0.2 : 0.1
+    c.lineWidth = 2.4 * foam
+    for (let i = 0; i < (rushes ? 6 : 3); i++) {
+      const seed = index * 8 + i, at = fraction(time * (rushes ? 1.5 : 0.35) + hash(seed, 1)), aside = (hash(seed, 2) - 0.5) * 0.32, x = from.x + dx * at - dy * aside, y = from.y + dy * at + dx * aside
+      c.strokeStyle = i % 2 ? '#8FDCE8' : '#E8F9FF'
+      c.globalAlpha = 0.78 * Math.sin(at * Math.PI)
+      c.beginPath()
+      c.moveTo(screenX(x), screenY(y))
+      c.lineTo(screenX(x + dx * long), screenY(y + dy * long))
+      c.stroke()
+    }
+    c.globalAlpha = 1
+  })
+  const flows = () => {
+    if (event && (has('TIDE') || has('TIDE_EMPTY'))) flood('praia', true)
+    if (event && (has('FLOOD') || has('FLOOD_EMPTY'))) flood('canon', false)
+    if (game.land === 'MINO') river(event && has('RIVER'))
+  }
+
+  /** Cae la noche alrededor de la Santa Compaña, a escalones. */
+  const night = () => {
+    if (!event || game.land !== 'TEIXIDO' || !game.path.length) return
+    const dark = part(age, 0, GHOST_DELAY) * (1 - part(age, 3.9, 4.5)), [x, y] = scene.ghosts, shade = c.createRadialGradient(screenX(x), screenY(y), 0, screenX(x), screenY(y), 190 * foam)
+    for (let i = 0; i < 10; i++) shade.addColorStop(i ? 0.35 + 0.65 * Math.floor((i + 1) / 2) / 5 : 0, `rgba(18,16,54,${dark * (0.12 + 0.56 * Math.floor(i / 2) / 4)})`)
+    c.fillStyle = shade
+    c.fillRect(0, 0, width, height)
+    for (let i = 0; i < 16; i++) {
+      const at = fraction(time * 0.5 + hash(i, 2))
+      mote(x + (hash(i, 5) - 0.5) * 60 * unit, y, 4 + at * 26, 1.8 * (1 - at * 0.5), at > 0.6 ? '#3A9A9A' : '#9ADFE8', pixelAt(y))
+    }
+  }
+
+  /** Las llamas que saltan de una hoguera. */
+  const sparks = (x, y) => {
+    for (let i = 0; i < 12; i++) {
+      const at = fraction(time * (0.9 + hash(i, 6) * 0.7) + hash(i, 4))
+      mote(x + Math.sin(i * 2.4 + time * 6) * (1 - at) * 6 * scaleAt(y), y, 10 + at * 32, 1.9 * (1 - at * 0.65), at < 0.25 ? '#FFF6B8' : at < 0.5 ? '#FFD24A' : at < 0.75 ? '#FF9A28' : '#E2601C', pixelAt(y))
+    }
+  }
+  /** Tres frisonas y su ganadero, que cruzan con toda la calma por delante de quien no puede pasar. Vuelven cada poco. */
+  const cows = (x, y) => {
+    const e = scaleAt(y), at = age % COWS_CROSS
+    for (let i = 0; i < 4; i++) {
+      const away = 95 + i * 38 - at * 42
+      if (Math.abs(away) < 130) stand(i < 3 ? 'vaca' : 'ganadero', x + away * e, y + (9 + i % 2 * 5) * e, { scale: i < 3 ? 1 : 0.9, lift: Math.abs(Math.sin(at * 7 + i)) * 1.6, shadow: true, mirrored: true })
+    }
+  }
+  /** Lo que levanta quien va en algo: nieve el trineo, espuma la dorna y polvo y humo el tractor. */
+  const wake = kind => {
+    const colors = { trineo: ['#FFFFFF', '#B8CBE6'], dorna: ['#E8F9FF', '#9BD8EE'], tractor: ['#9C7348', '#DFCDA3'] }[kind]
+    scene.trail.forEach(([x, y, born], i) => {
+      const at = (time - born) / TRAIL
+      if (at < 1) mote(x + (hash(i, 2) - 0.5) * 14 * scaleAt(y), y + 2, Math.sin(at * Math.PI) * 11 * hash(i, 3), 2.4 * (1 - at * 0.6), colors[i % 2], pixelAt(y))
+    })
+    if (kind !== 'tractor') return
+    const [x, y] = here()
+    for (let i = 0; i < 6; i++) {
+      const at = fraction(time * 1.5 + hash(i, 1))
+      mote(x + (scene.mirrored ? 9 : -9) * scaleAt(y), y, 34 + at * 24, 1.6 + at * 1.4, at < 0.4 ? '#8490A0' : '#DCDFE6', pixelAt(y), 1 - at * 0.6)
+    }
+  }
+  /** El dibujo del arca: cerrada, abriéndose, abierta mientras reparte y vacía. */
+  const chest = () => game.phase !== 'LAND' || game.tile !== 'CHEST' || !has('CHEST') ? game.chest ? 'arca' : 'arca.vacia' : age < 0.5 ? 'arca' : age < 0.8 ? 'arca.abriendo' : age < 2.4 ? 'arca.abierta' : 'arca.vacia'
+
+  /** Una vieira que alguien consigue: las castañas del pago van a ella, sube dando vueltas y brilla sobre su cabeza. Si se la han traído, no paga. */
+  const prize = () => {
+    const bought = game.notes[game.notes.length - 1].line === 'STAR', [x, y] = here(), e = scaleAt(y), pixel = pixelAt(y), now = age + (bought ? 0 : PAID - 0.3)
+    const won = part(now, PAID, PAID + 0.6), gone = part(now, PRIZE_MS / 1000 - 0.6, PRIZE_MS / 1000), shine = won * (1 - gone), high = 8 + 34 * smooth(part(now, 0, PAID)) + 8 * won, middle = high + 14
+    if (shine) {
+      // Los rayos salen de la vieira y giran despacio.
+      const far = 120 * pixel
+      c.save()
+      c.translate(screenX(x), screenY(y) - middle * pixel)
+      c.rotate(time * 0.44)
+      c.fillStyle = `rgba(255,228,138,${0.43 * shine})`
+      for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(far, -far * 0.12); c.lineTo(far, far * 0.12); c.fill(); c.rotate(Math.PI / 5) }
+      c.restore()
+    }
+    const scale = (1 + won * 0.6) * (1 - gone * 0.8)
+    if (gone < 1) stand('vieira', x, y, { scale, lift: (high + gone * 20) / scale, turn: won > 0.8 ? 1 : Math.cos(now * 9) })
+    if (bought) for (let i = 0; i < 12; i++) {
+      const at = part(now, 0.1 + i * 0.08, 0.6 + i * 0.08)
+      if (at > 0 && at < 1) stand('ui.castana', x + (i % 2 ? 11 : -11) * Math.sin(at * Math.PI) * e, y, { scale: 0.45, lift: (18 + (high - 6) * at) / 0.45 })
+    }
+    if (shine) for (let i = 0; i < 24; i++) {
+      const at = fraction(time * 0.8 + hash(i, 1)), angle = hash(i, 2) * 6.28
+      mote(x + Math.cos(angle) * (12 + at * 36) * e, y, middle + Math.sin(angle) * at * 40, 2.2 * (1 - at), ['#FFD257', '#FFFDF5', '#F07FB5', '#6FD3E8'][i % 4], pixel)
+    }
+  }
+  /** Lo que gana o pierde la gente: castañas que vuelan y números que suben. */
+  const gains = () => {
+    if (event) game.notes.forEach(({ line, who, amount }) => who.forEach(side => {
+      const [x, y] = places[side], square = i => game.sides[i].square
+      // A quienes comparten casilla les vale un solo número.
+      const sign = who.find(it => square(it) === square(side)) === side
+      if (line === 'TIDE' || line === 'FLOOD') {
+        for (let i = 0; i < 3; i++) flow([x, y], [x + (i - 1) * 30 * unit, y + 26 * unit], 1, EVENT_DELAY + i * 0.1, 20, 0)
+        if (sign) gain(-amount, side, EVENT_DELAY)
+      } else if (line === 'GHOSTS') {
+        const met = GHOST_DELAY + (game.path.indexOf(game.sides[side].square) + 0.6) * GHOST_STEP
+        flow([x, y], scene.ghosts, 3, met, 22, 16)
+        if (sign) gain(-amount, side, met)
+      } else if (line === 'APALPADOR') {
+        flow([x + 17 * scaleAt(y), y], [x, y], 4, EVENT_DELAY + 0.5, 20, 24)
+        if (sign) gain(amount, side, EVENT_DELAY + 0.8, 54)
+      }
+    }))
+    if (game.phase === 'PRIZE') prize()
+    // Lo que se saca de un arca, una batea, una poza o un tesoro.
+    const found = game.phase === 'LAND' && game.notes.find(it => TREASURES.includes(it.line))
+    if (!found) return
+    const from = land.puntos.tesouro || land.puntos.bote || here()
+    flow(from, here(), Math.min(12, found.amount), 0.8, 16, 22, 30)
+    gain(found.amount, game.current, 1.1)
+    if (age > 0.7 && age < 2.4) for (let i = 0; i < 18; i++) {
+      const at = fraction(time + hash(i, 2))
+      mote(from[0] + (hash(i, 1) - 0.5) * (20 + at * 30) * scaleAt(from[1]), from[1], 14 + at * 40, 1.6 * (1 - at), i % 2 ? '#FFD257' : '#FFFDF5', pixelAt(from[1]))
+    }
+  }
+  return { light, flows, night, sparks, cows, wake, chest, gains }
+}
+/** Los segundos que lleva lo que está pasando. Sin animaciones se ve quieto, ya empezado. */
+const ageOf = () => reduced() ? 2.6 : scene.time - scene.began
+
+/** Si quien juega ha cogido el tractor, avanza por el camino. Devuelve si aún va en él. */
+function drives(game) {
+  const last = game.notes[game.notes.length - 1]
+  if (game.phase === 'MOVE' || game.surprise !== 'TRACTOR' && !(last && last.line === 'TRACTOR')) return false
+  const [x, y] = scene.places[game.current], goal = spotAt(game.sides[game.current].square)
+  if (!scene.drive) {
+    if (Math.abs(goal[0] - x) + Math.abs(goal[1] - y) < 6) return false
+    Object.assign(scene, { drive: [[x, y], ...game.path.map(spotAt)], left: scene.time })
+  }
+  const passed = scene.time - scene.left, now = along(scene.drive, smooth(Math.min(1, passed / DRIVE)))
+  if (Math.abs(now[0] - x) > 0.1) scene.mirrored = now[0] > x
+  scene.places[game.current] = now
+  if (passed >= DRIVE) scene.drive = null
+  scene.vehicle = scene.drive ? 'tractor' : ''
+  return !!scene.drive
+}
+
 /** Un rectángulo con las esquinas redondas. No todos los navegadores traen roundRect. */
 function rounded(c, x, y, width, height, r) {
   c.moveTo(x + r, y)
@@ -1993,7 +2297,7 @@ function rounded(c, x, y, width, height, r) {
 
 function paintIsland(canvas) {
   const c = canvas.getContext('2d'), { width, height } = canvas, { game, camera, places, land, time } = scene, { zoom } = camera
-  const unit = land.ancho / 720, frame = Math.floor(time * 6), event = game.phase === 'EVENT', age = time - scene.began
+  const unit = land.ancho / 720, frame = Math.floor(time * 6), event = game.phase === 'EVENT', age = ageOf()
   const screenX = x => width / 2 + (x - camera.x) * zoom, screenY = y => height / 2 + (y - camera.y) * zoom
   c.fillStyle = '#241552'
   c.fillRect(0, 0, width, height)
@@ -2004,8 +2308,8 @@ function paintIsland(canvas) {
   c.imageSmoothingEnabled = false
 
   /** Un dibujo con los pies en el punto dado, levantado lift píxeles. Los fotogramas de una misma pieza se colocan con el sitio del primero, base. */
-  const stand = (image, x, y, { scale = 1, lift = 0, mirrored = false, shadow = false, base = image } = {}) => {
-    if (typeof image === 'string') return stand(scenery(image), x, y, { scale, lift, mirrored, shadow, base: scenery(base) })
+  const stand = (image, x, y, { scale = 1, lift = 0, mirrored = false, shadow = false, base = image, turn = 1 } = {}) => {
+    if (typeof image === 'string') return stand(scenery(image), x, y, { scale, lift, mirrored, shadow, base: scenery(base), turn })
     const pixel = zoom * scaleAt(y) * scale, left = screenX(x) - base.width * pixel / 2, feet = screenY(y)
     if (left > width || left + base.width * pixel < 0 || feet < 0 || feet - (base.height + lift) * pixel > height) return
     if (shadow) {
@@ -2024,49 +2328,18 @@ function paintIsland(canvas) {
       c.restore()
     }
     c.save()
-    c.translate(mirrored ? left + base.width * pixel : left, feet - (base.height + lift) * pixel)
-    if (mirrored) c.scale(-1, 1)
-    c.drawImage(image, 0, 0, image.width * pixel, image.height * pixel)
+    // Lo que gira sobre sí mismo se ve más estrecho.
+    c.translate(screenX(x), feet - (base.height + lift) * pixel)
+    c.scale((mirrored ? -1 : 1) * (Math.abs(turn) < 0.12 ? 0.12 : turn), 1)
+    c.drawImage(image, -base.width * pixel / 2, 0, image.width * pixel, image.height * pixel)
     c.restore()
   }
   const outline = name => { c.beginPath(); zoneOf(name).forEach(([x, y]) => c.lineTo(screenX(x), screenY(y))); c.closePath() }
   const fires = Object.entries(land.puntos).filter(([name]) => name.startsWith('hoguera')).map(([, point]) => point)
 
-  // La luz del faro sobre el cabo de esta ronda y la del fuego de las hogueras.
-  const cape = game.land === 'COSTADAMORTE' && zoneOf('cabo' + game.level)
-  if (cape && cape.length) {
-    const shine = event ? Math.min(1, age / EVENT_DELAY) : 1, sway = Math.sin(time * 0.8) * 6 * unit, [x, y] = land.puntos.faro
-    const top = cape.reduce((a, b) => b[1] < a[1] ? b : a), low = cape.reduce((a, b) => b[1] > a[1] ? b : a)
-    c.fillStyle = `rgba(255,233,168,${0.27 * shine})`
-    outline('cabo' + game.level)
-    c.fill()
-    c.fillStyle = `rgba(255,233,168,${0.21 * shine})`
-    c.beginPath()
-    c.moveTo(screenX(x), screenY(y))
-    for (const [a, b] of [top, low]) c.lineTo(screenX(a + sway), screenY(b))
-    c.fill()
-    glow(c, screenX(x), screenY(y), 46 * unit * zoom, '#FFF3C4CC')
-  }
-  fires.forEach(([x, y]) => glow(c, screenX(x), screenY(y - 12 * unit), (62 + Math.sin(time * 7 + x) * 3) * unit * zoom, '#FFA04066'))
-
-  /** El agua que sube o baja por una zona al acabar la ronda. */
-  const flood = (name, up) => {
-    const points = zoneOf(name)
-    if (!points.length) return
-    const top = Math.min(...points.map(it => it[1])), bottom = Math.max(...points.map(it => it[1])), come = Math.min(1, age / EVENT_DELAY), leave = clamp((age - 3) / 1.2, 0, 1)
-    const from = screenY(up ? bottom + (top - bottom) * come * (1 - leave) : top + (bottom - top) * leave), to = screenY(up ? bottom + 40 * unit : top + (bottom - top) * come)
-    c.save()
-    outline(name)
-    c.clip()
-    c.fillStyle = `rgba(44,134,201,${0.8 * (up ? 1 : 1 - leave)})`
-    c.fillRect(0, from, width, to - from)
-    c.fillStyle = '#EAF7FF'
-    const foam = zoom * unit, step = 6 * foam
-    for (let x = 0; x < width; x += step) c.fillRect(x, (up ? from : to) + Math.sin(x / step / 2 + time * 5) * 4 * foam - 4 * foam, step, 7 * foam)
-    c.restore()
-  }
-  if (event && (has('TIDE') || has('TIDE_EMPTY'))) flood('praia', true)
-  if (event && (has('FLOOD') || has('FLOOD_EMPTY'))) flood('canon', false)
+  const effects = effectsOf({ c, width, height, screenX, screenY, stand, outline })
+  effects.light(fires)
+  effects.flows()
 
   land.casillas.map((spot, i) => ({ ...spot, i })).sort((a, b) => a.y - b.y).forEach(({ x, y, e, i }) => {
     const pixel = e * zoom, left = screenX(x) - 14 * pixel, top = screenY(y) - 8.5 * pixel
@@ -2083,19 +2356,17 @@ function paintIsland(canvas) {
     c.stroke()
   })
 
+  effects.night()
   const things = [], thing = (y, draw) => things.push({ y, draw })
   land.casillas.forEach((spot, i) => {
     const { x, y, e } = spot
     if (spot.npc && land.npc) thing(spot.npc[1], () => stand(land.npc.slice(4), spot.npc[0], spot.npc[1], { shadow: true }))
     // El arca y las vieiras van un poco atrás, para que se vea la casilla.
-    if (spot.t === 'CHEST') thing(y - 4 * e, () => stand(game.chest ? 'arca' : 'arca.vacia', x, y - 4 * e, { scale: 0.8, shadow: true, base: 'arca' }))
-    if (game.stars.includes(i)) thing(y - 2 * e, () => {
-      const turn = Math.floor(time * 5) % 16
-      stand(['vieira', 'vieira.2', 'vieira.3', 'vieira.2'][turn < 4 ? turn : 0], x, y - 2 * e, { scale: scene.whole ? 1.35 : 0.85, lift: 7 + Math.sin(time * 2.4 + i) * 1.6, shadow: true, base: 'vieira' })
-    })
+    if (spot.t === 'CHEST') thing(y - 4 * e, () => stand(effects.chest(), x + (game.phase === 'LAND' && age > 0.2 && age < 0.5 ? Math.sin(time * 60) * e : 0), y - 4 * e, { scale: 0.8, shadow: true, base: 'arca' }))
+    if (game.stars.includes(i)) thing(y - 2 * e, () => stand('vieira', x, y - 2 * e, { scale: scene.whole ? 1.35 : 0.85, lift: 7 + Math.sin(time * 2.4 + i) * 1.6, shadow: true, turn: Math.cos(time * 3 + i) }))
   })
   game.traps.forEach(({ spot }) => { const { x, y, e } = land.casillas[spot]; thing(y + 0.2, () => stand('toxo', x, y + 5 * e)) })
-  fires.forEach(([x, y]) => thing(y, () => stand('hoguera.' + (1 + frame % 3), x, y, { base: 'hoguera.1' })))
+  fires.forEach(([x, y]) => thing(y, () => { stand('hoguera.' + (1 + frame % 3), x, y, { base: 'hoguera.1' }); effects.sparks(x, y) }))
   const { coca, tesouro, bote } = land.puntos
   if (coca) thing(coca[1], () => stand(game.level === 1 ? 'coca' : 'coca.dormida', coca[0], coca[1], { shadow: true, base: 'coca' }))
   if (tesouro) thing(tesouro[1], () => stand(game.pots[0] > 0 ? 'tesouro' : 'tesouro.vacio', tesouro[0], tesouro[1], { scale: 0.8, shadow: true, base: 'tesouro' }))
@@ -2112,22 +2383,28 @@ function paintIsland(canvas) {
     const turn = i === game.current && !event, [placeX, placeY] = places[i], e = scaleAt(placeY)
     // Quienes coinciden en una casilla se ponen en corro, y quien juega se queda en el centro.
     const group = turn ? [] : game.sides.map((_, other) => other).filter(other => (event || other !== game.current) && game.sides[other].square === side.square), order = group.indexOf(i)
-    const x = placeX + (turn ? 0 : (order - (group.length - 1) / 2) * 10 * e)
+    // Quien abre el arca se aparta para que se vea.
+    const opens = turn && game.phase === 'LAND' && has('CHEST')
+    const x = placeX + (opens ? 15 * e : turn ? 0 : (order - (group.length - 1) / 2) * 10 * e)
     const y = placeY + (turn ? 3 : group.length > 1 ? -5 - order % 2 * 4 : side.square === game.sides[game.current].square ? -7 : 2) * e
     const look = lookOf(game.names[turn ? memberOf(game, i) : side.members[0]])
     thing(y, () => {
-      const [goalX, goalY] = spotAt(side.square), { mirrored, vehicle, lift } = scene
-      const driving = turn && game.phase !== 'MOVE' && Math.abs(goalX - placeX) + Math.abs(goalY - placeY) > 6 && (game.surprise === 'TRACTOR' || last.line === 'TRACTOR')
-      const person = avatarDrawing(look, turn ? scene.view : 'down', turn && lift > 1.5 ? 'JUMP' : 'STAND')
-      if (turn && vehicle === 'dorna') {
+      const { mirrored, vehicle, lift } = scene, cheers = turn && game.phase === 'PRIZE' && age > 1.4
+      const person = avatarDrawing(look, turn ? scene.view : 'down', cheers ? 'CHEER' : turn && lift > 1.5 ? 'JUMP' : 'STAND')
+      if (turn && vehicle) effects.wake(vehicle)
+      if (turn && vehicle === 'tractor') {
+        const shake = Math.abs(Math.sin(time * 22)) * 0.8
+        stand(person, x, y - e, { scale: 0.9, lift: 7 + shake, mirrored })
+        stand('tractor', x, y, { scale: 1.3, lift: shake, mirrored: !mirrored, shadow: true })
+      } else if (turn && vehicle === 'dorna') {
         stand(person, x + (mirrored ? -8 : 8) * e, y, { scale: 0.85, lift: 9, mirrored })
         stand('dorna', x, y, { mirrored: !mirrored })
       } else if (turn && vehicle) {
         stand('trineo', x, y, { mirrored: !mirrored, shadow: true })
         stand(person, x, y - e, { scale: 0.9, lift: 5, mirrored })
-      } else if (driving) stand('tractor', x, y, { scale: 1.2, mirrored: goalX < placeX, shadow: true })
-      else stand(person, x, y, { scale: turn ? 1 : 0.88, lift: turn ? lift : 0, mirrored: turn && mirrored, shadow: true })
-      if (side.limit >= 1 && side.limit <= 3) stand('vaca', x + 14 * e, y + 3 * e, { scale: 0.8, shadow: true })
+      } else stand(person, x, y, { scale: turn ? 1 : 0.88, lift: cheers ? Math.abs(Math.sin(age * 7)) * 5 : turn ? lift : 0, mirrored: turn && mirrored, shadow: true })
+      if (side.limit >= 1 && side.limit <= 3) if (turn && game.phase === 'TURN') effects.cows(x, y)
+      else stand('vaca', x + 14 * e, y + 3 * e, { scale: 0.8, shadow: true })
       if (!turn) return
       // El dado, los pasos que quedan o la flecha de quien tiene el turno.
       const middle = screenX(x), size = 2.9 * e * zoom, top = screenY(y) - (39 + lift) * e * zoom
@@ -2169,6 +2446,7 @@ function paintIsland(canvas) {
     const { x, y, e } = land.casillas[next]
     badge(c, 'ABC'[i], screenX(x), screenY(y) - 11 * e * zoom, size * 1.15, YELLOW)
   })
+  effects.gains()
 }
 
 /** Un solo bucle mientras se vea el mapa. Si no se mueve nada, solo pinta de vez en cuando para no gastar batería. */
@@ -2190,7 +2468,7 @@ function animate(canvas) {
     if (!calm) scene.time += passed
     walk(now)
     const age = scene.time - scene.began
-    still = game.phase !== 'MOVE' && game.phase !== 'EVENT' && age > 1.6
+    still = !['MOVE', 'EVENT', 'PRIZE'].includes(game.phase) && age > 3.5 && !(game.phase === 'TURN' && game.sides[game.current].limit > 0)
     const scale = scene.density = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * scale), height = Math.round(canvas.clientHeight * scale)
     if (!width || !height) return
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
@@ -2198,14 +2476,17 @@ function animate(canvas) {
     // Quien no va andando se desliza hasta su sitio, por si lo ha movido alguien o el propio mapa.
     if (calm || game.phase !== 'EVENT' || age > EVENT_DELAY) game.sides.forEach((side, i) => {
       if (game.phase === 'MOVE' && i === game.current) return
+      if (!calm && i === game.current && drives(game)) { still = false; return }
       const [x, y] = scene.places[i], goal = spotAt(side.square)
       if (Math.abs(goal[0] - x) + Math.abs(goal[1] - y) > 0.4) still = false
       scene.places[i] = [glide(x, goal[0], 4), glide(y, goal[1], 4)]
     })
     if (game.land === 'TEIXIDO') {
       const before = scene.land.casillas.findIndex(it => it.a[0] === game.path[0])
-      scene.ghosts = game.phase === 'EVENT' && game.path.length && !calm ? along([before, ...game.path].map(spotAt), Math.min(1, age / (GHOST_STEP * game.path.length))) : spotAt(game.level)
+      scene.ghosts = game.phase === 'EVENT' && game.path.length && !calm ? along([before, ...game.path].map(spotAt), part(age, GHOST_DELAY, GHOST_DELAY + GHOST_STEP * game.path.length)) : spotAt(game.level)
     }
+    scene.trail = scene.trail.filter(it => scene.time - it[2] < TRAIL)
+    if (scene.vehicle) scene.trail.push([...scene.places[game.current], scene.time])
     const card = canvas.parentNode.querySelector('.mapcard')
     if (card) scene.covered = card.offsetHeight + 8
     const covered = (scene.covered || 0) * scale, goal = scene.whole ? cameraFor(width, height, 0, true) : cameraFor(width, height, covered, game.phase === 'EVENT')
@@ -2331,7 +2612,7 @@ const PRIZE_MS = 4200
 /** Un número que llega a 1 pasándose un poco, como un muelle. */
 const spring = at => at <= 0 ? 0 : 1 - Math.exp(-6 * at) * Math.cos(9 * at)
 
-/** Una vieira que cambia de manos, sobre el mapa. A quien se la roban no lo celebra. Igual que StarMoment en la app. */
+/** Una vieira que cambia de manos. Quien la consigue lo celebra en el propio mapa y a quien se la roban se le tapa. Igual que StarMoment en la app. */
 function starMoment(game, view) {
   const note = game.notes[game.notes.length - 1], stolen = note.line === 'STAR_STOLEN'
   const lost = stolen && game.sides[note.who[0]].members.includes(room.view.me), side = lost ? note.who[0] : game.current, name = sideName(game, side), look = lookOf(game.names[lost ? game.sides[side].members[0] : memberOf(game, side)])
@@ -2347,12 +2628,12 @@ function starMoment(game, view) {
       if (!canvas.isConnected) return
       const scale = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * scale), height = Math.round(canvas.clientHeight * scale)
       if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height })
-      ;(lost ? drawLoss : drawPrize)(canvas.getContext('2d'), width, height, avatarDrawing(look, 'down', lost ? 'STAND' : 'CHEER'), reduced() ? 1.5 : (now - canvas.began) / 1000)
+      drawLoss(canvas.getContext('2d'), width, height, avatarDrawing(look), reduced() ? 1.5 : (now - canvas.began) / 1000)
       requestAnimationFrame(frame)
     }
     requestAnimationFrame(frame)
   }
-  return h('div', { class: 'moment' + (lost ? ' lost' : ''), key: 'moment' + game.moves, role: 'alert' }, h('canvas', { after: paint, 'aria-hidden': 'true' }), h('div', null,
+  return h('div', { class: 'moment' + (lost ? ' lost' : ''), key: 'moment' + game.moves, role: 'alert' }, lost && h('canvas', { after: paint, 'aria-hidden': 'true' }), h('div', null,
     h('b', null, lost ? f(t.esmorga_star_gone, name) : stolen ? f(t.esmorga_star_taken, name, sideName(game, note.who[0])) : f(t.esmorga_star_won, name)),
     h('span', null, lost ? f(t.esmorga_star_thief, sideName(game, game.current)) : pixelated(f(t.esmorga_star_count, game.sides[side].stars)))))
 }
@@ -2371,34 +2652,6 @@ function glow(c, x, y, radius, color) {
   c.fill()
 }
 const footing = (c, x, y, pixel) => { c.fillStyle = '#0006'; c.beginPath(); c.ellipse(x, y - pixel * 0.5, pixel * 9, pixel * 1.7, 0, 0, 7); c.fill() }
-function drawPrize(c, width, height, person, time) {
-  const pixel = height / 62, middle = width / 2, high = height * 0.3, shine = spring(time - 0.45), reach = width + height, star = scenery('vieira')
-  c.clearRect(0, 0, width, height)
-  // Los rayos de luz salen de la vieira y giran despacio.
-  const light = c.createRadialGradient(middle, high, 0, middle, high, reach * 0.55)
-  light.addColorStop(0, `rgba(255,227,138,${0.75 * Math.min(1, Math.max(0, shine))})`)
-  light.addColorStop(1, 'rgba(255,227,138,0)')
-  c.fillStyle = light
-  for (let i = 0; i < 12; i++) {
-    const angle = time * 0.38 + i * Math.PI / 6
-    c.beginPath()
-    c.moveTo(middle, high)
-    for (const turn of [-0.11, 0.11]) c.lineTo(middle + Math.cos(angle + turn) * reach, high + Math.sin(angle + turn) * reach)
-    c.fill()
-  }
-  glow(c, middle, high, pixel * 18 * shine, '#FFFFFFCC')
-  const jump = time < 0.5 ? 0 : Math.abs(Math.sin((time - 0.5) * 5)) * Math.exp(-(time - 0.5) * 1.6) * pixel * 6, floor = height * 0.98
-  footing(c, middle, floor, pixel)
-  sprite(c, person, middle, floor - jump, pixel)
-  if (shine > 0) sprite(c, star, middle, high + star.height * pixel * 0.5 * shine + Math.sin(time * 3) * pixel, pixel * shine * 1.05)
-  if (time > 0.5) for (let i = 0; i < 18; i++) {
-    const age = ((time - 0.45) * 0.8 + i * 0.13) % 1, far = pixel * (12 + 26 * age), side = pixel * (1.8 - 1.5 * age)
-    c.globalAlpha = 1 - age
-    c.fillStyle = i % 3 ? '#FFE38A' : '#FFFFFF'
-    c.fillRect(middle + Math.cos(i * 2.4) * far - side / 2, high + Math.sin(i * 2.4) * far - side / 2, side, side)
-  }
-  c.globalAlpha = 1
-}
 function drawLoss(c, width, height, person, time) {
   const pixel = height / 62, middle = width / 2, floor = height * 0.98
   c.clearRect(0, 0, width, height)

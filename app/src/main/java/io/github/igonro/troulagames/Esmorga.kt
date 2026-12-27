@@ -329,7 +329,7 @@ data class Esmorga(
     }
 
     /** Se queda justo antes de la vieira más cercana, así que en cuanto tire pasa por ella. */
-    private fun drive() = if (starAhead.size < 2) this else change(current) { copy(square = starAhead[starAhead.size - 2]) }
+    private fun drive() = starAhead.dropLast(1).let { path -> if (path.isEmpty()) this else change(current) { copy(square = path.last()) }.copy(path = path) }
 
     private fun roll(count: Int, random: Random) = List(count) { faces.random(random) }.let { go(it, it.sum(), random) }
 
