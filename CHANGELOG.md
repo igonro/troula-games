@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.44.0] - 2026-12-27
+
 ### ✨ Nuevo
 
 - Creador de personajes nuevo: más peinados, ropa y accesorios, cualquier color, detalles de la ropa aparte y pendientes en una oreja o en las dos. Tu personaje de antes se conserva.
