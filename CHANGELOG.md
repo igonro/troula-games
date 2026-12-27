@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.45.2] - 2026-12-28
+
 ### 🚀 Mejoras
 
 - El mapa del Modo Esmorga tiene mucha más vida: cae la noche cuando pasa la Santa Compaña, el faro barre la costa hasta dar con su cabo, el agua corre de verdad en la marea, la riada y el Miño, y las hogueras echan chispas.
