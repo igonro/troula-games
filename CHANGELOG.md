@@ -18,6 +18,7 @@
 ### 🐛 Correcciones
 
 - En las preguntas del Modo Esmorga, la respuesta correcta sale en verde y la fallada en rojo también en la aplicación.
+- En el bosque del Modo Esmorga ya no sale un segundo cofre: solo está el del castro, detrás de la meiga.
 
 ## [0.43.0] - 2026-12-26
 

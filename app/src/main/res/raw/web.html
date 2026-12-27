@@ -194,7 +194,7 @@ button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
 .offer > .pix { height: auto; width: 34px; }
 .offer > span, .pickgame > span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
 .offer small { font: 13px/1.25 system-ui, sans-serif; }
-.offer > b { white-space: nowrap; }
+.offer > b { flex: none; font-weight: normal; white-space: nowrap; }
 .pickgame { display: flex; align-items: center; gap: 14px; padding: 16px; border: 0; color: var(--ink); text-align: left; font-weight: normal; }
 .pickgame b { font: 22px/1.2 Lilita, sans-serif; }
 .pickgame svg { flex: none; }
@@ -2139,7 +2139,7 @@ const rivals = (game, onSelect, allowed = () => true) => h('div', { class: game.
   .map(i => button(`${sideName(game, i)} · 💰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
 const back = onclick => button(t.back, onclick, { class: 'text' })
 /** Un camino o un objeto: su dibujo, qué es y lo que cuesta. */
-const offer = (sign, name, help, price, onclick, disabled, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled }, pix(pixels[sign]), h('span', null, name, h('small', null, help)), h('span', null, pixelated(price)))
+const offer = (sign, name, help, price, onclick, disabled, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled }, pix(pixels[sign]), h('span', null, name, h('small', null, help)), h('b', null, pixelated(price)))
 
 function turnActions(game, view) {
   const key = 'using' + game.turn + game.used, using = read(key)

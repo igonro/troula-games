@@ -66,7 +66,7 @@ object EsmorgaMap {
     private val zones = mapOf(
         (6..10).toList() to listOf(Tile.COINS, Tile.COINS, Tile.COINS, Tile.GIFT, Tile.SURPRISE),
         listOf(12, 13, 14, 16, 17, 18, 19) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ, Tile.SURPRISE, Tile.LOSE, Tile.GIFT),
-        (24..31).toList() to listOf(Tile.CHEST, Tile.GIFT, Tile.QUIZ, Tile.SURPRISE, Tile.SURPRISE, Tile.LOSE, Tile.LOSE, Tile.LOSE),
+        (24..31).toList() to listOf(Tile.GIFT, Tile.QUIZ, Tile.SURPRISE, Tile.SURPRISE, Tile.SURPRISE, Tile.LOSE, Tile.LOSE, Tile.LOSE),
         listOf(33, 34, 35, 38) to listOf(Tile.COINS, Tile.COINS, Tile.DUEL, Tile.QUIZ),
         (40..43).toList() to listOf(Tile.COINS, Tile.COINS, Tile.COINS, Tile.LOSE),
         (46..49).toList() to listOf(Tile.GIFT, Tile.DUEL, Tile.COINS, Tile.SURPRISE),
