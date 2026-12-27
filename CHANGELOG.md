@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.45.0] - 2026-12-27
+
 ### ✨ Nuevo
 
 - El Modo Esmorga estrena trece mapas de Galicia: la isla, As Catedrais, Arousa, la Costa da Morte, el Miño, Os Ancares, el Ézaro, Ons, Laza, Riazor, Teixido, Ourense y Redondela. Elige uno o que salga al azar.
