@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.46.0] - 2026-12-28
+
 ### ✨ Nuevo
 
 - Esmorga estrena 13 temas, uno por mapa. La música se detiene durante los minijuegos.
