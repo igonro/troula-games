@@ -39,7 +39,7 @@ jobs:
           cache: gradle
           cache-read-only: true
       - name: Release build
-        run: ./gradlew assembleRelease -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
+        run: ./gradlew assembleRelease --no-build-cache -Dorg.gradle.vfs.watch=false -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
       - name: Check APK size
         run: |
           size=$(stat -c %s app/build/outputs/apk/release/*.apk)
@@ -60,15 +60,21 @@ jobs:
           cache: gradle
           cache-read-only: true
       - name: Lint release
-        run: ./gradlew lintRelease -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
+        run: ./gradlew lintRelease --no-build-cache -Dorg.gradle.vfs.watch=false -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
 
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        sdk: [24, 35]
-    name: test (sdk-${{ matrix.sdk }})
+        include:
+          - name: sdk-24
+            args: -ProbolectricSdk=24
+          - name: sdk-35 (1/2)
+            args: -ProbolectricSdk=35 -PtestShard=0/2
+          - name: sdk-35 (2/2)
+            args: -ProbolectricSdk=35 -PtestShard=1/2
+    name: test (${{ matrix.name }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
@@ -77,6 +83,6 @@ jobs:
           java-version: 21
           cache: gradle
           # Only one job on main writes the cache to avoid races and PR cache poisoning.
-          cache-read-only: ${{ github.event_name == 'pull_request' || matrix.sdk != 35 }}
+          cache-read-only: ${{ github.event_name == 'pull_request' || matrix.name != 'sdk-35 (1/2)' }}
       - name: Unit tests
-        run: ./gradlew testDebugUnitTest -PtestForks=4 -ProbolectricSdk=${{ matrix.sdk }} -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
+        run: ./gradlew testDebugUnitTest --no-build-cache -Dorg.gradle.vfs.watch=false -PtestForks=4 ${{ matrix.args }} -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"

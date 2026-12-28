@@ -12,6 +12,7 @@ val releaseKeystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 val releaseKeystorePassword = providers.environmentVariable("KEYSTORE_PASSWORD").orNull
 val testForks = providers.gradleProperty("testForks").map(String::toInt).orNull
 val robolectricSdk = providers.gradleProperty("robolectricSdk").orNull
+val testShard = providers.gradleProperty("testShard").orNull
 
 // El historial del APK empieza en la primera versión publicada.
 val changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
@@ -102,8 +103,19 @@ android {
             if (robolectricSdk != null) {
                 task.systemProperty("robolectric.enabledSdks", robolectricSdk)
             }
+            if (testShard != null) {
+                val (index, total) = testShard.split("/").map(String::toInt)
+                task.include { element ->
+                    element.isDirectory || Math.floorMod(element.name.substringBefore('$').substringBefore('.').hashCode(), total) == index
+                }
+            }
         }
     }
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    // Paraleliza la generación de bytecode en todos los núcleos disponibles.
+    compilerOptions.freeCompilerArgs.add("-Xbackend-threads=0")
 }
 
 dependencies {
