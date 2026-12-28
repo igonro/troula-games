@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.46.2] - 2026-12-28
+
 ### 🐛 Correcciones
 
 - En Eco de colores ya solo suenan las notas de los colores al mostrar la secuencia, sin mezclarse con otros efectos.
