@@ -119,10 +119,10 @@ jobs:
           name: release-meta
           path: ${{ runner.temp }}/meta
       - run: cp "$RUNNER_TEMP/meta/CHANGELOG.md" CHANGELOG.md
-      - name: Lint release
+      - name: Lint release (vital)
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
-        run: ./gradlew lintRelease --no-build-cache -Dorg.gradle.vfs.watch=false -PappVersion="$VERSION" -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
+        run: ./gradlew lintVitalRelease -PlintVital --no-build-cache -Dorg.gradle.vfs.watch=false -PappVersion="$VERSION" -Dorg.gradle.jvmargs="$GRADLE_JVMARGS" -Dkotlin.daemon.jvmargs="$KOTLIN_JVMARGS"
 
   test:
     needs: prepare

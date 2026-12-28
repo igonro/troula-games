@@ -92,8 +92,8 @@ android {
     }
 
     lint {
-        // CI y Release ejecutan lintRelease en su propio job; evita repetir lintVital al empaquetar.
-        checkReleaseBuilds = false
+        // CI ejecuta lintRelease y Release ejecuta lintVitalRelease en su propio job; evita repetir lintVital al empaquetar.
+        checkReleaseBuilds = providers.gradleProperty("lintVital").isPresent
     }
 
     testOptions {
