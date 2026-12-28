@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.46.1] - 2026-12-28
+
 ### 🚀 Mejoras
 
 - En el Modo Esmorga contra bots ya no tienes límite de tiempo para jugar tus turnos ni leer las instrucciones.
