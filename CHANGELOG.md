@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.45.4] - 2026-12-28
+
 ### 🚀 Mejoras
 
 - Al añadir bots salen al azar personajes predefinidos distintos con su nombre («Bot Kai», «Bot Sabela»…) y se evita repetir el aspecto de quien ya esté en la sala.
