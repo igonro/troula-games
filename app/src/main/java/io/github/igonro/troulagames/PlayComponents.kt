@@ -73,6 +73,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
@@ -443,7 +444,9 @@ private fun PlayFrame(
 private fun MoreMenu(onHelp: () -> Unit, modifier: Modifier) = Box {
     var open by remember { mutableStateOf(false) }
     IconButton({ open = true }, modifier) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.more)) }
-    DropdownMenu(open, { open = false }) {
+    // En las mesas ese color es translúcido, y el menú flota sobre el juego.
+    val colors = MaterialTheme.colorScheme
+    DropdownMenu(open, { open = false }, containerColor = colors.surfaceContainer.compositeOver(colors.surface)) {
         @Composable
         fun Entry(text: Int, icon: Int, onClick: () -> Unit) = DropdownMenuItem({ Text(stringResource(text)) }, { open = false; onClick() }, leadingIcon = { Icon(painterResource(icon), null) })
         LocalShowPeople.current?.let { Entry(R.string.lobby_players, R.drawable.ic_group, it) }
