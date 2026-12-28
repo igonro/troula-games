@@ -3,7 +3,8 @@ package io.github.igonro.troulagames
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -147,9 +148,9 @@ class MinisPlayTest : PlayTest() {
         assertCoins(0, 4, 0, 4)
     }
 
-    /** Los dilemas salen al azar, así que se toca por su posición: la primera opción va antes del botón de cambiar. */
+    /** La primera opción es el primer botón con texto, sea cual sea el dilema. */
     private fun tapFirstOption() =
-        rule.onAllNodes(hasClickAction() and !hasContentDescription("Salir") and !hasContentDescription("Cómo se juega")).onFirst().performClick()
+        rule.onAllNodes(hasClickAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).onFirst().performClick()
 
     @Test
     fun guessesWhatSomeonePrefers() {
