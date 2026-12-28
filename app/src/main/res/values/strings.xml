@@ -260,7 +260,8 @@
     <string name="settings_scale">Tamaño de la interfaz</string>
     <string name="settings_scale_help">No afecta a las partidas, que se ajustan solas.</string>
     <string name="settings_games">En las partidas</string>
-    <string name="settings_sound">Sonido</string>
+    <string name="settings_music">Música de Esmorga</string>
+    <string name="settings_sound">Efectos de sonido</string>
     <string name="settings_vibration">Vibración</string>
     <string name="update_settings">Actualizaciones</string>
     <string name="update_automatic">Buscar al abrir la aplicación</string>

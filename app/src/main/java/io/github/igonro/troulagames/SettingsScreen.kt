@@ -69,6 +69,7 @@ fun SettingsScreen(settings: Settings, updater: Updater, roomOpen: Boolean, onBa
         }
         Panel {
             Text(stringResource(R.string.settings_games), style = MaterialTheme.typography.titleLarge)
+            Toggle(stringResource(R.string.settings_music), settings.music, settings::changeMusic)
             Toggle(stringResource(R.string.settings_sound), settings.sound, settings::changeSound)
             Toggle(stringResource(R.string.settings_vibration), settings.vibration, settings::changeVibration)
         }

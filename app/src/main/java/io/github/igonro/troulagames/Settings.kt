@@ -26,6 +26,7 @@ enum class Quality(@param:StringRes val label: Int) {
     PRETTY(R.string.quality_pretty),
 }
 
+val LocalSettings = staticCompositionLocalOf<Settings?> { null }
 val LocalQuality = staticCompositionLocalOf { Quality.NORMAL }
 
 /** Preferencias guardadas en el móvil. Cada cambio se refleja al momento en la interfaz. */
@@ -38,6 +39,8 @@ class Settings(context: Context) {
     var scale by mutableIntStateOf(prefs.getInt("scale", 100))
         private set
     var quality by mutableStateOf(Quality.entries.getOrElse(prefs.getInt("quality", 1)) { Quality.NORMAL })
+        private set
+    var music by mutableStateOf(prefs.getBoolean("music", prefs.getBoolean("sound", true)))
         private set
     var sound by mutableStateOf(prefs.getBoolean("sound", true))
         private set
@@ -102,6 +105,11 @@ class Settings(context: Context) {
     fun changeQuality(value: Quality) {
         quality = value
         prefs.edit { putInt("quality", value.ordinal) }
+    }
+
+    fun changeMusic(value: Boolean) {
+        music = value
+        prefs.edit { putBoolean("music", value) }
     }
 
     fun changeSound(value: Boolean) {

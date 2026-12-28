@@ -321,6 +321,7 @@ private fun Grid(block: JSONObject, step: String, effects: Effects, send: (JSONO
             if (order.isEmpty()) picks = picks - index
             return
         }
+        if (block.optString("look") == "pads") effects.named("echo$index")
         picks = picks + index
         if (picks.size == count) send(JSONObject().put("picks", JSONArray(picks)).put("errors", errors))
     }

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -349,7 +350,7 @@ private fun PlayFrame(
                         )
                         ClockPill()
                         LocalShowPeople.current?.let { IconButton(it, slim) { Icon(painterResource(R.drawable.ic_group), stringResource(R.string.lobby_players)) } }
-                        IconButton(onHelp, slim) { Icon(painterResource(R.drawable.ic_help), stringResource(R.string.game_how_to_play)) }
+                        MoreMenu(onHelp, slim)
                     }
                 }
                 LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
@@ -451,6 +452,12 @@ private fun MoreMenu(onHelp: () -> Unit, modifier: Modifier) = Box {
         fun Entry(text: Int, icon: Int, onClick: () -> Unit) = DropdownMenuItem({ Text(stringResource(text)) }, { open = false; onClick() }, leadingIcon = { Icon(painterResource(icon), null) })
         LocalShowPeople.current?.let { Entry(R.string.lobby_players, R.drawable.ic_group, it) }
         Entry(R.string.game_how_to_play, R.drawable.ic_help, onHelp)
+        LocalSettings.current?.let { settings ->
+            Column(Modifier.width(268.dp).padding(horizontal = 16.dp)) {
+                Toggle(stringResource(R.string.settings_music), settings.music, settings::changeMusic)
+                Toggle(stringResource(R.string.settings_sound), settings.sound, settings::changeSound)
+            }
+        }
     }
 }
 

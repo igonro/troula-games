@@ -19,6 +19,22 @@ class EsmorgaPlayTest : PlayTest() {
     private fun has(text: String, part: Boolean = false) = rule.onAllNodesWithText(text, substring = part).fetchSemanticsNodes().isNotEmpty()
 
     @Test
+    fun soundAndMusicAreIndependentDuringPlay() {
+        open("Modo Esmorga")
+        tap("Empezar partida")
+        tapIcon("Más opciones")
+        fun settings() = Settings(rule.activity)
+        tap("Música de Esmorga")
+        assertTrue(!settings().music && settings().sound)
+        tap("Efectos de sonido")
+        assertTrue(!settings().music && !settings().sound)
+        tap("Música de Esmorga")
+        assertTrue(settings().music && !settings().sound)
+        tap("Efectos de sonido")
+        assertTrue(settings().music && settings().sound)
+    }
+
+    @Test
     fun choosesTeamsAndGames() {
         open("Modo Esmorga")
         shows("Todos contra todos")

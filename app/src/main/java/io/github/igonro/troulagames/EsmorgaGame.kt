@@ -203,6 +203,8 @@ fun EsmorgaScreen(
 ) {
     fun send(vararg values: Pair<String, Any>) = onAction(JSONObject(values.toMap()))
     val effects = party.effects
+    if (game.phase <= Phase.LAND && party.settings.music) MapMusic(game.land)
+    LaunchedEffect(game.used) { if (game.used) effects.play(Sound.ITEM) }
     // El minijuego de la ronda y el final se avisan antes con un silbato.
     val notice = when (game.phase) {
         Phase.GAME -> "game${game.turn}"
@@ -217,8 +219,8 @@ fun EsmorgaScreen(
             game.phase == Phase.LAND && game.notes.lastOrNull()?.line in Treasures -> effects.play(Sound.CHEST)
             game.phase == Phase.LAND && game.tile == Tile.COINS -> effects.play(Sound.COIN)
             game.phase == Phase.ASK && game.asking == Asking.STAR || game.phase == Phase.LAND && game.tile == Tile.GIFT -> effects.hit()
-            game.phase == Phase.LAND && game.tile == Tile.LOSE || game.notes.lastOrNull()?.line.let { it == Phrase.TRAPPED || it == Phrase.COCA_TOLL || it == Phrase.BURATO_FAIL } -> effects.foul()
-            game.phase == Phase.END -> effects.play(Sound.STAR)
+            game.phase == Phase.LAND && game.tile == Tile.LOSE || game.notes.lastOrNull()?.line.let { it == Phrase.TRAPPED || it == Phrase.COCA_TOLL || it == Phrase.BURATO_FAIL } -> effects.play(Sound.LOSS)
+            game.phase == Phase.END -> effects.play(Sound.VICTORY)
             game.phase == Phase.BONUS || game.phase == Phase.REWARD && game.hit -> effects.hit()
         }
     }

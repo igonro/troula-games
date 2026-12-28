@@ -141,7 +141,10 @@ class Party(private val application: Application) : ViewModel() {
         RoomService.stop(application)
     }
 
-    override fun onCleared() = leaveRoom()
+    override fun onCleared() {
+        effects.silence()
+        leaveRoom()
+    }
 }
 
 /**

@@ -66,7 +66,8 @@ class MainActivity : ComponentActivity() {
             TroulaTheme(dark) {
                 val density = LocalDensity.current
                 val scaled = Density(density.density * settings.scale / 100, density.fontScale)
-                CompositionLocalProvider(LocalReducedMotion provides reduced, LocalQuality provides settings.quality, LocalDensity provides scaled) {
+                LaunchedEffect(settings.sound) { if (!settings.sound) party.effects.silence() }
+                CompositionLocalProvider(LocalSettings provides settings, LocalReducedMotion provides reduced, LocalQuality provides settings.quality, LocalDensity provides scaled) {
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                         TroulaApp(party)
                     }

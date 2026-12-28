@@ -251,7 +251,7 @@ fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifi
         }
         suspend fun ride(vehicle: String, points: List<Pair<Float, Float>>) {
             scene.vehicle = vehicle
-            effects.play(Sound.SPLASH)
+            effects.play(if (vehicle == "trineo") Sound.SLED else Sound.BOAT)
             glide(RIDE_MS) { t ->
                 val now = along(points, t)
                 scene.places[game.current].let { if (abs(now.first - it.first) > 0.1f) scene.look(now.first - it.first, 0f) }

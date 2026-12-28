@@ -1861,7 +1861,7 @@ function walk(now) {
     const [x, y] = scene.places[game.current], dx = vehicle ? spot[0] - x : end[0] - start[0], dy = vehicle ? 0 : end[1] - start[1]
     if (Math.abs(dx) + Math.abs(dy) > 0.1) { scene.view = Math.abs(dx) > Math.abs(dy) * 0.8 ? 'side' : dy > 0 ? 'down' : 'up'; scene.mirrored = dx > 0 }
     if (at < 1) {
-      once('step' + i, vehicle ? 'splash' : 'hop')
+      once('step' + i, vehicle === 'trineo' ? 'sled' : vehicle ? 'boat' : 'hop')
       scene.vehicle = vehicle
       scene.lift = vehicle || reduced() ? 0 : Math.sin(at * Math.PI) * (game.leap ? 40 : 14)
       scene.places[game.current] = reduced() ? start : spot
@@ -2895,43 +2895,88 @@ addEventListener('pointerdown', () => {
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)()
     if (audio.state === 'suspended') audio.resume()
+    boardMusic()
   } catch (_) { /* Sin sonido. */ }
 }, true)
-const buffers = {}
-/** Genera un sonido igual que synthesize() en Effects.kt. */
-function synthesize({ tones }) {
-  const rate = audio.sampleRate, buffer = audio.createBuffer(1, Math.ceil(tones.reduce((sum, it) => sum + it[2], 0) * rate / 1000) + tones.length, rate), out = buffer.getChannelData(0)
-  const { sin, exp, min, PI } = Math, noise = () => Math.random() * 1.6 - 0.8
-  let at = 0
-  for (const [from, to, ms, voice] of tones) {
-    const size = Math.floor(rate * ms / 1000)
-    let phase = 0
-    for (let i = 0; i < size; i++) {
-      const s = i / rate, p = i / size, glide = from + (to - from) * p
-      phase += 2 * PI * glide * (voice === 'SPRING' ? 1 + 0.25 * sin(2 * PI * 19 * s) * (1 - p) : voice === 'WHISTLE' ? 1 + 0.025 * sin(2 * PI * 34 * s) : 1) / rate
-      const wave = {
-        BELL: () => (sin(phase) + 0.3 * sin(2 * phase) + 0.12 * sin(4 * phase)) * exp(-3.2 * p),
-        SPRING: () => (sin(phase) + 0.35 * sin(3 * phase)) * (1 - p),
-        KNOCK: () => 0.7 * noise() * exp(-9 * p) + sin(phase) * exp(-5 * p),
-        WHISTLE: () => (sin(phase) + 0.12 * noise()) * (0.6 + 0.2 * sin(2 * PI * 34 * s)),
-      }[voice]()
-      out[at++] = from ? wave * min(1, i / 60, (size - i) / 200) * 0.34 : 0
-    }
-  }
-  return buffer
-}
-function play(name) {
+const buffers = {}, playingEffects = new Set()
+let effectsOn = stored('localStorage', 'effects') !== '0'
+// Por defecto solo pone la música el móvil que lleva el tablero.
+let musicOn = stored('localStorage', 'music') === '1'
+async function play(name) {
   const sound = sounds[name.replace(/[A-Z]/g, it => '_' + it).toUpperCase()]
   if (!sound || document.visibilityState !== 'visible') return
   if (sound.vibration && navigator.vibrate) navigator.vibrate(sound.vibration)
-  if (!audio || audio.state !== 'running') return
-  const source = audio.createBufferSource()
-  source.buffer = buffers[name] = buffers[name] || synthesize(sound)
-  source.connect(audio.destination)
-  source.start()
+  if (!effectsOn || !audio || audio.state !== 'running') return
+  try {
+    if (!buffers[name]) buffers[name] = audio.decodeAudioData(Uint8Array.from(atob(sound.mp3), c => c.charCodeAt(0)).buffer)
+    const buffer = await buffers[name]
+    if (!effectsOn || document.hidden) return
+    const source = audio.createBufferSource()
+    source.buffer = buffer
+    source.connect(audio.destination)
+    playingEffects.add(source)
+    source.onended = () => playingEffects.delete(source)
+    source.start()
+  } catch (_) { /* El navegador no reconoce el formato. */ }
 }
 
-
+let song = null
+function boardMusic() {
+  const state = status === 'CONNECTED' && room && room.game === 'ESMORGA' && room.view && room.view.state
+  const land = musicOn && audio && !document.hidden && state && ['TURN', 'MOVE', 'PRIZE', 'FORK', 'ASK', 'EVENT', 'LAND'].includes(state.phase) && state.land
+  if (song && song.land === land) return
+  if (song) {
+    clearInterval(song.timer)
+    song.output.disconnect()
+    song = null
+  }
+  if (!land) return
+  const [length, ...notes] = lands[land].score.trim().split('\n')
+  const output = audio.createGain()
+  output.gain.value = 0.15
+  output.connect(audio.destination)
+  let start = audio.currentTime + 0.05, i = 0, at = start
+  // Programar solo el siguiente cuarto de segundo para no cargar el móvil.
+  function schedule() {
+    while (at < audio.currentTime + 0.25) {
+      const [, voice, pitch, ms, gain] = notes[i].split(' ')
+      if (at >= audio.currentTime) {
+        const osc = audio.createOscillator(), envelope = audio.createGain(), end = at + ms / 1000
+        osc.frequency.value = pitch / 10
+        osc.type = ['chip', 'reed'].includes(voice) ? 'square' : ['harp', 'pipe', 'bow', 'bass'].includes(voice) ? 'triangle' : 'sine'
+        const volume = gain / (osc.type === 'square' ? 2000 : 1000)
+        envelope.gain.setValueAtTime(0, at)
+        envelope.gain.linearRampToValueAtTime(volume, at + (voice === 'bow' ? 0.1 : 0.006))
+        if (['air', 'pipe', 'reed', 'bow'].includes(voice)) envelope.gain.setValueAtTime(volume, end - 0.05)
+        envelope.gain.exponentialRampToValueAtTime(0.0001, end)
+        osc.connect(envelope).connect(output)
+        osc.start(at)
+        osc.stop(end)
+      }
+      if (++i === notes.length) { i = 0; start += length / 1000; at = start }
+      at += parseInt(notes[i]) / 1000
+    }
+  }
+  song = { land, output, timer: setInterval(schedule, 120) }
+  schedule()
+}
+addEventListener('visibilitychange', boardMusic)
+function gameMenu() {
+  function toggle(label, enabled, change) {
+    return h('button', { role: 'switch', 'aria-checked': String(enabled), onclick: () => { change(!enabled); render() } }, enabled ? '✓' : '○', label)
+  }
+  return h('div', { class: 'menu' },
+    button('⋮', () => { menu = !menu; render() }, { class: 'help', 'aria-label': t.more, 'aria-expanded': String(menu) }),
+    menu && h('div', null,
+      h('button', { onclick: () => { menu = false; people = true; render() } }, icon('GROUP', 22), t.lobby_players),
+      h('button', { onclick: () => { menu = false; reading = true; render() } }, h('b', null, '?'), t.game_how_to_play),
+      toggle(t.settings_music, musicOn, value => { musicOn = value; store('localStorage', 'music', value ? '1' : '0') }),
+      toggle(t.settings_sound, effectsOn, value => {
+        effectsOn = value
+        store('localStorage', 'effects', value ? '1' : '0')
+        if (!value) playingEffects.forEach(source => source.stop())
+      })))
+}
 // ——— Piezas que parecen lo que son: cartas, dados, cables… Las mismas que pinta Pieces.kt en la aplicación. ———
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -3606,6 +3651,7 @@ const drawn = {
       }
       else if (state.picks.includes(i) && !it.repeats) { if (!order.length) state.picks = state.picks.filter(other => other !== i) }
       else {
+        if (it.look === 'pads') play('echo' + i)
         state.picks = [...state.picks, i]
         if (state.picks.length === it.pick) act({ picks: state.picks, errors: state.errors })
       }
@@ -3746,14 +3792,15 @@ const screens = {
     }
     const { phase } = game
     if (noticeOf(game)) return mapScreen(game, view)
+    if (before('used', game.used) === false && game.used) play('item')
     const moment = [phase, game.turn, game.moves, game.bonuses.length].join()
     if (before('moment', moment) !== moment) {
       const { line } = game.notes[game.notes.length - 1] || {}, landed = phase === 'LAND' && game.tile
       if (landed && ['CHEST', 'BATEA', 'POOL', 'COCA_CHEST', 'BURATO_ALL'].includes(line)) play('chest')
       else if (landed === 'COINS') play('coin')
-      else if (phase === 'END') play('star')
+      else if (phase === 'END') play('victory')
       else if (phase === 'ASK' && game.asking === 'STAR' || phase === 'BONUS' || phase === 'REWARD' && game.hit || landed === 'GIFT') play('hit')
-      else if (landed === 'LOSE' || ['TRAPPED', 'COCA_TOLL', 'BURATO_FAIL'].includes(line)) play('foul')
+      else if (landed === 'LOSE' || ['TRAPPED', 'COCA_TOLL', 'BURATO_FAIL'].includes(line)) play('loss')
     }
     if (['PRIZE', 'TURN', 'MOVE', 'FORK', 'ASK', 'EVENT', 'LAND'].includes(phase)) return mapScreen(game, view)
     const step = [phase, game.turn, game.bonuses.length].join()
@@ -4457,19 +4504,17 @@ function render() {
   // En el Modo Esmorga, la cabecera y las instrucciones son las del minijuego.
   const game = inside && room.game && games[screen.game || room.game]
   const view = game && room.view || {}
+  boardMusic()
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
   const app = document.getElementById('app')
   if (screen.look) app.className = screen.look
   else app.removeAttribute('class')
   const extra = editing === 'avatar' ? avatarScreen() : editing ? profileScreen() : person ? personScreen() : null
   patch(document.getElementById('app'), [
-    screen.bar ? h('header', { class: 'withbar' }, screen.bar, h('div', { class: 'menu' },
-      button('⋮', () => { menu = !menu; render() }, { class: 'help', 'aria-label': t.more, 'aria-expanded': String(menu) }),
-      menu && h('div', null, h('button', { onclick: () => { menu = false; people = true; render() } }, icon('GROUP', 22), t.lobby_players), h('button', { onclick: () => { menu = false; reading = true; render() } }, h('b', null, '?'), t.game_how_to_play))))
+    screen.bar ? h('header', { class: 'withbar' }, screen.bar, gameMenu())
     : h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'),
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), clockFace.text),
-      game && button(icon('GROUP', 22), () => { people = true; render() }, { class: 'help', 'aria-label': t.lobby_players }),
-      game && button('?', () => { reading = true; render() }, { class: 'help', 'aria-label': t.game_how_to_play })),
+      game && gameMenu()),
     // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
     h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', null), h('button', { onclick: () => send({ room: 'more' }) })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),

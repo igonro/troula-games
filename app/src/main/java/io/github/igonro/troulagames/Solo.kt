@@ -109,6 +109,7 @@ private val Solos = mapOf(
                 }
                 frame(650) {
                     hint("Mira el orden de los colores")
+                    sound("echo$it", it)
                     grid(2, pads(it), look = "pads")
                 }
             }
@@ -142,6 +143,7 @@ private val Solos = mapOf(
                 }
             }
             frame(1200) {
+                sound("shred", steps)
                 big("💥 ¡Triturado!")
                 shredder("", steps, true)
             }
@@ -340,7 +342,7 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
             return
         }
         you(if (onePhone) "¡${names[holder]} tiene la patata!" else "¡Tienes la patata!")
-        sound(if (missed) "foul" else "tick", passes)
+        sound(if (missed) "foul" else if (passes > 0) "potato" else "tick", passes)
         big("Busca $target y pásala")
         if (missed) hint("¡Ese no era! Ahora busca este.")
         grid(4, cells.map { Cell(it, act("right" to (it == target))) })

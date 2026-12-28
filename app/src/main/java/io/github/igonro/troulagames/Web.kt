@@ -63,6 +63,8 @@ val WebStrings = mapOf(
     "artista_wrong" to R.string.artista_wrong,
     "artista_you" to R.string.artista_you,
     "back" to R.string.back,
+    "settings_music" to R.string.settings_music,
+    "settings_sound" to R.string.settings_sound,
     "more" to R.string.more,
     "bomba_boom" to R.string.bomba_boom,
     "bomba_change" to R.string.bomba_change,
@@ -455,7 +457,10 @@ private fun webData(resources: Resources): JSONObject {
         .put("lands", landsData(resources))
         .put("pixels", JSONObject(PixelIcons as Map<*, *>))
         .put("codes", codes)
-        .put("sounds", JSONObject(Sound.entries.associate { sound -> sound.name to JSONObject().put("vibration", sound.vibrationMs).put("tones", JSONArray(sound.tones.map { JSONArray(listOf(it.from, it.to, it.ms, it.voice.name)) })) }))
+        .put("sounds", JSONObject(Sound.entries.associate { sound ->
+            val bytes = resources.openRawResource(sound.file).use { it.readBytes() }
+            sound.name to JSONObject().put("vibration", sound.vibrationMs).put("mp3", Base64.encodeToString(bytes, Base64.NO_WRAP))
+        }))
         .put("ideas", JSONArray(resources.openRawResource(R.raw.frases).bufferedReader().useLines { parseDeck(it) }.values.flatten().map(::cardTitle)))
         .put(
             "limits",
@@ -496,7 +501,7 @@ private fun looksData(resources: Resources): JSONObject {
 }
 
 /** Las casillas de los mapas del Modo Esmorga. Sus imágenes se piden aparte, porque pesan. */
-private fun landsData(resources: Resources) = JSONObject(Land.entries.associate { it.name to JSONObject(mapData(it)).put("title", resources.getString(it.title)).put("rule", resources.getString(it.rule)).put("npc", it.deal?.sprite) })
+private fun landsData(resources: Resources) = JSONObject(Land.entries.associate { it.name to JSONObject(mapData(it)).put("score", resources.assets.open("music/${it.id}.txt").bufferedReader().use { file -> file.readText() }).put("title", resources.getString(it.title)).put("rule", resources.getString(it.rule)).put("npc", it.deal?.sprite) })
 
 /** El dibujo de un icono de la aplicación, que en la página se pinta como SVG. Los trazos se escriben igual en los dos formatos. */
 @SuppressLint("ResourceType") // Se lee el propio archivo del vector.

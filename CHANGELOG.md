@@ -2,6 +2,11 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Cada mapa de Esmorga tiene su propia música. Puedes encenderla o apagarla por separado de los efectos en Ajustes o desde los tres puntos durante la partida.
+- Estrenamos sonidos para los saltos, las vieiras, los dados y los minijuegos.
+
 ## [0.45.5] - 2026-12-28
 
 ### 🐛 Correcciones
