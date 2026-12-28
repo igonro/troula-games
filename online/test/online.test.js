@@ -4,7 +4,16 @@ const { test } = require('node:test')
 const assert = require('node:assert')
 const Troula = require('../public/js/online.js')
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const realSetTimeout = globalThis.setTimeout
+const flush = () => new Promise(resolve => realSetTimeout(resolve, 1))
+
+async function sleep(t, ms) {
+  const step = ms > 1000 ? 500 : 25
+  for (let left = ms; left > 0; left -= step) {
+    t.mock.timers.tick(Math.min(left, step))
+    await flush()
+  }
+}
 
 /** Buzones de mentira. [long] cuenta los mensajes largos publicados, [loss] es la parte de mensajes que se pierde, [down], las direcciones que no funcionan y [mute], las que se los tragan. */
 const net = { sockets: new Set(), loss: 0, down: [], mute: [], long: 0 }
@@ -12,7 +21,7 @@ const net = { sockets: new Set(), loss: 0, down: [], mute: [], long: 0 }
 globalThis.WebSocket = class {
   constructor(url) {
     Object.assign(this, { url, readyState: 0 })
-    if (net.down.some(it => url.includes(it))) return void setTimeout(() => this.onclose && this.onclose())
+    if (net.down.some(it => url.includes(it))) return void setTimeout(() => this.onclose && this.onclose(), 0)
     setTimeout(() => {
       this.readyState = 1
       net.sockets.add(this)
@@ -60,24 +69,31 @@ function open(options) {
   return { ...end, events, texts, peer: () => events.find(it => it.type === 'open').peer, has: type => events.some(it => it.type === type) }
 }
 
-async function until(condition, seconds = 8) {
-  const end = Date.now() + seconds * 1000
-  while (!condition()) {
-    assert.ok(Date.now() < end, `No ha pasado a tiempo: ${condition}`)
-    await sleep(10)
+async function until(t, condition, seconds = 8) {
+  for (let elapsed = 0; elapsed <= seconds * 1000; elapsed += 50) {
+    await flush()
+    if (condition()) return
+    t.mock.timers.tick(50)
   }
+  assert.fail(`No ha pasado a tiempo: ${condition}`)
+}
+
+function fakeClock(t) {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1_000_000 })
+  t.after(() => net.sockets.clear())
 }
 
 async function pair(t, options) {
+  fakeClock(t)
   Object.assign(net, { loss: 0, down: [], mute: [], long: 0 }, options)
   const host = open({ hosting: true })
-  await until(() => host.has('ready'))
+  await until(t, () => host.has('ready'))
   const guest = open({})
   t.after(() => {
     host.end()
     guest.end()
   })
-  await until(() => guest.has('open') && host.has('open'))
+  await until(t, () => guest.has('open') && host.has('open'))
   return { host, guest }
 }
 
@@ -88,7 +104,7 @@ test('todo llega una vez y en orden aunque los buzones fallen', async t => {
     host.send(host.peer(), it)
     guest.send('', it)
   })
-  await until(() => guest.texts().length >= 20 && host.texts().length >= 20, 20)
+  await until(t, () => guest.texts().length >= 20 && host.texts().length >= 20, 20)
   assert.deepStrictEqual(guest.texts(), sent)
   assert.deepStrictEqual(host.texts(), sent)
 })
@@ -97,30 +113,30 @@ test('los mensajes largos llegan enteros', async t => {
   const { host, guest } = await pair(t)
   const page = '¡Ñandú 🎲!'.repeat(20000)
   host.send(host.peer(), page)
-  await until(() => guest.texts().length)
+  await until(t, () => guest.texts().length)
   assert.strictEqual(guest.texts()[0], page)
 })
 
 test('basta con que funcione un buzón', async t => {
   const { host, guest } = await pair(t, { down: ['hivemq', 'mosquitto'] })
   guest.send('', 'hola')
-  await until(() => host.texts().length)
+  await until(t, () => host.texts().length)
 })
 
 test('el otro se entera al cerrar, después de recibirlo todo', async t => {
   const { host, guest } = await pair(t)
   host.send(host.peer(), 'adiós')
   host.close(host.peer())
-  await until(() => guest.has('closed'))
+  await until(t, () => guest.has('closed'))
   assert.deepStrictEqual(guest.texts(), ['adiós'])
-  await until(() => host.has('closed'))
+  await until(t, () => host.has('closed'))
 })
 
 test('con otro código no se entra', async t => {
   const { host } = await pair(t)
   const stranger = open({ code: 'otro' })
   t.after(() => stranger.end())
-  await sleep(300)
+  await sleep(t, 300)
   assert.ok(!stranger.has('open'))
   assert.strictEqual(host.events.filter(it => it.type === 'open').length, 1)
 })
@@ -129,20 +145,20 @@ test('avisa cuando se queda sin buzones y vuelve solo', async t => {
   const { host, guest } = await pair(t)
   net.down = ['wss']
   for (const socket of [...net.sockets]) socket.onclose()
-  await until(() => host.events.at(-1).type === 'ready' && !host.events.at(-1).text)
+  await until(t, () => host.events.at(-1).type === 'ready' && !host.events.at(-1).text)
   host.send(host.peer(), 'sigo aquí')
   net.down = []
-  await until(() => guest.texts().includes('sigo aquí'), 12)
+  await until(t, () => guest.texts().includes('sigo aquí'), 12)
 })
 
 test('sigue si el buzón que usaba deja de entregar mensajes sin avisar', async t => {
   // Al principio solo funciona uno, así que es el que usan los dos.
   const { host, guest } = await pair(t, { mute: ['emqx', 'mosquitto'] })
   net.mute = ['hivemq']
-  await sleep(17000)
+  await sleep(t, 17000)
   assert.ok(!guest.has('closed') && !host.has('closed'))
   guest.send('', 'aquí sigo')
-  await until(() => host.texts().includes('aquí sigo'))
+  await until(t, () => host.texts().includes('aquí sigo'))
 })
 
 test('un buzón caído no hace repetir lo que ya ha salido por otro', async t => {
@@ -151,7 +167,7 @@ test('un buzón caído no hace repetir lo que ya ha salido por otro', async t =>
   net.long = 0
   host.send(host.peer(), 'x'.repeat(5000))
   // El caído falla en este rato, antes de que toque repetir.
-  await sleep(1800)
+  await sleep(t, 1800)
   assert.strictEqual(net.long, 1)
 })
 
@@ -165,22 +181,24 @@ function search(t) {
 const advert = { code: 'A'.repeat(22), mailbox: '', host: 'Ana', avatar: '012', players: 2, max: 20, game: '' }
 
 test('las salas públicas aparecen y desaparecen', async t => {
+  fakeClock(t)
   Object.assign(net, { loss: 0, down: [], mute: [], long: 0 })
   const host = open({ hosting: true })
   t.after(() => host.end())
   const found = search(t)
-  await until(() => found.ready && host.has('ready'))
+  await until(t, () => found.ready && host.has('ready'))
   host.announce(JSON.stringify(advert))
-  await until(() => found.rooms.length)
+  await until(t, () => found.rooms.length)
   assert.deepStrictEqual(found.rooms, [advert])
   // Al cambiar, se vuelve a anunciar enseguida.
   host.announce(JSON.stringify({ ...advert, players: 3 }))
-  await until(() => found.rooms[0].players === 3, 4)
+  await until(t, () => found.rooms[0].players === 3, 4)
   host.announce('')
-  await until(() => !found.rooms.length, 20)
+  await until(t, () => !found.rooms.length, 20)
 })
 
 test('los anuncios sin sentido no se muestran', async t => {
+  fakeClock(t)
   Object.assign(net, { loss: 0, down: [], mute: [], long: 0 })
   const found = search(t)
   const bad = ['no es json', '{}', { ...advert, code: '../../otro' }, { ...advert, players: -1 }, { ...advert, mailbox: 'x"y' }, { ...advert, host: ' ' }, { ...advert, game: 'x'.repeat(3000) }]
@@ -193,8 +211,8 @@ test('los anuncios sin sentido no se muestran', async t => {
   const good = open({ hosting: true, code: 'buena' })
   good.announce(JSON.stringify({ ...advert, host: 'x'.repeat(50) }))
   t.after(() => good.end())
-  await until(() => hosts.every(it => it.has('ready')) && found.rooms.length)
-  await sleep(2500)
+  await until(t, () => hosts.every(it => it.has('ready')) && found.rooms.length)
+  await sleep(t, 2500)
   assert.deepStrictEqual(found.rooms.map(it => it.host), ['x'.repeat(20)])
 })
 
@@ -203,11 +221,11 @@ test('al cerrar una sala ya no entra nadie, aunque otro la abra con el mismo có
   host.end()
   const next = open({ hosting: true })
   t.after(() => next.end())
-  await until(() => guest.has('closed') && next.has('ready'))
+  await until(t, () => guest.has('closed') && next.has('ready'))
   const again = open({})
   t.after(() => again.end())
-  await until(() => again.has('open') && next.has('open'))
+  await until(t, () => again.has('open') && next.has('open'))
   next.send(next.peer(), 'hola')
-  await until(() => again.texts().includes('hola'))
+  await until(t, () => again.texts().includes('hola'))
   assert.strictEqual(host.events.filter(it => it.type === 'open').length, 1)
 })

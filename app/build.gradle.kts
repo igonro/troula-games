@@ -9,6 +9,10 @@ val (major, minor, patch) = appVersion.split(".").map(String::toInt)
 require(minor < 100 && patch < 100) { "minor y patch deben ser menores que 100: $appVersion" }
 
 val releaseKeystore = providers.environmentVariable("KEYSTORE_FILE").orNull
+val releaseKeystorePassword = providers.environmentVariable("KEYSTORE_PASSWORD").orNull
+val testForks = providers.gradleProperty("testForks").map(String::toInt).orNull
+val robolectricSdk = providers.gradleProperty("robolectricSdk").orNull
+val testShard = providers.gradleProperty("testShard").orNull
 
 // El historial del APK empieza en la primera versión publicada.
 val changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
@@ -55,9 +59,9 @@ android {
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                storePassword = releaseKeystorePassword
                 keyAlias = "troula"
-                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+                keyPassword = releaseKeystorePassword
             }
         }
     }
@@ -87,9 +91,25 @@ android {
         includeInApk = false
     }
 
+    lint {
+        // CI y Release ejecutan lintRelease en su propio job; evita repetir lintVital al empaquetar.
+        checkReleaseBuilds = false
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
-        unitTests.all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1) }
+        unitTests.all { task ->
+            task.maxParallelForks = testForks ?: (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+            if (robolectricSdk != null) {
+                task.systemProperty("robolectric.enabledSdks", robolectricSdk)
+            }
+            if (testShard != null) {
+                val (index, total) = testShard.split("/").map(String::toInt)
+                task.include { element ->
+                    element.isDirectory || Math.floorMod(element.name.substringBefore('$').substringBefore('.').hashCode(), total) == index
+                }
+            }
+        }
     }
 }
 
