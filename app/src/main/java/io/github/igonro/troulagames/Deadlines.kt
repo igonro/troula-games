@@ -116,6 +116,8 @@ class Deadlines(
     private val presence: (Int) -> Presence,
     private val clock: () -> Long,
     private val post: (Long, () -> Unit) -> (() -> Unit),
+    /** Solo corre los relojes propios del juego y de animaciones; no mete prisa a quien juega. */
+    private val onlySilent: Boolean = false,
     /** Ha cambiado la partida o lo que se enseña a cada uno. */
     private val onChange: () -> Unit,
 ) {
@@ -159,7 +161,7 @@ class Deadlines(
     fun update() {
         if (stopped) return
         val now = clock()
-        val next = engine.wait?.takeIf { it.seats.isNotEmpty() }
+        val next = engine.wait?.takeIf { it.seats.isNotEmpty() && (!onlySilent || it.silent) }
         val last = wait
         if (next?.key != last?.key) {
             last?.let { judge(it, now) }
@@ -200,7 +202,7 @@ class Deadlines(
 
     /** Apunta a quien ha dejado pasar entero su plazo sin tocar nada, tanto si lo cierra la sala como si lo hace el reloj del juego. */
     private fun judge(wait: Wait, now: Long) {
-        if (wait.kind != Wait.Kind.TURN && wait.kind != Wait.Kind.READY) return
+        if (onlySilent || wait.kind != Wait.Kind.TURN && wait.kind != Wait.Kind.READY) return
         wait.seats.filter { presence(it) == Presence.HERE && it !in alive && now - since.getOrDefault(it, now) >= minOf(limit(wait, it), hurry - since.getOrDefault(it, now)) - 1500 }.forEach {
             strikes[it] = strikes.getOrDefault(it, 0) + 1
             if (strikes.getValue(it) >= STRIKES) gone += it

@@ -271,6 +271,22 @@ class RoomTest {
     }
 
     @Test
+    fun soloEsmorgaAgainstBotsHasNoDeadlineAlarm() {
+        openHost()
+        host.addBot { emptyList() }
+        waitFor("entra bot") { names(host)?.size == 2 }
+        host.start(Game.ESMORGA) { names -> ReadyRoom(names, "Esmorga", "A jugar") { TelefonoRoom(names) } }
+        waitFor("empieza") { host.state?.view?.optString("step") == "ready" }
+        assertNull(host.alarm)
+
+        host.endGame()
+        val leo = join("Leo")
+        waitFor("entra Leo") { names(host)?.size == 3 }
+        host.start(Game.ESMORGA) { names -> ReadyRoom(names, "Esmorga", "A jugar") { TelefonoRoom(names) } }
+        waitFor("con otra persona sí hay cuenta atrás") { host.alarm?.yours == true && leo.alarm?.yours == true }
+    }
+
+    @Test
     fun botsPickRandomUniquePresetsExcludingUsedLooks() {
         val presets = listOf(
             Character("Xoel", Avatar.of("Xoel")),

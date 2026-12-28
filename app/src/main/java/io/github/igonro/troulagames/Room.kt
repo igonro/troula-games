@@ -469,7 +469,15 @@ class HostRoom(
         val started = create(seats.map { it.name })
         engine = started
         seatBots()
-        deadlines = Deadlines(started, seats.map { it.name }, ::presence, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }, onChange = ::broadcast)
+        deadlines = Deadlines(
+            started,
+            seats.map { it.name },
+            ::presence,
+            SystemClock::elapsedRealtime,
+            post = { delay, block -> later(delay, block) },
+            onChange = ::broadcast,
+            onlySilent = game == Game.ESMORGA && seats.count { !it.bot } <= 1,
+        )
         val robots = seats.withIndex().filter { it.value.bot }.associate { it.index to Bot(words = botWords) }
         bots = BotTable(game, started, robots, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }) { seat, action -> act(seats[seat], action) }
         broadcast()

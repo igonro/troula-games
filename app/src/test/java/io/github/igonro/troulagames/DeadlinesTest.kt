@@ -22,10 +22,15 @@ class DeadlinesTest {
     private val presence = MutableList(names.size) { Presence.HERE }
 
     /** Un juego en el que todos tienen que tocar una vez por ronda. */
-    private inner class Clicks(private val kind: Wait.Kind = Wait.Kind.TURN, private val talk: Boolean = false, private val seconds: Int = 40) : RoomGame {
+    private inner class Clicks(
+        private val kind: Wait.Kind = Wait.Kind.TURN,
+        private val talk: Boolean = false,
+        private val seconds: Int = 40,
+        private val silent: Boolean = false,
+    ) : RoomGame {
         val done = mutableSetOf<Int>()
         var round = 0
-        override val wait get() = Wait("$round", names.indices - done, seconds, kind, talk)
+        override val wait get() = Wait("$round", names.indices - done, seconds, kind, talk, silent = silent)
         override fun skip(alone: Boolean) = next()
         override fun act(player: Int, action: JSONObject) {
             done += player
@@ -39,12 +44,19 @@ class DeadlinesTest {
         }
     }
 
-    private fun deadlines(game: RoomGame): Deadlines {
+    private fun deadlines(game: RoomGame, onlySilent: Boolean = false): Deadlines {
         lateinit var made: Deadlines
-        made = Deadlines(game, names, presence::get, { now }, { delay, block ->
-            timer = now + delay to block
-            ({ timer = null })
-        }) { made.update() }
+        made = Deadlines(
+            game,
+            names,
+            presence::get,
+            { now },
+            { delay, block ->
+                timer = now + delay to block
+                ({ timer = null })
+            },
+            onlySilent = onlySilent,
+        ) { made.update() }
         made.update()
         return made
     }
@@ -202,6 +214,29 @@ class DeadlinesTest {
         assertEquals(0, game.round)
         pass(20.0)
         assertEquals(1, game.round)
+    }
+
+    @Test
+    fun onlySilentWaitsRunWithoutRushingThePlayer() {
+        val turn = Clicks(Wait.Kind.TURN, seconds = 30)
+        val turnDeadlines = deadlines(turn, onlySilent = true)
+        pass(600.0)
+        assertEquals(0, turn.round)
+        assertNull(turnDeadlines.alarm(0))
+        assertTrue(turnDeadlines.away.isEmpty())
+
+        val ready = Clicks(Wait.Kind.READY, seconds = 20)
+        val readyDeadlines = deadlines(ready, onlySilent = true)
+        pass(600.0)
+        assertEquals(0, ready.round)
+        assertNull(readyDeadlines.alarm(0))
+
+        val timed = Clicks(Wait.Kind.TURN, seconds = 15, silent = true)
+        val timedDeadlines = deadlines(timed, onlySilent = true)
+        repeat(3) { pass(16.0) }
+        assertEquals(3, timed.round)
+        assertTrue(timedDeadlines.away.isEmpty())
+        assertNull(timedDeadlines.alarm(0))
     }
 
     @Test

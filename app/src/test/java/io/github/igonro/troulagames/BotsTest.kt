@@ -48,7 +48,7 @@ class BotsTest {
             timers += timer
             return { timer.cancelled = true }
         }
-        if (idle.isNotEmpty()) deadlines = Deadlines(engine, names, { if (it in idle) Presence.HERE else Presence.BOT }, { now }, ::post, ::changed)
+        if (idle.isNotEmpty()) deadlines = Deadlines(engine, names, { if (it in idle) Presence.HERE else Presence.BOT }, { now }, ::post, onChange = ::changed)
         table = BotTable(
             game,
             engine,
