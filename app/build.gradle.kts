@@ -12,7 +12,6 @@ val releaseKeystore = providers.environmentVariable("KEYSTORE_FILE").orNull
 val releaseKeystorePassword = providers.environmentVariable("KEYSTORE_PASSWORD").orNull
 val testForks = providers.gradleProperty("testForks").map(String::toInt).orNull
 val robolectricSdk = providers.gradleProperty("robolectricSdk").orNull
-val testShard = providers.gradleProperty("testShard").orNull
 
 // El historial del APK empieza en la primera versión publicada.
 val changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
@@ -102,12 +101,6 @@ android {
             task.maxParallelForks = testForks ?: (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
             if (robolectricSdk != null) {
                 task.systemProperty("robolectric.enabledSdks", robolectricSdk)
-            }
-            if (testShard != null) {
-                val (index, total) = testShard.split("/").map(String::toInt)
-                task.include { element ->
-                    element.isDirectory || Math.floorMod(element.name.substringBefore('$').substringBefore('.').hashCode(), total) == index
-                }
             }
         }
     }
