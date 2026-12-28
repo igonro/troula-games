@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -42,6 +41,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -74,7 +74,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
@@ -82,6 +81,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -440,22 +443,39 @@ private fun PlayFrame(
     }
 }
 
-/** Lo que no cabe en la cabecera: quién juega y cómo se juega. */
+/** Las opciones de audio mantienen el menú abierto para poder probar ambas seguidas. */
 @Composable
 private fun MoreMenu(onHelp: () -> Unit, modifier: Modifier) = Box {
     var open by remember { mutableStateOf(false) }
     IconButton({ open = true }, modifier) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.more)) }
-    // En las mesas ese color es translúcido, y el menú flota sobre el juego.
-    val colors = MaterialTheme.colorScheme
-    DropdownMenu(open, { open = false }, containerColor = colors.surfaceContainer.compositeOver(colors.surface)) {
+    DropdownMenu(open, { open = false }, shape = CardShape, containerColor = Color(0xFF3B2A85)) {
         @Composable
-        fun Entry(text: Int, icon: Int, onClick: () -> Unit) = DropdownMenuItem({ Text(stringResource(text)) }, { open = false; onClick() }, leadingIcon = { Icon(painterResource(icon), null) })
-        LocalShowPeople.current?.let { Entry(R.string.lobby_players, R.drawable.ic_group, it) }
-        Entry(R.string.game_how_to_play, R.drawable.ic_help, onHelp)
+        fun Entry(text: Int, icon: Int, active: Boolean? = null, onClick: () -> Unit) {
+            DropdownMenuItem(
+                text = { Text(stringResource(text)) },
+                onClick = {
+                    if (active == null) open = false
+                    onClick()
+                },
+                modifier = if (active == null) Modifier else Modifier.alpha(if (active) 1f else .68f).semantics {
+                    role = Role.Switch
+                    toggleableState = ToggleableState(active)
+                },
+                leadingIcon = { Icon(painterResource(icon), null) },
+                trailingIcon = if (active == null) null else {
+                    { Text(stringResource(if (active) R.string.menu_yes else R.string.menu_no), Modifier.clearAndSetSemantics {}) }
+                },
+                colors = MenuDefaults.itemColors(textColor = Color.White, leadingIconColor = Color.White, trailingIconColor = Color.White),
+            )
+        }
+        LocalShowPeople.current?.let { Entry(R.string.lobby_players, R.drawable.ic_group, onClick = it) }
+        Entry(R.string.game_how_to_play, R.drawable.ic_help, onClick = onHelp)
         LocalSettings.current?.let { settings ->
-            Column(Modifier.width(268.dp).padding(horizontal = 16.dp)) {
-                Toggle(stringResource(R.string.settings_music), settings.music, settings::changeMusic)
-                Toggle(stringResource(R.string.settings_sound), settings.sound, settings::changeSound)
+            Entry(R.string.menu_music, if (settings.music) R.drawable.ic_music else R.drawable.ic_music_off, settings.music) {
+                settings.changeMusic(!settings.music)
+            }
+            Entry(R.string.menu_effects, if (settings.sound) R.drawable.ic_speaker else R.drawable.ic_speaker_off, settings.sound) {
+                settings.changeSound(!settings.sound)
             }
         }
     }

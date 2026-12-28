@@ -63,8 +63,10 @@ val WebStrings = mapOf(
     "artista_wrong" to R.string.artista_wrong,
     "artista_you" to R.string.artista_you,
     "back" to R.string.back,
-    "settings_music" to R.string.settings_music,
-    "settings_sound" to R.string.settings_sound,
+    "menu_music" to R.string.menu_music,
+    "menu_effects" to R.string.menu_effects,
+    "menu_yes" to R.string.menu_yes,
+    "menu_no" to R.string.menu_no,
     "more" to R.string.more,
     "bomba_boom" to R.string.bomba_boom,
     "bomba_change" to R.string.bomba_change,
@@ -430,6 +432,11 @@ private fun webData(resources: Resources): JSONObject {
     val icons = JSONObject().put("STAR", vectorIcon(resources, R.drawable.ic_star)).put("COIN", vectorIcon(resources, R.drawable.ic_coin))
         .put("DUEL", vectorIcon(resources, R.drawable.ic_duel)).put("GIFT", vectorIcon(resources, R.drawable.ic_gift))
         .put("WHISTLE", vectorIcon(resources, R.drawable.ic_whistle)).put("GROUP", vectorIcon(resources, R.drawable.ic_group)).put("CHECK", vectorIcon(resources, R.drawable.ic_check)).put("CLOSE", vectorIcon(resources, R.drawable.ic_close)).put("BACK", vectorIcon(resources, R.drawable.ic_back))
+        .put("HELP", vectorIcon(resources, R.drawable.ic_help))
+        .put("MUSIC", vectorIcon(resources, R.drawable.ic_music))
+        .put("MUSIC_OFF", vectorIcon(resources, R.drawable.ic_music_off))
+        .put("SPEAKER", vectorIcon(resources, R.drawable.ic_speaker))
+        .put("SPEAKER_OFF", vectorIcon(resources, R.drawable.ic_speaker_off))
     // Los demás se pintan de un solo color.
     val dieColors = JSONArray(listOf(Ink.css(), Color.White.css()))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {

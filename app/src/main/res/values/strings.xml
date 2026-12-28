@@ -2,6 +2,10 @@
 <resources>
     <string name="app_name">Troula Games</string>
     <string name="back">Volver</string>
+    <string name="menu_music">Música</string>
+    <string name="menu_effects">Efectos</string>
+    <string name="menu_yes">Sí</string>
+    <string name="menu_no">No</string>
     <string name="more">Más opciones</string>
 
     <string name="home_title">¿A qué jugamos?</string>

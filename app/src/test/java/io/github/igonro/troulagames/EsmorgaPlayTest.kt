@@ -24,13 +24,13 @@ class EsmorgaPlayTest : PlayTest() {
         tap("Empezar partida")
         tapIcon("Más opciones")
         fun settings() = Settings(rule.activity)
-        tap("Música de Esmorga")
+        tap("Música")
         assertTrue(!settings().music && settings().sound)
-        tap("Efectos de sonido")
+        tap("Efectos")
         assertTrue(!settings().music && !settings().sound)
-        tap("Música de Esmorga")
+        tap("Música")
         assertTrue(settings().music && !settings().sound)
-        tap("Efectos de sonido")
+        tap("Efectos")
         assertTrue(settings().music && settings().sound)
     }
 

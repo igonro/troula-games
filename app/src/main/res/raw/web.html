@@ -264,6 +264,10 @@ form .figure { margin: 0 auto 12px; }
 .mini > button img:not(.pix) { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; }
 .mini > button .pix { height: 36px; }
 .mini > button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+header .menu > div { background: #3B2A85; border-radius: 20px; padding: 8px; }
+header .menu > div button { width: 100%; font-size: 15px; font-weight: 600; justify-content: flex-start; background: transparent; }
+header .menu > div button[aria-checked="false"] { opacity: .68; }
+header .menu > div button span { margin-left: auto; }
 .mini .menu { position: absolute; top: 0; right: 0; }
 .mini .menu > button { width: 30px; min-height: 30px; font-size: 16px; background: var(--background) content-box; padding: 5px; }
 .mini .menu > div { top: 30px; min-width: 150px; }
@@ -2962,16 +2966,19 @@ function boardMusic() {
 }
 addEventListener('visibilitychange', boardMusic)
 function gameMenu() {
-  function toggle(label, enabled, change) {
-    return h('button', { role: 'switch', 'aria-checked': String(enabled), onclick: () => { change(!enabled); render() } }, enabled ? '✓' : '○', label)
+  function symbol(name) {
+    return h('svg', { viewBox: '0 0 24 24', width: 22, height: 22, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, h('path', { d: icons[name].paths[0] }))
+  }
+  function toggle(name, label, enabled, change) {
+    return h('button', { role: 'switch', 'aria-checked': String(enabled), onclick: () => { change(!enabled); render() } }, symbol(enabled ? name : name + '_OFF'), label, h('span', { 'aria-hidden': 'true' }, enabled ? t.menu_yes : t.menu_no))
   }
   return h('div', { class: 'menu' },
     button('⋮', () => { menu = !menu; render() }, { class: 'help', 'aria-label': t.more, 'aria-expanded': String(menu) }),
     menu && h('div', null,
       h('button', { onclick: () => { menu = false; people = true; render() } }, icon('GROUP', 22), t.lobby_players),
-      h('button', { onclick: () => { menu = false; reading = true; render() } }, h('b', null, '?'), t.game_how_to_play),
-      toggle(t.settings_music, musicOn, value => { musicOn = value; store('localStorage', 'music', value ? '1' : '0') }),
-      toggle(t.settings_sound, effectsOn, value => {
+      h('button', { onclick: () => { menu = false; reading = true; render() } }, symbol('HELP'), t.game_how_to_play),
+      toggle('MUSIC', t.menu_music, musicOn, value => { musicOn = value; store('localStorage', 'music', value ? '1' : '0') }),
+      toggle('SPEAKER', t.menu_effects, effectsOn, value => {
         effectsOn = value
         store('localStorage', 'effects', value ? '1' : '0')
         if (!value) playingEffects.forEach(source => source.stop())
