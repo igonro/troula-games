@@ -2,6 +2,11 @@
 
 ## [Sin publicar]
 
+### 🐛 Correcciones
+
+- En Eco de colores ya solo suenan las notas de los colores al mostrar la secuencia, sin mezclarse con otros efectos.
+- En el Modo Esmorga siempre se ve la animación del dado al tirar, incluso cuando empiezas el turno en un cruce.
+
 ## [0.46.1] - 2026-12-28
 
 ### 🚀 Mejoras

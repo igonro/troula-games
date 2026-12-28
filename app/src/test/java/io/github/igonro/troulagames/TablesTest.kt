@@ -447,6 +447,22 @@ class TablesTest {
     }
 
     @Test
+    fun ecoSoundsDoNotMixWithPreviousRoundFeedback() {
+        val room = SoloRoom(listOf("Ana", "Leo"), Game.ECO, Random(3))
+        room.act(0, org.json.JSONObject().put("picks", org.json.JSONArray(listOf(0, 0, 0))).put("ms", 1200))
+        val view = room.view(0)
+        // El sonido de acierto/fallo va solo en el fotograma de resultado, no en la vista raíz (o se repetiría en las pausas entre colores).
+        assertFalse(view.has("sound"))
+        val frames = view.getJSONArray("frames").objects()
+        assertTrue(frames.first().getString("sound").startsWith("hit:") || frames.first().getString("sound").startsWith("foul:"))
+        val melodyFrames = frames.drop(1)
+        melodyFrames.forEachIndexed { i, frame ->
+            if (i % 2 == 0) assertFalse(frame.has("sound"))
+            else assertTrue(frame.getString("sound").startsWith("echo"))
+        }
+    }
+
+    @Test
     fun theRowIsTakenWithTheSixthCard() {
         assertEquals(listOf(1, 2, 3, 5, 7), listOf(1, 5, 10, 11, 55).map(::stickiness))
         assertEquals(171, (1..104).sumOf(::stickiness))

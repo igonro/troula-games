@@ -43,7 +43,7 @@ class EsmorgaTest {
     private val leo = Side(listOf(1))
 
     private fun Esmorga.use(item: Item, key: String = "none", value: Int = 0) = act("use" to item.name, key to value)
-    private fun Esmorga.walk(steps: Int) = use(Item.STAFF, "value", steps).let { if (it.phase == Phase.FORK) it.send("path", 0) else it }.send("arrived")
+    private fun Esmorga.walk(steps: Int) = use(Item.STAFF, "value", steps).let { if (it.path.isEmpty()) it.send("arrived").send("path", 0) else it }.send("arrived")
     private val Esmorga.coins get() = sides.map { it.coins }
 
     @Test
@@ -125,7 +125,10 @@ class EsmorgaTest {
         // En la dorna se paga, y no se puede subir sin dinero ni cuenta como andar.
         val port = Land.ISLA.map.places.single()
         val boat = Land.ISLA.map.next(port).indexOfFirst { Land.ISLA.map.toll(port, it) > 0 }
-        val quay = board(Tile.DUEL, ana.copy(square = port), leo).use(Item.STAFF, "value", 3)
+        val rolled = board(Tile.DUEL, ana.copy(square = port), leo).use(Item.STAFF, "value", 3)
+        // Aunque empiece en un cruce, primero se ve girar el dado antes de elegir camino.
+        assertEquals(Triple(Phase.MOVE, true, emptyList<Int>()), Triple(rolled.phase, rolled.rolling, rolled.path))
+        val quay = rolled.send("arrived")
         assertEquals(Phase.FORK, quay.phase)
         val sailing = quay.send("path", boat)
         assertEquals(listOf(10 - RIDE_PRICE, 1, 0), listOf(sailing.side.coins, sailing.path.size, sailing.side.steps))

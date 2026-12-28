@@ -334,7 +334,8 @@ data class Esmorga(
     private fun roll(count: Int, random: Random) = List(count) { faces.random(random) }.let { go(it, it.sum(), random) }
 
     private fun go(dice: List<Int>, steps: Int, random: Random) =
-        change(current) { copy(limit = 0) }.copy(dice = dice, left = steps).advance(random).let { if (it.phase == Phase.MOVE) it.copy(rolling = true) else it }
+        change(current) { copy(limit = 0) }.copy(dice = dice, left = steps).advance(random)
+            .let { if (it.phase == Phase.MOVE) it.copy(rolling = true) else it.copy(phase = Phase.MOVE, rolling = true, moves = moves + 1) }
 
     /** Sigue andando desde donde está hasta algo que haga parar. [first] es la ruta elegida en un cruce. */
     private fun advance(random: Random, first: Int? = null): Esmorga {
@@ -365,6 +366,8 @@ data class Esmorga(
     private val stops get() = question() != null || land == Land.COCA && board[side.square] == Tile.PLACE
 
     private fun arrive(random: Random): Esmorga {
+        // Si se ha tirado el dado en un cruce, primero gira el dado y después se elige camino.
+        if (path.isEmpty()) return copy(rolling = false, leap = false).resume(random)
         var game = change(current) { copy(square = path.last()) }.copy(path = emptyList(), rolling = false, leap = false)
         for (passed in path) {
             if (passed == EsmorgaMap.START && !leap) game = game.change(current) { earn(START_PASS_COINS) }.note(Phrase.START, amount = START_PASS_COINS)

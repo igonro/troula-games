@@ -102,14 +102,14 @@ private val Solos = mapOf(
             val picks = sent.getJSONArray("picks").ints()
             sent.ms() + melody.indices.count { picks.getOrNull(it) != melody[it] } * MISS_MS
         }) {
-            melody.forEach {
+            melody.forEachIndexed { step, it ->
                 frame(350) {
                     hint("Mira el orden de los colores")
                     grid(2, pads(-1), look = "pads")
                 }
                 frame(650) {
                     hint("Mira el orden de los colores")
-                    sound("echo$it", it)
+                    sound("echo$it", step)
                     grid(2, pads(it), look = "pads")
                 }
             }
@@ -247,9 +247,9 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         if (mine.isEmpty()) {
             listOf("3", "2", "1").forEach { frame(700) { big(it) } }
         } else {
-            sound(if (failed) "foul" else "hit", "${mine.size}")
             // Antes de la siguiente prueba, para que nadie se quede sin saber cómo le ha ido.
             frame(if (spec.aim) 1500 else 900) {
+                sound(if (failed) "foul" else "hit", "${mine.size}")
                 hint("Ronda ${mine.size}${if (!spec.aim) "" else if (mine.last() < 0) ": te has quedado corto" else ": te has pasado"}")
                 big(if (spec.aim) shown(mine.last()) else "${if (failed) "❌" else "✅"} ${shown(mine.last())}")
             }
