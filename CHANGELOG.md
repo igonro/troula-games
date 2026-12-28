@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.45.5] - 2026-12-28
+
 ### 🐛 Correcciones
 
 - El menú de los tres puntos ya no se transparenta y se lee bien encima de cualquier juego.
