@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import java.time.LocalTime
+import java.util.Calendar
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -334,7 +334,7 @@ class VillageClock(private val start: Float, val still: Boolean, clock: Long = 0
 fun rememberVillageClock(): VillageClock {
     val still = LocalReducedMotion.current
     return rememberSaveable(still, saver = VillageClock.Saver) {
-        val now = LocalTime.now().let { it.hour + it.minute / 60f }
+        val now = Calendar.getInstance().let { it[Calendar.HOUR_OF_DAY] + it[Calendar.MINUTE] / 60f }
         VillageClock(Visit.entries.minBy { abs(it.hour - now).let { far -> min(far, 24 - far) } }.hour - 3 / HOUR, still)
     }
 }
