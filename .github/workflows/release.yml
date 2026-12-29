@@ -95,8 +95,8 @@ jobs:
         run: |
           size=$(stat -c %s app/build/outputs/apk/release/app-release-unsigned.apk)
           echo "APK: $((size / 1024)) KB" | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$size" -gt $((5 * 1024 * 1024)) ]; then
-            echo "::error::The APK is larger than 5 MB. See the size requirement in AGENTS.md."
+          if [ "$size" -gt $((10 * 1024 * 1024)) ]; then
+            echo "::error::The APK is larger than 10 MB. See the size requirement in AGENTS.md."
             exit 1
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

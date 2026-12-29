@@ -42,12 +42,36 @@ Todo toma como referencia el Modo Esmorga. Las piezas comunes están en `Estilo.
 - **Cuadros** (`cartel`): esquinas suaves, borde fino y canto grueso. No se imita el papel ni la letra a mano, salvo la hoja en la que se dibuja.
 - **Botones** gruesos con canto: el dorado es el principal, el morado el secundario y el rojo el que no tiene vuelta atrás.
 - **Letra**: Lilita One para títulos, botones y números grandes; la del sistema para leer.
-- **Píxeles** solo para personajes, iconos de juegos y paisajes. Los objetos con los que se juega son lisos, menos la patata caliente.
+- **Pixel art** en personajes, iconos de juegos y paisajes. Los objetos con los que se juega ahora son casi todos lisos, pero también pueden dibujarse así si tienen calidad. La letra y los números van siempre lisos.
 - **Interruptores y opciones elegidas** en amarillo: dorado en lo elegido y uno más apagado en los interruptores. El verde se queda para los aciertos y para cuando te toca.
 - **Campos de texto**: la etiqueta va dentro del cuadro, nunca encima del borde.
-- **A quién le toca**: un cartel arriba, verde cuando es a ti. Los nombres van siempre en blanco.
+- **A quién le toca**: un cartel arriba, verde cuando es a ti.
 - **Ventanas** (`AlertDialog`): el mismo cuadro, con un vecino de los mapas asomado cuando cuenta algo o pregunta.
 - **La aldea del inicio** (`HomeScene`) es un fondo: ocupa la cabecera y asoma por detrás de la primera tarjeta. Un día dura 8 minutos, con el sol, la luna y las sombras en su sitio. Cada visitante (`Visit`) pasa a una hora que le pega y tarda lo que necesita. Hay dos caminos, uno junto a las casas y otro más cerca de la cámara, y los que vuelan vuelven pequeños y altos. El fareiro y la Santa Compaña alumbran lo que tienen cerca (`Lamp`). Empieza cerca de la hora que es. Con el tema claro no se hace de noche, con «Ligera» no sale y con las animaciones quitadas se queda quieta.
+
+### Escenarios en 2,5D y pixel art
+
+En los escenarios en 2,5D, como los mapas del Modo Esmorga o la aldea del inicio, se cuidan los detalles, las sombras y la iluminación. El pixel art tiene que dar sensación de **alta definición**: píxeles a la vista, pero una imagen nítida y rica. La mejor referencia es *Pokémon Gen 1 Recomp*, que convierte los mapas planos de Game Boy en maquetas hechas de cubitos. Lo que consigue ese efecto:
+
+- **Píxeles nítidos.** Cada uno es un cuadrado de bordes limpios, a la resolución de la pantalla. Nada de ampliar una imagen pequeña hasta que se vea borrosa o a escalones.
+- **Volumen de verdad.** Árboles, rocas, vallas y carteles tienen grosor, copa y laterales, y se ven en perspectiva.
+- **Una sola luz.** Todo se ilumina desde el mismo lado, con caras claras y oscuras. Cada objeto y cada personaje proyecta su sombra en el suelo, bien pegada a los pies.
+- **Superficies con textura.** La hierba, la piedra y el camino varían de tono píxel a píxel. No hay manchas grandes de un solo color.
+- **Personajes que destacan.** Sencillos, con pocos colores y contorno oscuro, sobre un escenario con más detalle.
+
+Se toma como referencia la técnica. Los dibujos son siempre originales.
+
+### Qué evitar
+
+Ya se probó o se descartó al unificar el estilo:
+
+- Paisajes detrás de las partidas o de las fichas de los juegos. Solo van los montes suaves de `Fondo`.
+- Emojis, letras o números pixelados que parezcan una imagen de baja resolución. Pasar un emoji a píxeles casi nunca queda bien (la patata caliente es una excepción). Dibujar ese mismo objeto como pixel art con calidad artística sí vale.
+- Imitar papel o letra cursiva en cuadros y textos.
+- Dibujos con poco contraste con su fondo, como uno dorado sobre dorado. Si comparten color, hace falta un borde grueso u otra cosa que deje reconocer el objeto.
+- Huecos grandes y vacíos solo para que se aprecie el fondo. Unos márgenes para que asome sí están bien.
+- Marcos, etiquetas o pastillas que se salen de su cuadro.
+- Emojis como iconos de botones y menús. Los iconos son dibujos propios.
 
 ## La prueba del título
 

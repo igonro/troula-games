@@ -3,15 +3,27 @@
 ## Producto
 
 - Consulta [el catálogo de juegos](docs/juegos.md) antes de diseñar una mecánica. El ranking refleja una valoración de los juegos.
-- Todas las partidas deben funcionar sin internet, cuentas ni servidores externos. Si se usan varios dispositivos, conéctalos en local.
-- Incluye en la aplicación los mazos y recursos necesarios para jugar sin conexión.
+- Cada juego debe permitir tantas de estas modalidades como tenga sentido. Si alguna es inviable, se deja en las demás:
+  - **Con un solo móvil**, pasándolo o compartiendo la pantalla.
+  - **Cada uno con su móvil**, aunque haga falta estar juntos o hablando en una llamada.
+  - **Por internet**, a distancia. [Así funciona](docs/online.md).
+- Lo que se juega con un solo móvil o en la misma red debe funcionar sin internet. Incluye en la aplicación los mazos y recursos que necesite.
+- Antes de añadir un mazo o recurso, calcula para cuántas partidas da sin repetirse y cómo de malo sería que se repitiera. Consulta con el usuario el tamaño que hace falta. Si al repetirse una palabra o pregunta el juego pierde la gracia, porque responder ya es facilísimo, el mazo debe dar para cientos o miles de partidas sin repetir.
 
 ## Rendimiento y tamaño
 
 - La aplicación debe ser lo más ligera y rápida posible, y funcionar con fluidez incluso en móviles muy modestos o antiguos.
-- El APK publicado no puede superar 5 MB. La CI lo comprueba. Procura quedarte muy por debajo.
+- El APK publicado no puede superar 10 MB. La CI lo comprueba. Si algo aporta grandes beneficios y no cabe, no lo descartes sin más: propón al usuario subir el límite y explícale qué se gana y cuánto ocupa.
 - Antes de añadir una dependencia o un recurso pesado, comprueba cuánto aumenta el APK y busca una alternativa más ligera. Prefiere vectores a imágenes.
 - Evita trabajo pesado al arrancar, en el hilo principal y en cada fotograma.
+
+## Estilo visual
+
+- Toda la aplicación tiene un solo estilo, el del Modo Esmorga. Antes de crear o cambiar una pantalla, un dibujo, un color o un botón, lee [docs/diseno.md](docs/diseno.md), sobre todo «Un solo estilo», «Escenarios en 2,5D y pixel art» y «Qué evitar».
+- Usa las piezas y los colores de `Estilo.kt` y `Buttons.kt`. Si una pieza existe ahí y también en Material (`Text`, `Surface`, `AlertDialog`, `Switch`…), usa la nuestra: no importes la de Material. No inventes colores, bordes ni botones para una sola pantalla.
+- Quien juega desde el navegador ve lo mismo: lleva cada cambio visual también a `app/src/main/res/raw/web.html`.
+- Mira el resultado en capturas, con el tema claro y el oscuro, en 360×640 y con la letra al 130 %.
+- No cambies el estilo por iniciativa propia. Si algo no encaja en él, propónlo y espera a que se apruebe. Al aprobarse, actualiza `docs/diseno.md` en el mismo commit.
 
 ## Novedades
 
