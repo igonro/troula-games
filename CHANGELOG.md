@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.47.1] - 2026-12-29
+
 ### 🐛 Correcciones
 
 - La aplicación vuelve a abrirse en los móviles con Android 7.
