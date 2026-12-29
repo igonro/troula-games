@@ -1,9 +1,7 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="960"
-    android:viewportHeight="960">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M233,640L308,715Q319,726 319,742.5Q319,759 308,771Q296,783 279.5,783Q263,783 251,771L108,628Q102,622 99.5,615Q97,608 97,600Q97,592 99.5,585Q102,578 108,572L252,428Q264,416 280,416.5Q296,417 308,429Q319,441 319.5,457Q320,473 308,485L233,560L480,560Q497,560 508.5,571.5Q520,583 520,600Q520,617 508.5,628.5Q497,640 480,640L233,640ZM727,400L480,400Q463,400 451.5,388.5Q440,377 440,360Q440,343 451.5,331.5Q463,320 480,320L727,320L652,245Q641,234 641,217.5Q641,201 652,189Q664,177 680.5,177Q697,177 709,189L852,332Q858,338 860.5,345Q863,352 863,360Q863,368 860.5,375Q858,382 852,388L708,532Q696,544 680,543.5Q664,543 652,531Q641,519 640.5,503Q640,487 652,475L727,400Z"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#A92F45" android:pathData="M7,3h1v1h-1zM7,4h1v1h-1zM19,6h1v1h-1zM19,7h1v1h-1zM2,8h1v1h-1zM19,8h1v1h-1zM3,9h1v1h-1zM8,9h12v1h-12zM4,10h1v1h-1zM7,10h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM6,12h2v1h-2zM7,13h1v1h-1z" />
+    <path android:fillColor="#E5484D" android:pathData="M6,4h1v1h-1zM5,5h3v1h-3zM4,6h15v1h-15zM3,7h16v1h-16zM3,8h16v1h-16zM4,9h4v1h-4zM5,10h2v1h-2zM6,11h1v1h-1z" />
+    <path android:fillColor="#3E7BFA" android:pathData="M16,10h1v1h-1zM16,11h2v1h-2zM16,12h3v1h-3zM16,13h4v1h-4zM4,14h17v1h-17zM4,15h18v1h-18zM4,16h18v1h-18zM16,17h5v1h-5zM16,18h4v1h-4zM16,19h3v1h-3zM16,20h2v1h-2z" />
+    <path android:fillColor="#2A53B8" android:pathData="M22,16h1v1h-1zM4,17h12v1h-12zM21,17h1v1h-1zM20,18h1v1h-1zM19,19h1v1h-1zM18,20h1v1h-1zM16,21h2v1h-2z" />
+    <path android:fillColor="#2B2036" android:pathData="M7,2h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM5,4h1v1h-1zM8,4h1v1h-1zM4,5h1v1h-1zM8,5h12v1h-12zM3,6h1v1h-1zM20,6h1v1h-1zM2,7h1v1h-1zM20,7h1v1h-1zM1,8h1v1h-1zM20,8h1v1h-1zM2,9h1v1h-1zM20,9h1v1h-1zM3,10h1v1h-1zM8,10h8v1h-8zM17,10h3v1h-3zM4,11h1v1h-1zM8,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM15,12h1v1h-1zM19,12h1v1h-1zM4,13h3v1h-3zM8,13h8v1h-8zM20,13h1v1h-1zM3,14h1v1h-1zM21,14h1v1h-1zM3,15h1v1h-1zM22,15h1v1h-1zM3,16h1v1h-1zM23,16h1v1h-1zM3,17h1v1h-1zM22,17h1v1h-1zM4,18h12v1h-12zM21,18h1v1h-1zM15,19h1v1h-1zM20,19h1v1h-1zM15,20h1v1h-1zM19,20h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM16,22h2v1h-2z" />
 </vector>

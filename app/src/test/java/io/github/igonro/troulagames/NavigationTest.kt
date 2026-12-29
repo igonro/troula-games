@@ -56,7 +56,7 @@ class NavigationTest {
         tap("Torneo Troula")
         shows("Cómo se juega")
         back()
-        shows("¿A qué jugamos?")
+        shows("Competiciones")
     }
 
     @Test
@@ -91,7 +91,7 @@ class NavigationTest {
         shows("Uxía")
         // Al volver, la sala sigue abierta y el inicio lo dice.
         back()
-        shows("¿A qué jugamos?")
+        shows("Competiciones")
         shows("Sala abierta · 1 persona")
         tap("Sala abierta · 1 persona")
         scrollTo("Cerrar la sala").performClick()

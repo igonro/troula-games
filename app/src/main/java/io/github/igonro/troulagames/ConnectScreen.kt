@@ -11,9 +11,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -66,8 +63,8 @@ fun ConnectScreen(
     }
 
     DetailScreen(stringResource(if (invited) R.string.connect_invited else R.string.connect_title), onBack) {
-        if (!invited) IconText(R.drawable.ic_connect, stringResource(R.string.connect_help))
-        if (invited && inRoom) Text(stringResource(R.string.connect_leaves))
+        if (!invited) Panel { IconText(R.drawable.ic_connect, stringResource(R.string.connect_help)) }
+        if (invited && inRoom) Panel { Text(stringResource(R.string.connect_leaves)) }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             val says = stringResource(R.string.profile_title)
             Surface(onProfile, Modifier.semantics { contentDescription = says }, shape = CircleShape) {

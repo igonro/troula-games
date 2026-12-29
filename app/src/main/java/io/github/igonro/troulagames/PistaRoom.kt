@@ -148,7 +148,6 @@ fun PistaScreen(play: RoomPlay) {
         playing = phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
-        look = "felt",
         actions = {
             when (phase) {
                 "WRITE" -> if (guesses || done) {

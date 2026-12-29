@@ -16,10 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -131,7 +127,6 @@ fun CodigoGame(party: Party, onExit: () -> Unit) {
         playing = current != null && current.phase != Codigo.Phase.END,
         onExit,
         step = current?.phase ?: viewingKey,
-        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> if (viewingKey) {
@@ -304,7 +299,6 @@ private fun WordTile(word: String, color: CodeColor?, faded: Boolean, selected: 
         color = shown?.color ?: CardPaper,
         contentColor = shown?.contentColor ?: Ink,
         border = border,
-        shadowElevation = 2.dp,
     ) {
         Box(Modifier.padding(4.dp), Alignment.Center) {
             Text(

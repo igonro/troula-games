@@ -2,6 +2,27 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Toda la aplicación tiene ahora el estilo del Modo Esmorga: mismos colores, botones, cuadros, avisos e iconos en todos los juegos, también desde el navegador.
+- En el inicio hay una aldea en la que pasan las horas: se mueven el sol, la luna y las sombras, se encienden las ventanas y cada vecino pasa a su hora. De madrugada puede que veas a la Santa Compaña.
+- Para dibujar tienes 17 colores y puedes elegir cualquier otro, cuatro grosores, subrayador y goma.
+
+### 🚀 Mejoras
+
+- Arriba España se llama ahora Tutti frutti y estrena diseño.
+- Cada juego tiene su color en el inicio, elegido para que se vea bien su dibujo.
+- Los botones de perfil y ajustes del inicio se distinguen mejor.
+- El mapa del Modo Esmorga llena la pantalla, sin marco, y el botón para verlo entero se distingue mejor.
+- En As Catedrais, el fareiro avisa al empezar de las rondas en las que sube la marea. Después, os toca acordaros.
+- Los podios enseñan a los personajes de cuerpo entero.
+- Los chivatazos de La maleta son más cortos y claros, y ya no se confunden con las fichas de los jugadores.
+- En «Ligera», el inicio no lleva la aldea, para que vaya más suelto.
+
+### 🐛 Correcciones
+
+- En la frente vuelve a enseñar el tiempo que queda.
+
 ## [0.46.2] - 2026-12-28
 
 ### 🐛 Correcciones

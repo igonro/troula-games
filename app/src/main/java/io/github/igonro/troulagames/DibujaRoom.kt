@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -178,7 +175,7 @@ fun DibujaScreen(play: RoomPlay) {
     val knows = view.optBoolean("knows")
     // Quien dibuja usa sus propios trazos, para no esperar a que vuelvan del anfitrión.
     var strokes by rememberSaveable(turn) { mutableStateOf(emptyList<PenStroke>()) }
-    var pen by rememberSaveable { mutableIntStateOf(0) }
+    var pen by rememberSaveable { mutableIntStateOf(DefaultPen) }
     fun update(value: List<PenStroke>) {
         strokes = value
         play.send(JSONObject().put("strokes", strokesToJson(value)))
@@ -218,13 +215,9 @@ fun DibujaScreen(play: RoomPlay) {
         if (knows) Headline(word) else LetterSlots(word)
         if (draws) {
             DrawingPad(strokes, pen = pen, onStroke = { update(strokes + it) })
-            PenPicker(pen) { pen = it }
-            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                TextButton({ play.send(JSONObject().put("change", true)) }, enabled = strokes.isEmpty()) {
-                    Text(stringResource(R.string.dibuja_change))
-                }
-                TextButton({ update(strokes.dropLast(1)) }, enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
-            }
+            PenPicker(pen, ({ update(strokes.dropLast(1)) }).takeIf { strokes.isNotEmpty() }) { pen = it }
+            // Solo antes de empezar.
+            if (strokes.isEmpty()) TextButton({ play.send(JSONObject().put("change", true)) }, Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.dibuja_change)) }
         } else {
             // Encoge si hace falta para que las respuestas queden a la vista.
             BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) { WatchedDrawing(view, Modifier.width(rememberFill(230.dp, minOf(maxWidth, 520.dp)))) }

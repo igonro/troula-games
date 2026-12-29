@@ -157,7 +157,6 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
         Face("$card", sub = "💧${stickiness(card)}", color = Sticky[listOf(1, 2, 3, 5, 7).indexOf(stickiness(card))].takeIf { it != Color.White } ?: Color(0xFFB9C3D6), act = act, mark = mark, id = "$card", corner = "$card", says = "$card, ${stickiness(card).let { if (it == 1) "1 punto malo" else "$it puntos malos" }}")
 
     override fun ScreenBuilder.show(player: Int) {
-        look("felt")
         if (phase == Phase.RESULT) {
             roundTitle()
             sound("hit", "end$round")

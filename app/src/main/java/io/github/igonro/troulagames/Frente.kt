@@ -20,9 +20,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -301,13 +300,18 @@ private fun Landscape() {
     }
 }
 
+/** Aquí no hay cabecera, así que cada pantalla lleva su reloj. */
 @Composable
-private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onButtons: () -> Unit, onReady: () -> Unit) {
-    Surface(Modifier.fillMaxSize(), color = Game.FRENTE.color, contentColor = Ink) {
+private fun WithClock(content: @Composable () -> Unit) = CompositionLocalProvider(LocalClock provides remember { mutableStateOf(null) }, content = content)
+
+@Composable
+private fun Prepare(turn: Int, effects: Effects, tilt: Boolean, onButtons: () -> Unit, onReady: () -> Unit) = WithClock {
+    Surface(Modifier.fillMaxSize(), color = CardPaper, contentColor = Ink) {
         Column(
-            Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),
+            Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(20.dp, 12.dp),
             Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         ) {
+            Box(Modifier.fillMaxWidth(), Alignment.Center) { ClockPill() }
             Headline(stringResource(if (tilt) R.string.frente_prepare else R.string.frente_prepare_buttons))
             Countdown("prepare$turn", SECONDS_TO_PREPARE, effects, endSound = false, onEnd = onReady)
             // Por si el móvil no detecta bien la inclinación o está apoyado en la mesa.
@@ -328,7 +332,7 @@ private fun FrenteTurn(
     accelerometer: Sensor?,
     onOutcome: (Outcome) -> Unit,
     onTimeUp: () -> Unit,
-) {
+) = WithClock {
     // Mientras el móvil sigue inclinado se ve el resultado en vez de la siguiente palabra.
     var marked by remember { mutableStateOf<Outcome?>(null) }
     val paused = LocalPaused.current
@@ -355,14 +359,16 @@ private fun FrenteTurn(
     }
 
     val color = when (marked) {
-        null -> Game.FRENTE.color
+        null -> CardPaper
         Outcome.HIT -> HitColor
         else -> PassColor
     }
+    // Una carta enorme, que se lee desde lejos y cambia de color al acertar o pasar.
     Surface(Modifier.fillMaxSize(), color = color, contentColor = Ink) {
-        Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)) {
+        Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(20.dp, 12.dp)) {
             if (title.isNotEmpty()) Text(title, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
             Countdown(timerKey, seconds, effects, onEnd = onTimeUp)
+            Box(Modifier.fillMaxWidth(), Alignment.Center) { ClockPill() }
             Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
                 val text = when (marked) {
                     null -> card

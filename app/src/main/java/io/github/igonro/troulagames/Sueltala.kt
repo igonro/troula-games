@@ -128,7 +128,6 @@ class SueltalaRoom(names: List<String>, rounds: Int, private val random: Random 
 
     override fun ScreenBuilder.show(player: Int) {
         val drop = last
-        look("wood")
         if (phase == Phase.RESULT) {
             val winners = names.indices.filter { hands[it].isEmpty() }
             sound(if (player in winners) "hit" else "timeUp", "end$round")

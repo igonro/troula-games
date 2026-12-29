@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -196,7 +194,6 @@ fun RebanoScreen(play: RoomPlay) {
         playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, done),
-        look = "meadow",
         actions = {
             when {
                 phase == "END" -> RoomEndActions(play)
@@ -301,10 +298,10 @@ private fun Flock(names: List<String>, me: Int, black: Int, answered: List<Int>?
 @Composable
 private fun Pen(text: String, sheep: List<Seat>, wins: Boolean, chosen: Boolean, onClick: (() -> Unit)?, small: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(16.dp)
-    val edge = if (wins) Color(0xFFFFD36B) else if (chosen) MaterialTheme.colorScheme.primary else Color(0xFF8B5A2B)
+    val edge = if (wins) Color(0xFFFFD36B) else if (chosen) Color.White else Color(0xFF9A6536)
     Column(
         modifier
-            .background(Color(0x22FFFFFF), shape)
+            .background(Brush.verticalGradient(listOf(Color(0xFF3F8F4B), Color(0xFF2E7440))), shape)
             .border(5.dp, edge, shape)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { selected = chosen || wins }

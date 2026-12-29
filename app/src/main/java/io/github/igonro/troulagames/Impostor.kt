@@ -3,8 +3,6 @@ package io.github.igonro.troulagames
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -187,7 +185,6 @@ fun ImpostorGame(party: Party, onExit: () -> Unit, start: Impostor? = null, onEn
         playing = onEnd != null || (current != null && current.phase != Impostor.Phase.END),
         onExit,
         step = current?.phase,
-        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> BigButton(stringResource(R.string.start_match), { state = dealImpostor(names, options, party.decks) })

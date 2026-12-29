@@ -194,7 +194,6 @@ class FloresRoom(names: List<String>, private val random: Random = Random) : Tab
 
     override fun ScreenBuilder.show(player: Int) {
         val hand = hands[player]
-        look("felt")
         if (phase == Phase.RESULT) {
             sound(if (skullOf >= 0) "boom" else "hit", moves)
             if (skullOf >= 0) {

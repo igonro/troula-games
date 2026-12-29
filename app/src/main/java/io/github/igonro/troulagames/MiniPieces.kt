@@ -1,19 +1,15 @@
 package io.github.igonro.troulagames
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,6 +18,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.Role
@@ -29,10 +26,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.toColorInt
@@ -77,37 +76,42 @@ fun Signal(block: JSONObject, send: (JSONObject) -> Unit) {
     }
 }
 
-/** Un cronómetro de esfera con el segundo que hay que acertar en rojo. Sin aguja, hay que seguir contando de memoria. */
+/** Un cronómetro con los segundos bien grandes y el que hay que acertar en dorado. Sin aguja, hay que seguir contando de memoria. */
 @Composable
 fun Stopwatch(block: JSONObject, send: (JSONObject) -> Unit) {
     val second = block.getInt("second")
     val target = block.getInt("target")
     val measurer = rememberTextMeasurer()
-    val ink = Ink
+    val letter = MaterialTheme.typography.displaySmall
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        val size = rememberFill(200.dp, minOf(maxWidth * 0.8f, 360.dp))
+        val size = rememberFill(200.dp, minOf(maxWidth, 400.dp))
         Canvas(Modifier.size(size).tap(block.optJSONObject("act"), if (second >= 0) "Segundo $second de $target" else "¿En qué segundo vas? Para en el $target", send)) {
-            val r = this.size.minDimension / 2 * 0.86f
-            val c = center + Offset(0f, this.size.minDimension * 0.06f)
-            // La corona de arriba, que es el botón.
-            drawRoundRect(Color(0xFFB8C2CF), Offset(c.x - r * 0.14f, c.y - r * 1.22f), Size(r * 0.28f, r * 0.2f), CornerRadius(r * 0.05f))
-            drawCircle(Brush.radialGradient(listOf(Color(0xFFE9EDF2), Color(0xFF8C96A3)), c, r * 1.1f), r * 1.08f, c)
-            drawCircle(Color(0xFFFFFCF3), r, c)
+            val r = this.size.minDimension / 2 * 0.88f
+            val c = center + Offset(0f, this.size.minDimension * 0.055f)
+            fun number(text: String, at: Offset, height: Float, color: Color) {
+                val label = measurer.measure(text, letter.copy(fontSize = height.toSp(), lineHeight = height.toSp(), color = color))
+                drawText(label, topLeft = at - Offset(label.size.width / 2f, label.size.height / 2f))
+            }
+            // Los botones de arriba y la caja.
+            rotate(38f, c) { drawRoundRect(Oro, Offset(c.x - r * 0.07f, c.y - r * 1.13f), Size(r * 0.14f, r * 0.2f), CornerRadius(r * 0.04f)) }
+            drawRoundRect(Oro, Offset(c.x - r * 0.15f, c.y - r * 1.2f), Size(r * 0.3f, r * 0.16f), CornerRadius(r * 0.06f))
+            drawRect(Color(0xFFC98F1E), Offset(c.x - r * 0.08f, c.y - r * 1.06f), Size(r * 0.16f, r * 0.12f))
+            drawCircle(Color(0xFFC98F1E), r, c + Offset(0f, r * 0.05f))
+            drawCircle(Oro, r, c)
+            drawCircle(NocheHonda, r * 0.9f, c)
+            drawCircle(Brush.verticalGradient(listOf(NocheClara, Noche), c.y - r, c.y + r), r * 0.87f, c)
             for (tick in 0 until 12) {
                 val angle = -PI / 2 + tick * PI / 6
-                val unit = Offset(cos(angle).toFloat(), sin(angle).toFloat())
-                val mark = tick == target
-                drawLine(if (mark) Color(0xFFE53935) else ink, c + unit * (r * if (mark) 0.74f else 0.84f), c + unit * (r * 0.95f), if (mark) 6.dp.toPx() else 2.5.dp.toPx())
-                val label = measurer.measure("$tick", TextStyle(fontSize = (r / 9).toSp(), fontWeight = FontWeight.Bold, color = if (mark) Color(0xFFE53935) else ink))
-                drawText(label, topLeft = c + unit * (r * 0.62f) - Offset(label.size.width / 2f, label.size.height / 2f))
+                val at = c + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (r * 0.69f)
+                if (tick == target) drawCircle(Oro, r * 0.17f, at)
+                number("$tick", at, r * 0.24f, if (tick == target) Ink else Color.White)
             }
             if (second >= 0) {
-                rotate(second * 30f, c) { drawLine(Color(0xFFE53935), c + Offset(0f, r * 0.12f), c - Offset(0f, r * 0.8f), 4.dp.toPx()) }
+                rotate(second * 30f, c) { drawLine(Color(0xFFFF6B5E), c + Offset(0f, r * 0.1f), c - Offset(0f, r * 0.46f), r * 0.07f, StrokeCap.Round) }
+                drawCircle(Color.White, r * 0.09f, c)
             } else {
-                val q = measurer.measure("?", TextStyle(fontSize = (r / 2.2f).toSp(), fontWeight = FontWeight.Black, color = ink.copy(alpha = 0.25f)))
-                drawText(q, topLeft = c - Offset(q.size.width / 2f, q.size.height / 2f))
+                number("?", c, r * 0.72f, Color.White.copy(alpha = 0.55f))
             }
-            drawCircle(ink, r * 0.06f, c)
         }
     }
 }
@@ -147,6 +151,13 @@ fun Shredder(block: JSONObject) {
     }
 }
 
+/** Un resultado en grande, con lo que es debajo. */
+@Composable
+fun Result(text: String, sub: String) = Column(Modifier.fillMaxWidth().cartel(rim = Oro).padding(16.dp, 14.dp).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+    Text(text, color = Oro, style = MaterialTheme.typography.displaySmall.copy(fontSize = 44.sp, lineHeight = 50.sp))
+    Text(sub, color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
+}
+
 /** Todos en corro con su ficha; lo de cada uno va encima, como la patata de quien la tiene. */
 @Composable
 fun BlockRing(block: JSONObject) = Ring(
@@ -154,4 +165,5 @@ fun BlockRing(block: JSONObject) = Ring(
         Seat(it.getString("name"), Color(it.getString("color").toColorInt()), listOf(it.getString("name"), it.getString("tag")).filter(String::isNotEmpty).joinToString(", "), me = it.optBoolean("me"), chosen = it.optBoolean("chosen"), tag = it.getString("tag"))
     },
     SeatShape.CHAIR,
-) { Text(block.optString("center"), fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {}) }
+    pixel = true,
+) { PixelEmoji(block.optString("center"), Modifier.size(64.dp)) }

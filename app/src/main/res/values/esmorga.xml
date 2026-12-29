@@ -313,12 +313,17 @@
     <string name="round_apalpador">O Apalpador le deja %2$d 🌰 a %1$s.</string>
     <string name="round_last">¡Última ronda! Sale otra vieira y las castañas valen el doble.</string>
 
+    <!-- Lo que avisa el fareiro al empezar en As Catedrais. No se vuelve a decir. -->
+    <plurals name="esmorga_tides">
+        <item quantity="one">«La marea sube al acabar la ronda %1$s. Que no os pille en la arena, que no pienso repetirlo».</item>
+        <item quantity="many">«La marea sube al acabar las rondas %1$s. Que no os pille en la arena, que no pienso repetirlo».</item>
+        <item quantity="other">«La marea sube al acabar las rondas %1$s. Que no os pille en la arena, que no pienso repetirlo».</item>
+    </plurals>
+
     <!-- Cómo está el mapa. -->
     <string name="cape_vilan">Luz en el cabo Vilán</string>
     <string name="cape_muxia">Luz en Muxía</string>
     <string name="cape_fisterra">Luz en Fisterra</string>
-    <string name="status_tide_now">¡Hoy sube la marea!</string>
-    <string name="status_tide_later">Marea en la ronda %2$d</string>
     <string name="status_level">Embalse: %2$d de 4</string>
     <string name="status_level_full">¡El embalse va a rebosar!</string>
     <string name="status_burato">En el Burato: %2$d 🌰</string>

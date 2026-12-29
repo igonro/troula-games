@@ -127,7 +127,6 @@ class RoscoRoom(
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        look("show")
         val rosco = roscos[active]
         val reads = player == reader || onePhone
         val name = names[active]
@@ -189,7 +188,6 @@ class RoscoRoom(
         val winners = names.indices.filter { standing()[it] == best }
         sound("hit", "end")
         cheer("end")
-        look("show")
         big(if (winners.size > 1) "¡Empate entre ${winners.names()}!" else "Gana ${names[winners.single()]}")
         val standing = standing()
         scores("", names.indices.sortedByDescending { standing[it] }.map { Standing(names[it], "✅${hits(it)} ❌${misses(it)}", standing.count { other -> other > standing[it] } + 1, it, it == player && !onePhone) }, podium = true)

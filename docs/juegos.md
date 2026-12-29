@@ -13,7 +13,7 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
   | Mapa | Regla | Trato |
   |---|---|---|
   | Isla de la Esmorga | La dorna ataja por 3 castañas. | A meiga quita 7 castañas a un rival por 4, o una vieira por 20. |
-  | As Catedrais | En la playa las castañas valen el doble. Cada pocas rondas sube la marea y cuesta 5. | A Maruxaina lleva a un rival a la playa. |
+  | As Catedrais | En la playa las castañas valen el doble. Cada pocas rondas sube la marea y cuesta 5. El fareiro dice en cuáles al empezar, y ya no se repite. | A Maruxaina lleva a un rival a la playa. |
   | As bateas de Arousa | Las bateas ganan 2 castañas por ronda, hasta 10, para quien se plante en ellas. | A mariscadora cruza la ría. |
   | A Costa da Morte | En el cabo iluminado las castañas valen el doble y la vieira cuesta 8. | O fareiro elige el próximo cabo. |
   | O Miño das xacias | El río arrastra 3 casillas al acabar la ronda. | A xacia tira a un rival al agua. |
@@ -38,13 +38,13 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
 - **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Se juega uno por ronda. Quien no pueda hablar con los demás puede quitar «Podemos hablar», y solo salen los que se juegan en silencio.
   - **Incentivos.** Nadie debe salir ganando por hacerlo mal a propósito. Cuando alguien da pistas, cobra por cada acierto, y hay varias personas compitiendo por acertar. Frenar entre todos a quien va ganando sí forma parte del juego.
   - Con un móvil: Censurados, El impostor, De más a menos (solo mímica), En la frente, La bomba, Trazo sospechoso, Garabato, Sabelotodo y ¿Qué prefieres? Por equipos, también Sintonía.
-  - Con un móvil por persona: los mismos, Sintonía, Menuda trola, Oveja negra, Arriba España y Gatillo rápido.
+  - Con un móvil por persona: los mismos, Sintonía, Menuda trola, Oveja negra, Tutti frutti y Gatillo rápido.
   - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una castaña por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
   - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
   - En ¿Qué prefieres?, quien ha elegido el juego responde en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
   - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 castañas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
-  - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Arriba España y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
-  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Arriba España, las protestas cuentan por equipos.
+  - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Tutti frutti y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
+  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Tutti frutti, las protestas cuentan por equipos.
   - Si un equipo tiene más gente, en cada minijuego solo se suman los mejores resultados de tantas personas como haya en el equipo más pequeño.
   - Pista única queda fuera del tablero, porque a quien escribe las pistas le conviene que no se acierte.
 - **Final.** La última ronda da el doble de castañas. Después se reparten dos vieiras de premio, por ganar minijuegos y por andar más casillas, que se pueden desactivar.
@@ -81,7 +81,7 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 | 22 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
 | 23 | En clave | Codenames | 1 o varios | 8,6 |
 | 24 | De la A a la Z | Pasapalabra | 1 o varios | 8,5 |
-| 25 | Arriba España | Stop / Basta / Scattergories | Varios | 8,4 |
+| 25 | Tutti frutti | Stop / Basta / Scattergories | Varios | 8,4 |
 | 26 | Caos cooperativo | Spaceteam | Varios | 8,4 |
 | 27 | La sexta pringa | 6 nimmt! | Varios | 8,4 |
 | 28 | Garabato | Pictionary / Pinturillo | 1 o varios | 8,3 |
@@ -182,7 +182,7 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 | Juego | Jugadores | Cómo se juega | Principal dificultad |
 |---|---|---|---|
-| Arriba España | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
+| Tutti frutti | 2 o más | Completar varias categorías a la vez con palabras que empiecen por la letra sorteada. | Resolver sinónimos y respuestas discutibles. |
 | Caos cooperativo | 2–8 | Cada persona recibe órdenes que otra debe ejecutar en su pantalla antes de que se agote el tiempo. | Sincronizar los dispositivos en tiempo real. |
 | Garabato | 3 o más (4 con un solo móvil) | Dibujar un concepto para que lo adivinen a contrarreloj. | Dibujar en pantallas pequeñas, aunque los dibujos horribles son parte de la gracia. |
 | ¿Qué prefieres? | 2 o más | Elegir entre dos alternativas absurdas o muy difíciles y defender la elección. | Que los dilemas sean graciosos. |

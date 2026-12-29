@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -16,14 +17,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -120,7 +119,7 @@ private fun SeatAt(person: JSONObject, kind: String, width: Dp, send: (JSONObjec
         val me = person.getBoolean("me")
         Text(
             person.getString("name"), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (me) FontWeight.Black else FontWeight.Medium,
-            color = if (me) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge,
         )
         if (value.isNotEmpty() && kind != "card") Text(value, maxLines = 1, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
     }
@@ -198,17 +197,24 @@ fun Speech(block: JSONObject) = Row(
         PlayerToken(block.getString("name"), color, 48.dp)
         Text(block.getString("name"), Modifier.width(76.dp), textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
     }
-    Canvas(Modifier.size(14.dp, 22.dp)) {
-        drawPath(Path().apply { moveTo(size.width + 1, 0f); lineTo(0f, size.height * 0.5f); lineTo(size.width + 1, size.height); close() }, CardPaper)
-    }
-    Column(
-        Modifier.weight(1f, fill = false).shadow(4.dp, RoundedCornerShape(18.dp)).background(CardPaper, RoundedCornerShape(18.dp)).padding(horizontal = 18.dp, vertical = 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    Bubble(Modifier.weight(1f, fill = false)) {
         Text(block.getString("text"), color = Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
         val sub = block.getString("sub")
         if (sub.isNotEmpty()) Text(sub, color = Color(0xFF5E5646), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
     }
+}
+
+/** El bocadillo, con la punta hacia quien habla, a la izquierda. */
+@Composable
+fun Bubble(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    Canvas(Modifier.size(14.dp, 22.dp)) {
+        drawPath(Path().apply { moveTo(size.width + 1, 0f); lineTo(0f, size.height * 0.5f); lineTo(size.width + 1, size.height); close() }, CardPaper)
+    }
+    Column(
+        Modifier.shadow(4.dp, RoundedCornerShape(18.dp)).background(CardPaper, RoundedCornerShape(18.dp)).padding(horizontal = 18.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content,
+    )
 }
 
 /** El tapete de cada uno con su montón, de dos en dos o de tres en tres. Tocar un montón levanta su carta de arriba. */
@@ -249,7 +255,7 @@ fun Piles(block: JSONObject, step: String, send: (JSONObject) -> Unit) {
                             Text(
                                 person.getString("name"), Modifier.weight(1f).padding(start = 6.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 fontWeight = if (person.getBoolean("me")) FontWeight.Black else FontWeight.Medium,
-                                color = if (person.getBoolean("me")) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge,
                             )
                             if (value.isNotEmpty()) Text(value, maxLines = 1, style = MaterialTheme.typography.labelLarge)
                         }

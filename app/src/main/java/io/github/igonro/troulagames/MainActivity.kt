@@ -222,7 +222,6 @@ private fun TroulaApp(party: Party) {
                     onUpdate = party.updater::ask,
                     onGame = { open(it.name) },
                     onConnect = { open(if (room == null) CONNECT else ROOM) },
-                    me = settings.profile.name,
                     onProfile = { open(PROFILE) },
                     onSettings = { open(SETTINGS) },
                 )

@@ -2,8 +2,6 @@ package io.github.igonro.troulagames
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -14,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import kotlin.math.roundToInt
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -41,7 +39,7 @@ fun validStrokes(json: JSONArray?): Boolean {
     return (0 until json.length()).all { index ->
         val stroke = json.optJSONArray(index) ?: return false
         stroke.length() >= 5 && stroke.length() % 2 == 1 &&
-            stroke.optInt(0, -1) in PenColors.indices &&
+            validPen(stroke.optInt(0, -1)) &&
             (1 until stroke.length()).all { stroke.optInt(it, -1) in 0..1001 }
     }
 }
@@ -140,7 +138,7 @@ fun TelefonoScreen(play: RoomPlay) {
     val drawing = step % 2 == 1
     var text by rememberSaveable(step) { mutableStateOf("") }
     var strokes by rememberSaveable(step) { mutableStateOf(emptyList<PenStroke>()) }
-    var pen by rememberSaveable { mutableIntStateOf(0) }
+    var pen by rememberSaveable { mutableIntStateOf(DefaultPen) }
     val done = view.optBoolean("done")
     PlayScreen(
         Game.TELEFONO,
@@ -175,8 +173,7 @@ fun TelefonoScreen(play: RoomPlay) {
                 // Pequeño, para que la hoja y los rotuladores quepan sin desplazar.
                 Text(prompt?.optString("text").orEmpty(), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
                 DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
-                PenPicker(pen) { pen = it }
-                TextButton({ strokes = strokes.dropLast(1) }, Modifier.align(Alignment.CenterHorizontally), enabled = strokes.isNotEmpty()) { Text(stringResource(R.string.undo)) }
+                PenPicker(pen, ({ strokes = strokes.dropLast(1) }).takeIf { strokes.isNotEmpty() }) { pen = it }
             }
             else -> {
                 if (prompt == null) {

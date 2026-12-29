@@ -4,11 +4,9 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -62,7 +60,6 @@ fun PalabrasGame(party: Party, onExit: () -> Unit) {
         onExit,
         step = current?.phase,
         team = current?.takeIf { it.phase == TeamTurns.Phase.PLAY || it.phase == TeamTurns.Phase.SUMMARY }?.team,
-        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> BigButton(
@@ -148,5 +145,5 @@ private fun PlayActions(passesLeft: Int, onOutcome: (Outcome) -> Unit) {
             enabled = passesLeft > 0,
         )
     }
-    BigButton(stringResource(R.string.hit), { onOutcome(Outcome.HIT) }, Modifier.heightIn(min = 72.dp))
+    BigButton(stringResource(R.string.hit), { onOutcome(Outcome.HIT) })
 }

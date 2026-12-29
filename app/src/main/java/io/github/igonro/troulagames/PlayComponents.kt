@@ -4,15 +4,14 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -33,22 +32,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -70,7 +61,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
@@ -81,21 +71,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -138,7 +127,8 @@ fun LeaveGuard(playing: Boolean, onExit: () -> Unit, content: @Composable (leave
             onDismissRequest = { leaving = false },
             title = { Text(stringResource(R.string.leave_title)) },
             text = { Text(stringResource(R.string.leave_text)) },
-            confirmButton = { TextButton(onExit) { Text(stringResource(R.string.leave_confirm)) } },
+            confirmButton = { TextButton(onExit, danger = true) { Text(stringResource(R.string.leave_confirm)) } },
+            host = "map.npc.romeira",
             dismissButton = { TextButton({ leaving = false }) { Text(stringResource(R.string.leave_cancel)) } },
         )
     }
@@ -158,8 +148,6 @@ fun PlayScreen(
     turn: Turn? = null,
     /** Lo que sigue a la vista aunque se deslice el resto. */
     pinned: (@Composable ColumnScope.() -> Unit)? = null,
-    /** Fondo de la mesa, como «felt». Ver [lookOf]. Sin él, el del juego, salvo al prepararlo. */
-    look: String = "",
     /** Con un texto, cae confeti una vez. Cada texto distinto, otra vez. */
     cheer: String = "",
     /** Lo que va en la cabecera en lugar del nombre del juego. Lo demás se queda en un menú. */
@@ -175,11 +163,10 @@ fun PlayScreen(
     var done by rememberSaveable { mutableStateOf("") }
     val party = cheer.ifEmpty { asked }
     val clock = remember { mutableStateOf<ClockFace?>(null) }
-    val table = look.ifEmpty { if (step == null && !playing) "" else gameLook(game) }
     // Leer las instrucciones también detiene el tiempo.
     CompositionLocalProvider(LocalPaused provides (LocalPaused.current || reading), LocalCheer provides { asked = it }, LocalClock provides clock) {
         Box(Modifier.fillMaxSize()) {
-            PlayFrame(game, closes = playing || step != null, step, team, turn, pinned, lookOf(table), leave, onHelp = { reading = true }, bar, actions, content)
+            PlayFrame(game, closes = playing || step != null, step, team, turn, pinned, night = playing || step != null, leave, onHelp = { reading = true }, bar, actions, content)
             if (party.isNotEmpty() && party != done && !reduced) Confetti(party) { done = party }
         }
     }
@@ -297,6 +284,13 @@ fun rememberFill(min: Dp, max: Dp): Dp {
     return size
 }
 
+/** De noche, los colores de las partidas. Si no, los del tema elegido. */
+@Composable
+private fun GameColors(night: Boolean, content: @Composable () -> Unit) {
+    if (!night) return content()
+    MaterialTheme(NightColors, typography = MaterialTheme.typography) { CompositionLocalProvider(LocalContentColor provides Color.White, content = content) }
+}
+
 /** Más pequeño no se leería bien: a partir de ahí, se desliza. */
 private const val MIN_SCALE = 0.7f
 
@@ -311,7 +305,8 @@ private fun PlayFrame(
     team: Int?,
     turn: Turn?,
     pinned: (@Composable ColumnScope.() -> Unit)?,
-    look: Look?,
+    /** En la partida, de noche. Al prepararla, con el tema elegido. */
+    night: Boolean,
     leave: () -> Unit,
     onHelp: () -> Unit,
     bar: (@Composable RowScope.() -> Unit)?,
@@ -319,12 +314,15 @@ private fun PlayFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // La mesa llega a todos los bordes: la cabecera y los botones están sobre ella.
-    if (look != null && look.dark) LightStatusIcons()
-    Box(Modifier.fillMaxSize().then(if (look != null) Modifier.background(look.backdrop) else Modifier)) {
-        OnLook(look) {
+    if (night) LightStatusIcons()
+    Box(Modifier.fillMaxSize()) {
+        val map = game == Game.ESMORGA && bar != null
+        if (map) Box(Modifier.fillMaxSize().background(NocheHonda)) else Fondo(night)
+        CompositionLocalProvider(LocalOnScene provides true) {
+        GameColors(night) {
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 // El color del juego se queda en su icono, para no competir con lo que importa en cada momento.
-                Surface(Modifier.fillMaxWidth(), color = if (look != null) Color.Transparent else MaterialTheme.colorScheme.surface) {
+                Surface(Modifier.fillMaxWidth(), color = Color.Transparent, contentColor = LocalContentColor.current) {
                     Row(
                         Modifier
                             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
@@ -341,7 +339,7 @@ private fun PlayFrame(
                         }
                         // Con el reloj en marcha, el icono le deja el sitio.
                         if (LocalClock.current.value == null) Box(Modifier.padding(start = 4.dp).size(28.dp).background(game.color, CircleShape), Alignment.Center) {
-                            GameIcon(game.icon, Modifier.size(19.dp), Ink)
+                            GameIcon(game.icon, Modifier.size(19.dp))
                         }
                         Text(
                             stringResource(game.title),
@@ -394,7 +392,7 @@ private fun PlayFrame(
                                             // Lo principal todavía puede ceder sitio.
                                             val least = height - (fill.size?.let { it - fill.min } ?: 0.dp)
                                             // Al escribir, el teclado deja muy poco sitio: entonces sí se desliza.
-                                            val free = look == null || keyboard.getBottom(this) > 0
+                                            val free = !night || keyboard.getBottom(this) > 0
                                             // Lo principal manda: si hay algo que llena la pantalla, los marcadores largos siempre van plegados.
                                             if (fold.folds > 0 && !fold.folded && (least > stage || fill.size != null)) {
                                                 fold.folded = true
@@ -420,9 +418,10 @@ private fun PlayFrame(
                                                 }
                                             }
                                         }
-                                        .widthIn(max = 600.dp)
+                                        // El mapa llega a los bordes.
+                                        .widthIn(max = if (map) Dp.Unspecified else 600.dp)
                                         .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = if (low) 8.dp else 16.dp),
+                                        .padding(horizontal = if (map) 0.dp else 16.dp, vertical = if (map) 0.dp else if (low) 8.dp else 16.dp),
                                     Arrangement.spacedBy(if (low) 10.dp else 16.dp),
                                     content = content,
                                 )
@@ -439,6 +438,7 @@ private fun PlayFrame(
                     content = actions,
                 )
             }
+        }
         }
     }
 }
@@ -485,6 +485,7 @@ private fun MoreMenu(onHelp: () -> Unit, modifier: Modifier) = Box {
 fun RulesDialog(game: Game, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
+        host = "map.npc.avoa",
         title = { Text(stringResource(R.string.game_how_to_play)) },
         text = { Box(Modifier.verticalScroll(rememberScrollState())) { HowToPlay(game) } },
         confirmButton = { TextButton(onClose) { Text(stringResource(R.string.close)) } },
@@ -524,7 +525,7 @@ fun Countdown(key: Any, seconds: Int, effects: Effects, endSound: Boolean = true
 /** Lo que marca el reloj de la cabecera. */
 class ClockFace(val text: String, val says: String, val low: Boolean)
 
-private val LocalClock = compositionLocalOf<MutableState<ClockFace?>> { mutableStateOf(null) }
+val LocalClock = compositionLocalOf<MutableState<ClockFace?>> { mutableStateOf(null) }
 
 /** Segundos que quedan, con avisos en los últimos. Se ven en la cabecera, siempre a la vista y sin quitarle sitio a la mesa. */
 @Composable
@@ -537,7 +538,7 @@ fun Clock(left: Int, effects: Effects, inMinutes: Boolean = false) {
 }
 
 @Composable
-private fun ClockPill() {
+fun ClockPill() {
     val clock = LocalClock.current.value ?: return
     Row(
         Modifier
@@ -608,9 +609,10 @@ fun OptionCard(
         Mark.RIGHT -> GoColor to Ink
         Mark.WRONG -> WaitColor to Ink
     }
-    // Con borde si se puede tocar, para que no parezca un texto.
-    val border = BorderStroke(1.5.dp, colors.outline).takeIf { enabled && mark == Mark.NONE }
-    Surface(onClick, Modifier.fillMaxWidth().alpha(if (dimmed) 0.6f else 1f), enabled, CardShape, color, contentColor, border = border) {
+    // Con canto si se puede tocar, como los botones.
+    val press = if (enabled) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier
+    Box(Modifier.fillMaxWidth().alpha(if (dimmed) 0.6f else 1f).then(press).cartel(color, 16.dp, if (enabled) 5.dp else 3.dp, if (mark == Mark.NONE) colors.outlineVariant else lerp(color, Color.White, .4f))) {
+        CompositionLocalProvider(LocalContentColor provides contentColor, LocalOnScene provides false) {
         Box(modifier, Alignment.Center) {
             // Con el mismo hueco a los dos lados, para que el texto no se mueva al salir el icono.
             Column(Modifier.fillMaxWidth().padding(horizontal = if (narrow) 0.dp else 32.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content)
@@ -623,6 +625,7 @@ fun OptionCard(
                 )
             }
         }
+        }
     }
 }
 
@@ -630,9 +633,9 @@ fun OptionCard(
 @Composable
 fun WordCard(word: String, color: Color, @Suppress("UNUSED_PARAMETER") contentColor: Color = Ink, deal: Boolean = true, small: Boolean = false, paper: Color = CardPaper, details: @Composable ColumnScope.() -> Unit = {}) {
     // Una carta de papel con el marco del color del juego, igual con los dos temas. Cada carta nueva llega a la mesa.
-    Box(Modifier.dealt("word:$word", deal).fillMaxWidth().shadow(4.dp, CardShape).background(color, CardShape).padding(7.dp).background(paper, RoundedCornerShape(14.dp))) {
+    Box(Modifier.dealt("word:$word", deal).fillMaxWidth().shadow(4.dp, RoundedCornerShape(9.dp)).background(Trazo, RoundedCornerShape(9.dp)).padding(ArtPixel).background(color, RoundedCornerShape(7.5.dp)).padding(ArtPixel * 4).background(paper, RoundedCornerShape(4.5.dp))) {
         MaterialTheme(PaperColors, typography = MaterialTheme.typography) {
-            CompositionLocalProvider(LocalContentColor provides Ink) {
+            CompositionLocalProvider(LocalContentColor provides Ink, LocalOnScene provides false) {
                 Column(Modifier.fillMaxWidth().padding(if (small) 8.dp else 18.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
                     // Las preguntas largas, en más líneas y no en letra diminuta.
                     val long = word.length > 40
@@ -746,32 +749,29 @@ private fun TeamBar(team: Int) = TurnBar(teamName(team), TeamColors[team])
 /** De quién es el turno. */
 @Composable
 fun TurnBar(name: String, color: Color) {
-    Surface(Modifier.fillMaxWidth(), color = color, contentColor = Ink) {
-        Text(
-            name,
-            Modifier.padding(vertical = 6.dp),
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium,
-        )
-    }
+    TurnSign(name, color, Ink)
 }
 
-/** Verde si hay que hacer algo ya, amarilla si queda poco y apagada si solo hay que esperar. */
+/** Verde si hay que hacer algo ya, amarilla si queda poco y morada si solo hay que esperar. */
 @Composable
 private fun TurnStrip(turn: Turn) {
     val (color, content) = when (turn.kind) {
         "YOU" -> GoColor to Ink
         "SOON" -> SoonColor to Ink
-        else -> MaterialTheme.colorScheme.surfaceContainerHighest to MaterialTheme.colorScheme.onSurface
+        else -> Noche to Color.White
     }
-    Surface(Modifier.fillMaxWidth(), color = color, contentColor = content) {
-        Text(
-            turn.text,
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium,
-        )
-    }
+    TurnSign(turn.text, color, content, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+}
+
+/** Un cartel pequeño con el canto grueso, siempre en el mismo sitio. */
+@Composable
+private fun TurnSign(text: String, color: Color, content: Color, modifier: Modifier = Modifier) = CompositionLocalProvider(LocalOnScene provides false) {
+    @Suppress("NAME_SHADOWING") val text = text.replace("✅", "✓") // En verde sobre verde no se vería.
+    Text(
+        text,
+        modifier.padding(horizontal = 16.dp, vertical = 2.dp).cartel(color, 14.dp, 4.dp, if (color == Noche) NocheBorde else lerp(color, Color.White, .4f)).padding(horizontal = 16.dp, vertical = 5.dp),
+        content, textAlign = TextAlign.Center, style = ButtonStyle.copy(fontSize = 17.sp),
+    )
 }
 
 @Composable

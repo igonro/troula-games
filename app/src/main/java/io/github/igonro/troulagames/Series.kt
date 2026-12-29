@@ -3,10 +3,7 @@ package io.github.igonro.troulagames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.res.stringResource
@@ -129,7 +126,6 @@ class SeriesRoom(
 
     override fun ScreenBuilder.show(player: Int) {
         val kind = if (bag.size == 1) "partida" else "prueba"
-        look("show")
         if (phase == Phase.INTRO) {
             hint(if (isLastRound) "¡Última $kind!" else kind.replaceFirstChar(Char::uppercase) + if (rounds == FREE_ROUNDS) " $round" else " $round de $rounds")
             if (!onePhone) return readyCheck(current.title, current.tagline, current.steps, names, pending, player)

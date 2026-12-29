@@ -2,14 +2,12 @@ package io.github.igonro.troulagames
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -243,9 +241,8 @@ private fun Lives(game: Bomba) {
                 val says = if (lives > 0) pluralStringResource(R.plurals.bomba_lives_left, lives, lives) else stringResource(R.string.bomba_out)
                 // Corazones: los que quedan, llenos; los perdidos, vacíos.
                 Text(
-                    if (lives > 0) "❤️".repeat(lives) + "🤍".repeat(game.startLives - lives) else says,
+                    if (lives > 0) "❤️".repeat(lives) + "🤍".repeat(game.startLives - lives) else "💀",
                     Modifier.clearAndSetSemantics { contentDescription = says },
-                    color = if (lives > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
                 )
             }
         }

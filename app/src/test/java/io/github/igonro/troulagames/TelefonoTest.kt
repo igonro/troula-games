@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import androidx.compose.ui.graphics.Color
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertArrayEquals
@@ -27,6 +28,15 @@ class TelefonoTest {
         val back = strokesFromJson(JSONArray(strokesToJson(listOf(stroke)).toString())).single()
         assertEquals(1, back.color)
         assertArrayEquals(stroke.points, back.points, 0.001f)
+    }
+
+    @Test
+    fun onlyRealPensAreAccepted() {
+        val custom = penOf(Color(0xFF12AB34), 3, marker = true)
+        val back = strokesFromJson(JSONArray(strokesToJson(listOf(PenStroke(custom, stroke.points))).toString())).single()
+        assertEquals(custom, back.color)
+        assertTrue(validPen(0) && validPen(DefaultPen) && validPen(custom))
+        assertFalse(validPen(-1) || validPen(PenColors.size) || validPen(Int.MAX_VALUE))
     }
 
     @Test

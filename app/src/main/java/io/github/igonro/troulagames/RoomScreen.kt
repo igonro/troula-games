@@ -24,12 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -59,11 +54,11 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.json.JSONArray
-import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 
 /** Juegos de sala en los que se elige cuántas rondas se juegan. */
 private val GamesWithRounds = setOf(Game.RESPUESTAS, Game.CATEGORIAS, Game.DIBUJA)
@@ -395,7 +390,8 @@ private fun HostLobby(party: Party, room: HostRoom, state: RoomState, chosen: Ga
             onDismissRequest = { closing = false },
             title = { Text(stringResource(R.string.lobby_close_title)) },
             text = { Text(stringResource(R.string.lobby_close_text)) },
-            confirmButton = { TextButton(onClose) { Text(stringResource(R.string.lobby_close)) } },
+            confirmButton = { TextButton(onClose, danger = true) { Text(stringResource(R.string.lobby_close)) } },
+            host = "map.npc.farero",
             dismissButton = { TextButton({ closing = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }

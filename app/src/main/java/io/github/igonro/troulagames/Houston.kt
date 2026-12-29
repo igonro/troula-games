@@ -580,7 +580,6 @@ class HoustonRoom(names: List<String>, private val calm: Boolean, private val ra
     override fun ScreenBuilder.show(player: Int) {
         val isAstronaut = player == astronaut
         val name = names[astronaut]
-        look(if (phase == Phase.PLAY && !isAstronaut) "paper" else "console")
         if (phase == Phase.RESULT) {
             sound(if (success) "hit" else "boom", "end$round")
             big(if (success) "🚀 ¡Misión superada!" else "💥 La nave ha explotado")

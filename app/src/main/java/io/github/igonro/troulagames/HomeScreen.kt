@@ -2,22 +2,27 @@ package io.github.igonro.troulagames
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -25,15 +30,17 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -41,8 +48,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -60,6 +68,11 @@ private enum class DeviceFilter(@param:StringRes val label: Int, val excluded: D
     SEVERAL(R.string.filter_several, Devices.ONE),
 }
 
+private val CardGap = 12.dp
+
+/** Lo que asoma la aldea por encima de la primera tarjeta, con los botones. */
+private val VillageHeight = 80.dp
+
 /** Del grupo más pequeño al más grande que limita algún juego. */
 private val PlayerCounts = 2..20
 
@@ -71,9 +84,9 @@ fun HomeScreen(
     onUpdate: () -> Unit,
     onGame: (Game) -> Unit,
     onConnect: () -> Unit,
-    me: String,
     onProfile: () -> Unit,
     onSettings: () -> Unit,
+    clock: VillageClock = rememberVillageClock(),
 ) {
     var style by rememberSaveable { mutableStateOf<Style?>(null) }
     var devices by rememberSaveable { mutableStateOf(DeviceFilter.ALL) }
@@ -87,27 +100,33 @@ fun HomeScreen(
         }
     }
 
+    // Con los dibujos en «Ligera» no hay aldea.
+    val scenic = LocalQuality.current != Quality.LIGHT
+    val list = rememberLazyGridState()
+    // La aldea se va hacia arriba con la lista, y cuando no se ve no se pinta.
+    val gone by remember { derivedStateOf { list.firstVisibleItemIndex > 0 } }
+    // La gente pasea justo por encima de la primera tarjeta.
+    var header by remember { mutableIntStateOf(0) }
+    val above = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this) + CardGap.roundToPx() }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    if (scenic) {
+        LightStatusIcons()
+        if (!gone) HomeScene(clock, header, Modifier.graphicsLayer { translationY = -list.firstVisibleItemScrollOffset.toFloat() })
+    } else Fondo()
+    CompositionLocalProvider(LocalOnScene provides true) {
     LazyVerticalGrid(
-        // Con letra grande hay menos columnas en vez de palabras partidas.
-        columns = GridCells.Adaptive(136.dp * fontScale()),
+        columns = GridCells.Adaptive(300.dp),
+        state = list,
         contentPadding = WindowInsets.safeDrawing
-            .add(WindowInsets(16.dp, 8.dp, 16.dp, 16.dp))
+            .add(WindowInsets(16.dp, 0.dp, 16.dp, 16.dp))
             .asPaddingValues(),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(CardGap),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.home_title),
-                    Modifier.weight(1f).semantics { heading() },
-                    style = MaterialTheme.typography.displaySmall,
-                )
-                val says = stringResource(R.string.profile_title)
-                IconButton(onProfile, Modifier.semantics { contentDescription = says }) { Face(portraitOf(me), sideColor(0), 40.dp) }
-                IconButton(onSettings) {
-                    Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings_title))
-                }
+            Row(Modifier.onSizeChanged { header = above + it.height }.then(if (scenic) Modifier.height(VillageHeight) else Modifier), Arrangement.spacedBy(8.dp, Alignment.End)) {
+                SmallButton(onProfile) { Icon(painterResource(R.drawable.ic_person), stringResource(R.string.profile_title), Modifier.size(22.dp)) }
+                SmallButton(onSettings) { Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings_title), Modifier.size(22.dp)) }
             }
         }
         if (update != null) item(span = { GridItemSpan(maxLineSpan) }) { UpdateBanner(update, onUpdate) }
@@ -142,10 +161,9 @@ fun HomeScreen(
         }
         block(R.string.home_minis, listOf(Game.MINIS), people, onGame)
     }
+    }
+    }
 }
-
-/** Ocupan todo el ancho y explican de qué van. */
-private val WideGames = setOf(Game.ESMORGA, Game.MINIS)
 
 /** Con una sala abierta, lo que no se puede jugar con quienes hay va al final y dice por qué. */
 private fun LazyGridScope.block(@StringRes title: Int, games: List<Game>, people: Int?, onGame: (Game) -> Unit, filters: @Composable ColumnScope.() -> Unit = {}) {
@@ -158,8 +176,9 @@ private fun LazyGridScope.block(@StringRes title: Int, games: List<Game>, people
     items(
         if (people == null) games else games.sortedByDescending { it.isReady(people) },
         key = { it },
-        span = { GridItemSpan(if (it in WideGames) maxLineSpan else 1) },
-        contentType = { it in WideGames },
+        // El Modo Esmorga ocupa todo el ancho y explica de qué va.
+        span = { GridItemSpan(if (it == Game.ESMORGA) maxLineSpan else 1) },
+        contentType = { it == Game.ESMORGA },
     ) { GameCard(it, onGame, people?.takeUnless(it::isReady)) }
 }
 
@@ -175,7 +194,7 @@ private fun FilterRow(@DrawableRes icon: Int, @StringRes description: Int, chips
 
 @Composable
 private fun UpdateBanner(version: String, onClick: () -> Unit) {
-    Surface(onClick, Modifier.fillMaxWidth(), shape = CardShape, color = MaterialTheme.colorScheme.primary) {
+    Surface(onClick, Modifier.fillMaxWidth(), shape = CardShape, color = Oro, contentColor = Ink) {
         Row(Modifier.padding(16.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
             Icon(painterResource(R.drawable.ic_update), null, Modifier.size(32.dp))
             Column {
@@ -213,41 +232,33 @@ private fun ConnectBanner(room: List<String>?, onClick: () -> Unit) {
 /** Con [people] se explica por qué no se puede jugar siendo esas personas. */
 @Composable
 private fun GameCard(game: Game, onGame: (Game) -> Unit, people: Int? = null) {
-    val wide = game in WideGames
-    val height = if (wide) Modifier.heightIn(min = 144.dp) else Modifier.height(176.dp * fontScale())
-    Surface({ onGame(game) }, Modifier.fillMaxWidth().then(height).alpha(if (people == null) 1f else 0.6f), shape = CardShape, color = game.color, contentColor = game.onBackground) {
-        Box(
-            Modifier.gameBackground(game) {
-                // Entre el borde y las letras también cabe confeti.
-                val edge = 9.dp.toPx()
-                listOf(Rect(0f, edge, it.width * 0.72f, it.height - edge))
-            },
-        ) {
-            GameIcon(
-                game.icon,
-                Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(if (wide) 112.dp else 76.dp).rotate(-12f),
-            )
-            Column(Modifier.padding(12.dp), Arrangement.spacedBy(6.dp)) {
-                Text(
-                    stringResource(game.title),
-                    // El tamaño justo para que «escacharrado» quepa en un móvil de 320 dp.
-                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 23.sp),
-                )
-                if (wide) Text(stringResource(game.tagline), Modifier.fillMaxWidth(0.7f), style = MaterialTheme.typography.bodyMedium)
-                if (people != null) {
-                    Text(if (game.playsInRoom) peopleNeeded(game, people) else stringResource(R.string.home_one_phone_only), Modifier.fillMaxWidth(0.8f), style = MaterialTheme.typography.labelLarge)
-                } else {
-                    // En las anchas van en una línea o, con letra grande, en dos, para no meterse debajo del dibujo.
-                    FlowRow(Modifier.fillMaxWidth(0.7f), Arrangement.spacedBy(16.dp), Arrangement.spacedBy(6.dp), maxItemsInEachRow = if (wide) Int.MAX_VALUE else 1) {
-                        PlayersFact(game)
-                        DevicesFact(game.devices, short = true)
-                        MinutesFact(game)
-                    }
-                }
+    val colors = MaterialTheme.colorScheme
+    @Composable
+    fun Words() = CompositionLocalProvider(LocalOnScene provides false, LocalContentColor provides colors.onSurface) {
+        Text(stringResource(game.title), style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, lineHeight = 21.sp), maxLines = 2)
+        if (people != null) Text(if (game.playsInRoom) peopleNeeded(game, people) else stringResource(R.string.home_one_phone_only), style = MaterialTheme.typography.labelLarge)
+        else CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                PlayersFact(game)
+                MinutesFact(game)
+                DevicesFact(game.devices, short = true)
             }
         }
     }
+    Box(Modifier.fillMaxWidth().alpha(if (people == null) 1f else 0.6f).clickable { onGame(game) }.cartel(colors.surfaceContainer, rim = colors.outlineVariant).padding(2.dp).clip(RoundedCornerShape(16.dp))) {
+        if (game == Game.ESMORGA) Column {
+            Box(Modifier.fillMaxWidth().height(104.dp)) {
+                MapView(Modifier.fillMaxSize())
+                GameIcon(game.icon, Modifier.align(Alignment.CenterEnd).padding(end = 14.dp).size(84.dp))
+            }
+            Column(Modifier.padding(12.dp, 9.dp), Arrangement.spacedBy(5.dp)) {
+                Words()
+                Text(stringResource(game.tagline), color = colors.onSurface, style = MaterialTheme.typography.bodyMedium)
+            }
+        } else Row(Modifier.height(IntrinsicSize.Min).heightIn(min = 70.dp), verticalAlignment = Alignment.CenterVertically) {
+            // El color de cada juego, para encontrarlo de un vistazo.
+            Box(Modifier.width(78.dp).fillMaxHeight().background(game.color), Alignment.Center) { GameIcon(game.icon, Modifier.size(56.dp)) }
+            Column(Modifier.padding(12.dp, 6.dp).weight(1f), Arrangement.spacedBy(4.dp)) { Words() }
+        }
+    }
 }
-
-@Composable
-private fun fontScale() = LocalDensity.current.fontScale.coerceAtLeast(1f)

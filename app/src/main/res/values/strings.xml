@@ -8,7 +8,6 @@
     <string name="menu_no">No</string>
     <string name="more">Más opciones</string>
 
-    <string name="home_title">¿A qué jugamos?</string>
     <plurals name="home_room">
         <item quantity="one">Sala abierta · %1$d persona</item>
         <item quantity="many">Sala abierta · %1$d personas</item>
@@ -253,7 +252,7 @@
 
     <string name="settings_title">Ajustes</string>
     <string name="settings_quality">Dibujos y animaciones</string>
-    <string name="settings_quality_help">Cuánto se esmera el móvil en los mapas del Modo Esmorga. Si va a tirones, prueba con «Ligera».</string>
+    <string name="settings_quality_help">Cuánto se esmera el móvil en la aldea del inicio y en los mapas del Modo Esmorga. Si va a tirones, prueba con «Ligera».</string>
     <string name="quality_light">Ligera</string>
     <string name="quality_normal">Normal</string>
     <string name="quality_pretty">Bonita</string>

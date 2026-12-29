@@ -2,9 +2,6 @@ package io.github.igonro.troulagames
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,7 +22,7 @@ fun DibujaGame(party: Party, onExit: () -> Unit) {
     var strokes by rememberSaveable { mutableStateOf(emptyList<PenStroke>()) }
     // Quien dibuja ve la palabra a solas antes de enseñar el lienzo.
     var showingWord by rememberSaveable { mutableStateOf(true) }
-    var pen by rememberSaveable { mutableIntStateOf(0) }
+    var pen by rememberSaveable { mutableIntStateOf(DefaultPen) }
     var teams by rememberSaveable { mutableIntStateOf(2) }
     var rounds by rememberSaveable { mutableIntStateOf(3) }
     var seconds by rememberSaveable { mutableIntStateOf(90) }
@@ -91,13 +88,8 @@ fun DibujaGame(party: Party, onExit: () -> Unit) {
                     Hint(stringResource(R.string.pass_phone_secret))
                 } else {
                     DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
-                    PenPicker(pen) { pen = it }
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                        TextButton({ showingWord = true }) { Text(stringResource(R.string.dibuja_see)) }
-                        TextButton({ strokes = strokes.dropLast(1) }, enabled = strokes.isNotEmpty()) {
-                            Text(stringResource(R.string.undo))
-                        }
-                    }
+                    PenPicker(pen, ({ strokes = strokes.dropLast(1) }).takeIf { strokes.isNotEmpty() }) { pen = it }
+                    TextButton({ showingWord = true }) { Text(stringResource(R.string.dibuja_see)) }
                 }
             }
             TeamTurns.Phase.SUMMARY -> {

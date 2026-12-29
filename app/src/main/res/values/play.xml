@@ -122,12 +122,34 @@
     <string name="drawing">Dibujo</string>
     <string-array name="pen_colors">
         <item>Negro</item>
+        <item>Gris</item>
+        <item>Gris claro</item>
         <item>Rojo</item>
-        <item>Azul</item>
-        <item>Verde</item>
+        <item>Rosa salmón</item>
         <item>Naranja</item>
+        <item>Amarillo</item>
+        <item>Verde claro</item>
+        <item>Verde</item>
+        <item>Turquesa</item>
+        <item>Celeste</item>
+        <item>Azul</item>
         <item>Morado</item>
+        <item>Lila</item>
+        <item>Rosa</item>
+        <item>Piel</item>
+        <item>Marrón</item>
+        <item>Otro color</item>
     </string-array>
+    <string-array name="pen_widths">
+        <item>Trazo fino</item>
+        <item>Trazo normal</item>
+        <item>Trazo grueso</item>
+        <item>Brocha</item>
+    </string-array>
+    <string name="pen_marker">Subrayador</string>
+    <string name="pen_eraser">Goma</string>
+    <string name="pen_custom">Elige un color</string>
+    <string name="pen_use">Usar este</string>
     <string name="undo">Deshacer</string>
     <string name="done">Listo</string>
 
@@ -508,9 +530,11 @@
     <string name="rebano_tied">¡Empate! Seguís jugando hasta que alguien se ponga por delante.</string>
     <string name="rebano_black_sheep">🐑 %1$s es la oveja negra. No puede ganar hasta que otra persona se quede sola con su respuesta.</string>
 
-    <!-- Arriba España -->
-    <string name="categorias_stop">¡Arriba España!</string>
-    <string name="categorias_stopped">%1$s ha dicho «¡Arriba España!» · Letra %2$s</string>
+    <!-- Tutti frutti -->
+    <string name="categorias_letter">Todo por la %1$s</string>
+    <string name="categorias_done">Llevas %1$d de %2$d</string>
+    <string name="categorias_stop">¡Tutti frutti!</string>
+    <string name="categorias_stopped">%1$s ha dicho «¡Tutti frutti!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
     <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría. Las que nadie más ha puesto valen 10 puntos, y las repetidas, 5.</string>
     <string name="categorias_review_two">Si una respuesta no vale, tocadla los dos para anularla. Si coincidís, vale 5 puntos. Si no, 10.</string>

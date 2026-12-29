@@ -126,11 +126,6 @@ class ScreenBuilder {
         json.put("sound", "$name:$id")
     }
 
-    /** Fondo de la pantalla: «felt» (tapete), «console» (cuadro de mandos), «paper» (papel), «sea» (mar), «show» (plató de concurso), «night» (noche) o «meadow» (prado). */
-    fun look(name: String) {
-        json.put("look", name)
-    }
-
     /** Confeti, una sola vez por [id]. Solo al terminar algo que se ha ganado. */
     fun cheer(id: Any) {
         json.put("cheer", "$id")
@@ -329,6 +324,9 @@ class ScreenBuilder {
 
     /** Nota secreta escrita a mano. Con [name], lleva ese título en lugar del de quien mira. */
     fun secret(text: String, name: String = "") = add("secret", "text" to text, "name" to name)
+
+    /** Un resultado en grande, con lo que es debajo. */
+    fun result(text: String, sub: String) = add("result", "text" to text, "sub" to sub)
 
     /** Pantalla de cristal oscuro con letras verdes. */
     fun display(text: String, sub: String = "") = add("display", "text" to text, "sub" to sub)

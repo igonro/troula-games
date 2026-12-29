@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -27,11 +26,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -47,7 +43,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -123,7 +118,6 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
         play.onLeave,
         step = step,
         turn = turn,
-        look = view.optString("look"),
         cheer = view.optString("cheer"),
         actions = {
             @Composable
@@ -231,7 +225,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
             Text(block.getString("label"), style = MaterialTheme.typography.titleMedium)
             LinearProgressIndicator(
                 { value / max.toFloat() },
-                Modifier.fillMaxWidth().height(10.dp),
+                Modifier.fillMaxWidth(),
                 color = if (value * 4 <= max) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                 trackColor = LocalContentColor.current.copy(alpha = 0.2f),
                 drawStopIndicator = {},
@@ -254,6 +248,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "wires" -> Wires(block, step, send)
         "push" -> PushButton(block, send)
         "lamps" -> Lamps(block)
+        "result" -> Result(text, block.getString("sub"))
         "display" -> Display(text, sub = block.optString("sub"))
         "keypad" -> block.getString("id").let { id -> Keypad(block, fields[id].orEmpty()) { onField(id, it) } }
         "field" -> {
@@ -388,6 +383,8 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         look == "plate" -> Triple(Plate, Ink, null)
         // Cartas: boca abajo si no llevan nada escrito.
         look == "deck" && text.isEmpty() -> Triple(CardBack, Color.White, Color(0xFF6E1A1A))
+        // La de ahora, en azul: el saco de dinero es dorado.
+        look == "deck" && mark == Mark.CHOSEN -> Triple(SolidColor(Color(0xFF63BDFF)), Ink, Color(0xFF2F7AB8))
         look == "deck" && mark == Mark.NONE -> Triple(SolidColor(Color(0xFFFFFBF0)), Ink, Color(0xFFB9B2A0))
         look == "sea" && mark == Mark.NONE && own == null -> Triple(Water, Color.White, null)
         // Papeleta de apuesta, con una franja del color de su animal.
@@ -396,7 +393,7 @@ private fun GridCell(cell: JSONObject, mark: Mark, number: String, width: Dp, he
         look == "tile" -> Triple(SolidColor(background), content, lerp(background, Color.Black, 0.3f))
         // Botones de juguete que se encienden: apagados se ven oscuros, no transparentes.
         look == "pads" && own != null -> (if (cell.optBoolean("dim")) lerp(own, Color.Black, 0.55f) else own).let {
-            Triple(Brush.radialGradient(listOf(lerp(it, Color.White, 0.5f), it, lerp(it, Color.Black, 0.2f))), Ink, lerp(own, Color.Black, 0.5f))
+            Triple(Brush.verticalGradient(listOf(lerp(it, Color.White, 0.32f), it, it, lerp(it, Color.Black, 0.14f))), Ink, lerp(own, Color.Black, 0.5f))
         }
         else -> Triple(SolidColor(background), content, null)
     }
@@ -532,7 +529,7 @@ private fun Letters(words: List<String>) = BoxWithConstraints(
     // El panel del concurso: un marco oscuro con casillas que se dan la vuelta al salir su letra.
     Modifier.fillMaxWidth().shadow(4.dp, RoundedCornerShape(14.dp)).background(BoardFrame, RoundedCornerShape(14.dp)).padding(10.dp),
 ) {
-    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(if (LocalStage.current.height < 540.dp) 25.dp else 32.dp)
+    val size = ((maxWidth - 3.dp * 12) / words.maxOf { it.length }.coerceAtLeast(9)).coerceAtMost(if (LocalStage.current.height < 570.dp) 25.dp else 32.dp)
     val reduced = LocalReducedMotion.current
     FlowRow(
         Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = words.joinToString(" ") { it.replace('_', '·') } },

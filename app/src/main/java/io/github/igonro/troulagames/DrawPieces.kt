@@ -17,13 +17,13 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,19 +36,16 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -239,31 +236,15 @@ private fun DrawScope.bulb(on: Boolean) {
 /** Alguien con el móvil en la frente: todos ven la palabra menos esa persona. */
 @Composable
 fun Forehead(size: Dp) {
-    val measurer = rememberTextMeasurer()
+    // Tu personaje, con el móvil en la frente.
     Box(Modifier.fillMaxWidth(), Alignment.Center) {
-        Canvas(Modifier.size(size)) {
-            val w = this.size.minDimension
-            val face = Offset(w / 2, w * 0.58f)
-            drawCircle(Color.Black.copy(alpha = 0.2f), w * 0.39f, face + Offset(0f, w * 0.025f))
-            drawCircle(Brush.radialGradient(listOf(Color(0xFFFFE08A), Color(0xFFFFC63D)), face - Offset(w * 0.1f, w * 0.12f), w * 0.5f), w * 0.38f, face)
-            for (side in listOf(-1, 1)) {
-                // Los ojos miran hacia arriba, a ver si pillan algo.
-                val eye = Offset(face.x + side * w * 0.13f, face.y + w * 0.04f)
-                drawCircle(Color.White, w * 0.075f, eye)
-                drawCircle(Ink, w * 0.036f, eye - Offset(0f, w * 0.035f))
-                drawCircle(Color(0x55FF7D6E), w * 0.05f, face + Offset(side * w * 0.24f, w * 0.15f))
-            }
-            drawArc(Ink, 20f, 140f, false, face + Offset(-w * 0.12f, w * 0.06f), Size(w * 0.24f, w * 0.18f), style = Stroke(w * 0.028f, cap = StrokeCap.Round))
-            // El móvil, apaisado y con la palabra hacia fuera.
-            rotate(-4f, Offset(w / 2, w * 0.33f)) {
-                val phone = Size(w * 0.62f, w * 0.31f)
-                val at = Offset((w - phone.width) / 2, w * 0.17f)
-                val round = CornerRadius(w * 0.045f)
-                drawRoundRect(Ink, at, phone, round)
-                drawRoundRect(Color(0xFF63BDFF), at + Offset(w * 0.02f, w * 0.02f), Size(phone.width - w * 0.04f, phone.height - w * 0.04f), CornerRadius(w * 0.03f))
-                val mark = measurer.measure("¿?", TextStyle(fontFamily = Lilita, fontSize = (w * 0.19f).toSp(), color = Ink))
-                drawText(mark, topLeft = at + Offset((phone.width - mark.size.width) / 2, (phone.height - mark.size.height) / 2))
-            }
+        Box(Modifier.size(size * .92f, size * .92f), Alignment.BottomCenter) {
+            PortraitImage(portraitOf(LocalSettings.current?.profile?.name.orEmpty()), Modifier.size(size * .8f))
+            Box(
+                Modifier.align(Alignment.TopCenter).offset(y = size * .13f).graphicsLayer { rotationZ = -4f }.size(size * .62f, size * .3f).shadow(4.dp, RoundedCornerShape(9.dp))
+                    .background(Trazo, RoundedCornerShape(9.dp)).padding(ArtPixel * 4).background(Game.FRENTE.color, RoundedCornerShape(4.5.dp)),
+                Alignment.Center,
+            ) { Text("¿?", color = Ink, fontFamily = Lilita, fontSize = with(LocalDensity.current) { (size * .17f).toSp() }) }
         }
     }
 }

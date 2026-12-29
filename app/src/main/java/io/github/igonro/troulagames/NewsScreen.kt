@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,10 +28,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 internal data class News(val version: String, val date: String, val lines: List<String>)
 
@@ -58,6 +57,8 @@ fun NewsScreen(settings: Settings, onBack: () -> Unit) {
         }
         settings.markNewsRead()
     }
+    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+    Fondo()
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         DetailHeader(stringResource(R.string.news), onBack)
         LazyColumn(
@@ -69,6 +70,7 @@ fun NewsScreen(settings: Settings, onBack: () -> Unit) {
                 NewsPanel(news)
             }
         }
+    }
     }
 }
 

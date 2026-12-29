@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -227,7 +225,6 @@ fun AldeaScreen(play: RoomPlay) {
         playing = play.onBoard || phase != Phase.END,
         play.onLeave,
         step = listOf(phase, night, done),
-        look = if (phase == Phase.DEAL || phase == Phase.NIGHT || phase == Phase.END && !view.getBoolean("villageWins")) "night" else "meadow",
         actions = {
             when (phase) {
                 Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })

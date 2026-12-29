@@ -122,7 +122,6 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
     )
 
     override fun ScreenBuilder.show(player: Int) {
-        look("sea")
         val side = sideOf(player)
         val own = sides[side]
         val enemy = sides[1 - side]
@@ -169,7 +168,6 @@ class TocadoRoom(names: List<String>, private val random: Random = Random) : Tab
         val side = sideOf(player)
         val winner = sides.first { !it.lost }
         sound(if (player in winner.members) "hit" else "timeUp", "end")
-        look("sea")
         if (player in winner.members) cheer("end")
         big(if (winner.members.size == 1) "¡Gana ${names[winner.members.single()]}!" else "¡Ganan ${winner.members.names()}!")
         hint("Así estaba el otro mar")

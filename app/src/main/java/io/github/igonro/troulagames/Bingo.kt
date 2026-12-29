@@ -178,7 +178,6 @@ class BingoRoom(
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        look("hall")
         when (phase) {
             Phase.BUY -> {
                 roundTitle()

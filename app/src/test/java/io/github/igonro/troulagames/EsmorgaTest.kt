@@ -334,6 +334,15 @@ class EsmorgaTest {
     }
 
     @Test
+    fun theTideIsOnlyAnnouncedAtTheStart() {
+        val start = at(Land.CATEDRAIS, 0)
+        assertEquals(listOf(listOf(2), listOf(2, 4), listOf(3), listOf(3, 6, 9)), listOf(4, 5, 6, 10).map { start.copy(rounds = it).tides })
+        val risky = start.copy(turn = 2 * start.sides.size)
+        assertEquals(emptyList<Int>() to null, risky.danger to risky.status)
+        assertEquals(emptyList<Int>(), at(Land.MINO, 0).tides)
+    }
+
+    @Test
     fun mussels() {
         val batea = Land.AROUSA.map.places.first()
         val start = at(Land.AROUSA, batea)

@@ -68,7 +68,6 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
 
     override fun ScreenBuilder.show(player: Int) {
         val stars = won
-        look("wood")
         if (stars != null) {
             sound(if (stars > 0) "hit" else "foul", "case$round")
             if (stars > 0) cheer("case$round")
@@ -92,7 +91,6 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
 
     override fun ScreenBuilder.end(player: Int) {
         sound("hit", "end")
-        look("wood")
         if (solved > 0) cheer("end")
         case(
             "ARCHIVO", if (closed == 0) "Fin de la partida" else "Habéis resuelto $solved de $closed",

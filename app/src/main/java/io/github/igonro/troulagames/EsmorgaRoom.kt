@@ -2,8 +2,6 @@ package io.github.igonro.troulagames
 
 import android.content.res.Resources
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -14,9 +12,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.github.igonro.troulagames.Esmorga.Phase
+import kotlin.random.Random
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.random.Random
 
 /** Modo Esmorga con un móvil por persona. Los minijuegos son las partidas de varios móviles de cada juego. */
 class EsmorgaRoom(

@@ -20,9 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,8 +32,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -50,6 +47,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.igonro.troulagames.Esmorga.Phase
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -228,6 +226,17 @@ fun EsmorgaScreen(
     val resources = LocalResources.current
     val texts = remember(game) { EsmorgaTexts(game, resources) }
     var whole by rememberSaveable(game.turn) { mutableStateOf(false) }
+    // Sigue puesto hasta que lo cierre cada uno, aunque ya haya tirado alguien.
+    var warned by rememberSaveable { mutableStateOf(game.turn > 0 || game.moves > 0) }
+    if (!warned && texts.tides.isNotEmpty()) {
+        AlertDialog(
+            onDismissRequest = { warned = true },
+            title = { Text(stringResource(R.string.deal_farero)) },
+            text = { Text(texts.tides) },
+            confirmButton = { TextButton({ warned = true }) { Text(stringResource(R.string.close)) } },
+            host = "map.npc.farero",
+        )
+    }
     PlayScreen(
         Game.ESMORGA,
         playing = game.phase != Phase.END,
@@ -255,22 +264,23 @@ fun EsmorgaScreen(
             onMap -> {
                 var covered by remember { mutableIntStateOf(0) }
                 val calm = !announcing && game.phase != Phase.MOVE && game.phase != Phase.PRIZE && game.phase != Phase.EVENT
-                Box(Modifier.fillMaxWidth().height(rememberFill(180.dp, 900.dp)).clip(RoundedCornerShape(18.dp))) {
+                Box(Modifier.fillMaxWidth().height(rememberFill(180.dp, 1200.dp)).clipToBounds()) {
                     Island(game, whole && calm, covered, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
                     if (game.phase == Phase.PRIZE) key(game.moves) { StarMoment(game, me, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) } }
                     if (announcing) WhistleNotice(stringResource(if (game.phase == Phase.GAME) R.string.esmorga_round_game else R.string.esmorga_over)) { noticed = notice }
                     if (!announcing && !whole) {
                         val round = if (game.isLastRound) stringResource(R.string.esmorga_last_round) else stringResource(R.string.round_of, game.round, game.rounds)
-                        Column(Modifier.padding(8.dp, 14.dp), Arrangement.spacedBy(5.dp)) {
+                        Column(Modifier.padding(start = 10.dp, top = 18.dp), Arrangement.spacedBy(4.dp)) {
                             // La ronda y, debajo, cómo está el mapa.
                             listOf(round, texts.status).filter(String::isNotEmpty).forEach {
-                                PixelText(it, Modifier.background(Color(0xD9241552), CircleShape).padding(12.dp, 8.dp), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                                PixelText(it, Modifier.background(Color(0xD9241552), CircleShape).padding(10.dp, 3.dp), color = Color.White, style = MaterialTheme.typography.labelLarge)
                             }
                         }
                     }
                     if (calm) {
-                        Surface({ whole = !whole }, Modifier.align(Alignment.TopEnd).padding(8.dp), shape = CircleShape, color = Color(0xD9241552), contentColor = Color.White) {
-                            Text(stringResource(if (whole) R.string.esmorga_map_close else R.string.esmorga_map_whole), Modifier.padding(12.dp, 8.dp), style = MaterialTheme.typography.labelLarge)
+                        SmallButton({ whole = !whole }, Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp)) {
+                            PixelIcon("ui.lupa", 18.dp)
+                            Text(stringResource(if (whole) R.string.esmorga_map_close else R.string.esmorga_map_whole), style = ButtonStyle.copy(fontSize = 15.sp))
                         }
                     }
                     if (calm && !whole || !announcing && game.phase == Phase.EVENT) MapCard(texts, Modifier.align(Alignment.BottomCenter).onSizeChanged { covered = it.height })
@@ -396,7 +406,7 @@ private fun GameChoice(game: Esmorga, minis: Map<Game, Mini>, chooses: Boolean, 
     Headline(stringResource(R.string.esmorga_game))
     Hint(if (chooses) stringResource(R.string.esmorga_game_yours, game.names[game.active]) else stringResource(R.string.esmorga_game_waiting, game.names[game.active]))
     game.choices.forEachIndexed { index, it ->
-        Surface({ onChoose(index) }, Modifier.fillMaxWidth(), enabled = chooses, shape = CardShape, color = it.color, contentColor = it.onBackground) {
+        Surface({ onChoose(index) }, Modifier.fillMaxWidth(), enabled = chooses, shape = CardShape) {
             Row(Modifier.padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                 GameIcon(it.icon, Modifier.size(56.dp))
                 Column(Modifier.weight(1f)) {

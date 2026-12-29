@@ -83,6 +83,24 @@ class EsmorgaPlayTest : PlayTest() {
         }
     }
 
+    @Test
+    fun theLighthouseKeeperWarnsOnce() {
+        val start = startEsmorga(listOf("Ana", "Leo"), EsmorgaOptions(Land.CATEDRAIS, rounds = 6))
+        var game by mutableStateOf(start)
+        rule.runOnUiThread {
+            val party = Party(rule.activity.application)
+            rule.activity.setContent { TroulaTheme(dark = true) { EsmorgaScreen(party, game, OnePhoneMinis, onAction = {}, onExit = {}) {} } }
+        }
+        shows(rule.activity.getString(R.string.deal_farero))
+        // No se va porque empiece otro, y al cerrarlo no vuelve.
+        game = start.copy(turn = 1, current = 1)
+        rule.onNodeWithText("ronda 3", substring = true).assertExists()
+        tap("Cerrar")
+        rule.onNodeWithText("ronda 3", substring = true).assertDoesNotExist()
+        game = start
+        rule.onNodeWithText("ronda 3", substring = true).assertDoesNotExist()
+    }
+
     /** Partida entera con un solo juego. Los dados son al azar, así que en cada paso se hace lo que pida la pantalla. */
     @Test
     fun playsAWholeGame() {

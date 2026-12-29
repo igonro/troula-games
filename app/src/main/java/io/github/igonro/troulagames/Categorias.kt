@@ -1,6 +1,6 @@
 package io.github.igonro.troulagames
 
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,12 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,16 +22,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -57,7 +50,7 @@ private const val LETTERS = "ABCDEFGHILMNOPRSTV"
 /** Si una respuesta empieza por la letra, sin contar el artículo ni las tildes. */
 fun startsWith(answer: String, letter: Char) = normalized(answer).startsWith(letter.lowercaseChar())
 
-/** Cada persona rellena sus casillas. Cuando alguien grita «¡Arriba España!», se revisan entre todos. */
+/** Cada persona rellena sus casillas. Cuando alguien grita «¡Tutti frutti!», se revisan entre todos. */
 class CategoriasRoom(
     private val names: List<String>,
     private val rounds: Int,
@@ -196,7 +189,6 @@ fun CategoriasScreen(play: RoomPlay) {
         playing = play.onBoard || phase != "END",
         play.onLeave,
         step = listOf(phase, round, view.optString("category")),
-        look = "paper",
         actions = {
             when (phase) {
                 "WRITE" -> BigButton(
@@ -213,32 +205,33 @@ fun CategoriasScreen(play: RoomPlay) {
         when (phase) {
             "WRITE" -> {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-                    DrawnLetter(letter)
+                    LetterTile(letter)
                     Column(Modifier.weight(1f)) {
-                        Countdown(round, view.getInt("seconds"), play.party.effects) {
-                            // Con el del anfitrión basta para terminar a la vez en todos los móviles.
-                            if (play.isHost) play.send(JSONObject().put("timeUp", true))
-                        }
+                        Headline(stringResource(R.string.categorias_letter, "$letter"))
+                        Text(stringResource(R.string.categorias_done, answers.count { startsWith(it, letter) }, answers.size), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                     }
                 }
-                // Una hoja de cuaderno con un renglón por categoría.
-                Column(Modifier.fillMaxWidth().ruled()) {
+                Countdown(round, view.getInt("seconds"), play.party.effects) {
+                    // Con el del anfitrión basta para terminar a la vez en todos los móviles.
+                    if (play.isHost) play.send(JSONObject().put("timeUp", true))
+                }
+                Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(4.dp)) {
                     view.getJSONArray("categories").strings().forEachIndexed { index, category ->
                         val answer = answers[index]
                         val wrong = answer.isNotBlank() && !startsWith(answer, letter)
-                        TextField(
+                        OutlinedTextField(
                             answer,
                             { value ->
                                 answers = answers.mapIndexed { i, it -> if (i == index) value.take(MAX_ANSWER) else it }
                                 play.send(JSONObject().put("draft", JSONArray(answers)))
                             },
-                            Modifier.fillMaxWidth().padding(start = 20.dp),
+                            Modifier.fillMaxWidth(),
                             label = { Text(category) },
+                            trailingIcon = if (startsWith(answer, letter)) ({ Icon(painterResource(R.drawable.ic_check), null, tint = HitGreen) }) else null,
                             isError = wrong,
-                            textStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Cursive, fontWeight = FontWeight.Bold, color = PenBlue),
                             keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
                             singleLine = true,
-                            colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent, errorContainerColor = Color.Transparent),
+                            shape = CardShape,
                         )
                     }
                 }
@@ -253,16 +246,16 @@ fun CategoriasScreen(play: RoomPlay) {
                     },
                 )
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-                    DrawnLetter(view.getString("letter").first(), 64.dp)
+                    LetterTile(view.getString("letter").first(), 64.dp)
                     Headline(view.getString("category"))
                 }
                 Hint(stringResource(if (view.getBoolean("two")) R.string.categorias_review_two else R.string.categorias_review))
-                Column(Modifier.fillMaxWidth().ruled()) {
+                Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
                     val answers = view.getJSONArray("answers").objects()
-                    // Con mucha gente, dos por renglón.
+                    // Con mucha gente, dos por fila.
                     val columns = if (answers.size > 8) 2 else 1
                     answers.withIndex().chunked(columns).forEach { row ->
-                        Row(Modifier.fillMaxWidth()) {
+                        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
                             row.forEach { (index, answer) -> ReviewedAnswer(answer, index, small = columns > 1, Modifier.weight(1f)) { play.send(JSONObject().put("object", index)) } }
                             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                         }
@@ -278,24 +271,16 @@ fun CategoriasScreen(play: RoomPlay) {
     }
 }
 
-private val PenBlue = Color(0xFF1F3F9E)
-private val PenRed = Color(0xFFD32F2F)
+private val HitGreen = Color(0xFF3FCF9B)
 
-/** La letra de la ronda, dibujada a rotulador dentro de un círculo. */
+/** La letra de la ronda, en su ficha. */
 @Composable
-private fun DrawnLetter(letter: Char, size: Dp = 96.dp) = Box(
-    Modifier.size(size).border(4.dp, PenRed, CircleShape).semantics { heading() },
-    Alignment.Center,
-) {
-    Text("$letter", color = PenRed, fontSize = with(LocalDensity.current) { (size * 0.62f).toSp() }, fontWeight = FontWeight.Black, fontFamily = FontFamily.Cursive)
+private fun LetterTile(letter: Char, size: Dp = 88.dp) = Box(Modifier.size(size).cartel(Game.CATEGORIAS.color, 20.dp, 6.dp, Color.White).semantics { heading() }, Alignment.Center) {
+    val height = with(LocalDensity.current) { (size * 0.62f).toSp() }
+    Text("$letter", color = Ink, style = MaterialTheme.typography.displaySmall.copy(fontSize = height, lineHeight = height))
 }
 
-/** El margen rojo de una hoja de cuaderno. Los renglones son las rayas de cada respuesta. */
-private fun Modifier.ruled() = drawBehind {
-    drawLine(Color(0x99D32F2F), Offset(12.dp.toPx(), 0f), Offset(12.dp.toPx(), size.height), 2.dp.toPx())
-}
-
-/** Una respuesta en su renglón, con los puntos en rojo como los pone quien corrige. Las protestas la tachan. */
+/** Una respuesta con los puntos que vale. Se toca para protestar, y las protestas la tachan. */
 @Composable
 private fun ReviewedAnswer(answer: JSONObject, seat: Int, small: Boolean, modifier: Modifier, onObject: () -> Unit) {
     val text = answer.getString("text")
@@ -306,31 +291,29 @@ private fun ReviewedAnswer(answer: JSONObject, seat: Int, small: Boolean, modifi
     val enabled = text.isNotEmpty() && answer.getBoolean("canObject")
     Row(
         modifier
-            .heightIn(min = if (small) 48.dp else 56.dp)
+            .cartel(rim = if (struck) RivalColor else NocheBorde, edge = 4.dp)
             .then(if (enabled) Modifier.clickable(onClick = onObject) else Modifier)
-            .drawBehind { drawLine(Color(0x553D7BD9), Offset(0f, size.height), Offset(size.width, size.height), 1.5.dp.toPx()) }
-            .padding(start = 20.dp, end = 4.dp),
-        Arrangement.spacedBy(10.dp),
+            .heightIn(min = if (small) 48.dp else 56.dp)
+            .padding(horizontal = if (small) 8.dp else 12.dp, vertical = 6.dp),
+        Arrangement.spacedBy(if (small) 6.dp else 10.dp),
         Alignment.CenterVertically,
     ) {
-        PlayerToken(name, sideColor(seat % SideCount), 28.dp)
+        PlayerToken(name, sideColor(seat % SideCount), if (small) 22.dp else 30.dp)
         Column(Modifier.weight(1f)) {
             Text(
                 text.ifEmpty { "—" },
-                color = PenBlue,
-                fontFamily = FontFamily.Cursive,
-                fontWeight = FontWeight.Bold,
                 style = if (small) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
                 textDecoration = if (struck) TextDecoration.LineThrough else null,
             )
             Text(
                 if (struck) "$name · " + pluralStringResource(R.plurals.categorias_objections, objections, objections) else name,
-                color = if (struck) PenRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (struck) Color(0xFFFF9C92) else MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.labelMedium,
             )
         }
-        Box(Modifier.size(if (small) 36.dp else 44.dp).border(2.5.dp, PenRed, CircleShape), Alignment.Center) {
-            Text("$points", color = PenRed, fontWeight = FontWeight.Black, fontFamily = FontFamily.Cursive, style = MaterialTheme.typography.titleLarge)
+        val face = if (points == UNIQUE_POINTS) HitGreen else if (points > 0) Oro else MaterialTheme.colorScheme.surfaceContainerHighest
+        Box(Modifier.size(if (small) 32.dp else 42.dp).background(face, CircleShape), Alignment.Center) {
+            Text("$points", color = if (points > 0) Ink else MaterialTheme.colorScheme.onSurface, style = if (small) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge)
         }
     }
 }

@@ -189,7 +189,6 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
     override fun ScreenBuilder.show(player: Int) {
         val hand = hands[player]
         val plays = player == active
-        look("sea")
         if (moves > 0) sound(noise, moves)
         if (player in outs) wait("Te has hundido. Juega ${names[active]}") else turn(player, orderFrom(active, alive), if (phase == Phase.HIDE) "¡te salvas! Esconde el naufragio" else if (phase == Phase.STEAL) "elige a quién quitarle una carta" else if (turns > 1) "te quedan $turns turnos" else "usa cartas o roba")
         val yours = drawn?.takeIf { it.first == player }?.second
@@ -236,7 +235,6 @@ class AbordajeRoom(names: List<String>, private val random: Random = Random) : T
     override fun ScreenBuilder.end(player: Int) {
         val winner = alive.maxBy { hands[it].size }
         sound(if (player == winner) "hit" else noise, "end")
-        look("sea")
         cheer("end")
         hint(news)
         big("¡${names[winner]} sigue a flote y gana!")

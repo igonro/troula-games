@@ -17,12 +17,12 @@ private const val CASE_PRIZE = 8
  */
 fun maletaTips(alarm: Int, random: Random): List<String> {
     val others = (2..CARDS).filter { it != alarm }
-    val safe = generateSequence { others.shuffled(random).take(3).sorted() }.distinct().take(6).map { (a, b, c) -> "No está en las cartas $a, $b ni $c" }
+    val safe = generateSequence { others.shuffled(random).take(3).sorted() }.distinct().take(6).map { (a, b, c) -> "La alarma no es la carta $a, la $b ni la $c" }
     return (
         safe + listOfNotNull(
-            "Está en una carta ${if (alarm % 2 == 0) "par" else "impar"}",
-            if (alarm > 3) "No está antes de la carta ${random.nextInt(3, minOf(alarm, CARDS - 1) + 1)}" else null,
-            if (alarm < CARDS - 1) "No está después de la carta ${random.nextInt(alarm + 1, CARDS)}" else null,
+            "La alarma es una carta ${if (alarm % 2 == 0) "par" else "impar"}",
+            if (alarm > 3) "La alarma no sale antes de la carta ${random.nextInt(3, minOf(alarm, CARDS - 1) + 1)}" else null,
+            if (alarm < CARDS - 1) "La alarma no sale después de la carta ${random.nextInt(alarm + 1, CARDS)}" else null,
         )
         ).toList().shuffled(random)
 }
@@ -148,7 +148,6 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
     }, flat = true, look = "deck")
 
     override fun ScreenBuilder.show(player: Int) {
-        look("night")
         roundTitle()
         if (news.isNotEmpty()) hint(news)
         if (done) {
@@ -170,17 +169,12 @@ class MaletaRoom(names: List<String>, rounds: Int, private val random: Random = 
         time(secondsIn(ticks))
         sound("tick", step)
         track()
-        title(if (found == 1) "💰 +1 moneda" else "💰 +$found monedas")
-        hint(if (inside.size == 1) "Todas para ${names[inside.single()]}" else "${found / inside.size} para cada uno de los ${inside.size} de dentro")
+        val each = found / inside.size
+        title("💰 $each para ${if (inside.size == 1) names[inside.single()] else "cada uno"}")
         if (caseHere) suitcase("¡$CASE_PRIZE monedas más para quien salga solo!")
         // Dónde puede estar la alarma ya lo dicen las cartas que siguen boca abajo.
-        if (turn == CARDS - 1) {
-            hint("¡La siguiente es la alarma, seguro!")
-        } else if (round == 1 && turn == 1) {
-            hint("La alarma está entre la 2 y la $CARDS. Quien siga dentro cuando salga lo pierde todo.")
-        }
+        if (turn == CARDS - 1) hint("¡La siguiente es la alarma, seguro!")
         secret(tips[player])
-        if (round == 1 && turn == 1) hint("Tu chivatazo es verdad. Puedes contarlo, callártelo o mentir.")
         // Quién sigue dentro, quién ya ha decidido y quién se ha ido. Lo que lleva cada uno solo lo ve él.
         scores("", names.indices.map {
             val mine = it == player && !onePhone

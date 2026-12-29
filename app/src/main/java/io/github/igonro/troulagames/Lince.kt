@@ -99,7 +99,6 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
         if (winner >= 0) {
             sound(if (player == winner) "hit" else "pass", "$round")
             if (player == winner) you("¡Te la llevas!") else wait("Se la lleva ${names[winner]}")
-            look("felt")
             // Las dos cartas, con el símbolo que compartían marcado.
             fun marked(card: List<Int>) = card.map { Cell(Symbols[it], mark = if (it == symbol) Mark.RIGHT else Mark.NONE, dim = it != symbol) }
             spots(marked(center), Game.LINCE.color, big = false)
@@ -108,7 +107,6 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
             if (rounds == FREE_ROUNDS && player == 0) button("Terminar partida", act("finish" to true))
             return
         }
-        look("felt")
         val waits = blocked[player] > 0
         if (waits) {
             sound("foul", misses[player])

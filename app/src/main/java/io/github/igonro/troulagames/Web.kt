@@ -83,6 +83,8 @@ val WebStrings = mapOf(
     "caos_set" to R.string.caos_set,
     "caos_turn_off" to R.string.caos_turn_off,
     "caos_turn_on" to R.string.caos_turn_on,
+    "categorias_done" to R.string.categorias_done,
+    "categorias_letter" to R.string.categorias_letter,
     "categorias_review" to R.string.categorias_review,
     "categorias_review_two" to R.string.categorias_review_two,
     "categorias_stop" to R.string.categorias_stop,
@@ -288,6 +290,8 @@ val WebStrings = mapOf(
     "telefono_write" to R.string.telefono_write,
     "team_winner" to R.string.team_winner,
     "tie" to R.string.tie,
+    "pen_eraser" to R.string.pen_eraser,
+    "pen_marker" to R.string.pen_marker,
     "undo" to R.string.undo,
     "vote_title" to R.string.vote_title,
     "web_leave" to R.string.web_leave,
@@ -297,6 +301,7 @@ val WebStrings = mapOf(
     "web_replaced" to R.string.web_replaced,
     "web_welcome" to R.string.web_welcome,
     "winner" to R.string.winner,
+    "deal_farero" to R.string.deal_farero,
     "esmorga_board" to R.string.esmorga_board,
     "esmorga_game" to R.string.esmorga_game,
     "esmorga_game_waiting" to R.string.esmorga_game_waiting,
@@ -437,18 +442,19 @@ private fun webData(resources: Resources): JSONObject {
         .put("MUSIC_OFF", vectorIcon(resources, R.drawable.ic_music_off))
         .put("SPEAKER", vectorIcon(resources, R.drawable.ic_speaker))
         .put("SPEAKER_OFF", vectorIcon(resources, R.drawable.ic_speaker_off))
-    // Los demás se pintan de un solo color.
-    val dieColors = JSONArray(listOf(Ink.css(), Color.White.css()))
     Game.entries.filter { it.playsInRoom || it in RoomMinis }.forEach {
-        icons.put(it.name, vectorIcon(resources, it.icon).apply { if (it == Game.ESMORGA) put("colors", dieColors) })
+        icons.put(it.name, vectorIcon(resources, it.icon))
         games.put(
             it.name,
-            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css()).put("look", gameLook(it))
+            JSONObject().put("title", resources.getString(it.title)).put("color", it.color.css())
                 .put("steps", JSONArray(resources.getStringArray(it.steps))),
         )
     }
     val penNames = resources.getStringArray(R.array.pen_colors)
-    val pens = PenColors.mapIndexed { pen, color -> JSONObject().put("color", color.css()).put("name", penNames.getOrNull(pen)) }
+    val swatches = JSONObject()
+        .put("colors", JSONArray(Swatches.mapIndexed { index, color -> JSONObject().put("color", color.css()).put("name", penNames[index]) }))
+        .put("own", penNames.last())
+        .put("widths", JSONArray(resources.getStringArray(R.array.pen_widths)))
     val codes = JSONObject()
     CodeColor.entries.forEach {
         codes.put(it.name, JSONObject().put("label", resources.getString(it.label)).put("color", it.color.css()).put("text", it.contentColor.css()))
@@ -457,7 +463,8 @@ private fun webData(resources: Resources): JSONObject {
         .put("version", BuildConfig.VERSION_CODE)
         .put("t", texts)
         .put("games", games)
-        .put("pens", JSONArray(pens))
+        .put("pens", JSONArray(PenColors.map { JSONObject().put("color", it.css()) }))
+        .put("swatches", swatches)
         .put("icons", icons)
         .put("party", partyData(resources))
         .put("looks", looksData(resources))
@@ -515,10 +522,16 @@ private fun landsData(resources: Resources) = JSONObject(Land.entries.associate 
 private fun vectorIcon(resources: Resources, @DrawableRes id: Int): JSONObject = resources.getXml(id).use { xml ->
     var size = 0f
     val paths = JSONArray()
+    val colors = JSONArray()
     while (xml.next() != XmlPullParser.END_DOCUMENT) {
         if (xml.eventType != XmlPullParser.START_TAG) continue
         xml.getAttributeValue(ANDROID, "viewportWidth")?.let { size = it.toFloat() }
-        xml.getAttributeValue(ANDROID, "pathData")?.let(paths::put)
+        xml.getAttributeValue(ANDROID, "pathData")?.let {
+            paths.put(it)
+            colors.put(Color(xml.getAttributeIntValue(ANDROID, "fillColor", 0)).css())
+        }
     }
     JSONObject().put("size", size.toInt()).put("paths", paths)
+        // Los que son de un solo color se pintan como el texto que acompañan.
+        .apply { if (colors.length() > 1) put("colors", colors) }
 }

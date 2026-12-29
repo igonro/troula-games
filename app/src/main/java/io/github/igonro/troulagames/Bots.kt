@@ -443,7 +443,7 @@ class Bot(
     private fun categorias(view: JSONObject): BotMove? {
         val round = view.getInt("round")
         return when (view.getString("phase")) {
-            // Escribe de una vez lo que se le ocurre y deja en blanco lo demás. Nunca grita «¡Arriba España!».
+            // Escribe de una vez lo que se le ocurre y deja en blanco lo demás. Nunca grita «¡Tutti frutti!».
             "WRITE" -> if (once("categorias$round")) {
                 val letter = view.getString("letter")
                 val answers = view.getJSONArray("categories").strings().map { if (chance(0.8)) wordFor(letter) else "" }

@@ -6,25 +6,27 @@
 <title>Troula Games</title>
 <style>
 @font-face { font-family: Lilita; src: url(/letra.ttf); }
-:root {
-  color-scheme: light dark;
-  --primary: #4B2FBF; --on-primary: #fff; --background: #F5F2FC; --text: #1B1240; --soft: #5B5478;
-  --panel: #fff; --strong-panel: #E4DEF5; --line: #D3CCE8; --error: #BA1A1A; --ink: #1B1240;
-  /* Los botones: el principal y los demás. */
-  --main: #FFCB3D; --second: #6242C2;
+:root { color-scheme: light dark; --ink: #1B1240; --main: #FFCB3D; }
+/* Con el tema elegido, también los avisos en mitad de una partida. */
+:root, #app .dialog {
+  --primary: #4B2FBF; --on-primary: #fff; --background: #F5F2FC; --edge: #F5F2FC; --text: #1B1240; --soft: #5B5478;
+  --panel: #fff; --strong-panel: #E4DEF5; --line: #D3CCE8; --canto: #CFC6EA; --field: #fff; --error: #BA1A1A; --second: #6242C2; --heading: #4B2FBF; --drop: none;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary: #BFA9FF; --on-primary: #1B1240; --background: #130E29; --text: #F1EDFF; --soft: #B6AED3;
-    --panel: #211A40; --strong-panel: #332A5C; --line: #3F3667; --error: #FFB4AB; --second: #5B3DB8;
-  }
-}
+@media (prefers-color-scheme: dark) { :root, #app .dialog {
+  --primary: #FFCB3D; --on-primary: #1B1240; --background: #150C33; --edge: #150C33; --text: #fff; --soft: #DCD3F7;
+  --panel: #241552; --strong-panel: #3A2680; --line: #6E52D6; --canto: #180E3A; --field: #150C33; --error: #FFB4AB; --second: #5B3DB8; --heading: #FFCB3D; --drop: 0 .08em 0 #150C33;
+ } }
+/* La partida, siempre de noche. */
+#app.night {
+  --primary: #FFCB3D; --on-primary: #1B1240; --background: #150C33; --edge: #150C33; --text: #fff; --soft: #DCD3F7;
+  --panel: #241552; --strong-panel: #3A2680; --line: #6E52D6; --canto: #180E3A; --field: #150C33; --error: #FFB4AB; --second: #5B3DB8; --heading: #FFCB3D; --drop: 0 .08em 0 #150C33;
+ }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.45 system-ui, sans-serif; }
-#app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+#app { color: var(--text); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 header {
-  background: var(--background); display: flex; align-items: center;
+  background: transparent; display: flex; align-items: center;
   padding: env(safe-area-inset-top) 8px 0 16px; min-height: 44px; gap: 4px;
 }
 header.withbar { padding-left: 8px; padding-right: 2px; }
@@ -32,6 +34,7 @@ header h1 { flex: 1; margin: 0; }
 .badge { width: 28px; height: 28px; margin-right: 6px; border-radius: 50%; background: var(--game); color: var(--ink); display: flex; align-items: center; justify-content: center; }
 h1, h2, .big { font-family: Lilita, sans-serif; font-weight: normal; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: 19px; }
+h1, main > h2:not(.sign), .center > h2 { text-shadow: var(--drop); }
 h2 { font-size: 21px; }
 .big { font-size: 34px; text-align: center; }
 main, footer { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
@@ -40,8 +43,9 @@ main { flex: 1; transform-origin: top; }
 /* Si sobra sitio, lo que hay se queda en el centro en lugar de pegado arriba. */
 main > :first-child { margin-top: auto; }
 main > :last-child { margin-bottom: auto; }
-footer { position: sticky; bottom: 0; gap: 8px; background: var(--background); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+footer { position: sticky; bottom: 0; gap: 8px; background: var(--edge); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 footer:empty { display: none; }
+footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(#0000, var(--edge)); pointer-events: none; }
 p { margin: 0; overflow-wrap: anywhere; }
 .hint { color: var(--soft); text-align: center; white-space: pre-line; }
 .soft { color: var(--soft); }
@@ -51,7 +55,8 @@ p { margin: 0; overflow-wrap: anywhere; }
 .pair { display: flex; gap: 8px; }
 .turn { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); }
-.panel { background: var(--panel); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.panel, .result, .secret { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 5px 0 var(--canto); margin-bottom: 5px; }
+.panel { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--game); color: var(--ink); border-radius: 20px; padding: 24px 16px; }
 .card.quiet { background: var(--strong-panel); color: var(--text); }
 .row { display: flex; align-items: center; gap: 12px; }
@@ -74,7 +79,8 @@ button {
 .thick.add { --face: #26805D; }
 .pix { height: 1.05em; width: auto; image-rendering: pixelated; vertical-align: -.16em; flex: none; }
 .thick > .pix { height: 24px; }
-button.text { border: 0; color: var(--primary); min-height: 44px; }
+button.text { align-self: center; width: auto; min-height: 38px; padding: 5px 14px 6px; border: 2px solid color-mix(in srgb, var(--second), #fff 25%); border-radius: 12px; background: var(--second); color: #fff; font: 15px/1.2 Lilita, sans-serif; box-shadow: 0 3px 0 color-mix(in srgb, var(--second), #1B1240 50%); margin-bottom: 3px; }
+.pair > button.text { flex: 1; }
 button.struck { text-decoration: line-through; }
 button.small { width: auto; min-height: 44px; }
 button.help { width: 38px; min-height: 38px; padding: 0; border-radius: 50%; border: 0; color: inherit; font-size: 20px; display: flex; align-items: center; justify-content: center; }
@@ -84,13 +90,19 @@ button.answer:disabled { opacity: 1; color: var(--text); }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--soft); }
 input[type=text] {
   font: 18px system-ui, sans-serif; width: 100%; min-height: 52px; padding: 10px 14px; border-radius: 16px;
-  border: 1.5px solid var(--line); background: var(--panel); color: var(--text);
+  border: 1.5px solid var(--line); background: var(--field); color: var(--text);
 }
 input[type=text]:focus { outline: 2px solid var(--primary); }
 input.wrong { border-color: var(--error); }
+/* Con nombre, va dentro de la caja, como en la app. */
+label:has(> input[type=text]) { gap: 0; padding: 6px 14px 3px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--field); font-size: 13px; cursor: text; }
+label > input[type=text] { min-height: 32px; padding: 0; border: 0; border-radius: 0; background: none; }
+label > input[type=text]:focus { outline: none; }
+label:has(> input[type=text]:focus) { border-color: var(--primary); }
+label:has(> input.wrong) { border-color: var(--error); }
 canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; border-radius: 20px; }
 .sketch { border-radius: 20px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,.25); flex: none; }
-.sketch::before { content: ''; display: block; height: 16px; background: linear-gradient(#8E97A3, #8E97A3) center top / 100% 0 no-repeat, radial-gradient(circle at 11px 10.5px, #4A3A2A 3px, transparent 3.5px) 0 0 / 22px 16px, linear-gradient(90deg, transparent 9.7px, #8E97A3 9.7px 12.3px, transparent 12.3px) 0 0 / 22px 10px repeat-x, #EDE3CB; }
+.sketch::before { content: ''; display: block; height: 16px; background: linear-gradient(#8E97A3, #8E97A3) center top / 100% 0 no-repeat, radial-gradient(circle at 11px 10.5px, #241552 3px, transparent 3.5px) 0 0 / 22px 16px, linear-gradient(90deg, transparent 9.7px, #8E97A3 9.7px 12.3px, transparent 12.3px) 0 0 / 22px 10px repeat-x, #DDD6EE; }
 .sketch canvas { border-radius: 0; }
 .sketch.fit { align-self: center; width: min(100%, max(230px, calc(100dvh - 350px))); }
 .sketch.small { align-self: center; width: min(68%, max(190px, calc(100dvh - 440px))); }
@@ -125,12 +137,17 @@ canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; bord
 .versus b { font: 21px Lilita, sans-serif; margin-top: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .versus > span { color: #FFCB3D; display: flex; }
 canvas.draws { touch-action: none; cursor: crosshair; }
-.pens { display: flex; justify-content: space-between; }
-.pens { align-items: flex-end; }
-.pens button { width: 44px; height: 52px; min-height: 0; padding: 0; border: 0; background: none !important; position: relative; transform: translateY(8px); transition: transform .12s; }
-.pens button.chosen { transform: none; }
-.pens button::before { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); border: 0 solid transparent; border-width: 0 7px 14px; border-bottom-color: var(--pen); }
-.pens button::after { content: ''; position: absolute; left: 11px; right: 11px; top: 14px; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, transparent 15%, rgba(255,255,255,.35) 15% 33%, transparent 33%), var(--pen); box-shadow: 0 0 0 1px rgba(255,255,255,.33); }
+/* El estuche: colores, grosores, subrayador, goma y deshacer. */
+.pens { display: grid; grid-template-columns: repeat(9, 1fr); }
+.pens > * { height: 36px; min-height: 0; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
+.pens i { width: 28px; height: 28px; border-radius: 50%; background: var(--pen); box-shadow: inset 0 0 0 1px #ffffff73; }
+.pens .chosen i { box-shadow: 0 0 0 3px #fff; }
+.pens .own i { background: radial-gradient(var(--pen) 0 7px, transparent 7.5px), conic-gradient(red, #ff0, #0f0, #0ff, #00f, #f0f, red); }
+.pens input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; cursor: pointer; }
+.tools { display: flex; gap: 6px; margin-top: 6px; }
+.tools button { flex: 1; min-width: 0; height: 40px; min-height: 0; padding: 0; border: 2px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: 0 3px 0 var(--canto); display: flex; align-items: center; justify-content: center; }
+.tools .chosen { background: #FFCB3D; border-color: #FFE08A; color: var(--ink); }
+.tools i { border-radius: 50%; background: currentColor; }
 .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .bar div { height: 100%; background: var(--primary); }
 .bar .fuse { background: var(--error); animation: burn linear forwards; }
@@ -154,9 +171,12 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .person.missing .ptoken::after { content: '…'; background: #fff; line-height: 16px; }
 .person > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes beat { to { transform: translateY(-5px); } }
-.island { position: relative; flex: 1 1 0; min-height: 190px; max-height: 900px; border-radius: 18px; overflow: hidden; background: #241552; }
+/* El mapa llega a los bordes. */
+#app.map > main { max-width: none; padding: 0; }
+.island { position: relative; flex: 1 1 0; min-height: 190px; overflow: hidden; }
 .island canvas { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: none; }
-.island .zoom { position: absolute; top: 8px; right: 8px; width: auto; min-height: 38px; padding: 6px 12px; border: 0; border-radius: 99px; background: #241552D9; color: #fff; font-size: 14px; }
+.island .zoom { position: absolute; top: 12px; right: 10px; display: flex; align-items: center; gap: 6px; width: auto; min-height: 38px; padding: 5px 12px 9px; border: 2px solid #8C76D6; border-radius: 13px; background: #5B3CC4; box-shadow: inset 0 -4px #3C2590; color: #fff; font: 15px/1.15 Lilita, sans-serif; }
+.island .zoom .pix { height: 18px; }
 .mapcard { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 3px; padding: 9px 14px; border-radius: 16px; background: #241552E6; color: #fff; font-size: 15px; line-height: 1.3; }
 .mapcard b { font: 21px/1.15 Lilita, sans-serif; }
 .mapcard em { font-style: normal; color: #FFCB3D; }
@@ -185,9 +205,10 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .siderow > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; white-space: pre-wrap; }
 .siderow i { font: bold 15px/28px system-ui, sans-serif; width: 38px; text-align: center; border-radius: 8px; }
 .siderow .p1 { background: #FFCB3D; color: var(--ink); } .siderow .p2 { background: #D9DEE8; color: var(--ink); } .siderow .p3 { background: #E8A86B; color: var(--ink); }
-.pills { position: absolute; left: 8px; top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; color: #fff; font-size: 14px; font-weight: 600; }
-.pills span { padding: 9px 12px; border-radius: 99px; background: #241552D9; line-height: 20px; }
+.pills { position: absolute; left: 10px; top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #fff; font-size: 14px; font-weight: 600; }
+.pills span { padding: 3px 10px; border-radius: 99px; background: #241552D9; line-height: 20px; }
 .menu { position: relative; }
+#app.map { background: var(--edge); }
 .menu > div { position: absolute; right: 4px; top: 42px; z-index: 5; min-width: 200px; padding: 6px; border-radius: 14px; background: #2A2058; color: #fff; box-shadow: 0 6px 18px #0008; }
 .menu > div button { display: flex; align-items: center; gap: 10px; min-height: 46px; border: 0; color: inherit; text-align: left; }
 button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
@@ -205,7 +226,7 @@ button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
 .pickgame svg { flex: none; }
 .pickgame:disabled { opacity: 1; }
 /* Personajes y perfil. */
-.figure { display: flex; flex-direction: column; align-items: center; align-self: center; width: 180px; gap: 6px; padding: 10px 10px 8px; border: 0; color: var(--ink); background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); font-size: 15px; }
+.figure { border-radius: 20px; display: flex; flex-direction: column; align-items: center; align-self: center; width: 180px; gap: 6px; padding: 10px 10px 8px; border: 0; color: var(--ink); background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); font-size: 15px; }
 form .figure { margin: 0 auto 12px; }
 .figure img { width: 96px; height: 128px; }
 .figure img, .ptoken img, .photo img, .whois img, .sits { image-rendering: pixelated; }
@@ -304,7 +325,9 @@ header .menu > div button span { margin-left: auto; }
 button.duel { flex: 1; min-height: 60vh; border: 0; background: #E8857F; color: var(--ink); font: 38px Lilita, sans-serif; touch-action: none; }
 button.duel.go { background: #3FD3A5; }
 /* Solo tienen color la opción elegida y, al resolver, la correcta y la fallada. */
-.forehead { align-self: center; flex: 1 1 0; min-height: 160px; max-height: 320px; aspect-ratio: 1; }
+.forehead { align-self: center; position: relative; flex: 1 1 0; min-height: 160px; max-height: 300px; aspect-ratio: 1; container-type: size; }
+.forehead img { position: absolute; left: 10%; bottom: 0; width: 80%; height: 80%; image-rendering: pixelated; }
+.forehead b { position: absolute; left: 17%; top: 12%; width: 66%; height: 32%; display: flex; align-items: center; justify-content: center; border: 6px solid #2B2036; border-radius: 10px; background: #63BDFF; color: var(--ink); font: 18cqh/1 Lilita, sans-serif; transform: rotate(-4deg); box-shadow: 0 4px 8px #0006; }
 .dilemma { position: relative; flex: 1 1 0; min-height: 280px; max-height: 620px; display: flex; flex-direction: column; gap: 6px; }
 .dilemma .half { flex: 1 1 0; min-height: 0; overflow: hidden; width: 100%; border: 0; color: #fff; padding: 10px 16px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-size: 16px; white-space: normal; transition: flex-grow .4s; }
 .dilemma .half:first-child { border-radius: 24px 24px 8px 8px; background: linear-gradient(#E0485A, #B3273F); }
@@ -313,7 +336,7 @@ button.duel.go { background: #3FD3A5; }
 .dilemma .half.wrong > * { opacity: .7; }
 .dilemma .or { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: #FFFCF3; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 21px; box-shadow: 0 3px 8px #0006; transition: top .4s; }
 .option { position: relative; border: 0; border-radius: 20px; padding: 14px 44px; text-align: center; background: var(--strong-panel); color: var(--text); }
-button.option:not(:disabled) { border: 1.5px solid var(--soft); }
+button.option:not(:disabled) { border: 1.5px solid var(--line); }
 .option:disabled { opacity: 1; }
 .option.dim { opacity: .6; }
 .option.chosen { background: var(--primary); color: var(--on-primary); }
@@ -322,15 +345,14 @@ button.option:not(:disabled) { border: 1.5px solid var(--soft); }
 .option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
 .pinned { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--background); display: flex; flex-direction: column; gap: 8px; }
-#app.console .pinned { background: #262B33; }
 .alarm { background: var(--strong-panel); display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 4px 2px 16px; font-size: 16px; }
 .alarm[hidden], .alarm [hidden] { display: none; }
 .alarm.soon { background: #FFCB3D; color: var(--ink); }
 .alarm span { flex: 1; }
 .alarm button { width: auto; min-height: 40px; margin: 0; padding: 4px 12px; background: none; box-shadow: none; color: inherit; font-size: 16px; }
-.strip { background: var(--strong-panel); text-align: center; font: 19px/1.3 Lilita, sans-serif; padding: 8px 16px; position: sticky; top: 0; z-index: 1; }
-.strip.you { background: #3FD3A5; color: var(--ink); }
-.strip.soon { background: #FFCB3D; color: var(--ink); }
+.strip { align-self: center; max-width: calc(100% - 32px); margin: 4px 16px; padding: 5px 16px 6px; border: 2px solid #6E52D6; border-radius: 14px; background: #241552; color: #fff; box-shadow: 0 3px 0 #150C33; text-align: center; font: 17px/1.25 Lilita, sans-serif; position: sticky; top: 4px; z-index: 1; }
+.strip.you { background: #3FD3A5; border-color: #8CE5CB; color: var(--ink); }
+.strip.soon { background: #FFCB3D; border-color: #FFE08A; color: var(--ink); }
 /* Piezas de los juegos que describe el anfitrión. */
 .card .big, .panel h2 { white-space: pre-line; }
 .card .sub { text-align: center; white-space: pre-line; margin-top: 8px; }
@@ -342,7 +364,7 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--pr
 .cell.flat { aspect-ratio: auto; height: 52px; }
 .cell.thin { aspect-ratio: auto; height: 38px; }
 .cell small { font-size: 12px; font-weight: normal; }
-button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
+button.cell { border: 1.5px solid var(--line); touch-action: manipulation; }
 .cell.dim { opacity: .45; }
 .cell.blank { visibility: hidden; }
 .cell.chosen { background: var(--primary); color: var(--on-primary); }
@@ -380,39 +402,36 @@ button.cell { border: 1.5px solid var(--soft); touch-action: manipulation; }
 .word { font: 21px/1.3 Lilita, sans-serif; text-align: center; color: #B3261E; }
 .word:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .glyph { font-size: 96px; line-height: 1.1; text-align: center; }
-.dialog { position: fixed; inset: 0; overflow: auto; background: var(--background); z-index: 1; }
+.dialog { position: fixed; inset: 0; z-index: 3; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 14px; background: #080418B8; }
+.dialog .host { flex: none; height: 84px; width: auto; margin-bottom: -9px; image-rendering: pixelated; }
+.dialog main { flex: 0 1 auto; min-height: 0; max-width: 420px; overflow: auto; padding: 16px 18px 8px; border: 2px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; background: var(--panel); }
+.dialog footer { position: static; flex: none; max-width: 420px; padding: 6px 18px 12px; border: 2px solid var(--line); border-top: 0; border-radius: 0 0 22px 22px; background: var(--panel); box-shadow: 0 7px 0 var(--canto); }
+.dialog footer::before { display: none; }
+.dialog main > .big { font-size: 24px; color: var(--heading); text-shadow: none; }
+.dialog.whole { padding: 0; justify-content: flex-start; background: var(--background); overflow: auto; }
+.dialog.whole main, .dialog.whole footer { max-width: 600px; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.dialog.whole main { flex: 1 0 auto; padding: 16px; }
+.dialog.whole footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .dialog footer { margin-top: 0; }
 ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
 /* ——— Piezas que parecen lo que son ——— */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-/* Fondos de mesa, iguales con los dos temas. El sombreado lateral los lleva hasta los bordes. */
-/* La mesa llega a todos los bordes: la cabecera, la franja de turno y los botones están sobre ella. */
-#app.felt { background: radial-gradient(circle at 50% 30%, #2F7F59, #1C5A3F 60%, #123D2B) fixed; --edge: #123D2B; --second: color-mix(in srgb, #1C5A3F, #fff 20%); }
-#app.sea { background: linear-gradient(#1D5A8A, #0F2E4D) fixed; --edge: #0F2E4D; --second: color-mix(in srgb, #184A73, #fff 20%); }
-#app.show { background: radial-gradient(circle at 50% 14%, #4F2D96, #24104F 55%, #12082A) fixed; --edge: #12082A; --second: color-mix(in srgb, #24104F, #fff 20%); }
-#app.night { background: linear-gradient(#26346B, #0B1020) fixed; --edge: #0B1020; --second: color-mix(in srgb, #16204A, #fff 20%); }
-#app.meadow { background: linear-gradient(#4C9A4E, #24572E) fixed; --edge: #24572E; --second: color-mix(in srgb, #2F6B3A, #fff 20%); }
-#app.wood { background: repeating-linear-gradient(#3A2212 0 2px, #6B452A 3px, #5C3A22 70px, #65412A 140px) fixed; --edge: #53331D; --second: color-mix(in srgb, #53331D, #fff 20%); }
-#app.hall { background: radial-gradient(circle at 50% 14%, #9C2450, #5E1230 55%, #35081A) fixed; --edge: #35081A; --second: color-mix(in srgb, #5E1230, #fff 20%); }
-#app.slate { background: radial-gradient(circle, #335A4F, #26413A 60%, #1A2E29) fixed; --edge: #1A2E29; --second: color-mix(in srgb, #26413A, #fff 20%); }
-#app.danger { background: radial-gradient(circle, #7E2320, #3B0E12 60%, #1B0709) fixed; --edge: #1B0709; --second: color-mix(in srgb, #4A1216, #fff 20%); }
-#app.felt, #app.sea, #app.show, #app.night, #app.meadow, #app.wood, #app.hall, #app.slate, #app.danger { --text: #F7FBF8; --soft: #CFE6D9; --panel: #00000047; --strong-panel: #ffffff2e; --line: #ffffff40; --primary: #FFD36B; --on-primary: #1B1240; --main: #FFD36B; --error: #FFB4AB; color: var(--text); }
-#app.sea { --soft: #CADDF0; }
-#app.show { --soft: #D9CCF5; } #app.night { --soft: #C8D2F0; } #app.meadow { --soft: #D5ECD0; }
-#app.wood { --soft: #EBD9C6; } #app.hall { --soft: #F3CFDB; } #app.slate { --soft: #C9DDD5; } #app.danger { --soft: #F4CDC8; }
-#app.console { background: linear-gradient(#242A32, #14181D) fixed; --edge: #14181D; --text: #EDF2F7; --soft: #B8C2CF; --panel: #2A3038; --strong-panel: #3A414C; --line: #3E4652; --primary: #7FD4FF; --on-primary: #1B1240; --main: #7FD4FF; --second: #4A5563; --error: #FFB4AB; color: var(--text); }
-#app.paper { background: linear-gradient(#FBF6EA, #F4ECD8) fixed; --edge: #F4ECD8; --text: #1B1240; --soft: #5E5646; --panel: #F3EBD6; --strong-panel: #E8DDC2; --line: #D9CDB0; --second: #7A5A3A; --primary: #4B2FBF; --on-primary: #fff; --error: #BA1A1A; color: var(--text); }
-#app[class] header { background: transparent; }
-#app[class] footer { background: var(--edge); }
-#app[class] footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; background: linear-gradient(#0000, var(--edge)); pointer-events: none; }
-#app[class] .strip.wait, #app[class] .alarm:not(.soon) { background: var(--strong-panel); color: var(--text); }
-#app[class] .dialog { background: var(--edge); }
+/* El cielo de noche llega a todos los bordes: la cabecera, el turno y los botones están sobre él. */
+#app.night, .night .pinned, .night > footer { background: var(--montes, none) 0 0 / 100vw 100vh fixed no-repeat, linear-gradient(#3A2680, #241552 50%, #150C33) fixed; image-rendering: pixelated; }
+#app.map, #app.map > footer { background: var(--edge); }
+.night footer::before { display: none; }
+@media (prefers-color-scheme: dark) { #app:not(.night), .dialog.whole { background: linear-gradient(#3A2680, #241552 50%, #150C33) fixed; } }
 /* La ruleta: gajos, clavijas, buje y puntero. */
 .corro { position: relative; align-self: center; flex: 1 1 0; min-height: 190px; max-height: min(460px, calc(100vw - 32px)); aspect-ratio: 1; }
 .corro .ground { position: absolute; border-radius: 50%; }
 .corro.house .ground { background: #E8D3A033; }
 .corro.chair .ground { background: radial-gradient(#B07A48, #7A4B26); border: 3px solid #5A3418; box-shadow: 0 6px 12px #0006; }
-.corro.sheep .ground { background: #ffffff1f; }
+.corro.sheep .ground { background: radial-gradient(#3F8F4B, #2E7440); box-shadow: inset 0 0 0 4px #63B860; }
+.corro.sheep .ground svg { width: 100%; height: 100%; }
+.corro.pixel .ground { background: none; border: 0; box-shadow: none; }
+.corro.pixel img:not(.sits), .corro .pixtag img { image-rendering: pixelated; }
+.corro.pixel .ground img { width: 100%; height: 100%; }
+.corro .pixtag { display: flex; align-items: center; right: -30%; top: -25%; font-weight: bold; font-size: 16px; }
 .corro .middle { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; font-weight: bold; }
 .corro .middle .sky { font-size: 52px; line-height: 1; }
 .tcard { width: 92%; aspect-ratio: 1.45; min-height: 0; padding: 6px; border: 3px solid var(--ink); border-radius: 10px; background: repeating-linear-gradient(-45deg, #ffffff33 0 6px, transparent 6px 16px), var(--game); color: var(--ink); box-shadow: 0 6px 12px #0006; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -421,7 +440,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .tcard.shown b { font-size: 16px; line-height: 1.1; }
 .tcard small { font-size: 11px; line-height: 1.2; }
 .sign { align-self: center; background: linear-gradient(#D9A86C, #B98144); border: 3px solid #6B4226; border-radius: 8px; padding: 12px 16px; color: var(--ink); text-align: center; box-shadow: 0 4px 8px #0005; margin: 0; }
-.pen { background: #ffffff22; border: 5px solid #8B5A2B; border-radius: 16px; padding: 12px; text-align: center; }
+.pen { background: linear-gradient(#3F8F4B, #2E7440); color: #fff; border: 5px solid #9A6536; border-radius: 16px; padding: 12px; text-align: center; }
 .pen.wins { border-color: #FFD36B; }
 .pen h3 { margin: 0 0 6px; font: 20px Lilita, sans-serif; }
 .flock { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
@@ -443,24 +462,21 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .tent.struck::after { content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 5px; background: #E53935; transform: rotate(-22deg); }
 .tents.lift .tent { animation: tentup .45s ease-out backwards; }
 @keyframes tentup { from { transform: rotateX(85deg); opacity: .3; } }
-.drawn { width: 96px; height: 96px; flex: 0 0 96px; border: 4px solid #D32F2F; border-radius: 50%; color: #D32F2F; display: flex; align-items: center; justify-content: center; font: 900 60px 'Comic Sans MS', 'Segoe Print', cursive; }
-.drawn.small { width: 64px; height: 64px; flex-basis: 64px; font-size: 40px; }
+.letter { flex: none; width: 84px; height: 78px; margin-bottom: 6px; border: 2px solid #fff; border-radius: 20px; background: var(--game); color: var(--ink); box-shadow: 0 6px 0 #150C33; display: flex; align-items: center; justify-content: center; font: 54px/1 Lilita, sans-serif; }
+.letter.small { width: 62px; height: 58px; font-size: 40px; }
 .row.center { justify-content: center; gap: 16px; }
-.sheet { border-left: 2px solid #D32F2F99; padding-left: 8px; display: flex; flex-direction: column; gap: 6px; }
-.sheet label, .sheet .field { background: transparent; }
-.sheet label { gap: 0; font-size: 14px; }
-.sheet .line:disabled { opacity: 1; }
-.sheet input { min-height: 40px; padding: 2px 6px; background: transparent; border: 0; border-bottom: 1.5px solid #3D7BD9aa; border-radius: 0; color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
-.sheet .line { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 10px; background: none; border: 0; border-bottom: 1.5px solid #3D7BD955; border-radius: 0; padding: 0 4px; color: var(--text); text-align: left; }
-.sheet .line .ptoken { width: 28px; height: 28px; font-size: 14px; }
-.sheet .line .said { flex: 1; display: flex; flex-direction: column; }
-.sheet .line b { color: #1F3F9E; font: bold 22px 'Comic Sans MS', 'Segoe Print', cursive; }
-.sheet .line small { color: var(--soft); }
-.sheet .line.struck b { text-decoration: line-through; text-decoration-color: #D32F2F; }
-.sheet .line.struck small { color: #D32F2F; }
-.sheet .line i { width: 44px; height: 44px; border: 2.5px solid #D32F2F; border-radius: 50%; color: #D32F2F; font: 900 22px 'Comic Sans MS', cursive; font-style: normal; display: flex; align-items: center; justify-content: center; }
-.sheet.many { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-.sheet.many .line { min-height: 48px; } .sheet.many .line .said b { font-size: 17px; } .sheet.many .line i { width: 36px; height: 36px; font-size: 18px; }
+.todo { display: flex; flex-direction: column; gap: 8px; }
+.said { display: grid; gap: 10px 8px; }
+.said.many { grid-template-columns: 1fr 1fr; }
+.said button { min-height: 58px; padding: 6px 12px; border: 2px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 4px 0 var(--canto); display: flex; align-items: center; gap: 10px; text-align: left; }
+.said button:disabled { opacity: 1; }
+.said span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.said b { font: 21px/1.2 Lilita, sans-serif; }
+.said small { color: var(--soft); font-weight: 500; font-size: 13px; }
+.said i { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--strong-panel); color: #fff; display: flex; align-items: center; justify-content: center; font: 21px Lilita, sans-serif; }
+.said .p10 { background: #3FCF9B; color: var(--ink); } .said .p5 { background: #FFCB3D; color: var(--ink); }
+.said .struck { border-color: #C93B47; } .said .struck b { text-decoration: line-through; } .said .struck small { color: #FF9C92; }
+.said.many button { padding: 6px 8px; gap: 6px; } .said.many b { font-size: 17px; } .said.many i { width: 32px; height: 32px; font-size: 17px; } .said.many .ptoken { width: 24px; height: 24px; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .answers.many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .answers.crowd { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -516,7 +532,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .signal .red { background: #FF4D4D; box-shadow: 0 0 24px 6px #FF4D4D88; } .signal .amber { background: #FFB6272e; } .signal .green { background: #3FD37A2e; }
 .signal.go .red { background: #FF4D4D2e; box-shadow: none; } .signal.go .green { background: #3FD37A; box-shadow: 0 0 24px 6px #3FD37A88; }
 .signal b { font-size: 36px; font-weight: 900; } .signal.go b { color: #3FD37A; }
-.stopwatch { align-self: center; width: min(80%, 360px); background: none; border: 0; padding: 0; min-height: 0; }
+.stopwatch { align-self: center; width: min(100%, 400px, max(200px, calc(100dvh - 330px))); background: none; border: 0; padding: 0; min-height: 0; }
 .stopwatch svg { display: block; width: 100%; }
 .shredder { position: relative; flex: 1 1 0; min-height: 240px; max-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 .shredder .prize { position: absolute; top: calc(10% + var(--sink)); left: 50%; transform: translateX(calc(-50% + var(--shake))); width: 43%; height: 36%; background: #FFCB3D; border: 3px solid var(--ink); border-radius: 12px; color: var(--ink); font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
@@ -539,7 +555,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .corro .marks { position: absolute; top: -10%; display: flex; }
 .corro .marks i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin: 0 -1px; }
 .corro .name { font-size: 12px; max-width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-.corro .me .name { font-weight: 900; color: var(--primary); }
+.corro .me .name { font-weight: 900; }
 .corro .chair .sits { position: absolute; width: 52%; height: 52%; }
 .corro .out .sits { opacity: .45; }
 .wheel { position: relative; align-self: center; margin-top: 12px; flex: 1 1 0; min-height: 130px; max-height: min(440px, 94vw); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -552,7 +568,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .scores { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .scores h3 { margin: 0; font-size: 16px; color: var(--soft); }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--strong-panel) 70%, transparent); }
+.chip { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--line); }
 .chips button { width: auto; min-height: 42px; padding: 6px 16px; border-radius: 99px; }
 .chips .rest, .folded .chip.extra { display: none; }
 .folded .chips .rest { display: inline-flex; }
@@ -573,9 +589,11 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .place .ptoken { width: 52px; height: 52px; font-size: 26px; }
 .place.p1 .ptoken { width: 64px; height: 64px; font-size: 32px; }
 .place .crown { font-size: 24px; }
+.place .whole { width: 48px; height: 64px; image-rendering: pixelated; }
+.place.p1 .whole { width: 72px; height: 96px; }
 .place b { margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .place small { color: var(--soft); }
-.place i { font: 28px Lilita, sans-serif; color: var(--ink); width: 100%; margin-top: 6px; border-radius: 10px 10px 0 0; padding-top: 2px; animation: rise .7s ease-out; transform-origin: bottom; }
+.place i { font: 28px Lilita, sans-serif; color: var(--ink); width: 100%; margin-top: 6px; border: 2px solid #2B2036; border-bottom: 0; border-radius: 8px 8px 0 0; padding-top: 2px; animation: rise .7s ease-out; transform-origin: bottom; box-shadow: inset 0 9px 0 #ffffff8c; }
 .place.p1 i { height: 96px; background: #FFCB3D; }
 .place.p2 i { height: 66px; background: #D9DEE8; }
 .place.p3 i { height: 44px; background: #E8A86B; }
@@ -584,7 +602,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .card { background: #FFFCF3; color: var(--ink); border: 7px solid var(--game); box-shadow: 0 3px 10px #0003; }
 .card.small { padding: 10px 12px; } .card.small .big { font-size: 21px; }
 .card.quiet { background: #FFFCF3; color: var(--ink); border-color: var(--strong-panel); }
-.card .sub, .card p { color: #5E5646; }
+.card .sub, .card p { color: #5B5478; }
 /* Cartas de baraja. --w es el ancho. */
 .cards { display: flex; justify-content: center; gap: 6px; }
 .pc { --w: 96px; position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.4); border-radius: calc(var(--w) * .09); background: #FFFCF3; color: var(--ink);
@@ -707,7 +725,7 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .cell.keys.chosen { background: var(--primary); color: var(--on-primary); }
 .cell.deck { background: #FFFBF0; color: var(--ink); border: 0; box-shadow: 0 3px 0 #B9B2A0; border-radius: 6px; }
 .cell.deck.back { background: repeating-linear-gradient(45deg, #C8423C 0 6px, #9E2B27 6px 12px); color: #fff; box-shadow: 0 3px 0 #6E1A1A; }
-.cell.deck.chosen { background: var(--primary); color: var(--on-primary); }
+.cell.deck.chosen { background: #63BDFF; box-shadow: 0 3px 0 #2F7AB8; }
 .cell.deck.missed, .cell.deck.wrong { background: #E8857F; }
 .suitcase { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .suitcase i { position: relative; flex: none; width: 96px; height: 54px; margin-top: 18px; border-radius: 8px; box-shadow: 0 10px 8px -6px #0008; --strap: linear-gradient(#5E3B19 16%, #E8C04A 16% 32%, #5E3B19 32%); background: var(--strap) 20px 0 / 9px 100% no-repeat, var(--strap) 67px 0 / 9px 100% no-repeat, linear-gradient(#A8733D, #8A5A2B); }
@@ -718,11 +736,16 @@ button.play { background: var(--strong-panel); border: 0; color: var(--text); }
 .siren i { width: 64px; height: 32px; border-radius: 42px 42px 0 0; background: radial-gradient(circle at 50% 100%, #FFB3AD, #FF3B30 70%); border-bottom: 12px solid #3A3F48; box-shadow: 0 0 40px 18px #FF3B3066; animation: siren .38s ease-in-out infinite alternate; }
 @keyframes siren { from { opacity: .55; box-shadow: 0 0 10px 4px #FF3B3033; } to { opacity: 1; box-shadow: 0 0 44px 20px #FF3B3077; } }
 @media (prefers-reduced-motion: reduce) { .siren i { animation: none; } }
-.secret { margin: 4px 12px; padding: 10px 14px; background: #FFF1A8; border-radius: 3px; color: #1F2A6B; box-shadow: 0 3px 6px #0004; text-align: left; }
-.secret.mine { transform: rotate(-1.5deg); }
-.secret small { display: block; color: #7A5A00; font-weight: bold; font-size: 13px; }
-.secret span { font: italic bold 20px 'Comic Sans MS', 'Segoe Print', cursive; }
-.secret:not(.mine) span { font-size: 17px; white-space: pre-line; }
+.result { border-color: #FFCB3D; }
+.secret { padding: 10px 14px; text-align: left; white-space: pre-line; }
+.secret small { display: block; color: var(--heading); font: 14px/1.4 Lilita, sans-serif; }
+.secret.mine { display: flex; align-items: center; justify-content: center; background: none; border: 0; box-shadow: none; padding: 12px 0; margin: 0; }
+@media (max-height: 640px) { .secret.mine { padding: 0; } }
+.secret.mine i { font: 36px/1 system-ui; }
+.secret.mine small { color: #5E5646; }
+.secret.mine span { text-wrap: balance; font-size: 17px; font-weight: 600; }
+.result { padding: 12px 16px; text-align: center; }
+.result b { display: block; color: #FFCB3D; font: 44px/1.15 Lilita, sans-serif; }
 .cell.plate { background: linear-gradient(#E4E8ED, #AEB6C0); color: var(--ink); border: 0; padding: 4px; gap: 0; line-height: 1.2; }
 .cell.radar { background: #072A1B; color: #8CFFB9; border: 1px solid #2E8F5E; }
 button.cell.radar { border: 2px solid #8CFFB9; }
@@ -760,7 +783,7 @@ button.seated { background: none; color: inherit; font: inherit; min-height: 0; 
 .seated.rack .ptoken { top: 12px; width: 26px; height: 26px; }
 .seated.out .ptoken { filter: saturate(.3); }
 .seated .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; }
-.seated.me .name { font-weight: 900; color: var(--primary); }
+.seated.me .name { font-weight: 900; }
 .seated small { color: var(--soft); font-size: 12px; white-space: nowrap; }
 .numbered { position: relative; width: 48px; height: 62px; margin: 6px 0; border: 3px solid; border-radius: 6px; background: #FFFCF3; color: var(--ink); box-shadow: 0 2px 4px #0005; display: flex; align-items: center; justify-content: center; font: 30px Lilita, sans-serif; }
 .numbered i { position: absolute; right: 4px; top: 1px; font: 900 15px system-ui, sans-serif; color: #D32F2F; }
@@ -781,7 +804,7 @@ button.seated { background: none; color: inherit; font: inherit; min-height: 0; 
 .pile .whose { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
 .pile .ptoken { width: 22px; height: 22px; font-size: 12px; }
 .pile .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pile.me .name { font-weight: 900; color: var(--primary); }
+.pile.me .name { font-weight: 900; }
 .heap { position: relative; display: block; height: 62px; }
 .heap .pc { position: absolute; top: 0; left: calc(var(--i) * min(48px, (100% - 44px) / var(--n))); }
 /* La carpeta de El detective. */
@@ -818,7 +841,7 @@ button.seated { background: none; color: inherit; font: inherit; min-height: 0; 
 <script>
 'use strict'
 // Textos y juegos de la aplicación, que rellena el móvil anfitrión.
-const { t, games, codes, pens, ideas, limits, version, icons, party, looks, lands, sounds, pixels } = /*DATA*/null
+const { t, games, codes, pens, swatches, ideas, limits, version, icons, party, looks, lands, sounds, pixels } = /*DATA*/null
 
 // ——— Pantalla: se describe con h() y solo se cambia lo que haya variado, para no perder lo que se escribe. ———
 
@@ -1089,9 +1112,10 @@ const lookOf = name => {
   const person = personOf(name) || personOf(name.split(' + ')[0])
   return person && validLook(person.avatar) ? person.avatar : PLAIN_LOOK
 }
+const photoOf = name => photos[(personOf(name) || personOf(name.split(' + ')[0]) || {}).photo]
 const portraitUrl = name => {
-  const photo = (personOf(name) || personOf(name.split(' + ')[0]) || {}).photo
-  return photos[photo] ? 'data:image/jpeg;base64,' + photos[photo] : avatarUrl(lookOf(name))
+  const photo = photoOf(name)
+  return photo ? 'data:image/jpeg;base64,' + photo : avatarUrl(lookOf(name))
 }
 /** La ficha redonda de una persona, con su color y su cara. */
 const face = (name, color, extra) => h('span', { class: 'ptoken' + (extra ? ' ' + extra : ''), style: `background:${color}` }, h('img', { src: portraitUrl(name), alt: '' }))
@@ -1335,6 +1359,7 @@ function profileScreen() {
   const choose = (label, src, chosen, onclick, disabled) => h('button', { class: chosen ? 'photo chosen' : 'photo', onclick, disabled, 'aria-pressed': String(chosen) }, src ? h('img', { src, alt: '' }) : h('span', null, '𝕏'), label)
   return {
     title: t.profile_title,
+    whole: true,
     content: [
       h('button', { class: 'figure', onclick: () => { editing = 'avatar'; render() } }, h('img', { src: avatarUrl(profile.avatar, true), alt: '' }), h('span', null, t.profile_edit_avatar)),
       nameField(),
@@ -1606,20 +1631,30 @@ function countdown(key, total) {
 let ticking = false
 setInterval(() => { if (ticking) render() }, 250)
 
-// ——— Dibujos: trazos [color, x, y, x, y…] con puntos de 0 a 1000. ———
+// ——— Dibujos: trazos [lápiz, x, y, x, y…] con puntos de 0 a 1000. ———
+
+// El lápiz es un color de pens o, si es a medida, lleva en un número el color, el grosor y si es subrayador. Igual que penOf en la app.
+const CUSTOM = 1 << 27, MARKER = 1 << 26, PEN_WIDTHS = [0.007, 0.014, 0.032, 0.07]
+const penOf = (color, width = 1, marker = false) => CUSTOM | (marker ? MARKER : 0) | width << 24 | parseInt(color.slice(1), 16)
+const penLook = pen => pen < CUSTOM ? { color: pens[pen].color, width: 1, marker: false }
+  : { color: '#' + (pen & 0xFFFFFF).toString(16).padStart(6, '0'), width: pen >> 24 & 3, marker: !!(pen & MARKER) }
+const DEFAULT_PEN = penOf(swatches.colors[0].color), ERASER = penOf('#fffcf3', 3)
 
 function paint(canvas, strokes) {
   const c = canvas.getContext('2d')
   c.clearRect(0, 0, 800, 800)
-  c.lineWidth = 11.2
   c.lineCap = c.lineJoin = 'round'
   for (const [color, ...points] of strokes) {
-    c.strokeStyle = pens[color].color
+    const look = penLook(color)
+    c.strokeStyle = look.color
+    c.lineWidth = 800 * PEN_WIDTHS[look.width] * (look.marker ? 1.8 : 1)
+    c.globalAlpha = look.marker ? 0.4 : 1
     c.beginPath()
     c.moveTo(points[0] * 0.8, points[1] * 0.8)
     for (let i = 2; i < points.length; i += 2) c.lineTo(points[i] * 0.8, points[i + 1] * 0.8)
     c.stroke()
   }
+  c.globalAlpha = 1
 }
 
 /** Lienzo. Con onStroke se puede dibujar con el color pen. */
@@ -1669,9 +1704,22 @@ function pad(strokes, pen, onStroke, small) {
   return h('div', { class: 'sketch' + (small ? small === true ? ' small' : ' ' + small : ''), key: small ? 'small' : 'full' }, h('canvas', props))
 }
 
-const penPicker = () => h('div', { class: 'pens' }, pens.filter(it => it.name).map((it, i) => h('button', {
-  class: read('pen', 0) === i ? 'chosen' : '', style: `--pen:${it.color}`, 'aria-label': it.name, 'aria-pressed': String(read('pen', 0) === i), onclick: () => write('pen', i),
-})))
+/** Colores, grosores, subrayador, goma y deshacer. */
+function penPicker(undo) {
+  const pen = read('pen', DEFAULT_PEN), last = read('lastPen', DEFAULT_PEN), now = penLook(last), erasing = pen === ERASER
+  const own = !swatches.colors.some(it => it.color.toLowerCase() === now.color)
+  const take = change => { const next = { ...now, ...change }, value = penOf(next.color, next.width, next.marker); boxes[scope + 'lastPen'] = value; write('pen', value) }
+  const tool = (label, chosen, onclick, ...drawing) => h('button', { class: chosen ? 'chosen' : '', 'aria-label': label, 'aria-pressed': chosen == null ? null : String(chosen), disabled: !onclick, onclick }, drawing)
+  const art = (...children) => h('svg', { viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': 'true' }, children)
+  return h('div', null,
+    h('div', { class: 'pens' }, swatches.colors.map(it => h('button', { class: !erasing && it.color.toLowerCase() === now.color ? 'chosen' : '', style: `--pen:${it.color}`, 'aria-label': it.name, onclick: () => take({ color: it.color }) }, h('i'))),
+      h('label', { class: 'own' + (own && !erasing ? ' chosen' : ''), style: `--pen:${own ? now.color : '#fff'}` }, h('i'), h('input', { type: 'color', 'aria-label': swatches.own, value: now.color, onchange: e => take({ color: e.target.value }) }))),
+    h('div', { class: 'tools' },
+      swatches.widths.map((name, i) => tool(name, !erasing && now.width === i, () => take({ width: i }), h('i', { style: `width:${6 + i * 5}px;height:${6 + i * 5}px` }))),
+      tool(t.pen_marker, !erasing && now.marker, () => take({ marker: !now.marker }), art(h('rect', { x: 7, y: 0, width: 9, height: 12, rx: 2, transform: 'rotate(30 12 8)', fill: 'currentColor' }), h('rect', { x: 1, y: 17, width: 22, height: 7, rx: 3, fill: 'currentColor', opacity: 0.45 }))),
+      tool(t.pen_eraser, erasing, () => write('pen', erasing ? last : ERASER), art(h('g', { transform: 'rotate(-35 12 12)' }, h('rect', { x: 1, y: 6, width: 22, height: 12, rx: 3, fill: 'currentColor' }), h('rect', { x: 1, y: 6, width: 10, height: 12, rx: 3, fill: '#F07FB5' })))),
+      tool(t.undo, null, undo, art(h('path', { d: 'M5 13A7 7 0 1 1 9 19', fill: 'none', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round' }), h('path', { d: 'M0 11H10L5 17Z', fill: 'currentColor' })))))
+}
 
 const NO_STROKES = []
 
@@ -2294,6 +2342,19 @@ function drives(game) {
 }
 
 /** Un rectángulo con las esquinas redondas. No todos los navegadores traen roundRect. */
+/** Estrellas y montes muy suaves detrás de las partidas. Igual que en Estilo.kt. */
+function paintHills() {
+  const w = Math.ceil(innerWidth / 2.5), h = Math.ceil(innerHeight / 2.5), canvas = Object.assign(document.createElement('canvas'), { width: w, height: h }), c = canvas.getContext('2d')
+  for (let i = 0; i < 46; i++) { c.fillStyle = `rgba(255,255,255,${0.1 + i % 4 * 0.09})`; c.fillRect((i * 61 + i * i * 7) % w, (i * 37 + i * i * 3) % (h >> 1), 1, 1) }
+  ;['#2B1A63', '#201250', '#180D3D'].forEach((tone, k) => {
+    c.fillStyle = tone
+    for (let x = 0; x < w; x++) { const up = Math.floor(h * (0.3 - k * 0.075) + Math.sin(x * (0.035 + k * 0.013) + k * 2.1) * 9 + Math.sin(x * 0.11 + k) * 2.5); c.fillRect(x, h - up, 1, up) }
+  })
+  document.documentElement.style.setProperty('--montes', `url(${canvas.toDataURL()})`)
+}
+paintHills()
+addEventListener('resize', paintHills)
+
 function rounded(c, x, y, width, height, r) {
   c.moveTo(x + r, y)
   for (const [a, b, d, e] of [[x + width, y, x + width, y + height], [x + width, y + height, x, y + height], [x, y + height, x, y], [x, y, x + width, y]]) c.arcTo(a, b, d, e, r)
@@ -2309,6 +2370,20 @@ function paintIsland(canvas) {
   if (!ground) return
   c.imageSmoothingEnabled = zoom < 1
   c.drawImage(ground, screenX(0), screenY(0), land.ancho * zoom, land.alto * zoom)
+  // Si el mapa no llena el hueco sigue en espejo y se va oscureciendo, para que no quede un marco.
+  const x0 = screenX(0), y0 = screenY(0), x1 = screenX(land.ancho), y1 = screenY(land.alto)
+  const beyond = (x, y, w, h, flipX, flipY, from, to) => {
+    if (w < 1 || h < 1) return
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip()
+    c.translate(flipX ?? 0, flipY ?? 0); c.scale(flipX == null ? 1 : -1, flipY == null ? 1 : -1); c.translate(-(flipX ?? 0), -(flipY ?? 0))
+    c.drawImage(ground, x0, y0, x1 - x0, y1 - y0); c.restore()
+    const veil = c.createLinearGradient(...from, ...to); veil.addColorStop(0, '#150C3359'); veil.addColorStop(1, '#150C33')
+    c.fillStyle = veil; c.fillRect(x, y, w, h)
+  }
+  beyond(0, 0, width, y0, null, y0, [0, y0], [0, 0])
+  beyond(0, y1, width, height - y1, null, y1, [0, y1], [0, height])
+  beyond(0, Math.max(0, y0), x0, Math.min(height, y1) - Math.max(0, y0), x0, null, [x0, 0], [0, 0])
+  beyond(x1, Math.max(0, y0), width - x1, Math.min(height, y1) - Math.max(0, y0), x1, null, [x1, 0], [width, 0])
   c.imageSmoothingEnabled = false
 
   /** Un dibujo con los pies en el punto dado, levantado lift píxeles. Los fotogramas de una misma pieza se colocan con el sitio del primero, base. */
@@ -2584,6 +2659,9 @@ function mapScreen(game, view) {
   const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), event = game.phase === 'EVENT' && !notice, moving = event || game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
   Object.assign(sceneOf(game), { game, signs: view.signs, danger: view.danger, landings: view.landings, acts: view.acts, whole: whole && !moving, fresh: true })
   everyone = sideRows(game)
+  // Sigue puesto hasta que lo cierre cada uno, aunque ya haya tirado alguien.
+  if (game.turn === 0 && game.moves === 0 && read('tides') === undefined) boxes[scope + 'tides'] = view.map.tides
+  tides = read('tides')
   const round = Math.floor(game.turn / game.sides.length) + 1
   return {
     // La pantalla es siempre la misma, para que la cámara no dé saltos.
@@ -2591,7 +2669,7 @@ function mapScreen(game, view) {
     bar: sideBar(game),
     content: [h('div', { class: 'island' },
       h('canvas', { key: 'island', role: 'img', 'aria-label': t.esmorga_board, after: animate }),
-      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom flat' }), !whole && !notice && h('div', { class: 'pills' }, [round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds), view.map.status].filter(it => it).map(it => h('span', null, pixelated(it)))),
+      !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom flat', icon: 'lupa' }), !whole && !notice && h('div', { class: 'pills' }, [round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds), view.map.status].filter(it => it).map(it => h('span', null, pixelated(it)))),
       (event || !moving && !whole) && mapCard(view.map),
       game.phase === 'PRIZE' && starMoment(game, view),
       notice && h('div', { class: 'notice', key: notice, role: 'alert' }, h('div', null, icon('WHISTLE', 64), h('b', null, game.phase === 'GAME' ? t.esmorga_round_game : t.esmorga_over))))],
@@ -3055,21 +3133,21 @@ function turnWheel(el, it, rest, sweep) {
 }
 
 /** Todos en corro alrededor de [center]: casas, sillas alrededor de una mesa u ovejas. Igual que Ring en la app. */
-function corro(seats, shape, lit, center) {
+function corro(seats, shape, lit, center, pixel) {
   const count = Math.max(1, seats.length)
   const seat = Math.min(20, 62 * Math.sin(Math.PI / count))
   const radius = 50 - seat * 0.78
-  const ground = { HOUSE: radius + seat * 0.15, CHAIR: radius - seat * 0.55, SHEEP: radius - seat * 0.6 }[shape]
+  const ground = { HOUSE: radius + seat * 0.15, CHAIR: radius - seat * 0.75, SHEEP: radius + seat * 0.76 }[shape]
   const middle = (radius - seat * 0.7) * 2
-  return h('div', { class: 'corro ' + shape.toLowerCase() },
-    h('div', { class: 'ground', style: `left:${50 - ground}%;top:${50 - ground}%;width:${ground * 2}%;height:${ground * 2}%` }),
+  return h('div', { class: 'corro ' + shape.toLowerCase() + (pixel ? ' pixel' : '') },
+    h('div', { class: 'ground', style: `left:${50 - ground}%;top:${50 - ground}%;width:${ground * 2}%;height:${ground * 2}%` }, shape === 'SHEEP' ? meadow() : pixel && h('img', { src: pixelTable(), alt: '' })),
     h('div', { class: 'middle', style: `width:${middle}%;height:${middle}%` }, center),
     seats.map((it, i) => {
       const angle = -Math.PI / 2 + 2 * Math.PI * i / count
       const style = `left:${50 + radius * Math.cos(angle)}%;top:${50 + radius * Math.sin(angle)}%;width:${seat}%`
       return h(it.onclick ? 'button' : 'div', { key: i, class: ['seat', shape.toLowerCase(), it.out && 'out', it.me && 'me', it.chosen && 'chosen'].filter(Boolean).join(' '), style, onclick: it.onclick, role: it.onclick ? null : 'img', 'aria-label': it.says, 'aria-pressed': it.onclick ? String(!!it.chosen) : null },
         h('span', { class: 'shape', 'aria-hidden': 'true' }, seatDrawing(shape, it, lit), shape === 'CHAIR' && h('img', { class: 'sits', src: portraitUrl(it.name), alt: '' }),
-          it.tag && h('span', { class: 'tag' }, it.tag), it.check && h('span', { class: 'check' }, '✓'),
+          it.tag && (pixel ? pixelTag(it.tag) : h('span', { class: 'tag' }, it.tag)), it.check && h('span', { class: 'check' }, '✓'),
           it.marks && it.marks.length > 0 && h('span', { class: 'marks' }, it.marks.map(color => h('i', { style: `background:${color}` })))),
         h('span', { class: 'name', 'aria-hidden': 'true' }, it.name))
     }))
@@ -3084,15 +3162,59 @@ function tableCard(front, sub) {
 const skyDrawing = night => h('svg', { class: 'sky', viewBox: '-50 -50 100 100', 'aria-hidden': 'true' }, night
   ? [h('circle', { r: 45, fill: '#FFF2B833' }), h('path', { d: 'M8 -28A30 30 0 1 0 22 18A26 26 0 1 1 8 -28Z', fill: '#FFF2B8' }), [[-39, -36], [41, 30], [-30, 41], [35, -44]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 2, fill: '#FFF2B8' }))]
   : [Array.from({ length: 12 }, (_, i) => h('path', { d: 'M0 -29V-39', stroke: '#FFCB3D', 'stroke-width': 3.5, transform: `rotate(${i * 30})` })), h('circle', { r: 27, fill: '#FFE08A44' }), h('circle', { r: 22, fill: '#FFCB3D' })])
+/** Un claro de hierba con sus flores. */
+const meadow = () => h('svg', { viewBox: '-100 -100 200 200' }, Array.from({ length: 14 }, (_, i) => {
+  const angle = i * 2.4, far = Math.sqrt((i + 0.5) / 14) * 92, x = far * Math.cos(angle), y = far * Math.sin(angle)
+  return i % 3 ? h('path', { d: `M${x} ${y}l-2.2 -4.5M${x} ${y}l0 -4.5M${x} ${y}l2.2 -4.5`, stroke: '#6CC46A', 'stroke-width': 1.1, 'stroke-linecap': 'round' })
+    : [Array.from({ length: 5 }, (_, petal) => h('circle', { cx: x + 2 * Math.cos(petal * 1.257), cy: y + 2 * Math.sin(petal * 1.257), r: 1.6, fill: '#FFF4D6' })), h('circle', { cx: x, cy: y, r: 1.3, fill: '#FFCB3D' })]
+}))
+const pixelArt = {}
+function pixelCanvas(key, side, draw) {
+  if (pixelArt[key]) return pixelArt[key]
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = side
+  const c = canvas.getContext('2d')
+  draw(c)
+  // Sin bordes a medio pintar, que se verían borrosos al ampliarlo.
+  const image = c.getImageData(0, 0, side, side)
+  for (let i = 3; i < image.data.length; i += 4) image.data[i] = image.data[i] > 110 ? 255 : 0
+  c.putImageData(image, 0, 0)
+  return pixelArt[key] = canvas.toDataURL()
+}
+/** Un emoji y la mesa de Patata caliente, a píxeles como en la app. */
+const pixelEmoji = (emoji, side) => pixelCanvas(emoji + side, side, c => {
+  c.textAlign = 'center'
+  c.textBaseline = 'middle'
+  c.font = `${side * 0.8}px system-ui, sans-serif`
+  c.fillText(emoji, side / 2, side * 0.55)
+})
+const pixelTable = () => pixelCanvas('table', 72, c => {
+  for (const [r, color] of [[36, '#5A3418'], [34, '#7A4B26'], [28, '#8A562D'], [21, '#9A6335'], [13, '#A8703F']]) { c.fillStyle = color; c.beginPath(); c.arc(36, 36, r, 0, 7); c.fill() }
+})
+const pixelTag = tag => {
+  const emoji = tag.replace(/\d+$/, '')
+  return h('span', { class: 'tag pixtag' }, h('img', { src: pixelEmoji(emoji, 24), alt: '', style: 'width:32px' }), tag.slice(emoji.length))
+}
 function seatDrawing(shape, it, lit) {
   const svg = (...children) => h('svg', { viewBox: '0 0 100 100' }, children)
   if (shape === 'CHAIR') return svg(h('circle', { cx: 50, cy: 53, r: 46, fill: '#0005' }), h('circle', { cx: 50, cy: 50, r: 46, fill: it.color, stroke: '#1B1240', 'stroke-width': 4 }))
   if (shape === 'SHEEP') {
-    const wool = it.black ? '#2A2730' : '#F7F4EE', edge = it.black ? '#55505E' : '#CFC8BC'
-    return svg([32, 44, 58, 70].map(x => h('rect', { x: x - 3, y: 70, width: 6, height: 22, fill: '#2A2730' })),
-      [[30, 50], [45, 40], [62, 42], [72, 56], [52, 62], [34, 64]].map(([x, y]) => h('circle', { cx: x, cy: y, r: 17, fill: wool, stroke: edge, 'stroke-width': 2 })),
-      h('ellipse', { cx: 19, cy: 46, rx: 13, ry: 12, fill: '#3A3540' }), h('circle', { cx: 14, cy: 43, r: 3, fill: '#fff' }),
-      h('circle', { cx: 30, cy: 60, r: 8, fill: it.color, stroke: '#1B1240', 'stroke-width': 2 }))
+    const [wool, shade, skin, mouth] = it.black ? ['#4A4458', '#2F2A3B', '#241F2E', '#8A7FA3'] : ['#FFFBF2', '#D9D2E6', '#F2C9AE', '#9C5B52'], ink = '#1B1240'
+    const oval = (cx, cy, rx, ry, fill, extra) => h('ellipse', { cx, cy, rx, ry, fill, ...extra })
+    // Primero los rizos con borde y luego sin él, para que solo asome por fuera.
+    const curls = (cx, cy, rx, ry, r, count) => [ink, wool].map((fill, i) => [oval(cx, cy, rx, ry, fill), Array.from({ length: count }, (_, k) => {
+      const angle = 2 * Math.PI * k / count
+      return h('circle', { cx: cx + rx * Math.cos(angle), cy: cy + ry * Math.sin(angle), r: r + (i ? 0 : 3.5), fill })
+    })])
+    return svg(oval(53, 93, 37, 5, '#0004'),
+      [38, 50, 68, 80].map(x => [h('path', { d: `M${x} 70V91`, stroke: ink, 'stroke-width': 10, 'stroke-linecap': 'round' }), h('path', { d: `M${x} 70V88`, stroke: skin, 'stroke-width': 4.5, 'stroke-linecap': 'round' })]),
+      curls(58, 52, 27, 20, 11.5, 10),
+      [[52, 42], [70, 46], [58, 60], [76, 62]].map(([x, y]) => h('path', { d: `M${x - 6} ${y + 2}Q${x} ${y + 9} ${x + 6} ${y + 2}`, fill: 'none', stroke: shade, 'stroke-width': 3.5, 'stroke-linecap': 'round' })),
+      h('circle', { cx: 33, cy: 70, r: 9, fill: it.color, stroke: ink, 'stroke-width': 3 }),
+      oval(24, 46, 14.2, 20.2, skin, { stroke: ink, 'stroke-width': 3.5 }), oval(43, 39.5, 8.2, 4.7, skin, { stroke: ink, 'stroke-width': 3.5, transform: 'rotate(28 42 40)' }),
+      curls(27, 25, 9, 5, 6.5, 6),
+      [17, 29].map(x => [h('circle', { cx: x, cy: 42, r: 4.5, fill: '#fff' }), h('circle', { cx: x - 0.8, cy: 42.5, r: 2.5, fill: ink })]),
+      h('path', { d: 'M18 55Q22 60 27 55', fill: 'none', stroke: mouth, 'stroke-width': 2.8, 'stroke-linecap': 'round' }))
   }
   const paint = it.out ? '#9AA0AA' : it.color
   return svg(h('rect', { x: 64, y: 12, width: 10, height: 22, fill: '#5A3A22' }),
@@ -3529,7 +3651,6 @@ function blocks(view) {
   return {
     step: view.step,
     turn,
-    look: view.look,
     content: ['left' in view && seconds(view.left), (shown.ui.length || !frames.length ? shown : frames[frames.length - 1]).ui.map(paint)],
     actions: [
       pairButtons(shown.actions).map(row => {
@@ -3598,26 +3719,25 @@ const drawn = {
   signal: (it, act) => h('button', { class: 'signal' + (it.green ? ' go' : ''), onclick: () => act(it.act), 'aria-label': it.green ? '¡YA! Toca' : 'Espera, todavía no toques' },
     h('span', { class: 'housing' }, h('i', { class: 'red' }), h('i', { class: 'amber' }), h('i', { class: 'green' })), h('b', null, it.green ? '¡YA!' : 'Espera…')),
   stopwatch: (it, act) => {
-    const point = (tick, r) => [50 + r * Math.sin(tick * Math.PI / 6), 54 - r * Math.cos(tick * Math.PI / 6)]
+    const number = (x, y, size, fill, text) => h('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': size, 'font-family': 'Lilita, sans-serif', fill }, text)
     return h(it.act ? 'button' : 'div', { class: 'stopwatch', onclick: it.act && (() => act(it.act)), role: it.act ? null : 'img', 'aria-label': it.second >= 0 ? `Segundo ${it.second} de ${it.target}` : `¿En qué segundo vas? Para en el ${it.target}` },
       h('svg', { viewBox: '0 0 100 100' },
-        h('rect', { x: 44, y: 4, width: 12, height: 8, rx: 2, fill: '#B8C2CF' }), h('circle', { cx: 50, cy: 54, r: 44, fill: '#B8C2CF' }), h('circle', { cx: 50, cy: 54, r: 40, fill: '#FFFCF3' }),
+        h('rect', { x: 47, y: 5.5, width: 6, height: 9, rx: 2, fill: '#FFCB3D', transform: 'rotate(38 50 55.5)' }), h('rect', { x: 43.4, y: 2.7, width: 13.2, height: 7, rx: 2.6, fill: '#FFCB3D' }), h('rect', { x: 46.5, y: 8.8, width: 7, height: 5, fill: '#C98F1E' }),
+        [[57.2, 42.5, '#C98F1E'], [55.5, 42.5, '#FFCB3D'], [55.5, 38.2, '#150C33'], [55.5, 37, '#2D1B66']].map(([cy, radius, fill]) => h('circle', { cx: 50, cy, r: radius, fill })),
         Array.from({ length: 12 }, (_, tick) => {
-          const mark = tick === it.target
-          const [x1, y1] = point(tick, mark ? 29 : 33), [x2, y2] = point(tick, 38), [tx, ty] = point(tick, 24)
-          return h('g', null, h('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: mark ? '#E53935' : '#1B1240', 'stroke-width': mark ? 3 : 1.2 }),
-            h('text', { x: tx, y: ty, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 6, 'font-weight': 700, fill: mark ? '#E53935' : '#1B1240' }, tick))
+          const x = 50 + 30 * Math.sin(tick * Math.PI / 6), y = 55.5 - 30 * Math.cos(tick * Math.PI / 6), mark = tick === it.target
+          return h('g', null, mark && h('circle', { cx: x, cy: y, r: 7.4, fill: '#FFCB3D' }), number(x, y, 10.4, mark ? '#1B1240' : '#fff', tick))
         }),
-        it.second >= 0 ? h('path', { d: 'M50 59L50 22', stroke: '#E53935', 'stroke-width': 2, transform: `rotate(${it.second * 30} 50 54)` })
-          : h('text', { x: 50, y: 56, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 22, 'font-weight': 900, fill: '#1B124040' }, '?'),
-        h('circle', { cx: 50, cy: 54, r: 2.5, fill: '#1B1240' })))
+        it.second >= 0 ? [h('path', { d: 'M50 59.5V36', stroke: '#FF6B5E', 'stroke-width': 3, 'stroke-linecap': 'round', transform: `rotate(${it.second * 30} 50 55.5)` }), h('circle', { cx: 50, cy: 55.5, r: 3.9, fill: '#fff' })]
+          : number(50, 56.5, 31, '#ffffff8c', '?')))
   },
   suitcase: it => h('div', { class: 'suitcase', role: 'img', 'aria-label': 'La maleta. ' + it.text }, h('i', { 'aria-hidden': 'true' }), h('b', null, it.text)),
   siren: () => h('div', { class: 'siren', role: 'img', 'aria-label': 'Suena la alarma' }, h('i')),
-  secret: it => h('div', { class: 'secret' + (it.name ? '' : ' mine'), role: 'note', 'aria-label': (it.name ? it.name + ': ' : 'Tu chivatazo: ') + it.text }, h('small', null, it.name || '🤫 Tu chivatazo'), h('span', null, it.text)),
+  secret: it => h('div', { class: 'secret' + (it.name ? '' : ' mine'), role: 'note', 'aria-label': (it.name ? it.name + ': ' : 'Tu chivatazo: ') + it.text }, it.name ? [h('small', null, it.name), h('span', null, it.text)] : [h('i', { 'aria-hidden': 'true' }, '🤫'), h('div', { class: 'bubble' }, h('small', null, 'Tu chivatazo'), h('span', null, it.text))]),
   shredder: it => h('div', { class: 'shredder' + (it.shredded ? ' done' : ''), role: 'img', 'aria-label': it.shredded ? 'Triturado' : it.prize + ' monedas', style: `--shake:${(it.step % 2 ? -1 : 1) * Math.min(it.step, 30) * 0.35}px;--sink:${Math.min(it.step, 30) * 0.4}px` },
     !it.shredded && h('span', { class: 'prize' }, it.prize + ' 💰'), h('span', { class: 'machine' }, h('i')), it.shredded && h('span', { class: 'strips' })),
-  corro: it => corro(it.people.map(p => ({ ...p, says: [p.name, p.tag].filter(Boolean).join(', ') })), 'CHAIR', false, h('span', { class: 'sky', 'aria-hidden': 'true' }, it.center)),
+  corro: it => corro(it.people.map(p => ({ ...p, says: [p.name, p.tag].filter(Boolean).join(', ') })), 'CHAIR', false, h('img', { src: pixelEmoji(it.center, 36), alt: '', style: 'width:64px' }), true),
+  result: it => h('div', { class: 'result' }, h('b', null, it.text), it.sub),
   scores: it => {
     const podium = it.podium && it.lines.length > 1 && it.lines.some(line => line.place > 0)
     const says = line => `${line.place > 0 ? line.place + '.º ' : ''}${line.text}, ${line.value}`
@@ -3638,7 +3758,7 @@ const drawn = {
       it.title && !podium && h('h3', null, it.title),
       podium && h('div', { class: 'podium' }, order.map(line => h('div', { class: 'place p' + Math.min(3, line.place), role: 'img', 'aria-label': says(line) },
         line.place === 1 && h('span', { class: 'crown' }, pix('ui.corona')),
-        face(line.text, line.color, line.strong && 'me'),
+        photoOf(line.text) ? face(line.text, line.color, line.strong && 'me') : h('img', { class: 'whole', src: avatarUrl(lookOf(line.text), true), alt: '' }),
         h('b', null, line.text), h('small', null, pixelated(line.value)), gain(line), h('i', null, line.place)))),
       h('div', { class: 'chips' }, rest.map(line => chip(line, crowded && !first.includes(line))), crowded && button(`Ver a los ${it.lines.length}`, () => { peeking = true; render() }, { class: 'rest' })))
   },
@@ -3758,26 +3878,17 @@ const drawn = {
   field: (it, act, state) => field(it.label, state.fields[it.id] || '', it.max, value => { state.fields[it.id] = it.number ? value.replace(/\D/g, '') : value }, it.number ? { inputmode: 'numeric' } : {}),
 }
 
-/** La mesa de cada juego, si su pantalla no pide otra. Las mismas que gameLook en la app. */
-const lookFor = name => (games[name] || {}).look
-
 /** Los juegos comunes traen su pantalla descrita, y en un torneo dentro va la de cada prueba. */
 function draw(name, view) {
-  if (view.ui) { const screen = blocks(view); return { ...screen, look: screen.look || lookFor(name) } }
-  if (view.phase !== 'SERIES') return { look: lookFor(name), ...screens[name](view) }
+  if (view.ui) return blocks(view)
+  if (view.phase !== 'SERIES') return screens[name](view)
   scope += view.step + '-'
   const screen = draw(view.game, view.mini)
   return { ...screen, game: view.game, step: [view.step, view.mini.phase, !!view.mini.done, screen.step].join() }
 }
 
-/** Alguien con el móvil en la frente: todos ven la palabra menos esa persona. */
-const forehead = () => h('svg', { class: 'forehead', viewBox: '0 0 100 100', 'aria-hidden': 'true' },
-  h('circle', { cx: 50, cy: 60, r: 39, fill: '#0003' }), h('circle', { cx: 50, cy: 58, r: 38, fill: '#FFCB52' }),
-  [37, 63].map(x => [h('circle', { cx: x, cy: 62, r: 7.5, fill: '#fff' }), h('circle', { cx: x, cy: 58.5, r: 3.6, fill: '#1B1240' })]),
-  [26, 74].map(x => h('circle', { cx: x, cy: 73, r: 5, fill: '#FF7D6E55' })),
-  h('path', { d: 'M39 76Q50 87 61 76', stroke: '#1B1240', 'stroke-width': 2.8, 'stroke-linecap': 'round', fill: 'none' }),
-  h('g', { transform: 'rotate(-4 50 33)' }, h('rect', { x: 19, y: 17, width: 62, height: 31, rx: 4.5, fill: '#1B1240' }), h('rect', { x: 21, y: 19, width: 58, height: 27, rx: 3, fill: '#63BDFF' }),
-    h('text', { x: 50, y: 39.5, 'text-anchor': 'middle', 'font-family': 'Lilita, sans-serif', 'font-size': 19, fill: '#1B1240' }, '¿?')))
+/** Tu personaje con el móvil en la frente: todos ven la palabra menos tú. */
+const forehead = () => h('div', { class: 'forehead', 'aria-hidden': 'true' }, h('img', { src: avatarUrl(profile.avatar), alt: '' }), h('b', null, '¿?'))
 
 /** El dilema, partido en dos mitades: roja y azul. La que va ganando empuja a la otra, como en la app. */
 function dilemma(options, votes, marks, onclick, details) {
@@ -3795,7 +3906,7 @@ const screens = {
       scope = `mini${game.played}-`
       const [name, paint] = { DUEL: ['ESMORGA', duel], QUIZ: ['PREGUNTAS', starQuiz] }[game.phase] || [game.game, mini => draw(game.game, mini)]
       const screen = paint(view.mini)
-      return { ...screen, look: screen.look || lookFor(name), game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
+      return { ...screen, game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }
     }
     const { phase } = game
     if (noticeOf(game)) return mapScreen(game, view)
@@ -3928,8 +4039,7 @@ const screens = {
         step,
         content: [
           hint(f(t.telefono_step, step + 1, steps)), h('div', { class: 'center' }, title(view.prompt.text)),
-          pad(strokes, read('pen', 0), it => write(key, [...read(key, NO_STROKES), it])), penPicker(),
-          button(t.undo, () => write(key, strokes.slice(0, -1)), { class: 'text', disabled: !strokes.length }),
+          pad(strokes, read('pen', DEFAULT_PEN), it => write(key, [...read(key, NO_STROKES), it])), penPicker(strokes.length ? () => write(key, strokes.slice(0, -1)) : null),
         ],
         actions: mainButton(t.done, () => send({ step, strokes }), !strokes.length),
       }
@@ -3947,8 +4057,8 @@ const screens = {
     }
   },
 
-  PREGUNTAS(view) { return { look: 'show', ...quiz(view, view.race) } },
-  GATILLO(view) { return { look: 'show', ...quiz(view, true) } },
+  PREGUNTAS(view) { return quiz(view, view.race) },
+  GATILLO(view) { return quiz(view, true) },
 
   RESPUESTAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
@@ -3991,20 +4101,18 @@ const screens = {
     const flock = answered => corro(view.names.map((_, i) => sheep(i, { check: answered && answered.includes(i) })), 'SHEEP', false, null)
     const lamb = i => h('div', { class: 'lamb' + (i === view.me ? ' me' : '') }, seatDrawing('SHEEP', sheep(i)), h('span', null, view.names[i]))
     const sign = h('h2', { class: 'sign' }, view.question)
-    if (view.phase === 'END') return celebrate(), { look: 'meadow', content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view, true), h('div', { class: 'flock' }, view.names.map((_, i) => lamb(i)))], actions: hostContinues() }
+    if (view.phase === 'END') return celebrate(), { content: [big(view.winner ? f(t.winner, view.winner) : t.tie), scores(view, true), h('div', { class: 'flock' }, view.names.map((_, i) => lamb(i)))], actions: hostContinues() }
     const key = 'answer' + view.round
     const answer = read(key, '')
     // Sin meta es una sola pregunta del Modo Esmorga.
     const top = [view.rounds !== 1 && hint(f(t.round, view.round)), sign]
     if (view.phase === 'WRITE') {
       return {
-        look: 'meadow',
         content: [top, !view.done && [field(t.rebano_answer, answer, 40, it => write(key, it)), hint(view.goal > 0 ? f(t.rebano_help, view.goal) : t.rebano_help_once)], flock(view.answered)],
         actions: !view.done && mainButton(t.done, () => send({ answer }), !answer.trim()),
       }
     }
     return {
-      look: 'meadow',
       content: [
         top,
         // Con muchas respuestas, los corrales van de dos en dos.
@@ -4088,10 +4196,8 @@ const screens = {
       content: [
         countdown(view.turn, limits.dibujaSeconds), view.knows ? big(view.word) : letterSlots(view.word),
         view.draws ? [
-          pad(strokes, read('pen', 0), it => update([...read(key, NO_STROKES), it])), penPicker(),
-          h('div', { class: 'row' },
-            button(t.dibuja_change, () => send({ change: true }), { class: 'text', disabled: strokes.length > 0 }),
-            button(t.undo, () => update(strokes.slice(0, -1)), { class: 'text small', disabled: !strokes.length })),
+          pad(strokes, read('pen', DEFAULT_PEN), it => update([...read(key, NO_STROKES), it])), penPicker(strokes.length ? () => update(strokes.slice(0, -1)) : null),
+          !strokes.length && button(t.dibuja_change, () => send({ change: true }), { class: 'text' }),
         ] : pad(view.strokes, 0, null, 'fit'),
         guessChips(view.guesses),
       ],
@@ -4107,16 +4213,16 @@ const screens = {
   CATEGORIAS(view) {
     if (view.phase === 'END') return { content: result(view), actions: hostContinues() }
     if (view.phase === 'RESULT') return { content: [roundOf(view), scores(view, true)], actions: hostContinues() }
-    // La letra dibujada a rotulador y una hoja de cuaderno, como en la app.
-    const letter = big => h('div', { class: 'drawn' + (big ? '' : ' small'), role: 'heading', 'aria-level': 2 }, view.letter)
+    const letter = big => h('div', { class: 'letter' + (big ? '' : ' small'), role: 'heading', 'aria-level': 2 }, view.letter)
     if (view.phase === 'WRITE') {
       const key = 'draft' + view.round
       const draft = read(key, view.categories.map(() => ''))
       const fits = it => normalized(it).startsWith(view.letter.toLowerCase())
       return {
         content: [
-          letter(true), countdown(view.round, view.seconds),
-          h('div', { class: 'sheet' }, view.categories.map((category, i) => field(category, draft[i], 30, value => {
+          countdown(view.round, view.seconds),
+          h('div', { class: 'row center' }, h('span', { style: 'flex:none' }, letter(true)), h('div', { class: 'center' }, big(f(t.categorias_letter, view.letter)), f(t.categorias_done, draft.filter(fits).length, draft.length))),
+          h('div', { class: 'todo' }, view.categories.map((category, i) => field(category, draft[i], 30, value => {
             const next = draft.map((it, j) => j === i ? value : it)
             send({ draft: next })
             write(key, next)
@@ -4130,10 +4236,10 @@ const screens = {
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
         h('div', { class: 'row center' }, h('span', { style: 'flex:none' }, letter(false)), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
-        h('div', { class: view.answers.length > 8 ? 'sheet many' : 'sheet' }, view.answers.map((it, i) => h('button', { class: 'line' + (it.objections > 0 ? ' struck' : ''), disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
+        h('div', { class: view.answers.length > 8 ? 'said many' : 'said' }, view.answers.map((it, i) => h('button', { class: it.objections > 0 ? 'struck' : '', disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
           face(it.name, party.sides[i % party.sides.length]),
-          h('span', { class: 'said' }, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
-          h('i', null, it.points)))),
+          h('span', null, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
+          h('i', { class: 'p' + it.points }, it.points)))),
       ],
       actions: hostContinues(),
     }
@@ -4350,9 +4456,8 @@ const screens = {
       }), 'HOUSE', night, center)
     }
     if (phase === 'DEAL') {
-      if (view.done) return { look: 'night', content: waiting(view.waiting) }
+      if (view.done) return { content: waiting(view.waiting) }
       return {
-        look: 'night',
         content: [hint(t.room_secret), h('div', { class: 'card flip' }, big(role(view.role)), h('div', { class: 'role', 'aria-hidden': 'true' }, icons[view.role])), hint(t.aldea_role_help[view.role]), mates()],
         actions: mainButton(t.done, () => send({ done: true })),
       }
@@ -4360,7 +4465,6 @@ const screens = {
     if (phase === 'NIGHT') {
       const seen = view.seen
       return {
-        look: 'night',
         step: 'night' + view.night + view.done,
         content: [
           shot,
@@ -4374,7 +4478,6 @@ const screens = {
     }
     if (phase === 'DAWN') {
       return {
-        look: 'meadow',
         content: [
           village(false, sky(false, t.aldea_dawn)), !view.fallen.length && hint(t.aldea_nobody_died),
           view.fallen.map(it => hint(f(t.aldea_died, it.name) + ' ' + f(t.aldea_was, role(it.role)))),
@@ -4383,12 +4486,11 @@ const screens = {
       }
     }
     if (phase === 'HUNTER') {
-      return { look: 'meadow', content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), village(false, h('span', { class: 'sky', 'aria-hidden': 'true' }, '🏹'), { choose: view.shoots })] }
+      return { content: [big(t.aldea_hunter_title), hint(view.shoots ? t.aldea_room_shoot : t.aldea_hunter_help), village(false, h('span', { class: 'sky', 'aria-hidden': 'true' }, '🏹'), { choose: view.shoots })] }
     }
     if (phase === 'DAY') {
       const key = 'role' + view.night
       return {
-        look: 'meadow',
         content: [
           shot, hint(alive ? t.aldea_vote : t.aldea_you_are_out), village(false, sky(false, t.aldea_day), { choose: alive }), hint(t.aldea_debate),
           alive && button(read(key) ? role(view.role) : t.aldea_see_role, () => write(key, !read(key)), { class: 'text' }),
@@ -4398,7 +4500,6 @@ const screens = {
     }
     if (phase === 'OUT') {
       return {
-        look: 'meadow',
         content: [
           !view.fallen.length && big(t.aldea_nobody_out),
           view.fallen.map(it => [big(it.name), hint(f(t.aldea_voted_out, role(it.role)))]),
@@ -4408,7 +4509,6 @@ const screens = {
       }
     }
     return {
-      look: view.villageWins ? 'meadow' : 'night',
       content: [
         celebrate(), big(view.villageWins ? t.aldea_village_wins : t.aldea_wolves_win),
         village(!view.villageWins, h('span', { class: 'sky', 'aria-hidden': 'true' }, view.villageWins ? '🏡' : '🐺'), { roles: true }),
@@ -4461,9 +4561,16 @@ function outside() {
   }
 }
 
+/** Un cartel sobre la partida, con un vecino que lo cuenta. */
+const notice = (key, host, name, content, close) => h('div', { class: 'dialog', key },
+  host && h('img', { class: 'host', src: drawing('map.npc.' + host).url, alt: '' }),
+  h('main', null, h('h2', { class: 'big' }, name), content), h('footer', null, mainButton(t.close, () => { close(); render() })))
+
 let lastStep = ''
 // Lista con todas las puntuaciones, cuando no caben en la partida, y si se está mirando.
 let everyone = null
+// Lo que avisa el fareiro al empezar en As Catedrais, hasta que se cierra.
+let tides = ''
 let peeking = false
 /**
  * En la partida, lo que no cabe se ve más pequeño para no tener que deslizar. Como al encoger caben más cosas a lo ancho, se prueban
@@ -4502,6 +4609,7 @@ function fit(fresh) {
 addEventListener('resize', () => fit(true))
 function render() {
   everyone = null
+  tides = ''
   ticking = false
   clockFace = null
   scope = ''
@@ -4514,7 +4622,7 @@ function render() {
   boardMusic()
   document.documentElement.style.setProperty('--game', game ? game.color : 'var(--background)')
   const app = document.getElementById('app')
-  if (screen.look) app.className = screen.look
+  if (playing) app.className = screen.bar ? 'night map' : 'night'
   else app.removeAttribute('class')
   const extra = editing === 'avatar' ? avatarScreen() : editing ? profileScreen() : person ? personScreen() : null
   patch(document.getElementById('app'), [
@@ -4527,15 +4635,11 @@ function render() {
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),
-    game && reading && h('div', { class: 'dialog', key: 'rules' },
-      h('main', null, h('h2', { class: 'big' }, t.game_how_to_play), rules(game)),
-      h('footer', null, mainButton(t.close, () => { reading = false; render() }))),
-    everyone && peeking && h('div', { class: 'dialog', key: 'everyone' },
-      h('main', null, h('h2', { class: 'big' }, screen.bar ? t.esmorga_turn_order : 'Cómo vais'), h('div', { class: 'everyone' }, everyone)),
-      h('footer', null, mainButton(t.close, () => { peeking = false; render() }))),
-    game && people && h('div', { class: 'dialog', key: 'people' }, h('main', null, h('h2', { class: 'big' }, t.lobby_players), h('div', null, playerRows())),
-      h('footer', null, mainButton(t.close, () => { people = false; render() }))),
-    extra && h('div', { class: extra.back ? 'dialog maker' : 'dialog', key: extra.title },
+    game && reading && notice('rules', 'avoa', t.game_how_to_play, rules(game), () => { reading = false }),
+    tides && notice('tides', 'farero', t.deal_farero, h('p', null, tides), () => write('tides', '')),
+    everyone && peeking && notice('everyone', '', screen.bar ? t.esmorga_turn_order : 'Cómo vais', h('div', { class: 'everyone' }, everyone), () => { peeking = false }),
+    game && people && notice('people', '', t.lobby_players, h('div', null, playerRows()), () => { people = false }),
+    extra && h('div', { class: extra.back ? 'dialog whole maker' : 'dialog' + (extra.whole ? ' whole' : ''), key: extra.title },
       extra.back && h('header', null, button(icon('BACK', 24), extra.back, { class: 'help', 'aria-label': t.back }), h('h1', null, extra.title), extra.menu),
       h('main', null, !extra.back && h('h2', { class: 'big' }, extra.title), extra.content), h('footer', null, extra.actions), extra.over),
   ].filter(Boolean))

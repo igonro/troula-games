@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -17,13 +16,12 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -32,7 +30,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 val CardShape = RoundedCornerShape(20.dp)
@@ -45,7 +42,7 @@ fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun DetailHeader(title: String, onBack: () -> Unit) {
+fun DetailHeader(title: String, onBack: () -> Unit) = CompositionLocalProvider(LocalOnScene provides true) {
     Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
         BackButton(onBack)
         Text(
@@ -58,7 +55,8 @@ fun DetailHeader(title: String, onBack: () -> Unit) {
 
 /** Pantalla con título, botón de volver y contenido que se desplaza si no cabe. Los botones de [actions] están siempre a la vista. */
 @Composable
-fun DetailScreen(title: String, onBack: () -> Unit, actions: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+fun DetailScreen(title: String, onBack: () -> Unit, actions: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) = Box(Modifier.fillMaxSize()) {
+    Fondo()
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
         DetailHeader(title, onBack)
         Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), Alignment.TopCenter) {
@@ -78,10 +76,12 @@ fun DetailScreen(title: String, onBack: () -> Unit, actions: (@Composable Column
     }
 }
 
+/** El cuadro de toda la aplicación. */
 @Composable
 fun Panel(content: @Composable ColumnScope.() -> Unit) {
-    Surface(Modifier.fillMaxWidth(), CardShape, MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(16.dp), Arrangement.spacedBy(12.dp), content = content)
+    val colors = MaterialTheme.colorScheme
+    CompositionLocalProvider(LocalOnScene provides false, LocalContentColor provides colors.onSurface) {
+        Column(Modifier.fillMaxWidth().cartel(colors.surfaceContainer, rim = colors.outlineVariant).padding(16.dp, 14.dp), Arrangement.spacedBy(12.dp), content = content)
     }
 }
 

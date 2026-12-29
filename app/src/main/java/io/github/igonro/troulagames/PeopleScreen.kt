@@ -16,12 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -141,7 +135,6 @@ fun PeopleDialog(party: Party, state: RoomState, onDismiss: () -> Unit) {
 @Composable
 fun OfferDialog(room: GuestRoom, hostName: String) = AlertDialog(
     onDismissRequest = {},
-    icon = { Icon(painterResource(R.drawable.ic_group), null) },
     title = { Text(stringResource(R.string.offer_title)) },
     text = { Text(stringResource(R.string.offer_text, hostName)) },
     confirmButton = { TextButton({ room.answerOffer(true) }) { Text(stringResource(R.string.offer_accept)) } },

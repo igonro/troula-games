@@ -225,7 +225,6 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        look("console")
         val mine = results[player]
         if (pending.isEmpty()) {
             val best = standing().max()
@@ -240,7 +239,7 @@ class SoloRoom(names: List<String>, game: Game, random: Random = Random) : Table
         val failed = failed(player)
         if (mine.size == challenges.size) {
             hint(lastRound(player))
-            display(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
+            result(shown(total(mine)), if (spec.prize) "Tu resultado" else if (spec.aim) "Lo que te has desviado en total" else "Tu tiempo, con lo que suman los fallos")
             if (onePhone) main("Listo", act("seen" to true))
             return
         }
@@ -325,7 +324,6 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        look("console")
         if (burnt) {
             sound("boom", burns)
             big("🔥 ¡Quema!")

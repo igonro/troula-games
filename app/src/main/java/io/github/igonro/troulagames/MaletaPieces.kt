@@ -6,20 +6,17 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -28,9 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,20 +71,23 @@ fun Siren() {
     }
 }
 
-/** Una nota a mano con lo que solo sabe uno. Con [block] «name», la de otra persona. */
+/** Lo que solo sabe uno, que se lo susurran. Con [block] «name», lo que sabían los demás. */
 @Composable
 fun Secret(block: JSONObject) {
     val name = block.optString("name")
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-            .rotate(if (name.isEmpty()) -1.5f else 0f)
-            .background(Color(0xFFFFF1A8), RoundedCornerShape(3.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp)
-            .clearAndSetSemantics { contentDescription = (if (name.isEmpty()) "Tu chivatazo: " else "$name: ") + block.optString("text") },
-    ) {
-        Text(if (name.isEmpty()) "🤫 Tu chivatazo" else name, color = Color(0xFF7A5A00), fontWeight = FontWeight.Bold, fontSize = 13.sp)
-        Text(block.optString("text"), color = Color(0xFF1F2A6B), fontFamily = FontFamily.Cursive, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Bold, fontSize = if (name.isEmpty()) 20.sp else 17.sp, textAlign = TextAlign.Start)
+    val text = block.optString("text")
+    val says = Modifier.clearAndSetSemantics { contentDescription = name.ifEmpty { "Tu chivatazo" } + ": $text" }
+    if (name.isNotEmpty()) return Column(says.fillMaxWidth().cartel().padding(14.dp, 10.dp)) {
+        Text(name, color = Oro, style = MaterialTheme.typography.labelLarge)
+        Text(text, color = Color.White, style = MaterialTheme.typography.bodyMedium)
+    }
+    // Si hay sitio, separado de las fichas de los jugadores.
+    val air = if (LocalStage.current.height < 420.dp) 0.dp else 10.dp
+    Row(says.fillMaxWidth().padding(vertical = air), Arrangement.Center, Alignment.CenterVertically) {
+        PixelEmoji("🤫", Modifier.size(48.dp))
+        Bubble(Modifier.padding(start = 4.dp).weight(1f, fill = false)) {
+            Text("Tu chivatazo", color = Color(0xFF5E5646), style = MaterialTheme.typography.labelLarge)
+            Text(text, color = Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium.copy(lineBreak = LineBreak.Heading))
+        }
     }
 }

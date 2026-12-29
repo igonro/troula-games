@@ -2,11 +2,8 @@ package io.github.igonro.troulagames
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -19,7 +16,6 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.unit.dp
 import java.io.Serializable
 
 private const val MIN_OWN_WORDS = 8
@@ -97,7 +93,6 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
         onExit,
         step = current?.phase,
         team = current?.takeIf { it.phase == Rondas.Phase.PLAY || it.phase == Rondas.Phase.SUMMARY }?.team,
-        look = if (current == null) "" else "felt",
         actions = {
             when (current?.phase) {
                 null -> if (writing) {
@@ -120,7 +115,7 @@ fun RondasGame(party: Party, onExit: () -> Unit) {
                     BigButton(stringResource(R.string.hit), {
                         party.effects.hit()
                         state = current.hit()
-                    }, Modifier.heightIn(min = 72.dp))
+                    })
                 }
                 Rondas.Phase.SUMMARY -> BigButton(stringResource(R.string.next), { state = current.endTurn() })
                 Rondas.Phase.END -> EndActions({ state = null }, onExit)

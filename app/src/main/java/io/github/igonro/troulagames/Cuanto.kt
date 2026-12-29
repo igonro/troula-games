@@ -59,7 +59,6 @@ class CuantoRoom(names: List<String>, rounds: Int, private val draw: () -> Strin
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        look("show")
         roundTitle()
         if (!solved) {
             together(player, "Escribe un número")

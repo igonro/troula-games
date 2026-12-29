@@ -181,7 +181,6 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     )
 
     override fun ScreenBuilder.show(player: Int) {
-        look("meadow")
         if (phase != Phase.TURN) {
             val winner = Racers[ranked.first()]
             sound("hit", "$phase$turn")

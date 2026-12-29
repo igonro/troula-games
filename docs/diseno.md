@@ -31,7 +31,23 @@ Cada juego tiene que parecer lo que es: cartas que son cartas, dados que ruedan,
 7. **Confeti solo al terminar una partida o una misión** (unos 1,8 s y una vez).
 8. **Sin animaciones si el sistema las quita**: en Android, la escala de animación a 0; en la web, `prefers-reduced-motion`.
 9. **Todo lo que se arrastra también se hace tocando**, y todo lo dibujado tiene texto para el lector de pantalla.
-10. **El papel, el tapete y el metal se ven igual en tema claro y oscuro.** El resto sigue el tema.
+10. **Las partidas son siempre moradas, también con el tema claro.** Los menús y las ventanas siguen el tema.
+
+## Un solo estilo
+
+Todo toma como referencia el Modo Esmorga. Las piezas comunes están en `Estilo.kt` y la web repite los mismos colores y tamaños en `web.html`.
+
+- **Fondo** (`Fondo`): morado noche. En las partidas, con estrellas y tres filas de montes que casi no se notan; en los menús, liso. En el mapa del Modo Esmorga no hay marco: donde no llega el mapa, se refleja y se funde con la noche.
+- **Color de cada juego** (`Game.color`): el que mejor deja ver su dibujo, y sin repetir en juegos que estén cerca en el inicio. En su ficha es la luna que hay detrás del dibujo, y los montes quedan siempre por debajo de ella.
+- **Cuadros** (`cartel`): esquinas suaves, borde fino y canto grueso. No se imita el papel ni la letra a mano, salvo la hoja en la que se dibuja.
+- **Botones** gruesos con canto: el dorado es el principal, el morado el secundario y el rojo el que no tiene vuelta atrás.
+- **Letra**: Lilita One para títulos, botones y números grandes; la del sistema para leer.
+- **Píxeles** solo para personajes, iconos de juegos y paisajes. Los objetos con los que se juega son lisos, menos la patata caliente.
+- **Interruptores y opciones elegidas** en amarillo: dorado en lo elegido y uno más apagado en los interruptores. El verde se queda para los aciertos y para cuando te toca.
+- **Campos de texto**: la etiqueta va dentro del cuadro, nunca encima del borde.
+- **A quién le toca**: un cartel arriba, verde cuando es a ti. Los nombres van siempre en blanco.
+- **Ventanas** (`AlertDialog`): el mismo cuadro, con un vecino de los mapas asomado cuando cuenta algo o pregunta.
+- **La aldea del inicio** (`HomeScene`) es un fondo: ocupa la cabecera y asoma por detrás de la primera tarjeta. Un día dura 8 minutos, con el sol, la luna y las sombras en su sitio. Cada visitante (`Visit`) pasa a una hora que le pega y tarda lo que necesita. Hay dos caminos, uno junto a las casas y otro más cerca de la cámara, y los que vuelan vuelven pequeños y altos. El fareiro y la Santa Compaña alumbran lo que tienen cerca (`Lamp`). Empieza cerca de la hora que es. Con el tema claro no se hace de noche, con «Ligera» no sale y con las animaciones quitadas se queda quieta.
 
 ## La prueba del título
 
@@ -41,7 +57,7 @@ Cada juego tiene que pasar una prueba: **si se tapa el título, ¿se sabe a qué
 - **En la partida no se desliza**. Lo que aun así no cabe se encoge hasta el 70 % (`PlayFrame` en la app, `fit()` en la web) y, dentro de la misma pantalla, no vuelve a crecer. Al escribir y en las pantallas de preparación sí se desliza.
 - **Marcadores cortos**. Con mucha gente salen la ficha propia y las primeras, y un botón abre la lista entera (`limit` en `scores`).
 - **Cada persona se reconoce por su cara**, en las fichas, las mesas y los podios: la de su personaje o su foto de X, lo que haya elegido. De cuerpo entero, siempre sale su personaje.
-- **Las mesas llegan a los bordes** y cada juego tiene su ambiente.
+- **Las mesas llegan a los bordes** del hueco que tienen.
 - **Esperas, resultados y finales con fichas**, no con tablas. Al acabar, podio.
 - **El tiempo va siempre en la cabecera.**
 
@@ -61,7 +77,6 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 |---|---|
 | ¡A la carrera! | Pista de ida y vuelta con los animales apilados, papeletas de apuesta y el dado del color del corredor. |
 | ¡Al abordaje! | Un barco por persona en el mar. Se roba tocando el barco, y se va a pique quien pierde. Mano en abanico y mazo. |
-| Arriba España | Hoja de cuaderno con la letra rodeada en rojo. Se corrige en rojo y lo anulado se tacha. |
 | Bingo | Bombo grande que gira con cada bola, cartones de papel y marcas de rotulador. |
 | Caos cooperativo | Consola de nave con palancas, pulsadores y teclas. El cohete vuela o acaba mal. |
 | Censurados | La carta con las prohibidas en rojo. Quien adivina ve a quien habla o hace mímica. |
@@ -75,12 +90,12 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | En clave | Cartas de palabras en el tapete, que se dan la vuelta. |
 | En la frente | Una cabeza con el móvil en la frente. |
 | Flores y calaveras | Un tapete por persona con su montón, que se levanta tocándolo. |
-| Garabato | Cuaderno de espiral, rotuladores y un hueco por letra. |
+| Garabato | Hoja para dibujar con 17 colores y cualquier otro, cuatro grosores, subrayador y goma, y un hueco por letra. |
 | Gatillo rápido, Sabelotodo | Concurso de la tele: respuestas con forma y color, y la barra del tiempo. |
 | Houston | Manual de papel con índice; en la nave, cada avería es un aparato y hay una placa con sus datos. |
 | La aldea | El pueblo desde arriba, con una casa por persona. De noche se encienden las ventanas. |
 | La bomba | La bomba con la mecha encendida, un ¡BUM! a toda pantalla y vidas en corazones. |
-| La maleta | La maleta en el suelo, las cartas del camino, la sirena y el chivatazo en una nota. |
+| La maleta | La maleta en el suelo, las cartas del camino, la sirena y el chivatazo en un cuadro con borde dorado. |
 | La ruleta | La ruleta girando en un plató y el panel de letras que se dan la vuelta. |
 | La sexta pringa | Las cuatro filas en el tapete y la mano en abanico. |
 | Menuda trola | El dato y las respuestas en cartas, con el sello de la verdadera y la firma de cada trola. |
@@ -95,8 +110,9 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | ¡Suéltala! | Fichas de madera con las letras. |
 | Teléfono escacharrado | Cuaderno para dibujar y dos latas unidas por un hilo para describir. |
 | ¡Tocado! | El mar visto desde arriba, con los barcos y la flota que queda a flote. |
-| Torneo | Podio después de cada prueba y la clasificación debajo. |
+| Torneo | Podio con los personajes enteros después de cada prueba y la clasificación debajo. |
 | Trazo sospechoso | Un mismo dibujo en el cuaderno, con el color de cada persona a la vista. |
+| Tutti frutti | Una ficha grande con la letra, una casilla por categoría y, al revisar, las respuestas con lo que puntúan. |
 
 ## Nadie detiene la partida
 

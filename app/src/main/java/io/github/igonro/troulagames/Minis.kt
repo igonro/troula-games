@@ -11,11 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -221,7 +216,7 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
     /** Quién ha acertado cada palabra, o por qué ha cobrado quien vigila. */
     var log by rememberSaveable { mutableStateOf(emptyList<Int>()) }
     var strokes by rememberSaveable { mutableStateOf(emptyList<PenStroke>()) }
-    var pen by rememberSaveable { mutableIntStateOf(0) }
+    var pen by rememberSaveable { mutableIntStateOf(DefaultPen) }
     var hidden by rememberSaveable { mutableStateOf(false) }
 
     fun next() {
@@ -279,7 +274,7 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
             game == Game.PALABRAS -> PalabrasCard(card)
             draws && hidden -> {
                 DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
-                PenPicker(pen) { pen = it }
+                PenPicker(pen, ({ strokes = strokes.dropLast(1) }).takeIf { strokes.isNotEmpty() }) { pen = it }
             }
             else -> {
                 WordCard(card, game.color)

@@ -101,8 +101,6 @@ enum class Phrase(@param:StringRes val text: Int) {
     CAPE_0(R.string.cape_vilan),
     CAPE_1(R.string.cape_muxia),
     CAPE_2(R.string.cape_fisterra),
-    TIDE_NOW(R.string.status_tide_now),
-    TIDE_LATER(R.string.status_tide_later),
     LEVEL(R.string.status_level),
     LEVEL_FULL(R.string.status_level_full),
     BURATO(R.string.status_burato),
@@ -178,7 +176,11 @@ val Esmorga.signs
     }
 
 /** Rondas al final de las cuales sube la marea y pasa O Apalpador. */
-private val Esmorga.isBigRound get() = round % (if (rounds < 6) 2 else 3) == 0
+private fun Esmorga.isBig(round: Int) = round % (if (rounds < 6) 2 else 3) == 0
+private val Esmorga.isBigRound get() = isBig(round)
+
+/** Rondas en las que sube la marea. Solo se dicen al empezar: después, hay que acordarse. */
+val Esmorga.tides get() = if (land == Land.CATEDRAIS) (1..<rounds).filter(::isBig) else emptyList()
 
 private val Esmorga.pot get() = pots.getOrElse(map.places.indexOf(side.square)) { 0 }
 private fun Esmorga.fill(spot: Int, amount: Int, limit: Int) = copy(pots = pots.mapIndexed { i, it -> if (map.places[i] == spot) (it + amount).coerceIn(0, limit) else it })
@@ -386,7 +388,6 @@ private fun Esmorga.ghosts(): Esmorga {
 /** Lo que conviene saber del mapa en todo momento, si hay algo. */
 val Esmorga.status: Note?
     get() = when (land) {
-        Land.CATEDRAIS -> if (isLastRound) null else if (isBigRound) Note(Phrase.TIDE_NOW) else (round..<rounds).firstOrNull { copy(turn = (it - 1) * sides.size).isBigRound }?.let { Note(Phrase.TIDE_LATER, amount = it) }
         Land.COSTADAMORTE -> Note(Capes[level])
         Land.EZARO -> if (!isLastRound && level >= FLOOD_LEVEL - 1) Note(Phrase.LEVEL_FULL) else Note(Phrase.LEVEL, amount = level)
         Land.BURATO -> Note(Phrase.BURATO, amount = pots.first())
@@ -398,7 +399,6 @@ val Esmorga.status: Note?
 val Esmorga.danger: List<Int>
     get() = when {
         isLastRound -> emptyList()
-        land == Land.CATEDRAIS && isBigRound -> map.zone("praia")
         land == Land.EZARO && level >= FLOOD_LEVEL - 1 -> map.zone("canon")
         land == Land.TEIXIDO -> map.ahead(level, GHOST_STEPS).filter { board[it] != Tile.PLACE && it != EsmorgaMap.START }
         else -> emptyList()

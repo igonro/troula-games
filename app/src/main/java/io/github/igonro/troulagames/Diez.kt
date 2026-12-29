@@ -102,7 +102,6 @@ class DiezRoom(names: List<String>, rounds: Int, private val random: Random = Ra
     }
 
     override fun ScreenBuilder.show(player: Int) {
-        look("show")
         val scale = card.substringAfter(':').split('|')
         if (phase == Phase.RESULT) {
             if (guess.isEmpty()) {

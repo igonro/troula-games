@@ -27,11 +27,15 @@ class Offer(
 class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) {
     private fun text(@StringRes id: Int, vararg values: Any) = resources.getString(id, *values)
     private fun name(side: Int) = if (game.teams) resources.getStringArray(R.array.team_names)[side] else game.names[game.sides[side].members.single()]
-    private fun names(sides: List<Int>) = sides.map(::name).let { if (it.size < 2) it.joinToString() else text(R.string.name_list, it.dropLast(1).joinToString(", "), it.last()) }
+    private fun names(sides: List<Int>) = joined(sides.map(::name))
+    private fun joined(list: List<String>) = list.let { if (it.size < 2) it.joinToString() else text(R.string.name_list, it.dropLast(1).joinToString(", "), it.last()) }
     private fun line(line: Phrase, who: List<Int>, amount: Int) = text(line.text, names(who), amount)
     private fun note(note: Note) = line(note.line, note.who, note.amount)
 
     val status = game.status?.let(::note).orEmpty()
+
+    /** Lo que avisa el fareiro al empezar, si en este mapa hay marea. */
+    val tides = game.tides.let { if (it.isEmpty()) "" else resources.getQuantityString(R.plurals.esmorga_tides, it.size, joined(it.map(Int::toString))) }
     val notes = game.notes.map(::note)
     val title: String
     val help: String
@@ -104,7 +108,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         Tile.START, Tile.SHOP -> text(tile.title) to text(tile.help)
     }
 
-    fun toJson(): JSONObject = JSONObject().put("title", title).put("help", help).put("status", status).put("notes", JSONArray(notes)).put(
+    fun toJson(): JSONObject = JSONObject().put("title", title).put("help", help).put("status", status).put("tides", tides).put("notes", JSONArray(notes)).put(
         "offers",
         JSONArray(
             offers.map {

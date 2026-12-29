@@ -137,7 +137,6 @@ class DadosRoom(
     })
 
     override fun ScreenBuilder.show(player: Int) {
-        look("wood")
         if (phase == Phase.END) {
             sound("hit", "end$hand")
             if (isLastRound) cheer("end$hand")

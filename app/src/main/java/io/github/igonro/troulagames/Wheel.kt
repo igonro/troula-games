@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,7 +26,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -169,23 +167,24 @@ fun SpinWheel(block: JSONObject, effects: Effects, send: (JSONObject) -> Unit) =
                         measurer.measure(text, TextStyle(color = if (slot.optBoolean("dim")) ink.copy(alpha = 0.35f) else ink, fontSize = font, fontWeight = FontWeight.Black, letterSpacing = 0.sp))
                     }
                     onDrawBehind {
-                        drawCircle(Rim, radius, center)
                         val inner = radius * 0.94f
+                        drawCircle(Rim, radius, center)
                         slots.forEachIndexed { index, slot ->
                             val color = Color(slot.getString("color").toColorInt())
                             val fill = if (slot.optBoolean("dim")) lerp(color, Color(0xFF8A8A8A), 0.7f) else color
                             drawArc(fill, -90f + index * sweep, sweep, true, Offset(center.x - inner, center.y - inner), Size(inner * 2, inner * 2))
                         }
                         slots.indices.forEach { index ->
+                            rotate(index * sweep, center) {
+                                drawLine(Rim.copy(alpha = 0.35f), center, Offset(center.x, center.y - inner), 1.5.dp.toPx())
+                                drawCircle(Peg, radius * 0.045f, Offset(center.x, center.y - radius * 0.95f))
+                            }
+                        }
+                        slots.indices.forEach { index ->
                             rotate((index + 0.5f) * sweep, center) {
                                 val text = labels[index]
                                 val middle = Offset(center.x, center.y - radius * 0.6f)
                                 rotate(90f, middle) { drawText(text, topLeft = Offset(middle.x - text.size.width / 2f, middle.y - text.size.height / 2f)) }
-                            }
-                            rotate(index * sweep, center) {
-                                drawLine(Rim.copy(alpha = 0.35f), center, Offset(center.x, center.y - inner), 1.5.dp.toPx())
-                                drawCircle(Peg, radius * 0.035f, Offset(center.x, center.y - radius * 0.97f))
-                                drawCircle(Rim, radius * 0.035f, Offset(center.x, center.y - radius * 0.97f), style = Stroke(1.dp.toPx()))
                             }
                         }
                     }

@@ -198,12 +198,12 @@
         <item>Elegís equipo y guía en la sala. El tablero está en todas las pantallas y solo los guías ven la clave en la suya.</item>
         <item>El guía da la pista en voz alta y marca el número. Cualquiera de su equipo puede tocar las palabras.</item>
     </string-array>
-    <string name="categorias_name">Arriba España</string>
+    <string name="categorias_name">Tutti frutti</string>
     <string name="categorias_tagline">Una letra y muchas casillas vacías.</string>
     <string-array name="categorias_steps">
         <item>Sale una letra y seis categorías, como «animal» o «algo que hay en una cocina».</item>
         <item>Escribe en tu móvil una respuesta para cada una que empiece por esa letra. Tienes dos minutos.</item>
-        <item>Cuando alguien las tenga todas puede tocar «¡Arriba España!» y se acaba la ronda para todo el grupo.</item>
+        <item>Cuando alguien las tenga todas puede tocar «¡Tutti frutti!» y se acaba la ronda para todo el grupo.</item>
         <item>Se revisan entre todos. Toca una respuesta si crees que no vale: se anula si lo piensa la mayoría.</item>
         <item>Una respuesta que no tenga nadie más vale 10 puntos. Si está repetida, vale 5.</item>
     </string-array>

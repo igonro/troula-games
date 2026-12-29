@@ -24,14 +24,12 @@ import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -87,21 +85,21 @@ fun ThickButton(
     arrangement: Arrangement.Horizontal = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     content: @Composable RowScope.() -> Unit,
 ) {
+    val shown = if (enabled) face else lerp(face, Color(0xFF3A3358), .72f)
     val touches = remember { MutableInteractionSource() }
     val pressed by touches.collectIsPressedAsState()
     val sunk by animateDpAsState(if (pressed || !enabled) EDGE - 2.dp else 0.dp, tween(70), label = "sunk")
     Row(
         modifier
-            .alpha(if (enabled) 1f else 0.45f)
             .clickable(touches, null, enabled, role = Role.Button, onClick = onClick)
             .drawBehind {
                 val corner = CornerRadius(CORNER.toPx())
                 val top = sunk.toPx()
                 val height = size.height - EDGE.toPx()
                 val shine = 2.5.dp.toPx()
-                drawRoundRect(lerp(face, EdgeInk, 0.5f), Offset(0f, top), Size(size.width, size.height - top), corner)
-                drawRoundRect(lerp(face, Color.White, 0.3f), Offset(0f, top), Size(size.width, height), corner)
-                drawRoundRect(face, Offset(0f, top + shine), Size(size.width, height - shine), corner)
+                drawRoundRect(lerp(shown, EdgeInk, 0.5f), Offset(0f, top), Size(size.width, size.height - top), corner)
+                drawRoundRect(lerp(shown, Color.White, 0.3f), Offset(0f, top), Size(size.width, height), corner)
+                drawRoundRect(shown, Offset(0f, top + shine), Size(size.width, height - shine), corner)
             }
             .offset { IntOffset(0, sunk.roundToPx()) }
             .defaultMinSize(minHeight = 54.dp)
@@ -109,7 +107,7 @@ fun ThickButton(
             .padding(padding),
         arrangement,
         Alignment.CenterVertically,
-    ) { CompositionLocalProvider(LocalContentColor provides ink) { content() } }
+    ) { CompositionLocalProvider(LocalContentColor provides if (enabled) ink else Color(0x99FFFFFF), LocalOnScene provides false) { content() } }
 }
 
 /** El botón principal de la pantalla. [icon] es uno de los dibujos «ui». */
@@ -173,6 +171,7 @@ fun PixelText(
     style: TextStyle = LocalTextStyle.current,
 ) {
     val used = PixelIcons.keys.filter { it in text }
+    if (used.isEmpty()) return Text(text, modifier, color, fontSize = fontSize, lineHeight = lineHeight, fontWeight = fontWeight, textAlign = textAlign, textDecoration = textDecoration, softWrap = softWrap, maxLines = maxLines, overflow = TextOverflow.Ellipsis, style = style)
     val shown = buildAnnotatedString {
         var at = 0
         while (at < text.length) {
@@ -186,5 +185,5 @@ fun PixelText(
     val icons = used.associateWith { icon ->
         InlineTextContent(Placeholder(1.2.em, 1.1.em, PlaceholderVerticalAlign.TextCenter)) { PixelIcon(PixelIcons.getValue(icon), 100.dp, Modifier.fillMaxSize()) }
     }
-    Text(shown, modifier, color, fontSize = fontSize, lineHeight = lineHeight, fontWeight = fontWeight, textAlign = textAlign, textDecoration = textDecoration, softWrap = softWrap, maxLines = maxLines, overflow = TextOverflow.Ellipsis, inlineContent = icons, style = style)
+    androidx.compose.material3.Text(shown, modifier, color, fontSize = fontSize, lineHeight = lineHeight, fontWeight = fontWeight, textAlign = textAlign, textDecoration = textDecoration, softWrap = softWrap, maxLines = maxLines, overflow = TextOverflow.Ellipsis, inlineContent = icons, style = style)
 }

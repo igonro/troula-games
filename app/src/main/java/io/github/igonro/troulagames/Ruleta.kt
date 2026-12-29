@@ -218,7 +218,6 @@ class RuletaRoom(names: List<String>, rounds: Int, private val random: Random = 
 
     override fun ScreenBuilder.show(player: Int) {
         val words = panel.split(' ')
-        look("show")
         if (phase == Phase.RESULT) {
             sound(if (skipped > 0) "pass" else "hit", moves)
             big(if (skipped > 0) "Nadie resuelve el panel" else "¡${names[active]} resuelve el panel!")

@@ -3,8 +3,10 @@ package io.github.igonro.troulagames
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.LightingColorFilter
+import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
@@ -15,7 +17,6 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -73,8 +73,6 @@ private const val SHADE_Y = 0.3f
 
 /** Reposo: las vieiras flotan, pero sin gastar batería. */
 private const val IDLE_FRAME_MS = 120L
-
-private val Edge = Color(0xFF241552)
 
 /** Lo que tarda en recorrerse un tramo en pantalla, para que los bots esperen. */
 fun walkMs(game: Esmorga) =
@@ -345,7 +343,7 @@ fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifi
     val description = stringResource(R.string.esmorga_board)
     val tools = remember { Tools() }
     Spacer(
-        modifier.semantics { contentDescription = description }.background(Edge).drawBehind {
+        modifier.semantics { contentDescription = description }.drawBehind {
             scene.frame
             scene.still = reduced
             if (reduced) {
@@ -405,6 +403,8 @@ internal class Tools {
     val dice = List(2) { Die(it * 5) }
     val edge = LightingColorFilter(0xFFB99C82.toInt(), 0)
     val waters = Waters()
+    /** El mapa, que se repite en espejo por fuera de sus bordes. */
+    var mirror: Pair<Bitmap, BitmapShader>? = null
 }
 
 private class Standee(val y: Float, val draw: () -> Unit)
@@ -443,6 +443,7 @@ internal class MapPainter(
         tools.matrix.setScale(zoom, zoom)
         tools.matrix.postTranslate(screenX(0f), screenY(0f))
         canvas.drawBitmap(ground, tools.matrix, if (zoom < 1) tools.land else tools.pixels)
+        paintBeyond(ground)
         paintLight()
         paintWater()
         paintTiles()
@@ -451,6 +452,32 @@ internal class MapPainter(
         paintSigns()
         paintGains()
         canvas.restore()
+    }
+
+    /** Si el mapa no llena el hueco sigue en espejo y se va oscureciendo, para que no quede un marco. */
+    private fun paintBeyond(ground: Bitmap) {
+        val left = screenX(0f)
+        val top = screenY(0f)
+        val right = screenX(map.width.toFloat())
+        val bottom = screenY(map.height.toFloat())
+        if (left < 1 && top < 1 && right > wide - 1 && bottom > tall - 1) return
+        val shape = tools.shape
+        val mirror = tools.mirror?.takeIf { it.first === ground }?.second ?: BitmapShader(ground, Shader.TileMode.MIRROR, Shader.TileMode.MIRROR).also { tools.mirror = ground to it }
+        mirror.setLocalMatrix(tools.matrix)
+        fun strip(x0: Float, y0: Float, x1: Float, y1: Float, fromX: Float, fromY: Float, toX: Float, toY: Float) {
+            if (x1 - x0 < 1 || y1 - y0 < 1) return
+            shape.style = Paint.Style.FILL
+            shape.alpha = 255
+            for (shader in listOf(mirror, LinearGradient(fromX, fromY, toX, toY, 0x59150C33, 0xFF150C33.toInt(), Shader.TileMode.CLAMP))) {
+                shape.shader = shader
+                canvas.drawRect(x0, y0, x1, y1, shape)
+            }
+            shape.shader = null
+        }
+        strip(0f, 0f, wide, top, 0f, top, 0f, 0f)
+        strip(0f, bottom, wide, tall, 0f, bottom, 0f, tall)
+        strip(0f, maxOf(0f, top), left, minOf(tall, bottom), left, 0f, 0f, 0f)
+        strip(right, maxOf(0f, top), wide, minOf(tall, bottom), right, 0f, wide, 0f)
     }
 
     /** Un dibujo con los pies en el punto dado, levantado [lift] píxeles. Los fotogramas de una misma pieza se colocan con el sitio del primero, [base]. */

@@ -21,10 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -37,7 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
@@ -379,7 +375,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
     val round = view.getInt("round")
     val rounds = view.getInt("rounds")
     if (phase == "END") {
-        PlayScreen(game, playing = play.onBoard, play.onLeave, step = phase, look = "show", actions = { RoomEndActions(play) }) { RoomResult(view) }
+        PlayScreen(game, playing = play.onBoard, play.onLeave, step = phase, actions = { RoomEndActions(play) }) { RoomResult(view) }
         return
     }
     val asking = phase == "ASK"
@@ -413,7 +409,6 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
         playing = true,
         play.onLeave,
         step = listOf(round, phase),
-        look = "show",
         actions = {
             if (!asking) HostNext(play, if (round != rounds) R.string.next else R.string.see_result) else if (yours >= 0) ForceButton(play)
         },

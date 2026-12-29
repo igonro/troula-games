@@ -17,13 +17,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -147,7 +144,8 @@ private fun Label(text: String, modifier: Modifier) = Box(modifier.clearAndSetSe
 }
 
 private fun DrawScope.water(count: Int) {
-    drawRect(Brush.linearGradient(listOf(Color(0xFF4FA6DC), Color(0xFF2B7BB8), Color(0xFF1F639B))))
+    // El mismo mar que en los mapas: tres azules, más hondo hacia abajo.
+    drawRect(Brush.verticalGradient(listOf(Color(0xFF3A92CC), Color(0xFF2B7BB8), Color(0xFF226CA6))))
     val unit = size.width / count
     val stroke = Stroke(unit * 0.045f)
     // Olas sueltas, siempre en el mismo sitio.

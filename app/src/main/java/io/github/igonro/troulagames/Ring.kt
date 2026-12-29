@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -37,8 +36,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -58,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 /** Alguien en el corro: su casa en La aldea, su sitio en la mesa de El impostor o su oveja en Oveja negra. */
 class Seat(
@@ -82,27 +84,27 @@ enum class SeatShape { HOUSE, CHAIR, SHEEP }
 
 /**
  * Todos en corro alrededor de [center]. Crece con el hueco libre y cada uno se toca para elegirlo. [lit] enciende las ventanas
- * de las casas.
+ * de las casas. Con [pixel], la mesa y lo que lleva cada uno se ven a píxeles.
  */
 @Composable
-fun Ring(seats: List<Seat>, shape: SeatShape, lit: Boolean = true, center: @Composable BoxScope.() -> Unit = {}) {
+fun Ring(seats: List<Seat>, shape: SeatShape, lit: Boolean = true, pixel: Boolean = false, center: @Composable BoxScope.() -> Unit = {}) {
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val side = rememberFill(180.dp, minOf(maxWidth, 460.dp))
         val count = seats.size.coerceAtLeast(1)
         val seat = minOf(side * 0.2f, side * 0.62f * sin(PI / count).toFloat())
         val radius = side / 2 - seat * 0.78f
         Box(Modifier.size(side)) {
-            Canvas(Modifier.fillMaxSize()) { ground(shape, radius.toPx(), seat.toPx()) }
+            if (pixel) PixelCanvas(Modifier.fillMaxSize()) { ground(shape, radius.toPx(), seat.toPx()) } else Canvas(Modifier.fillMaxSize()) { ground(shape, radius.toPx(), seat.toPx()) }
             Box(Modifier.align(Alignment.Center).size((radius - seat * 0.7f) * 2), Alignment.Center, content = center)
             seats.forEachIndexed { index, it ->
                 val angle = -PI / 2 + 2 * PI * index / count
-                SeatView(it, shape, seat, lit, Modifier.align(Alignment.Center).offset(radius * cos(angle).toFloat(), radius * sin(angle).toFloat()))
+                SeatView(it, shape, seat, lit, pixel, Modifier.align(Alignment.Center).offset(radius * cos(angle).toFloat(), radius * sin(angle).toFloat()))
             }
         }
     }
 }
 
-/** El suelo del corro: la plaza del pueblo, la mesa o nada en el prado. */
+/** El suelo del corro: la plaza del pueblo, la mesa o el prado. */
 private fun DrawScope.ground(shape: SeatShape, radius: Float, seat: Float) {
     when (shape) {
         SeatShape.HOUSE -> {
@@ -110,17 +112,17 @@ private fun DrawScope.ground(shape: SeatShape, radius: Float, seat: Float) {
             drawCircle(Color(0x22000000), radius - seat * 0.7f)
         }
         SeatShape.CHAIR -> {
-            val table = radius - seat * 0.55f
+            val table = radius - seat * 0.75f
             drawCircle(Color(0x55000000), table + 4f, center + Offset(0f, 6f))
             drawCircle(Brush.radialGradient(listOf(Color(0xFFB07A48), Color(0xFF7A4B26)), center, table), table)
             drawCircle(Color(0xFF5A3418), table, style = Stroke(5f))
         }
-        SeatShape.SHEEP -> drawCircle(Color(0x1FFFFFFF), radius - seat * 0.6f)
+        SeatShape.SHEEP -> meadow(radius + seat * 0.76f)
     }
 }
 
 @Composable
-private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, modifier: Modifier) {
+private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, pixel: Boolean, modifier: Modifier) {
     val font = with(LocalDensity.current) { (size * 0.2f).coerceIn(10.dp, 14.dp).toSp() }
     Column(
         modifier
@@ -146,7 +148,14 @@ private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, modif
                 }
             }
             if (shape == SeatShape.CHAIR) PortraitImage(portraitOf(seat.name), Modifier.size(size * 0.5f), if (seat.out) 0.45f else 1f)
-            if (seat.tag.isNotEmpty()) Text(seat.tag, Modifier.align(Alignment.TopEnd).offset(size * 0.14f, -size * 0.12f), fontSize = font * 1.8f)
+            if (pixel && seat.tag.isNotEmpty()) {
+                // Un emoji y, si hay más de uno, cuántos.
+                val emoji = seat.tag.trimEnd { it.isDigit() }
+                Row(Modifier.align(Alignment.TopEnd).offset(size * 0.2f, -size * 0.2f), verticalAlignment = Alignment.CenterVertically) {
+                    PixelEmoji(emoji, Modifier.size(size * 0.5f))
+                    Text(seat.tag.removePrefix(emoji), fontSize = font * 1.4f)
+                }
+            } else if (seat.tag.isNotEmpty()) Text(seat.tag, Modifier.align(Alignment.TopEnd).offset(size * 0.14f, -size * 0.12f), fontSize = font * 1.8f)
             if (seat.check) Text("✓", Modifier.align(Alignment.TopStart).background(Color(0xFF3FCF9B), CircleShape).size(size * 0.3f), color = Ink, fontSize = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             if (seat.marks.isNotEmpty()) Marks(seat.marks, size, Modifier.align(Alignment.TopCenter).offset(y = -size * 0.1f))
         }
@@ -157,7 +166,7 @@ private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, modif
             fontSize = font,
             lineHeight = font,
             fontWeight = if (seat.me) FontWeight.Black else FontWeight.Medium,
-            color = if (seat.me) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onSurface,
         )
     }
 }
@@ -195,21 +204,67 @@ private fun DrawScope.chair(color: Color) {
     drawCircle(Ink, size.minDimension * 0.46f, style = Stroke(size.width * 0.04f))
 }
 
+/** Un claro de hierba con sus flores. */
+private fun DrawScope.meadow(radius: Float) {
+    drawCircle(Brush.radialGradient(listOf(Color(0xFF3F8F4B), Color(0xFF2E7440)), center, radius), radius)
+    drawCircle(Color(0xFF63B860), radius, style = Stroke(radius * 0.03f))
+    repeat(14) {
+        // Repartidas en espiral, para que no parezcan una cuadrícula.
+        val angle = it * 2.4f
+        val spot = center + Offset(cos(angle), sin(angle)) * (radius * sqrt((it + 0.5f) / 14) * 0.92f)
+        if (it % 3 == 0) {
+            repeat(5) { petal -> drawCircle(Color(0xFFFFF4D6), radius * 0.016f, spot + Offset(cos(petal * 1.257f), sin(petal * 1.257f)) * (radius * 0.02f)) }
+            drawCircle(Oro, radius * 0.013f, spot)
+        } else {
+            for (lean in -1..1) drawLine(Color(0xFF6CC46A), spot, spot + Offset(lean * radius * 0.022f, -radius * 0.045f), radius * 0.011f, StrokeCap.Round)
+        }
+    }
+}
+
+/** De lado y mirando a la izquierda, con un pañuelo del color de cada uno. */
 private fun DrawScope.sheep(color: Color, black: Boolean) {
     val w = size.width
     val h = size.height
-    val wool = if (black) Color(0xFF2A2730) else Color(0xFFF7F4EE)
-    val legs = Color(0xFF2A2730)
-    listOf(0.32f, 0.44f, 0.58f, 0.7f).forEach { drawLine(legs, Offset(w * it, h * 0.7f), Offset(w * it, h * 0.92f), w * 0.06f) }
-    listOf(Offset(0.3f, 0.5f), Offset(0.45f, 0.4f), Offset(0.62f, 0.42f), Offset(0.72f, 0.56f), Offset(0.52f, 0.62f), Offset(0.34f, 0.64f)).forEach {
-        drawCircle(wool, w * 0.17f, Offset(w * it.x, h * it.y))
-        drawCircle(if (black) Color(0xFF55505E) else Color(0xFFCFC8BC), w * 0.17f, Offset(w * it.x, h * it.y), style = Stroke(w * 0.02f))
+    val line = w * 0.035f
+    val wool = if (black) Color(0xFF4A4458) else Color(0xFFFFFBF2)
+    val shade = if (black) Color(0xFF2F2A3B) else Color(0xFFD9D2E6)
+    val face = if (black) Color(0xFF241F2E) else Color(0xFFF2C9AE)
+    drawOval(Color(0x40000000), Offset(w * 0.16f, h * 0.88f), Size(w * 0.74f, h * 0.1f))
+    listOf(0.38f, 0.5f, 0.68f, 0.8f).forEach { x ->
+        drawLine(Ink, Offset(w * x, h * 0.7f), Offset(w * x, h * 0.91f), w * 0.1f, StrokeCap.Round)
+        drawLine(face, Offset(w * x, h * 0.7f), Offset(w * x, h * 0.88f), w * 0.045f, StrokeCap.Round)
     }
-    drawOval(Color(0xFF3A3540), Offset(w * 0.06f, h * 0.34f), Size(w * 0.26f, h * 0.24f))
-    drawCircle(Color.White, w * 0.03f, Offset(w * 0.14f, h * 0.43f))
-    // El lazo con el color de cada uno.
-    drawCircle(color, w * 0.08f, Offset(w * 0.3f, h * 0.6f))
-    drawCircle(Ink, w * 0.08f, Offset(w * 0.3f, h * 0.6f), style = Stroke(w * 0.02f))
+    fun bumps(x: Float, y: Float, rx: Float, ry: Float, r: Float, count: Int) = Path().apply {
+        addOval(Rect(w * (x - rx), h * (y - ry), w * (x + rx), h * (y + ry)))
+        repeat(count) {
+            val angle = it * 2 * PI / count
+            addOval(Rect(Offset(w * (x + rx * cos(angle).toFloat()), h * (y + ry * sin(angle).toFloat())), w * r))
+        }
+    }
+    // El borde se pinta por debajo, para que solo asome por fuera de los rizos.
+    val body = bumps(0.58f, 0.52f, 0.27f, 0.2f, 0.115f, 10)
+    drawPath(body, Ink, style = Stroke(line * 2))
+    drawPath(body, wool)
+    listOf(Offset(0.52f, 0.42f), Offset(0.7f, 0.46f), Offset(0.58f, 0.6f), Offset(0.76f, 0.62f)).forEach {
+        drawArc(shade, 20f, 150f, false, Offset(w * (it.x - 0.06f), h * (it.y - 0.05f)), Size(w * 0.12f, h * 0.1f), style = Stroke(line, cap = StrokeCap.Round))
+    }
+    drawCircle(Ink, w * 0.105f, Offset(w * 0.33f, h * 0.7f))
+    drawCircle(color, w * 0.075f, Offset(w * 0.33f, h * 0.7f))
+    // La cara, con su oreja y su flequillo.
+    drawOval(Ink, Offset(w * 0.08f, h * 0.24f), Size(w * 0.32f, h * 0.44f))
+    drawOval(face, Offset(w * 0.08f + line, h * 0.24f + line), Size(w * 0.32f - line * 2, h * 0.44f - line * 2))
+    rotate(28f, Offset(w * 0.42f, h * 0.4f)) {
+        drawOval(Ink, Offset(w * 0.33f, h * 0.33f), Size(w * 0.2f, h * 0.13f))
+        drawOval(face, Offset(w * 0.33f + line, h * 0.33f + line), Size(w * 0.2f - line * 2, h * 0.13f - line * 2))
+    }
+    val fringe = bumps(0.27f, 0.25f, 0.09f, 0.05f, 0.065f, 6)
+    drawPath(fringe, Ink, style = Stroke(line * 2))
+    drawPath(fringe, wool)
+    listOf(0.17f, 0.29f).forEach { x ->
+        drawCircle(Color.White, w * 0.045f, Offset(w * x, h * 0.42f))
+        drawCircle(Ink, w * 0.025f, Offset(w * (x - 0.008f), h * 0.425f))
+    }
+    drawArc(if (black) Color(0xFF8A7FA3) else Color(0xFF9C5B52), 20f, 140f, false, Offset(w * 0.17f, h * 0.5f), Size(w * 0.1f, h * 0.08f), style = Stroke(line * 0.8f, cap = StrokeCap.Round))
 }
 
 /** Luna con estrellas, para la noche. */
@@ -262,7 +317,7 @@ fun TableCard(front: String, back: Color, sub: String = "") {
                 if (sub.isNotEmpty()) Text(sub, color = Ink, textAlign = TextAlign.Center, fontSize = 11.sp, lineHeight = 13.sp)
             }
         } else {
-            Canvas(Modifier.fillMaxSize()) {
+            Canvas(Modifier.fillMaxSize().clipToBounds()) {
                 val step = size.minDimension / 5
                 var x = -size.height
                 while (x < size.width) {

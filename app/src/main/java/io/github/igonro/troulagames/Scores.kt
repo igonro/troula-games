@@ -22,11 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -37,7 +33,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -138,8 +136,7 @@ private fun AllScores(entries: List<Entry>, onClose: () -> Unit) = AlertDialog(
 @Composable
 private fun ScoreChip(entry: Entry, step: String) = Row(
     Modifier
-        .background(MaterialTheme.colorScheme.surfaceContainerHighest.let { it.copy(alpha = it.alpha * 0.7f) }, RoundedCornerShape(50))
-        .then(if (entry.me) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(50)) else Modifier)
+        .cartel(MaterialTheme.colorScheme.surfaceContainer, 14.dp, 3.dp, if (entry.me) Oro else MaterialTheme.colorScheme.outlineVariant)
         .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)
         .clearAndSetSemantics { contentDescription = entry.says },
     Arrangement.spacedBy(8.dp),
@@ -173,7 +170,10 @@ private fun Podium(top: List<Entry>, step: String) {
             val rank = (entry.place - 1).coerceIn(0, 2)
             Column(Modifier.width(104.dp).clearAndSetSemantics { contentDescription = entry.says }, horizontalAlignment = Alignment.CenterHorizontally) {
                 if (entry.place == 1) PixelText("👑", style = MaterialTheme.typography.headlineSmall)
-                PlayerToken(entry.name, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
+                val portrait = portraitOf(entry.name)
+                // De cuerpo entero y celebrándolo, como en las plazas del Modo Esmorga. Con foto, su ficha.
+                if (portrait.photo == null) AvatarSprite(portrait.avatar, Modifier.size(72.dp, if (entry.place == 1) 84.dp else 72.dp), pose = if (entry.place == 1) Pose.CHEER else Pose.STAND)
+                else PlayerToken(entry.name, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
                 Text(entry.name, Modifier.padding(top = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 PixelText(entry.value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
@@ -182,7 +182,7 @@ private fun Podium(top: List<Entry>, step: String) {
                         .padding(top = 6.dp)
                         .fillMaxWidth()
                         .height(StepHeights[rank] * grow.value)
-                        .background(StepColors[rank], RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp)),
+                        .background(Trazo, RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)).padding(start = ArtPixel, end = ArtPixel, top = ArtPixel).background(Brush.verticalGradient(0f to lerp(StepColors[rank], Color.White, .55f), .1f to lerp(StepColors[rank], Color.White, .55f), .101f to StepColors[rank], .7f to StepColors[rank], .701f to lerp(StepColors[rank], Trazo, .18f), 1f to lerp(StepColors[rank], Trazo, .18f)), RoundedCornerShape(topStart = 4.5.dp, topEnd = 4.5.dp)),
                     Alignment.TopCenter,
                 ) {
                     if (grow.value > 0.6f) Text("${entry.place}", Modifier.padding(top = 4.dp), color = Ink, style = MaterialTheme.typography.headlineMedium)

@@ -23,9 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -300,7 +298,7 @@ private fun Gauge(label: String, value: Int, max: Int, modifier: Modifier = Modi
 @Composable
 private fun Bar(color: Color, progress: () -> Float) = LinearProgressIndicator(
     progress,
-    Modifier.fillMaxWidth().height(8.dp),
+    Modifier.fillMaxWidth(),
     color = color,
     trackColor = MaterialTheme.colorScheme.outlineVariant,
     drawStopIndicator = {},
