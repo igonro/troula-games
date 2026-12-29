@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.47.0] - 2026-12-29
+
 ### ✨ Nuevo
 
 - Toda la aplicación tiene ahora el estilo del Modo Esmorga: mismos colores, botones, cuadros, avisos e iconos en todos los juegos, también desde el navegador.
