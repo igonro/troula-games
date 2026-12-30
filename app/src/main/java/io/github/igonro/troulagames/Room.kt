@@ -599,12 +599,12 @@ interface Dialer {
 }
 
 /** Por la red local. */
-class LocalDialer(private val address: String, private val port: Int = ROOM_PORT, override val patient: Boolean = false) : Dialer {
+class LocalDialer(private val address: String, private val port: Int = ROOM_PORT, override val patient: Boolean = false, private val wifi: RoomWifi? = null) : Dialer {
 
     override fun dial(onOpen: (Link) -> Unit, onMessage: (JSONObject) -> Unit, onClosed: () -> Unit) {
         thread(name = "room-connect") {
             try {
-                val socket = Socket()
+                val socket = wifi?.socket() ?: Socket()
                 socket.connect(InetSocketAddress(address, port), CONNECT_TIMEOUT_MS)
                 val connection = Connection(socket, onMessage = { _, message -> onMessage(message) }, onClosed = { onClosed() })
                 onOpen(connection)

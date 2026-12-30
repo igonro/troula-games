@@ -191,9 +191,14 @@ class CapturasMenus : Capturas() {
         tap("Conectar móviles")
         shot("SALA/conectar")
         tap("Crear sala")
+        until { has("1 jugador  ›") }
+        tap("1 jugador  ›")
         until { has("Añadir bot") }
         repeat(3) { tap("Añadir bot"); rule.mainClock.advanceTimeBy(1000) }
         rule.onAllNodesWithText("En la sala").onFirst().performScrollTo()
+        shot("SALA/jugadores")
+        icon("Volver")
+        rule.mainClock.advanceTimeBy(7000)
         shot("SALA/sala")
         icon("Volver")
         open("Dados mentirosos")

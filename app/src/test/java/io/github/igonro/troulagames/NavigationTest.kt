@@ -88,17 +88,18 @@ class NavigationTest {
         tap("Conectar móviles")
         rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
         tap("Crear sala")
-        shows("Uxía")
+        shows("Sala de Uxía")
         // Al volver, la sala sigue abierta y el inicio lo dice.
         back()
         shows("Competiciones")
         shows("Sala abierta · 1 persona")
         tap("Sala abierta · 1 persona")
+        tap("1 jugador  ›")
         scrollTo("Cerrar la sala").performClick()
         rule.onAllNodesWithText("Cerrar la sala").onLast().performClick()
         tap("Conectar móviles")
-        tap("Unirse a una sala")
-        shows("Buscando salas cercanas…")
+        tap("Pegar enlace o dirección")
+        shows("Enlace o dirección")
     }
 
     @Test
@@ -274,7 +275,7 @@ class NavigationTest {
             }
             tap("Conectar móviles")
             rule.onNodeWithText("Tu nombre").performTextInput("Uxía")
-            tap("Unirse a una sala")
+            tap("Pegar enlace o dirección")
             rule.onNodeWithText("Enlace o dirección").performTextInput("http://127.0.0.1:$ROOM_PORT")
             rule.onNodeWithText("Entrar").performScrollTo().performClick()
             val first = welcome()

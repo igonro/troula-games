@@ -107,7 +107,7 @@ fun PersonDialog(party: Party, state: RoomState, index: Int, onDismiss: () -> Un
                 if (host == null || index == 0) return@Column
                 if (player.bot && state.game != null) SecondaryButton(stringResource(R.string.person_view), { close { host.viewAs(index) } })
                 if (!player.bot && !player.online && state.game != null) SecondaryButton(stringResource(R.string.person_stand_in), { close { host.standIn(index) } })
-                if (player.app && player.online && !player.bot && state.game == null) SecondaryButton(stringResource(R.string.person_make_host), { close { party.offerHost(index) } })
+                if (party.wifi.ticket == null && !party.wifi.busy && player.app && player.online && !player.bot && state.game == null) SecondaryButton(stringResource(R.string.person_make_host), { close { party.offerHost(index) } })
                 if (state.game == null || !player.bot) SecondaryButton(stringResource(R.string.person_kick), { if (player.bot) close { host.removeBot(index) } else kicking = true })
             }
         },

@@ -21,6 +21,7 @@ class Party(private val application: Application) : ViewModel() {
     val decks = Decks(application)
     val effects = Effects(application, settings)
     val updater = Updater(application, viewModelScope)
+    val wifi = RoomWifi(application, viewModelScope)
 
     /** Sala de varios móviles en la que está este. */
     var room by mutableStateOf<Room?>(null)
@@ -68,12 +69,18 @@ class Party(private val application: Application) : ViewModel() {
         val host = HostRoom(settings.profile, handover = handover, botCharacters = defaultCharacters) { webFile(application, it) }
         host.onHandedOver = ::follow
         room = host
-        if (canUseLocalNetwork(application)) announcement = RoomAnnouncement(application, settings.profile.name)
+        announceLocally()
         val invitation = handover.invitation ?: return createRoom(handover.access)
         val entrance = OnlineRoom(application, host, invitation, settings.webPage) { onlinePage(application) }
         online = entrance
         advert = viewModelScope.launch { snapshotFlow { advertOf(host, invitation) }.collect(entrance::announce) }
         RoomService.start(application)
+    }
+
+    fun announceLocally() {
+        if (room is HostRoom && announcement == null && canUseLocalNetwork(application)) {
+            announcement = RoomAnnouncement(application, settings.profile.name)
+        }
     }
 
     private fun advertOf(room: HostRoom, invitation: Invitation): PublicRoom? {
@@ -115,6 +122,13 @@ class Party(private val application: Application) : ViewModel() {
 
     fun joinRoom(address: String) = join(LocalDialer(address))
 
+    fun joinWifi(info: WifiTicket) {
+        leaveRoom()
+        wifi.connect(info) {
+            room = GuestRoom(LocalDialer(info.address, wifi = wifi), settings.profile, settings.deviceId, ::moved, ::promoted)
+        }
+    }
+
     fun joinRoom(invitation: Invitation) {
         join(OnlineDialer(application, invitation))
         joined = invitation
@@ -129,6 +143,7 @@ class Party(private val application: Application) : ViewModel() {
     fun isIn(invitation: Invitation) = room != null && invitation.code == (online?.invitation ?: joined)?.code
 
     fun leaveRoom() {
+        wifi.close()
         advert?.cancel()
         advert = null
         announcement?.stop()

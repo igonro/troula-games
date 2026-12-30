@@ -3,6 +3,8 @@ package io.github.igonro.troulagames
 import android.content.Intent
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -55,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
@@ -370,23 +373,32 @@ private fun AccessPanel(party: Party, room: HostRoom) = Panel {
 private fun HostLobby(party: Party, room: HostRoom, state: RoomState, chosen: Game?, onBack: () -> Unit, onClose: () -> Unit, onProfile: () -> Unit) {
     var closing by rememberSaveable { mutableStateOf(false) }
     val next = if (chosen == null) stringResource(R.string.lobby_choose_game) else stringResource(R.string.lobby_continue, stringResource(chosen.title))
-    DetailScreen(stringResource(R.string.lobby_title), onBack, actions = { BigButton(next, onBack) }) {
-        room.offering?.let { Hint(stringResource(R.string.offer_waiting, it)) }
-        Players(party, state) { room.addBot(party::botWords) }
-        if (room.access != Access.CLOSED) {
-            // Puede cambiar de red mientras espera a los demás; en segundo plano no se vigila para ahorrar batería.
-            val context = LocalContext.current
-            val lifecycle = LocalLifecycleOwner.current.lifecycle
-            val addresses by produceState(emptyList(), context, lifecycle) {
-                lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                    observeLocalAddresses(context).collect { value = it }
-                }
-            }
-            InvitePanel(party.online, addresses)
+    var step by rememberSaveable { mutableStateOf(InviteStep.ROOM) }
+    var waited by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(ONLINE_WAIT_MS); waited = true }
+    var people by rememberSaveable { mutableStateOf(false) }
+    if (people) {
+        BackHandler { people = false; step = InviteStep.ROOM }
+        DetailScreen(stringResource(R.string.connect_people), { people = false; step = InviteStep.ROOM }) {
+            Players(party, state) { room.addBot(party::botWords) }
+            AccessPanel(party, room)
+            TextButton(onProfile, Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_change)) }
+            TextButton({ closing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lobby_close)) }
         }
-        AccessPanel(party, room)
-        TextButton(onProfile, Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_change)) }
-        TextButton({ closing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lobby_close)) }
+    } else {
+        DetailScreen("Sala de ${state.players.first().name}", { if (step == InviteStep.ROOM) onBack() else step = step.previous() }, actions = { BigButton(next, onBack) }) {
+            room.offering?.let { Hint(stringResource(R.string.offer_waiting, it)) }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                state.players.take(3).forEachIndexed { index, player ->
+                    Face(portraitOf(player.name), sideColor(index), 40.dp)
+                }
+                Box(Modifier.weight(1f))
+                val count = state.players.size
+                TextButton({ people = true }) { Text(if (count == 1) "1 jugador  ›" else "$count jugadores  ›") }
+            }
+            if (room.access == Access.CLOSED) SecondaryButton(stringResource(R.string.connect_closed), { people = true })
+            else InvitePanel(party, step, waited) { step = it }
+        }
     }
     if (closing) {
         AlertDialog(
@@ -400,35 +412,110 @@ private fun HostLobby(party: Party, room: HostRoom, state: RoomState, chosen: Ga
     }
 }
 
-/** Con internet, un solo enlace sirve para todos. Sin él, hay que estar en la misma red. */
-@Composable
-private fun InvitePanel(online: OnlineRoom?, addresses: List<String>) = Panel {
-    var waited by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(ONLINE_WAIT_MS)
-        waited = true
+private enum class InviteStep {
+    ROOM, MORE, LOCAL, INSTALL, WIFI, BROWSER;
+
+    fun previous() = when (this) {
+        BROWSER -> WIFI
+        INSTALL, LOCAL -> MORE
+        else -> ROOM
     }
+}
+
+@Composable
+private fun InvitePanel(party: Party, step: InviteStep, waited: Boolean, change: (InviteStep) -> Unit) {
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val wifi = party.wifi
+    val ticket = wifi.ticket
+    val online = party.online
     val link = online?.link
-    Text(stringResource(R.string.lobby_invite), style = MaterialTheme.typography.titleLarge)
+    val addresses by produceState(emptyList(), context, lifecycle, ticket) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            observeLocalAddresses(context).collect { value = it }
+        }
+    }
+    var vpn by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(ticket) {
+        vpn = ticket != null && hasActiveVpn(context)
+        onPauseOrDispose {}
+    }
+    var confirm by remember { mutableStateOf(false) }
+    LaunchedEffect(ticket) { if (ticket != null || step == InviteStep.WIFI || step == InviteStep.BROWSER) change(InviteStep.ROOM) }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        if (party.room !is HostRoom) return@rememberLauncherForActivityResult
+        if ((party.room as? HostRoom)?.offering != null) wifi.error = "Espera a que se resuelva el cambio de anfitrión."
+        else if (canUseLocalNetwork(context) && wifiPermissions().all { grants[it] == true }) {
+            party.announceLocally()
+            wifi.host()
+        }
+        else wifi.error = "Concede los permisos para crear el wifi o conectaos a la misma red."
+    }
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(stringResource(R.string.connect_ask)) },
+        text = { Text(stringResource(R.string.connect_explain)) },
+        confirmButton = { TextButton({
+            confirm = false
+            permission.launch(requestedWifiPermissions(context))
+        }) { Text(stringResource(R.string.connect_confirm)) } },
+        dismissButton = { TextButton({ confirm = false }) { Text(stringResource(R.string.cancel)) } },
+    )
+    fun back() = change(step.previous())
+    BackHandler(step != InviteStep.ROOM, ::back)
+    val local = ticket?.address ?: addresses.firstOrNull()?.takeIf { canUseLocalNetwork(context) }
+    wifi.error?.let { Hint(it) }
     when {
+        wifi.busy -> {
+            Hint(stringResource(R.string.connect_preparing))
+            SecondaryButton(stringResource(R.string.cancel), wifi::close)
+        }
+        step == InviteStep.MORE -> {
+            if (local != null) SecondaryButton(stringResource(R.string.connect_local), { change(InviteStep.LOCAL) })
+            if (ticket == null) SecondaryButton(stringResource(R.string.connect_start), { confirm = true })
+            if (ticket != null && link != null) LinkInvitation(link)
+            if (link != null) SecondaryButton(stringResource(R.string.connect_install), { change(InviteStep.INSTALL) })
+        }
+        step == InviteStep.INSTALL -> {
+            Text(stringResource(R.string.connect_apk), style = MaterialTheme.typography.titleLarge)
+            CenteredQrCode("https://github.com/igonro/troula-games/releases/latest")
+            Hint(stringResource(R.string.connect_github))
+        }
+        ticket != null && step == InviteStep.WIFI -> {
+            Text(stringResource(R.string.connect_first), style = MaterialTheme.typography.titleLarge)
+            CenteredQrCode(ticket.wifi)
+            Hint("${ticket.ssid} · Clave: ${ticket.password}")
+            SecondaryButton(stringResource(R.string.connect_show), { change(InviteStep.BROWSER) })
+        }
+        step == InviteStep.LOCAL || step == InviteStep.BROWSER -> {
+            if (step == InviteStep.BROWSER) Text(stringResource(R.string.connect_second), style = MaterialTheme.typography.titleLarge)
+            if (local == null) Hint(stringResource(R.string.connect_lost)) else LocalInvitation(listOf(local))
+            if (step == InviteStep.BROWSER) Hint(stringResource(R.string.connect_stay))
+        }
+        ticket != null -> {
+            Text(stringResource(R.string.connect_app), style = MaterialTheme.typography.titleLarge)
+            if (ticket.invitation.toByteArray().size <= 106) CenteredQrCode(ticket.invitation)
+            else Hint(stringResource(R.string.connect_two))
+            SecondaryButton(stringResource(R.string.connect_browser), { change(InviteStep.WIFI) })
+        }
         link != null -> {
             LinkInvitation(link)
-            if (online.ownPageFailed) Text(stringResource(R.string.lobby_page_failed), color = MaterialTheme.colorScheme.error)
-            if (addresses.isNotEmpty()) {
-                var shown by rememberSaveable { mutableStateOf(false) }
-                TextButton({ shown = !shown }, Modifier.fillMaxWidth()) { Text(stringResource(if (shown) R.string.hide else R.string.lobby_someone_offline)) }
-                if (shown) LocalInvitation(addresses)
-            }
+            if (online.ownPageFailed) Hint(stringResource(R.string.lobby_page_failed))
         }
-        !waited -> Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator()
-            Text(stringResource(R.string.lobby_preparing))
+        !waited -> Hint(stringResource(R.string.lobby_preparing))
+        local == null -> Panel {
+            Text(stringResource(R.string.connect_offline), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.connect_offer))
+            BigButton(stringResource(R.string.connect_start), { confirm = true })
         }
-        addresses.isEmpty() -> Text(stringResource(R.string.lobby_no_network))
-        else -> {
-            Text(stringResource(R.string.lobby_offline))
-            LocalInvitation(addresses)
-        }
+        else -> LocalInvitation(addresses)
+    }
+    if (ticket != null && vpn && step in setOf(InviteStep.ROOM, InviteStep.WIFI, InviteStep.BROWSER)) {
+        Hint(stringResource(R.string.connect_vpn))
+    }
+    if (!wifi.busy && step != InviteStep.ROOM) TextButton(::back, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
+    else if (!wifi.busy && (link != null || ticket != null || local != null)) {
+        TextButton({ change(InviteStep.MORE) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.connect_more)) }
     }
 }
 
@@ -436,29 +523,17 @@ private fun InvitePanel(online: OnlineRoom?, addresses: List<String>) = Panel {
 private fun LinkInvitation(link: String) {
     val context = LocalContext.current
     val message = stringResource(R.string.lobby_message, link)
-    Text(stringResource(R.string.lobby_link_help))
     CenteredQrCode(link)
-    BigButton(stringResource(R.string.lobby_send_link), {
+    SecondaryButton(stringResource(R.string.lobby_send_link), {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
         context.startActivity(Intent.createChooser(send, null))
     })
-    Text(stringResource(R.string.lobby_call), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
-/** Cómo entrar sin internet, con la aplicación o desde el navegador. */
 @Composable
 private fun LocalInvitation(addresses: List<String>) {
-    val urls = addresses.map { "http://$it:$ROOM_PORT" }
-    Text(stringResource(R.string.lobby_app))
-    Text(stringResource(R.string.lobby_web))
-    CenteredQrCode(urls.first())
-    urls.forEach {
-        SelectionContainer { Text(it, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium) }
-    }
-    Text(
-        stringResource(R.string.lobby_address, addresses.joinToString(" · ")),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    CenteredQrCode("http://${addresses.first()}:$ROOM_PORT")
+    SelectionContainer { Text(addresses.joinToString("\n") { "http://$it:$ROOM_PORT" }, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
 }
 
 @Composable
@@ -566,7 +641,7 @@ fun RoundHint(round: Int, rounds: Int) {
 /** Lo que sirve para seguir sin alguien no sale enseguida, porque lo normal es que siga pensando. */
 @Composable
 fun AfterWait(content: @Composable () -> Unit) {
-    var waited by remember { mutableStateOf(false) }
+    var waited by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(FORCE_WAIT_MS)
         waited = true

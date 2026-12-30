@@ -101,7 +101,6 @@ private const val HOME = "home"
 private const val CONNECT = "connect"
 private const val ROOM = "room"
 private const val MATCH = "match"
-private const val JOIN = "join"
 private const val FINDER = "finder"
 private const val PROFILE = "profile"
 private const val AVATAR = "avatar"
@@ -226,7 +225,7 @@ private fun TroulaApp(party: Party) {
                     onSettings = { open(SETTINGS) },
                 )
                 CONNECT -> ConnectScreen(
-                    settings,
+                    party,
                     invited != null,
                     inRoom = party.room != null,
                     ::back,
@@ -234,15 +233,12 @@ private fun TroulaApp(party: Party) {
                         party.createRoom()
                         replace(ROOM)
                     },
-                    onJoin = { open(JOIN) },
+                    onRoom = { open(ROOM) },
+                    onInvitation = ::accept,
                     onFind = { open(FINDER) },
                     onProfile = { open(PROFILE) },
                     onAccept = { invited?.let(::accept) },
                 )
-                JOIN -> JoinScreen(::back, ::accept) { address ->
-                    party.joinRoom(address)
-                    open(ROOM)
-                }
                 FINDER -> FinderScreen(settings, ::back, ::accept) {
                     party.createRoom(Access.PUBLIC)
                     home()

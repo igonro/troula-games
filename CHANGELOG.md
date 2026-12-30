@@ -2,6 +2,11 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Crea un wifi para jugar sin internet y entra desde Troula escaneando un solo QR. Sin la aplicación, escanea primero el wifi y después la sala.
+- Encuentra las salas de tu wifi al abrir Conectar móviles y comparte la invitación desde la sala.
+
 ### 🚀 Mejoras
 
 - La aplicación requiere ahora Android 10 o posterior. Quien tenga un móvil más antiguo puede seguir entrando en las partidas desde el navegador.

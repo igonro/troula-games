@@ -6,6 +6,12 @@ Colección de juegos de fiesta para Android para jugar con amigos y familia, jun
 
 **Salas:** se entra con un enlace, o se abren a cualquiera como salas públicas. El anfitrión puede echar a alguien, cerrar la entrada o ceder el puesto.
 
+**Sin router:** en **Conectar móviles → Crear sala**, elige **Crear wifi para jugar**. Si tienes datos móviles, está en **Más formas de invitar**. La red local no comparte tus datos y puede desconectarte del wifi anterior. Mientras esté activa, el móvil que la creó debe seguir siendo el anfitrión.
+
+- Con Troula, pulsa **Escanear QR**, apunta al código de la sala y acepta la conexión de Android.
+- Sin la aplicación, pide al anfitrión que pulse **Entrar sin la app**. Escanea con la cámara primero el wifi y después la sala. Mantén la conexión aunque el móvil avise de que no hay internet.
+- Si ya estáis en el mismo wifi, podéis entrar desde la lista de salas cercanas o usar la dirección local. La cámara es opcional. En Android 10–12 la creación del wifi puede requerir activar la ubicación.
+
 **Competiciones:** el Modo Esmorga junta versiones cortas de los juegos en trece mapas de Galicia con dado, cruces, furanchos y vieiras, que recorres con el personaje que te hayas creado, todos contra todos o por equipos. El Torneo Troula encadena pruebas al azar con una sola clasificación.
 
 **Minijuegos:** diez piques de reflejos, memoria y puntería de menos de un minuto.
