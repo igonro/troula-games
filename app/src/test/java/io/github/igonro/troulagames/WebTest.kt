@@ -20,7 +20,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [24, 35], qualifiers = "es")
+@Config(sdk = [29, 35], qualifiers = "es")
 class WebTest {
     private val page = webFile(RuntimeEnvironment.getApplication(), "/")!!.bytes.decodeToString()
 

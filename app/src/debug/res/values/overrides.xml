@@ -2,5 +2,4 @@
 <!-- Distingue la versión de desarrollo de la publicada cuando están las dos instaladas. -->
 <resources>
     <string name="app_name">Troula Dev</string>
-    <color name="icon_background">#7C4DFF</color>
 </resources>

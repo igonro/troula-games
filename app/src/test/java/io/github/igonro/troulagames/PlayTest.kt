@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 
 /** Base para jugar partidas completas desde la interfaz. Cada juego tiene su clase para que se prueben en paralelo. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [24, 35], qualifiers = "es-w360dp-h720dp")
+@Config(sdk = [29, 35], qualifiers = "es-w360dp-h720dp")
 abstract class PlayTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()

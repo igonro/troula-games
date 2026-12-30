@@ -2,6 +2,8 @@ package io.github.igonro.troulagames
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Handler
 import android.os.Looper
 import android.util.AndroidRuntimeException
@@ -32,6 +34,12 @@ private const val GOODBYE_MS = 4_000L
 
 /** Si el navegador no se puede abrir ahora, no tiene sentido insistir más a menudo. */
 private const val WEB_RETRY_MS = 10_000L
+
+/** Espera máxima tras varios cierres seguidos del proceso del navegador. */
+private const val MAX_GONE_RETRY_MS = 12_000L
+
+/** Agrupa cambios rápidos de red antes de reabrir los buzones. */
+private const val RECONNECT_DEBOUNCE_MS = 500L
 
 /** Deja que la pantalla de la sala aparezca antes de abrir el navegador, que en un móvil antiguo tarda. */
 private const val START_DELAY_MS = 400L
@@ -104,9 +112,31 @@ class Online(context: Context, private val options: JSONObject, private val open
     enum class Event { READY, OPEN, MESSAGE, CLOSED, ROOMS, GONE }
 
     private val context = context.applicationContext
+    private val connectivity = this.context.getSystemService(ConnectivityManager::class.java)
     private val handler = Handler(Looper.getMainLooper())
-    private var web: WebView? = null
+    internal var web: WebView? = null
+        private set
     private var closed = false
+    private var watchingNetwork = false
+    private var activeNetwork: Network? = connectivity?.activeNetwork
+    private val reconnectPending = Runnable { call("room.reconnect") }
+
+    internal val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            handler.post {
+                if (closed || activeNetwork == network) return@post
+                activeNetwork = network
+                handler.removeCallbacks(reconnectPending)
+                handler.postDelayed(reconnectPending, RECONNECT_DEBOUNCE_MS)
+            }
+        }
+
+        override fun onLost(network: Network) {
+            handler.post {
+                if (!closed && activeNetwork == network) activeNetwork = null
+            }
+        }
+    }
 
     private inner class Bridge {
         @JavascriptInterface
@@ -118,6 +148,9 @@ class Online(context: Context, private val options: JSONObject, private val open
     /** Entra en la sala. Si ya había entrado, empieza de cero. */
     fun start() {
         if (closed) return
+        if (!watchingNetwork && connectivity != null) {
+            watchingNetwork = runCatching { connectivity.registerDefaultNetworkCallback(networkCallback) }.isSuccess
+        }
         if (web != null) return call("start")
         web = try {
             createWebView()
@@ -134,15 +167,17 @@ class Online(context: Context, private val options: JSONObject, private val open
         webViewClient = object : WebViewClient() {
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                 view.destroy()
-                web = null
-                if (!closed) onEvent(Event.GONE, "", "")
+                if (view === web) {
+                    web = null
+                    if (!closed) onEvent(Event.GONE, "", "")
+                }
                 return true
             }
         }
         addJavascriptInterface(Bridge(), "app")
         val transport = context.assets.open("online.js").bufferedReader().use { it.readText() }
         val script = """
-            let room
+            var room
             function start() {
               if (room) room.end()
               const mine = $open({ ...$options, emit: (...event) => { if (room === mine) app.emit(...event) } })
@@ -161,14 +196,23 @@ class Online(context: Context, private val options: JSONObject, private val open
     fun announce(text: String) = call("room.announce", text)
 
     private fun call(function: String, vararg arguments: String) {
-        if (!closed) web?.evaluateJavascript("$function(${arguments.joinToString(transform = JSONObject::quote)})", null)
+        if (closed) return
+        val target = function.substringBefore('.')
+        web?.evaluateJavascript("if (window.$target) $function(${arguments.joinToString(transform = JSONObject::quote)})", null)
     }
 
     fun close() {
         if (closed) return
         call("room.end")
         closed = true
-        handler.postDelayed({ web?.destroy() }, GOODBYE_MS)
+        if (watchingNetwork) {
+            watchingNetwork = false
+            connectivity?.unregisterSafely(networkCallback)
+        }
+        handler.removeCallbacksAndMessages(null)
+        val dying = web
+        web = null
+        if (dying != null) handler.postDelayed({ dying.destroy() }, GOODBYE_MS)
     }
 }
 
@@ -188,7 +232,9 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
         private set
     private var page by mutableStateOf(DEFAULT_PAGE.takeIf { ownPage.isEmpty() })
     private var ready by mutableStateOf(false)
+    private var closed = false
     private var announcement = ""
+    private var retryDelay = RETRY_MS
     private val handler = Handler(Looper.getMainLooper())
     private val links = HashMap<String, OnlineLink>()
     private val online = Online(context, invitation, hosting = true, ::receive)
@@ -201,6 +247,7 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
         if (ownPage.isNotEmpty()) thread(name = "page-check") {
             val works = isTroulaPage(ownPage)
             handler.post {
+                if (closed) return@post
                 ownPageFailed = !works
                 page = if (works) ownPage else DEFAULT_PAGE
             }
@@ -208,12 +255,15 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
     }
 
     private fun receive(event: Online.Event, peer: String, text: String) {
+        if (closed) return
         when (event) {
             Online.Event.READY -> {
                 ready = text.isNotEmpty()
+                if (ready) retryDelay = RETRY_MS
                 online.announce(announcement)
             }
             Online.Event.OPEN -> OnlineLink(online, peer).let {
+                retryDelay = RETRY_MS
                 links[peer] = it
                 room.welcome(it)
             }
@@ -222,7 +272,8 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
             Online.Event.GONE -> {
                 ready = false
                 links.values.toList().also { links.clear() }.forEach(room::lost)
-                handler.postDelayed(online::start, RETRY_MS)
+                handler.postDelayed(online::start, retryDelay)
+                retryDelay = (retryDelay * 2).coerceAtMost(MAX_GONE_RETRY_MS)
             }
             Online.Event.ROOMS -> Unit
         }
@@ -237,7 +288,7 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
         if (!message.has("page")) return room.receive(link, message)
         thread(name = "page") {
             val page = gamePage
-            handler.post { link.send(page) }
+            handler.post { if (!closed) link.send(page) }
         }
     }
 
@@ -247,7 +298,11 @@ class OnlineRoom(context: Context, private val room: HostRoom, val invitation: I
         online.announce(announcement)
     }
 
-    fun close() = online.close()
+    fun close() {
+        closed = true
+        handler.removeCallbacksAndMessages(null)
+        online.close()
+    }
 }
 
 /** Lo que se ve de una sala pública antes de entrar. [game] es el título del juego de ahora, si se está jugando. */
@@ -271,6 +326,8 @@ class RoomFinder(context: Context, mailbox: String) {
         private set
     var reachable by mutableStateOf(false)
         private set
+    private var closed = false
+    private var retryDelay = RETRY_MS
     private val handler = Handler(Looper.getMainLooper())
     private val online = Online(context, JSONObject().put("mailbox", mailbox), "Troula.search", ::receive)
 
@@ -279,15 +336,27 @@ class RoomFinder(context: Context, mailbox: String) {
     }
 
     private fun receive(event: Online.Event, peer: String, text: String) {
+        if (closed) return
         when (event) {
-            Online.Event.READY -> reachable = text.isNotEmpty()
+            Online.Event.READY -> {
+                reachable = text.isNotEmpty()
+                if (reachable) retryDelay = RETRY_MS
+            }
             Online.Event.ROOMS -> rooms = JSONArray(text).objects().map(::PublicRoom)
-            Online.Event.GONE -> handler.postDelayed(online::start, RETRY_MS)
+            Online.Event.GONE -> {
+                reachable = false
+                handler.postDelayed(online::start, retryDelay)
+                retryDelay = (retryDelay * 2).coerceAtMost(MAX_GONE_RETRY_MS)
+            }
             else -> Unit
         }
     }
 
-    fun close() = online.close()
+    fun close() {
+        closed = true
+        handler.removeCallbacksAndMessages(null)
+        online.close()
+    }
 }
 
 /** Para entrar en la sala de otro por internet. */

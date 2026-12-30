@@ -22,9 +22,15 @@ private fun JSONObject.ms() = optInt("ms").coerceIn(0, MAX_MS)
 private val Inks = listOf("ROJO" to Color(0xFFFF7D6E), "AZUL" to Color(0xFF63BDFF), "VERDE" to Color(0xFF3FD3A5), "AMARILLO" to Color(0xFFFFCB3D))
 private val Opposites = listOf("ARRIBA" to "ABAJO", "IZQUIERDA" to "DERECHA", "SÍ" to "NO", "FRÍO" to "CALOR", "DÍA" to "NOCHE", "BLANCO" to "NEGRO", "ABIERTO" to "CERRADO", "RÁPIDO" to "LENTO")
 
-// Se parecen, pero se distinguen también en pantallas pequeñas. Todos existen en Android 7.
-private val Twins = listOf("😀" to "😎", "🐶" to "🐻", "🌝" to "🌞", "🐱" to "🐯", "🍎" to "🍅", "⚽" to "🏀", "🐭" to "🐹", "🌲" to "🌵", "🚗" to "🚕", "🍩" to "🍪", "🐸" to "🐲", "🎈" to "🍒")
-private val Things = listOf("🍕", "🐱", "⚽", "🌵", "🚗", "🎈", "🍌", "👻", "🐟", "🎁")
+// Se parecen, pero se distinguen también en pantallas pequeñas. Todos existen en Android 10 (Emoji 12.0) y en los navegadores actuales.
+internal val SoloTwins = listOf(
+    "😀" to "😎", "🐶" to "🐻", "🌝" to "🌞", "🐱" to "🐯", "🍎" to "🍅", "⚽" to "🏀", "🐭" to "🐹", "🌲" to "🌵", "🚗" to "🚕", "🍩" to "🍪", "🐸" to "🐲", "🎈" to "🍒",
+    "🦕" to "🦖", "🦊" to "🦝", "🦜" to "🦚", "🦩" to "🦢", "🦓" to "🦒", "🦞" to "🦀", "🥐" to "🥨", "🧇" to "🥞", "🥑" to "🍐", "🧁" to "🎂", "🛸" to "🪐", "🪁" to "🪂",
+)
+internal val SoloThings = listOf(
+    "🍕", "🐱", "⚽", "🌵", "🚗", "🎈", "🍌", "👻", "🐟", "🎁",
+    "🦊", "🦉", "🦖", "🦩", "🦞", "🥑", "🥨", "🧁", "🛸", "🧲", "🧭", "🪁",
+)
 
 private val Solos = mapOf(
     Game.SALIDA to SoloSpec(3) { _, random ->
@@ -53,7 +59,7 @@ private val Solos = mapOf(
         }
     },
     Game.DIFERENTE to SoloSpec(6) { index, random ->
-        val (many, one) = Twins.random(random)
+        val (many, one) = SoloTwins.random(random)
         val side = 4 + index / 2
         val place = random.nextInt(side * side)
         Challenge({ it.ms() + if (it.optBoolean("right")) 0 else MISS_MS }) {
@@ -62,7 +68,7 @@ private val Solos = mapOf(
         }
     },
     Game.CUENTA to SoloSpec(4) { index, random ->
-        val things = Things.shuffled(random).take(3)
+        val things = SoloThings.shuffled(random).take(3)
         val count = random.nextInt(3, 7 + index)
         val cells = (List(count) { things[0] } + List(20 - count) { things.drop(1).random(random) }).shuffled(random)
         val answers = (listOf(count) + (count - 3..count + 3).filter { it != count && it > 0 }.shuffled(random).take(3)).sorted()
@@ -274,7 +280,7 @@ class PatataRoom(names: List<String>, private val random: Random = Random) : Tab
 
     private fun fuse() = ticksIn(random.nextInt(12, 32))
     private fun deal() {
-        cells = (Things + Twins.map { it.first }).distinct().shuffled(random).take(16)
+        cells = (SoloThings + SoloTwins.map { it.first }).distinct().shuffled(random).take(16)
         target = cells.random(random)
     }
 

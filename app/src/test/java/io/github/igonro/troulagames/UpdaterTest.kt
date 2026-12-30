@@ -1,7 +1,6 @@
 package io.github.igonro.troulagames
 
 import android.content.Context
-import android.os.Build
 import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -28,7 +27,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [24, 35], qualifiers = "es")
+@Config(sdk = [29, 35], qualifiers = "es")
 class UpdaterTest {
     @get:Rule
     val rule = createComposeRule()
@@ -135,10 +134,8 @@ class UpdaterTest {
         updater.ask()
         rule.setContent { TroulaTheme(false) { UpdateDialog(updater) } }
         // Sin permiso, primero explica cómo darlo.
-        if (Build.VERSION.SDK_INT >= 26) {
-            rule.onNodeWithText("Android te pedirá permiso", substring = true).assertIsDisplayed()
-            shadowOf(context.packageManager).setCanRequestPackageInstalls(true)
-        }
+        rule.onNodeWithText("Android te pedirá permiso", substring = true).assertIsDisplayed()
+        shadowOf(context.packageManager).setCanRequestPackageInstalls(true)
         rule.onNodeWithText("Actualizar").performClick()
         until { "GET /releases/download/v9.1.0/troula-games-9.1.0.apk" in requests && updater.percent == 100 }
         updater.cancel()

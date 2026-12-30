@@ -28,23 +28,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal data class News(val version: String, val date: String, val lines: List<String>)
 
-internal fun parseNews(markdown: String): List<News> {
-    val locale = Locale.forLanguageTag("es")
-    val iso = SimpleDateFormat("yyyy-MM-dd", locale)
-    val display = SimpleDateFormat("d 'de' MMMM 'de' yyyy", locale)
-    return markdown.split(Regex("(?m)^## ")).drop(1).map { section ->
-        val lines = section.lines().filter { it.isNotBlank() }
-        val version = lines.first().substringAfter("[").substringBefore("]")
-        val date = iso.parse(lines.first().substringAfter(" - "))
-        News(version, display.format(date!!), lines.drop(1))
-    }
+private val NewsDate = DateTimeFormatter.ofPattern("d 'de' MMMM 'de' yyyy", Locale.forLanguageTag("es"))
+
+internal fun parseNews(markdown: String): List<News> = markdown.split(Regex("(?m)^## ")).drop(1).map { section ->
+    val lines = section.lines().filter { it.isNotBlank() }
+    val version = lines.first().substringAfter("[").substringBefore("]")
+    val date = LocalDate.parse(lines.first().substringAfter(" - "))
+    News(version, NewsDate.format(date), lines.drop(1))
 }
 
 @Composable

@@ -58,8 +58,8 @@ class Updater(private val context: Context, private val scope: CoroutineScope, p
     var confirmation: Intent? = null
         private set
 
-    /** Permiso para instalar aplicaciones. Antes de Android 8 es general y lo pide el propio instalador. */
-    val allowed get() = Build.VERSION.SDK_INT < 26 || context.packageManager.canRequestPackageInstalls()
+    /** Permiso para instalar aplicaciones. */
+    val allowed get() = context.packageManager.canRequestPackageInstalls()
 
     fun changeAutomatic(value: Boolean) {
         automatic = value
@@ -173,7 +173,11 @@ class Updater(private val context: Context, private val scope: CoroutineScope, p
         } finally {
             context.unregisterReceiver(receiver)
             // Si ya ha terminado, no existe.
-            if (session != 0) runCatching { installer.abandonSession(session) }
+            if (session != 0) try {
+                installer.abandonSession(session)
+            } catch (_: SecurityException) {
+                // Ya no existe.
+            }
         }
     }
 

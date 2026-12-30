@@ -2,6 +2,13 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- La aplicación requiere ahora Android 10 o posterior. Quien tenga un móvil más antiguo puede seguir entrando en las partidas desde el navegador.
+- Las vibraciones se distinguen mejor según lo que pasa en la partida: aciertos, fallos, avisos de turno, ruleta y premios.
+- Más variedad de símbolos en Ojo de lince, El diferente, ¿Cuántos había? y Patata caliente.
+- Las partidas por internet y la búsqueda de salas se recuperan antes al cambiar de red o volver de otra aplicación.
+
 ## [0.47.1] - 2026-12-29
 
 ### 🐛 Correcciones

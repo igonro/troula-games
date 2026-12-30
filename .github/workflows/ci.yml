@@ -68,8 +68,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: sdk-24
-            args: -ProbolectricSdk=24
+          - name: sdk-29
+            args: -ProbolectricSdk=29
           - name: sdk-35 (1/2)
             args: -ProbolectricSdk=35 -PtestShard=0/2
           - name: sdk-35 (2/2)

@@ -44,7 +44,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.igonro.troulagames"
-        minSdk = 24
+        minSdk = 29
         targetSdk = 37
         versionCode = major * 10_000 + minor * 100 + patch
         versionName = appVersion

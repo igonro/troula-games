@@ -10,10 +10,12 @@ private const val LOOK_SECONDS = 60
 private const val BLOCK_SECONDS = 2
 private const val SHOW_SECONDS = 3
 
-// Todos existen en Android 7 y se distinguen bien entre sí.
-private val Symbols = listOf(
+// Todos existen en Android 10 (Emoji 12.0) y en los navegadores actuales, y se distinguen bien entre sí.
+internal val LinceSymbols = listOf(
     "🐶", "🐱", "🐸", "🐵", "🐔", "🐧", "🐙", "🐢", "🐟", "🐝", "🦋", "🐌", "🐘", "🐪", "🌵", "🌲", "🍄", "🌻", "🍁", "🌈", "⚡", "❄️", "🔥", "🌙", "⭐", "☂️", "🍎", "🍌", "🍇",
     "🍓", "🍋", "🍕", "🍦", "🍩", "🎂", "⚽", "🏀", "🎲", "🎈", "🎁", "🎸", "🎺", "🎨", "🚗", "🚲", "✈️", "🚀", "⛵", "⏰", "🔑", "💡", "✂️", "🔔", "👻", "👑", "👓", "❤️",
+    "🦊", "🦉", "🦈", "🦆", "🦇", "🦒", "🦓", "🦔", "🦕", "🦙", "🦚", "🦜", "🦞", "🦩", "🦥", "🥑", "🥐", "🥕", "🥨", "🥦", "🥪", "🥧", "🥥", "🧇", "🧅", "🧃", "🛸", "🪐", "🧭",
+    "🧲", "🧸", "🧹", "🧩", "🛹", "🪁", "🪀", "🪂", "🥊", "🥁", "🪓", "🤿", "🧯", "🧦",
 )
 
 /** Cartas de ocho símbolos en las que dos cualesquiera tienen siempre uno en común, y solo uno. */
@@ -29,6 +31,8 @@ fun linceDeck(): List<List<Int>> {
 /** Cada uno busca el símbolo que su carta comparte con la del centro. Quien antes lo toca se queda la del centro. */
 class LinceRoom(names: List<String>, rounds: Int, private val random: Random = Random) : TableGame(names, rounds) {
     private val deck = linceDeck().map { it.shuffled(random) }
+    /** En cada partida se eligen 57 símbolos al azar del repertorio. */
+    private val symbols = LinceSymbols.shuffled(random).take(deck.size)
     private val hands: MutableList<List<Int>>
     private var center: List<Int>
 
@@ -100,7 +104,7 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
             sound(if (player == winner) "hit" else "pass", "$round")
             if (player == winner) you("¡Te la llevas!") else wait("Se la lleva ${names[winner]}")
             // Las dos cartas, con el símbolo que compartían marcado.
-            fun marked(card: List<Int>) = card.map { Cell(Symbols[it], mark = if (it == symbol) Mark.RIGHT else Mark.NONE, dim = it != symbol) }
+            fun marked(card: List<Int>) = card.map { Cell(symbols[it], mark = if (it == symbol) Mark.RIGHT else Mark.NONE, dim = it != symbol) }
             spots(marked(center), Game.LINCE.color, big = false)
             spots(marked(hands[winner]), sideColor(winner % SideCount), big = false)
             ranking(player, "")
@@ -115,8 +119,8 @@ class LinceRoom(names: List<String>, rounds: Int, private val random: Random = R
             you("Toca en tu carta el símbolo que se repite")
         }
         hint(if (rounds == FREE_ROUNDS) "Carta $round del centro" else "Carta $round de $rounds")
-        spots(center.map { Cell(Symbols[it]) }, Game.LINCE.color, big = false)
-        spots(hands[player].map { Cell(Symbols[it], if (waits || player in found) null else act("symbol" to it), dim = waits, mark = if (player in found && it in center) Mark.RIGHT else Mark.NONE) }, Color(0xFF63BDFF), big = true)
+        spots(center.map { Cell(symbols[it]) }, Game.LINCE.color, big = false)
+        spots(hands[player].map { Cell(symbols[it], if (waits || player in found) null else act("symbol" to it), dim = waits, mark = if (player in found && it in center) Mark.RIGHT else Mark.NONE) }, Color(0xFF63BDFF), big = true)
         // Debajo de las cartas, para no quitarles sitio.
         if (rounds == FREE_ROUNDS && player == 0) options(listOf(Cell("Terminar partida", act("finish" to true))))
     }

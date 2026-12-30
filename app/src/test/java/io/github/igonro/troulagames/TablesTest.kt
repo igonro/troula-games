@@ -331,6 +331,23 @@ class TablesTest {
     }
 
     @Test
+    fun emojiRepertoiresAreVariedAndUnique() {
+        assertTrue(LinceSymbols.size >= 100)
+        assertEquals(LinceSymbols.size, LinceSymbols.distinct().size)
+        assertTrue(SoloTwins.size >= 24)
+        assertEquals(SoloTwins.size, SoloTwins.distinct().size)
+        assertTrue(SoloTwins.all { (a, b) -> a != b && a !in PixelIcons && b !in PixelIcons })
+        assertTrue(SoloThings.size >= 22)
+        assertEquals(SoloThings.size, SoloThings.distinct().size)
+        assertTrue(SoloThings.all { it !in PixelIcons })
+
+        fun shown(seed: Int) = LinceRoom(listOf("Ana", "Leo"), 1, Random(seed)).view(0)
+            .getJSONArray("ui").objects().filter { it.getString("t") == "spots" }
+            .flatMap { it.getJSONArray("cells").objects().map { cell -> cell.getString("text") } }.toSet()
+        assertTrue(shown(1) != shown(2))
+    }
+
+    @Test
     fun shipsNeverTouch() = repeat(200) { seed ->
         val fleet = randomFleet(Random(seed))
         assertEquals(listOf(4, 3, 3, 2), fleet.map { it.size })

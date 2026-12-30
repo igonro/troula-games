@@ -38,7 +38,7 @@ import org.robolectric.annotation.Config
 
 /** Recorre todas las pantallas en la versión más antigua compatible y en una reciente. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [24, 35], qualifiers = "es-w360dp-h720dp")
+@Config(sdk = [29, 35], qualifiers = "es-w360dp-h720dp")
 class NavigationTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()

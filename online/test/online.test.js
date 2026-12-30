@@ -229,3 +229,31 @@ test('al cerrar una sala ya no entra nadie, aunque otro la abra con el mismo có
   await until(t, () => again.texts().includes('hola'))
   assert.strictEqual(host.events.filter(it => it.type === 'open').length, 1)
 })
+
+test('cuando solo cambia de red el anfitrión la partida sigue sin cortarse', async t => {
+  const { host, guest } = await pair(t)
+  // El anfitrión pierde sus sockets sin aviso al cambiar de red; los del invitado siguen abiertos.
+  const hostSockets = [...net.sockets].filter(it => it.topic.endsWith('/'))
+  hostSockets.forEach(it => net.sockets.delete(it))
+  guest.send('', 'del invitado')
+  host.reconnect()
+  host.send(host.peer(), 'del anfitrión')
+  await until(t, () => host.texts().includes('del invitado') && guest.texts().includes('del anfitrión'), 4)
+  assert.ok(!host.has('closed') && !guest.has('closed'))
+  assert.ok(hostSockets.every(it => it.readyState === 3))
+})
+
+test('cuando solo cambia de red un invitado sigue conectado sin perder mensajes', async t => {
+  const { host, guest } = await pair(t)
+  // El invitado se queda sin red casi hasta el límite y cambia a otra mientras el anfitrión sigue en la suya.
+  const guestSockets = [...net.sockets].filter(it => !it.topic.endsWith('/'))
+  guestSockets.forEach(it => net.sockets.delete(it))
+  await sleep(t, 11000)
+  host.send(host.peer(), 'para el invitado')
+  guest.reconnect()
+  await until(t, () => guest.texts().includes('para el invitado'), 3)
+  guest.send('', 'ya volví')
+  await until(t, () => host.texts().includes('ya volví'), 3)
+  assert.ok(!host.has('closed') && !guest.has('closed'))
+  assert.ok(guestSockets.every(it => it.readyState === 3))
+})

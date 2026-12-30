@@ -103,6 +103,12 @@ const Troula = (() => {
       this.ready = false
     }
 
+    reconnect() {
+      this.wait = 1000
+      this.close()
+      this.open()
+    }
+
     tick(now) {
       if (!this.socket) {
         if (now >= this.retryAt) this.open()
@@ -432,6 +438,19 @@ const Troula = (() => {
         if (text !== announcement) announced = 0
         announcement = text
       },
+      /** Al cambiar de red, reconecta los buzones y vuelve a intentar la conexión directa enseguida. */
+      reconnect() {
+        if (ended || ending) return
+        announced = 0
+        mailboxes.forEach(it => it.reconnect())
+        connected().forEach(([, peer]) => {
+          peer.dropConnection()
+          peer.offerAt = 0
+          peer.offerWait = DIRECT_RETRY
+          peer.pinged = 0
+          peer.queue.forEach(it => { it.at = 0 })
+        })
+      },
       /** Tiempo sin saber nada del anfitrión. */
       get silence() {
         const peer = peers.get('')
@@ -493,6 +512,9 @@ const Troula = (() => {
     }, 1000)
 
     return {
+      reconnect() {
+        mailboxes.forEach(it => it.reconnect())
+      },
       end() {
         clearInterval(timer)
         mailboxes.forEach(it => it.close())

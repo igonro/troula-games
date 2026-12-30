@@ -54,9 +54,10 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.Dispatchers
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -71,7 +72,6 @@ val GamesWithSetup = GamesWithRounds + GamesWithMatches + Tables.filterValues { 
 
 /** Lo que se espera a que haya internet antes de proponer jugar sin él. */
 private const val ONLINE_WAIT_MS = 6_000L
-private const val ADDRESSES_REFRESH_MS = 3_000L
 private const val FORCE_WAIT_MS = 8_000L
 
 /** Último juego de la sala y cómo se juega. Se conserva para la siguiente partida. */
@@ -373,14 +373,17 @@ private fun HostLobby(party: Party, room: HostRoom, state: RoomState, chosen: Ga
     DetailScreen(stringResource(R.string.lobby_title), onBack, actions = { BigButton(next, onBack) }) {
         room.offering?.let { Hint(stringResource(R.string.offer_waiting, it)) }
         Players(party, state) { room.addBot(party::botWords) }
-        // Puede cambiar de red mientras espera a los demás.
-        val addresses by produceState(remember { localAddresses() }) {
-            while (true) {
-                delay(ADDRESSES_REFRESH_MS)
-                value = withContext(Dispatchers.IO) { localAddresses() }
+        if (room.access != Access.CLOSED) {
+            // Puede cambiar de red mientras espera a los demás; en segundo plano no se vigila para ahorrar batería.
+            val context = LocalContext.current
+            val lifecycle = LocalLifecycleOwner.current.lifecycle
+            val addresses by produceState(emptyList(), context, lifecycle) {
+                lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    observeLocalAddresses(context).collect { value = it }
+                }
             }
+            InvitePanel(party.online, addresses)
         }
-        if (room.access != Access.CLOSED) InvitePanel(party.online, addresses)
         AccessPanel(party, room)
         TextButton(onProfile, Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_change)) }
         TextButton({ closing = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lobby_close)) }
