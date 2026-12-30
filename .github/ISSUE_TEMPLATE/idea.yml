@@ -1,0 +1,11 @@
+name: 💡 Una idea
+description: Un juego nuevo, un cambio o algo que echas en falta.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué se te ha ocurrido?
+      description: Si es un juego, explica cómo se juega y cuánta gente hace falta.
+    validations:
+      required: true

@@ -1,0 +1,33 @@
+name: 🐛 Algo falla
+description: Un cierre, un error en una partida o algo que se ve mal.
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué ha pasado?
+      description: Di también a qué jugabais y qué esperabas que pasase. Si puedes, añade una captura.
+    validations:
+      required: true
+  - type: dropdown
+    id: como
+    attributes:
+      label: ¿Cómo jugabais?
+      options:
+        - Con un solo móvil
+        - En el mismo wifi
+        - Por internet
+        - No estaba en una partida
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Troula Games
+      description: Está al final de Ajustes.
+      placeholder: 0.48.0
+  - type: input
+    id: movil
+    attributes:
+      label: Móvil y versión de Android, o navegador
+      placeholder: Pixel 8, Android 16
