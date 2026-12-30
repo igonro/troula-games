@@ -9,8 +9,8 @@ private const val SHORT_SECONDS = 60
 private const val LONG_SECONDS = 130
 
 /**
- * Cada uno tiene su rosco y su tiempo. Otra persona lee las definiciones, porque ve las respuestas, y decide si acierta. Al fallar o
- * pasar palabra le toca al siguiente.
+ * Cada uno tiene su abecedario y su tiempo. Otra persona lee las definiciones, porque ve las respuestas, y decide si acierta. Al fallar o
+ * pasar le toca al siguiente.
  */
 class RoscoRoom(
     names: List<String>,
@@ -95,7 +95,7 @@ class RoscoRoom(
                 moves++
                 news = ""
                 if (rosco.done) {
-                    news = "${names[active]} ha terminado su rosco."
+                    news = "${names[active]} ha llegado al final."
                     pass()
                 }
             }
@@ -106,7 +106,7 @@ class RoscoRoom(
                 pass()
             }
             action.has("pass") -> {
-                news = "${names[active]} pasa palabra."
+                news = "${names[active]} pasa."
                 rosco.advance()
                 pass()
             }
@@ -144,7 +144,7 @@ class RoscoRoom(
                 player == active -> you("Te toca. Te las lee ${names[reader]}")
                 else -> wait("Juega $name")
             }
-            wheel(rosco, name, if (!reads) "" else if (onePhone) "Que no vea la pantalla: salen las respuestas." else "Tú ves las respuestas y dices si acierta.")
+            book(rosco, name, if (!reads) "" else if (onePhone) "Que no vea la pantalla: salen las respuestas." else "Tú ves las respuestas y dices si acierta.")
             others(player)
             if (reads) main("Empezar a leer", act("start" to true))
             return
@@ -154,20 +154,20 @@ class RoscoRoom(
         time(secondsIn(rosco.ticks))
         when {
             reads -> you("Léele a $name")
-            player == active -> you("Responde o di «pasapalabra»")
+            player == active -> you("Responde o di «paso»")
             else -> wait("Juega $name")
         }
         if (moves > 0 && news.isEmpty()) sound("hit", moves)
-        wheel(rosco, if (normalized(answer).startsWith(letter.lowercase())) "Empieza por\u00A0$letter" else "Contiene la\u00A0$letter", definition)
+        book(rosco, if (normalized(answer).startsWith(letter.lowercase())) "Empieza por\u00A0$letter" else "Contiene la\u00A0$letter", definition)
         if (player != active || onePhone) card(answer, color = Game.ROSCO.color)
         if (!reads) return
         button("Mal", act("miss" to true))
-        button("Pasapalabra", act("pass" to true))
+        button("Paso", act("pass" to true))
         main("¡Bien!", act("hit" to true))
     }
 
-    /** El rosco, con lo que toca leer en medio. */
-    private fun ScreenBuilder.wheel(rosco: Rosco, title: String, text: String) = ring(
+    /** El diccionario, abierto por lo que toca leer. */
+    private fun ScreenBuilder.book(rosco: Rosco, title: String, text: String) = dictionary(
         letters.mapIndexed { index, letter ->
             val mark = if (running && index == rosco.at) Mark.CHOSEN else rosco.marks[index]
             Cell("$letter", mark = mark, says = "$letter" + when (mark) {
@@ -177,6 +177,7 @@ class RoscoRoom(
                 Mark.NONE -> ""
             })
         },
+        names[active],
         title,
         text,
     )

@@ -80,7 +80,7 @@ Las notas sobre 10 son una valoración editorial para Troula Games. Se han tenid
 | 21 | Gatillo rápido | Kahoot! / Jeopardy! | Varios | 8,8 |
 | 22 | La aldea | Hombres lobo / Mafia | 1 o varios | 8,7 |
 | 23 | En clave | Codenames | 1 o varios | 8,6 |
-| 24 | De la A a la Z | Pasapalabra | 1 o varios | 8,5 |
+| 24 | De la A a la Z | Concursos de definiciones | 1 o varios | 8,5 |
 | 25 | Tutti frutti | Stop / Basta / Scattergories | Varios | 8,4 |
 | 26 | Caos cooperativo | Spaceteam | Varios | 8,4 |
 | 27 | La sexta pringa | 6 nimmt! | Varios | 8,4 |
@@ -259,7 +259,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### De la A a la Z · 8,5
 
-**2–6 · 1 o varios móviles.** Un rosco y un reloj por persona. Lee otro, que ve las respuestas y decide si vale. El corto tiene 12 letras y un minuto.
+**2–6 · 1 o varios móviles.** Un abecedario y un reloj por persona. Lee otro, que ve las respuestas y decide si vale. El corto tiene 12 letras y un minuto.
 
 ### La ruleta · 8,1
 

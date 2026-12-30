@@ -432,13 +432,13 @@
         <item>Gana quien más puntos tenga al final.</item>
     </string-array>
     <string name="rosco_name">De la A a la Z</string>
-    <string name="rosco_tagline">Pasapalabra y que corra el reloj.</string>
+    <string name="rosco_tagline">Una definición por letra, y el reloj corre.</string>
     <string-array name="rosco_steps">
-        <item>Cada uno tiene su propio rosco, con una definición por letra, y su propio tiempo.</item>
+        <item>Cada uno tiene su propio abecedario, con una definición por letra, y su propio tiempo.</item>
         <item>Otra persona te lee las definiciones, porque en su pantalla salen las respuestas. Si jugáis con un solo móvil, lo sujeta quien lee.</item>
         <item>Responde en voz alta. Si aciertas, sigues con la letra siguiente. Quien lee toca «¡Bien!» o «Mal».</item>
-        <item>Si no la sabes, di «pasapalabra» y podrás volver a esa letra más tarde.</item>
-        <item>Al fallar o pasar palabra se para tu tiempo y le toca al siguiente.</item>
+        <item>Si no la sabes, di «paso» y podrás volver a esa letra más tarde.</item>
+        <item>Al fallar o pasar se para tu tiempo y le toca al siguiente.</item>
         <item>Gana quien más aciertos tenga cuando todos hayan terminado. Si hay empate, quien menos haya fallado.</item>
     </string-array>
     <string name="ruleta_name">La ruleta</string>

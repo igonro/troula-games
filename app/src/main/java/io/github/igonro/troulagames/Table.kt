@@ -346,8 +346,8 @@ class ScreenBuilder {
     fun wheel(slots: List<Cell>, at: Int, spin: Int, act: JSONObject?, says: String) =
         add("wheel", "slots" to slots.json(), "at" to at, "spin" to spin, "says" to says).also { if (act != null) content.getJSONObject(content.length() - 1).put("act", act) }
 
-    /** Letras en corro, como un rosco, con la definición dentro. La marcada con CHOSEN es la de ahora. */
-    fun ring(cells: List<Cell>, title: String = "", text: String = "") = add("ring", "cells" to cells.json(), "title" to title, "text" to text)
+    /** Diccionario con una pestaña por letra y la definición en su página. La marcada con CHOSEN es la de ahora; si no hay, sale [who]. */
+    fun dictionary(cells: List<Cell>, who: String, title: String, text: String) = add("dictionary", "cells" to cells.json(), "who" to who, "title" to title, "text" to text)
 
     /** Panel de letras de La Ruleta. Las ocultas son «_». */
     fun letters(words: List<String>) = add("letters", "words" to JSONArray(words))

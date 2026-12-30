@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- De la A a la Z se juega ahora con un diccionario: las letras son sus pestañas y la definición se lee mucho más grande. Para dejar una letra para más tarde, di «paso».
+
 ## [0.48.0] - 2026-12-30
 
 ### ✨ Nuevo
@@ -159,7 +163,7 @@
 
 ### 🚀 Mejoras
 
-- De la A a la Z tiene ahora más de 1.900 definiciones, seis veces más que antes, para jugar muchos roscos sin que se repitan.
+- De la A a la Z tiene ahora más de 1.900 definiciones, seis veces más que antes, para jugar muchas partidas sin que se repitan.
 - La isla del Modo Esmorga es más grande y sus dibujos se ven más nítidos. Las sombras son más reales y acompañan a cada salto.
 - El dado rueda y bota de verdad, y todos los sonidos son nuevos.
 - Las instrucciones y los textos de toda la aplicación van más al grano.
@@ -330,7 +334,7 @@
 - ¡Suéltala!: di algo de la categoría, suelta su inicial y quédate sin letras antes que nadie.
 - ¿Cuánto es?: preguntas que se responden con un número. Puntúa quien más se acerca.
 - Orden en la sala: ¿qué fue antes, el velcro o el microondas? Coloca cada tarjeta en su sitio.
-- De la A a la Z: un rosco para cada uno, un minuto y pasapalabra.
+- De la A a la Z: un abecedario para cada uno y un minuto para completarlo.
 - La ruleta: gira, pide letras y resuelve el panel antes que los demás.
 - El detective: resolved entre todos casos misteriosos con preguntas de sí o no.
 - En Oveja negra puedes jugar por parejas a En la misma onda: ganáis si respondéis lo mismo.

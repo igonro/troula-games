@@ -241,7 +241,7 @@ private fun Block(block: JSONObject, step: String, effects: Effects, fields: Map
         "ticket" -> Ticket(block, send)
         "letters" -> Letters(block.getJSONArray("words").strings())
         "wheel" -> SpinWheel(block, effects, send)
-        "ring" -> Ring(block)
+        "dictionary" -> Diccionario(block)
         "cards" -> Cards(block, step, orders, send)
         "dice" -> DiceRow(block, send)
         "spots" -> Spots(block, send)

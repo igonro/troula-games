@@ -23,7 +23,7 @@ Cada juego tiene que parecer lo que es: cartas que son cartas, dados que ruedan,
 
 1. **Un solo foco por pantalla** (la carta, el dado, el dial) y como mucho una acción principal.
 2. **Franja de turno y una o dos pistas cortas.** No se repite lo que ya dice la franja.
-3. **Enseñar en vez de contar.** Por ejemplo, corazones en lugar de «2 vidas», un mazo con su número o el rosco con sus colores.
+3. **Enseñar en vez de contar.** Por ejemplo, corazones en lugar de «2 vidas», un mazo con su número o las pestañas del diccionario con sus colores.
 4. **Pocas opciones a la vez.** Se agrupan las que van juntas: mandos de dos en dos, cartas en abanico.
 5. **Un solo elemento destacado**, por color o porque está levantado, nunca varios a la vez.
 6. **Movimiento solo cuando pasa algo**, entre 100 y 500 ms y una vez por suceso, sin bucles. Ejemplos: repartir una carta, rodar un dado, voltear una casilla o una marca que salta.
@@ -106,7 +106,7 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | Censurados | La carta con las prohibidas en rojo. Quien adivina ve a quien habla o hace mímica. |
 | ¿Cuánto es? | Una recta con la respuesta clavada y cada persona en su número. |
 | Dados mentirosos | Un cubilete por persona, apuestas en bocadillos y dados que ruedan. |
-| De la A a la Z | El rosco de letras, que se pone verde o rojo. |
+| De la A a la Z | Un diccionario: las letras son las pestañas, que se ponen verdes o rojas, y la definición está en la página. |
 | De más a menos | Tarjetas sobre tapete, con un dibujo por ronda. |
 | Del 1 al 10 | El número secreto en una carta. |
 | El detective | La carpeta del caso, con notas pegadas y un sello al cerrarlo. |

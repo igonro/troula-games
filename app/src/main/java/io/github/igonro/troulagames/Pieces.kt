@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
@@ -831,47 +832,66 @@ fun Keycap(text: String, says: String, modifier: Modifier, enabled: Boolean = tr
     }
 }
 
-// ——— Rosco ———
+// ——— Diccionario ———
 
-/** Letras en corro, empezando arriba y en el sentido del reloj. La de ahora crece un poco y su definición sale en medio. */
+private val Tapa = Color(0xFFB23A48)
+private val Hoja = Color(0xFFFFFCF3)
+private val Tinta = Color(0xFF4A2F9E)
+
+/** Un diccionario con las letras en las pestañas. La página es la de la letra de ahora o, si aún no se lee, la de quien juega. */
 @Composable
-fun Ring(block: JSONObject) {
+fun Diccionario(block: JSONObject) {
     val cells = block.getJSONArray("cells").objects()
-    val says = cells.joinToString(". ") { it.optString("says").ifEmpty { it.getString("text") } }
+    val now = cells.indexOfFirst { it.markOf() == Mark.CHOSEN }
+    val half = (cells.size + 1) / 2
     val title = block.optString("title")
     val text = block.optString("text")
-    BoxWithConstraints(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = listOf(title, text, says).filter(String::isNotEmpty).joinToString(". ") }, Alignment.Center) {
-        val side = rememberFill(230.dp, minOf(maxWidth, 460.dp))
-        val count = cells.size.coerceAtLeast(1)
-        // Lo más grandes posible sin que se toquen.
-        val dot = side * (PI.toFloat() / (1.1f * count + PI.toFloat()))
-        Box(Modifier.size(side)) {
-            Column(Modifier.align(Alignment.Center).size((side - dot * 2.2f) * 0.8f), Arrangement.spacedBy(4.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-                if (title.isNotEmpty()) Text(title, color = Color(0xFFFFCB3D), fontSize = sp(minOf(side * 0.08f, 24.dp)), lineHeight = 1.1.em, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
-                if (text.isNotEmpty()) Text(text, Modifier.weight(1f, fill = false), autoSize = TextAutoSize.StepBased(9.sp, 24.sp, 1.sp), textAlign = TextAlign.Center, lineHeight = 1.2.em, fontWeight = FontWeight.Medium)
-            }
+    val says = (listOf(title, text) + cells.map { it.optString("says").ifEmpty { it.getString("text") } }).filter(String::isNotEmpty).joinToString(". ")
+    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, Alignment.Center) {
+        val height = rememberFill(236.dp, 340.dp)
+        Box(Modifier.widthIn(max = 460.dp).fillMaxWidth().height(height)) {
+            val step = (height - 20.dp) / half
+            val tall = minOf(step - 2.dp, 34.dp)
             cells.forEachIndexed { index, cell ->
-                val angle = 2 * PI * index / count - PI / 2
-                val radius = (side - dot) / 2
-                val mark = cell.markOf()
-                val now = mark == Mark.CHOSEN
-                val scale by animateFloatAsState(if (now) 1.18f else 1f, tween(250), label = "letra")
-                val (color, content) = when (mark) {
-                    Mark.CHOSEN -> Color(0xFFFFCB3D) to Ink
-                    Mark.RIGHT -> GoColor to Ink
-                    Mark.WRONG -> WaitColor to Ink
-                    Mark.NONE -> Color(0xFF3E6CC9) to Color.White
+                val left = index < half
+                val row = if (left) index else index - half
+                val out by animateDpAsState(if (index == now) 0.dp else 7.dp, tween(200), label = "pestaña")
+                val color = when (cell.markOf()) {
+                    Mark.CHOSEN -> Oro
+                    Mark.RIGHT -> GoColor
+                    Mark.WRONG -> WaitColor
+                    Mark.NONE -> Color(0xFFD9CDF6)
                 }
+                val shape = if (left) RoundedCornerShape(topStart = 9.dp, bottomStart = 9.dp) else RoundedCornerShape(topEnd = 9.dp, bottomEnd = 9.dp)
                 Box(
-                    Modifier
-                        .offset(radius + radius * cos(angle).toFloat(), radius + radius * sin(angle).toFloat())
-                        .size(dot)
-                        .graphicsLayer { scaleX = scale; scaleY = scale }
-                        .shadow(if (now) 6.dp else 2.dp, CircleShape)
-                        .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.25f), color)), CircleShape)
-                        .border(1.5.dp, lerp(color, Color.Black, 0.25f), CircleShape),
-                    Alignment.Center,
-                ) { Text(cell.getString("text"), color = content, fontSize = sp(dot * 0.5f), fontWeight = FontWeight.Bold, lineHeight = 1.em) }
+                    Modifier.align(if (left) Alignment.TopStart else Alignment.TopEnd).offset(if (left) out else -out, 8.dp + step * row + (step - tall) / 2)
+                        .size(44.dp, tall).background(lerp(color, Color.Black, .35f), shape).padding(bottom = 2.dp).background(color, shape),
+                    if (left) Alignment.CenterStart else Alignment.CenterEnd,
+                ) { Text(cell.getString("text"), Modifier.width(30.dp), color = Ink, fontSize = sp(minOf(tall * .72f, 20.dp)), lineHeight = 1.em, textAlign = TextAlign.Center, fontWeight = FontWeight.Black) }
+            }
+            // Las tapas, el canto de las hojas y la página.
+            Box(Modifier.fillMaxSize().padding(horizontal = 32.dp).cartel(Tapa, 12.dp, 6.dp).padding(7.dp, 7.dp, 7.dp, 6.dp)) {
+                Canvas(Modifier.fillMaxSize()) {
+                    val leaf = 3.dp.toPx()
+                    listOf(Color(0xFFC9B98C), Color(0xFFEADFBF), Color(0xFFD8CBA2)).forEachIndexed { k, c -> drawRoundRect(c, Offset(0f, 0f), Size(size.width, size.height - leaf * k), CornerRadius(6.dp.toPx())) }
+                    drawRoundRect(Hoja, Offset.Zero, Size(size.width, size.height - leaf * 3), CornerRadius(6.dp.toPx()))
+                }
+                Column(Modifier.fillMaxSize().padding(14.dp, 10.dp, 14.dp, 16.dp), Arrangement.spacedBy(6.dp)) {
+                    if (now >= 0) {
+                        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                            Text(cells[now].getString("text"), color = Tinta, fontSize = sp(56.dp), lineHeight = 1.em, style = MaterialTheme.typography.titleLarge)
+                            Text(title, Modifier.weight(1f), color = Tinta, fontSize = sp(20.dp), lineHeight = 1.1.em, style = MaterialTheme.typography.titleLarge)
+                        }
+                        Box(Modifier.fillMaxWidth().height(3.dp).background(Tinta, CircleShape))
+                        Box(Modifier.weight(1f).fillMaxWidth(), Alignment.CenterStart) { Text(text, color = Ink, autoSize = TextAutoSize.StepBased(12.sp, 30.sp, 1.sp), lineHeight = 1.2.em, fontWeight = FontWeight.Medium) }
+                    } else {
+                        Column(Modifier.fillMaxSize(), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+                            if (height > 260.dp) AvatarSprite(portraitOf(block.optString("who")).avatar, Modifier.size(72.dp, 96.dp))
+                            Text(title, color = Tinta, fontSize = sp(30.dp), lineHeight = 1.1.em, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+                            if (text.isNotEmpty()) Text(text, color = Ink, fontSize = sp(18.dp), lineHeight = 1.25.em, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
             }
         }
     }
