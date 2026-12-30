@@ -26,10 +26,10 @@ class BotsTest {
      * Juega hasta el final. En el sitio 0 también hay un bot, y además hace lo que solo puede hacer el anfitrión cuando todo está
      * parado: seguir, votar, avisar de que se acaba el tiempo o continuar sin los que faltan. En los sitios de [idle] hay personas que
      * nunca tocan nada: entonces nadie hace de anfitrión y son los plazos de la sala los que tienen que llevar la partida hasta el final.
+     * [watch] ve la partida cada vez que cambia algo.
      */
-    private fun play(game: Game, players: Int, options: RoomOptions, seed: Int, idle: Set<Int> = emptySet()) {
+    internal fun play(game: Game, players: Int, options: RoomOptions, seed: Int, idle: Set<Int> = emptySet(), names: List<String> = List(players) { "P$it" }, watch: (RoomGame) -> Unit = {}) {
         val random = Random(seed)
-        val names = List(players) { "P$it" }
         val engine = createRoomGame(game, names, options, decks)
         var now = 0L
         var order = 0L
@@ -40,6 +40,7 @@ class BotsTest {
         var deadlines: Deadlines? = null
         var actions = 0
         fun changed() {
+            watch(engine)
             deadlines?.update()
             table.update()
         }

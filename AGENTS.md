@@ -24,6 +24,11 @@
 - Quien juega desde el navegador ve lo mismo: lleva cada cambio visual también a `app/src/main/res/raw/web.html`.
 - Mira el resultado en capturas, con el tema claro y el oscuro, en 360×640 y con la letra al 130 %.
 - No cambies el estilo por iniciativa propia. Si algo no encaja en él, propónlo y espera a que se apruebe. Al aprobarse, actualiza `docs/diseno.md` en el mismo commit.
+- Enseña los cambios visuales al usuario según su tamaño. Si dudas entre dos, elige el mayor. La skill [propuesta-visual](.agents/skills/propuesta-visual/SKILL.md) explica cómo sacar las capturas y montar el informe:
+  - **Grandes** (una pantalla nueva o rehecha, algo que afecta a varias pantallas o un cambio de estilo): antes de darlos por buenos, prepara un informe HTML con el estado actual y varias opciones, con capturas reales. Explica cada opción, di cuál recomiendas y deja elegir, comentar y copiar las respuestas. No hagas commit hasta que elija.
+  - **Medianos** (cambia el aspecto de una parte de una pantalla): enseña capturas del antes y el después, y espera su visto bueno antes de subirlos.
+  - **Pequeños** (corregir un texto cortado, un margen o un color equivocado): hazlos y cuéntalo.
+- Guarda los informes y las capturas fuera del repositorio.
 
 ## Novedades
 

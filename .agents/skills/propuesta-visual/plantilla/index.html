@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta visual · Troula Games</title>
+<style>
+@font-face { font-family: Lilita; src: url(lilita_one.ttf) }
+:root { --noche: #241552; --honda: #150c33; --clara: #3a2680; --borde: #6e52d6; --oro: #ffcb3d; --verde: #3fd3a5; --suave: #d8d2f5; --tinta: #1b1446; color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-padding-top: 76px }
+body { margin: 0; background: var(--honda); color: #fff; font: 16px/1.5 system-ui, sans-serif }
+h1, h2, h3, figcaption, .boton { font-family: Lilita, system-ui; font-weight: 400; line-height: 1.15 }
+h1, h2, h3, p, figure { margin: 0 }
+p { color: var(--suave); max-width: 70ch }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px }
+main { max-width: 1120px; margin: auto; padding: 32px 20px 80px }
+h1 { font-size: clamp(34px, 6vw, 52px) }
+h1 + p { margin-top: 10px; font-size: 18px }
+h2 { font-size: 32px; color: var(--oro); margin: 48px 0 16px }
+h3 { font-size: 25px; margin-bottom: 6px }
+#barra { position: sticky; top: 0; z-index: 1; display: flex; gap: 12px; align-items: center; padding: 9px 20px; background: var(--noche); border-bottom: 2px solid var(--borde) }
+#cuenta { flex: 1; color: var(--suave) }
+.boton { border: 0; border-radius: 14px; padding: 10px 18px 13px; font-size: 17px; background: var(--oro); color: var(--tinta); box-shadow: inset 0 -4px #b98a16 }
+.boton.segundo { background: #5b3cc4; color: #fff; box-shadow: inset 0 -4px #3c2590 }
+section { background: var(--noche); border: 2px solid var(--borde); border-radius: 20px; box-shadow: 0 5px #0c0620; padding: 20px; margin-bottom: 22px }
+section.decidido { border-color: var(--verde) }
+.pestañas, .botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.pestañas button { border: 0; border-radius: 10px; padding: 8px 12px; background: var(--clara) }
+.pestañas [aria-pressed=true] { background: var(--oro); color: var(--tinta) }
+.fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr)); gap: 14px; margin-top: 16px }
+figcaption { font-size: 17px; margin-bottom: 6px; color: var(--suave) }
+.foto { display: block; width: 100%; padding: 0; border: 3px solid #4a4266; border-radius: 16px; overflow: hidden; background: #000; cursor: zoom-in }
+.foto img { display: block; width: 100% }
+.elegida .foto { border-color: var(--oro) }
+.elegida figcaption { color: var(--oro) }
+.falta { padding: 40px 12px; color: #ffb4ab; overflow-wrap: anywhere }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px }
+.opcion { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--clara); border-radius: 14px; padding: 10px 12px; background: #1c1145; cursor: pointer }
+.opcion:has(:checked) { border-color: var(--oro); background: var(--clara) }
+.opcion input { accent-color: var(--oro); width: 18px; height: 18px; margin: 3px 0 0; flex: none }
+.opcion small { display: block; color: var(--suave); font-size: 14px; line-height: 1.4 }
+.favorita { display: inline-block; margin-left: 6px; padding: 4px 7px; border-radius: 7px; background: var(--verde); color: #0d2a20; font-size: 12px; font-weight: 600; line-height: 1 }
+textarea { display: block; width: 100%; min-height: 54px; margin-top: 12px; padding: 10px 12px; border: 2px solid var(--clara); border-radius: 12px; background: var(--honda); color: #fff; font: 16px/1.4 system-ui; resize: vertical }
+textarea::placeholder { color: #a59dcc }
+#salida { min-height: 200px; font: 14px/1.45 ui-monospace, monospace }
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 12px; border: 0; background: none }
+dialog::backdrop { background: #0a051af2 }
+dialog img { display: block; height: calc(100dvh - 24px); max-width: 94vw; object-fit: contain; margin: auto }
+@media (max-width: 600px) { main { padding: 24px 12px 70px } section { padding: 15px 13px } #barra { padding: 8px 12px } }
+</style>
+<div id="barra"><span id="cuenta" role="status"></span><button class="boton" data-copiar>Copiar</button></div>
+<main>
+  <h1></h1>
+  <p id="intro"></p>
+  <div id="grupos"></div>
+  <section>
+    <h3>Pásame tus decisiones</h3>
+    <p>Copia el texto y pégalo en la conversación.</p>
+    <textarea data-nota="general" aria-label="Comentario general" placeholder="Algo más que quieras decirme"></textarea>
+    <div class="botones"><button class="boton" data-copiar>Copiar mis decisiones</button><button class="boton segundo" id="favoritas">Elegir la recomendada en lo que falta</button></div>
+    <textarea id="salida" readonly aria-label="Texto que se copia"></textarea>
+  </section>
+</main>
+<dialog aria-label="Captura ampliada"><img alt=""></dialog>
+<script src="informe.js"></script>
+<script>
+const $ = (selector, dentro = document) => dentro.querySelector(selector)
+const $$ = selector => [...document.querySelectorAll(selector)]
+const html = texto => String(texto ?? '').replace(/[&<>"]/g, it => `&#${it.charCodeAt()};`)
+const apartados = INFORME.grupos.flatMap(it => it.apartados)
+const clave = 'troula-propuesta-' + INFORME.id
+let respuestas = {}
+try { respuestas = JSON.parse(localStorage[clave] || '{}') } catch {}
+const respuesta = id => respuestas[id] ||= {}
+
+const foto = (carpeta, pantalla, titulo, opcion = '') => `<figure data-opcion="${html(opcion)}"><figcaption>${html(titulo)}</figcaption>
+  <button class="foto" aria-label="Ampliar ${html(titulo)}"><img src="img/${html(carpeta)}/${html(pantalla)}.png" alt="${html(titulo)}"></button></figure>`
+const fotos = (apartado, pantalla) => (apartado.actual ? foto(apartado.actual, pantalla, 'Ahora') : '') +
+  apartado.opciones.filter(it => it.carpeta).map(it => foto(it.carpeta, pantalla, it.titulo, it.id)).join('')
+
+document.title = INFORME.titulo + ' · Troula Games'
+$('h1').textContent = INFORME.titulo
+$('#intro').textContent = INFORME.intro
+$('#grupos').innerHTML = INFORME.grupos.map(grupo => `<h2>${html(grupo.titulo)}</h2>` + grupo.apartados.map(it => {
+  const pantallas = it.pantallas || []
+  return `<section id="${html(it.id)}"><h3>${html(it.titulo)}</h3><p>${html(it.texto)}</p>
+    ${pantallas.length > 1 ? `<div class="pestañas">${pantallas.map(([pantalla, titulo], i) => `<button data-pantalla="${html(pantalla)}" aria-pressed="${!i}">${html(titulo)}</button>`).join('')}</div>` : ''}
+    ${pantallas.length ? `<div class="fotos">${fotos(it, pantallas[0][0])}</div>` : ''}
+    <div class="opciones">${it.opciones.map(opcion => `<label class="opcion"><input type="radio" name="${html(it.id)}" value="${html(opcion.id)}"><span><b>${html(opcion.titulo)}</b>${opcion.favorita ? '<span class="favorita">Recomendada</span>' : ''}${opcion.texto ? `<small>${html(opcion.texto)}</small>` : ''}</span></label>`).join('')}</div>
+    <textarea data-nota="${html(it.id)}" aria-label="Comentario sobre ${html(it.titulo)}" placeholder="Tu comentario"></textarea></section>`
+}).join('')).join('')
+
+function texto() {
+  const lineas = apartados.map(it => {
+    const { opcion, nota } = respuesta(it.id)
+    return `- ${it.titulo}: ${it.opciones.find(cada => cada.id === opcion)?.titulo ?? 'SIN DECIDIR'}` + (nota?.trim() ? `\n  Comentario: ${nota.trim().replace(/\s*\n\s*/g, ' / ')}` : '')
+  })
+  const general = respuesta('general').nota?.trim()
+  return [`DECISIONES: ${INFORME.titulo} (${INFORME.id})`, ...lineas, ...(general ? ['', `Además: ${general}`] : [])].join('\n')
+}
+
+function pinta() {
+  const hechos = apartados.filter(it => respuesta(it.id).opcion).length
+  $('#cuenta').textContent = `${hechos} de ${apartados.length} decididos`
+  for (const it of apartados) {
+    const { opcion } = respuesta(it.id), sitio = document.getElementById(it.id)
+    sitio.classList.toggle('decidido', !!opcion)
+    sitio.querySelectorAll('input').forEach(input => { input.checked = input.value === opcion })
+    sitio.querySelectorAll('figure').forEach(figura => figura.classList.toggle('elegida', !!opcion && figura.dataset.opcion === opcion))
+  }
+  $('#salida').value = texto()
+  try { localStorage[clave] = JSON.stringify(respuestas) } catch {}
+}
+
+$$('[data-nota]').forEach(nota => {
+  nota.value = respuesta(nota.dataset.nota).nota || ''
+  nota.oninput = () => { respuesta(nota.dataset.nota).nota = nota.value; pinta() }
+})
+document.addEventListener('change', ({ target }) => { if (target.type === 'radio') { respuesta(target.name).opcion = target.value; pinta() } })
+// Si falta una captura, que se note.
+document.addEventListener('error', ({ target }) => { if (target.matches?.('.foto img')) target.parentNode.innerHTML = `<div class="falta">Falta ${html(target.getAttribute('src'))}</div>` }, true)
+document.addEventListener('click', async ({ target }) => {
+  const pestaña = target.closest('[data-pantalla]'), imagen = $('img', target.closest('.foto') || document.createElement('i'))
+  if (pestaña) {
+    const sitio = pestaña.closest('section')
+    sitio.querySelectorAll('[data-pantalla]').forEach(it => it.setAttribute('aria-pressed', it === pestaña))
+    $('.fotos', sitio).innerHTML = fotos(apartados.find(it => it.id === sitio.id), pestaña.dataset.pantalla)
+    pinta()
+  } else if (imagen) {
+    Object.assign($('dialog img'), { src: imagen.src, alt: imagen.alt })
+    $('dialog').showModal()
+  } else if (target.closest('dialog')) $('dialog').close()
+  else if (target.id === 'favoritas') {
+    for (const it of apartados) respuesta(it.id).opcion ||= it.opciones.find(opcion => opcion.favorita)?.id
+    pinta()
+  } else if (target.closest('[data-copiar]')) {
+    const salida = $('#salida'), boton = target.closest('[data-copiar]'), antes = boton.textContent
+    // Al abrir el archivo directamente, algunos navegadores no dejan usar el portapapeles.
+    try { await navigator.clipboard.writeText(salida.value) } catch { salida.select(); document.execCommand('copy') }
+    boton.textContent = 'Copiado'
+    setTimeout(() => { boton.textContent = antes }, 1500)
+  }
+})
+pinta()
+</script>
+</html>

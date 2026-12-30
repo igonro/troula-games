@@ -13,6 +13,7 @@ val releaseKeystorePassword = providers.environmentVariable("KEYSTORE_PASSWORD")
 val testForks = providers.gradleProperty("testForks").map(String::toInt).orNull
 val robolectricSdk = providers.gradleProperty("robolectricSdk").orNull
 val testShard = providers.gradleProperty("testShard").orNull
+val capturing = providers.environmentVariable("CAPTURAS").isPresent
 
 // El historial del APK empieza en la primera versión publicada.
 val changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.get()
@@ -103,6 +104,8 @@ android {
             if (robolectricSdk != null) {
                 task.systemProperty("robolectric.enabledSdks", robolectricSdk)
             }
+            // Las capturas para las propuestas visuales no son pruebas: solo se sacan al pedirlas.
+            if (!capturing) task.exclude("**/Capturas*")
             if (testShard != null) {
                 val (index, total) = testShard.split("/").map(String::toInt)
                 task.include { element ->
