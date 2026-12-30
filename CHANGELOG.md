@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.48.0] - 2026-12-30
+
 ### ✨ Nuevo
 
 - Crea un wifi para jugar sin internet y entra desde Troula escaneando un solo QR. Sin la aplicación, escanea primero el wifi y después la sala.
