@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.49.0] - 2026-12-31
+
 ### 🚀 Mejoras
 
 - Jugar por internet es más fiable: las salas usan ahora un servidor propio, y los de antes quedan de respaldo.
