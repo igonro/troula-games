@@ -150,6 +150,7 @@ class Bot(
         game == Game.SUELTALA -> pause(4.0, 9.0)
         game == Game.LINCE -> takes(2.0, 6.0)
         game == Game.BINGO -> pause(1.5, 4.0)
+        game == Game.FLASH -> takes(0.8, 2.2)
         game == Game.CUANTO || game == Game.ORDEN -> takes(4.0, 11.0)
         game == Game.SALIDA -> reflex()
         game == Game.TRAMPOSOS -> takes(0.8, 2.2)
@@ -182,7 +183,7 @@ class Bot(
             }
         }
         val special = when (game) {
-            Game.BINGO -> bingo(ui)
+            Game.BINGO, Game.FLASH -> bingo(ui)
             Game.LINCE -> lince(ui)
             else -> null
         }

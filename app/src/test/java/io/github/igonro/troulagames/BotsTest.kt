@@ -28,9 +28,8 @@ class BotsTest {
      * nunca tocan nada: entonces nadie hace de anfitrión y son los plazos de la sala los que tienen que llevar la partida hasta el final.
      * [watch] ve la partida cada vez que cambia algo.
      */
-    internal fun play(game: Game, players: Int, options: RoomOptions, seed: Int, idle: Set<Int> = emptySet(), names: List<String> = List(players) { "P$it" }, watch: (RoomGame) -> Unit = {}) {
+    internal fun play(game: Game, players: Int, options: RoomOptions, seed: Int, idle: Set<Int> = emptySet(), names: List<String> = List(players) { "P$it" }, engine: RoomGame = createRoomGame(game, names, options, decks), watch: (RoomGame) -> Unit = {}) {
         val random = Random(seed)
-        val engine = createRoomGame(game, names, options, decks)
         var now = 0L
         var order = 0L
         val timers = PriorityQueue<Timer>(compareBy<Timer> { it.at }.thenBy { it.order })
@@ -158,6 +157,18 @@ class BotsTest {
         check(Game.CUANTO, quick(Game.CUANTO, rounds = 2, variant = 1), seeds = 1)
         check(Game.HOUSTON, quick(Game.HOUSTON, rounds = FREE_ROUNDS))
         check(Game.HOUSTON, quick(Game.HOUSTON, rounds = FREE_ROUNDS, variant = 1), seeds = 1)
+    }
+
+    /** Con bots, que se despistan de vez en cuando, casi siempre hay línea y bingo. */
+    @Test
+    fun flashAlmostAlwaysHasAWinner() {
+        val games = (1..40).map { seed ->
+            val players = 2 + seed % 5
+            BingoFlashRoom(List(players) { "P$it" }, Random(seed)).also { play(Game.FLASH, players, RoomOptions(Game.FLASH), seed, engine = it) }.coins!!
+        }
+        val bingos = games.count { coins -> coins.any { it >= 10 } }
+        println("Bingo flash: $bingos bingos de ${games.size}, ${games.count { coins -> 13 in coins }} con línea y bingo de la misma persona")
+        assertTrue("Solo hay $bingos bingos", bingos >= 32)
     }
 
     @Test

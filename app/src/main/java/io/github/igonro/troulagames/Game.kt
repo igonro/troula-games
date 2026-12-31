@@ -78,6 +78,7 @@ enum class Game(
     RESPUESTAS(R.string.respuestas_name, R.string.respuestas_tagline, R.array.respuestas_steps, R.drawable.game_respuestas, BLUE, SEVERAL, Style.BLUFF, 15, 3, 16),
     REBANO(R.string.rebano_name, R.string.rebano_tagline, R.array.rebano_steps, R.drawable.game_rebano, MINT, SEVERAL, Style.QUIZ, 20, 4, 20),
     GATILLO(R.string.gatillo_name, R.string.gatillo_tagline, R.array.gatillo_steps, R.drawable.game_gatillo, SKY, SEVERAL, Style.HIDDEN, 10, 2, 20),
+    FLASH(R.string.flash_name, R.string.flash_tagline, R.array.flash_steps, R.drawable.game_flash, YELLOW, SEVERAL, Style.HIDDEN, 1, 2, 20),
     ALDEA(R.string.aldea_name, R.string.aldea_tagline, R.array.aldea_steps, R.drawable.game_aldea, CORAL, ONE_OR_MORE, Style.BLUFF, 25, 5, 20),
     CODIGO(R.string.codigo_name, R.string.codigo_tagline, R.array.codigo_steps, R.drawable.game_codigo, SKY, ONE_OR_MORE, Style.WORDS, 20, 4),
     LINCE(R.string.lince_name, R.string.lince_tagline, R.array.lince_steps, R.drawable.game_lince, YELLOW, SEVERAL, Style.RISK, 5, 2, 8),

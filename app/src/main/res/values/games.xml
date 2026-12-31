@@ -342,6 +342,15 @@
         <item>Toca «¡Cobrar ya!» para llevártelo. Si esperas demasiado, no te llevas nada.</item>
         <item>Son 3 premios. Gana quien más monedas junte.</item>
     </string-array>
+    <string name="flash_name">Bingo flash</string>
+    <string name="flash_tagline">Un bingo de menos de un minuto.</string>
+    <string-array name="flash_steps">
+        <item>Cada uno tiene un cartón de 9 números. Hay 30 bolas, que salen de dos en dos cada 4 segundos.</item>
+        <item>Toca en tu cartón los números que vayan saliendo. Si se te pasa uno, aún puedes marcarlo. Para quitar una marca, tócala otra vez.</item>
+        <item>El primero que complete una fila canta línea y gana 3 castañas. El primero que complete el cartón canta bingo y gana 10. Entre las dos se ganan como mucho 10.</item>
+        <item>No hace falta pulsar nada para cantar: se canta en cuanto marcas el último número.</item>
+        <item>¡Cuidado con marcar números que no han salido! Si cantas línea y es falsa, ya no puedes cantarla. Si cantas bingo y es falso, te quedas fuera.</item>
+    </string-array>
     <string name="bingo_name">Bingo</string>
     <string name="bingo_tagline">Canta bingo antes que nadie y llévate el bote.</string>
     <string name="bingo_seconds">Segundos entre bolas</string>

@@ -197,6 +197,19 @@ class CapturasMenus : Capturas() {
         shot("MENU/personaje")
     }
 
+    /** Los mapas del Modo Esmorga al prepararlo. */
+    @Test
+    fun lands() = step("MAPAS") {
+        open("Modo Esmorga")
+        tap("Jugar con un solo móvil")
+        shot("MAPAS/AZAR")
+        for (land in Land.entries) {
+            icon(rule.activity.getString(R.string.avatar_next))
+            repeat(6) { Thread.sleep(80); shadowOf(Looper.getMainLooper()).idle(); rule.mainClock.advanceTimeByFrame() }
+            shot("MAPAS/${land.name}")
+        }
+    }
+
     @Test
     fun room() = step("SALA") {
         tap("Conectar móviles")
@@ -274,7 +287,9 @@ abstract class CapturasJuegos(private val part: Int) : Capturas() {
         val names = People.take(5.coerceIn(game.minPlayers, game.maxPlayers))
         val seen = mutableSetOf<String>()
         folder.mkdirs()
-        BotsTest().play(game, names.size, options, seed = 7, names = names) { room ->
+        // El Bingo flash solo existe dentro del Modo Esmorga.
+        val engine = if (game == Game.FLASH) BingoFlashRoom(names, kotlin.random.Random(4)) else createRoomGame(game, names, options, Decks(rule.activity))
+        BotsTest().play(game, names.size, options, seed = 7, names = names, engine = engine) { room ->
             for (seat in 0..1) {
                 val view = room.view(seat)
                 if (seen.size < 24 && seen.add("$seat${kind(view)}")) File(folder, "%02d.json".format(seen.size))

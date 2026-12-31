@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Bingo flash, un minijuego nuevo del Modo Esmorga para cuando cada uno tiene su móvil: cartones de nueve números, dos bolas cada 4 segundos y menos de un minuto por partida. Pero ojo, que cantar mal se paga.
+
 ### 🚀 Mejoras
 
 - Los mapas del Modo Esmorga se ven en el menú como en la partida, con sus casillas, sus vieiras y su gente.
@@ -9,6 +13,7 @@
 ### 🐛 Correcciones
 
 - El reloj de la cabecera ya no cambia de ancho con cada segundo.
+- En el Bingo loco, las dos bolas se ven igual de grandes y el texto ya no se parte.
 
 ## [0.50.0] - 2026-12-31
 

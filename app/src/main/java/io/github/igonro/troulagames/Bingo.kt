@@ -20,7 +20,7 @@ private const val SHOUT_SECONDS = 4
 private const val FOUL_SECONDS = 4
 
 /** Cada cartón es de un color, para no confundir sus números con los de otro. */
-private val TicketColors = listOf(Color(0xFFD9433B), Color(0xFF2F6FD0), Color(0xFF1F8A55))
+internal val TicketColors = listOf(Color(0xFFD9433B), Color(0xFF2F6FD0), Color(0xFF1F8A55))
 private val BallColors = listOf(Color(0xFFFFCB3D), Color(0xFFFF7D6E), Color(0xFF3FD3A5), Color(0xFF63BDFF), Color(0xFFB59BFF), Color(0xFFFF94CB))
 
 /** Cartón español: 3 filas y 9 columnas con 15 números, 5 en cada fila y al menos uno en cada columna. Los huecos son 0. */

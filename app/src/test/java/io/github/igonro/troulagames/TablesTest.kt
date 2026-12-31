@@ -195,6 +195,80 @@ class TablesTest {
         assertTrue(marked(Mark.WRONG).isEmpty())
     }
 
+    /** Un Bingo flash visto por quien está en cada sitio. */
+    private class Flash(seed: Int) {
+        val room = BingoFlashRoom(listOf("Ana", "Leo"), Random(seed))
+        val called = mutableSetOf<Int>()
+        private fun ui(player: Int) = room.view(player).getJSONArray("ui").objects()
+        private fun cells(player: Int) = ui(player).first { it.getString("t") == "ticket" }.getJSONArray("cells").objects()
+        fun card(player: Int) = cells(player).map { it.getString("text").toInt() }
+        fun marked(player: Int, mark: Mark = Mark.RIGHT) = cells(player).filter { it.optString("mark") == mark.name }.map { it.getString("text").toInt() }.toSet()
+        fun mark(player: Int, number: Int) = room.act(player, act("mark" to number, "step" to "draw"))
+        fun turn(player: Int) = room.view(player).getJSONObject("turn").getString("text")
+
+        /** Saca las dos bolas siguientes. */
+        fun draw() {
+            val before = called.size
+            while (called.size == before) {
+                room.tick()
+                ui(0).firstOrNull { it.getString("t") == "balls" }?.let { called += it.getJSONArray("numbers").ints() }
+            }
+        }
+        fun coins(): List<Int> {
+            room.act(0, act("next" to true))
+            return room.coins!!
+        }
+    }
+
+    @Test
+    fun flashPaysTheLineAndTheBingo() = repeat(30) { seed ->
+        val flash = Flash(seed)
+        val card = flash.card(0)
+        assertEquals("Tres por decena", listOf(3, 3, 3), listOf(1..10, 11..20, 21..30).map { tens -> card.count { it in tens } })
+        while (flash.room.view(0).getString("step") == "draw") {
+            flash.draw()
+            card.filter { it in flash.called }.forEach { flash.mark(0, it) }
+        }
+        assertEquals(listOf(13, 0), flash.coins())
+    }
+
+    @Test
+    fun flashTakesTheLineFromWhoeverSingsItWrong() = repeat(30) { seed ->
+        val flash = Flash(seed)
+        val row = flash.card(0).take(3)
+        flash.draw()
+        if (flash.called.containsAll(row)) return@repeat
+        row.forEach { flash.mark(0, it) }
+        assertTrue("Línea falsa" in flash.turn(0))
+        assertEquals("Se borran los que estaban mal", row.filter { it in flash.called }.toSet(), flash.marked(0))
+        assertEquals(row.filter { it !in flash.called }.toSet(), flash.marked(0, Mark.WRONG))
+        // Aunque después la tenga de verdad, ya no vale. El bingo, sí.
+        while (flash.room.view(0).getString("step") == "draw") {
+            flash.draw()
+            flash.card(0).filter { it in flash.called }.forEach { flash.mark(0, it) }
+        }
+        assertEquals(listOf(10, 0), flash.coins())
+    }
+
+    @Test
+    fun flashLeavesOutWhoeverSingsBingoWrong() {
+        val flash = Flash(1)
+        flash.draw()
+        flash.card(0).forEach { flash.mark(0, it) }
+        assertTrue("Todavía no: se han borrado los de la línea falsa", "Bingo falso" !in flash.turn(0))
+        flash.card(0).forEach { flash.mark(0, it) }
+        assertTrue("Bingo falso" in flash.turn(0))
+        repeat(12) { flash.draw() }
+        flash.card(0).forEach { flash.mark(0, it) }
+        assertEquals("draw", flash.room.view(0).getString("step"))
+        // Leo sigue jugando. Si también se equivoca, se acaba sin bingo.
+        val card = flash.card(1)
+        assertTrue(card.any { it !in flash.called })
+        repeat(2) { card.forEach { flash.mark(1, it) } }
+        assertEquals("result", flash.room.view(0).getString("step"))
+        assertTrue(flash.coins().all { it < 10 })
+    }
+
     @Test
     fun bingoCardsFollowTheSpanishLayout() = repeat(200) { seed ->
         val rows = bingoCard(Random(seed)).chunked(9)

@@ -380,6 +380,9 @@ button.cell { border: 1.5px solid var(--line); touch-action: manipulation; }
 .balls b:first-child { animation: ball .48s ease-out; }
 .balls b + b { width: calc(var(--ball) * .72); height: calc(var(--ball) * .72); border-width: calc(var(--ball) * .1); font-size: calc(var(--ball) * .29); }
 .balls.small { --ball: 56px; }
+/* Si salen de dos en dos, son iguales y el texto va debajo. */
+.balls.pair b + b { width: var(--ball); height: var(--ball); border-width: calc(var(--ball) * .14); font-size: calc(var(--ball) * .43); animation: ball .48s ease-out; }
+.balls.pair > div:empty { display: none; }
 .drum { flex: none; }
 .bigdrum { flex: 1 1 0; min-height: 104px; max-height: 280px; display: flex; justify-content: center; }
 .drum .turning { transform-origin: 53px 42px; animation: spin .9s ease-in-out; }
@@ -389,8 +392,11 @@ button.cell { border: 1.5px solid var(--line); touch-action: manipulation; }
 @keyframes ball { from { transform: translateX(-210px) rotate(-300deg); } }
 .ticket { padding: 0 5px 5px; border-radius: 10px; background: var(--ticket); color: #fff; }
 .ticket .row { padding: 3px 6px; }
+.ticket .row strong { font: bold 15px system-ui, sans-serif; }
 .ticket .grid > * { height: clamp(42px, 9vw, 56px); min-height: 0; min-width: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font: bold min(5.6vw, 28px) system-ui, sans-serif; touch-action: manipulation; }
 .ticket.small .grid > * { height: clamp(36px, 9vw, 56px); }
+.ticket.few .grid > * { height: 72px; font-size: 36px; }
+.ticket.few .marked span { width: 68px; height: 68px; }
 .ticket .grid > .gap { background: linear-gradient(#ffffffa6, #ffffffa6), var(--ticket); }
 .ticket .grid > .missed { background: #FFD866; text-decoration: line-through; }
 .ticket .marked span { width: min(9vw, 38px); height: min(9vw, 38px); border-radius: 50%; background: var(--ticket); color: #fff; display: flex; align-items: center; justify-content: center; }
@@ -3817,12 +3823,12 @@ const drawn = {
   },
   balls: it => {
     // En las pantallas altas el bombo va encima y crece hasta llenar el hueco.
-    const tall = !it.small && innerHeight > 760, drum = height => drumPiece(it.numbers.join('-'), height)
-    return [tall && h('div', { class: 'bigdrum' }, drum('100%')), h('div', { class: 'balls' + (it.small ? ' small' : '') }, !tall && drum(it.small ? '64px' : '104px'), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
-      h('div', null, h('strong', null, it.text), it.before.length ? h('div', { class: 'before', role: 'img', 'aria-label': 'Antes: ' + it.before.join(', ') }, it.before.map(number => h('i', null, number))) : null))].filter(Boolean)
+    const tall = !it.small && innerHeight > 760, pair = !it.small && it.numbers.length > 1, drum = height => drumPiece(it.numbers.join('-'), height)
+    return [tall && h('div', { class: 'bigdrum' }, drum('100%')), h('div', { class: 'balls' + (it.small ? ' small' : pair ? ' pair' : '') }, !tall && drum(it.small ? '64px' : '104px'), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
+      h('div', null, !pair && h('strong', null, it.text), it.before.length ? h('div', { class: 'before', role: 'img', 'aria-label': 'Antes: ' + it.before.join(', ') }, it.before.map(number => h('i', null, number))) : null)), pair && hint(it.text)].filter(Boolean)
   },
   // Cartón de papel, igual en el tema claro y en el oscuro.
-  ticket: (it, act) => h('div', { class: 'ticket' + (it.small ? ' small' : ''), style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
+  ticket: (it, act) => h('div', { class: 'ticket' + (it.small ? ' small' : it.columns < 5 ? ' few' : ''), style: `--ticket:${it.color}` }, h('div', { class: 'row' }, h('strong', null, it.title), h('strong', null, it.note)),
     h('div', { class: 'grid', style: `grid-template-columns:repeat(${it.columns},minmax(0,1fr));gap:1px` }, it.cells.map(cell =>
       h(cell.act ? 'button' : 'div', { class: cell.mark === 'WRONG' ? 'missed' : cell.mark ? 'marked' : cell.text ? '' : 'gap', onclick: cell.act && (() => act(cell.act)), 'aria-label': cell.says }, cell.text && h('span', null, cell.text))))),
   /** Un diccionario con las letras en las pestañas, abierto por la de ahora o, si aún no se lee, por la de quien juega. */

@@ -27,6 +27,7 @@ $C $I a --web DADOS                     # navegador, después de haber sacado DA
 | Pantalla | Qué sale |
 |---|---|
 | `MENU` | `inicio`, `inicio_noche`, `juegos`, `ajustes`, `ajustes_final`, `acerca_de`, `acerca_de_final`, `licencia`, `perfil`, `personaje` |
+| `MAPAS` | El mapa elegido en la ficha del Modo Esmorga: `MAPAS/AROUSA`…, y `AZAR` |
 | `SALA` | `conectar`, `sala`, `ficha`, `preparar`, `partida`, `opciones`, `reglas`, `salir` |
 | `UNMOVIL` | Los juegos de un solo móvil: `BOMBA`, `BOMBA_preparar`… |
 | `FICHA` | La ficha de cada juego: `FICHA/DADOS`… |

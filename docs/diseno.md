@@ -101,7 +101,7 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 |---|---|
 | ¡A la carrera! | Pista de ida y vuelta con los animales apilados, papeletas de apuesta y el dado del color del corredor. |
 | ¡Al abordaje! | Un barco por persona en el mar. Se roba tocando el barco, y se va a pique quien pierde. Mano en abanico y mazo. |
-| Bingo | Bombo grande que gira con cada bola, cartones de papel y marcas de rotulador. |
+| Bingo, Bingo flash | Bombo grande que gira con cada bola, cartones de papel y marcas de rotulador. Si las bolas salen de dos en dos, son igual de grandes. |
 | Caos cooperativo | Consola de nave con palancas, pulsadores y teclas. El cohete vuela o acaba mal. |
 | Censurados | La carta con las prohibidas en rojo. Quien adivina ve a quien habla o hace mímica. |
 | ¿Cuánto es? | Una recta con la respuesta clavada y cada persona en su número. |

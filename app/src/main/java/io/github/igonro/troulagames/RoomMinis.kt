@@ -47,6 +47,7 @@ val RoomMinis = mapOf(
     Game.REBANO to Mini(R.string.mini_rebano, 4, byTeams = false),
     Game.GATILLO to Mini(R.string.mini_gatillo, teamHelp = R.string.mini_team_gatillo),
     Game.CATEGORIAS to Mini(R.string.mini_categorias),
+    Game.FLASH to Mini(R.string.mini_flash),
     Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3, R.string.mini_team_room_dibuja),
     Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
 ) + SoloMinis
@@ -94,6 +95,7 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks, bots: Set<Int> = emptySet()):
             decks.draw("basta", decks.cards(R.raw.basta), count)
         }
         Game.DIBUJA -> DibujaRoom(names, 1, turns = 1, active, onBoard = true, team = if (teams) team else emptyList()) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+        Game.FLASH -> BingoFlashRoom(names)
         else -> createSolo(game!!, names)
     }
 }

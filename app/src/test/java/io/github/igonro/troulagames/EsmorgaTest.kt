@@ -603,7 +603,7 @@ class EsmorgaTest {
     @Test
     fun twoPeopleOnlyCompete() {
         assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS) + SoloGames, esmorgaGames(OnePhoneMinis, EsmorgaOptions(), 2))
-        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS) + SoloGames, esmorgaGames(RoomMinis, EsmorgaOptions(), 2))
+        assertEquals(listOf(Game.BOMBA, Game.PREGUNTAS, Game.GATILLO, Game.CATEGORIAS, Game.FLASH) + SoloGames, esmorgaGames(RoomMinis, EsmorgaOptions(), 2))
         assertTrue(Game.PALABRAS in esmorgaGames(RoomMinis, EsmorgaOptions(), 3))
         assertEquals(1, startEsmorga(listOf("Ana", "Leo"), EsmorgaOptions()).onlyRival)
         assertNull(startEsmorga(listOf("Ana", "Leo", "Sol"), EsmorgaOptions()).onlyRival)

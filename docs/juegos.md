@@ -225,6 +225,10 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 **2–20 · 1 o varios móviles.** Diez pruebas de reflejos, memoria y puntería que también salen en el Modo Esmorga: Salida nula, Colores tramposos, Patata caliente, El diferente, Cuenta y calla, Orden exprés, Memoria flash, Eco de colores, Cronómetro ciego y La trituradora. Todos hacen la misma y cada móvil mide su propio tiempo, así que la conexión no da ventaja a nadie.
 
+### Bingo flash
+
+**2–20 · Un móvil por persona · Solo en el Modo Esmorga.** Un bingo de 30 bolas que dura menos de un minuto. Cada uno tiene un cartón de nueve números y salen dos bolas cada 4 segundos. La línea da 3 castañas y el bingo, 10. Se canta solo al marcar el último número. Como el cartón es gratis, equivocarse se paga: quien canta una línea falsa se queda sin poder cantarla, y quien canta un bingo falso queda descalificado.
+
 ### Del 1 al 10 · 9,2
 
 **4–11 · 1 o varios móviles · Referencia: Top Ten.** Cada persona recibe un número secreto e improvisa una respuesta de esa intensidad para una situación. El capitán las ordena de menos a más. Puntúan quienes han quedado bien colocados y él, que gana 1 si acierta la mitad y 2 si acierta todo.

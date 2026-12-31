@@ -434,11 +434,14 @@ private fun Balls(block: JSONObject) {
     val small = block.optBoolean("small")
     val tall = !small && LocalStage.current.height > 640.dp
     if (tall) Box(Modifier.fillMaxWidth(), Alignment.Center) { Drum(block.getJSONArray("numbers").ints().hashCode(), rememberFill(104.dp, 280.dp)) }
-    BallsRow(block, small, drum = !tall)
+    // Si salen de dos en dos, son igual de grandes y el texto va debajo, que al lado no cabe.
+    val pair = !small && block.getJSONArray("numbers").length() > 1
+    BallsRow(block, small, drum = !tall, pair)
+    if (pair) Hint(block.getString("text"))
 }
 
 @Composable
-private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean, pair: Boolean) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
     val color = block.color()!!
     val numbers = block.getJSONArray("numbers").ints()
     val reduced = LocalReducedMotion.current
@@ -447,27 +450,27 @@ private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean) = Row(Mod
     numbers.forEachIndexed { index, number ->
         key(number) {
             // La bola nueva llega rodando desde la izquierda, una vez.
-            val roll = remember { Animatable(if (index == 0 && !reduced) 0f else 1f) }
+            val roll = remember { Animatable(if ((index == 0 || pair) && !reduced) 0f else 1f) }
             LaunchedEffect(Unit) { roll.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
             Box(
                 Modifier
-                    .size(if (index == 0) large else large * 0.72f)
+                    .size(if (index == 0 || pair) large else large * 0.72f)
                     .graphicsLayer {
                         translationX = -size.width * 2.5f * (1 - roll.value)
                         rotationZ = -300f * (1 - roll.value)
                     }
                     .shadow(4.dp, CircleShape)
                     .background(Brush.radialGradient(listOf(lerp(color, Color.White, 0.45f), color, lerp(color, Color.Black, 0.25f)), center = Offset(60f, 50f)), CircleShape)
-                    .padding(large * if (index == 0) 0.14f else 0.1f)
+                    .padding(large * if (index == 0 || pair) 0.14f else 0.1f)
                     .background(Color.White, CircleShape),
                 Alignment.Center,
             ) {
-                Text("$number", color = Ink, fontSize = with(LocalDensity.current) { (large * if (index == 0) 0.43f else 0.29f).toSp() }, fontWeight = FontWeight.Black)
+                Text("$number", color = Ink, fontSize = with(LocalDensity.current) { (large * if (index == 0 || pair) 0.43f else 0.29f).toSp() }, fontWeight = FontWeight.Black)
             }
         }
     }
     Column(Modifier.weight(1f, fill = false), Arrangement.spacedBy(4.dp)) {
-        Text(block.getString("text"), style = MaterialTheme.typography.titleMedium)
+        if (!pair) Text(block.getString("text"), style = MaterialTheme.typography.titleMedium)
         // Las anteriores, de la última a la primera.
         val before = block.getJSONArray("before").ints()
         if (before.isNotEmpty()) FlowRow(Modifier.semantics(mergeDescendants = true) { contentDescription = "Antes: ${before.joinToString(", ")}" }, Arrangement.spacedBy(3.dp), Arrangement.spacedBy(3.dp)) {
@@ -490,7 +493,9 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
     }
     BoxWithConstraints {
         val width = (maxWidth - 1.dp * (columns - 1)) / columns
-        val height = width.coerceIn(if (block.optBoolean("small")) 36.dp else 42.dp, 56.dp)
+        // Los cartones con pocas columnas tienen las casillas más grandes.
+        val most = if (columns < 5) 72.dp else 56.dp
+        val height = width.coerceIn(if (block.optBoolean("small")) 36.dp else 42.dp, most)
         Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
             block.getJSONArray("cells").objects().chunked(columns).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -514,7 +519,7 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
                                 LaunchedEffect(Unit) { dab.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f)) }
                                 Box(Modifier.size(minOf(width, height) - 4.dp).graphicsLayer { scaleX = dab.value; scaleY = dab.value }.background(color.copy(alpha = 0.85f), CircleShape))
                             }
-                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(28.dp).toSp() }, fontWeight = FontWeight.Bold, textDecoration = if (wrong) TextDecoration.LineThrough else null)
+                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(most / 2).toSp() }, fontWeight = FontWeight.Bold, textDecoration = if (wrong) TextDecoration.LineThrough else null)
                         }
                     }
                 }
