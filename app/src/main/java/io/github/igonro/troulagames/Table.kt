@@ -335,9 +335,9 @@ class ScreenBuilder {
     fun balls(numbers: List<Int>, text: String, color: Color, before: List<Int> = emptyList(), small: Boolean = false) =
         add("balls", "numbers" to JSONArray(numbers), "text" to text, "color" to color.css(), "before" to JSONArray(before), "small" to small)
 
-    /** Cartón de bingo de papel. Las casillas sin texto son los huecos y las que llevan marca, los números tapados o, con WRONG, tachados. */
-    fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>, small: Boolean = false) =
-        add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json(), "small" to small)
+    /** Cartón de bingo de papel. Las casillas sin texto son los huecos y las que llevan marca, los números tapados o, con WRONG, tachados. Con [stamp] lleva un sello encima. */
+    fun ticket(title: String, note: String, color: Color, columns: Int, cells: List<Cell>, small: Boolean = false, stamp: String = "") =
+        add("ticket", "title" to title, "note" to note, "color" to color.css(), "columns" to columns, "cells" to cells.json(), "small" to small, "stamp" to stamp)
 
     /**
      * Ruleta de la suerte con sus gajos. Se para en [at]; cada [spin] distinto la hace girar una vez antes, igual en todas las

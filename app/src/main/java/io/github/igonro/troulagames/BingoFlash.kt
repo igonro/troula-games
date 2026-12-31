@@ -7,9 +7,9 @@ private const val BALLS = 30
 private const val AT_ONCE = 2
 private const val SIDE = 3
 
-/** Las castañas de cada premio. En el tablero nadie gana más de 10 en un minijuego, así que quien haga los dos se queda en 10. */
+/** Las castañas de cada premio. Entre los dos suman 10, que es lo máximo que se gana en un minijuego. */
 private const val LINE_COINS = 3
-private const val BINGO_COINS = 10
+private const val BINGO_COINS = 7
 
 /** Lo que se ve el cartón antes de empezar, lo que tarda cada pareja de bolas y lo que queda para repasar después de la última. */
 private const val LOOK_SECONDS = 5
@@ -102,7 +102,7 @@ class BingoFlashRoom(names: List<String>, random: Random = Random) : TableGame(n
     private fun prizes() = "Línea: ${if (line < 0) "$LINE_COINS castañas" else names[line]} · Bingo: $BINGO_COINS castañas"
 
     private fun ScreenBuilder.card(player: Int, note: String, mine: Boolean) = ticket(
-        if (mine) "Tu cartón" else "Cartón de ${names[player]}", note, TicketColors[player % TicketColors.size], SIDE,
+        if (mine) "Tu cartón" else "Cartón de ${names[player]}", note, if (player in out) VoidTicket else TicketColors[player % TicketColors.size], SIDE,
         cards[player].map {
             when (it) {
                 in wrong[player] -> Cell("$it", mark = Mark.WRONG, says = "$it, no ha salido")
@@ -110,6 +110,7 @@ class BingoFlashRoom(names: List<String>, random: Random = Random) : TableGame(n
                 else -> Cell("$it", act("mark" to it).takeIf { mine && player !in out })
             }
         },
+        stamp = if (player in out) VOID_STAMP else "",
     )
 
     override fun ScreenBuilder.show(player: Int) {
@@ -133,7 +134,7 @@ class BingoFlashRoom(names: List<String>, random: Random = Random) : TableGame(n
             balls(last, "Bolas $drawn de $BALLS", Game.FLASH.color)
         }
         hint(prizes())
-        card(player, if (player in out) "Anulado" else (if (player in noLine && line < 0) "Sin línea · " else "") + if (left == 1) "Falta 1" else "Faltan $left", mine = true)
+        card(player, if (player in out) "" else (if (player in noLine && line < 0) "Sin línea · " else "") + if (left == 1) "Falta 1" else "Faltan $left", mine = true)
         if (drawn == BALLS) progress("Han salido todas. ¡Repasa tu cartón!", ticks, ticksIn(LAST_SECONDS))
     }
 

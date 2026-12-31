@@ -166,33 +166,87 @@ class TablesTest {
         assertEquals(if (history) listOf(first) else emptyList<Int>(), ball()!!.getJSONArray("before").ints())
     }
 
-    @Test
-    fun bingoOnlyChecksMarksWhenTheyCompleteALine() {
+    /** Un Bingo de una ronda visto por la primera persona. */
+    private class OneBingo(cards: Int) {
         val room = BingoRoom(listOf("Ana", "Leo"), 1, seconds = 3, crazy = false, history = false, doubleLast = false, random = Random(1))
-        repeat(2) { room.act(it, act("cards" to 1)) }
-        val seen = mutableSetOf<Int>()
-        fun ui() = room.view(0).getJSONArray("ui").objects()
-        fun cells() = ui().first { it.getString("t") == "ticket" }.getJSONArray("cells").objects()
-        fun marked(mark: Mark) = cells().filter { it.optString("mark") == mark.name }.map { it.getString("text").toInt() }.toSet()
+        val called = mutableSetOf<Int>()
+        init { repeat(2) { room.act(it, act("cards" to cards)) } }
+        fun ui(player: Int = 0) = room.view(player).getJSONArray("ui").objects()
+        fun tickets(player: Int = 0) = ui(player).filter { it.getString("t") == "ticket" }
+        fun cells(card: Int = 0, player: Int = 0) = tickets(player)[card].getJSONArray("cells").objects()
+        fun numbers(card: Int = 0, player: Int = 0) = cells(card, player).mapNotNull { it.getString("text").toIntOrNull() }
+        fun marked(mark: Mark, card: Int = 0) = cells(card).filter { it.optString("mark") == mark.name }.map { it.getString("text").toInt() }.toSet()
+        fun mark(number: Int, player: Int = 0) = room.act(player, act("mark" to number))
+        fun turn() = room.view(0).getJSONObject("turn").getString("text")
         fun prizes() = ui().first { "Línea: " in it.optString("text") }.getString("text")
-        val row = cells().take(9).mapNotNull { it.getString("text").toIntOrNull() }
-        // Hasta que haya salido alguno de la primera fila, pero no todos.
-        while (row.none { it in seen }) {
-            room.tick()
-            ui().firstOrNull { it.getString("t") == "balls" }?.getJSONArray("numbers")?.let { seen += it.getInt(0) }
+        fun coins() = ui().first { it.getString("t") == "scores" }.getJSONArray("lines").objects().associate { it.getString("text") to it.getString("value").substringBefore(' ').toInt() }.let { listOf(it["Ana"], it["Leo"]) }
+
+        /** Saca la bola siguiente. */
+        fun draw() {
+            val before = called.size
+            while (called.size == before) {
+                room.tick()
+                ui().firstOrNull { it.getString("t") == "balls" }?.let { called += it.getJSONArray("numbers").ints() }
+            }
         }
-        row.dropLast(1).forEach { room.act(0, act("mark" to it)) }
-        assertEquals("No se chiva de los que están mal", row.dropLast(1).toSet(), marked(Mark.RIGHT))
-        room.act(0, act("unmark" to row.first()))
-        assertEquals(row.drop(1).dropLast(1).toSet(), marked(Mark.RIGHT))
-        room.act(0, act("mark" to row.first()))
-        val before = prizes()
-        room.act(0, act("mark" to row.last()))
-        assertEquals("Solo se borran los que estaban mal", row.filter { it in seen }.toSet(), marked(Mark.RIGHT))
-        assertEquals(row.filter { it !in seen }.toSet(), marked(Mark.WRONG))
-        assertTrue("Línea: 6 monedas" in before && "Línea: 9 monedas" in prizes())
-        repeat(ticksIn(4)) { room.tick() }
-        assertTrue(marked(Mark.WRONG).isEmpty())
+    }
+
+    @Test
+    fun aFalseLineCannotBeSungAgain() {
+        val bingo = OneBingo(1)
+        val row = bingo.cells().take(9).mapNotNull { it.getString("text").toIntOrNull() }
+        // Hasta que haya salido alguno de la primera fila, pero no todos.
+        while (row.none { it in bingo.called }) bingo.draw()
+        row.dropLast(1).forEach { bingo.mark(it) }
+        assertEquals("No se chiva de los que están mal", row.dropLast(1).toSet(), bingo.marked(Mark.RIGHT))
+        bingo.room.act(0, act("unmark" to row.first()))
+        assertEquals(row.drop(1).dropLast(1).toSet(), bingo.marked(Mark.RIGHT))
+        bingo.mark(row.first())
+        val before = bingo.prizes()
+        bingo.mark(row.last())
+        assertTrue("Línea falsa" in bingo.turn())
+        assertEquals("Solo se borran los que estaban mal", row.filter { it in bingo.called }.toSet(), bingo.marked(Mark.RIGHT))
+        assertEquals(row.filter { it !in bingo.called }.toSet(), bingo.marked(Mark.WRONG))
+        assertEquals("No cuesta monedas", before, bingo.prizes())
+        repeat(ticksIn(4)) { bingo.room.tick() }
+        assertTrue(bingo.marked(Mark.WRONG).isEmpty())
+        // Aunque después la tenga de verdad, ya no vale, y no se comprueba nada hasta el bingo.
+        row.forEach { bingo.mark(it) }
+        assertEquals(row.toSet(), bingo.marked(Mark.RIGHT))
+        assertTrue("Línea: 6 monedas" in bingo.prizes())
+        while (!bingo.called.containsAll(bingo.numbers())) bingo.draw()
+        bingo.numbers().forEach { bingo.mark(it) }
+        assertEquals("El bingo sí, con todo el bote", listOf(110, 90), bingo.coins())
+    }
+
+    @Test
+    fun aFalseBingoOnlyVoidsItsCard() {
+        val bingo = OneBingo(2)
+        repeat(75) { bingo.draw() }
+        val (first, second) = List(2) { bingo.numbers(it) }
+        // La primera vez se queda sin línea, y la segunda, sin cartón.
+        repeat(2) { first.forEach { bingo.mark(it) } }
+        assertTrue("Bingo falso" in bingo.turn() && "Cartón 1" in bingo.turn())
+        assertEquals(listOf("ANULADO", ""), bingo.tickets().map { it.getString("stamp") })
+        assertTrue("Ya no se puede tocar", bingo.cells(0).none { it.has("act") })
+        // Lo que estaba mal se borra también del otro cartón.
+        assertTrue(bingo.marked(Mark.RIGHT, 1).all { it in bingo.called })
+        while (!bingo.called.containsAll(second)) bingo.draw()
+        second.forEach { bingo.mark(it) }
+        assertEquals("Gana con el otro", listOf(120, 80), bingo.coins())
+    }
+
+    @Test
+    fun theRoundEndsWhenEveryCardIsVoid() {
+        val bingo = OneBingo(1)
+        bingo.draw()
+        repeat(2) { player ->
+            assertTrue(bingo.tickets().isNotEmpty())
+            val numbers = bingo.numbers(player = player)
+            repeat(2) { numbers.forEach { bingo.mark(it, player) } }
+        }
+        assertTrue(bingo.ui().any { it.optString("text") == "Nadie ha cantado bingo" })
+        assertEquals(listOf(90, 90), bingo.coins())
     }
 
     /** Un Bingo flash visto por quien está en cada sitio. */
@@ -229,7 +283,7 @@ class TablesTest {
             flash.draw()
             card.filter { it in flash.called }.forEach { flash.mark(0, it) }
         }
-        assertEquals(listOf(13, 0), flash.coins())
+        assertEquals(listOf(10, 0), flash.coins())
     }
 
     @Test
@@ -247,7 +301,7 @@ class TablesTest {
             flash.draw()
             flash.card(0).filter { it in flash.called }.forEach { flash.mark(0, it) }
         }
-        assertEquals(listOf(10, 0), flash.coins())
+        assertEquals(listOf(7, 0), flash.coins())
     }
 
     @Test
@@ -266,7 +320,7 @@ class TablesTest {
         assertTrue(card.any { it !in flash.called })
         repeat(2) { card.forEach { flash.mark(1, it) } }
         assertEquals("result", flash.room.view(0).getString("step"))
-        assertTrue(flash.coins().all { it < 10 })
+        assertTrue(flash.coins().all { it < 7 })
     }
 
     @Test

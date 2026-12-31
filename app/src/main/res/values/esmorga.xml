@@ -356,7 +356,7 @@
     <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 castañas. Si solo hay una persona con una respuesta única, pierde 2.</string>
     <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 castañas, y las repetidas, 1.</string>
-    <string name="mini_flash">Un cartón de 9 números y 30 bolas, que salen de dos en dos cada 4 segundos. El primero que complete una fila gana 3 castañas y el primero que complete el cartón, 10. Si cantas línea sin tenerla, ya no puedes cantarla. Si cantas bingo sin tenerlo, te quedas fuera.</string>
+    <string name="mini_flash">Un cartón de 9 números y 30 bolas, que salen de dos en dos cada 4 segundos. El primero que complete una fila gana 3 castañas y el primero que complete el cartón, 7. Si cantas línea sin tenerla, ya no puedes cantarla. Si cantas bingo sin tenerlo, te quedas fuera.</string>
     <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. El primer puesto gana 5 castañas, el segundo 3 y el tercero 1.</string>
     <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas.</string>
     <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 castañas.</string>

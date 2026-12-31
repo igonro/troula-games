@@ -480,6 +480,8 @@ private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean, pair: Boo
 }
 
 private val TicketWrong = Color(0xFFFFD866)
+private val VoidPaper = Color(0xFFE6E4EB)
+private val StampRed = Color(0xFFB3261E)
 
 /** Cartón de papel, igual en el tema claro y en el oscuro. */
 @Composable
@@ -487,11 +489,14 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
     val reduced = LocalReducedMotion.current
     val color = block.color()!!
     val columns = block.getInt("columns")
+    val stamp = block.optString("stamp")
+    // Anulado, el papel se queda en gris.
+    val paper = if (stamp.isEmpty()) Color.White else VoidPaper
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 3.dp), Arrangement.SpaceBetween) {
         Text(block.getString("title"), color = Color.White, fontWeight = FontWeight.Bold)
         Text(block.getString("note"), color = Color.White, fontWeight = FontWeight.Bold)
     }
-    BoxWithConstraints {
+    BoxWithConstraints(contentAlignment = Alignment.Center) {
         val width = (maxWidth - 1.dp * (columns - 1)) / columns
         // Los cartones con pocas columnas tienen las casillas más grandes.
         val most = if (columns < 5) 72.dp else 56.dp
@@ -508,7 +513,7 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
                         Box(
                             Modifier
                                 .size(width, height)
-                                .background(if (text.isEmpty()) color.copy(alpha = 0.35f).compositeOver(Color.White) else if (wrong) TicketWrong else Color.White)
+                                .background(if (text.isEmpty()) color.copy(alpha = 0.35f).compositeOver(Color.White) else if (wrong && stamp.isEmpty()) TicketWrong else paper)
                                 .then(if (action != null) Modifier.clickable { send(action) } else Modifier)
                                 .then(if (says.isNotEmpty()) Modifier.semantics { contentDescription = says } else Modifier),
                             Alignment.Center,
@@ -519,12 +524,19 @@ private fun Ticket(block: JSONObject, send: (JSONObject) -> Unit) = Column(Modif
                                 LaunchedEffect(Unit) { dab.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f)) }
                                 Box(Modifier.size(minOf(width, height) - 4.dp).graphicsLayer { scaleX = dab.value; scaleY = dab.value }.background(color.copy(alpha = 0.85f), CircleShape))
                             }
-                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(most / 2).toSp() }, fontWeight = FontWeight.Bold, textDecoration = if (wrong) TextDecoration.LineThrough else null)
+                            if (text.isNotEmpty()) Text(text, color = if (marked) Color.White else if (wrong && stamp.isNotEmpty()) StampRed else Ink, fontSize = with(LocalDensity.current) { (width * 0.56f).coerceAtMost(most / 2).toSp() }, fontWeight = FontWeight.Bold, textDecoration = if (wrong) TextDecoration.LineThrough else null)
                         }
                     }
                 }
             }
         }
+        if (stamp.isNotEmpty()) Text(
+            stamp,
+            Modifier.stamped(stamp + block.getString("title")).background(Color.White.copy(alpha = 0.9f), RoundedCornerShape(8.dp)).border(4.dp, StampRed, RoundedCornerShape(8.dp)).padding(horizontal = 12.dp, vertical = 3.dp),
+            color = StampRed,
+            fontWeight = FontWeight.Black,
+            fontSize = with(LocalDensity.current) { (if (columns < 5) 36.dp else 26.dp).toSp() },
+        )
     }
 }
 

@@ -16,11 +16,15 @@ val BallSeconds = 3..20
 private const val LAST_BALL_SECONDS = 20
 private const val SHOUT_SECONDS = 4
 
-/** Lo que se ven tachados los números de una línea mal cantada, antes de borrarse. */
+/** Lo que se ven tachados los números que no habían salido al cantar mal, antes de borrarse. */
 private const val FOUL_SECONDS = 4
 
 /** Cada cartón es de un color, para no confundir sus números con los de otro. */
 internal val TicketColors = listOf(Color(0xFFD9433B), Color(0xFF2F6FD0), Color(0xFF1F8A55))
+
+/** El de un cartón anulado. */
+internal val VoidTicket = Color(0xFF8B8894)
+internal const val VOID_STAMP = "ANULADO"
 private val BallColors = listOf(Color(0xFFFFCB3D), Color(0xFFFF7D6E), Color(0xFF3FD3A5), Color(0xFF63BDFF), Color(0xFFB59BFF), Color(0xFFFF94CB))
 
 /** Cartón español: 3 filas y 9 columnas con 15 números, 5 en cada fila y al menos uno en cada columna. Los huecos son 0. */
@@ -39,12 +43,12 @@ fun bingoCard(random: Random = Random): List<Int> {
 
 private enum class Prize(val shout: String, val lines: Int) { LINE("¡Línea!", 1), TWO_LINES("¡Dos líneas!", 2), BINGO("¡Bingo!", 3) }
 
-/** Una línea mal cantada: los números que no habían salido, con qué bola fue y lo que falta para que se borren. */
-private class Foul(val numbers: Set<Int>, val ball: Int, val id: Int, var ticks: Int = ticksIn(FOUL_SECONDS))
+/** Algo mal cantado: el aviso, los números que no habían salido, con qué bola fue y lo que falta para que se borren. */
+private class Foul(val text: String, val numbers: Set<Int>, val ball: Int, val id: Int, var ticks: Int = ticksIn(FOUL_SECONDS))
 
 /**
  * Las bolas salen solas y cada uno marca sus cartones a mano: canta el primero que complete algo. Se puede marcar cualquier número,
- * pero al completar una línea se comprueba: si alguno no ha salido, se borra y se paga lo que cuesta un cartón.
+ * pero al cantar se comprueba: con una línea falsa ya no se puede cantar línea en esa ronda, y con un bingo falso se anula ese cartón.
  */
 class BingoRoom(
     names: List<String>,
@@ -66,6 +70,12 @@ class BingoRoom(
     private val marks = List(names.size) { mutableSetOf<Int>() }
     private val fouls = arrayOfNulls<Foul>(names.size)
     private var foulCount = 0
+
+    /** Quienes ya no pueden cantar línea en esta ronda. */
+    private val noLine = mutableSetOf<Int>()
+
+    /** Los cartones anulados de cada persona, con los números que no habían salido. */
+    private val voided = List(names.size) { mutableMapOf<List<Int>, Set<Int>>() }
     private var balls = emptyList<Int>()
     private var drawn = 0
     private var ticks = 0
@@ -118,6 +128,8 @@ class BingoRoom(
     private fun start() {
         marks.forEach { it.clear() }
         fouls.fill(null)
+        noLine.clear()
+        voided.forEach { it.clear() }
         won.clear()
         gains = IntArray(names.size) { -cards.getValue(it).size * price }
         pot = carried - gains.sum()
@@ -136,43 +148,59 @@ class BingoRoom(
         fouls.forEach { if (it != null) it.ticks-- }
         if (--ticks > 0) return
         shout = ""
-        if (drawn == balls.size) {
-            // Nadie ha cantado bingo, así que lo que queda se juega en la siguiente.
-            carried = pot - won.values.sumOf { it.second }
-            endRound()
-            return
-        }
+        if (drawn == balls.size) return endRound()
         drawn += atOnce
         ticks = ticksIn(if (drawn == balls.size) LAST_BALL_SECONDS else seconds)
     }
 
+    private fun valid(player: Int) = cards.getValue(player) - voided[player].keys
+
+    /** El premio de línea que se puede cantar ahora. */
+    private val openLine get() = prizes.keys.firstOrNull { it != Prize.BINGO && it !in won }
+
+    private fun foul(player: Int, text: String, wrong: Set<Int>) {
+        marks[player] -= wrong
+        fouls[player] = Foul(text, wrong, drawn, ++foulCount)
+    }
+
     private fun mark(player: Int, number: Int) {
-        val own = cards.getValue(player)
+        val own = valid(player)
         if (number <= 0 || own.none { number in it }) return
         marks[player] += number
-        // No se avisa de un número mal marcado hasta que completa una línea, porque si no bastaría con tocarlos todos.
-        val completed = own.flatMap { it.chunked(COLUMNS) }.filter { row -> number in row && row.all { it == 0 || it in marks[player] } }
-        val wrong = completed.flatten().filter { it != 0 }.toSet() - balls.take(drawn).toSet()
-        if (wrong.isNotEmpty()) {
-            marks[player] -= wrong
-            fouls[player] = Foul(wrong, drawn, ++foulCount)
-            gains[player] -= price
-            pot += price
+        // No se avisa de un número mal marcado hasta que se canta algo, porque si no bastaría con tocarlos todos.
+        val called = balls.take(drawn).toSet() + 0
+        fun lines(card: List<Int>) = card.chunked(COLUMNS).filter { row -> row.all { it == 0 || it in marks[player] } }
+        val touched = own.filter { number in it }
+        val full = touched.filter { lines(it).size == Prize.BINGO.lines }
+        val bingo = full.any(called::containsAll)
+        // Con varios cartones, cada uno cuenta por separado. Si ya no puede cantar línea, no se comprueba, para que no lo sepa gratis.
+        val goal = openLine?.takeIf { player !in noLine }
+        val sung = if (goal == null) emptyList() else touched.map(::lines).filter { it.size >= goal.lines }
+        val right = sung.filter { it.all(called::containsAll) }
+        if (!bingo) {
+            // Un cartón completo canta bingo, no línea.
+            full.forEach { voided[player][it] = it.toSet() - called }
+            if (full.isNotEmpty()) {
+                foul(player, "¡Bingo falso! " + if (full.size == 1) "Cartón ${cards.getValue(player).indexOf(full.first()) + 1} anulado" else "${full.size} cartones anulados", full.flatten().toSet() - called)
+            } else if (sung.isNotEmpty() && right.isEmpty()) {
+                noLine += player
+                foul(player, "¡Línea falsa! Ya no puedes cantarla", sung.flatten().flatten().toSet() - called)
+            }
         }
-        // Dos líneas del mismo cartón. Con varios cartones, cada uno cuenta por separado.
-        val lines = own.maxOf { card -> card.chunked(COLUMNS).count { row -> row.all { it == 0 || it in marks[player] } } }
         for ((prize, percent) in prizes) {
-            if (prize in won || lines < prize.lines) continue
+            if (prize in won || if (prize == Prize.BINGO) !bingo else right.none { it.size >= prize.lines }) continue
             val amount = if (prize == Prize.BINGO) pot - won.values.sumOf { it.second } else pot * percent / 100
             won[prize] = player to amount
             gains[player] += amount
             shout = "${prize.shout} ${names[player]} gana $amount monedas"
             ticks = maxOf(ticks, ticksIn(SHOUT_SECONDS))
         }
-        if (Prize.BINGO in won) endRound()
+        if (Prize.BINGO in won || everyone().all { valid(it).isEmpty() }) endRound()
     }
 
     private fun endRound() {
+        // Si nadie ha cantado bingo, lo que queda se juega en la siguiente.
+        if (Prize.BINGO !in won) carried = pot - won.values.sumOf { it.second }
         gains.forEachIndexed { player, it -> scores[player] += it }
         phase = Phase.RESULT
     }
@@ -201,7 +229,7 @@ class BingoRoom(
                 big(if (winner == null) "Nadie ha cantado bingo" else "${Prize.BINGO.shout} Gana ${names[winner.first]}")
                 // El cartón que ha cantado bingo, con sus números tapados.
                 if (winner != null) {
-                    val card = cards.getValue(winner.first).firstOrNull { card -> card.all { it == 0 || it in marks[winner.first] } }
+                    val card = valid(winner.first).firstOrNull { card -> card.all { it == 0 || it in marks[winner.first] } }
                     if (card != null) ticket("Cartón de ${names[winner.first]}", "${winner.second} monedas", TicketColors[winner.first % TicketColors.size], COLUMNS, card.map { if (it == 0) Cell("") else Cell("$it", mark = Mark.RIGHT) })
                 }
                 hint(prizes.keys.filter { it != Prize.BINGO }.joinToString("\n") { "${it.shout} ${won[it]?.let { (who, amount) -> "${names[who]}: $amount monedas" } ?: "Nadie"}" })
@@ -213,13 +241,18 @@ class BingoRoom(
 
     private fun ScreenBuilder.draw(player: Int) {
         val own = cards.getValue(player)
-        val missing = own.minOf { card -> card.count { it != 0 && it !in marks[player] } }
+        val missing = valid(player).minOfOrNull { card -> card.count { it != 0 && it !in marks[player] } }
         val last = balls.take(drawn).takeLast(atOnce)
         // Con tres cartones puede que haya que desplazarse, así que la bola sale también en la franja de arriba.
         val ball = if (own.size == MAX_CARDS && drawn > 0) "${last.joinToString(" y ")} · " else ""
         val foul = fouls[player]
         val crossed = foul?.takeIf { it.ticks > 0 }?.numbers.orEmpty()
-        if (crossed.isNotEmpty()) soon("$ball❌ ¡Línea falsa! Pagas $price monedas") else if (missing == 1) soon("$ball¡Te falta uno para el bingo!") else you("${ball}Marca lo que salga")
+        when {
+            crossed.isNotEmpty() -> soon("❌ ${foul?.text}")
+            missing == null -> wait("${ball}Te has quedado sin cartones")
+            missing == 1 -> soon("$ball¡Te falta uno para el bingo!")
+            else -> you("${ball}Marca lo que salga")
+        }
         if (shout.isEmpty()) {
             if (foul?.ball == drawn) sound("foul", foul.id) else sound("tick", drawn)
             say(last.joinToString(". "))
@@ -243,18 +276,21 @@ class BingoRoom(
         if (!full) hint(prizeLine)
         own.forEachIndexed { index, card ->
             val left = card.count { it != 0 && it !in marks[player] }
+            val void = voided[player][card]
             ticket(
                 "Cartón ${index + 1}",
-                if (left == 1) "Falta 1" else "Faltan $left",
-                TicketColors[index],
+                if (void != null) "" else (if (player in noLine && openLine != null) "Sin línea · " else "") + if (left == 1) "Falta 1" else "Faltan $left",
+                if (void != null) VoidTicket else TicketColors[index],
                 COLUMNS,
                 small = own.size == MAX_CARDS,
+                stamp = if (void != null) VOID_STAMP else "",
                 cells =
                 card.map {
-                    when (it) {
-                        0 -> Cell("")
-                        in crossed -> Cell("$it", mark = Mark.WRONG, says = "$it, no ha salido")
-                        in marks[player] -> Cell("$it", act("unmark" to it), mark = Mark.RIGHT, says = "$it, marcado")
+                    when {
+                        it == 0 -> Cell("")
+                        void != null -> Cell("$it", mark = if (it in void) Mark.WRONG else Mark.RIGHT, says = if (it in void) "$it, no ha salido" else "$it")
+                        it in crossed -> Cell("$it", mark = Mark.WRONG, says = "$it, no ha salido")
+                        it in marks[player] -> Cell("$it", act("unmark" to it), mark = Mark.RIGHT, says = "$it, marcado")
                         else -> Cell("$it", act("mark" to it))
                     }
                 },

@@ -9,6 +9,7 @@
 ### 🚀 Mejoras
 
 - Los mapas del Modo Esmorga se ven en el menú como en la partida, con sus casillas, sus vieiras y su gente.
+- En el Bingo, cantar mal ya no cuesta monedas. Con una línea falsa no puedes volver a cantar línea en esa ronda, y con un bingo falso te anulan ese cartón.
 
 ### 🐛 Correcciones
 

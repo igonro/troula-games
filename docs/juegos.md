@@ -227,7 +227,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Bingo flash
 
-**2–20 · Un móvil por persona · Solo en el Modo Esmorga.** Un bingo de 30 bolas que dura menos de un minuto. Cada uno tiene un cartón de nueve números y salen dos bolas cada 4 segundos. La línea da 3 castañas y el bingo, 10. Se canta solo al marcar el último número. Como el cartón es gratis, equivocarse se paga: quien canta una línea falsa se queda sin poder cantarla, y quien canta un bingo falso queda descalificado.
+**2–20 · Un móvil por persona · Solo en el Modo Esmorga.** Un bingo de 30 bolas que dura menos de un minuto. Cada uno tiene un cartón de nueve números y salen dos bolas cada 4 segundos. La línea da 3 castañas y el bingo, 7: entre los dos suman lo máximo que se gana en un minijuego. Se canta solo al marcar el último número. Como el cartón es gratis, equivocarse se paga: quien canta una línea falsa se queda sin poder cantarla, y quien canta un bingo falso queda descalificado.
 
 ### Del 1 al 10 · 9,2
 
@@ -235,7 +235,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Bingo · 9,7
 
-**2–20 · Un móvil por persona.** Bingo español de 90 bolas. Cada ronda se compran de 1 a 3 cartones con monedas, que forman el bote: el 30 % es para la línea y el resto para el bingo. Cada uno marca sus números a mano, porque si se marcaran solos no habría juego. Se puede marcar cualquier número, haya salido o no, y solo se comprueba al completar una línea: si es falsa, se borran los que estaban mal y se paga al bote lo que cuesta un cartón, para que no compense tocarlos todos. El móvil del anfitrión canta las bolas. Se eligen los segundos entre bolas (7 si no se cambia) y si se ven las últimas o solo la actual. En la modalidad loca salen de dos en dos y también hay premio para dos líneas.
+**2–20 · Un móvil por persona.** Bingo español de 90 bolas. Cada ronda se compran de 1 a 3 cartones con monedas, que forman el bote: el 30 % es para la línea y el resto para el bingo. Cada uno marca sus números a mano, porque si se marcaran solos no habría juego. Se puede marcar cualquier número, haya salido o no, y solo se comprueba al cantar, para que no compense tocarlos todos: con una línea falsa ya no se puede cantar línea en esa ronda, y con un bingo falso se anula ese cartón y se sigue con los demás. El móvil del anfitrión canta las bolas. Se eligen los segundos entre bolas (7 si no se cambia) y si se ven las últimas o solo la actual. En la modalidad loca salen de dos en dos y también hay premio para dos líneas.
 
 ### Dados mentirosos · 9,4
 

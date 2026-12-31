@@ -166,8 +166,8 @@ class BotsTest {
             val players = 2 + seed % 5
             BingoFlashRoom(List(players) { "P$it" }, Random(seed)).also { play(Game.FLASH, players, RoomOptions(Game.FLASH), seed, engine = it) }.coins!!
         }
-        val bingos = games.count { coins -> coins.any { it >= 10 } }
-        println("Bingo flash: $bingos bingos de ${games.size}, ${games.count { coins -> 13 in coins }} con línea y bingo de la misma persona")
+        val bingos = games.count { coins -> coins.any { it >= 7 } }
+        println("Bingo flash: $bingos bingos de ${games.size}, ${games.count { coins -> 10 in coins }} con línea y bingo de la misma persona")
         assertTrue("Solo hay $bingos bingos", bingos >= 32)
     }
 
