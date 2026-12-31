@@ -106,11 +106,12 @@ private const val PROFILE = "profile"
 private const val AVATAR = "avatar"
 private const val SETTINGS = "settings"
 private const val NEWS = "news"
+private const val ABOUT = "about"
 private const val PLAY = "play:"
 private const val SETUP = "setup:"
 
 /**
- * La pila son nombres de pantalla. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida en este
+ * La pila son nombres de pantalla o de [License]. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida en este
  * móvil y con [SETUP] si se prepara para la sala.
  */
 @Composable
@@ -254,8 +255,10 @@ private fun TroulaApp(party: Party) {
                     ::home,
                     onProfile = { open(PROFILE) },
                 )
-                SETTINGS -> SettingsScreen(settings, party.updater, roomOpen = party.room != null, ::back) { open(NEWS) }
+                SETTINGS -> SettingsScreen(settings, party.updater, roomOpen = party.room != null, ::back, onNews = { open(NEWS) }, onAbout = { open(ABOUT) })
                 NEWS -> NewsScreen(settings, ::back)
+                ABOUT -> AboutScreen(::back) { open(it.name) }
+                in License.entries.map { it.name } -> LicenseScreen(License.valueOf(screen), ::back)
                 else -> {
                     val game = Game.valueOf(screen.substringAfter(':'))
                     when {

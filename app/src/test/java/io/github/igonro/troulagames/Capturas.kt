@@ -130,7 +130,7 @@ abstract class Capturas {
 
 /** El inicio, los ajustes, el perfil, las salas y las ventanas. */
 class CapturasMenus : Capturas() {
-    private fun has(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+    private fun has(text: String, substring: Boolean = false) = rule.onAllNodesWithText(text, substring).fetchSemanticsNodes().isNotEmpty()
     private fun press(node: SemanticsNodeInteraction) = node.performSemanticsAction(SemanticsActions.OnClick)
     private fun tap(text: String) = press(rule.onAllNodesWithText(text).onLast())
     private fun icon(text: String) = press(rule.onAllNodesWithContentDescription(text).onFirst())
@@ -179,6 +179,17 @@ class CapturasMenus : Capturas() {
         list().performScrollToIndex(0)
         icon("Ajustes")
         shot("MENU/ajustes")
+        rule.onAllNodesWithText("Acerca de").onFirst().performScrollTo()
+        shot("MENU/ajustes_final")
+        tap("Acerca de")
+        shot("MENU/acerca_de")
+        rule.onAllNodesWithText("Licencia SIL OFL 1.1").onFirst().performScrollTo()
+        shot("MENU/acerca_de_final")
+        tap("Licencia SIL OFL 1.1")
+        until { has("SIL OPEN FONT LICENSE", substring = true) }
+        shot("MENU/licencia")
+        icon("Volver")
+        icon("Volver")
         icon("Volver")
         icon("Tu perfil")
         shot("MENU/perfil")

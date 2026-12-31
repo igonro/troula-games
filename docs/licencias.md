@@ -10,5 +10,7 @@ El nombre y el logotipo de Troula Games no están incluidos. Si publicas una ver
 |---|---|
 | Iconos [Material Symbols](https://github.com/google/material-design-icons) | Apache 2.0 |
 | Tipografía [Lilita One](https://github.com/google/fonts/tree/main/ofl/lilitaone) | SIL OFL 1.1 |
-| Bibliotecas [AndroidX](https://github.com/androidx/androidx) | Apache 2.0 |
+| Bibliotecas [AndroidX](https://github.com/androidx/androidx), [Kotlin](https://github.com/JetBrains/kotlin), [Guava](https://github.com/google/guava) y [JSpecify](https://github.com/jspecify/jspecify) | Apache 2.0 |
 | Lector de códigos QR [ZXing](https://github.com/zxing/zxing) | Apache 2.0 |
+
+Los textos completos están también en la aplicación, en **Ajustes → Acerca de**.

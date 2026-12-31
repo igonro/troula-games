@@ -20,20 +20,24 @@ val changelog = providers.fileContents(rootProject.layout.projectDirectory.file(
 val latest = Regex("""(?m)^## \[(\d+\.\d+\.\d+)] - """).find(changelog)!!
 val published = changelog.substring(latest.range.first)
 
-abstract class WriteChangelog : DefaultTask() {
+/** El historial y nuestra licencia, que se leen también dentro de la aplicación. */
+abstract class WriteDocuments : DefaultTask() {
     @get:Input abstract val history: Property<String>
+    @get:Input abstract val license: Property<String>
     @get:OutputDirectory abstract val directory: DirectoryProperty
 
     @TaskAction fun write() {
         directory.file("changelog.md").get().asFile.writeText(history.get())
+        directory.file("licencias/gpl.txt").get().asFile.apply { parentFile.mkdirs() }.writeText(license.get())
     }
 }
 
 androidComponents.onVariants { variant ->
-    val task = tasks.register<WriteChangelog>("write${variant.name.replaceFirstChar { it.uppercase() }}Changelog") {
+    val task = tasks.register<WriteDocuments>("write${variant.name.replaceFirstChar { it.uppercase() }}Documents") {
         history.set(published)
+        license.set(providers.fileContents(rootProject.layout.projectDirectory.file("LICENSE")).asText)
     }
-    variant.sources.assets!!.addGeneratedSourceDirectory(task, WriteChangelog::directory)
+    variant.sources.assets!!.addGeneratedSourceDirectory(task, WriteDocuments::directory)
 }
 
 android {

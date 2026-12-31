@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- En Ajustes → Acerca de puedes contarnos un fallo o una idea y consultar la privacidad y las licencias.
+
 ## [0.49.0] - 2026-12-31
 
 ### 🚀 Mejoras
