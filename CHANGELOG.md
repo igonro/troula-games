@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.51.0] - 2027-01-01
+
 ### ✨ Nuevo
 
 - Bingo flash, un minijuego nuevo del Modo Esmorga para cuando cada uno tiene su móvil: cartones de nueve números, dos bolas cada 4 segundos y menos de un minuto por partida. Pero ojo, que cantar mal se paga.
