@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🐛 Correcciones
+
+- El reloj de la cabecera ya no cambia de ancho con cada segundo.
+
 ## [0.50.0] - 2026-12-31
 
 ### ✨ Nuevo

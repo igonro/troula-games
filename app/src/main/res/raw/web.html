@@ -162,7 +162,12 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .levels { display: flex; gap: 6px; }
 .levels button { min-height: 48px; padding: 0; }
 .clock { flex: none; display: flex; align-items: center; gap: 6px; margin-right: 8px; padding: 2px 12px; border-radius: 99px; background: #FFCB3D; color: var(--ink); font: 24px/1.3 Lilita, sans-serif; }
-.clock i { font: 15px system-ui; } .clock.low { background: #FF6B5E; }
+.clock i { font: 15px system-ui; }
+/* Siempre el ancho de lo más largo que puede marcar, con la cifra más ancha, para que no baile al cambiar. */
+.clock b { font-weight: normal; text-align: center; }
+.clock b::before { content: '000'; display: block; height: 0; visibility: hidden; }
+.clock b.minutes::before { content: '00:00'; }
+.clock.low { background: #FF6B5E; }
 .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
 .person { width: 76px; display: flex; flex-direction: column; align-items: center; font-size: 14px; }
 .person .ptoken { width: 60px; height: 60px; font-size: 30px; }
@@ -4640,7 +4645,7 @@ function render() {
   patch(document.getElementById('app'), [
     screen.bar ? h('header', { class: 'withbar' }, screen.bar, gameMenu())
     : h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'),
-      clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), clockFace.text),
+      clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), h('b', { class: clockFace.text.includes(':') ? 'minutes' : '' }, clockFace.text)),
       game && gameMenu()),
     // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
     h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', null), h('button', { onclick: () => send({ room: 'more' }) })),

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
+import androidx.compose.ui.unit.width
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -115,5 +117,19 @@ class FillTest {
         rule.onNodeWithContentDescription("12.º Persona 12, 9").assertExists()
         rule.onNodeWithText("Cerrar").performClick()
         rule.onNodeWithContentDescription("12.º Persona 12, 9").assertDoesNotExist()
+    }
+
+    /** El reloj ocupa lo mismo con una cifra que con tres, para que la cabecera no baile. */
+    @Test
+    fun theClockNeverChangesItsWidth() {
+        val clock = mutableStateOf<ClockFace?>(ClockFace("", "reloj", false))
+        rule.setContent { CompositionLocalProvider(LocalClock provides clock) { ClockPill() } }
+        fun widths(vararg texts: String) = texts.map { text ->
+            clock.value = ClockFace(text, "reloj", false)
+            rule.waitForIdle()
+            rule.onNodeWithContentDescription("reloj").getUnclippedBoundsInRoot().width
+        }.toSet().size
+        assertEquals(1, widths("1", "9", "10", "44", "60", "100", "400"))
+        assertEquals(1, widths("0:09", "9:59", "10:00", "15:00"))
     }
 }

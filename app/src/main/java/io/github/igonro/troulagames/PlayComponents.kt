@@ -343,7 +343,7 @@ private fun PlayFrame(
                         }
                         Text(
                             stringResource(game.title),
-                            Modifier.weight(1f).padding(start = 10.dp).semantics { heading() },
+                            Modifier.weight(1f).padding(start = 10.dp, end = 6.dp).semantics { heading() },
                             autoSize = TextAutoSize.StepBased(13.sp, 19.sp, 1.sp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -549,7 +549,12 @@ fun ClockPill() {
         Alignment.CenterVertically,
     ) {
         Text("⏳", color = Ink, style = MaterialTheme.typography.titleMedium)
-        Text(clock.text, Modifier.widthIn(min = 26.dp), color = Ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp))
+        // Siempre el ancho de lo más largo que puede marcar, con la cifra más ancha, para que no baile al cambiar.
+        val style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp)
+        Box(contentAlignment = Alignment.Center) {
+            Text(if (':' in clock.text) "00:00" else "000", Modifier.alpha(0f), style = style)
+            Text(clock.text, color = Ink, style = style)
+        }
     }
 }
 
