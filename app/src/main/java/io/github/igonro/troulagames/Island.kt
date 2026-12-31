@@ -570,7 +570,7 @@ internal class MapPainter(
             // El arca y las vieiras van un poco atrás, para que se vea la casilla.
             if (spot.tile == Tile.CHEST) thing(spot.y - 4 * e) { stand(chest(), spot.x + if (game.phase == Phase.LAND && scene.age in 0.2f..0.5f) sin(time * 60) * e else 0f, spot.y - 4 * e, 0.8f, shadow = true, base = "arca") }
             if (index in game.stars) thing(spot.y - 2 * e) {
-                stand("vieira", spot.x, spot.y - 2 * e, if (whole) 1.35f else 0.85f, 7 + sin(time * 2.4f + index) * 1.6f, shadow = true, turn = if (quality == Quality.LIGHT) 1f else cos(time * 3 + index))
+                stand("vieira", spot.x, spot.y - 2 * e, if (whole) 1.35f else 0.85f, 7 + sin(time * 2.4f + index) * 1.6f, shadow = true, turn = if (quality == Quality.LIGHT || scene.still) 1f else cos(time * 3 + index))
             }
         }
         game.traps.forEach { trap -> map.spots[trap.spot].let { spot -> thing(spot.y + 0.2f) { stand("toxo", spot.x, spot.y + 5 * spot.scale) } } }

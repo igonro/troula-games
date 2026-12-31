@@ -1,7 +1,5 @@
 package io.github.igonro.troulagames
 
-import android.graphics.Bitmap
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -36,11 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -50,8 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.igonro.troulagames.Esmorga.Phase
 import kotlin.math.roundToInt
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 private val EsmorgaPlayers = Game.ESMORGA.minPlayers..Game.ESMORGA.maxPlayers
@@ -61,6 +52,9 @@ private const val MANY_PLAYERS = 7
 /** Lo que duran de media un turno y el minijuego de cada ronda. */
 private const val TURN_MINUTES = 0.6
 private const val MINI_MINUTES = 1.8
+
+/** Las personas que salen en el dibujo del mapa. */
+private const val MAP_PEOPLE = 4
 
 /** Hay que hablar para jugarlos. Entre desconocidos que no se oyen, no sirven. */
 val TalkGames = setOf(Game.PALABRAS, Game.RONDAS, Game.BOMBA, Game.FRENTE, Game.SINTONIA, Game.IMPOSTOR, Game.ARTISTA)
@@ -85,7 +79,7 @@ private fun maxTeams(players: Int) = (players / 2).coerceAtMost(TeamCounts.last)
 @Composable
 fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, Mini>, onChange: (EsmorgaOptions) -> Unit) {
     val teams = esmorgaTeams(options, names.size)
-    LandChoice(options.land) { onChange(options.copy(land = it)) }
+    LandChoice(options.land, names) { onChange(options.copy(land = it)) }
     Panel {
         if (names.size < MIN_TEAM_PLAYERS) {
             Text(stringResource(R.string.esmorga_teams_need), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -115,7 +109,7 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
 
 /** El mapa, con su paisaje y su regla. Se pasa de uno a otro con las flechas. Sin ninguno, sale al azar. */
 @Composable
-private fun LandChoice(land: Land?, onChange: (Land?) -> Unit) = Panel {
+private fun LandChoice(land: Land?, names: List<String>, onChange: (Land?) -> Unit) = Panel {
     val all = listOf(null) + Land.entries
     val title = stringResource(land?.title ?: R.string.esmorga_map_random)
     fun turn(by: Int) = onChange(all[(all.indexOf(land) + by).mod(all.size)])
@@ -124,20 +118,11 @@ private fun LandChoice(land: Land?, onChange: (Land?) -> Unit) = Panel {
         Text(title, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge)
         StepButton("›", stringResource(R.string.avatar_next), true) { turn(1) }
     }
-    if (land != null) LandPicture(land)
+    if (land != null) {
+        val people = names.take(MAP_PEOPLE).map { portraitOf(it).avatar }
+        MapPicture(land, people, Modifier.fillMaxWidth().aspectRatio(1.35f).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant))
+    }
     Text(stringResource(land?.rule ?: R.string.esmorga_map_random_help))
-}
-
-/** El paisaje, a la mitad de su tamaño. */
-@Composable
-private fun LandPicture(land: Land) {
-    val context = LocalContext.current
-    val picture by produceState<ImageBitmap?>(null, land) {
-        value = withContext(Dispatchers.IO) { landImage(context, land) { inSampleSize = 2; inPreferredConfig = Bitmap.Config.RGB_565 }.asImageBitmap() }
-    }
-    Box(Modifier.fillMaxWidth().aspectRatio(1.35f).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
-        picture?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-    }
 }
 
 @Composable

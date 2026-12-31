@@ -1,7 +1,6 @@
 package io.github.igonro.troulagames
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Paint
 import android.graphics.PaintFlagsDrawFilter
 import androidx.compose.foundation.BorderStroke
@@ -65,7 +64,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -134,21 +132,6 @@ private val HillTones = intArrayOf(0xFF2B1A63.toInt(), 0xFF201250.toInt(), 0xFF1
 val androidx.compose.material3.ColorScheme.isNight get() = background.red + background.green + background.blue < 1.5f
 
 val NightSky = Brush.verticalGradient(listOf(NocheClara, Noche, NocheHonda))
-
-/** El mapa de Arousa, para la tarjeta del Modo Esmorga. */
-@Composable
-fun MapView(modifier: Modifier) {
-    val resources = LocalResources.current
-    val image = remember { arousa ?: resources.openRawResource(R.raw.mapa_arousa).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 2 })!! }.asImageBitmap().also { arousa = it } }
-    Spacer(
-        modifier.drawBehind {
-            val height = (size.height / size.width * image.width).roundToInt().coerceAtMost(image.height)
-            drawImage(image, IntOffset(0, (image.height * .16f).roundToInt()), IntSize(image.width, height), dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Low)
-        },
-    )
-}
-
-private var arousa: ImageBitmap? = null
 
 /** Sombra dura hacia abajo, como la de los personajes, en vez de una difuminada. */
 fun Modifier.shadow(elevation: Dp, shape: Shape = RectangleShape): Modifier = drawBehind {

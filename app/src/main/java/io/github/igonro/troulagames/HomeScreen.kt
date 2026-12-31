@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -229,6 +230,9 @@ private fun ConnectBanner(room: List<String>?, onClick: () -> Unit) {
     }
 }
 
+/** Quienes juegan en el mapa de la tarjeta del Modo Esmorga. */
+private val CardPeople = listOf("Sabela", "Brais", "Uxía").map(Avatar::of)
+
 /** Con [people] se explica por qué no se puede jugar siendo esas personas. */
 @Composable
 private fun GameCard(game: Game, onGame: (Game) -> Unit, people: Int? = null) {
@@ -248,7 +252,7 @@ private fun GameCard(game: Game, onGame: (Game) -> Unit, people: Int? = null) {
     Box(Modifier.fillMaxWidth().alpha(if (people == null) 1f else 0.6f).clickable { onGame(game) }.cartel(colors.surfaceContainer, rim = colors.outlineVariant).padding(2.dp).clip(RoundedCornerShape(16.dp))) {
         if (game == Game.ESMORGA) Column {
             Box(Modifier.fillMaxWidth().height(104.dp)) {
-                MapView(Modifier.fillMaxSize())
+                MapPicture(Land.AROUSA, CardPeople, Modifier.fillMaxSize().background(Color(0xFF338AC8)), shown = 0.68f)
                 GameIcon(game.icon, Modifier.align(Alignment.CenterEnd).padding(end = 14.dp).size(84.dp))
             }
             Column(Modifier.padding(12.dp, 9.dp), Arrangement.spacedBy(5.dp)) {

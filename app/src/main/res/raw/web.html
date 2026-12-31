@@ -2459,7 +2459,7 @@ function paintIsland(canvas) {
     if (spot.npc && land.npc) thing(spot.npc[1], () => stand(land.npc.slice(4), spot.npc[0], spot.npc[1], { shadow: true }))
     // El arca y las vieiras van un poco atrás, para que se vea la casilla.
     if (spot.t === 'CHEST') thing(y - 4 * e, () => stand(effects.chest(), x + (game.phase === 'LAND' && age > 0.2 && age < 0.5 ? Math.sin(time * 60) * e : 0), y - 4 * e, { scale: 0.8, shadow: true, base: 'arca' }))
-    if (game.stars.includes(i)) thing(y - 2 * e, () => stand('vieira', x, y - 2 * e, { scale: scene.whole ? 1.35 : 0.85, lift: 7 + Math.sin(time * 2.4 + i) * 1.6, shadow: true, turn: Math.cos(time * 3 + i) }))
+    if (game.stars.includes(i)) thing(y - 2 * e, () => stand('vieira', x, y - 2 * e, { scale: scene.whole ? 1.35 : 0.85, lift: 7 + Math.sin(time * 2.4 + i) * 1.6, shadow: true, turn: reduced() ? 1 : Math.cos(time * 3 + i) }))
   })
   game.traps.forEach(({ spot }) => { const { x, y, e } = land.casillas[spot]; thing(y + 0.2, () => stand('toxo', x, y + 5 * e)) })
   fires.forEach(([x, y]) => thing(y, () => { stand('hoguera.' + (1 + frame % 3), x, y, { base: 'hoguera.1' }); effects.sparks(x, y) }))

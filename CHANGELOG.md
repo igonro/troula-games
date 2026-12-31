@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- Los mapas del Modo Esmorga se ven en el menú como en la partida, con sus casillas, sus vieiras y su gente.
+
 ### 🐛 Correcciones
 
 - El reloj de la cabecera ya no cambia de ancho con cada segundo.
