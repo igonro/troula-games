@@ -8,7 +8,7 @@ Sin internet, la sala sigue funcionando en la red local como siempre.
 
 El móvil que crea la sala es el servidor de la partida. Los demás tienen que encontrarlo y hablar con él:
 
-1. **Encontrarse.** Todos se conectan hacia fuera a unos *buzones* públicos y gratuitos (MQTT): [HiveMQ](https://www.hivemq.com/mqtt/public-mqtt-broker/), [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) y [Mosquitto](https://test.mosquitto.org/). Se usan los tres a la vez y basta con que funcione uno.
+1. **Encontrarse.** Todos se conectan hacia fuera a unos *buzones* (MQTT): el nuestro, que es [este servidor](#montar-tu-propio-servidor), y tres públicos y gratuitos de respaldo, [HiveMQ](https://www.hivemq.com/mqtt/public-mqtt-broker/), [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) y [Mosquitto](https://test.mosquitto.org/). Se conecta a todos a la vez y basta con que funcione uno. Si puede elegir, usa el nuestro.
 2. **Jugar.** En cuanto pueden, los dos móviles pasan a una conexión directa (WebRTC), sin que se note.
 3. **Si no se puede conectar directamente o se corta,** la partida sigue por el buzón. Los mensajes van numerados y se repiten hasta que llegan.
 
@@ -24,7 +24,7 @@ Quien entra desde el navegador abre una página publicada en GitHub Pages que so
 
 El anfitrión elige en la sala quién puede entrar: **Cualquiera**, **Con el enlace** (lo normal) o **Nadie más**, que no deja pasar ni a quien tenga la invitación. Quien ya estaba dentro siempre puede volver.
 
-Una sala pública se anuncia cada pocos segundos en los mismos buzones, y desaparece de la lista en cuanto deja de hacerlo. No hay ningún servidor que guarde la lista. Se ve en **Conectar móviles → Salas públicas** y en la página web.
+Una sala pública se anuncia cada pocos segundos en los tres buzones públicos, y desaparece de la lista en cuanto deja de hacerlo. No hay ningún servidor que guarde la lista. Se ve en **Conectar móviles → Salas públicas** y en la página web.
 
 - El anuncio va **sin cifrar**: lleva el código de la sala, el nombre y el personaje del anfitrión, cuánta gente hay y a qué se juega. No lleva fotos ni usuarios de X, que solo ven quienes entran.
 - Al jugar, los móviles se conectan directamente entre ellos, así que un desconocido con conocimientos puede averiguar la dirección IP de los demás. La aplicación lo avisa.
@@ -40,18 +40,19 @@ El nombre, el personaje y el usuario de X se guardan en el móvil de cada uno y 
 
 ## Montar tu propio servidor
 
-Todo lo anterior depende de servicios gratuitos de otros. Si algún día fallan, o si prefieres no usarlos, puedes montar tu propio servidor sin programar. Hace falta una cuenta gratuita de [Cloudflare](https://dash.cloudflare.com/sign-up) y otra de GitHub.
+No hace falta para jugar. Si algún día fallan los buzones normales, o si prefieres usar uno tuyo, puedes montar tu propio servidor sin programar. Hace falta una cuenta gratuita de [Cloudflare](https://dash.cloudflare.com/sign-up) y otra de GitHub.
 
 1. Pulsa este botón y sigue los pasos, sin cambiar nada:
 
    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/igonro/troula-games/tree/main/online)
 
-2. Al terminar, copia la dirección. Es algo como `troula-online.tu-cuenta.workers.dev`.
+   Si te pide elegir un repositorio, no elijas ninguno: vuelve aquí y pulsa el botón otra vez. Puede pasar al conectar GitHub por primera vez.
+2. Al terminar, copia la dirección. Es algo como `troula-online.tu-cuenta.workers.dev` y está en el [panel de Cloudflare](https://dash.cloudflare.com/?to=/:account/workers-and-pages), en **troula-online → Dominios**. Si pone «Deshabilitado», espera un minuto y recarga la página.
 3. En la aplicación, abre **Ajustes → Avanzado**, pégala en **Página web** y pulsa **Guardar y comprobar**.
 
 Solo tiene que hacerlo quien crea las salas. A los demás les llega en el enlace.
 
-Ese servidor es a la vez página y buzón. No sirve para anunciar salas públicas, que siguen saliendo por los buzones de todos. Se suma a los buzones públicos: si uno falla, se sigue con los demás. No guarda nada, y el plan gratuito da de sobra para jugar.
+Ese servidor es a la vez página y buzón. No sirve para anunciar salas públicas, que siguen saliendo por los buzones de todos. Se usa antes que los demás buzones y, si falla, se sigue con ellos. No guarda nada, y el plan gratuito da de sobra para jugar.
 
 | Ajuste | Cuándo hace falta |
 |---|---|

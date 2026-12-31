@@ -2,13 +2,14 @@
 /**
  * Une por internet los móviles de una sala. Lo usan la página de los invitados y la propia aplicación, en un navegador oculto.
  *
- * - Se encuentran a través de unos buzones públicos (MQTT), a los que todos se conectan hacia fuera. Basta con que funcione uno.
+ * - Se encuentran a través de unos buzones (MQTT), a los que todos se conectan hacia fuera. Basta con que funcione uno.
  * - En cuanto pueden, siguen por una conexión directa entre los dos móviles (WebRTC). Si no hay o se corta, siguen por el buzón.
  * - Cada mensaje va numerado y se repite hasta que el otro lo confirma, así que da igual por qué camino llegue.
  * - Por los buzones todo va cifrado con una clave que sale del código de la sala, que solo está en el enlace.
  */
 const Troula = (() => {
-  const MAILBOXES = ['broker.hivemq.com:8884/mqtt', 'broker.emqx.io:8084/mqtt', 'test.mosquitto.org:8081/mqtt']
+  /** Por orden de preferencia: el nuestro, que es como worker.js, y los públicos de respaldo. */
+  const MAILBOXES = ['online.troula.workers.dev', 'broker.hivemq.com:8884/mqtt', 'broker.emqx.io:8084/mqtt', 'test.mosquitto.org:8081/mqtt']
   const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }] }
   const PING = 4000
   const RESEND = 2000
@@ -189,14 +190,15 @@ const Troula = (() => {
       }
     }
 
-    /** Usa el mejor camino. Si hay que repetir es que ha fallado, así que entonces los usa todos. */
+    /** Usa el mejor camino. Si hay que repetir es que ha fallado, así que entonces los usa todos y vuelve a elegir. */
     transmit(frame, again) {
+      if (again) this.mailbox = null
       const text = JSON.stringify({ ...frame, a: this.received })
       const direct = this.direct
       if (this.channel && this.channel.readyState === 'open') {
         try { this.channel.send(text) } catch (_) { /* Se repetirá por el buzón. */ }
       }
-      if (!direct || again) this.publish(text, again ? null : this.mailbox)
+      if (!direct || again) this.publish(text, this.mailbox)
     }
 
     /** Con mailbox, el buzón por el que ha llegado. Sin él, ha llegado directamente. */
@@ -206,8 +208,8 @@ const Troula = (() => {
         this.open = true
         this.emit('open', '')
       }
-      if (mailbox) this.mailbox = mailbox
-      else this.directHeard = this.heard
+      if (!mailbox) this.directHeard = this.heard
+      else if (!this.mailbox || !this.mailbox.ready || mailbox.rank < this.mailbox.rank) this.mailbox = mailbox
       if (frame.a) {
         this.queue = this.queue.filter(it => it.frame.n > frame.a)
         this.pump()
@@ -320,7 +322,7 @@ const Troula = (() => {
   // ——— Sala ———
 
   /**
-   * Entra en la sala code, o la abre si hosting. mailbox es un buzón propio, que se suma a los públicos.
+   * Entra en la sala code, o la abre si hosting. mailbox es un buzón propio, que se usa antes que los demás.
    *
    * Avisa con emit(type, peer, text) de: «ready», si hay algún buzón al que se llega (text «1») o no; «open», «message» y
    * «closed», de cada peer. Para un invitado solo hay uno, y al cerrarse hay que volver a entrar.
@@ -407,18 +409,19 @@ const Troula = (() => {
       key = await crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['encrypt', 'decrypt'])
       if (ended) return
       topic = 'troula/' + Array.from(name.slice(0, 16), it => it.toString(16).padStart(2, '0')).join('') + '/'
-      const single = mailbox && !mailbox.includes('/')
-      const own = mailbox ? [single ? `${mailbox}/${topic}` : mailbox] : []
-      mailboxes = own.concat(MAILBOXES).map(it => new Mailbox(it, hosting ? topic : topic + me, read, up => {
-        changed()
-        if (!up) return
-        // Al conectar un buzón, sale enseguida lo que estaba esperando.
-        connected().forEach(([, peer]) => {
-          peer.queue.forEach(it => { it.at = 0 })
-          peer.pump()
+      mailboxes = Array.from(new Set(mailbox ? [mailbox, ...MAILBOXES] : MAILBOXES), (address, rank) => {
+        const single = !address.includes('/')
+        const box = new Mailbox(single ? `${address}/${topic}` : address, hosting ? topic : topic + me, read, up => {
+          changed()
+          if (!up) return
+          // Al conectar un buzón, sale enseguida lo que estaba esperando.
+          connected().forEach(([, peer]) => {
+            peer.queue.forEach(it => { it.at = 0 })
+            peer.pump()
+          })
         })
-      }))
-      if (single) mailboxes[0].single = true
+        return Object.assign(box, { rank, single })
+      })
       // El invitado llama a la puerta con un mensaje vacío.
       if (!hosting) add('', topic).send('')
     })
@@ -493,7 +496,7 @@ const Troula = (() => {
     let ready = false
     let shown = '[]'
     let mailboxes = []
-    mailboxes = (mailbox && mailbox.includes('/') ? [mailbox] : []).concat(MAILBOXES).map(it => new Mailbox(it, PUBLIC, bytes => {
+    mailboxes = [mailbox || '', ...MAILBOXES].filter(it => it.includes('/')).map(it => new Mailbox(it, PUBLIC, bytes => {
       const room = publicRoom(bytes)
       if (room && (rooms.has(room.code) || rooms.size < MAX_ROOMS)) rooms.set(room.code, { room, at: Date.now() })
     }, changed))

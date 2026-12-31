@@ -4,6 +4,7 @@
 
 ### 🚀 Mejoras
 
+- Jugar por internet es más fiable: las salas usan ahora un servidor propio, y los de antes quedan de respaldo.
 - De la A a la Z se juega ahora con un diccionario: las letras son sus pestañas y la definición se lee mucho más grande. Para dejar una letra para más tarde, di «paso».
 
 ## [0.48.0] - 2026-12-30

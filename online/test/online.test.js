@@ -118,7 +118,7 @@ test('los mensajes largos llegan enteros', async t => {
 })
 
 test('basta con que funcione un buzón', async t => {
-  const { host, guest } = await pair(t, { down: ['hivemq', 'mosquitto'] })
+  const { host, guest } = await pair(t, { down: ['workers.dev', 'hivemq', 'mosquitto'] })
   guest.send('', 'hola')
   await until(t, () => host.texts().length)
 })
@@ -153,7 +153,7 @@ test('avisa cuando se queda sin buzones y vuelve solo', async t => {
 
 test('sigue si el buzón que usaba deja de entregar mensajes sin avisar', async t => {
   // Al principio solo funciona uno, así que es el que usan los dos.
-  const { host, guest } = await pair(t, { mute: ['emqx', 'mosquitto'] })
+  const { host, guest } = await pair(t, { mute: ['workers.dev', 'emqx', 'mosquitto'] })
   net.mute = ['hivemq']
   await sleep(t, 17000)
   assert.ok(!guest.has('closed') && !host.has('closed'))
@@ -161,9 +161,24 @@ test('sigue si el buzón que usaba deja de entregar mensajes sin avisar', async 
   await until(t, () => host.texts().includes('aquí sigo'))
 })
 
+test('usa nuestro buzón y, si falla, sigue por los de respaldo', async t => {
+  const { host, guest } = await pair(t)
+  await sleep(t, 500)
+  // Si los de respaldo se lo tragan y aun así llega sin repetir, es que ha ido por el nuestro.
+  net.mute = ['hivemq', 'emqx', 'mosquitto']
+  guest.send('', 'por el nuestro')
+  host.send(host.peer(), 'por el nuestro')
+  await until(t, () => host.texts().length && guest.texts().length, 1)
+  net.mute = ['workers.dev']
+  guest.send('', 'por otro')
+  host.send(host.peer(), 'por otro')
+  await until(t, () => host.texts().includes('por otro') && guest.texts().includes('por otro'), 5)
+  assert.ok(!host.has('closed') && !guest.has('closed'))
+})
+
 test('un buzón caído no hace repetir lo que ya ha salido por otro', async t => {
   const { host } = await pair(t, { down: ['emqx'] })
-  net.mute = ['hivemq', 'mosquitto']
+  net.mute = ['workers.dev', 'hivemq', 'mosquitto']
   net.long = 0
   host.send(host.peer(), 'x'.repeat(5000))
   // El caído falla en este rato, antes de que toque repetir.
