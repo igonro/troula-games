@@ -101,6 +101,10 @@ label > input[type=text]:focus { outline: none; }
 label:has(> input[type=text]:focus) { border-color: var(--primary); }
 label:has(> input.wrong) { border-color: var(--error); }
 canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; border-radius: 20px; }
+.magnify { display: flex; gap: 4px; justify-content: center; }
+.magnify button[hidden] { display: none; }
+.magnify button { width: auto; min-width: 38px; min-height: 38px; padding: 5px 12px; font-size: 15px; }
+.island .magnify { position: absolute; bottom: 8px; left: 0; right: 0; }
 .sketch { border-radius: 20px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,.25); flex: none; }
 .sketch::before { content: ''; display: block; height: 16px; background: linear-gradient(#8E97A3, #8E97A3) center top / 100% 0 no-repeat, radial-gradient(circle at 11px 10.5px, #241552 3px, transparent 3.5px) 0 0 / 22px 16px, linear-gradient(90deg, transparent 9.7px, #8E97A3 9.7px 12.3px, transparent 12.3px) 0 0 / 22px 10px repeat-x, #DDD6EE; }
 .sketch canvas { border-radius: 0; }
@@ -198,12 +202,12 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes slam { from { transform: rotate(-20deg) scale(0); } }
 @keyframes shiver { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-.sides { flex: 1; min-width: 0; min-height: 0; padding: 0; border: 0; display: flex; gap: 3px; }
-.sides > span { flex: 1; min-width: 0; height: 38px; display: flex; align-items: center; gap: 3px; padding-left: 3px; border: 2px solid transparent; border-radius: 11px; background: #1C1440; color: #fff; }
+.sides { flex: 1; min-width: 0; min-height: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 3px; }
+.sides > span { flex: 1; min-width: 0; padding: 2px 0 2px 3px; display: flex; align-items: center; gap: 3px; border: 2px solid transparent; border-radius: 11px; background: #1C1440; color: #fff; }
 .sides > .turn { background: #4A3A8C; border-color: var(--side); }
-.sides .ptoken { width: 26px; height: 26px; }
+.sides .ptoken { width: var(--face); height: var(--face); }
 .sides span span:last-child { display: flex; flex-direction: column; align-items: flex-start; }
-.sides b { font: bold 12px/15px system-ui, sans-serif; white-space: nowrap; }
+.sides b { font: bold var(--points)/1.25 system-ui, sans-serif; white-space: nowrap; }
 .sides > .rest { flex: 0 0 42px; justify-content: center; padding: 0; background: #4A3A8C; font-weight: bold; }
 .siderow { display: flex; align-items: center; gap: 10px; padding: 5px 8px; margin-bottom: 6px; border-radius: 11px; background: var(--strong-panel); }
 .siderow.turn { box-shadow: inset 0 0 0 2px var(--primary); }
@@ -1728,7 +1732,10 @@ const DEFAULT_PEN = penOf(swatches.colors[0].color), ERASER = penOf('#fffcf3', 3
 
 function paint(canvas, strokes) {
   const c = canvas.getContext('2d')
+  c.resetTransform()
   c.clearRect(0, 0, 800, 800)
+  const z = canvas.zoom
+  if (z) c.setTransform(z.scale, 0, 0, z.scale, 800 * (z.x + (1 - z.scale) / 2), 800 * (z.y + (1 - z.scale) / 2))
   c.lineCap = c.lineJoin = 'round'
   for (const [color, ...points] of strokes) {
     const look = penLook(color)
@@ -1743,11 +1750,93 @@ function paint(canvas, strokes) {
   c.globalAlpha = 1
 }
 
+/** La vista ampliada solo existe en este móvil. x e y son desplazamientos desde el centro, en fracciones del lienzo. */
+function magnifier(redraw) {
+  const fingers = new Map()
+  let tap = null
+  const z = { scale: 1, x: 0, y: 0, move: false }
+  function change(factor, x = 0, y = 0, dx = 0, dy = 0) {
+    const next = clamp(z.scale * factor, 1, 4), ratio = next / z.scale, edge = (next - 1) / 2
+    z.x = clamp(x + (z.x - x) * ratio + dx, -edge, edge)
+    z.y = clamp(y + (z.y - y) * ratio + dy, -edge, edge)
+    z.scale = next
+    if (next === 1) z.move = false
+    redraw()
+    if (z.tools) {
+      const [less, reset, more, move] = z.tools.children
+      less.disabled = next === 1
+      more.disabled = next === 4
+      if (move) { move.hidden = next === 1; move.textContent = z.move ? 'Dibujar' : 'Mover' }
+    }
+  }
+  z.controls = drawing => h('div', { class: 'magnify', after: el => { z.tools = el; change(1) } },
+    button('−', () => change(1 / 1.5), { 'aria-label': 'Alejar' }),
+    button('1×', () => change(0), { 'aria-label': 'Ver todo' }),
+    button('+', () => change(1.5), { 'aria-label': 'Acercar' }),
+    drawing && button('Mover', () => { z.move = !z.move; change(1) }))
+  z.attach = props => {
+    const { onpointerdown: down, onpointermove: drag, onpointerup: up } = props
+    const pair = () => {
+      const [a, b = a] = fingers.values()
+      return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.hypot(a[0] - b[0], a[1] - b[1])]
+    }
+    const point = e => [e.clientX, e.clientY]
+    // Sin ampliar, un dedo sobre la hoja que solo se mira desliza la pantalla.
+    z.touch = () => z.sheet && !down && z.scale === 1 ? 'pan-y' : 'none'
+    props.style = 'touch-action:' + z.touch()
+    props.onpointerdown = e => {
+      e.preventDefault()
+      e.target.setPointerCapture(e.pointerId)
+      fingers.set(e.pointerId, point(e))
+      tap = !down && fingers.size === 1 ? point(e) : null
+      if (down && fingers.size === 1 && !z.move) down(e)
+      else if (e.target.current) { e.target.current = null; redraw() }
+    }
+    props.onpointermove = e => {
+      if (!fingers.has(e.pointerId)) return
+      if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 6) tap = null
+      if (e.target.current && drag) { fingers.set(e.pointerId, point(e)); drag(e); return }
+      const [x,y,d] = pair(), r = e.target.getBoundingClientRect()
+      fingers.set(e.pointerId, point(e))
+      const [a,b,n] = pair()
+      change(d && n ? n / d : 1, (x-r.left)/r.width-.5, (y-r.top)/r.height-.5, (a-x)/r.width, (b-y)/r.height)
+    }
+    props.onpointerup = e => {
+      if (!fingers.delete(e.pointerId)) return
+      if (e.target.current) up(e)
+      if (tap && e.target === stage) {
+        const r = e.target.getBoundingClientRect(), x = (tap[0]-r.left)/r.width-.5, y = (tap[1]-r.top)/r.height-.5
+        change(2, x, y, -x, -y)
+      }
+      tap = null
+    }
+    props.onpointercancel = props.onlostpointercapture = e => {
+      if (fingers.delete(e.pointerId)) { e.target.current = null; redraw() }
+    }
+    return props
+  }
+  return z
+}
+
 /** Lienzo. Con onStroke se puede dibujar con el color pen. */
-function pad(strokes, pen, onStroke, small) {
+let sheet = null
+function pad(strokes, pen, onStroke, small, turn) {
+  const key = room.match + '/' + scope + '/' + turn
+  if (turn != null && sheet?.key !== key) {
+    const z = magnifier(() => {
+      if (!z.canvas) return
+      z.canvas.style.touchAction = z.touch()
+      if (!z.canvas.current) paint(z.canvas, z.canvas.strokes)
+    })
+    z.sheet = true
+    sheet = { key, z }
+  }
+  const zoom = turn == null ? null : sheet.z
   const props = {
     width: 800, height: 800, key: onStroke ? 'draw' : 'watch', class: onStroke ? 'draws' : '', role: 'img', 'aria-label': t.drawing,
     after: canvas => {
+      canvas.zoom = zoom
+      if (zoom) zoom.canvas = canvas
       canvas.pen = pen
       canvas.onStroke = onStroke
       if (canvas.strokes !== strokes) { canvas.strokes = strokes; paint(canvas, canvas.current ? [...strokes, canvas.current] : strokes) }
@@ -1757,7 +1846,8 @@ function pad(strokes, pen, onStroke, small) {
     const point = e => {
       const box = e.target.getBoundingClientRect()
       const scale = (value, size) => Math.round(1000 * Math.min(1, Math.max(0, value / size)))
-      return [scale(e.clientX - box.left, box.width), scale(e.clientY - box.top, box.height)]
+      const original = (v, size, delta) => zoom ? ((v / size - .5 - delta) / zoom.scale + .5) * size : v
+      return [scale(original(e.clientX - box.left, box.width, zoom?.x), box.width), scale(original(e.clientY - box.top, box.height, zoom?.y), box.height)]
     }
     const finish = e => {
       const canvas = e.target
@@ -1780,14 +1870,16 @@ function pad(strokes, pen, onStroke, small) {
       if (!canvas.current || canvas.pointer !== e.pointerId) return
       const [x, y] = point(e)
       const [lastX, lastY] = canvas.current.slice(-2)
-      if (Math.abs(x - lastX) + Math.abs(y - lastY) < 6) return
+      if (Math.abs(x - lastX) + Math.abs(y - lastY) < 6 / (zoom?.scale || 1)) return
+      if (canvas.current.length >= 4097) return
       canvas.current.push(x, y)
       paint(canvas, [...canvas.strokes, canvas.current])
     }
     props.onpointerup = props.onpointercancel = finish
   }
   // La hoja de un cuaderno con su espiral.
-  return h('div', { class: 'sketch' + (small ? small === true ? ' small' : ' ' + small : ''), key: small ? 'small' : 'full' }, h('canvas', props))
+  const page = h('div', { class: 'sketch' + (small ? small === true ? ' small' : ' ' + small : ''), key: small ? 'small' : 'full' }, h('canvas', zoom ? zoom.attach(props) : props))
+  return zoom ? [zoom.controls(!!onStroke), page] : page
 }
 
 /** Colores, grosores, subrayador, goma y deshacer. */
@@ -1879,7 +1971,7 @@ const team = (code, ...children) => h('div', { class: 'team', style: `background
 // ——— Modo Esmorga: el mapa. Se dibuja igual que en Island.kt: el paisaje es una imagen ya pintada y encima van las casillas y lo que se mueve. ———
 
 /** Qué parte del mapa se ve de cerca, a lo ancho. En un cruce se ve más. */
-const CLOSE_WIDTH = 0.44
+const CLOSE_WIDTH = 0.33
 const FORK_WIDTH = 0.64
 const ROLL_MS = 850
 const ROLLED_MS = 1050
@@ -2655,7 +2747,13 @@ function animate(canvas) {
     const card = canvas.parentNode.querySelector('.mapcard')
     if (card) scene.covered = card.offsetHeight + 8
     const covered = (scene.covered || 0) * scale, goal = scene.whole ? cameraFor(width, height, 0, true) : cameraFor(width, height, covered, game.phase === 'EVENT')
-    const camera = scene.camera = scene.camera || cameraFor(width, height, 0, true)
+    const z = scene.zoom
+    if (z) {
+      goal.zoom *= z.scale
+      goal.x -= z.x * width / goal.zoom
+      goal.y -= z.y * height / goal.zoom
+    }
+    const camera = scene.camera = z && z.scale > 1 ? goal : scene.camera || cameraFor(width, height, 0, true)
     if (Math.abs(goal.x - camera.x) + Math.abs(goal.y - camera.y) > 0.4 || Math.abs(goal.zoom / camera.zoom - 1) > 0.004) still = false
     for (const part in goal) camera[part] = glide(camera[part], goal[part], 4)
     paintIsland(canvas)
@@ -2673,10 +2771,12 @@ const placeOf = (game, i) => 1 + game.sides.filter(it => it.stars > game.sides[i
 /** En qué orden les toca, empezando por quien juega ahora. */
 const upcoming = game => game.sides.map((_, i) => (game.current + i) % game.sides.length)
 const sideSays = (game, i) => `${placeOf(game, i)}.º ${sideName(game, i)}, 🐚 ${game.sides[i].stars}, 🌰 ${game.sides[i].coins}. ${game.sides[i].items.map(it => party.items[it].title).join(', ')}`
-/** Cómo va cada bando, en la cabecera. Si son muchos, quien tiene el turno y los dos siguientes. Al tocarlo se ven todos. */
+/** Cómo va cada bando, en la cabecera. En dos filas como máximo. Al tocarlo se ven todos. */
 function sideBar(game) {
-  const all = game.sides.map((_, i) => i), shown = all.length > 4 ? upcoming(game).slice(0, 3) : all
-  return h('button', { class: 'sides', onclick: () => { peeking = true; render() } }, shown.map(i => h('span', {
+  const compact = game.sides.length >= 3 && game.sides.length !== 4 && innerWidth >= 224 + 126 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
+  const columns = compact ? 3 : 2
+  const all = game.sides.map((_, i) => i), shown = all.length > columns * 2 ? upcoming(game).slice(0, columns * 2 - 1) : all
+  return h('button', { class: 'sides', style: `--columns:${columns};--face:${compact ? 30 : 36}px;--points:${compact ? 0.875 : 1.0625}rem`, onclick: () => { peeking = true; render() } }, shown.map(i => h('span', {
     class: i === game.current ? 'turn' : '', style: `--side:${party.sides[i]}`, role: 'img', 'aria-label': sideSays(game, i),
   }, face(game.names[game.sides[i].members[0]], party.sides[i]), h('span', null, h('b', null, pixelated('🐚' + game.sides[i].stars)), h('b', null, pixelated('🌰' + game.sides[i].coins))))),
   shown.length < all.length && h('span', { class: 'rest', 'aria-label': t.esmorga_see_all }, '+' + (all.length - shown.length)))
@@ -2744,6 +2844,10 @@ const mapCard = ({ title, help, notes }) => h('div', { class: 'mapcard' }, h('b'
 function mapScreen(game, view) {
   const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), event = game.phase === 'EVENT' && !notice, moving = event || game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
   Object.assign(sceneOf(game), { game, signs: view.signs, danger: view.danger, landings: view.landings, acts: view.acts, whole: whole && !moving, fresh: true })
+  if (!scene.whole || scene.zoomTurn !== game.turn) scene.zoom = null
+  scene.zoomTurn = game.turn
+  if (scene.whole && !scene.zoom) scene.zoom = magnifier(() => { if (scene) scene.fresh = true })
+  const mapCanvas = { key: 'island', role: 'img', 'aria-label': t.esmorga_board, after: animate }
   everyone = sideRows(game)
   // Sigue puesto hasta que lo cierre cada uno, aunque ya haya tirado alguien.
   if (game.turn === 0 && game.moves === 0 && read('tides') === undefined) boxes[scope + 'tides'] = view.map.tides
@@ -2754,7 +2858,7 @@ function mapScreen(game, view) {
     step: 'map',
     bar: sideBar(game),
     content: [h('div', { class: 'island' },
-      h('canvas', { key: 'island', role: 'img', 'aria-label': t.esmorga_board, after: animate }),
+      h('canvas', scene.zoom ? scene.zoom.attach(mapCanvas) : mapCanvas), scene.zoom && scene.zoom.controls(false),
       !moving && button(whole ? t.esmorga_map_close : t.esmorga_map_whole, () => write(key, !whole), { class: 'zoom flat', icon: 'lupa' }), !whole && !notice && h('div', { class: 'pills' }, [round === game.rounds ? t.esmorga_last_round : f(t.round_of, round, game.rounds), view.map.status].filter(it => it).map(it => h('span', null, pixelated(it)))),
       (event || !moving && !whole) && mapCard(view.map),
       game.phase === 'PRIZE' && starMoment(game, view),
@@ -4284,9 +4388,10 @@ const screens = {
       content: [
         countdown(view.turn, limits.dibujaSeconds), view.knows ? big(view.word) : letterSlots(view.word),
         view.draws ? [
-          pad(strokes, read('pen', DEFAULT_PEN), it => update([...read(key, NO_STROKES), it])), penPicker(strokes.length ? () => update(strokes.slice(0, -1)) : null),
+          strokes.length >= 400 && hint('Hoja llena. Deshaz un trazo para seguir.'),
+          pad(strokes, read('pen', DEFAULT_PEN), strokes.length >= 400 ? null : it => update([...read(key, NO_STROKES), it]), false, view.turn), penPicker(strokes.length ? () => update(strokes.slice(0, -1)) : null),
           !strokes.length && button(t.dibuja_change, () => send({ change: true }), { class: 'text' }),
-        ] : pad(view.strokes, 0, null, 'fit'),
+        ] : pad(view.strokes, 0, null, 'fit', view.turn),
         guessChips(view.guesses),
       ],
       actions: view.draws ? spokenHit(view) : !view.knows && h('form', { class: 'row', onsubmit: guess },
@@ -4694,7 +4799,13 @@ function fit(fresh) {
   main.style.minHeight = `${Math.floor(room / low)}px`
   main.style.marginBottom = `${main.offsetHeight * (low - 1)}px`
 }
-addEventListener('resize', () => fit(true))
+let lastWidth = innerWidth
+addEventListener('resize', () => {
+  // Al girar el móvil cambia cuántas fichas caben en el marcador.
+  if (innerWidth !== lastWidth) render()
+  lastWidth = innerWidth
+  fit(true)
+})
 function render() {
   everyone = null
   tides = ''

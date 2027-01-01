@@ -2,6 +2,19 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- En Esmorga, toca «Ver el mapa» para acercar una zona con un toque o dos dedos y recorrerla arrastrando. Al volver, la cámara sigue a tu personaje.
+- En Garabato puedes ampliar la hoja hasta cuatro veces para dibujar detalles o verlos de cerca. Cada móvil controla su propia vista.
+
+### 🚀 Mejoras
+
+- El marcador de Esmorga muestra hasta seis fichas en dos filas y respeta el tamaño de letra. La cámara se acerca más a tu personaje.
+- En Sintonía de Esmorga con varios móviles tienes 75 segundos para dar la pista y 30 para colocar la aguja.
+- En Garabato, marcar un acierto en voz alta cierra la palabra. Se conservan los aciertos escritos anteriores.
+- La aldea del inicio también pasa por la noche con el tema claro.
+- En la sala ves todos los avatares que caben junto al botón de jugadores. Toca el botón para ver la lista completa.
+
 ## [0.52.1] - 2027-01-01
 
 ### 🚀 Mejoras

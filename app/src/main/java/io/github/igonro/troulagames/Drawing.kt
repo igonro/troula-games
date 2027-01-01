@@ -6,6 +6,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,6 +43,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -96,38 +101,59 @@ private const val MIN_STEP = 0.006f
 
 /** Lienzo cuadrado. Con [onStroke] se puede dibujar con el color [pen]. */
 @Composable
-fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int = DefaultPen, onStroke: ((PenStroke) -> Unit)? = null) {
+fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int = DefaultPen, zoomable: Boolean = false, onStroke: ((PenStroke) -> Unit)? = null) {
     val description = stringResource(R.string.drawing)
     var current by remember { mutableStateOf<PenStroke?>(null) }
     val currentPen by rememberUpdatedState(pen)
     val currentOnStroke by rememberUpdatedState(onStroke)
+    val zoom = remember(zoomable) { if (zoomable) Zoom() else null }
     val input = if (onStroke == null) {
-        Modifier
+        if (zoom == null) Modifier else Modifier.explore(zoom)
     } else {
-        Modifier.pointerInput(Unit) {
-            fun normalized(position: Offset) =
-                Offset((position.x / size.width).coerceIn(0f, 1f), (position.y / size.height).coerceIn(0f, 1f))
+        Modifier.pointerInput(zoom) {
+            fun normalized(position: Offset): Offset {
+                val point = zoom?.original(position) ?: position
+                return Offset((point.x / size.width).coerceIn(0f, 1f), (point.y / size.height).coerceIn(0f, 1f))
+            }
             awaitEachGesture {
                 val down = awaitFirstDown()
                 down.consume()
+                var moving = zoom?.moving == true
                 var last = normalized(down.position)
-                // Un segundo punto casi igual hace que un toque también pinte.
                 var points = floatArrayOf(last.x, last.y, last.x + 0.001f, last.y)
-                current = PenStroke(currentPen, points)
-                drag(down.id) { change ->
-                    change.consume()
-                    val next = normalized(change.position)
-                    if (abs(next.x - last.x) + abs(next.y - last.y) >= MIN_STEP) {
-                        last = next
-                        points = points + floatArrayOf(next.x, next.y)
-                        current = PenStroke(currentPen, points)
-                    }
+                if (!moving) current = PenStroke(currentPen, points)
+                try {
+                    do {
+                        val event = awaitPointerEvent()
+                        if (event.changes.any { it.isConsumed }) break
+                        if (zoom != null && (moving || event.changes.size > 1)) {
+                            // Un pellizco cancela el trazo provisional, incluso si un dedo se levantó antes.
+                            moving = true
+                            current = null
+                            val focus = event.calculateCentroid(useCurrent = false)
+                            if (focus != Offset.Unspecified) zoom.change(event.calculateZoom(), focus, event.calculatePan())
+                        } else {
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                            if (!change.pressed) {
+                                current?.let { currentOnStroke?.invoke(it) }
+                                break
+                            }
+                            val next = normalized(change.position)
+                            if (points.size < 4096 && abs(next.x - last.x) + abs(next.y - last.y) >= MIN_STEP / (zoom?.scale ?: 1f)) {
+                                last = next
+                                points += floatArrayOf(next.x, next.y)
+                                current = PenStroke(currentPen, points)
+                            }
+                        }
+                        event.changes.forEach { it.consume() }
+                    } while (event.changes.any { it.pressed })
+                } finally {
+                    current = null
                 }
-                current?.let { currentOnStroke?.invoke(it) }
-                current = null
             }
         }
     }
+    if (zoom != null) ZoomControls(zoom, drawing = onStroke != null)
     // Una hoja de cuaderno sobre la mesa, con su espiral.
     Column(modifier.fillMaxWidth().shadow(3.dp, CardShape).clip(CardShape).background(CardPaper)) {
     Canvas(Modifier.fillMaxWidth().height(16.dp).background(Color(0xFFDDD6EE))) {
@@ -144,16 +170,23 @@ fun DrawingPad(strokes: List<PenStroke>, modifier: Modifier = Modifier, pen: Int
             .aspectRatio(1f)
             .clipToBounds()
             .semantics { contentDescription = description }
-            .then(input)
+            .then(if (zoom == null) input else Modifier.onSizeChanged(zoom::resize).then(input))
             // Los trazos terminados se calculan una sola vez, no en cada punto nuevo.
             .drawWithCache {
                 val paths = strokes.map { it.color to it.path(size) }
-                onDrawBehind { paths.forEach { (color, path) -> drawPen(color, path) } }
+                onDrawBehind { magnify(zoom) { paths.forEach { (color, path) -> drawPen(color, path) } } }
             },
     ) {
-        Canvas(Modifier.fillMaxSize()) { current?.let { drawPen(it.color, it.path(size)) } }
+        Canvas(Modifier.fillMaxSize()) { current?.let { magnify(zoom) { drawPen(it.color, it.path(size)) } } }
     }
     }
+}
+
+private fun DrawScope.magnify(zoom: Zoom?, block: DrawScope.() -> Unit) {
+    if (zoom == null || zoom.scale == 1f) block() else withTransform({
+        translate(zoom.offset.x, zoom.offset.y)
+        scale(zoom.scale, zoom.scale, center)
+    }, block)
 }
 
 /** Colores, grosores, subrayador, goma y deshacer. [pen] es uno de [penOf]. */

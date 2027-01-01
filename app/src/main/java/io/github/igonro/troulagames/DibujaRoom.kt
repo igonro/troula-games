@@ -3,6 +3,7 @@ package io.github.igonro.troulagames
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
@@ -95,7 +96,10 @@ class DibujaRoom(
                     if (action.has("change") && strokes.length() == 0 && guesses.isEmpty()) word = drawWord()
                     // Quien lo ha dicho en voz alta o con otras palabras. Vale también para dibujar en un papel.
                     val spoken = action.optInt("hit", -1)
-                    if (spoken in guessers && spoken !in winners) guesses = guesses + Guess(spoken, word, true)
+                    if (spoken in guessers && spoken !in winners) {
+                        guesses = guesses + Guess(spoken, word, true)
+                        return finishTurn(firstSpoken = winners.size == 1)
+                    }
                 } else if (player in guessers) {
                     guess(player, action.optString("guess").trim().take(MAX_GUESS))
                 }
@@ -113,13 +117,14 @@ class DibujaRoom(
         guesses = guesses + Guess(player, text, normalized(text) == normalized(word))
     }
 
-    private fun finishTurn() {
+    private fun finishTurn(firstSpoken: Boolean = false) {
         val scale = if (onBoard) BoardPoints else GuessPoints
         val points = winners.indices.map { scale[it.coerceAtMost(scale.lastIndex)] }
         // Por equipos cobra solo quien dibuja, porque las monedas son para todos.
         if (team.isEmpty()) winners.forEachIndexed { index, player -> scores[player] += points[index] }
         scores[drawer] += when {
             team.isNotEmpty() -> if (winners.isEmpty()) 0 else SHARED_COINS
+            firstSpoken -> if (onBoard) SHARED_COINS else GuessPoints.first()
             onBoard -> sharedCoins(winners.size, guessers.size)
             // Se lleva la media, así que le interesa que acierten todos y cuanto antes.
             else -> points.sum() / (names.size - 1)
@@ -214,20 +219,25 @@ fun DibujaScreen(play: RoomPlay) {
         }
         if (knows) Headline(word) else LetterSlots(word)
         if (draws) {
-            DrawingPad(strokes, pen = pen, onStroke = { update(strokes + it) })
+            val full = strokes.size >= MAX_STROKES
+            if (full) Hint("Hoja llena. Deshaz un trazo para seguir.")
+            DrawingPad(strokes, pen = pen, zoomable = true, onStroke = if (full) null else { stroke -> update(strokes + stroke) })
             PenPicker(pen, ({ update(strokes.dropLast(1)) }).takeIf { strokes.isNotEmpty() }) { pen = it }
             // Solo antes de empezar.
             if (strokes.isEmpty()) TextButton({ play.send(JSONObject().put("change", true)) }, Modifier.align(Alignment.CenterHorizontally)) { Text(stringResource(R.string.dibuja_change)) }
         } else {
             // Encoge si hace falta para que las respuestas queden a la vista.
-            BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) { WatchedDrawing(view, Modifier.width(rememberFill(230.dp, minOf(maxWidth, 520.dp)))) }
+            BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) {
+                val width = rememberFill(230.dp, minOf(maxWidth, 520.dp))
+                Column(horizontalAlignment = Alignment.CenterHorizontally) { WatchedDrawing(view, Modifier.width(width), zoomable = true) }
+            }
         }
         Guesses(view.getJSONArray("guesses").objects())
     }
 }
 
 @Composable
-private fun WatchedDrawing(view: JSONObject, modifier: Modifier = Modifier) = DrawingPad(remember(view) { strokesFromJson(view.getJSONArray("strokes")) }, modifier)
+private fun WatchedDrawing(view: JSONObject, modifier: Modifier = Modifier, zoomable: Boolean = false) = DrawingPad(remember(view) { strokesFromJson(view.getJSONArray("strokes")) }, modifier, zoomable = zoomable)
 
 /** Quien dibuja dice quién lo ha adivinado, si lo han dicho en voz alta o la palabra escrita también vale. */
 @Composable

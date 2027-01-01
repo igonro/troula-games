@@ -129,7 +129,7 @@ class EsmorgaRoomTest {
         val room = SintoniaRoom(names, 1, listOf(2, 3, 0), teams = false) { "Frío: calor" to 40 }
         assertEquals(listOf(false, true, false, false), names.indices.map { room.view(it).has("target") })
         room.send(2, "needle", 40)
-        room.wait(44)
+        room.wait(74)
         assertEquals("CLUE", room.phase())
         room.wait(1)
         assertEquals("GUESS", room.phase())
@@ -138,7 +138,7 @@ class EsmorgaRoomTest {
         room.send(3, "needle", 52)
         assertEquals("[\"Uxía\",\"Ana\"]", room.view(1).getJSONArray("waiting").toString())
         // Al acabarse el tiempo vale la aguja de quien no la había fijado.
-        room.wait(59)
+        room.wait(29)
         assertEquals("GUESS", room.phase())
         room.wait(1)
         assertEquals("RESULT", room.phase())

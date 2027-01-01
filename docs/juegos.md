@@ -26,7 +26,7 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
   | As termas de Ourense | En una poza se ganan 2 castañas por paso sobrante, hasta 8. | A avoa da 4 castañas, pero la próxima tirada no pasa de 5. |
   | A Coca de Redondela | Despierta, cobra 4 a todo el que pasa. Dormida, el primero se lleva su cofre. | La propia Coca, que no negocia. |
 
-- **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. También se puede ver el mapa entero.
+- **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. En «Ver el mapa» se puede tocar una zona para acercarla, pellizcar o arrastrar. Al cerrar se vuelve al personaje.
 - **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo qué casillas vienen y a cuántas queda la vieira por cada uno.
 - **Vieiras.** Siempre hay dos en el mapa, tres si son siete bandos o más, y una más en la última ronda. Cuestan 12 castañas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las castañas desempatan.
 - **Furancho.** Basta con pasar por él. Se llevan hasta tres objetos: licor café (dos dados), bastón de peregrino (elegir el número), frisonas (un rival tira hasta 3), gaviota (robar 8 castañas), toxo (una trampa), ristra de ajos (protege), tractor (hasta la vieira) y pimientos de Padrón (4 pasos más o la mitad).
@@ -42,6 +42,7 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
   - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una castaña por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
   - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
   - En ¿Qué prefieres?, quien ha elegido el juego responde en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
+  - En Sintonía con varios móviles hay 75 segundos para dar la pista y 30 para colocar y fijar la aguja. En Garabato, cada móvil puede acercar la hoja hasta cuatro veces. Al marcar un acierto oral se cierra la palabra y se conservan los aciertos escritos anteriores. Si el primer acierto es oral, quien dibuja recibe 4 castañas y quien acierta, 3 en individual.
   - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 castañas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
   - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Tutti frutti y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
   - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Tutti frutti, las protestas cuentan por equipos.

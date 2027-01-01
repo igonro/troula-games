@@ -12,8 +12,8 @@ import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
-private const val TELL_SECONDS = 45
-private const val NEEDLE_SECONDS = 60
+private const val TELL_SECONDS = 75
+private const val NEEDLE_SECONDS = 30
 private const val NEEDLE_DELAY_MS = 150L
 
 /**

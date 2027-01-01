@@ -135,12 +135,12 @@ private class Village(sheet: Bitmap) {
     // Las pruebas no saben leer el dibujo y dan otro de mentira, más pequeño.
     private fun part(sheet: Bitmap, n: Int) = IntArray(WIDTH * (UP + DOWN)).also { if (sheet.width == WIDTH) sheet.getPixels(it, 0, WIDTH, 0, (UP + DOWN) * n, WIDTH, UP + DOWN) }
 
-    /** [floor] es la fila en la que pisa la gente. Con [seam] el día empalma con el siguiente sin pasar por la noche. */
-    fun paint(hour: Float, time: Float, width: Int, floor: Int, below: Color, seam: Boolean, lamps: List<Lamp>): ImageBitmap {
+    /** [floor] es la fila en la que pisa la gente. */
+    fun paint(hour: Float, time: Float, width: Int, floor: Int, below: Color, lamps: List<Lamp>): ImageBitmap {
         val height = floor + DOWN
         val pixels = IntArray(width * height)
         val sun = sunAt(hour)
-        val colors = lightAt(hour, seam)
+        val colors = colorsAt(hour)
         val soft = colors[0]
         val hard = colors[1]
         val sky = IntArray(5) { colors[2 + it].toArgb() }
@@ -289,15 +289,6 @@ private class Sun(val day: Boolean, val gone: Float) {
 
 private fun sunAt(hour: Float) = if (hour in RISE..SET) Sun(true, (hour - RISE) / (SET - RISE)) else Sun(false, (hour + 24 - SET) % 24 / (24 - SET + RISE))
 
-private fun lightAt(hour: Float, seam: Boolean): List<Color> {
-    val colors = colorsAt(hour)
-    val near = if (seam) (1 - min(hour - RISE, SET - hour) / .6f).coerceIn(0f, 1f) else 0f
-    if (near == 0f) return colors
-    val dawn = colorsAt(RISE)
-    val dusk = colorsAt(SET)
-    return colors.mapIndexed { i, it -> lerp(it, lerp(dawn[i], dusk[i], .5f), near) }
-}
-
 private fun blend(a: Int, b: Int, amount: Float): Int {
     val k = (amount.coerceIn(0f, 1f) * 256).toInt()
     fun mix(shift: Int) = (a shr shift and 255) + ((b shr shift and 255) - (a shr shift and 255)) * k / 256
@@ -318,11 +309,7 @@ class VillageClock(private val start: Float, val still: Boolean, clock: Long = 0
     var clock by mutableLongStateOf(clock)
     val time get() = clock / 1000f
 
-    /** Con el tema claro no se hace de noche: del atardecer se pasa al amanecer. */
-    fun hour(light: Boolean): Float {
-        val now = start + time / HOUR
-        return if (light) RISE + ((now - RISE) % (SET - RISE) + SET - RISE) % (SET - RISE) else (now + 24) % 24
-    }
+    val hour get() = (start + time / HOUR) % 24
 
     companion object {
         val Saver = listSaver<VillageClock, Any>({ listOf(it.start, it.still, it.clock) }, { VillageClock(it[0] as Float, it[1] as Boolean, it[2] as Long) })
@@ -345,7 +332,6 @@ private fun Density.artPixel(width: Float) = min(width / WIDTH, 2.dp.toPx()).coe
 /** [floor] es dónde acaba la cabecera, en píxeles de la pantalla: por ahí pasa la gente, y lo demás asoma por detrás de las tarjetas. */
 @Composable
 fun HomeScene(clock: VillageClock, floor: Int, modifier: Modifier = Modifier) {
-    val light = !MaterialTheme.colorScheme.isNight
     val below = MaterialTheme.colorScheme.background
     val sprites = rememberSprites()
     val resources = LocalResources.current
@@ -353,19 +339,19 @@ fun HomeScene(clock: VillageClock, floor: Int, modifier: Modifier = Modifier) {
     var width by remember { mutableIntStateOf(0) }
     var picture by remember { mutableStateOf<ImageBitmap?>(null) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(clock, width, floor, light) {
+    LaunchedEffect(clock, width, floor, below) {
         if (width == 0 || floor == 0) return@LaunchedEffect
         val px = density.artPixel(width.toFloat())
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             // El paisaje se repinta fuera del hilo principal y tres veces por segundo, o quince si alguien lleva luz.
             while (true) {
                 val time = clock.time
-                val hour = clock.hour(light)
+                val hour = clock.hour
                 val wide = ceil(width / px).toInt()
                 val lamps = lampsAt(hour, wide)
                 picture = withContext(Dispatchers.Default) {
                     val scene = village ?: Village(resources.openRawResource(R.raw.aldea).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inScaled = false })!! }).also { village = it }
-                    scene.paint(hour, time, wide, (floor / px).roundToInt(), below, light, lamps)
+                    scene.paint(hour, time, wide, (floor / px).roundToInt(), below, lamps)
                 }
                 if (clock.still) break
                 repeat(if (lamps.isEmpty()) 5 else 1) {
@@ -380,8 +366,8 @@ fun HomeScene(clock: VillageClock, floor: Int, modifier: Modifier = Modifier) {
             val px = artPixel(size.width)
             picture?.let { drawImage(it, dstSize = IntSize((it.width * px).roundToInt(), (it.height * px).roundToInt()), filterQuality = FilterQuality.None) }
             if (!clock.still) clipRect(bottom = floor.toFloat()) {
-                val hour = clock.hour(light)
-                for (one in Visit.entries) one.since(hour)?.let { Walk(this, px, (floor / px).roundToInt(), ceil(size.width / px).toInt(), it, sunAt(hour), lightAt(hour, light), sprites).draw(one) }
+                val hour = clock.hour
+                for (one in Visit.entries) one.since(hour)?.let { Walk(this, px, (floor / px).roundToInt(), ceil(size.width / px).toInt(), it, sunAt(hour), colorsAt(hour), sprites).draw(one) }
             }
         },
     )

@@ -350,9 +350,9 @@
     <string name="mini_prefieres">Elige en secreto la opción que prefieres. Los demás intentan adivinarla y ganan 2 castañas si aciertan. Tú ganas hasta 4, según cuánta gente te conozca.</string>
     <!-- Lo mismo, pero con un móvil por persona. -->
     <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Hay dos explosiones. En cada una, quien la tenga pierde 2 castañas y los demás ganan 2.</string>
-    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. El primero que acierte gana 3 castañas, el segundo 2 y los siguientes 1. Tú ganas hasta 4, según cuánta gente acierte.</string>
+    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. El primero que acierte gana 3 castañas, el segundo 2 y los siguientes 1. Tú ganas hasta 4, según cuánta gente acierte. Si marcas un acierto en voz alta, se cierra la palabra. Si es el primero, ganas 4.</string>
     <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 castañas.</string>
-    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 45 segundos para dar una pista en voz alta. Los demás ponen su aguja a la vez y ganan de 1 a 3 castañas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
+    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 75 segundos para dar una pista en voz alta. Los demás tienen 30 segundos para colocar su aguja y ganan de 1 a 3 castañas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
     <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
     <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 castañas. Si solo hay una persona con una respuesta única, pierde 2.</string>
     <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 castañas, y las repetidas, 1.</string>
@@ -368,7 +368,7 @@
     <string name="mini_team_dibuja">Dibuja para tu equipo durante 90 segundos sin hablar, sin letras y sin números. Cada acierto os da 2 castañas.</string>
     <string name="mini_team_room_dibuja">Dibuja para tu equipo sin letras ni números. Solo adivina tu equipo y los rivales vigilan. Si alguien acierta, ganáis 4 castañas.</string>
     <string name="mini_team_room_frente">Todo el mundo ve una palabra menos tú. Tu equipo te da pistas por turnos, de una sola palabra, y respondes después de cada una. Si aciertas, ganáis 4 castañas.</string>
-    <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 45 segundos para dar una pista en voz alta. Una persona de tu equipo pone la aguja con la ayuda del resto. Ganáis hasta 4 castañas según lo cerca que se quede.</string>
+    <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 75 segundos para dar una pista en voz alta. Una persona de tu equipo tiene 30 segundos para colocar la aguja con la ayuda del resto. Ganáis hasta 4 castañas según lo cerca que se quede.</string>
     <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
     <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
     <string name="mini_team_hit">¡Ha acertado mi equipo!</string>

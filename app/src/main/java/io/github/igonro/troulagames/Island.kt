@@ -53,7 +53,7 @@ import kotlinx.coroutines.withContext
 // lo que se mueve, que son dibujos pequeños de píxeles. Así cada fotograma cuesta muy poco. En web.html se hace igual.
 
 /** Qué parte del mapa se ve de cerca, a lo ancho. En un cruce se ve más, para saber a dónde lleva cada camino. */
-private const val CLOSE_WIDTH = 0.44f
+private const val CLOSE_WIDTH = 0.33f
 private const val FORK_WIDTH = 0.64f
 
 const val HOP_MS = 330L
@@ -194,12 +194,13 @@ private fun along(points: List<Pair<Float, Float>>, t: Float): Pair<Float, Float
 }
 
 /**
- * El mapa con todos los personajes. De cerca sigue a quien juega y con [whole] se ve entero. Al tirar, el dado gira sobre su cabeza hasta que le da
+ * El mapa con todos los personajes. De cerca sigue a quien juega y con [zoom] se ve entero. Al tirar, el dado gira sobre su cabeza hasta que le da
  * y va saltando de casilla en casilla. [covered] son los píxeles que tapa abajo el cartel. [onArrived] avisa al terminar cada tramo y lo que hace el mapa al acabar la ronda.
  */
 @Composable
-fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifier: Modifier, onArrived: () -> Unit) {
+internal fun Island(game: Esmorga, zoom: Zoom?, covered: Int, effects: Effects, modifier: Modifier, onArrived: () -> Unit) {
     val sprites = rememberSprites()
+    val whole = zoom != null
     val context = LocalContext.current
     val reduced = LocalReducedMotion.current
     val quality = LocalQuality.current
@@ -343,7 +344,7 @@ fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifi
     val description = stringResource(R.string.esmorga_board)
     val tools = remember { Tools() }
     Spacer(
-        modifier.semantics { contentDescription = description }.drawBehind {
+        (if (zoom == null) modifier else modifier.explore(zoom).mapTaps(zoom)).semantics { contentDescription = description }.drawBehind {
             scene.frame
             scene.still = reduced
             if (reduced) {
@@ -351,6 +352,12 @@ fun Island(game: Esmorga, whole: Boolean, covered: Int, effects: Effects, modifi
                 if (game.land == Land.TEIXIDO) scene.ghosts = scene.place(game.level)
             }
             val goal = if (whole) cameraFor(game, scene, whole = true, covered = 0) else cameraFor(game, scene, game.phase == Phase.EVENT, covered)
+            if (zoom != null) {
+                goal.zoom *= zoom.scale
+                goal.x -= zoom.offset.x / goal.zoom
+                goal.y -= zoom.offset.y / goal.zoom
+                if (zoom.scale > 1f) scene.camera = Camera(goal.x, goal.y, goal.zoom)
+            }
             scene.goal = goal
             // La primera vez se llega desde lejos. Sin animaciones, se cambia de golpe.
             val camera = if (reduced) goal else scene.camera ?: cameraFor(game, scene, whole = true, covered = 0).also { scene.camera = it }

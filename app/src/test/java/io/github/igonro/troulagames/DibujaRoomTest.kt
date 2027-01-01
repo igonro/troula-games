@@ -65,14 +65,31 @@ class DibujaRoomTest {
     fun theDrawerCanAcceptSpokenAnswers() {
         send(1, "hit", 2)
         assertEquals(3, game.view(0).getJSONArray("missing").length())
-        send(0, "hit", 2)
-        send(0, "hit", 2)
         send(0, "hit", 0)
-        assertEquals(listOf(1, 3), game.view(0).getJSONArray("missing").objects().map { it.getInt("seat") })
-        send(1, "guess", "Oso 0")
-        send(0, "hit", 3)
+        assertEquals("DRAW", phase())
+        send(0, "hit", 2)
         assertEquals("RESULT", phase())
-        assertEquals(listOf(8, 8, 10, 6), scores())
+        send(0, "hit", 3)
+        send(1, "guess", "Oso 0")
+        assertEquals(listOf(10, 0, 10, 0), scores())
+    }
+
+    @Test
+    fun spokenAnswerKeepsPreviousPrivateHits() {
+        send(1, "guess", "Oso 0")
+        send(0, "hit", 1)
+        assertEquals("DRAW", phase())
+        send(0, "hit", 2)
+        assertEquals("RESULT", phase())
+        assertEquals(listOf(6, 10, 8, 0), scores())
+    }
+
+    @Test
+    fun firstSpokenHitOnBoardPaysBothPlayers() {
+        val room = DibujaRoom(List(4) { "J$it" }, 1, turns = 1, onBoard = true) { "Oso" }
+        room.act(0, act("hit" to 2))
+        room.act(0, act("next" to true))
+        assertEquals(listOf(4, 0, 3, 0), room.coins)
     }
 
     @Test

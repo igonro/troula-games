@@ -572,7 +572,7 @@
     <string name="dibuja_guess">¿Qué es?</string>
     <string name="dibuja_spoken">Alguien ha acertado</string>
     <string name="dibuja_guessed">¡%1$s ha acertado!</string>
-    <string name="dibuja_points">Por orden de acierto: 10, 8, 6 y 5 puntos. %1$s se lleva la media por dibujar.</string>
+    <string name="dibuja_points">Por orden de acierto: 10, 8, 6 y 5 puntos. %1$s gana la media, o 10 si el primer acierto es en voz alta.</string>
     <string name="send">Enviar</string>
     <string name="dibuja_hide">Ocultar y dibujar</string>
     <string name="dibuja_see">Ver la palabra</string>

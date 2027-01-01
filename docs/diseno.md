@@ -47,7 +47,7 @@ Todo toma como referencia el Modo Esmorga. Las piezas comunes están en `Estilo.
 - **Campos de texto**: la etiqueta va dentro del cuadro, nunca encima del borde.
 - **A quién le toca**: un cartel arriba, verde cuando es a ti.
 - **Ventanas** (`AlertDialog`): el mismo cuadro, con un vecino de los mapas asomado cuando cuenta algo o pregunta.
-- **La aldea del inicio** (`HomeScene`) es un fondo: ocupa la cabecera y asoma por detrás de la primera tarjeta. Un día dura 8 minutos, con el sol, la luna y las sombras en su sitio. Cada visitante (`Visit`) pasa a una hora que le pega y tarda lo que necesita. Hay dos caminos, uno junto a las casas y otro más cerca de la cámara, y los que vuelan vuelven pequeños y altos. El fareiro y la Santa Compaña alumbran lo que tienen cerca (`Lamp`). Empieza cerca de la hora que es. Con el tema claro no se hace de noche, con «Ligera» no sale y con las animaciones quitadas se queda quieta.
+- **La aldea del inicio** (`HomeScene`) es un fondo: ocupa la cabecera y asoma por detrás de la primera tarjeta. Un día dura 8 minutos, con el sol, la luna y las sombras en su sitio. Cada visitante (`Visit`) pasa a una hora que le pega y tarda lo que necesita. Hay dos caminos, uno junto a las casas y otro más cerca de la cámara, y los que vuelan vuelven pequeños y altos. El fareiro y la Santa Compaña alumbran lo que tienen cerca (`Lamp`). Empieza cerca de la hora que es. El ciclo de día y noche es el mismo con todos los temas. Con «Ligera» no sale y con las animaciones quitadas se queda quieta.
 
 ### Escenarios en 2,5D y pixel art
 
@@ -114,7 +114,7 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | En clave | Cartas de palabras en el tapete, que se dan la vuelta. |
 | En la frente | Una cabeza con el móvil en la frente. |
 | Flores y calaveras | Un tapete por persona con su montón, que se levanta tocándolo. |
-| Garabato | Hoja para dibujar con 17 colores y cualquier otro, cuatro grosores, subrayador y goma, y un hueco por letra. |
+| Garabato | Hoja ampliable de 1× a 4× con 17 colores y cualquier otro, cuatro grosores, subrayador y goma, y un hueco por letra. |
 | Gatillo rápido, Sabelotodo | Concurso de la tele: respuestas con forma y color, y la barra del tiempo. |
 | Houston | Manual de papel con índice; en la nave, cada avería es un aparato y hay una placa con sus datos. |
 | La aldea | El pueblo desde arriba, con una casa por persona. De noche se encienden las ventanas. |
@@ -124,7 +124,7 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | La sexta pringa | Las cuatro filas en el tapete y la mano en abanico. |
 | Menuda trola | El dato y las respuestas en cartas, con el sello de la verdadera y la firma de cada trola. |
 | Minijuegos | Un juguete por prueba: semáforo, botones de colores, cronómetro, trituradora, patata… |
-| Modo Esmorga | Trece paisajes gallegos en 2,5D, dibujados con píxeles, con sombras y con los personajes de cada uno. Los fondos son imágenes ya pintadas (`tools/mapas.py` las trae junto con sus casillas) y encima se mueve lo demás. |
+| Modo Esmorga | Marcador de dos o tres fichas por fila, hasta dos filas. El mapa se puede ampliar y desplazar al abrirlo. Trece paisajes gallegos en 2,5D, dibujados con píxeles, con sombras y con los personajes de cada uno. Los fondos son imágenes ya pintadas (`tools/mapas.py` las trae junto con sus casillas) y encima se mueve lo demás. |
 | Ojo de lince | Tarjetas redondas con el símbolo repetido marcado al acertar. |
 | Orden en la sala | Tarjetas colgadas de una línea, con huecos donde soltarlas. |
 | Oveja negra | Un prado con corrales. Las respuestas iguales se juntan y la oveja negra se tiñe. |

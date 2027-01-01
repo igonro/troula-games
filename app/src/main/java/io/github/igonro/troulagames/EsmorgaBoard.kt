@@ -5,9 +5,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -34,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 val Gold = Color(0xFFFFCB3D)
 
@@ -59,9 +62,6 @@ fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false, 
     Scores(ScreenBuilder().apply { scores("", people, podium, limit = if (podium) 3 else 4) }.build().getJSONArray("ui").getJSONObject(0), "esmorga")
 }
 
-/** Con más bandos, en la cabecera solo caben quien juega y los dos siguientes. */
-private const val BAR_SIDES = 4
-
 /**
  * Cómo va cada uno, en la cabecera. Si son muchos, primero quien tiene el turno y después a quiénes les toca, para que estén atentos.
  * Al tocarlo se ven todos.
@@ -70,14 +70,25 @@ private const val BAR_SIDES = 4
 fun RowScope.SideBar(game: Esmorga) {
     var open by remember { mutableStateOf(false) }
     if (open) SidesDialog(game) { open = false }
-    val all = game.sides.indices.toList()
-    val shown = if (all.size <= BAR_SIDES) all else game.upcoming.take(BAR_SIDES - 1)
     val more = stringResource(R.string.esmorga_see_all)
-    Row(Modifier.weight(1f).clip(ChipShape).clickable(onClickLabel = more, role = Role.Button) { open = true }, Arrangement.spacedBy(3.dp), Alignment.CenterVertically) {
-        shown.forEach { SideChip(game, it, Modifier.weight(1f)) }
-        if (shown.size < all.size) {
-            Box(Modifier.background(Color(0xFF4A3A8C), ChipShape).size(42.dp, 38.dp).semantics { contentDescription = more }, Alignment.Center) {
-                Text("+${all.size - shown.size}", color = Color.White, fontWeight = FontWeight.Bold)
+    BoxWithConstraints(Modifier.weight(1f).clip(ChipShape).clickable(onClickLabel = more, role = Role.Button) { open = true }) {
+        val scale = LocalDensity.current.fontScale
+        // En cada ficha caben la cara, los márgenes y tres cifras junto al icono.
+        val compact = maxWidth >= (132 + 126 * scale).dp && game.sides.size >= 3 && game.sides.size != 4
+        val columns = if (compact) 3 else 2
+        val limit = columns * 2
+        val order = if (game.sides.size <= limit) game.sides.indices.toList() else game.upcoming.take(limit - 1) + -1
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            order.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(3.dp), Alignment.CenterVertically) {
+                    row.forEach { index ->
+                        if (index >= 0) SideChip(game, index, Modifier.weight(1f), compact)
+                        else Box(Modifier.weight(1f).background(Color(0xFF4A3A8C), ChipShape).height(40.dp).semantics { contentDescription = more }, Alignment.Center) {
+                            Text("+${game.sides.size - limit + 1}", color = Color.White, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
             }
         }
     }
@@ -86,21 +97,21 @@ fun RowScope.SideBar(game: Esmorga) {
 private val ChipShape = RoundedCornerShape(11.dp)
 
 @Composable
-private fun SideChip(game: Esmorga, index: Int, modifier: Modifier) {
+private fun SideChip(game: Esmorga, index: Int, modifier: Modifier, compact: Boolean) {
     val side = game.sides[index]
     val says = sideSays(game, index)
     val turn = index == game.current
     Row(
         modifier.clearAndSetSemantics { contentDescription = says }
-            .height(38.dp)
+            .padding(vertical = 1.dp)
             .background(if (turn) Color(0xFF4A3A8C) else Color(0xFF1C1440), ChipShape)
             .then(if (turn) Modifier.border(2.dp, sideColor(index), ChipShape) else Modifier)
-            .padding(start = 4.dp),
+            .padding(start = 4.dp, top = 3.dp, bottom = 3.dp),
         Arrangement.spacedBy(3.dp),
         Alignment.CenterVertically,
     ) {
-        Face(portraitOf(game.names[side.members.first()]), sideColor(index), 26.dp)
-        val size = with(LocalDensity.current) { 12.dp.toSp() }
+        Face(portraitOf(game.names[side.members.first()]), sideColor(index), if (compact) 30.dp else 36.dp)
+        val size = if (compact) 14.sp else 17.sp
         Column(Modifier.weight(1f)) {
             listOf("🐚${side.stars}", "🌰${side.coins}").forEach { PixelText(it, color = Color.White, fontSize = size, lineHeight = size * 1.25f, fontWeight = FontWeight.Bold, softWrap = false) }
         }

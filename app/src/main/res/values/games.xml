@@ -225,7 +225,7 @@
         <item>Haced dos equipos o más. Tu equipo adivina en voz alta mientras dibujas y salen todas las palabras que os dé tiempo. Cada una vale un punto.</item>
         <item># Con un móvil por persona</item>
         <item>Cada uno juega por su cuenta. En cada turno dibuja un jugador y los demás escriben lo que creen que es en su móvil.</item>
-        <item>Si estáis juntos, podéis decirlo en voz alta y hasta dibujar en un papel. Quien dibuja pulsa «Alguien ha acertado» y elige quién ha sido.</item>
+        <item>Si estáis juntos, podéis decirlo en voz alta y hasta dibujar en un papel. Quien dibuja pulsa «Alguien ha acertado» y elige quién ha sido. La palabra se cierra al instante. Si es el primer acierto, ambos ganan 10 puntos.</item>
         <item>Cuanto antes aciertes, más puntos ganas. Quien dibuja también puntúa si le entienden.</item>
     </string-array>
     <string name="prefieres_name">¿Qué prefieres?</string>

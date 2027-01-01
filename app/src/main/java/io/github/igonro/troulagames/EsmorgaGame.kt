@@ -250,7 +250,8 @@ fun EsmorgaScreen(
                 var covered by remember { mutableIntStateOf(0) }
                 val calm = !announcing && game.phase != Phase.MOVE && game.phase != Phase.PRIZE && game.phase != Phase.EVENT
                 Box(Modifier.fillMaxWidth().height(rememberFill(180.dp, 1200.dp)).clipToBounds()) {
-                    Island(game, whole && calm, covered, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
+                    val zoom = if (whole && calm) remember(game.turn) { Zoom() } else null
+                    Island(game, zoom, covered, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) }
                     if (game.phase == Phase.PRIZE) key(game.moves) { StarMoment(game, me, effects, Modifier.fillMaxSize()) { send("arrived" to game.moves) } }
                     if (announcing) WhistleNotice(stringResource(if (game.phase == Phase.GAME) R.string.esmorga_round_game else R.string.esmorga_over)) { noticed = notice }
                     if (!announcing && !whole) {
@@ -262,6 +263,7 @@ fun EsmorgaScreen(
                             }
                         }
                     }
+                    if (zoom != null) ZoomControls(zoom, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
                     if (calm) {
                         SmallButton({ whole = !whole }, Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp)) {
                             PixelIcon("ui.lupa", 18.dp)

@@ -273,7 +273,7 @@ private fun RaceMini(game: Game, mini: MiniPlay) {
         when {
             game == Game.PALABRAS -> PalabrasCard(card)
             draws && hidden -> {
-                DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
+                DrawingPad(strokes, pen = pen, zoomable = true, onStroke = { strokes = strokes + it })
                 PenPicker(pen, ({ strokes = strokes.dropLast(1) }).takeIf { strokes.isNotEmpty() }) { pen = it }
             }
             else -> {

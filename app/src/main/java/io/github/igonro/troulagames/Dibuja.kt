@@ -87,7 +87,7 @@ fun DibujaGame(party: Party, onExit: () -> Unit) {
                     WordCard(current.card, Game.DIBUJA.color)
                     Hint(stringResource(R.string.pass_phone_secret))
                 } else {
-                    DrawingPad(strokes, pen = pen, onStroke = { strokes = strokes + it })
+                    DrawingPad(strokes, pen = pen, zoomable = true, onStroke = { strokes = strokes + it })
                     PenPicker(pen, ({ strokes = strokes.dropLast(1) }).takeIf { strokes.isNotEmpty() }) { pen = it }
                     TextButton({ showingWord = true }) { Text(stringResource(R.string.dibuja_see)) }
                 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -46,6 +47,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -389,10 +391,15 @@ private fun HostLobby(party: Party, room: HostRoom, state: RoomState, chosen: Ga
         DetailScreen("Sala de ${state.players.first().name}", { if (step == InviteStep.ROOM) onBack() else step = step.previous() }, actions = { BigButton(next, onBack) }) {
             room.offering?.let { Hint(stringResource(R.string.offer_waiting, it)) }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                state.players.take(3).forEachIndexed { index, player ->
-                    Face(portraitOf(player.name), sideColor(index), 40.dp)
+                BoxWithConstraints(Modifier.weight(1f)) {
+                    val size = 40.dp
+                    val capacity = constraints.maxWidth / with(LocalDensity.current) { size.roundToPx() }
+                    Row {
+                        state.players.take(capacity).forEachIndexed { index, player ->
+                            Face(portraitOf(player.name), sideColor(index % SideCount), size)
+                        }
+                    }
                 }
-                Box(Modifier.weight(1f))
                 val count = state.players.size
                 TextButton({ people = true }) { Text(if (count == 1) "1 jugador  ›" else "$count jugadores  ›") }
             }

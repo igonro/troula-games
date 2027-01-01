@@ -18,7 +18,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 private const val MAX_TEXT = 100
-private const val MAX_STROKES = 400
+internal const val MAX_STROKES = 400
 
 /** Con mucha gente, las cadenas se acortan para que la partida no se haga eterna. */
 private const val MAX_STEPS = 8
