@@ -70,7 +70,7 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks, bots: Set<Int> = emptySet()):
         return createMini(esmorga, decks, active, emptyList(), bots)
     }
     val teamNames = decks.resources.getStringArray(R.array.team_names)
-    return RelayRoom(esmorga.names, esmorga.teamOf, teamNames.toList(), esmorga.speakers(bots)) { active ->
+    return RelayRoom(esmorga.names, esmorga.teamOf, teamNames.toList(), esmorga.speakers(bots)) { active, bots ->
         createMini(esmorga, decks, active, esmorga.teamOf.let { teams -> esmorga.names.indices.filter { teams[it] == teams[active] } }, bots)
     }
 }
@@ -119,7 +119,7 @@ class RelayRoom(
     private val teams: List<Int>,
     private val teamNames: List<String>,
     speakers: List<Int>,
-    private val create: (active: Int) -> RoomGame,
+    private val create: (active: Int, bots: Set<Int>) -> RoomGame,
 ) : RoomGame {
     private val scores = mutableListOf<Int>()
     private var game: RoomGame? = null
@@ -134,7 +134,11 @@ class RelayRoom(
         set(value) {
             field = value
             game?.bots = value
-            if (game == null && speaker in value) replace()
+            // Si ya no queda otro, vale quien antes no respondió.
+            if (game == null && speaker in value && !replace()) {
+                missed.clear()
+                replace()
+            }
         }
 
     override val tickMs = MINI_TICK_MS
@@ -188,7 +192,7 @@ class RelayRoom(
     }
 
     private fun begin() {
-        game = create(speaker!!).also { it.bots = bots }
+        game = create(speaker!!, bots).also { it.bots = bots }
     }
 
     private fun finish() {

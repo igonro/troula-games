@@ -45,7 +45,6 @@
     </string-array>
 
     <!-- Preparación. -->
-    <!-- «Ana, Leo y Sol». -->
     <string name="esmorga_who">Quién juega contra quién</string>
     <string name="esmorga_everyone">Todos contra todos</string>
     <string name="esmorga_by_teams">Por equipos</string>

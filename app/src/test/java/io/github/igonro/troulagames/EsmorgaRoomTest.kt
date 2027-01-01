@@ -258,7 +258,7 @@ class EsmorgaRoomTest {
     fun eachTeamGetsItsChance() {
         val teams = listOf(0, 1, 0, 1)
         var card = 0
-        val relay = RelayRoom(names, teams, listOf("Azul", "Rojo"), listOf(3, 0)) { active ->
+        val relay = RelayRoom(names, teams, listOf("Azul", "Rojo"), listOf(3, 0)) { active, _ ->
             RaceRoom(names, active, names.indices.filter { teams[it] == teams[active] }) { "Carta ${card++}" }
         }
         fun screen(player: Int) = relay.view(player).toString()
@@ -287,7 +287,7 @@ class EsmorgaRoomTest {
     @Test
     fun aTeammateReplacesAMissingSpokesperson() {
         val teams = listOf(0, 1, 0, 1)
-        fun relay() = RelayRoom(names, teams, listOf("Azul", "Rojo"), listOf(3, 0)) { active ->
+        fun relay() = RelayRoom(names, teams, listOf("Azul", "Rojo"), listOf(3, 0)) { active, _ ->
             RaceRoom(names, active, names.indices.filter { teams[it] == teams[active] }) { "Carta" }
         }
         val left = relay()
@@ -305,6 +305,12 @@ class EsmorgaRoomTest {
         assertEquals(listOf(1), silent.wait!!.seats)
         silent.skip(alone = false)
         assertTrue(silent.view(1).has("number"))
+
+        // Quien no respondió vuelve a jugar si se va su compañero.
+        val back = relay()
+        back.skip(alone = false)
+        back.bots = setOf(1)
+        assertEquals(listOf(3), back.wait!!.seats)
     }
 
     /** Quien habla por su equipo cambia cada ronda, y también qué equipo empieza. */
