@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.52.0] - 2027-01-01
+
 ### ✨ Nuevo
 
 - Comparte tus personajes con un enlace: en Predefinidos, toca los tres puntos del que quieras y dale a «Compartir». Quien tenga la aplicación lo guarda con un toque y quien juegue desde el navegador, también.
