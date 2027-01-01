@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.54.0] - 2027-01-01
+
 ### ✨ Nuevo
 
 - Modo Esmorga por equipos, renovado: cada uno mueve su propia ficha y guarda sus objetos, y el equipo comparte castañas y vieiras.
