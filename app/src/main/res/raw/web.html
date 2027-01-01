@@ -178,6 +178,8 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 .person .ptoken::after { content: '✓'; position: absolute; right: -6px; top: -4px; width: 24px; height: 24px; border-radius: 50%; background: #3FD3A5; font: bold 16px/24px system-ui, sans-serif; text-align: center; }
 .person.missing { animation: beat .7s ease-in-out infinite alternate; }
 .person.missing .ptoken::after { content: '…'; background: #fff; line-height: 16px; }
+.person.asleep { animation: none; }
+.person.asleep .ptoken::after { content: 'Zz'; background: #B9BFCC; line-height: 24px; }
 .person > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @keyframes beat { to { transform: translateY(-5px); } }
 /* El mapa llega a los bordes. */
@@ -365,7 +367,11 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--pr
 .alarm[hidden], .alarm [hidden] { display: none; }
 .alarm.soon { background: #FFCB3D; color: var(--ink); }
 .alarm span { flex: 1; }
-.alarm button { width: auto; min-height: 40px; margin: 0; padding: 4px 12px; background: none; box-shadow: none; color: inherit; font-size: 16px; }
+.alarm .counts { flex: none; gap: 6px; }
+.alarm .counts:not([hidden]) { display: flex; }
+.alarm b { padding: 2px 9px; border-radius: 20px; color: var(--ink); }
+.alarm button { width: auto; min-height: 36px; margin: 0; padding: 4px 12px; font-size: 16px; }
+.night .alarm button:not(:disabled), .alarm button:not(:disabled) { background: #5A3CC0; border-color: #8B70E0; color: #fff; }
 .strip { align-self: center; max-width: calc(100% - 32px); margin: 4px 16px; padding: 5px 16px 6px; border: 2px solid #6E52D6; border-radius: 14px; background: #241552; color: #fff; box-shadow: 0 3px 0 #150C33; text-align: center; font: 17px/1.25 Lilita, sans-serif; position: sticky; top: 4px; z-index: 1; }
 .strip.you { background: #3FD3A5; border-color: #8CE5CB; color: var(--ink); }
 .strip.soon { background: #FFCB3D; border-color: #FFE08A; color: var(--ink); }
@@ -1258,7 +1264,12 @@ function receive(message) {
   if (message.closed) return stop('CLOSED')
   if (message.replaced) return stop('REPLACED')
   if (message.moved) return follow(message.moved)
-  if (message.alarm) { alarm = message.alarm.kind ? { ...message.alarm, until: performance.now() + message.alarm.ms } : null; return paintAlarm() }
+  if (message.alarm) {
+    const before = String(alarm && alarm.idle)
+    alarm = 'id' in message.alarm ? message.alarm : null
+    // Quien no responde también sale con zetas donde se espera a los demás.
+    return before === String(alarm && alarm.idle) ? paintAlarm() : render()
+  }
   if (message.file) return landscapeCame(message.file, message.data)
   if (message.photo) { photos[message.photo] = message.data; return render() }
   if (!room || room.match !== message.match) boxes = loadBoxes(message.match)
@@ -1317,7 +1328,7 @@ function join() {
   connect()
 }
 
-/** Lo que avisa la sala de los plazos, como en AlarmStrip. Se pinta aparte para no volver a pintar la partida cada segundo. */
+/** Lo que avisa la sala de las esperas, como en AlarmStrip. Se pinta aparte para no volver a pintar la partida con cada aviso. */
 let alarm = null
 function paintAlarm() {
   const strip = document.getElementById('alarm')
@@ -1326,22 +1337,30 @@ function paintAlarm() {
   const fresh = strip.hidden
   strip.hidden = !shown
   if (!shown) return
-  const left = Math.max(0, Math.floor((alarm.until - performance.now()) / 1000)), { kind, yours, names, away } = alarm
-  const text = away ? t.alarm_away : kind === 'NEXT' ? f(t.alarm_next, left)
-    : kind === 'READY' ? yours || names.length > 3 ? f(t.alarm_start, left) : f(t.alarm_missing, names.join(', '), left)
-      : kind === 'GROUP' || names.length > 1 && !yours ? f(t.alarm_left, left) : yours ? f(t.alarm_yours, left) : f(t.alarm_one, names.join(', '), left)
-  strip.className = 'alarm' + (away || yours && kind !== 'READY' && kind !== 'NEXT' ? ' soon' : '')
-  const [label, more] = strip.children
+  const { ready, thinking, idle, idles, asks, away, votes, needed, voted } = alarm
+  const text = away ? t.alarm_away : asks && !needed ? t.alarm_asks
+    : idle.length === 1 || idle.length === 2 ? f(t.alarm_idle[idle.length - 1], idle.join(' y '))
+      : idles ? plural(t.alarm_idles, idles) : needed ? t.alarm_go : ''
+  strip.className = 'alarm' + (away || asks || needed && !voted ? ' soon' : '')
+  const [counts, label, go] = strip.children
+  counts.hidden = ready < 0 || away
+  counts.setAttribute('aria-label', f(t.alarm_counts, ready, thinking, idles))
+  counts.replaceChildren(...[['✓', ready, '#3FD3A5'], ['…', thinking, '#fff'], ['Zz', idles, '#B9BFCC']].filter((it, i) => !i || it[1]).map(([icon, count, color]) => {
+    const tag = document.createElement('b')
+    tag.textContent = icon + ' ' + count
+    tag.style.background = color
+    return tag
+  }))
   if (label.textContent !== text) label.textContent = text
-  more.hidden = !alarm.more || away
-  more.textContent = kind === 'READY' ? t.alarm_more_ready : t.alarm_more
+  go.hidden = !needed || away
+  go.disabled = voted
+  go.textContent = (voted ? '✓ ' : '') + t.alarm_vote + (needed > 1 ? ` ${votes}/${needed}` : '')
   if (fresh) fit()
 }
-setInterval(() => { if (alarm) paintAlarm() }, 250)
 /** Cualquier toque vale para saber que hay alguien delante, aunque solo esté leyendo. No hace falta avisar de todos. */
 let lastHere = -5000
 const here = () => {
-  if (!room || !room.game || performance.now() - lastHere < 5000 && !(alarm && alarm.away)) return
+  if (!room || !room.game || performance.now() - lastHere < 5000 && !(alarm && (alarm.away || alarm.asks))) return
   lastHere = performance.now()
   send({ room: 'here' })
 }
@@ -1924,7 +1943,7 @@ const hostName = () => room.players[0].name
 const hostContinues = () => hint(f(t.host_continues, hostName()))
 /** La ficha de cada uno, con un tic si ya está y tres puntos si falta. */
 const waiting = names => [h('h2', { class: 'center', style: 'font-size:26px', 'aria-label': `${t.room_waiting} ${names.join(', ')}` }, t.room_waiting),
-  h('div', { class: 'people', 'aria-hidden': 'true' }, room.players.map((it, i) => h('div', { class: 'person' + (names.includes(it.name) ? ' missing' : '') },
+  h('div', { class: 'people', 'aria-hidden': 'true' }, room.players.map((it, i) => h('div', { class: 'person' + (!names.includes(it.name) ? '' : alarm && alarm.idle.includes(it.name) ? ' missing asleep' : ' missing') },
     face(it.name, party.sides[i % party.sides.length]), h('span', null, it.name))))]
 /** Sin límite de rondas no se dice cuántas quedan. */
 const roundOf = view => view.rounds === 0 ? hint(f(t.round, view.round)) : view.rounds > 1 && hint(f(t.round_of, view.round, view.rounds))
@@ -4830,7 +4849,7 @@ function render() {
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), h('b', { class: clockFace.text.includes(':') ? 'minutes' : '' }, clockFace.text)),
       game && gameMenu()),
     // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
-    h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', null), h('button', { onclick: () => send({ room: 'more' }) })),
+    h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', { class: 'counts', role: 'img' }), h('span', null), h('button', { onclick: () => send({ room: 'vote', id: alarm.id }) })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),

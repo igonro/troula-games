@@ -244,9 +244,12 @@ class NavigationTest {
         rule.onNodeWithContentDescription("Dibujo").performTouchInput { swipeRight() }
         until { guests[0].state?.view?.getJSONArray("draft")?.length() == 1 }
         tapButton("Listo")
-        tapButton("Saltar el turno de Leo")
+        until { guests[0].state?.view?.getBoolean("draws") == true }
+        // Leo repite el trazo del anfitrión con su color, que es el del segundo jugador.
+        val stroke = strokesFromJson(guests[0].state!!.view!!.getJSONArray("strokes")).single()
+        guests[0].send("done", strokesToJson(listOf(PenStroke(1, stroke.points))))
         until { guests[1].state?.view?.getBoolean("draws") == true }
-        assertEquals(1, guests[1].state?.view?.getJSONArray("strokes")?.length())
+        assertEquals(2, guests[1].state?.view?.getJSONArray("strokes")?.length())
     }
 
     @Test
@@ -257,8 +260,13 @@ class NavigationTest {
         tapWhenShown("Quiero ser el guía")
         tapButton("Empezar partida")
         until { guests[0].phase() == "PASS" }
-        // Si empieza el otro equipo, el anfitrión puede pasar su turno.
-        if (guests[0].state?.view?.getString("team") == "RED") tapButton("Pasar el turno del equipo rojo")
+        // Si empieza el otro equipo, da su pista y se planta.
+        if (guests[0].state?.view?.getString("team") == "RED") {
+            val (guide, mate) = listOf(guests[0], guests[2]).sortedByDescending { it.state?.view?.getBoolean("isGuide") == true }
+            guide.send("clue", 1)
+            until { mate.phase() == "GUESS" }
+            mate.send("stop")
+        }
         tapButton("Ya he dado la pista")
         until { guests[1].phase() == "GUESS" }
         guests[1].send("select", 0)

@@ -199,7 +199,7 @@ fun RebanoScreen(play: RoomPlay) {
                 phase == "END" -> RoomEndActions(play)
                 phase == "REVIEW" -> HostNext(play, R.string.rebano_count, canFinish = false)
                 phase == "RESULT" -> HostNext(play, if (!play.onBoard && view.getString("winner").isEmpty()) R.string.next_round else R.string.see_result)
-                done -> ForceButton(play)
+                done -> Unit
                 else -> BigButton(
                     stringResource(R.string.done),
                     { play.send(JSONObject().put("answer", answer)) },

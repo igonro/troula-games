@@ -159,7 +159,7 @@ fun ImpostorScreen(play: RoomPlay) {
         step = listOf(phase, done, guessing),
         actions = {
             when (phase) {
-                Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })
+                Phase.DEAL -> if (!done) BigButton(stringResource(R.string.done), { send("done") })
                 Phase.TALK -> when {
                     guessing -> {
                         TextButton({ guessing = false }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.keep_talking)) }

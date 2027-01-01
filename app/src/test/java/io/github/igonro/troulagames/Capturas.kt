@@ -334,7 +334,7 @@ abstract class CapturasJuegos(private val part: Int) : Capturas() {
         show(party) {
             state?.let { (id, saved) ->
                 key(id) {
-                    CompositionLocalProvider(LocalInRoom provides true, LocalPeople provides saved.getJSONArray("names").strings(), LocalShowPeople provides {}) {
+                    CompositionLocalProvider(LocalInRoom provides true, LocalPeople provides saved.getJSONArray("names").strings(), LocalShowPeople provides {}, LocalRoomAlarm provides saved.optJSONObject("alarm")?.let { RoomAlarm(Alarm(it)) {} }) {
                         val seat = saved.getInt("seat")
                         RoomGameScreen(Game.valueOf(saved.getString("game")), RoomPlay(party, saved.getJSONObject("view"), seat, seat == 0, People[seat], {}, {}, {}))
                     }

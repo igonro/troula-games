@@ -146,9 +146,7 @@ fun TelefonoScreen(play: RoomPlay) {
         play.onLeave,
         step = step to done,
         actions = {
-            if (done) {
-                ForceButton(play)
-            } else {
+            if (!done) {
                 BigButton(
                     stringResource(R.string.done),
                     {

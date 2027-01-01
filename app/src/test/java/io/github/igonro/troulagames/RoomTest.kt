@@ -103,14 +103,11 @@ class RoomTest {
         val leo = join("Leo")
         waitFor("entra Leo") { names(host) == listOf("Ana", "Leo") }
         host.start(Game.TELEFONO) { names -> ReadyRoom(names, "Teléfono", "Escribe y dibuja") { TelefonoRoom(names) } }
-        waitFor("ven la cuenta atrás") { host.alarm?.yours == true && leo.alarm?.more == true }
-        val until = leo.alarm!!.until
-        leo.askMore()
-        waitFor("tienen más tiempo") { leo.alarm!!.let { it.until > until + 15_000 && !it.more } && host.alarm!!.more }
+        waitFor("ven que faltan los dos") { host.alarm?.thinking == 2 && leo.alarm?.thinking == 2 }
         host.act(act("ready" to true, "step" to "ready"))
-        waitFor("se espera a Leo") { host.alarm?.names == listOf("Leo") && !host.alarm!!.yours }
+        waitFor("se espera a Leo") { host.alarm?.ready == 1 && leo.alarm?.ready == 1 }
         leo.act(act("ready" to true, "step" to "ready"))
-        waitFor("empieza y se quita el aviso") { leo.state?.view?.has("steps") == true && leo.alarm == null && host.alarm == null }
+        waitFor("empieza y se espera otra vez a los dos") { leo.state?.view?.has("steps") == true && leo.alarm?.thinking == 2 && host.alarm?.thinking == 2 }
     }
 
     @Test
@@ -271,7 +268,7 @@ class RoomTest {
     }
 
     @Test
-    fun soloEsmorgaAgainstBotsHasNoDeadlineAlarm() {
+    fun aloneAgainstBotsNobodyIsWaitedFor() {
         openHost()
         host.addBot { emptyList() }
         waitFor("entra bot") { names(host)?.size == 2 }
@@ -283,7 +280,7 @@ class RoomTest {
         val leo = join("Leo")
         waitFor("entra Leo") { names(host)?.size == 3 }
         host.start(Game.ESMORGA) { names -> ReadyRoom(names, "Esmorga", "A jugar") { TelefonoRoom(names) } }
-        waitFor("con otra persona sí hay cuenta atrás") { host.alarm?.yours == true && leo.alarm?.yours == true }
+        waitFor("con otra persona sí se ve a quién se espera") { host.alarm?.thinking == 2 && leo.alarm?.thinking == 2 }
     }
 
     @Test

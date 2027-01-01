@@ -162,8 +162,10 @@ abstract class Room {
 
     abstract fun act(action: JSONObject)
 
-    /** Pide más tiempo. */
-    fun askMore() = act(JSONObject().put("room", "more"))
+    /** Vota seguir sin esperar más en la espera que se está viendo. */
+    fun voteOn() {
+        alarm?.let { act(JSONObject().put("room", "vote").put("id", it.id)) }
+    }
 
     /** Avisa de que sigue aquí, aunque no haya jugado. */
     fun here() = act(JSONObject().put("room", "here"))
@@ -476,7 +478,7 @@ class HostRoom(
             SystemClock::elapsedRealtime,
             post = { delay, block -> later(delay, block) },
             onChange = ::broadcast,
-            onlySilent = game == Game.ESMORGA && seats.count { !it.bot } <= 1,
+            onlySilent = seats.count { !it.bot } <= 1,
         )
         val robots = seats.withIndex().filter { it.value.bot }.associate { it.index to Bot(words = botWords) }
         bots = BotTable(game, started, robots, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }) { seat, action -> act(seats[seat], action) }
@@ -515,8 +517,8 @@ class HostRoom(
         val seat = seats.indexOf(member)
         if (seat < 0) return
         when (action.optString("room")) {
-            "" -> if (!isAutomatic(seat, action)) deadlines?.acted(seat)
-            "more" -> return deadlines?.more(seat).also { broadcast() } ?: Unit
+            "" -> if (!isAutomatic(seat, action)) deadlines?.here(seat)
+            "vote" -> return deadlines?.vote(seat, action.optInt("id")).also { broadcast() } ?: Unit
             else -> return deadlines?.here(seat).also { broadcast() } ?: Unit
         }
         // Un mensaje estropeado no puede cerrar la partida de todos.
@@ -566,7 +568,7 @@ class HostRoom(
             val alarm = seats.indexOf(member).takeIf { it >= 0 }?.let { deadlines?.alarm(it) }
             if (alarm == member.lastAlarm) return@forEachIndexed
             member.lastAlarm = alarm
-            if (member === host) this.alarm = alarm else member.connection?.send(JSONObject().put("alarm", alarm?.json(SystemClock.elapsedRealtime()) ?: JSONObject()))
+            if (member === host) this.alarm = alarm else member.connection?.send(JSONObject().put("alarm", alarm?.json() ?: JSONObject()))
         }
         bots?.update()
     }
@@ -651,7 +653,7 @@ class GuestRoom(
             message.has("offer") -> offered = message.getBoolean("offer")
             message.has("photo") -> decodePhoto(message.getString("data"))?.let { photos[message.getString("photo")] = it }
             message.has("moved") -> moved(message.getJSONObject("moved"))
-            message.has("alarm") -> alarm = message.getJSONObject("alarm").takeIf { it.has("kind") }?.let { Alarm(it, SystemClock.elapsedRealtime()) }
+            message.has("alarm") -> alarm = message.getJSONObject("alarm").takeIf { it.has("id") }?.let(::Alarm)
             else -> {
                 state = RoomState(message)
                 status = Status.CONNECTED

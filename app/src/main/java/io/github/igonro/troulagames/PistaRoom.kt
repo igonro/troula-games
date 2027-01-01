@@ -150,9 +150,7 @@ fun PistaScreen(play: RoomPlay) {
         step = listOf(phase, round, done),
         actions = {
             when (phase) {
-                "WRITE" -> if (guesses || done) {
-                    ForceButton(play)
-                } else {
+                "WRITE" -> if (!guesses && !done) {
                     BigButton(
                         stringResource(R.string.done),
                         { send("clues", JSONArray(written)) },

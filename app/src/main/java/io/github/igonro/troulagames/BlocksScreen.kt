@@ -139,7 +139,7 @@ fun BlocksScreen(game: Game, play: RoomPlay) {
             pairButtons(shown.getJSONArray("actions").objects()).forEach { row ->
                 if (row.size == 1) Action(row.single()) else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { Action(it, Modifier.weight(1f)) } }
             }
-            if (over) RoomEndActions(play) else if (view.optBoolean("force")) key(step) { ForceButton(play) }
+            if (over) RoomEndActions(play)
         },
     ) {
         val paused = isPaused()

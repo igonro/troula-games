@@ -84,6 +84,7 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -181,46 +182,56 @@ private fun ViewAsStrip(viewAs: ViewAs) = Surface(Modifier.fillMaxWidth(), color
     }
 }
 
-/** Lo que avisa la sala de los plazos. [onMore] pide más tiempo. */
-class RoomAlarm(val alarm: Alarm, val onMore: () -> Unit)
+/** Lo que avisa la sala de las esperas. [onVote] vota seguir sin esperar más. */
+class RoomAlarm(val alarm: Alarm, val onVote: () -> Unit)
 
 val LocalRoomAlarm = compositionLocalOf<RoomAlarm?> { null }
 
-/** Cuenta atrás de lo que se espera a alguien. La lleva cada móvil, para no enviar nada cada segundo. */
+/** Al escribir se toca el teclado y no la pantalla, pero también cuenta como señal de que hay alguien. */
+val LocalOnWrite = staticCompositionLocalOf { {} }
+
+/** Cuántos han acabado, cuántos siguen pensando y quiénes no responden. Si se puede votar para seguir, con su botón. */
 @Composable
 private fun AlarmStrip(room: RoomAlarm) {
     val alarm = room.alarm
-    val left by produceState(alarm.secondsLeft(), alarm) {
-        while (true) {
-            value = alarm.secondsLeft()
-            delay(250)
-        }
-    }
-    val names = alarm.names.joinToString(", ")
+    val votes = alarm.needed > 0
+    val urgent = alarm.away || alarm.asks || votes && !alarm.voted
     val text = when {
         alarm.away -> stringResource(R.string.alarm_away)
-        alarm.kind == Wait.Kind.NEXT -> stringResource(R.string.alarm_next, left)
-        alarm.kind == Wait.Kind.READY -> if (alarm.yours || alarm.names.size > 3) stringResource(R.string.alarm_start, left) else stringResource(R.string.alarm_missing, names, left)
-        alarm.kind == Wait.Kind.GROUP || alarm.names.size > 1 && !alarm.yours -> stringResource(R.string.alarm_left, left)
-        alarm.yours -> stringResource(R.string.alarm_yours, left)
-        else -> stringResource(R.string.alarm_one, names, left)
+        alarm.asks && !votes -> stringResource(R.string.alarm_asks)
+        alarm.idle.size in 1..2 -> pluralStringResource(R.plurals.alarm_idle, alarm.idle.size, alarm.idle.joined())
+        alarm.idles > 0 -> pluralStringResource(R.plurals.alarm_idles, alarm.idles, alarm.idles)
+        votes -> stringResource(R.string.alarm_go)
+        else -> ""
     }
-    val urgent = alarm.away || alarm.yours && alarm.kind != Wait.Kind.READY && alarm.kind != Wait.Kind.NEXT
     Surface(
         Modifier.fillMaxWidth(),
         color = if (urgent) SoonColor else MaterialTheme.colorScheme.surfaceContainerHighest,
         contentColor = if (urgent) Ink else MaterialTheme.colorScheme.onSurface,
     ) {
-        Row(Modifier.heightIn(min = 48.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.heightIn(min = 40.dp).padding(start = 16.dp, end = 8.dp, top = 2.dp, bottom = 2.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+            if (alarm.ready >= 0 && !alarm.away) {
+                val says = stringResource(R.string.alarm_counts, alarm.ready, alarm.thinking, alarm.idles)
+                Row(Modifier.clearAndSetSemantics { contentDescription = says }, Arrangement.spacedBy(6.dp)) {
+                    CountTag("✓", alarm.ready, GoColor)
+                    if (alarm.thinking > 0) CountTag("…", alarm.thinking, Color.White)
+                    if (alarm.idles > 0) CountTag("Zz", alarm.idles, Color(0xFFB9BFCC))
+                }
+            }
             Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-            if (alarm.more && !alarm.away) {
-                TextButton(room.onMore, colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)) {
-                    Text(stringResource(if (alarm.kind == Wait.Kind.READY) R.string.alarm_more_ready else R.string.alarm_more))
+            if (votes && !alarm.away) {
+                SmallButton(room.onVote, enabled = !alarm.voted) {
+                    val go = stringResource(R.string.alarm_vote)
+                    Text((if (alarm.voted) "✓ " else "") + if (alarm.needed > 1) "$go ${alarm.votes}/${alarm.needed}" else go)
                 }
             }
         }
     }
 }
+
+@Composable
+private fun CountTag(icon: String, count: Int, color: Color) =
+    PixelText("$icon $count", Modifier.background(color, CircleShape).padding(horizontal = 9.dp, vertical = 2.dp), color = Ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
 
 private val LocalCheer = staticCompositionLocalOf<(String) -> Unit> { {} }
 

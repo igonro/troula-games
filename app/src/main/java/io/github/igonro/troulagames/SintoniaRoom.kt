@@ -121,7 +121,6 @@ fun SintoniaRoomScreen(play: RoomPlay) {
                     BigButton(stringResource(R.string.sintonia_told), { send("told") })
                 }
                 phase == "GUESS" && !done -> BigButton(stringResource(R.string.sintonia_lock), { play.send(JSONObject().put("needle", guess).put("lock", true)) })
-                phase == "GUESS" -> ForceButton(play)
             }
         },
     ) {

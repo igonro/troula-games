@@ -138,7 +138,7 @@ fun ArtistaScreen(play: RoomPlay) {
         },
         actions = {
             when (phase) {
-                Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })
+                Phase.DEAL -> if (!done) BigButton(stringResource(R.string.done), { send("done") })
                 Phase.DRAW -> if (draws) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SecondaryButton(stringResource(R.string.undo), { change(null) }, Modifier.weight(1f), enabled = draft != null)
@@ -149,8 +149,6 @@ fun ArtistaScreen(play: RoomPlay) {
                             enabled = draft != null,
                         )
                     }
-                } else if (play.isHost) {
-                    key(turn) { AfterWait { SecondaryButton(stringResource(R.string.room_skip, view.getString("name")), { send("skip", turn) }) } }
                 }
                 Phase.VOTE -> Unit
                 Phase.GUESS -> if (!view.getBoolean("caught")) {

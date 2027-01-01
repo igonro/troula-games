@@ -265,18 +265,22 @@
     <string name="room_full">La sala está llena.</string>
     <string name="room_wait_game">Hay una partida en curso. Entrarás en la siguiente.</string>
     <string name="alarm_away">Te hemos dado por ausente. Toca la pantalla para volver.</string>
-    <string name="alarm_left">Quedan %1$d s</string>
-    <string name="alarm_missing">Esperando a %1$s · %2$d s</string>
-    <string name="alarm_more">Más tiempo</string>
-    <string name="alarm_more_ready">Necesito más tiempo</string>
-    <string name="alarm_next">Seguimos dentro de %1$d s</string>
-    <string name="alarm_one">A %1$s le quedan %2$d s</string>
-    <string name="alarm_start">Empieza dentro de %1$d s</string>
-    <string name="alarm_yours">Te quedan %1$d s</string>
+    <string name="alarm_asks">¿Sigues ahí? Toca la pantalla.</string>
+    <string name="alarm_counts">Listos: %1$d. Pensando: %2$d. Ausentes: %3$d.</string>
+    <string name="alarm_go">¿Seguimos?</string>
+    <string name="alarm_vote">Seguir</string>
+    <plurals name="alarm_idle">
+        <item quantity="one">%1$s no responde</item>
+        <item quantity="many">%1$s no responden</item>
+        <item quantity="other">%1$s no responden</item>
+    </plurals>
+    <plurals name="alarm_idles">
+        <item quantity="one">%1$d persona no responde</item>
+        <item quantity="many">%1$d personas no responden</item>
+        <item quantity="other">%1$d personas no responden</item>
+    </plurals>
     <string name="ready_wait">Empieza cuando todos estén listos.</string>
     <string name="room_waiting">Esperando a…</string>
-    <string name="room_force_names">Continuar sin %1$s</string>
-    <string name="room_force">Continuar sin los que faltan</string>
     <string name="room_other_game">Elegir otro juego</string>
     <string name="host_continues">%1$s decide cuándo continuar.</string>
 

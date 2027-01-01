@@ -18,15 +18,11 @@ private const val DATA_MARK = "/*DATA*/null"
 /** Textos que usa la página, con el mismo nombre que en la aplicación. */
 @VisibleForTesting
 val WebStrings = mapOf(
+    "alarm_asks" to R.string.alarm_asks,
     "alarm_away" to R.string.alarm_away,
-    "alarm_left" to R.string.alarm_left,
-    "alarm_missing" to R.string.alarm_missing,
-    "alarm_more" to R.string.alarm_more,
-    "alarm_more_ready" to R.string.alarm_more_ready,
-    "alarm_next" to R.string.alarm_next,
-    "alarm_one" to R.string.alarm_one,
-    "alarm_start" to R.string.alarm_start,
-    "alarm_yours" to R.string.alarm_yours,
+    "alarm_counts" to R.string.alarm_counts,
+    "alarm_go" to R.string.alarm_go,
+    "alarm_vote" to R.string.alarm_vote,
     "aldea_dawn" to R.string.aldea_dawn,
     "aldea_day" to R.string.aldea_day,
     "aldea_debate" to R.string.aldea_debate,
@@ -401,6 +397,8 @@ val WebStrings = mapOf(
 
 @VisibleForTesting
 val WebPlurals = mapOf(
+    "alarm_idle" to R.plurals.alarm_idle,
+    "alarm_idles" to R.plurals.alarm_idles,
     "artista_fakes_win" to R.plurals.artista_fakes_win,
     "artista_were" to R.plurals.artista_were,
     "caos_total" to R.plurals.caos_total,

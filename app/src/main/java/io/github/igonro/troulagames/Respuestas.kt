@@ -205,7 +205,7 @@ fun RespuestasScreen(play: RoomPlay) {
             when {
                 phase == "END" -> RoomEndActions(play)
                 phase == "RESULT" -> HostNext(play, if (round == view.getInt("rounds")) R.string.see_result else R.string.next_round)
-                done -> ForceButton(play)
+                done -> Unit
                 phase == "WRITE" -> BigButton(
                     stringResource(R.string.done),
                     { play.send(JSONObject().put("answer", answer)) },

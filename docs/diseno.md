@@ -138,27 +138,22 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | Trazo sospechoso | Un mismo dibujo en el cuaderno, con el color de cada persona a la vista. |
 | Tutti frutti | Una ficha grande con la letra, una casilla por categoría y, al revisar, las respuestas con lo que puntúan. |
 
-## Nadie detiene la partida
+## Nadie detiene la partida ni mete prisa
 
-Cada juego de sala dice en `RoomGame.wait` a quién espera, cuánto y cómo (`Wait`), y en `skip` qué se hace si se agota. Todo lo demás lo lleva un único mecanismo en el móvil del anfitrión, `Deadlines`: no hay un temporizador por juego. Los `TableGame` ya lo tienen con su `pending` y su `force()`.
+Cada juego de sala dice en `RoomGame.wait` a quién espera y cómo (`Wait`), y en `skip` qué se hace si se sigue sin él. Todo lo demás lo lleva un único mecanismo en el móvil del anfitrión, `Deadlines`: no hay un temporizador por juego. Los `TableGame` ya lo tienen con su `pending` y su `force()`.
 
-| Espera | Plazo | Al agotarse |
-| --- | --- | --- |
-| Turno, voto, elegir en el tablero | 45 s | La jugada neutra del juego (`force`) o pasar |
-| Escribir | 90 s | Se sigue sin su respuesta |
-| Dibujar en Teléfono, guía o equipo de En clave | 150 s | Hoja en blanco o turno para el otro equipo |
-| Debate de La aldea y El impostor | 300 s | Se cuentan los votos que haya o se pasa a votar |
-| Decir si ha acertado (Pista única, El impostor, Trazo sospechoso) | 90 s | Cuenta como fallo |
-| «Continuar» del anfitrión en un resultado | 40 s (12 s si está ausente) | Se continúa |
-| «Listo» antes de una prueba | 20–60 s según lo que haya que leer; 15 s con más de la mitad lista | Empieza |
-
-- La cuenta atrás solo se ve al final (10 s, 15 s al escribir y 30 s al debatir), salvo en «Listo», que se ve siempre. Los juegos que ya enseñan su reloj no llevan otra (`silent`).
-- «Necesito más tiempo» suma 20 s una vez por persona a quien sigue leyendo. En los debates, cualquiera suma 60 s las veces que haga falta.
-- Quien deja pasar dos plazos seguidos sin tocar la pantalla queda «ausente» y se le esperan 5 s. Con cualquier toque vuelve, con su plazo entero. A quien pierde la conexión se le esperan 15 s.
+- **Nadie que esté pensando pierde su turno solo porque pase el tiempo.** La franja de arriba dice cuántos están listos (✓), pensando (…) y ausentes (Zz), y quiénes no responden.
+- **¿Sigues ahí?** Se pregunta a quien lleva 60 s sin tocar nada cuando se le espera. Si no responde en 15 s, se le da por ausente. A quien pierde la conexión, también a los 15 s. Con cualquier toque, o escribiendo, vuelve. En las esperas en las que se habla (`talk`) no se pregunta.
+- **Votar para seguir.** Se puede si todos los que faltan están ausentes o si han pasado 5 minutos. En los resultados, si el anfitrión no continúa en 40 s, y en las esperas en las que se habla, al agotarse su plazo. Hace falta más de la mitad de las personas presentes, sin contar los bots. Si alguien vuelve, se anula.
+- Cuando ya se ha votado seguir sin un ausente, no se vuelve a preguntar: se le esperan 5 s en cada turno hasta que vuelva.
+- El anfitrión no puede saltarse a nadie por su cuenta.
+- Si no queda nadie delante, la partida sigue sola con la jugada neutra de cada juego.
+- Los relojes que son parte del juego (`silent`) se acaban sin votar. Dos seguidos sin tocar nada cuentan como ausencia.
+- Si saber a quién se espera delata un papel, como de noche en La aldea, solo se dice cuántos faltan (`secret`).
 - En el Modo Esmorga, el movimiento, lo que hace el mapa al acabar la ronda y la celebración de una vieira avanzan solos, y el plazo para elegir minijuego cuenta desde que se quita el aviso.
-- Los bots marcan «Listo» en 1–3 s, pero no cuentan para la mitad: nunca meten prisa a las personas.
+- Los bots marcan «Listo» en 1–3 s. Ni votan ni cuentan. Jugando una sola persona con bots no hay esperas.
 - Sin nadie delante, las partidas sin límite de rondas terminan solas. Los juegos en los que todos esperarían para siempre tienen un final propio: en La ruleta se descubre el panel tras dos vueltas saltadas, en ¡Suéltala! acaba la ronda tras seis categorías sin soltar nada, En clave descubre palabras y en La aldea los lobos siempre atacan.
-- Con un solo móvil no hay plazos.
+- Con un solo móvil no hay esperas.
 
 `DeadlinesTest` prueba las reglas y `BotsTest` juega entera cada partida con personas que nunca tocan nada: el anfitrión, un invitado, los dos y todos.
 

@@ -432,6 +432,7 @@ fun OutlinedTextField(
     minLines: Int = 1,
     shape: Shape? = null,
 ) = CompositionLocalProvider(LocalOnScene provides false) {
+    val onWrite = LocalOnWrite.current
     val scheme = MaterialTheme.colorScheme
     val light = !scheme.isNight
     val face = if (light) Color.White else NocheHonda
@@ -440,7 +441,12 @@ fun OutlinedTextField(
     val focused by touches.collectIsFocusedAsState()
     val edge = if (isError) scheme.error else if (focused) accent else if (light) scheme.outline else NocheBorde
     BasicTextField(
-        value, onValueChange, modifier.semantics(mergeDescendants = true) {}.defaultMinSize(minWidth = 120.dp, minHeight = 58.dp), enabled, readOnly, textStyle.copy(color = scheme.onSurface),
+        value,
+        {
+            onWrite()
+            onValueChange(it)
+        },
+        modifier.semantics(mergeDescendants = true) {}.defaultMinSize(minWidth = 120.dp, minHeight = 58.dp), enabled, readOnly, textStyle.copy(color = scheme.onSurface),
         keyboardOptions, keyboardActions, singleLine, maxLines, minLines, interactionSource = touches, cursorBrush = SolidColor(accent),
     ) { inner ->
         // El nombre va dentro de la caja: sobre el borde se veía recortado su hueco.

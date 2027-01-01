@@ -410,7 +410,7 @@ fun QuizRoomScreen(game: Game, play: RoomPlay) {
         play.onLeave,
         step = listOf(round, phase),
         actions = {
-            if (!asking) HostNext(play, if (round != rounds) R.string.next else R.string.see_result) else if (yours >= 0) ForceButton(play)
+            if (!asking) HostNext(play, if (round != rounds) R.string.next else R.string.see_result)
         },
     ) {
         when {

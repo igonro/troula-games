@@ -120,7 +120,7 @@ class SeriesRoom(
     }
 
     override fun view(player: Int): JSONObject {
-        val playing = match ?: return super.view(player).put("force", false)
+        val playing = match ?: return super.view(player)
         return act("phase" to "SERIES", "step" to step, "game" to current.game.name, "mini" to playing.view(player))
     }
 

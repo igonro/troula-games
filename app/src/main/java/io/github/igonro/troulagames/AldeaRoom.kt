@@ -56,7 +56,7 @@ class AldeaRoom(private val names: List<String>, roles: List<AldeaRole>) : RoomG
             val key = "${game.phase}${game.night}-${game.alive.size}"
             return when (game.phase) {
                 Phase.DEAL -> Wait(key, names.indices - ready, TURN_SECONDS)
-                Phase.NIGHT -> Wait(key, game.alive.filter { !slept(it) }, TURN_SECONDS + 15)
+                Phase.NIGHT -> Wait(key, game.alive.filter { !slept(it) }, TURN_SECONDS + 15, secret = true)
                 Phase.HUNTER -> Wait(key, listOfNotNull(hunter()), TURN_SECONDS)
                 Phase.DAY -> Wait(key, game.alive.filter { it !in choices }, TALK_SECONDS, talk = true)
                 Phase.DAWN, Phase.OUT -> nextWait(key)
@@ -227,19 +227,10 @@ fun AldeaScreen(play: RoomPlay) {
         step = listOf(phase, night, done),
         actions = {
             when (phase) {
-                Phase.DEAL -> if (done) ForceButton(play) else BigButton(stringResource(R.string.done), { send("done") })
-                Phase.NIGHT -> {
-                    if (view.has("seen") && !done) BigButton(stringResource(R.string.done), { send("done") })
-                    // Si falta otro lobo, el que ya ha elegido no puede terminar su noche solo.
-                    val chosen = role == AldeaRole.WOLF && view.getJSONArray("targets").objects().any { it.getBoolean("chosen") }
-                    if (done || !alive || chosen) ForceButton(play)
-                }
-                Phase.HUNTER -> if (!view.getBoolean("shoots")) ForceButton(play)
-                Phase.DAY -> {
-                    if (alive) VoteButton(stringResource(R.string.aldea_nobody), view.getBoolean("nobody")) { send("target", NOBODY) }
-                    // No aparece hasta votar, para que no se corte el debate sin querer.
-                    if (!alive || view.getBoolean("voted")) ForceButton(play)
-                }
+                Phase.DEAL -> if (!done) BigButton(stringResource(R.string.done), { send("done") })
+                Phase.NIGHT -> if (view.has("seen") && !done) BigButton(stringResource(R.string.done), { send("done") })
+                Phase.HUNTER -> Unit
+                Phase.DAY -> if (alive) VoteButton(stringResource(R.string.aldea_nobody), view.getBoolean("nobody")) { send("target", NOBODY) }
                 Phase.DAWN, Phase.OUT -> HostNext(play)
                 Phase.VOTE -> Unit
                 Phase.END -> RoomEndActions(play)

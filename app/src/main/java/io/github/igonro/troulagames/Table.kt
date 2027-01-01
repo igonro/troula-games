@@ -486,7 +486,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
         val builder = ScreenBuilder()
         if (over) builder.end(player) else builder.show(player)
         return builder.build().put("phase", if (over) "END" else "PLAY").put("step", if (over) "end" else stepFor(player))
-            .put("force", !over && player == 0 && pending.any { it != 0 } && 0 !in pending).put("waiting", JSONArray(pending.map(names::get)))
+            .put("waiting", JSONArray(pending.map(names::get)))
     }
 
     /** Al cambiar, la pantalla vuelve arriba, se olvida lo que se estaba escribiendo y dejan de valer los toques de antes. */

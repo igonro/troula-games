@@ -62,8 +62,20 @@ class DeadlinesTest {
     }
 
     private fun Deadlines.act(game: RoomGame, vararg seats: Int) = seats.forEach {
-        acted(it)
+        here(it)
         game.act(it, act("ready" to true))
+        update()
+    }
+
+    private fun Deadlines.votes(vararg seats: Int) = seats.forEach {
+        vote(it, alarm(it)!!.id)
+        update()
+    }
+
+    /** Siguen delante y tocan la pantalla de vez en cuando, sin jugar. */
+    private fun Deadlines.stay(seconds: Int, vararg seats: Int) = repeat(seconds / 30) {
+        pass(30.0)
+        seats.forEach(::here)
         update()
     }
 
@@ -80,140 +92,210 @@ class DeadlinesTest {
     }
 
     @Test
-    fun itStartsAsSoonAsEveryoneIsReady() {
+    fun itStartsAsSoonAsEveryoneIsReadyAndNeverBefore() {
         val game = Clicks(Wait.Kind.READY, seconds = 30)
         val deadlines = deadlines(game)
         deadlines.act(game, 0, 1, 2)
+        assertEquals(3 to 1, deadlines.alarm(0)!!.let { it.ready to it.thinking })
+        // Aunque casi todos estén listos, a quien sigue leyendo no se le corta.
+        deadlines.stay(270, 0, 1, 2, 3)
         assertEquals(0, game.round)
-        assertEquals(listOf("Uxía"), deadlines.alarm(0)!!.names)
+        assertEquals(0, deadlines.alarm(0)!!.needed)
         deadlines.act(game, 3)
         assertEquals(1, game.round)
     }
 
     @Test
-    fun withMoreThanHalfReadyThereIsLessTime() {
-        val game = Clicks(Wait.Kind.READY, seconds = 30)
+    fun whoDoesNotAnswerIsAwayAndTheRestVote() {
+        val game = Clicks()
         val deadlines = deadlines(game)
-        pass(2.0)
-        deadlines.act(game, 0, 1)
-        // Justo la mitad todavía no es más de la mitad.
-        assertEquals(30_000L, deadlines.alarm(3)!!.until)
-        deadlines.act(game, 2)
-        assertEquals(17_000L, deadlines.alarm(3)!!.until)
-        pass(14.9)
-        assertEquals(0, game.round)
-        pass(0.2)
-        assertEquals(1, game.round)
-    }
-
-    @Test
-    fun botsDoNotHurryPeople() {
-        presence[2] = Presence.BOT
-        presence[3] = Presence.BOT
-        val game = Clicks(Wait.Kind.READY, seconds = 30)
-        val deadlines = deadlines(game)
-        deadlines.act(game, 2, 3, 0)
-        assertEquals(30_000L, deadlines.alarm(1)!!.until)
-    }
-
-    @Test
-    fun whoIsStillReadingCanAskForMoreTimeOnce() {
-        val game = Clicks(Wait.Kind.READY, seconds = 30)
-        val deadlines = deadlines(game)
-        assertTrue(deadlines.alarm(3)!!.more)
         deadlines.act(game, 0, 1, 2)
-        deadlines.more(3)
-        deadlines.more(3)
-        // Quien ya está listo no necesita más.
-        deadlines.more(0)
-        deadlines.update()
-        assertEquals(35_000L, deadlines.alarm(3)!!.until)
-        assertFalse(deadlines.alarm(3)!!.more)
-        pass(34.0)
-        assertEquals(0, game.round)
+        pass(59.0)
+        assertFalse(deadlines.alarm(3)!!.asks)
         pass(1.5)
-        assertEquals(1, game.round)
-    }
-
-    @Test
-    fun theCountdownIsOnlySeenAtTheEnd() {
-        val game = Clicks()
-        val deadlines = deadlines(game)
-        deadlines.act(game, 0, 1)
-        pass(29.0)
-        assertNull(deadlines.alarm(2))
-        pass(2.0)
-        assertTrue(deadlines.alarm(2)!!.yours)
-        assertFalse(deadlines.alarm(0)!!.yours)
-        assertEquals(listOf("Sol", "Uxía"), deadlines.alarm(0)!!.names)
-    }
-
-    @Test
-    fun afterTwoMissedTurnsTheyAreAwayUntilTheyTouch() {
-        val game = Clicks()
-        val deadlines = deadlines(game)
-        repeat(2) {
-            assertTrue(deadlines.away.isEmpty())
-            deadlines.act(game, 0, 1, 2)
-            pass(40.5)
-        }
+        assertTrue(deadlines.alarm(3)!!.asks)
+        // A quien no se espera no se le pregunta nada.
+        assertFalse(deadlines.alarm(0)!!.asks)
+        listOf(0, 1, 2).forEach(deadlines::here)
+        pass(15.0)
         assertEquals(setOf(3), deadlines.away)
-        assertTrue(deadlines.alarm(3)!!.away)
-        assertEquals(2, game.round)
+        assertEquals(listOf("Uxía") to 2, deadlines.alarm(0)!!.let { it.idle to it.needed })
+        deadlines.votes(0)
+        deadlines.votes(0)
+        assertEquals(0, game.round)
+        assertTrue(deadlines.alarm(0)!!.voted)
+        deadlines.votes(1)
+        assertEquals(1, game.round)
+        // Ya se ha decidido seguir sin ella: no hay que votar en cada turno.
         deadlines.act(game, 0, 1, 2)
         pass(5.5)
-        assertEquals(3, game.round)
-        // Vuelve en cuanto toca algo, con su plazo entero.
-        pass(2.0)
+        assertEquals(2, game.round)
+        // Y si vuelve, se la espera como a los demás.
         deadlines.here(3)
         deadlines.update()
         assertTrue(deadlines.away.isEmpty())
-        assertNull(deadlines.alarm(3))
         deadlines.act(game, 0, 1, 2)
-        pass(39.0)
-        assertEquals(3, game.round)
-        pass(2.0)
-        assertEquals(4, game.round)
+        pass(50.0)
+        assertEquals(2, game.round)
     }
 
     @Test
-    fun touchingTheScreenIsEnoughNotToBeAway() {
+    fun whoComesBackCancelsTheVote() {
         val game = Clicks()
         val deadlines = deadlines(game)
-        repeat(4) {
-            deadlines.act(game, 0, 1, 2)
-            pass(20.0)
-            deadlines.here(3)
-            pass(20.5)
-        }
-        assertEquals(4, game.round)
-        assertTrue(deadlines.away.isEmpty())
+        deadlines.act(game, 0, 1, 2)
+        pass(76.0)
+        listOf(0, 1, 2).forEach(deadlines::here)
+        deadlines.update()
+        val old = deadlines.alarm(0)!!.id
+        deadlines.votes(0)
+        deadlines.here(3)
+        deadlines.update()
+        assertEquals(0, deadlines.alarm(0)!!.needed)
+        deadlines.vote(1, old)
+        assertEquals(0, game.round)
+        // Al ausentarse otra vez, los votos empiezan de cero.
+        pass(76.0)
+        listOf(0, 1, 2).forEach(deadlines::here)
+        deadlines.update()
+        assertEquals(0, deadlines.alarm(0)!!.votes)
     }
 
     @Test
-    fun whoLosesTheConnectionHasLess() {
+    fun aLateVoteIsNotForTheNextWait() {
         val game = Clicks()
         val deadlines = deadlines(game)
         presence[3] = Presence.OFFLINE
         deadlines.act(game, 0, 1, 2)
         pass(15.5)
+        val id = deadlines.alarm(0)!!.id
+        deadlines.votes(0, 1)
         assertEquals(1, game.round)
-        assertTrue(deadlines.away.isEmpty())
+        deadlines.vote(2, id)
+        assertEquals(1, game.round)
+        // Sin conexión también se sigue solo una vez votado.
+        deadlines.act(game, 0, 1, 2)
+        pass(15.5)
+        assertEquals(2, game.round)
     }
 
     @Test
-    fun whenTalkingAnyoneCanAskForMoreTimeAgainAndAgain() {
+    fun afterALongWaitTheMajorityCanMoveOnWithoutWhoIsThinking() {
+        val game = Clicks()
+        val deadlines = deadlines(game)
+        deadlines.act(game, 0, 1, 2)
+        deadlines.stay(300, 0, 1, 2, 3)
+        assertEquals(0, game.round)
+        assertEquals(3, deadlines.alarm(0)!!.needed)
+        deadlines.votes(0, 1)
+        assertEquals(0, game.round)
+        deadlines.votes(2)
+        assertEquals(1, game.round)
+        // No se le ha dado por ausente: en la siguiente se le vuelve a esperar.
+        assertTrue(deadlines.away.isEmpty())
+        deadlines.act(game, 0, 1, 2)
+        deadlines.stay(60, 0, 1, 2, 3)
+        assertEquals(1, game.round)
+    }
+
+    @Test
+    fun withTwoPeopleNobodyIsRushedByTheOther() {
+        presence[2] = Presence.BOT
+        presence[3] = Presence.BOT
+        val game = Clicks()
+        val deadlines = deadlines(game)
+        deadlines.act(game, 0, 2, 3)
+        deadlines.stay(300, 0, 1)
+        assertEquals(2, deadlines.alarm(0)!!.needed)
+        deadlines.votes(0)
+        assertEquals(0, game.round)
+    }
+
+    @Test
+    fun votersWhoDoNotAnswerStopCounting() {
+        val game = Clicks()
+        val deadlines = deadlines(game)
+        deadlines.act(game, 0, 1, 2)
+        // Solo Ana sigue tocando la pantalla.
+        deadlines.stay(120, 0)
+        assertEquals(setOf(1, 2, 3), deadlines.away)
+        deadlines.votes(0)
+        assertEquals(1, game.round)
+    }
+
+    @Test
+    fun withNobodyThereItGoesOnAlone() {
+        val game = Clicks()
+        val deadlines = deadlines(game)
+        pass(74.0)
+        assertEquals(0, game.round)
+        pass(3.0)
+        assertEquals(names.indices.toSet(), deadlines.away)
+        pass(10.0)
+        assertTrue(game.round > 0)
+    }
+
+    @Test
+    fun aResultCanBeClosedByVotingEarlier() {
+        var round = 0
+        val game = object : RoomGame {
+            override val wait get() = nextWait("$round")
+            override fun skip(alone: Boolean) { round++ }
+            override fun act(player: Int, action: JSONObject) = Unit
+            override fun view(player: Int) = JSONObject()
+        }
+        val deadlines = deadlines(game)
+        pass(39.0)
+        assertNull(deadlines.alarm(1))
+        pass(1.5)
+        assertEquals(3, deadlines.alarm(1)!!.needed)
+        pass(10.0)
+        assertEquals(0, round)
+        deadlines.votes(1, 2, 3)
+        assertEquals(1, round)
+    }
+
+    @Test
+    fun whileTalkingNobodyIsAsked() {
         val game = Clicks(Wait.Kind.GROUP, talk = true, seconds = 300)
         val deadlines = deadlines(game)
-        pass(280.0)
-        deadlines.more(0)
-        deadlines.more(0)
-        deadlines.more(1)
-        deadlines.update()
-        pass(190.0)
+        pass(299.0)
+        assertNull(deadlines.alarm(0))
+        pass(2.0)
+        assertTrue(deadlines.alarm(0)!!.needed > 0)
         assertEquals(0, game.round)
-        pass(20.0)
-        assertEquals(1, game.round)
+    }
+
+    @Test
+    fun aSecretWaitDoesNotSayWho() {
+        val game = object : RoomGame {
+            override val wait get() = Wait("night", listOf(1, 3), 60, secret = true)
+            override fun act(player: Int, action: JSONObject) = Unit
+            override fun view(player: Int) = JSONObject()
+        }
+        val deadlines = deadlines(game)
+        pass(76.0)
+        deadlines.here(0)
+        deadlines.update()
+        assertEquals(emptyList<String>() to 2, deadlines.alarm(0)!!.let { it.idle to it.idles })
+    }
+
+    /** Los relojes que ya enseña un juego se acaban sin votar. Dos seguidos sin tocar nada, y cuenta como ausente. */
+    @Test
+    fun theClocksOfAGameStillRun() {
+        val game = Clicks(seconds = 20, silent = true)
+        val deadlines = deadlines(game)
+        repeat(2) {
+            assertTrue(deadlines.away.isEmpty())
+            deadlines.act(game, 0, 1, 2)
+            pass(20.5)
+        }
+        assertEquals(2, game.round)
+        assertEquals(setOf(3), deadlines.away)
+        assertTrue(deadlines.alarm(3)!!.away)
+        deadlines.act(game, 0, 1, 2)
+        pass(5.5)
+        assertEquals(3, game.round)
     }
 
     @Test
@@ -240,9 +322,9 @@ class DeadlinesTest {
     }
 
     @Test
-    fun theAlarmTravelsWithTheTimeLeft() {
-        val alarm = Alarm(Wait.Kind.READY, 12_000, listOf("Ana"), yours = true, more = true)
-        assertEquals(alarm.copy(until = 57_000), Alarm(JSONObject(alarm.json(now = 5_000).toString()), 50_000))
+    fun theAlarmTravels() {
+        val alarm = Alarm(7, 2, 1, listOf("Ana"), asks = true, votes = 1, needed = 2, voted = true)
+        assertEquals(alarm, Alarm(JSONObject(alarm.json().toString())))
     }
 
     // Lo que no les toca a los bots.

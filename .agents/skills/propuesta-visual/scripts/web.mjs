@@ -75,9 +75,10 @@ try {
         // Lo mismo que hay al estar dentro de una sala, con lo que mandaría el anfitrión.
         const me = saved.names[saved.seat]
         boxes = {}; local = {}; reading = people = menu = false; editing = person = ''
-        profile.avatar = looks[me]; playerName = me; status = 'CONNECTED'
+        profile.avatar = looks[me]; playerName = me; status = 'CONNECTED'; alarm = saved.alarm || null
         room = { match: id, game: saved.game, view: saved.view, players: saved.names.map(name => ({ name, online: true, avatar: looks[name], x: '', photo: '' })) }
         render()
+        paintAlarm()
         // Las cuentas atrás y demás pasos previos se dan por vistos, como en la aplicación.
         const before = (saved.view.mini || saved.view).frames || []
         if (before.length && local.start) { local.start -= before.reduce((sum, it) => sum + it.ms, 100); render() }

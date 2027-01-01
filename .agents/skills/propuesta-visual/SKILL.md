@@ -37,6 +37,7 @@ $C $I a --web DADOS                     # navegador, después de haber sacado DA
 - **Pide solo las pantallas que cambian.** Un par de juegos tardan menos de un minuto; todos, uno o dos.
 - **Saca el antes antes de tocar el código.** Si ya lo has tocado, `--commit HEAD`.
 - Las partidas se guardan en `estados/` la primera vez y después se reutilizan, para comparar siempre el mismo momento. Si cambias lo que un juego manda a los móviles, borra la carpeta de ese juego y repite también el antes.
+- Para ver la franja de las esperas, añade al estado guardado un `alarm` con los campos de `Alarm` en `Deadlines.kt`.
 - Si no cambia nada, las capturas salen idénticas. Las excepciones son las de `SALA`, con bots al azar, y `UNMOVIL/PREFIERES`, con un dilema al azar.
 - Los nombres y las variantes van en carpetas: `img/a/claro/MENU/inicio.png`.
 - Si una línea empieza por `FALLO`, esa captura no ha salido o algo se sale de la pantalla. Míralo antes de seguir.

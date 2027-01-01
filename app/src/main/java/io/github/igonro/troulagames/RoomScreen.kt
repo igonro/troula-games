@@ -77,7 +77,6 @@ val GamesWithSetup = GamesWithRounds + GamesWithMatches + Tables.filterValues { 
 
 /** Lo que se espera a que haya internet antes de proponer jugar sin él. */
 private const val ONLINE_WAIT_MS = 6_000L
-private const val FORCE_WAIT_MS = 8_000L
 
 /** Último juego de la sala y cómo se juega. Se conserva para la siguiente partida. */
 data class RoomOptions(
@@ -216,18 +215,24 @@ fun RoomScreen(
             val viewAs = if (room is HostRoom && bots.isNotEmpty()) ViewAs(bots, state.you, room::viewAs) else null
             var people by remember { mutableStateOf(false) }
             if (people) PeopleDialog(party, state) { people = false }
+            val here = remember(room) {
+                var last = -HERE_MS
+                {
+                    val now = SystemClock.elapsedRealtime()
+                    if (now - last >= HERE_MS || room.alarm?.run { away || asks } == true) {
+                        last = now
+                        room.here()
+                    }
+                }
+            }
             saved.SaveableStateProvider("${state.match}-${state.you}") {
-                CompositionLocalProvider(LocalInRoom provides true, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }, LocalRoomAlarm provides room.alarm?.let { RoomAlarm(it, room::askMore) }) {
+                CompositionLocalProvider(LocalInRoom provides true, LocalOnWrite provides here, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }, LocalRoomAlarm provides room.alarm?.let { RoomAlarm(it, room::voteOn) }) {
                     // Cualquier toque vale para saber que hay alguien delante, aunque solo esté leyendo. No hace falta avisar de todos.
                     Box(
                         Modifier.fillMaxSize().pointerInput(room) {
-                            var last = 0L
                             awaitEachGesture {
                                 awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                                val now = SystemClock.elapsedRealtime()
-                                if (now - last < HERE_MS && room.alarm?.away != true) return@awaitEachGesture
-                                last = now
-                                room.here()
+                                here()
                             }
                         },
                     ) { RoomGameScreen(state.game, play) }
@@ -246,7 +251,7 @@ fun RoomGameScreen(game: Game, play: RoomPlay) {
     }
 }
 
-/** Cada cuánto se avisa, como mucho, de que se está tocando la pantalla. */
+/** Cada cuánto se avisa, como mucho, de que se está tocando la pantalla o escribiendo. */
 private const val HERE_MS = 5_000L
 
 /** Los juegos que tienen su propia pantalla. */
@@ -608,12 +613,13 @@ fun peopleNeeded(game: Game, people: Int): String {
 /** Quienes están en la sala, en el orden en que se sientan. */
 val LocalPeople = compositionLocalOf { emptyList<String>() }
 
-/** Ya se ha respondido y faltan otras personas: la ficha de cada uno, con un tic si ya está y tres puntos si falta. */
+/** Ya se ha respondido y faltan otras personas: la ficha de cada uno, con un tic si ya está, tres puntos si falta y zetas si no responde. */
 @Composable
 fun Waiting(names: List<String>) {
     val people = LocalPeople.current.ifEmpty { names }
     val reduced = LocalReducedMotion.current
     val says = stringResource(R.string.room_waiting) + " " + names.joinToString(", ")
+    val idle = LocalRoomAlarm.current?.alarm?.idle.orEmpty()
     val beat = if (reduced) 0f else rememberInfiniteTransition(label = "wait").animateFloat(0f, 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "wait").value
     Text(stringResource(R.string.room_waiting), Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = says }, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
     FlowRow(
@@ -623,12 +629,13 @@ fun Waiting(names: List<String>) {
     ) {
         people.forEachIndexed { index, name ->
             val missing = name in names
+            val asleep = name in idle
             val size = if (people.size > 8) 48.dp else 60.dp
-            Column(Modifier.width(size + 16.dp).graphicsLayer { translationY = if (missing) -10f * beat else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.width(size + 16.dp).graphicsLayer { translationY = if (missing && !asleep) -10f * beat else 0f }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Box {
                     PlayerToken(name, sideColor(index % SideCount), size)
-                    Text(
-                        if (missing) "…" else "✓",
+                    PixelText(
+                        if (asleep) "Zz" else if (missing) "…" else "✓",
                         Modifier.align(Alignment.TopEnd).offset(6.dp, (-4).dp).background(if (missing) Color.White else GoColor, CircleShape).size(24.dp),
                         color = Ink, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium,
                     )
@@ -643,27 +650,6 @@ fun Waiting(names: List<String>) {
 @Composable
 fun RoundHint(round: Int, rounds: Int) {
     if (rounds == FREE_ROUNDS) Hint(stringResource(R.string.round, round)) else if (rounds > 1) Hint(stringResource(R.string.round_of, round, rounds))
-}
-
-/** Lo que sirve para seguir sin alguien no sale enseguida, porque lo normal es que siga pensando. */
-@Composable
-fun AfterWait(content: @Composable () -> Unit) {
-    var waited by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(FORCE_WAIT_MS)
-        waited = true
-    }
-    if (waited) content()
-}
-
-/** Permite al anfitrión seguir si alguien se ha ido o tarda demasiado. */
-@Composable
-fun ForceButton(play: RoomPlay) {
-    if (!play.isHost) return
-    val missing = play.view.optJSONArray("waiting")?.strings().orEmpty()
-    // Con muchos nombres no cabría en el botón.
-    val text = if (missing.size in 1..2) stringResource(R.string.room_force_names, missing.joined()) else stringResource(R.string.room_force)
-    AfterWait { SecondaryButton(text, { play.send(JSONObject().put("force", true)) }) }
 }
 
 @Composable

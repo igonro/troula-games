@@ -379,7 +379,7 @@ fun PrefieresScreen(play: RoomPlay) {
         playing = true,
         play.onLeave,
         step = listOf(shown, done),
-        actions = { if (shown) HostNext(play) else if (done) ForceButton(play) },
+        actions = { if (shown) HostNext(play) },
     ) {
         if (done && !shown) {
             Waiting(view.getJSONArray("waiting").strings())
@@ -531,8 +531,6 @@ fun DuelScreen(play: RoomPlay) {
             when (phase) {
                 "READY" -> if (plays && !done) {
                     BigButton(stringResource(R.string.done), { play.send(JSONObject().put("done", true)) })
-                } else {
-                    ForceButton(play)
                 }
                 "END" -> HostNext(play, if (view.getBoolean("tied")) R.string.duel_repeat else R.string.next)
             }

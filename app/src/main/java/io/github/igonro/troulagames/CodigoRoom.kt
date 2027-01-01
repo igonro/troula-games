@@ -188,7 +188,6 @@ fun CodigoScreen(play: RoomPlay) {
                     SecondaryButton(stringResource(R.string.codigo_end_turn), { send("stop") }, Modifier.weight(1f))
                     BigButton(stringResource(R.string.codigo_reveal), { send("reveal", selected) }, Modifier.weight(1f), enabled = selected >= 0)
                 }
-                play.isHost -> key(phase, team) { AfterWait { SecondaryButton(stringResource(R.string.codigo_skip, team.nameInText), { send("skip", team.name) }) } }
             }
         },
     ) {
