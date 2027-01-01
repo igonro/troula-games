@@ -363,10 +363,11 @@ button.option:not(:disabled) { border: 1.5px solid var(--line); }
 .option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
 .pinned { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--background); display: flex; flex-direction: column; gap: 8px; }
-.alarm { background: var(--strong-panel); display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 4px 2px 16px; font-size: 16px; }
+.alarm { background: var(--strong-panel); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 2px 4px 2px 16px; font-size: 16px; }
 .alarm[hidden], .alarm [hidden] { display: none; }
 .alarm.soon { background: #FFCB3D; color: var(--ink); }
-.alarm span { flex: 1; }
+.alarm span { flex: 1 1 130px; }
+.alarm span:empty { flex-basis: 0; }
 .alarm .counts { flex: none; gap: 6px; }
 .alarm .counts:not([hidden]) { display: flex; }
 .alarm b { padding: 2px 9px; border-radius: 20px; color: var(--ink); }
@@ -4127,7 +4128,7 @@ const screens = {
   ESMORGA(view) {
     const game = view.state
     if (view.mini) {
-      scope = `mini${game.played}-`
+      scope = `mini${game.played}-${view.mini.heat || 0}-`
       const [name, paint] = { DUEL: ['ESMORGA', duel], QUIZ: ['PREGUNTAS', starQuiz] }[game.phase] || [game.game, mini => draw(game.game, mini)]
       const screen = paint(view.mini)
       return { ...screen, game: name, step: [game.played, view.mini.phase, !!view.mini.done, screen.step].join() }

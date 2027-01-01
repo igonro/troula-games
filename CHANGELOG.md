@@ -12,6 +12,7 @@
 
 - Con un móvil por persona, ya no se te pasa el turno mientras piensas. Arriba ves cuántos están listos, cuántos siguen pensando y quién no responde.
 - Si alguien lleva un minuto sin tocar nada, se le pregunta si sigue ahí. Si no contesta, los demás podéis votar para seguir. También podéis votar si una espera pasa de 5 minutos.
+- En Esmorga con varios móviles, el anfitrión ya no puede tirar por otro. Si alguien se queda sin conexión, puede seguir un bot por él.
 
 ## [0.53.0] - 2027-01-01
 

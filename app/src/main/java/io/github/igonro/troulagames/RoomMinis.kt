@@ -110,25 +110,31 @@ private fun createMini(esmorga: Esmorga, decks: Decks, active: Int, team: List<I
 
 /**
  * El mismo juego una vez por equipo, con palabras distintas y el mismo tiempo. Antes de cada vez se dice a quién le toca y, al final, cómo
- * ha quedado. [speakers] es el protagonista de cada equipo, en orden, y [create] prepara su partida.
+ * ha quedado. [speakers] es el protagonista de cada equipo, en orden, y [create] prepara su partida. Si al llegarle el turno no está,
+ * le sustituye un compañero.
  */
 class RelayRoom(
     private val names: List<String>,
     /** Equipo de cada persona. */
     private val teams: List<Int>,
     private val teamNames: List<String>,
-    private val speakers: List<Int>,
+    speakers: List<Int>,
     private val create: (active: Int) -> RoomGame,
 ) : RoomGame {
     private val scores = mutableListOf<Int>()
     private var game: RoomGame? = null
     private var closed = false
+    private val speakers = speakers.toMutableList()
     private val speaker get() = speakers.getOrNull(scores.size)
+
+    /** Quienes no han respondido al tocarles empezar. */
+    private val missed = mutableSetOf<Int>()
 
     override var bots = emptySet<Int>()
         set(value) {
             field = value
             game?.bots = value
+            if (game == null && speaker in value) replace()
         }
 
     override val tickMs = MINI_TICK_MS
@@ -138,7 +144,7 @@ class RelayRoom(
 
     override val wait: Wait?
         get() {
-            val step = "relay${scores.size}"
+            val step = "relay${scores.size}-$speaker"
             game?.let { return it.innerWait?.let { inner -> inner.copy(key = "$step-${inner.key}") } }
             return if (closed) null else speaker?.let { Wait(step, listOf(it), READY_SECONDS, Wait.Kind.READY) } ?: nextWait(step)
         }
@@ -151,7 +157,15 @@ class RelayRoom(
     }
 
     override fun skip(alone: Boolean) {
-        game?.innerSkip(alone) ?: if (speaker == null) closed = true else begin()
+        val current = game
+        when {
+            current != null -> current.innerSkip(alone)
+            speaker == null -> closed = true
+            else -> {
+                missed += speaker!!
+                if (alone || !replace()) begin()
+            }
+        }
         finish()
     }
 
@@ -165,6 +179,14 @@ class RelayRoom(
         finish()
     }
 
+    /** Pasa el turno al siguiente compañero que pueda jugar, si queda alguno. */
+    private fun replace(): Boolean {
+        val now = speaker ?: return false
+        val next = (1 until names.size).map { (now + it) % names.size }.firstOrNull { teams[it] == teams[now] && it !in bots && it !in missed } ?: return false
+        speakers[scores.size] = next
+        return true
+    }
+
     private fun begin() {
         game = create(speaker!!).also { it.bots = bots }
     }
@@ -173,9 +195,12 @@ class RelayRoom(
         val coins = game?.coins ?: return
         scores += coins[speaker!!]
         game = null
+        missed.clear()
+        if (speaker in bots) replace()
     }
 
-    override fun view(player: Int): JSONObject = game?.view(player) ?: ScreenBuilder().apply {
+    /** Con «heat», la vez que se juega, para que nada de la anterior pase a la siguiente. */
+    override fun view(player: Int): JSONObject = (game?.view(player) ?: ScreenBuilder().apply {
         val next = speaker
         if (next == null) big("Resultado") else {
             card(teamNames[teams[next]], if (player == next) "Te toca" else "Juega ${names[next]}", TeamColors[teams[next]], filled = true)
@@ -186,7 +211,7 @@ class RelayRoom(
             player == next -> main("Empezar", act("begin" to scores.size))
             else -> waiting(listOf(names[next]))
         }
-    }.build().put("phase", "PLAY").put("step", "relay${scores.size}")
+    }.build().put("phase", "PLAY").put("step", "relay${scores.size}")).put("heat", scores.size)
 
     private companion object {
         const val READY_SECONDS = 30

@@ -46,7 +46,6 @@
 
     <!-- Preparación. -->
     <!-- «Ana, Leo y Sol». -->
-    <string name="name_list">%1$s y %2$s</string>
     <string name="esmorga_who">Quién juega contra quién</string>
     <string name="esmorga_everyone">Todos contra todos</string>
     <string name="esmorga_by_teams">Por equipos</string>
@@ -177,7 +176,6 @@
     <string name="esmorga_tie">Empatan %1$s</string>
 
     <string name="esmorga_waiting">Le toca jugar a %1$s</string>
-    <string name="esmorga_stand_in">¿%1$s no puede jugar? Hazlo en su lugar</string>
     <string name="esmorga_limited">Esta vez solo puedes sacar del 1 al %1$d.</string>
     <string name="esmorga_moving">Avanza %1$s…</string>
     <string name="esmorga_map_whole">Ver el mapa</string>

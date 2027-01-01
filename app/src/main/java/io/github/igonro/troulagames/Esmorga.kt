@@ -484,9 +484,11 @@ data class Esmorga(
         // Por equipos se compara la media, para que dé igual cuántos sean, y el que gana se lleva el premio. Si empatan, lo reparten.
         val scores = sides.indices.map { side -> mates(side).map { coins[sides[it].player] }.average() }
         val best = scores.max()
-        val winners = heads.filter { best > 0 && scores[it] == best }
+        // En La bomba no cobrar es perder, así que también vale empatar a cero.
+        val pays = best > 0 || teams && game == Game.BOMBA
+        val winners = heads.filter { pays && scores[it] == best }
         val gains = scores.map { score ->
-            if (!teams) score.toInt().coerceAtMost(MAX_PRIZE) * factor else if (best > 0 && score == best) MAX_PRIZE * factor / winners.size else 0
+            if (!teams) score.toInt().coerceAtMost(MAX_PRIZE) * factor else if (pays && score == best) MAX_PRIZE * factor / winners.size else 0
         }
         return reward(gains).changeAll(if (winners.size < heads.size) winners else emptyList()) { copy(wins = wins + 1) }
     }

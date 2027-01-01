@@ -268,7 +268,7 @@ class DeadlinesTest {
         assertEquals(0, game.round)
         assertFalse(deadlines.alarm(0)!!.asks)
         // Mucho después se pregunta, y basta con que alguien toque la pantalla.
-        pass(12.0)
+        pass(12.0 + IDLE_SECONDS)
         assertTrue(deadlines.alarm(0)!!.asks)
         deadlines.here(0)
         deadlines.update()
@@ -284,8 +284,24 @@ class DeadlinesTest {
         deadlines(game)
         pass(90.0 + QUIET_SECONDS)
         assertEquals(0, game.round)
-        pass(ASK_SECONDS + AWAY_SECONDS + 1.0)
+        pass(IDLE_SECONDS + ASK_SECONDS + AWAY_SECONDS + 1.0)
         assertTrue(game.round > 0)
+    }
+
+    /** Un solo voto no corta un debate: los demás tienen más de un minuto para enterarse. */
+    @Test
+    fun aVoteWhileTalkingGivesTimeToAnswer() {
+        val game = Clicks(Wait.Kind.GROUP, talk = true, seconds = 300)
+        val deadlines = deadlines(game)
+        pass(301.0)
+        deadlines.votes(0)
+        pass(IDLE_SECONDS - 2.0)
+        assertFalse(deadlines.alarm(1)!!.asks)
+        pass(4.0)
+        assertTrue(deadlines.alarm(1)!!.asks)
+        assertEquals(0, game.round)
+        pass(ASK_SECONDS.toDouble())
+        assertEquals(1, game.round)
     }
 
     /** Si se va quien faltaba por votar, los votos que ya hay pueden bastar. */

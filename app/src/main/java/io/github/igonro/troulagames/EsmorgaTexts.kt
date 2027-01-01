@@ -30,15 +30,14 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
     private fun text(@StringRes id: Int, vararg values: Any) = resources.getString(id, *values)
     /** La persona o, si es cosa de la bolsa, su equipo. */
     private fun name(side: Int, bag: Boolean) = game.sides[side].let { if (bag && game.teams) resources.getStringArray(R.array.team_names)[it.team] else game.names[it.player] }
-    private fun names(sides: List<Int>, bag: Boolean = false) = joined(sides.map { name(it, bag) })
-    private fun joined(list: List<String>) = list.let { if (it.size < 2) it.joinToString() else text(R.string.name_list, it.dropLast(1).joinToString(", "), it.last()) }
+    private fun names(sides: List<Int>, bag: Boolean = false) = sides.map { name(it, bag) }.joined()
     private fun line(line: Phrase, who: List<Int>, amount: Int) = text(line.text, names(who, line in BagPhrases), amount)
     private fun note(note: Note) = line(note.line, note.who, note.amount)
 
     val status = game.status?.let(::note).orEmpty()
 
     /** Lo que avisa el fareiro al empezar, si en este mapa hay marea. */
-    val tides = game.tides.let { if (it.isEmpty()) "" else resources.getQuantityString(R.plurals.esmorga_tides, it.size, joined(it.map(Int::toString))) }
+    val tides = game.tides.let { if (it.isEmpty()) "" else resources.getQuantityString(R.plurals.esmorga_tides, it.size, it.map(Int::toString).joined()) }
     val notes = game.notes.map(::note)
     val title: String
     val help: String

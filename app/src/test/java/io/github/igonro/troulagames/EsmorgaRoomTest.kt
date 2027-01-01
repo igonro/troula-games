@@ -283,6 +283,30 @@ class EsmorgaRoomTest {
         assertEquals(listOf(2, 1, 2, 1), relay.coins)
     }
 
+    /** Si el protagonista se va o no responde, juega un compañero. Si no hay ninguno, se empieza sin él. */
+    @Test
+    fun aTeammateReplacesAMissingSpokesperson() {
+        val teams = listOf(0, 1, 0, 1)
+        fun relay() = RelayRoom(names, teams, listOf("Azul", "Rojo"), listOf(3, 0)) { active ->
+            RaceRoom(names, active, names.indices.filter { teams[it] == teams[active] }) { "Carta" }
+        }
+        val left = relay()
+        left.send(3, "begin", 0)
+        assertEquals(0, left.view(0).getInt("heat"))
+        left.bots = setOf(0)
+        left.wait(45)
+        assertEquals(listOf(2), left.wait!!.seats)
+        assertEquals(1, left.view(0).getInt("heat"))
+        left.send(2, "begin", 1)
+        assertTrue(left.view(2).has("number"))
+
+        val silent = relay()
+        silent.skip(alone = false)
+        assertEquals(listOf(1), silent.wait!!.seats)
+        silent.skip(alone = false)
+        assertTrue(silent.view(1).has("number"))
+    }
+
     /** Quien habla por su equipo cambia cada ronda, y también qué equipo empieza. */
     @Test
     fun spokespeopleTakeTurns() {

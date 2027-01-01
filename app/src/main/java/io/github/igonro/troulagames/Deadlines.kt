@@ -142,6 +142,9 @@ class Deadlines(
     /** Ausentes sin los que ya se ha votado seguir. */
     private val excused = mutableSetOf<Int>()
     private val votes = mutableSetOf<Int>()
+
+    /** Cuándo ha llegado el primer voto de esta espera. */
+    private var called: Long? = null
     private val opening = clock()
     private var id = 0
     private var skipsAlone = 0
@@ -214,7 +217,9 @@ class Deadlines(
 
     /** A quien se le puede preguntar si sigue ahí: a quien se espera y, si hay que votar, a todos. */
     private fun isExpected(seat: Int) = wait.let { it != null && if (it.talk) votes.isNotEmpty() || clock() >= quietAt(it) else votable || seat in it.seats }
-    private fun quietSince(seat: Int) = maxOf(seen[seat] ?: opening, since[seat] ?: 0)
+
+    /** Desde cuándo no toca nada. Hablando es normal, así que se cuenta desde que alguien vota: así hay tiempo de enterarse. */
+    private fun quietSince(seat: Int) = maxOf(seen[seat] ?: opening, since[seat] ?: 0, wait?.takeIf { it.talk }?.let { minOf(called ?: Long.MAX_VALUE, quietAt(it)) } ?: 0)
 
     /** Pregunta a quien lleva un rato sin tocar nada y da por ausente a quien no responde. Con uno menos puede cambiar quién vota. */
     private fun settle(now: Long) {
@@ -228,6 +233,7 @@ class Deadlines(
             }
         } while (gone.size > before)
         if (votable) votes.retainAll(present.toSet()) else votes.clear()
+        if (votes.isEmpty()) called = null
     }
 
     private fun begin(now: Long) {
@@ -237,6 +243,7 @@ class Deadlines(
         joined.clear()
         asked.clear()
         votes.clear()
+        called = null
     }
 
     /** Apunta a quien ha dejado pasar entero un reloj del juego sin tocar nada, tanto si lo cierra la sala como si lo hace el juego. */
@@ -291,6 +298,7 @@ class Deadlines(
         here(seat)
         if (id != this.id || !votable || seat !in present) return
         votes += seat
+        called = called ?: clock()
         if (carried) pass()
     }
 

@@ -288,6 +288,8 @@ class EsmorgaTest {
         val tie = playing.finishGame(listOf(3, 2, 1, 2))
         assertEquals(listOf(5, 5, 5, 5) to listOf(0, 0, 0, 0), tie.gains to tie.sides.map { it.wins })
         assertEquals(playing.coins, playing.finishGame(listOf(0, 0, 0, 0)).coins)
+        // En La bomba, perder una vez cada equipo también es un empate.
+        assertEquals(listOf(5, 5, 5, 5), playing.copy(game = Game.BOMBA).finishGame(listOf(0, 0, 0, 0)).gains)
         // En la última ronda, el doble.
         assertEquals(20, playing.copy(rounds = 1).finishGame(listOf(3, 0, 1, 2)).gains.first())
     }

@@ -279,9 +279,8 @@ class NavigationTest {
     fun playsEsmorgaWithOnePhoneEach() = host("Modo Esmorga", "Leo") { guests ->
         val guest = guests.single()
         fun phase() = guest.state?.view?.getJSONObject("state")?.getString("phase")
-        // Empieza cualquiera. Si le toca a Leo, el anfitrión puede jugar por él.
-        if (guest.state?.view?.getBoolean("acts") == true) tapButton("¿Leo no puede jugar? Hazlo en su lugar")
-        tapButton("Tirar el dado")
+        // Empieza cualquiera, y nadie puede tirar por otro.
+        if (guest.state?.view?.getBoolean("acts") == true) guest.send("roll") else tapButton("Tirar el dado")
         until { phase() == "MOVE" }
         until { phase() != "MOVE" }
     }

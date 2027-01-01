@@ -1,15 +1,9 @@
 package io.github.igonro.troulagames
 
 import android.content.res.Resources
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.github.igonro.troulagames.Esmorga.Phase
 import kotlin.random.Random
@@ -70,8 +64,7 @@ class EsmorgaRoom(
             inner.innerSkip(alone)
             return finishMini()
         }
-        act(
-            0,
+        play(
             when (game.phase) {
                 Phase.TURN -> act("roll" to true)
                 Phase.MOVE, Phase.PRIZE, Phase.EVENT -> act("arrived" to game.moves)
@@ -95,9 +88,11 @@ class EsmorgaRoom(
             finishMini()
             return
         }
-        val isHost = player == 0
-        // El anfitrión puede jugar por quien haya perdido la conexión. Las monedas las reparte solo él.
-        if (!isHost && (player != game.active || game.phase == Phase.REWARD || game.phase == Phase.BONUS)) return
+        // Las castañas las reparte el anfitrión. Lo demás, solo quien tiene el turno.
+        if (player == if (game.phase == Phase.REWARD || game.phase == Phase.BONUS) 0 else game.active) play(action)
+    }
+
+    private fun play(action: JSONObject) {
         game = game.act(action, playable)
         mini = when (game.phase) {
             Phase.MINI -> createMini(game)
@@ -123,7 +118,7 @@ class EsmorgaRoom(
             Phase.END -> game.leaders
             else -> emptyList()
         }
-        val view = JSONObject().put("acts", player == game.active).put("bot", game.active in bots).put("name", game.names[game.active]).put("state", game.toJson())
+        val view = JSONObject().put("acts", player == game.active).put("name", game.names[game.active]).put("state", game.toJson())
             .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("landings", JSONArray(game.landings)).put("faces", game.faces.last)
             .put("usable", JSONArray(game.usable.distinct().map { JSONObject().put("name", it.name).put("rivals", JSONArray(if (it.needsTarget) game.targets(it) else emptyList<Int>())).put("bag", it == Item.GULL) }))
         mini?.let { view.put("mini", it.view(player)) }
@@ -136,8 +131,8 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
     val game = remember(play.view) { esmorgaFromJson(play.view.getJSONObject("state")) }
     val mini = play.view.optJSONObject("mini")
     if (mini != null) {
-        // Cada minijuego empieza de cero aunque sea el mismo que el anterior.
-        key(game.played) {
+        // Cada minijuego empieza de cero aunque sea el mismo que el anterior, y también cuando le toca al otro equipo.
+        key(game.played, mini.optInt("heat")) {
             val inner = play.copy(view = mini, onBoard = true)
             when (game.phase) {
                 Phase.DUEL -> DuelScreen(inner)
@@ -148,10 +143,8 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
         return
     }
     val name = game.names[game.active]
-    // Se renueva en cada turno para no jugar por otra persona sin querer.
-    var standsIn by rememberSaveable(game.turn, game.current) { mutableStateOf(false) }
     val hostOnly = game.phase == Phase.REWARD || game.phase == Phase.BONUS
-    val canAct = if (hostOnly) play.isHost else play.view.getBoolean("acts") || standsIn
+    val canAct = if (hostOnly) play.isHost else play.view.getBoolean("acts")
     EsmorgaScreen(
         play.party,
         game,
@@ -165,7 +158,6 @@ fun EsmorgaRoomScreen(play: RoomPlay) {
         } else {
             {
                 Hint(stringResource(if (hostOnly) R.string.host_continues else R.string.esmorga_waiting, if (hostOnly) play.hostName else name))
-                if (play.isHost && !hostOnly && !play.view.optBoolean("bot")) TextButton({ standsIn = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.esmorga_stand_in, name)) }
             }
         },
     )
