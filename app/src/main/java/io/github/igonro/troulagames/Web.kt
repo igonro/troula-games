@@ -315,6 +315,7 @@ val WebStrings = mapOf(
     "esmorga_star_gone" to R.string.esmorga_star_gone,
     "esmorga_star_thief" to R.string.esmorga_star_thief,
     "esmorga_star_count" to R.string.esmorga_star_count,
+    "esmorga_star_count_team" to R.string.esmorga_star_count_team,
     "avatar_color" to R.string.avatar_color,
     "avatar_presets" to R.string.avatar_presets,
     "avatar_save" to R.string.avatar_save,
@@ -502,7 +503,7 @@ private fun partyData(resources: Resources): JSONObject {
     return JSONObject()
         .put("items", JSONObject(Item.entries.associate { it.name to texts(it.title, it.help).put("icon", it.icon).put("price", it.price).put("target", it.needsTarget) }))
         .put("bonuses", JSONObject(Bonus.entries.associate { it.name to JSONObject().put("title", resources.getString(it.title)).put("icon", bonusIcons[it]) }))
-        .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to JSONArray(listOf(false, true).map { resources.getString(mini.help(it)) }) }))
+        .put("minis", JSONObject(RoomMinis.entries.associate { (game, mini) -> game.name to JSONArray(listOf(false, true).map { mini.help(resources, it) }) }))
         .put("teams", JSONArray(resources.getStringArray(R.array.team_names)))
         .put("sides", JSONArray(List(Game.ESMORGA.maxPlayers) { sideColor(it).css() }))
         .put("quiz", JSONObject(QuizCategory.entries.associate { it.name to resources.getString(it.title) }))

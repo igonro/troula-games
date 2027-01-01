@@ -82,15 +82,18 @@ enum class Surprise(@param:StringRes val text: Int) {
     TRACTOR(R.string.surprise_tractor),
 }
 
-/** Vieiras que se reparten al terminar, como última emoción. Se saben desde el principio. */
+/** Vieiras que se reparten al terminar, como última emoción. Se saben desde el principio. Por equipos cuenta la media de sus fichas. */
 enum class Bonus(@param:StringRes val title: Int, @param:DrawableRes val icon: Int, val score: (Side) -> Int) {
     WINS(R.string.bonus_wins, R.drawable.game_esmorga, Side::wins),
     STEPS(R.string.bonus_steps, R.drawable.ic_group, Side::steps),
 }
 
-/** Una persona, o un equipo que comparte personaje, castañas y vieiras. */
+/**
+ * La ficha de una persona. Por equipos, [coins], [stars] y [wins] son de la bolsa común: todas las fichas del equipo llevan lo mismo, y
+ * por eso solo se cambian con [Esmorga.change]. Lo demás es de cada una.
+ */
 data class Side(
-    val members: List<Int>,
+    val player: Int,
     val coins: Int = START_COINS,
     val stars: Int = 0,
     val square: Int = EsmorgaMap.START,
@@ -100,6 +103,8 @@ data class Side(
     val steps: Int = 0,
     /** El número más alto que puede sacar en su próxima tirada, o 0 si no hay límite. */
     val limit: Int = 0,
+    /** El equipo. Si no se juega por equipos, cada persona es el suyo. */
+    val team: Int = player,
 ) : Serializable
 
 data class EsmorgaOptions(
@@ -115,7 +120,7 @@ data class EsmorgaOptions(
     val voice: Boolean = true,
 ) : Serializable
 
-/** Un toxo puesto en la casilla [spot] por el bando [side]. */
+/** Un toxo puesto en la casilla [spot] por la ficha [side]. */
 data class Trap(val spot: Int, val side: Int) : Serializable
 
 /**
@@ -125,6 +130,7 @@ data class Trap(val spot: Int, val side: Int) : Serializable
  */
 data class Esmorga(
     val names: List<String>,
+    /** En el orden en que juegan. */
     val sides: List<Side>,
     val land: Land,
     /** Qué hay en cada casilla del mapa. */
@@ -145,7 +151,7 @@ data class Esmorga(
     /** Si queda algo en el arca. */
     val chest: Boolean = true,
     val turn: Int = 0,
-    /** Bando que decide ahora: el del turno o, en el minijuego de la ronda, el que va último. */
+    /** Ficha que decide ahora: la del turno o, en el minijuego de la ronda, la de quien va último. */
     val current: Int = 0,
     val phase: Phase = Phase.TURN,
     val dice: List<Int> = emptyList(),
@@ -178,7 +184,7 @@ data class Esmorga(
     val game: Game? = null,
     val surprise: Surprise? = null,
     val rival: Int = -1,
-    /** Castañas que ha ganado o perdido cada bando en el último minijuego o duelo. */
+    /** Castañas que ha ganado o perdido cada ficha en el último minijuego o duelo. Las de un equipo, lo mismo todas. */
     val gains: List<Int> = emptyList(),
     /** Si se ha acertado la última pregunta. */
     val hit: Boolean = false,
@@ -194,17 +200,22 @@ data class Esmorga(
     val side get() = sides[current]
     val round get() = turn / sides.size + 1
     val isLastRound get() = round == rounds
-    val teams get() = sides.any { it.members.size > 1 }
 
-    /** Bando de cada persona. */
-    val sideOf get() = names.indices.map { player -> sides.indexOfFirst { player in it.members } }
+    /** Una ficha de cada equipo, para lo que es de la bolsa. Si no hay equipos, todas. */
+    val heads get() = sides.indices.distinctBy { sides[it].team }
+    val teams get() = heads.size < sides.size
 
-    /** Persona a la que le toca. En los equipos se van turnando. */
-    val active get() = memberOf(current)
-    val rivalPlayer get() = memberOf(rival)
-    val rivals get() = sides.indices - current
+    /** Equipo de cada persona. */
+    val teamOf get() = names.indices.map { player -> sides.first { it.player == player }.team }
 
-    /** El otro bando, si solo hay dos y no hace falta elegir. */
+    /** Persona a la que le toca. */
+    val active get() = side.player
+    val rivalPlayer get() = sides[rival].player
+
+    /** Las fichas de los demás equipos. */
+    val rivals get() = sides.indices.filter { sides[it].team != side.team }
+
+    /** La otra ficha, si solo hay dos y no hace falta elegir. */
     val onlyRival get() = rivals.singleOrNull()
     private val factor get() = if (isLastRound) 2 else 1
 
@@ -227,7 +238,10 @@ data class Esmorga(
     }
 
     /** A quién se le puede hacer algo con [item]. Las vacas no se acumulan. */
-    fun targets(item: Item) = rivals.filter { item != Item.COWS || sides[it].limit !in 1..COW_FACES }
+    fun targets(item: Item) = if (item == Item.GULL) rivalHeads else rivals.filter { item != Item.COWS || sides[it].limit !in 1..COW_FACES }
+
+    /** A quién se le puede quitar algo de la bolsa. De cada equipo basta con una ficha. */
+    internal val rivalHeads get() = heads.filter { sides[it].team != side.team }
 
     /** El camino hasta la vieira más cercana. */
     private val starAhead get() = map.way(side.square, stars)
@@ -238,58 +252,77 @@ data class Esmorga(
     /** Dónde se cae por cada camino, si es antes de que se junte con otro o se vuelva a dividir. Si no, −1. */
     val landings get() = routes.map { map.branch(it).getOrElse(left - 1) { -1 } }
 
-    /** Bando o bandos que van ganando: primero cuentan las vieiras y después las castañas. */
+    /** Quien va ganando, o varios si empatan: primero cuentan las vieiras y después las castañas. De cada equipo, una ficha. */
     val leaders: List<Int>
         get() {
             val best = sides.maxWith(standing)
-            return sides.indices.filter { standing.compare(sides[it], best) == 0 }
+            return heads.filter { standing.compare(sides[it], best) == 0 }
         }
 
     /** En qué puesto va. Con empate, varios comparten el mismo. */
-    fun placeOf(side: Int) = 1 + sides.count { standing.compare(it, sides[side]) > 0 }
+    fun placeOf(side: Int) = 1 + heads.count { standing.compare(sides[it], sides[side]) > 0 }
 
-    /** Los [count] que van peor. Con empate, quienes han tirado más tarde. */
-    fun lasts(count: Int) = sides.indices.reversed().sortedWith { a, b -> standing.compare(sides[a], sides[b]) }.take(count)
+    /** Los [count] que van peor. Con empate, quienes han tirado más tarde. De cada equipo, una ficha. */
+    fun lasts(count: Int) = heads.reversed().sortedWith { a, b -> standing.compare(sides[a], sides[b]) }.take(count)
+
+    /**
+     * A qué ficha le toca en el turno [turn]. Si hay equipos con más gente que otros, alguno juega dos veces seguidas: cada ronda se
+     * empieza una ficha después, para que no sea siempre en el mismo momento.
+     */
+    private fun sideAt(turn: Int) = (turn + if (uneven) turn / sides.size else 0) % sides.size
+    private val uneven get() = heads.map { mates(it).size }.distinct().size > 1
 
     /** En qué orden les toca, empezando por quien juega ahora. */
-    val upcoming get() = List(sides.size) { (current + it) % sides.size }
+    val upcoming get() = (listOf(current) + List(sides.size * 2) { sideAt(turn + 1 + it) }).distinct()
 
-    fun memberOf(side: Int) = sides[side].members.let { it[(turn / sides.size) % it.size] }
+    /** Las fichas del equipo de [side], con ella. */
+    fun mates(side: Int) = sides.indices.filter { sides[it].team == sides[side].team }
 
-    /** Quienes se llevan el premio final [bonus]. Si nadie ha hecho nada para ganarlo, nadie. */
+    /** Quién habla por su equipo en esta ronda. Se van turnando. */
+    fun speaker(side: Int, skip: Set<Int> = emptySet()) = mates(side).let { all -> all.filter { sides[it].player !in skip }.ifEmpty { all } }.let { it[(round - 1) % it.size] }
+
+    /** Quienes se llevan el premio final [bonus], una ficha de cada equipo. Si nadie ha hecho nada para ganarlo, nadie. */
     fun winnersOf(bonus: Bonus): List<Int> {
-        val best = sides.maxOf(bonus.score)
-        return if (best == 0) emptyList() else sides.indices.filter { bonus.score(sides[it]) == best }
+        val scores = heads.associateWith { head -> mates(head).map { bonus.score(sides[it]) }.average() }
+        val best = scores.values.max()
+        return if (best == 0.0) emptyList() else scores.filterValues { it == best }.keys.toList()
     }
 
-    internal fun change(side: Int, block: Side.() -> Side) = copy(sides = sides.mapIndexed { i, it -> if (i == side) it.block() else it })
+    /** Cambia la ficha [side]. Lo que entra o sale de la bolsa se apunta en todo el equipo. */
+    internal fun change(side: Int, block: Side.() -> Side): Esmorga {
+        val changed = sides[side].block()
+        return copy(sides = sides.mapIndexed { i, it -> if (i == side) changed else if (it.team == changed.team) it.copy(coins = changed.coins, stars = changed.stars, wins = changed.wins) else it })
+    }
+
+    /** Lo mismo, una a una, con las fichas de [who]. */
+    internal fun changeAll(who: List<Int>, block: Side.() -> Side) = who.fold(this) { game, it -> game.change(it, block) }
     internal fun note(line: Phrase, who: List<Int> = emptyList(), amount: Int = 0) = copy(notes = notes + Note(line, who, amount))
 
-    /** Pasa castañas de un bando a otro, hasta donde lleguen. */
+    /** Pasa castañas de una bolsa a otra, hasta donde lleguen. */
     internal fun pay(from: Int, to: Int, amount: Int): Esmorga {
         val paid = amount.coerceAtMost(sides[from].coins)
         return change(from) { earn(-paid) }.change(to) { earn(paid) }
     }
 
-    /** Un rival le hace algo malo a [target], si no lleva una ristra de ajos. */
-    internal fun attack(target: Int, block: Esmorga.() -> Esmorga): Esmorga =
-        if (Item.GARLIC in sides[target].items) change(target) { copy(items = items - Item.GARLIC) }.note(Phrase.SHIELDED, listOf(target)) else block()
-
-    private fun isRival(side: Int) = side in sides.indices && side != current
+    /** Un rival le hace algo malo a [target], si no lleva una ristra de ajos. De la [bag] común, los ajos de cualquiera del equipo la protegen. */
+    internal fun attack(target: Int, bag: Boolean = false, block: Esmorga.() -> Esmorga): Esmorga {
+        val shield = (if (bag) listOf(target) + mates(target) else listOf(target)).find { Item.GARLIC in sides[it].items } ?: return block()
+        return change(shield) { copy(items = items - Item.GARLIC) }.note(Phrase.SHIELDED, listOf(shield))
+    }
 
     /** [games] son los minijuegos con los que se juega. */
     fun act(action: JSONObject, games: List<Game>, random: Random = Random): Esmorga = when (phase) {
         Phase.TURN -> prepare(action, random)
         Phase.MOVE -> if (ends(action)) arrive(random) else this
         Phase.PRIZE -> if (ends(action)) resume(random) else this
-        Phase.EVENT -> if (ends(action)) fresh() else this
+        Phase.EVENT -> if (ends(action)) fresh().helped() else this
         Phase.FORK -> choosePath(action, random)
         // Se dice a qué se contesta, para que un toque de más no responda a la pregunta siguiente.
         Phase.ASK -> if (action.optString("ask") == asking?.name) answer(action.optInt("pick", -1), action.optInt("rival", -1), random) else this
         Phase.LAND -> when (tile) {
             Tile.DUEL -> {
                 val target = action.optInt("rival", -1)
-                if (isRival(target)) copy(phase = Phase.DUEL, rival = target, played = played + 1) else this
+                if (target in rivals) copy(phase = Phase.DUEL, rival = target, played = played + 1) else this
             }
             Tile.QUIZ -> if (action.has("play")) copy(phase = Phase.QUIZ, played = played + 1) else this
             else -> if (action.has("next")) endTurn(games, random) else this
@@ -316,7 +349,7 @@ data class Esmorga(
             Item.LIQUEUR -> spent.roll(2, random)
             Item.STAFF -> spent.go(listOf(value), value, random)
             Item.COWS -> spent.attack(target) { change(target) { copy(limit = COW_FACES) }.note(Phrase.COWS, listOf(target)) }
-            Item.GULL -> spent.attack(target) { pay(target, current, ROB_COINS).note(Phrase.ROBBED, listOf(target), ROB_COINS.coerceAtMost(sides[target].coins)) }
+            Item.GULL -> spent.attack(target, bag = true) { pay(target, current, ROB_COINS).note(Phrase.ROBBED, listOf(target), ROB_COINS.coerceAtMost(sides[target].coins)) }
             Item.GORSE -> spent.copy(traps = traps + Trap(side.square, current)).note(Phrase.TRAP_SET)
             Item.TRACTOR -> spent.drive().note(Phrase.TRACTOR)
             // Unos pican y otros no.
@@ -372,9 +405,9 @@ data class Esmorga(
         for (passed in path) {
             if (passed == EsmorgaMap.START && !leap) game = game.change(current) { earn(START_PASS_COINS) }.note(Phrase.START, amount = START_PASS_COINS)
             if (passed in stars && game.side.coins < starPrice(passed)) game = game.note(Phrase.POOR, amount = starPrice(passed))
-            val trap = game.traps.find { it.spot == passed && it.side != current } ?: continue
+            val trap = game.traps.find { it.spot == passed && it.side in rivals } ?: continue
             val paid = TRAP_COINS.coerceAtMost(game.side.coins)
-            game = game.copy(traps = game.traps - trap).attack(current) { pay(current, trap.side, TRAP_COINS).note(Phrase.TRAPPED, listOf(trap.side), paid) }
+            game = game.copy(traps = game.traps - trap).attack(current, bag = true) { pay(current, trap.side, TRAP_COINS).note(Phrase.TRAPPED, listOf(trap.side), paid) }
         }
         game = game.passCoca()
         // Tras pincharse con un toxo puede que ya no llegue el dinero.
@@ -439,8 +472,8 @@ data class Esmorga(
     fun surprised(surprise: Surprise): Esmorga {
         val base = copy(surprise = surprise)
         return when (surprise) {
-            Surprise.RAIN -> base.copy(sides = sides.map { it.earn(TILE_COINS) })
-            Surprise.TAX -> rivals.maxBy { sides[it].coins }.let { base.copy(rival = it).pay(it, current, TILE_COINS) }
+            Surprise.RAIN -> base.changeAll(heads) { earn(TILE_COINS) }
+            Surprise.TAX -> rivalHeads.maxBy { sides[it].coins }.let { base.copy(rival = it).pay(it, current, TILE_COINS) }
             Surprise.TRACTOR -> base.drive()
         }
     }
@@ -448,26 +481,24 @@ data class Esmorga(
     /** Termina el minijuego. [coins] son las castañas que se ha ganado cada persona. */
     fun finishGame(coins: List<Int>): Esmorga {
         if (phase != Phase.MINI) return this
-        // Con equipos desiguales, en los grandes solo cuentan los mejores, para que nadie gane más por ser más gente.
-        val counted = sides.minOf { it.members.size }
-        val gains = sides.map { side ->
-            val earned = side.members.map(coins::get)
-            val total = if (this.game == Game.BOMBA) earned.min() else earned.sortedDescending().take(counted).sum()
-            total.coerceAtMost(MAX_PRIZE) * factor
+        // Por equipos se compara la media, para que dé igual cuántos sean, y el que gana se lleva el premio. Si empatan, lo reparten.
+        val scores = sides.indices.map { side -> mates(side).map { coins[sides[it].player] }.average() }
+        val best = scores.max()
+        val winners = heads.filter { best > 0 && scores[it] == best }
+        val gains = scores.map { score ->
+            if (!teams) score.toInt().coerceAtMost(MAX_PRIZE) * factor else if (best > 0 && score == best) MAX_PRIZE * factor / winners.size else 0
         }
-        val best = gains.max()
-        val someoneWins = best > 0 && gains.any { it < best }
-        return reward(gains).let { game -> game.copy(sides = game.sides.mapIndexed { i, it -> if (someoneWins && gains[i] == best) it.copy(wins = it.wins + 1) else it }) }
+        return reward(gains).changeAll(if (winners.size < heads.size) winners else emptyList()) { copy(wins = wins + 1) }
     }
 
     /** Sin [rivalWins], nadie ha llegado a jugarlo. */
     fun finishDuel(rivalWins: Boolean?): Esmorga {
         if (phase != Phase.DUEL) return this
         if (rivalWins == null) return reward(sides.map { 0 })
-        val (winner, loser) = if (rivalWins) rival to current else current to rival
-        val bet = DUEL_COINS.coerceAtMost(sides[loser].coins)
+        val (winner, loser) = (if (rivalWins) rival to current else current to rival).let { (winner, loser) -> mates(winner) to mates(loser) }
+        val bet = DUEL_COINS.coerceAtMost(sides[loser.first()].coins)
         // Si quien pierde no tiene nada, el premio lo pone la banca.
-        return reward(sides.indices.map { if (it == winner) bet.coerceAtLeast(TILE_COINS) else if (it == loser) -bet else 0 })
+        return reward(sides.indices.map { if (it in winner) bet.coerceAtLeast(TILE_COINS) else if (it in loser) -bet else 0 })
     }
 
     /** Fallar la pregunta no quita nada. */
@@ -476,35 +507,43 @@ data class Esmorga(
         return change(current) { if (hit) earn(QUIZ_PRIZE) else this }.copy(phase = Phase.REWARD, hit = hit)
     }
 
-    private fun reward(gains: List<Int>) = copy(phase = Phase.REWARD, gains = gains, sides = sides.mapIndexed { i, it -> it.earn(gains[i]) })
+    /** [gains] es lo que cobra o pierde la bolsa de cada ficha. */
+    private fun reward(gains: List<Int>) = heads.fold(copy(phase = Phase.REWARD, gains = gains)) { game, it -> game.change(it) { earn(gains[it]) } }
 
     private fun fresh() = copy(phase = Phase.TURN, dice = emptyList(), left = 0, path = emptyList(), used = false, once = false, notes = emptyList(), surprise = null, rival = -1)
 
     private fun endTurn(games: List<Game>, random: Random): Esmorga {
         val next = fresh()
-        if ((turn + 1) % sides.size != 0) return next.copy(turn = turn + 1, current = current + 1)
+        if ((turn + 1) % sides.size != 0) return next.copy(turn = turn + 1, current = sideAt(turn + 1))
         // Elige el juego quien va último, para que pueda remontar. El de la ronda anterior no se repite si hay más.
         val pool = games.filter { it != game || games.size < 3 }
-        return next.copy(phase = Phase.GAME, current = lasts(1).single(), tile = null, game = null, choices = pool.shuffled(random).take(2))
+        return next.copy(phase = Phase.GAME, current = speaker(lasts(1).single()), tile = null, game = null, choices = pool.shuffled(random).take(2))
     }
 
     private fun endRound(random: Random): Esmorga {
         val next = fresh().copy(choices = emptyList())
         if (isLastRound) return next.award(if (bonus) Bonus.entries.filter { winnersOf(it).isNotEmpty() } else emptyList())
-        val changed = next.roundPasses(random).copy(turn = turn + 1, current = 0, moved = false, chest = true).let {
+        val changed = next.roundPasses(random).copy(turn = turn + 1, current = sideAt(turn + 1), moved = false, chest = true).let {
             if (it.isLastRound) it.note(Phrase.LAST_ROUND).addStar(random) else it
         }
-        return if (changed.notes.isEmpty()) changed else changed.copy(phase = Phase.EVENT, moves = moves + 1)
+        return if (changed.notes.isEmpty()) changed.helped() else changed.copy(phase = Phase.EVENT, moves = moves + 1)
     }
+
+    /** Lo que recibe al empezar cada ronda un equipo con menos gente que otro, porque también tira menos veces. */
+    fun helpFor(side: Int): Int {
+        val most = heads.maxOf { mates(it).size }
+        return (HELP_COINS * (most - mates(side).size) + most / 2) / most
+    }
+
+    internal fun helped() = heads.filter { helpFor(it) > 0 }.fold(this) { game, it -> game.change(it) { earn(helpFor(it)) }.note(Phrase.FEWER, listOf(it), helpFor(it)) }
 
     /** Reparte el primero de los premios finales que quedan en [left], que es el que se enseña. */
     private fun award(left: List<Bonus>): Esmorga {
         val winners = left.firstOrNull()?.let(::winnersOf).orEmpty()
         return copy(
-            sides = sides.mapIndexed { i, it -> if (i in winners) it.copy(stars = it.stars + 1) else it },
             bonuses = left,
             phase = if (left.isEmpty()) Phase.END else Phase.BONUS,
-        )
+        ).changeAll(winners) { copy(stars = stars + 1) }
     }
 
     private companion object {
@@ -513,25 +552,34 @@ data class Esmorga(
 
         /** A cuántos pasos, como poco, sale una vieira de otra. */
         const val STAR_GAP = 5
+
+        /** Con cuánto se compensa a los equipos pequeños. Sale de simular miles de partidas de 3 contra 2 y de 4 contra 3. */
+        const val HELP_COINS = 16
         val standing: Comparator<Side> = compareBy({ it.stars }, { it.coins })
     }
 }
 
 internal fun Side.earn(amount: Int) = copy(coins = (coins + amount).coerceAtLeast(0))
 
-/** Reparte a las personas en equipos según el orden en que se sientan. */
-fun esmorgaSides(players: Int, teams: Int): List<List<Int>> =
-    if (teams < 2) List(players) { listOf(it) } else List(teams) { team -> (0 until players).filter { it % teams == team } }
+/** Reparte a las personas en [teams] equipos según el orden en que se sientan. */
+fun esmorgaTeamsOf(players: Int, teams: Int): List<List<Int>> = List(teams) { team -> (0 until players).filter { it % teams == team } }
+
+/** Las fichas en el orden en que juegan: al azar o, por equipos, alternándolos todo lo que se pueda. */
+private fun seated(players: Int, teams: Int, random: Random): List<Side> {
+    if (teams < 2) return List(players) { Side(it) }.shuffled(random)
+    return esmorgaTeamsOf(players, teams).mapIndexed { team, members -> members.shuffled(random).map { Side(it, team = team) } }.shuffled(random)
+        .flatMap { members -> members.mapIndexed { i, it -> (i + 0.5f) / members.size to it } }.sortedBy { it.first }.map { it.second }
+}
 
 fun startEsmorga(names: List<String>, options: EsmorgaOptions, random: Random = Random): Esmorga {
     val land = options.land ?: Land.entries.random(random)
-    val start = Esmorga(names, esmorgaSides(names.size, options.teams).map { Side(it) }.shuffled(random), land, land.map.board(random), options.rounds, options.bonus, stars = emptyList()).settled(random)
-    return (start.stars.size until if (start.sides.size < MANY_SIDES) STARS else STARS + 1).fold(start) { game, _ -> game.addStar(random) }
+    val start = Esmorga(names, seated(names.size, options.teams, random), land, land.map.board(random), options.rounds, options.bonus, stars = emptyList()).settled(random)
+    return (start.stars.size until if (start.sides.size < MANY_SIDES) STARS else STARS + 1).fold(start) { game, _ -> game.addStar(random) }.helped()
 }
 
 fun Esmorga.toJson(): JSONObject = JSONObject()
     .put("names", JSONArray(names)).put("rounds", rounds).put("bonus", bonus).put("stars", JSONArray(stars)).put("land", land.name).put("level", level).put("pots", JSONArray(pots))
-    .put("moved", moved).put("chest", chest).put("turn", turn).put("current", current).put("phase", phase.name).put("dice", JSONArray(dice)).put("left", left).put("path", JSONArray(path))
+    .put("moved", moved).put("chest", chest).put("turn", turn).put("current", current).put("upcoming", JSONArray(upcoming)).put("phase", phase.name).put("dice", JSONArray(dice)).put("left", left).put("path", JSONArray(path))
     .put("rolling", rolling).put("leap", leap).put("moves", moves).put("used", used).put("once", once).put("asking", asking?.name.orEmpty()).put("shop", JSONArray(shop.map { it.name }))
     .put("traps", JSONArray(traps.map { JSONObject().put("spot", it.spot).put("side", it.side) }))
     .put("notes", JSONArray(notes.map { JSONObject().put("line", it.line.name).put("who", JSONArray(it.who)).put("amount", it.amount) }))
@@ -542,7 +590,7 @@ fun Esmorga.toJson(): JSONObject = JSONObject()
         "sides",
         JSONArray(
             sides.map {
-                JSONObject().put("members", JSONArray(it.members)).put("coins", it.coins).put("stars", it.stars).put("square", it.square)
+                JSONObject().put("player", it.player).put("team", it.team).put("coins", it.coins).put("stars", it.stars).put("square", it.square)
                     .put("items", JSONArray(it.items.map(Item::name))).put("wins", it.wins).put("steps", it.steps).put("limit", it.limit)
             },
         ),
@@ -552,7 +600,7 @@ fun esmorgaFromJson(json: JSONObject) = Esmorga(
     names = json.getJSONArray("names").strings(),
     sides = json.getJSONArray("sides").objects().map {
         Side(
-            it.getJSONArray("members").ints(),
+            it.getInt("player"),
             it.getInt("coins"),
             it.getInt("stars"),
             it.getInt("square"),
@@ -560,6 +608,7 @@ fun esmorgaFromJson(json: JSONObject) = Esmorga(
             it.getInt("wins"),
             it.getInt("steps"),
             it.getInt("limit"),
+            it.getInt("team"),
         )
     },
     land = Land.valueOf(json.getString("land")),

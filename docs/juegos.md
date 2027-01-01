@@ -26,9 +26,9 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
   | As termas de Ourense | En una poza se ganan 2 castañas por paso sobrante, hasta 8. | A avoa da 4 castañas, pero la próxima tirada no pasa de 5. |
   | A Coca de Redondela | Despierta, cobra 4 a todo el que pasa. Dormida, el primero se lleva su cofre. | La propia Coca, que no negocia. |
 
-- **Personajes.** Cada persona o equipo va con su personaje. La cámara se acerca y lo sigue mientras salta de casilla en casilla. En «Ver el mapa» se puede tocar una zona para acercarla, pellizcar o arrastrar. Al cerrar se vuelve al personaje.
+- **Personajes.** Cada persona va con su personaje. Por equipos, lleva a los pies el color del suyo. La cámara se acerca y lo sigue mientras salta de casilla en casilla. En «Ver el mapa» se puede tocar una zona para acercarla, pellizcar o arrastrar. Al cerrar se vuelve al personaje.
 - **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo qué casillas vienen y a cuántas queda la vieira por cada uno.
-- **Vieiras.** Siempre hay dos en el mapa, tres si son siete bandos o más, y una más en la última ronda. Cuestan 12 castañas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las castañas desempatan.
+- **Vieiras.** Siempre hay dos en el mapa, tres si son siete personas o más, y una más en la última ronda. Cuestan 12 castañas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las castañas desempatan.
 - **Furancho.** Basta con pasar por él. Se llevan hasta tres objetos: licor café (dos dados), bastón de peregrino (elegir el número), frisonas (un rival tira hasta 3), gaviota (robar 8 castañas), toxo (una trampa), ristra de ajos (protege), tractor (hasta la vieira) y pimientos de Padrón (4 pasos más o la mitad).
 - **Tratos.** Nadie castiga por no querer nada: se paga por el favor o se sigue el camino.
 - **Arca.** Da 9 castañas a quien se plante en ella y se vuelve a llenar en cada ronda.
@@ -45,9 +45,14 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
   - En Sintonía con varios móviles hay 75 segundos para dar la pista y 30 para colocar y fijar la aguja. En Garabato, cada móvil puede acercar la hoja hasta cuatro veces. Al marcar un acierto oral se cierra la palabra y se conservan los aciertos escritos anteriores. Si el primer acierto es oral, quien dibuja recibe 4 castañas y quien acierta, 3 en individual.
   - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 castañas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
   - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Tutti frutti y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
-  - Por equipos, solo adivina el equipo de quien explica o dibuja, y no salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Tutti frutti, las protestas cuentan por equipos.
-  - Si un equipo tiene más gente, en cada minijuego solo se suman los mejores resultados de tantas personas como haya en el equipo más pequeño.
+  - Por equipos, los juegos con un protagonista se juegan una vez por equipo, con palabras distintas y el mismo tiempo, y solo adivina el suyo. Quien habla por su equipo va cambiando, y también qué equipo empieza. No salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Tutti frutti, las protestas cuentan por equipos.
+  - Por equipos se compara la media por persona. El mejor se lleva un premio fijo de 10 castañas, y los empates lo reparten. Con bots, los juegos con un protagonista solo salen si hay al menos dos personas en cada equipo.
   - Pista única queda fuera del tablero, porque a quien escribe las pistas le conviene que no se acierte.
+- **Equipos.** Cada persona mueve su ficha y tiene sus objetos, y el equipo comparte castañas y vieiras.
+  - Los equipos se alternan. Si uno tiene más gente, alguna vez juega dos veces seguidas, y cada ronda se empieza una ficha después para que no sea siempre en el mismo momento.
+  - Un equipo con menos gente recibe castañas al empezar cada ronda, porque tira menos veces: 5 si son dos contra tres y 4 si son tres contra cuatro. Simulando partidas con la misma suerte en los minijuegos, gana más o menos la mitad.
+  - No se puede robar, retar ni pinchar a un compañero. Contra la bolsa sirven los ajos de cualquiera del equipo.
+  - El premio por andar más casillas compara la media por persona.
 - **Final.** La última ronda da el doble de castañas. Después se reparten dos vieiras de premio, por ganar minijuegos y por andar más casillas, que se pueden desactivar.
 
 Los precios y las reglas de cada mapa salen de simular miles de partidas. Quien decide con cabeza en el mapa gana claramente más que quien juega al azar, aunque los minijuegos salgan igual para todos. `EsmorgaTest` lo comprueba.

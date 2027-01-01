@@ -66,7 +66,7 @@ class TablesTest {
             val choice = choices(game.view(player), random).randomOrNull(random)
             when {
                 choice != null && random.nextInt(8) > 0 -> game.act(player, choice)
-                random.nextInt(60) == 0 && game.view(0).optBoolean("force") -> game.act(0, act("force" to true))
+                random.nextInt(60) == 0 && game.pending.isNotEmpty() -> game.act(0, act("force" to true))
                 else -> game.tick()
             }
         }

@@ -331,7 +331,7 @@ fun AlertDialog(
         val colors = LocalMenuColors.current
         MaterialTheme(colors, typography = MaterialTheme.typography) {
             CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
-                Column(modifier.widthIn(max = 420.dp).fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(modifier.onTouch(LocalHere.current).widthIn(max = 420.dp).fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     // Quien lo cuenta asoma por encima del cartel.
                     if (shown.isNotEmpty()) PixelIcon(shown, 84.dp, Modifier.offset(y = 9.dp))
                     Column(Modifier.weight(1f, fill = false).fillMaxWidth().cartel(colors.surfaceContainer, 22.dp, 7.dp, colors.outlineVariant).padding(18.dp, 16.dp), Arrangement.spacedBy(12.dp)) {
@@ -432,7 +432,7 @@ fun OutlinedTextField(
     minLines: Int = 1,
     shape: Shape? = null,
 ) = CompositionLocalProvider(LocalOnScene provides false) {
-    val onWrite = LocalOnWrite.current
+    val here = LocalHere.current
     val scheme = MaterialTheme.colorScheme
     val light = !scheme.isNight
     val face = if (light) Color.White else NocheHonda
@@ -443,7 +443,7 @@ fun OutlinedTextField(
     BasicTextField(
         value,
         {
-            onWrite()
+            here()
             onValueChange(it)
         },
         modifier.semantics(mergeDescendants = true) {}.defaultMinSize(minWidth = 120.dp, minHeight = 58.dp), enabled, readOnly, textStyle.copy(color = scheme.onSurface),

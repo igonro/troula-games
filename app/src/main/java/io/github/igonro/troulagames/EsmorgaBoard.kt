@@ -48,22 +48,29 @@ fun sideColor(side: Int) = SideColors[side]
 
 val SideCount = SideColors.size
 
-@Composable
-fun Esmorga.sideName(side: Int) = if (teams) teamName(side) else names[sides[side].members.single()]
+fun Esmorga.personName(side: Int) = names[sides[side].player]
 
-/** Marcador con la ficha de los bandos de [only]. [gains] son las monedas que acaba de ganar o perder cada uno, y entonces van por ellas. */
+/** De quién es la bolsa de la ficha [side]: su equipo o, si no hay, la propia persona. */
 @Composable
-fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false, only: List<Int> = game.sides.indices.toList()) {
+fun Esmorga.sideName(side: Int) = if (teams) teamName(sides[side].team) else personName(side)
+
+/** El color de una ficha. Por equipos, todas las del mismo llevan el suyo. */
+private fun Esmorga.seatOf(side: Int) = if (teams) sides[side].team else side
+fun Esmorga.colorOf(side: Int) = sideColor(seatOf(side))
+
+/** Marcador de las bolsas de [only]. [gains] son las monedas que acaba de ganar o perder cada uno, y entonces van por ellas. */
+@Composable
+fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false, only: List<Int> = game.heads) {
     val people = only.sortedBy { if (gains != null) -gains[it] else if (podium || game.sides.size > 4) game.placeOf(it) else 0 }.map { index ->
         val side = game.sides[index]
-        val name = if (game.teams) side.members.joinToString(" + ") { game.names[it] } else game.sideName(index)
-        Standing(name, "🐚${side.stars} 🌰${side.coins}", if (podium) game.placeOf(index) else 0, index, gain = gains?.get(index) ?: 0)
+        val name = if (game.teams) game.mates(index).joinToString(" + ") { game.personName(it) } else game.sideName(index)
+        Standing(name, "🐚${side.stars} 🌰${side.coins}", if (podium) game.placeOf(index) else 0, game.seatOf(index), gain = gains?.get(index) ?: 0)
     }
     Scores(ScreenBuilder().apply { scores("", people, podium, limit = if (podium) 3 else 4) }.build().getJSONArray("ui").getJSONObject(0), "esmorga")
 }
 
 /**
- * Cómo va cada uno, en la cabecera. Si son muchos, primero quien tiene el turno y después a quiénes les toca, para que estén atentos.
+ * Cómo va cada uno o cada equipo, en la cabecera. Si son muchos, primero quien tiene el turno y después a quiénes les toca, para que estén atentos.
  * Al tocarlo se ven todos.
  */
 @Composable
@@ -73,18 +80,19 @@ fun RowScope.SideBar(game: Esmorga) {
     val more = stringResource(R.string.esmorga_see_all)
     BoxWithConstraints(Modifier.weight(1f).clip(ChipShape).clickable(onClickLabel = more, role = Role.Button) { open = true }) {
         val scale = LocalDensity.current.fontScale
+        val all = game.heads
         // En cada ficha caben la cara, los márgenes y tres cifras junto al icono.
-        val compact = maxWidth >= (132 + 126 * scale).dp && game.sides.size >= 3 && game.sides.size != 4
+        val compact = maxWidth >= (132 + 126 * scale).dp && all.size >= 3 && all.size != 4
         val columns = if (compact) 3 else 2
         val limit = columns * 2
-        val order = if (game.sides.size <= limit) game.sides.indices.toList() else game.upcoming.take(limit - 1) + -1
+        val order = if (all.size <= limit) all else game.upcoming.take(limit - 1) + -1
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             order.chunked(columns).forEach { row ->
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(3.dp), Alignment.CenterVertically) {
                     row.forEach { index ->
                         if (index >= 0) SideChip(game, index, Modifier.weight(1f), compact)
                         else Box(Modifier.weight(1f).background(Color(0xFF4A3A8C), ChipShape).height(40.dp).semantics { contentDescription = more }, Alignment.Center) {
-                            Text("+${game.sides.size - limit + 1}", color = Color.White, fontWeight = FontWeight.Bold)
+                            Text("+${all.size - limit + 1}", color = Color.White, fontWeight = FontWeight.Bold)
                         }
                     }
                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -100,17 +108,18 @@ private val ChipShape = RoundedCornerShape(11.dp)
 private fun SideChip(game: Esmorga, index: Int, modifier: Modifier, compact: Boolean) {
     val side = game.sides[index]
     val says = sideSays(game, index)
-    val turn = index == game.current
+    val turn = side.team == game.side.team
     Row(
         modifier.clearAndSetSemantics { contentDescription = says }
             .padding(vertical = 1.dp)
             .background(if (turn) Color(0xFF4A3A8C) else Color(0xFF1C1440), ChipShape)
-            .then(if (turn) Modifier.border(2.dp, sideColor(index), ChipShape) else Modifier)
+            .then(if (turn) Modifier.border(2.dp, game.colorOf(index), ChipShape) else Modifier)
             .padding(start = 4.dp, top = 3.dp, bottom = 3.dp),
         Arrangement.spacedBy(3.dp),
         Alignment.CenterVertically,
     ) {
-        Face(portraitOf(game.names[side.members.first()]), sideColor(index), if (compact) 30.dp else 36.dp)
+        // De un equipo sale quien juega o, si no le toca, el siguiente.
+        Face(portraitOf(game.personName(if (game.teams) game.upcoming.first { game.sides[it].team == side.team } else index)), game.colorOf(index), if (compact) 30.dp else 36.dp)
         val size = if (compact) 14.sp else 17.sp
         Column(Modifier.weight(1f)) {
             listOf("🐚${side.stars}", "🌰${side.coins}").forEach { PixelText(it, color = Color.White, fontSize = size, lineHeight = size * 1.25f, fontWeight = FontWeight.Bold, softWrap = false) }
@@ -121,7 +130,8 @@ private fun SideChip(game: Esmorga, index: Int, modifier: Modifier, compact: Boo
 @Composable
 private fun sideSays(game: Esmorga, index: Int): String {
     val side = game.sides[index]
-    return "${game.placeOf(index)}.º ${game.sideName(index)}, 🐚 ${side.stars}, 🌰 ${side.coins}. " + side.items.map { stringResource(it.title) }.joinToString(", ")
+    val name = if (game.teams) game.mates(index).joinToString(", ", "${game.sideName(index)}, ") { game.personName(it) } else game.sideName(index)
+    return "${game.placeOf(index)}.º $name, 🐚 ${side.stars}, 🌰 ${side.coins}. " + game.mates(index).flatMap { game.sides[it].items }.map { stringResource(it.title) }.joinToString(", ")
 }
 
 /** Todos, en el orden en que les toca, con su puesto, lo que tienen y sus objetos. */
@@ -141,9 +151,9 @@ private fun SidesDialog(game: Esmorga, onClose: () -> Unit) = AlertDialog(
                     Arrangement.spacedBy(8.dp),
                     Alignment.CenterVertically,
                 ) {
-                    Face(portraitOf(game.names[side.members.first()]), sideColor(index), 34.dp)
+                    Face(portraitOf(game.personName(index)), game.colorOf(index), 34.dp)
                     Column(Modifier.weight(1f)) {
-                        Text(game.sideName(index), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
+                        Text(game.personName(index), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
                         PixelText("🐚${side.stars}  🌰${side.coins}  " + side.items.joinToString(" ") { it.icon }, maxLines = 1, style = MaterialTheme.typography.bodyMedium)
                     }
                     Place(game.placeOf(index))

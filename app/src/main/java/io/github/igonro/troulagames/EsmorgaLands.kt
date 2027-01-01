@@ -43,7 +43,7 @@ private const val LUPA_LEVELS = 2
 private const val GRANDMA_COINS = 4
 private const val GRANDMA_FACES = 5
 
-/** Todo lo que se cuenta en el mapa. El primer hueco son los bandos de los que habla; el segundo y el tercero, castañas o pasos. */
+/** Todo lo que se cuenta en el mapa. El primer hueco son las fichas de las que habla; el segundo y el tercero, castañas o pasos. */
 enum class Phrase(@param:StringRes val text: Int) {
     // Lo que pasa en un turno.
     START(R.string.event_start),
@@ -83,6 +83,7 @@ enum class Phrase(@param:StringRes val text: Int) {
     RAN(R.string.event_ran),
     BLESSED(R.string.event_blessed),
     FED(R.string.event_fed),
+    FEWER(R.string.event_fewer),
 
     // Lo que hace el mapa al acabar la ronda.
     TIDE(R.string.round_tide),
@@ -131,6 +132,9 @@ enum class Phrase(@param:StringRes val text: Int) {
     NEXT_CROSS(R.string.pick_next_cross),
     EAT(R.string.pick_eat),
 }
+
+/** Lo que es cosa de la bolsa: por equipos, se dice el nombre del equipo y no el de la persona. */
+val BagPhrases = setOf(Phrase.ROBBED, Phrase.STAR_STOLEN, Phrase.APALPADOR, Phrase.FEWER, Phrase.CURSE, Phrase.CURSE_STAR)
 
 private val Capes = listOf(Phrase.CAPE_0, Phrase.CAPE_1, Phrase.CAPE_2)
 
@@ -249,8 +253,8 @@ private fun Esmorga.deals(): List<Option> {
         Option(line, icon, price, amount, enabled = side.coins >= price && targets.isNotEmpty(), rivals = targets)
     return when (deal) {
         Deal.MEIGA -> listOf(
-            against(Phrase.CURSE, rivals.filter { sides[it].coins > 0 }, icon = "ui.castana", amount = MEIGA_COINS),
-            against(Phrase.CURSE_STAR, rivals.filter { sides[it].stars > 0 }, MEIGA_STAR_PRICE, "ui.vieira"),
+            against(Phrase.CURSE, rivalHeads.filter { sides[it].coins > 0 }, icon = "ui.castana", amount = MEIGA_COINS),
+            against(Phrase.CURSE_STAR, rivalHeads.filter { sides[it].stars > 0 }, MEIGA_STAR_PRICE, "ui.vieira"),
         )
         Deal.MARUXAINA -> listOf(against(Phrase.BEACH, rivals.filter { map.spots[sides[it].square].zone != "praia" }, amount = TIDE_COINS))
         Deal.MARISCADORA -> listOf(option(Phrase.CROSS_SEA, "ui.barco"))
@@ -274,8 +278,8 @@ internal fun Esmorga.settle(option: Option, target: Int, random: Random): Esmorg
     val here = side.square
     return when (option.line) {
         Phrase.PLANT -> plant(random)
-        Phrase.CURSE -> attack(target) { pay(target, current, MEIGA_COINS).note(Phrase.ROBBED, listOf(target), MEIGA_COINS.coerceAtMost(sides[target].coins)) }.resume(random)
-        Phrase.CURSE_STAR -> attack(target) { change(target) { copy(stars = stars - 1) }.change(current) { copy(stars = stars + 1) }.show(Phrase.STAR_STOLEN, listOf(target)) }
+        Phrase.CURSE -> attack(target, bag = true) { pay(target, current, MEIGA_COINS).note(Phrase.ROBBED, listOf(target), MEIGA_COINS.coerceAtMost(sides[target].coins)) }.resume(random)
+        Phrase.CURSE_STAR -> attack(target, bag = true) { change(target) { copy(stars = stars - 1) }.change(current) { copy(stars = stars + 1) }.show(Phrase.STAR_STOLEN, listOf(target)) }
             // Con una ristra de ajos no hay nada que celebrar.
             .let { if (it.phase == Esmorga.Phase.PRIZE) it else it.resume(random) }
         Phrase.BEACH -> shove(target, map.beside(sides[target].square, map.zone("praia")), Phrase.TO_BEACH).resume(random)
@@ -352,8 +356,8 @@ internal fun Esmorga.roundPasses(random: Random): Esmorga {
         else -> this
     }
     if (!isBigRound) return changed
-    val helped = lasts(if (sides.size >= 7) 2 else 1)
-    return changed.copy(sides = changed.sides.mapIndexed { i, it -> if (i in helped) it.earn(APALPADOR_COINS) else it }).note(Phrase.APALPADOR, helped, APALPADOR_COINS)
+    val helped = lasts(if (heads.size >= 7) 2 else 1)
+    return changed.changeAll(helped) { earn(APALPADOR_COINS) }.note(Phrase.APALPADOR, helped, APALPADOR_COINS)
 }
 
 private fun Esmorga.within(zone: String) = sides.indices.filter { map.spots[sides[it].square].zone == zone }
@@ -363,25 +367,25 @@ private fun Esmorga.tide(): Esmorga {
     val wet = within("praia")
     val dry = map.spots.indices.filter { map.spots[it].zone != "praia" }
     return if (wet.isEmpty()) note(Phrase.TIDE_EMPTY) else {
-        copy(sides = sides.mapIndexed { i, it -> if (i in wet) it.earn(-TIDE_COINS).copy(square = map.way(it.square, dry).last()) else it }).note(Phrase.TIDE, wet, TIDE_COINS)
+        changeAll(wet) { earn(-TIDE_COINS).copy(square = map.way(square, dry).last()) }.note(Phrase.TIDE, wet, TIDE_COINS)
     }
 }
 
 private fun Esmorga.river(): Esmorga {
     val afloat = within("rio")
-    return if (afloat.isEmpty()) this else copy(sides = sides.mapIndexed { i, it -> if (i in afloat) it.copy(square = map.ahead(it.square, RIVER_STEPS).last()) else it }).note(Phrase.RIVER, afloat, RIVER_STEPS)
+    return if (afloat.isEmpty()) this else changeAll(afloat) { copy(square = map.ahead(square, RIVER_STEPS).last()) }.note(Phrase.RIVER, afloat, RIVER_STEPS)
 }
 
 private fun Esmorga.flood(): Esmorga {
     val wet = within("canon")
-    return copy(level = 0, sides = sides.mapIndexed { i, it -> if (i in wet) it.earn(-FLOOD_COINS) else it }).note(if (wet.isEmpty()) Phrase.FLOOD_EMPTY else Phrase.FLOOD, wet, FLOOD_COINS)
+    return copy(level = 0).changeAll(wet) { earn(-FLOOD_COINS) }.note(if (wet.isEmpty()) Phrase.FLOOD_EMPTY else Phrase.FLOOD, wet, FLOOD_COINS)
 }
 
 /** La Santa Compaña sigue siempre recto. En un cruceiro o en la salida no puede hacer nada. */
 private fun Esmorga.ghosts(): Esmorga {
     val walk = map.ahead(level, GHOST_STEPS)
     val met = sides.indices.filter { sides[it].square in walk && board[sides[it].square] != Tile.PLACE && sides[it].square != EsmorgaMap.START }
-    return copy(level = walk.last(), path = walk, sides = sides.mapIndexed { i, it -> if (i in met) it.earn(-GHOST_COINS) else it })
+    return copy(level = walk.last(), path = walk).changeAll(met) { earn(-GHOST_COINS) }
         .note(if (met.isEmpty()) Phrase.GHOSTS_EMPTY else Phrase.GHOSTS, met, GHOST_COINS)
 }
 

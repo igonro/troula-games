@@ -610,7 +610,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .chip.me { box-shadow: inset 0 0 0 2px var(--primary); }
 .chip > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.15; }
 .chip b { font-size: 15px; }
-.chip small { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip small { font-size: 13px; max-width: min(220px, 56vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ptoken { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
 .ptoken.me { border: 3px solid var(--primary); }
 .tokened { position: relative; }
@@ -1338,8 +1338,8 @@ function paintAlarm() {
   strip.hidden = !shown
   if (!shown) return
   const { ready, thinking, idle, idles, asks, away, votes, needed, voted } = alarm
-  const text = away ? t.alarm_away : asks && !needed ? t.alarm_asks
-    : idle.length === 1 || idle.length === 2 ? f(t.alarm_idle[idle.length - 1], idle.join(' y '))
+  const text = away ? t.alarm_away : asks ? t.alarm_asks
+    : idle.length === 1 || idle.length === 2 ? f(t.alarm_idle[idle.length - 1], idle.join(/^(I|Hi)/.test(idle[1]) ? ' e ' : ' y '))
       : idles ? plural(t.alarm_idles, idles) : needed ? t.alarm_go : ''
   strip.className = 'alarm' + (away || asks || needed && !voted ? ' soon' : '')
   const [counts, label, go] = strip.children
@@ -1364,7 +1364,7 @@ const here = () => {
   lastHere = performance.now()
   send({ room: 'here' })
 }
-for (const event of ['pointerdown', 'input']) addEventListener(event, here, true)
+for (const event of ['pointerdown', 'input', 'keydown', 'wheel']) addEventListener(event, here, true)
 
 const send = action => { if (socket && socket.readyState === 1) socket.send(JSON.stringify({ act: action })) }
 
@@ -2663,10 +2663,17 @@ function paintIsland(canvas) {
     const opens = turn && game.phase === 'LAND' && has('CHEST')
     const x = placeX + (opens ? 15 * e : turn ? 0 : (order - (group.length - 1) / 2) * 10 * e)
     const y = placeY + (turn ? 3 : group.length > 1 ? -5 - order % 2 * 4 : side.square === game.sides[game.current].square ? -7 : 2) * e
-    const look = lookOf(game.names[turn ? memberOf(game, i) : side.members[0]])
+    const look = lookOf(game.names[side.player])
     thing(y, () => {
       const { mirrored, vehicle, lift } = scene, cheers = turn && game.phase === 'PRIZE' && age > 1.4
       const person = avatarDrawing(look, turn ? scene.view : 'down', cheers ? 'CHEER' : turn && lift > 1.5 ? 'JUMP' : 'STAND')
+      // El color del equipo, a los pies de cada ficha.
+      if (byTeams(game)) for (const [color, half] of [['#2B2036', 12], [sideColor(game, i), 10.5]]) {
+        c.fillStyle = color
+        c.beginPath()
+        c.ellipse(screenX(x), screenY(y), half * e * zoom, half * e * zoom * 0.45, 0, 0, 7)
+        c.fill()
+      }
       if (turn && vehicle) effects.wake(vehicle)
       if (turn && vehicle === 'tractor') {
         const shake = Math.abs(Math.sin(time * 22)) * 0.8
@@ -2692,7 +2699,7 @@ function paintIsland(canvas) {
       if (label) return badge(c, label, Math.max(size * 4, middle + aside * size * 6.5), top + Math.abs(aside) * size * 6, size * 3.4, YELLOW)
       if (game.phase !== 'TURN') return
       const drop = Math.sin(time * 5) * size * 0.5
-      c.fillStyle = party.sides[i]
+      c.fillStyle = sideColor(game, i)
       c.beginPath()
       c.moveTo(middle - size * 1.8, top + drop)
       c.lineTo(middle + size * 1.8, top + drop)
@@ -2780,45 +2787,49 @@ function animate(canvas) {
   requestAnimationFrame(frame)
 }
 
-const teamNames = game => game.sides.some(it => it.members.length > 1)
-const sideName = (game, side) => teamNames(game) ? party.teams[side] : game.names[game.sides[side].members[0]]
-/** A quién le toca. En los equipos se van turnando. */
-const memberOf = (game, side) => { const { members } = game.sides[side]; return members[Math.floor(game.turn / game.sides.length) % members.length] }
+/** Las fichas del equipo de una, con ella, y una de cada equipo. Si no hay equipos, cada uno es el suyo. */
+const mates = (game, side) => game.sides.map((_, i) => i).filter(i => game.sides[i].team === game.sides[side].team)
+const heads = game => game.sides.map((_, i) => i).filter(i => mates(game, i)[0] === i)
+const byTeams = game => heads(game).length < game.sides.length
+const personName = (game, side) => game.names[game.sides[side].player]
+/** De quién es la bolsa: del equipo o, si no hay, de la propia persona. */
+const sideName = (game, side) => byTeams(game) ? party.teams[game.sides[side].team] : personName(game, side)
+const sideColor = (game, side) => party.sides[byTeams(game) ? game.sides[side].team : side]
 
 /** En qué puesto va cada bando. Con empate, varios comparten el mismo. */
-const placeOf = (game, i) => 1 + game.sides.filter(it => it.stars > game.sides[i].stars || it.stars === game.sides[i].stars && it.coins > game.sides[i].coins).length
-/** En qué orden les toca, empezando por quien juega ahora. */
-const upcoming = game => game.sides.map((_, i) => (game.current + i) % game.sides.length)
-const sideSays = (game, i) => `${placeOf(game, i)}.º ${sideName(game, i)}, 🐚 ${game.sides[i].stars}, 🌰 ${game.sides[i].coins}. ${game.sides[i].items.map(it => party.items[it].title).join(', ')}`
-/** Cómo va cada bando, en la cabecera. En dos filas como máximo. Al tocarlo se ven todos. */
+const placeOf = (game, i) => 1 + heads(game).map(it => game.sides[it]).filter(it => it.stars > game.sides[i].stars || it.stars === game.sides[i].stars && it.coins > game.sides[i].coins).length
+const sideSays = (game, i) => `${placeOf(game, i)}.º ${[sideName(game, i), ...byTeams(game) ? mates(game, i).map(it => personName(game, it)) : []].join(', ')}, 🐚 ${game.sides[i].stars}, 🌰 ${game.sides[i].coins}. ${mates(game, i).flatMap(it => game.sides[it].items).map(it => party.items[it].title).join(', ')}`
+/** Cómo va cada uno o cada equipo, en la cabecera. En dos filas como máximo. Al tocarlo se ven todos. */
 function sideBar(game) {
-  const compact = game.sides.length >= 3 && game.sides.length !== 4 && innerWidth >= 224 + 126 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
+  const all = heads(game), compact = all.length >= 3 && all.length !== 4 && innerWidth >= 224 + 126 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
   const columns = compact ? 3 : 2
-  const all = game.sides.map((_, i) => i), shown = all.length > columns * 2 ? upcoming(game).slice(0, columns * 2 - 1) : all
+  const shown = all.length > columns * 2 ? game.upcoming.slice(0, columns * 2 - 1) : all, team = game.sides[game.current].team
+  // De un equipo sale quien juega o, si no le toca, el siguiente.
+  const shownOf = i => byTeams(game) ? game.upcoming.find(it => game.sides[it].team === game.sides[i].team) : i
   return h('button', { class: 'sides', style: `--columns:${columns};--face:${compact ? 30 : 36}px;--points:${compact ? 0.875 : 1.0625}rem`, onclick: () => { peeking = true; render() } }, shown.map(i => h('span', {
-    class: i === game.current ? 'turn' : '', style: `--side:${party.sides[i]}`, role: 'img', 'aria-label': sideSays(game, i),
-  }, face(game.names[game.sides[i].members[0]], party.sides[i]), h('span', null, h('b', null, pixelated('🐚' + game.sides[i].stars)), h('b', null, pixelated('🌰' + game.sides[i].coins))))),
+    class: game.sides[i].team === team ? 'turn' : '', style: `--side:${sideColor(game, i)}`, role: 'img', 'aria-label': sideSays(game, i),
+  }, face(personName(game, shownOf(i)), sideColor(game, i)), h('span', null, h('b', null, pixelated('🐚' + game.sides[i].stars)), h('b', null, pixelated('🌰' + game.sides[i].coins))))),
   shown.length < all.length && h('span', { class: 'rest', 'aria-label': t.esmorga_see_all }, '+' + (all.length - shown.length)))
 }
 /** Todos, en el orden en que les toca, con su puesto, lo que tienen y sus objetos. */
-const sideRows = game => upcoming(game).map((i, order) => h('div', { class: order ? 'siderow' : 'siderow turn', role: 'img', 'aria-label': sideSays(game, i) },
-  face(game.names[game.sides[i].members[0]], party.sides[i]),
-  h('span', null, h('b', null, sideName(game, i)), h('span', null, pixelated(`🐚${game.sides[i].stars}  🌰${game.sides[i].coins}  ${game.sides[i].items.map(it => party.items[it].icon).join(' ')}`))),
+const sideRows = game => game.upcoming.map((i, order) => h('div', { class: order ? 'siderow' : 'siderow turn', role: 'img', 'aria-label': sideSays(game, i) },
+  face(personName(game, i), sideColor(game, i)),
+  h('span', null, h('b', null, personName(game, i)), h('span', null, pixelated(`🐚${game.sides[i].stars}  🌰${game.sides[i].coins}  ${game.sides[i].items.map(it => party.items[it].icon).join(' ')}`))),
   h('i', { class: 'p' + placeOf(game, i) }, placeOf(game, i) + '.º')))
 
-/** Marcador con la ficha de los bandos de only: sus vieiras y sus castañas. Con gains, van por lo que acaban de ganar. */
-function standings(game, gains, podium, only = game.sides.map((_, i) => i)) {
+/** Marcador de las bolsas de only: sus vieiras y sus castañas. Con gains, van por lo que acaban de ganar. */
+function standings(game, gains, podium, only = heads(game)) {
   return drawn.scores({
     podium, limit: podium ? 3 : 4, lines: [...only].sort((a, b) => gains ? gains[b] - gains[a] : podium || game.sides.length > 4 ? placeOf(game, a) - placeOf(game, b) : 0).map(i => {
-      const side = game.sides[i], name = teamNames(game) ? side.members.map(it => game.names[it]).join(' + ') : sideName(game, i)
-      return { text: name, value: `🐚${side.stars} 🌰${side.coins}`, place: podium ? placeOf(game, i) : 0, gain: gains ? gains[i] : 0, color: party.sides[i] }
+      const side = game.sides[i], name = mates(game, i).map(it => personName(game, it)).join(' + ')
+      return { text: name, value: `🐚${side.stars} 🌰${side.coins}`, place: podium ? placeOf(game, i) : 0, gain: gains ? gains[i] : 0, color: sideColor(game, i) }
     }),
   })
 }
 
-/** Los demás bandos, o solo los de allowed, con lo que tienen. */
-const rivals = (game, onSelect, allowed = game.sides.map((_, i) => i).filter(i => i !== game.current)) => h('div', { class: game.sides.length > 7 ? 'two three' : 'two' }, allowed
-  .map(i => button(`${sideName(game, i)} · 🌰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
+/** Las fichas de los rivales, o solo las de allowed, con lo que tienen. Si es contra la bolsa, se lee el nombre del equipo. */
+const rivals = (game, onSelect, allowed = game.sides.map((_, i) => i).filter(i => game.sides[i].team !== game.sides[game.current].team), bag = false) => h('div', { class: game.sides.length > 7 ? 'two three' : 'two' }, allowed
+  .map(i => button(`${bag ? sideName(game, i) : personName(game, i)} · 🌰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
 const back = onclick => button(t.back, onclick, { class: 'text' })
 /** Un camino, un objeto, un trato… con su dibujo, qué es y lo que cuesta. En un cruce, tiles son los dibujos de las casillas a las que lleva. */
 const offer = (it, onclick, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled: !it.enabled }, it.icon && pix(pixels[it.icon] || it.icon),
@@ -2834,14 +2845,14 @@ function turnActions(game, view) {
   return [
     hint(item.help),
     use === 'STAFF' ? h('div', { class: 'keys' }, Array.from({ length: view.faces }, (_, i) => button(i + 1, () => send({ use, value: i + 1 }))))
-      : item.target ? rivals(game, target => send({ use, target }), using.rivals) : mainButton(t.item_use, () => send({ use })),
+      : item.target ? rivals(game, target => send({ use, target }), using.rivals, using.bag) : mainButton(t.item_use, () => send({ use })),
     back(() => write(key, '')),
   ]
 }
 /** Los caminos de un cruce o lo que se puede contestar a una pregunta. Si es contra alguien, después se elige a quién. */
 function offers(game, view) {
   const key = 'against' + game.turn + game.moves + game.asking, all = view.map.offers, against = all[read(key)]
-  if (against) return [hint(t.pick_who), rivals(game, rival => send({ ...against.action, rival }), against.rivals), back(() => write(key, ''))]
+  if (against) return [hint(t.pick_who), rivals(game, rival => send({ ...against.action, rival }), against.rivals, against.bag), back(() => write(key, ''))]
   return all.map((it, i) => {
     const choose = () => it.rivals.length > 1 ? write(key, String(i)) : send({ ...it.action, rival: it.rivals.length ? it.rivals[0] : -1 })
     return it.leaves ? button(it.name, choose) : offer(it, choose, game.phase === 'FORK' ? 'move' : 'add')
@@ -2853,7 +2864,7 @@ function mapActions(game, view) {
   if (game.tile === 'QUIZ') return mainButton(t.esmorga_quiz_show, () => send({ play: true }))
   if (game.tile !== 'DUEL') return mainButton(t.next, () => send({ next: true }))
   // Si solo hay un rival, no hay que elegir.
-  return game.sides.length === 2 ? mainButton(f(t.esmorga_duel_start, sideName(game, 1 - game.current)), () => send({ rival: 1 - game.current }))
+  return game.sides.length === 2 ? mainButton(f(t.esmorga_duel_start, personName(game, 1 - game.current)), () => send({ rival: 1 - game.current }))
     : [hint(t.esmorga_duel_choose), rivals(game, rival => send({ rival }))]
 }
 
@@ -2906,7 +2917,9 @@ const spring = at => at <= 0 ? 0 : 1 - Math.exp(-6 * at) * Math.cos(9 * at)
 /** Una vieira que cambia de manos. Quien la consigue lo celebra en el propio mapa y a quien se la roban se le tapa. Igual que StarMoment en la app. */
 function starMoment(game, view) {
   const note = game.notes[game.notes.length - 1], stolen = note.line === 'STAR_STOLEN'
-  const lost = stolen && game.sides[note.who[0]].members.includes(room.view.me), side = lost ? note.who[0] : game.current, name = sideName(game, side), look = lookOf(game.names[lost ? game.sides[side].members[0] : memberOf(game, side)])
+  const lost = stolen && mates(game, note.who[0]).some(it => game.sides[it].player === room.view.me), side = lost ? note.who[0] : game.current, look = lookOf(game.names[lost ? room.view.me : game.sides[side].player])
+  // Quien la consigue es una persona. Quien la pierde, la bolsa.
+  const name = lost ? sideName(game, side) : personName(game, side)
   const id = room.match + '-' + game.moves
   if (before('prize', id) !== id) {
     play(lost ? 'starLost' : 'star')
@@ -2926,7 +2939,7 @@ function starMoment(game, view) {
   }
   return h('div', { class: 'moment' + (lost ? ' lost' : ''), key: 'moment' + game.moves, role: 'alert' }, lost && h('canvas', { after: paint, 'aria-hidden': 'true' }), h('div', null,
     h('b', null, lost ? f(t.esmorga_star_gone, name) : stolen ? f(t.esmorga_star_taken, name, sideName(game, note.who[0])) : f(t.esmorga_star_won, name)),
-    h('span', null, lost ? f(t.esmorga_star_thief, sideName(game, game.current)) : pixelated(f(t.esmorga_star_count, game.sides[side].stars)))))
+    h('span', null, lost ? f(t.esmorga_star_thief, personName(game, game.current)) : pixelated(f(byTeams(game) ? t.esmorga_star_count_team : t.esmorga_star_count, game.sides[side].stars)))))
 }
 /** Un dibujo de píxeles con los pies en el punto dado. */
 function sprite(c, image, x, feet, pixel) {
@@ -2969,7 +2982,7 @@ function drawLoss(c, width, height, person, time) {
 const gameChoice = (game, view) => [
   big(t.esmorga_game), hint(f(view.acts ? t.esmorga_game_yours : t.esmorga_game_waiting, view.name)),
   game.choices.map((it, i) => h('button', { class: 'pickgame', style: `background:${games[it].color}`, disabled: !view.acts, onclick: () => send({ play: i }) },
-    icon(it, 56), h('span', null, h('b', null, games[it].title), h('small', null, party.minis[it][+teamNames(game)])))),
+    icon(it, 56), h('span', null, h('b', null, games[it].title), h('small', null, party.minis[it][+byTeams(game)])))),
 ]
 
 // ——— Minijuegos que solo existen dentro del Modo Esmorga ———
@@ -4152,7 +4165,7 @@ const screens = {
       }
     }
     celebrate()
-    return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : teamNames(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, null, true)], actions: hostContinues() }
+    return { step, content: [big(view.winners.length > 1 ? f(t.esmorga_tie, winners) : byTeams(game) ? f(t.team_winner, winners[0].toLowerCase() + winners.slice(1)) : f(t.winner, winners)), standings(game, null, true)], actions: hostContinues() }
   },
 
   PALABRAS(view) {
@@ -4849,7 +4862,7 @@ function render() {
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), h('b', { class: clockFace.text.includes(':') ? 'minutes' : '' }, clockFace.text)),
       game && gameMenu()),
     // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
-    h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', { class: 'counts', role: 'img' }), h('span', null), h('button', { onclick: () => send({ room: 'vote', id: alarm.id }) })),
+    h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', { class: 'counts', role: 'img' }), h('span', { role: 'status' }), h('button', { onclick: () => send({ room: 'vote', id: alarm.id }) })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),

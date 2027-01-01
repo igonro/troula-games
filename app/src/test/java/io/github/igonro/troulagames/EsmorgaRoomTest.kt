@@ -253,6 +253,47 @@ class EsmorgaRoomTest {
         assertEquals(listOf(0, 2, 0, 0), race.coins)
     }
 
+    /** Una oportunidad para cada equipo, con otra carta y el mismo tiempo. Solo empieza y cobra quien tiene que hacerlo. */
+    @Test
+    fun eachTeamGetsItsChance() {
+        val teams = listOf(0, 1, 0, 1)
+        var card = 0
+        val relay = RelayRoom(names, teams, listOf("Azul", "Rojo"), listOf(3, 0)) { active ->
+            RaceRoom(names, active, names.indices.filter { teams[it] == teams[active] }) { "Carta ${card++}" }
+        }
+        fun screen(player: Int) = relay.view(player).toString()
+        fun hit(player: Int) = relay.act(player, JSONObject().put("hit", player).put("card", relay.view(player).getInt("number")))
+        assertTrue("Empezar" in screen(3) && "Empezar" !in screen(0) && "Rojo" in screen(1))
+        relay.send(0, "begin", 0)
+        assertFalse(relay.view(0).has("number"))
+        relay.send(3, "begin", 0)
+        hit(3)
+        relay.wait(45)
+        assertNull(relay.coins)
+        // Un toque de más del equipo anterior no empieza el turno del siguiente.
+        relay.send(0, "begin", 0)
+        assertTrue("Empezar" in screen(0))
+        relay.send(0, "begin", 1)
+        repeat(2) { hit(0) }
+        relay.wait(45)
+        assertNull(relay.coins)
+        relay.send(1, "next")
+        assertNull(relay.coins)
+        relay.send(0, "next")
+        assertEquals(listOf(2, 1, 2, 1), relay.coins)
+    }
+
+    /** Quien habla por su equipo cambia cada ronda, y también qué equipo empieza. */
+    @Test
+    fun spokespeopleTakeTurns() {
+        val start = startEsmorga(names + "Brais", EsmorgaOptions(teams = 2, rounds = 9))
+        val rounds = List(6) { start.copy(turn = it * 5).speakers() }
+        val teams = start.teamOf
+        rounds.forEach { assertEquals(setOf(0, 1), it.map(teams::get).toSet()) }
+        rounds.zipWithNext().forEach { (one, next) -> assertTrue(teams[one[0]] != teams[next[0]] && (one intersect next.toSet()).isEmpty()) }
+        assertEquals(names.indices.toSet() + 4, rounds.flatten().toSet())
+    }
+
     @Test
     fun touchingTooEarlyLosesTheDuel() {
         val early = duel()
@@ -321,7 +362,7 @@ class EsmorgaRoomTest {
             start,
             RoomMinis.keys.toList(),
             RuntimeEnvironment.getApplication().resources,
-            createQuiz = { StarQuizRoom(names, it.active, it.side.members, Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No"))) },
+            createQuiz = { StarQuizRoom(names, it.active, listOf(it.active), Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No"))) },
         ) { RaceRoom(names, it.active) { "Carta" } }
         val random = Random(5)
         fun state() = esmorgaFromJson(room.view(0).getJSONObject("state"))

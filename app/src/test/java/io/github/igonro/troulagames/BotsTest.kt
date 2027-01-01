@@ -240,7 +240,7 @@ class BotsTest {
     fun nobodyStopsAMinigame() {
         val names = List(4) { "P$it" }
         for (teams in listOf(0, 2)) for (active in names.indices) {
-            val start = startEsmorga(names, EsmorgaOptions(teams = teams)).let { it.copy(current = it.sideOf[active]) }
+            val start = startEsmorga(names, EsmorgaOptions(teams = teams)).let { it.copy(current = it.sides.indexOfFirst { side -> side.player == active }) }
             for (game in RoomMinis.keys) for (bots in listOf(emptySet(), setOf(active), setOf(0, 3))) {
                 val room = ReadyRoom(names, "", "") { createRoomMini(start.copy(game = game), decks, bots) }
                 room.bots = bots

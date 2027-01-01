@@ -143,7 +143,7 @@ abstract class Room {
     var offered by mutableStateOf(false)
         protected set
 
-    /** Se acaba el tiempo de alguien, o se ha dado por ausente a quien usa este móvil. */
+    /** Cómo va la espera de la partida, si hay algo que enseñar. */
     var alarm by mutableStateOf<Alarm?>(null)
         protected set
 
@@ -478,7 +478,7 @@ class HostRoom(
             SystemClock::elapsedRealtime,
             post = { delay, block -> later(delay, block) },
             onChange = ::broadcast,
-            onlySilent = seats.count { !it.bot } <= 1,
+            onlySilent = { seats.count { !it.automatic } <= 1 },
         )
         val robots = seats.withIndex().filter { it.value.bot }.associate { it.index to Bot(words = botWords) }
         bots = BotTable(game, started, robots, SystemClock::elapsedRealtime, post = { delay, block -> later(delay, block) }) { seat, action -> act(seats[seat], action) }
@@ -537,7 +537,7 @@ class HostRoom(
     /** Envía a cada móvil lo que tiene que ver, si ha cambiado. */
     private fun broadcast() {
         deadlines?.update()
-        val away = deadlines?.away.orEmpty().map(seats::get)
+        val away = deadlines?.shownAway.orEmpty().map(seats::get)
         val players = JSONArray(
             members.map {
                 JSONObject().put("name", it.name).put("online", it === host || it.automatic || it.connection != null).put("bot", it.automatic)

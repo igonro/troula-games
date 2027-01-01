@@ -66,7 +66,7 @@ private fun paintPicture(picture: Picture, ground: Bitmap, sprites: Sprites, den
     val chosen = List(people.size + STARS) { free[(it * 2 + 1) * free.size / (2 * (people.size + STARS))] }
     val (stars, squares) = chosen.withIndex().partition { it.index % 3 == 1 && it.index / 3 < STARS }
     val game = start.copy(
-        sides = people.indices.map { Side(listOf(it), square = squares[it].value) },
+        sides = people.indices.map { Side(it, square = squares[it].value) },
         stars = stars.map { it.value },
         phase = Phase.LAND,
         notes = emptyList(),

@@ -1,6 +1,5 @@
 package io.github.igonro.troulagames
 
-import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -23,6 +22,9 @@ const val ASK_SECONDS = 15
 /** Cuándo se puede votar para seguir aunque quien falta esté pensando. En un resultado, antes. */
 const val VOTE_SECONDS = 300
 
+/** Cuando se está hablando y ya se puede votar, lo que se deja pasar sin ningún voto antes de preguntar si queda alguien. */
+const val QUIET_SECONDS = 300
+
 /** Plazos seguidos de un reloj del juego que se pueden dejar pasar antes de contar como ausente. */
 private const val STRIKES = 2
 
@@ -35,7 +37,7 @@ data class Wait(
     val seats: List<Int>,
     val seconds: Int,
     val kind: Kind = Kind.TURN,
-    /** Se decide hablando, así que es normal no tocar el móvil: no se pregunta a nadie si sigue ahí. */
+    /** Se decide hablando, así que es normal no tocar el móvil: no se pregunta a nadie si sigue ahí, salvo que se esté votando o lleve demasiado. */
     val talk: Boolean = false,
     /** El juego ya enseña su reloj: al acabarse se sigue, sin votar. */
     val silent: Boolean = false,
@@ -119,7 +121,7 @@ class Deadlines(
     private val clock: () -> Long,
     private val post: (Long, () -> Unit) -> (() -> Unit),
     /** Solo corre los relojes propios del juego y de animaciones: juega una sola persona y no hay a quién esperar. */
-    private val onlySilent: Boolean = false,
+    private val onlySilent: () -> Boolean = { false },
     /** Ha cambiado la partida o lo que se enseña a cada uno. */
     private val onChange: () -> Unit,
 ) {
@@ -147,6 +149,9 @@ class Deadlines(
     private var stopped = false
 
     val away: Set<Int> get() = gone
+
+    /** Los ausentes que se pueden señalar. En una espera secreta, decir quiénes son delataría su papel. */
+    val shownAway: Set<Int> get() = if (wait?.secret == true) emptySet() else gone
     private fun isPerson(seat: Int) = presence(seat) != Presence.BOT
 
     /** Quienes están delante, que son los que votan. */
@@ -162,7 +167,7 @@ class Deadlines(
     private val votable get() = wait.let { it != null && !it.silent && !runs && (blocked || clock() >= voteAt(it)) }
 
     private fun limit(wait: Wait, seat: Int) = 1000L * when {
-        seat in gone -> minOf(wait.away, wait.seconds)
+        seat in gone || seat in excused -> minOf(wait.away, wait.seconds)
         presence(seat) == Presence.OFFLINE -> maxOf(minOf(OFFLINE_SECONDS, wait.seconds), minOf(wait.away, wait.seconds))
         else -> wait.seconds
     }
@@ -178,7 +183,7 @@ class Deadlines(
         if (stopped) return
         val now = clock()
         names.indices.forEach { if (presence(it) == Presence.OFFLINE) lost.getOrPut(it) { now } else lost -= it }
-        val next = engine.wait?.takeIf { it.seats.isNotEmpty() && (!onlySilent || it.silent || it.seats.none(::isPerson)) }
+        val next = engine.wait?.takeIf { it.seats.isNotEmpty() && (!onlySilent() || it.silent || it.seats.none(::isPerson)) }
         val last = wait
         if (next?.key != last?.key) {
             last?.let { judge(it, now) }
@@ -192,6 +197,7 @@ class Deadlines(
         since.keys.retainAll(next.seats.toSet())
         next.seats.forEach { since.getOrPut(it) { now } }
         if (!next.silent) settle(now)
+        if (carried) return pass()
         if (skipsAlone >= MAX_ALONE) return
         if (next.silent || runs) {
             cancel = post((due(next) - now).coerceAtLeast(0)) { expire() }
@@ -199,12 +205,15 @@ class Deadlines(
         }
         // Cada aviso se da a su hora: preguntar, dar por ausente, perder la conexión o abrir la votación.
         val moments = present.filter(::isExpected).map { seat -> asked[seat]?.let { it + 1000L * ASK_SECONDS } ?: (quietSince(seat) + 1000L * IDLE_SECONDS) } +
-            lost.values.map { it + 1000L * OFFLINE_SECONDS } + voteAt(next)
+            lost.values.map { it + 1000L * OFFLINE_SECONDS } + voteAt(next) + quietAt(next)
         moments.filter { it > now }.minOrNull()?.let { at -> cancel = post(at - now) { onChange() } }
     }
 
+    /** Hablando no se toca el móvil: hasta entonces, no se pregunta a nadie si sigue ahí. */
+    private fun quietAt(wait: Wait) = voteAt(wait) + 1000L * QUIET_SECONDS
+
     /** A quien se le puede preguntar si sigue ahí: a quien se espera y, si hay que votar, a todos. */
-    private fun isExpected(seat: Int) = votable || wait.let { it != null && seat in it.seats && !it.talk }
+    private fun isExpected(seat: Int) = wait.let { it != null && if (it.talk) votes.isNotEmpty() || clock() >= quietAt(it) else votable || seat in it.seats }
     private fun quietSince(seat: Int) = maxOf(seen[seat] ?: opening, since[seat] ?: 0)
 
     /** Pregunta a quien lleva un rato sin tocar nada y da por ausente a quien no responde. Con uno menos puede cambiar quién vota. */
@@ -232,7 +241,7 @@ class Deadlines(
 
     /** Apunta a quien ha dejado pasar entero un reloj del juego sin tocar nada, tanto si lo cierra la sala como si lo hace el juego. */
     private fun judge(wait: Wait, now: Long) {
-        if (onlySilent || !wait.silent || wait.kind != Wait.Kind.TURN) return
+        if (onlySilent() || !wait.silent || wait.kind != Wait.Kind.TURN) return
         wait.seats.filter { seat ->
             val from = since[seat] ?: return@filter false
             presence(seat) == Presence.HERE && (seen[seat] ?: -1) < from && now - from >= limit(wait, seat) - 1500
@@ -240,6 +249,14 @@ class Deadlines(
             strikes[it] = strikes.getOrDefault(it, 0) + 1
             if (strikes.getValue(it) >= STRIKES) gone += it
         }
+    }
+
+    /** Ya hay votos de sobra. También puede pasar sin que vote nadie más, si se va alguno de los que faltaban. */
+    private val carried get() = votes.isNotEmpty() && votable && votes.size >= needed
+
+    private fun pass() {
+        excused += awaited.filter(::isIdle)
+        skip(alone = false)
     }
 
     private fun expire() {
@@ -274,9 +291,7 @@ class Deadlines(
         here(seat)
         if (id != this.id || !votable || seat !in present) return
         votes += seat
-        if (votes.size < needed) return
-        excused += awaited.filter(::isIdle)
-        skip(alone = false)
+        if (carried) pass()
     }
 
     /** Lo que hay que enseñar a [seat], si hay algo. */
@@ -286,7 +301,8 @@ class Deadlines(
         if (current == null || stopped || current.silent) return if (away) Alarm(id, away = true) else null
         val idle = awaited.filter(::isIdle)
         val people = joined.filter(::isPerson)
-        val counts = people.size > 1 && (current.kind == Wait.Kind.TURN || current.kind == Wait.Kind.READY)
+        // Ver subir la cuenta cuando alguien toca también delataría su papel.
+        val counts = !current.secret && people.size > 1 && (current.kind == Wait.Kind.TURN || current.kind == Wait.Kind.READY)
         val alarm = Alarm(
             id = id,
             ready = if (counts) people.size - awaited.size else -1,

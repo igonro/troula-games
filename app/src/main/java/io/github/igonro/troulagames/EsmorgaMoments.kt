@@ -85,17 +85,18 @@ private fun rememberTime(lasts: Long, still: Float, onEnd: () -> Unit): Float {
 @Composable
 fun StarMoment(game: Esmorga, me: Int?, effects: Effects, modifier: Modifier, onEnd: () -> Unit) {
     val note = game.notes.last()
-    val robbed = note.line == Phrase.STAR_STOLEN && me != null && me in game.sides[note.who.single()].members
+    val robbed = note.line == Phrase.STAR_STOLEN && me != null && game.mates(note.who.single()).any { game.sides[it].player == me }
     val index = if (robbed) note.who.single() else game.current
-    val name = game.sideName(index)
+    // Quien la consigue es una persona. Quien la pierde, la bolsa.
+    val name = if (robbed) game.sideName(index) else game.personName(index)
     val title = when {
         robbed -> stringResource(R.string.esmorga_star_gone, name)
         note.line == Phrase.STAR_STOLEN -> stringResource(R.string.esmorga_star_taken, name, game.sideName(note.who.single()))
         else -> stringResource(R.string.esmorga_star_won, name)
     }
     val text = when {
-        robbed -> stringResource(R.string.esmorga_star_thief, game.sideName(game.current))
-        else -> stringResource(R.string.esmorga_star_count, game.sides[index].stars)
+        robbed -> stringResource(R.string.esmorga_star_thief, game.personName(game.current))
+        else -> stringResource(if (game.teams) R.string.esmorga_star_count_team else R.string.esmorga_star_count, game.sides[index].stars)
     }
     LaunchedEffect(Unit) { effects.play(if (robbed) Sound.STAR_LOST else Sound.STAR) }
     val time = rememberTime(PRIZE_MS, 1.5f, onEnd)
@@ -108,7 +109,7 @@ fun StarMoment(game: Esmorga, me: Int?, effects: Effects, modifier: Modifier, on
     ) {
         if (robbed) {
             val sprites = rememberSprites()
-            val person = sprites.avatar(portraitOf(game.names[game.sides[index].members.first()]).avatar)
+            val person = sprites.avatar(portraitOf(if (me != null) game.names[me] else game.personName(index)).avatar)
             val star = sprites.scenery("vieira")
             val witch = sprites.scenery("npc.meiga")
             Canvas(Modifier.weight(1f).fillMaxWidth()) { drawLoss(person, star, witch, time) }

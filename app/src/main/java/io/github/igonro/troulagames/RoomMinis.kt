@@ -35,50 +35,58 @@ private const val BOARD_QUESTION_SECONDS = 15
 
 /** Los juegos que se pueden meter en el tablero cuando hay un móvil por persona. */
 val RoomMinis = mapOf(
-    Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras),
+    Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras, relay = true),
     Game.IMPOSTOR to Mini(R.string.mini_impostor, 3, byTeams = false),
-    Game.RONDAS to Mini(R.string.mini_rondas, 3, R.string.mini_team_rondas),
+    Game.RONDAS to Mini(R.string.mini_rondas, 3, R.string.mini_team_rondas, relay = true),
     Game.BOMBA to Mini(R.string.mini_room_bomba),
     Game.ARTISTA to Mini(R.string.mini_artista, 4, byTeams = false),
     Game.PREGUNTAS to Mini(R.string.mini_preguntas),
-    Game.FRENTE to Mini(R.string.mini_room_frente, 3, R.string.mini_team_room_frente),
-    Game.SINTONIA to Mini(R.string.mini_room_sintonia, 3, R.string.mini_team_room_sintonia),
+    Game.FRENTE to Mini(R.string.mini_room_frente, 3, R.string.mini_team_room_frente, relay = true),
+    Game.SINTONIA to Mini(R.string.mini_room_sintonia, 3, R.string.mini_team_room_sintonia, relay = true),
     Game.RESPUESTAS to Mini(R.string.mini_respuestas, 3, R.string.mini_team_respuestas),
     Game.REBANO to Mini(R.string.mini_rebano, 4, byTeams = false),
     Game.GATILLO to Mini(R.string.mini_gatillo, teamHelp = R.string.mini_team_gatillo),
     Game.CATEGORIAS to Mini(R.string.mini_categorias),
     Game.FLASH to Mini(R.string.mini_flash),
-    Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3, R.string.mini_team_room_dibuja),
+    Game.DIBUJA to Mini(R.string.mini_room_dibuja, 3, R.string.mini_team_room_dibuja, relay = true),
     Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
 ) + SoloMinis
 
 /** Juegos en los que hay que dibujar o decir algo en voz alta, así que un bot no puede hacerlo todo. */
 val PersonGames = TalkGames + setOf(Game.DIBUJA, Game.DIEZ, Game.ROSCO, Game.SUELTALA)
 
-/** Los minijuegos que tienen un protagonista. */
-private val StarringGames = setOf(Game.PALABRAS, Game.RONDAS, Game.FRENTE, Game.SINTONIA, Game.DIBUJA, Game.PREFIERES)
+/** Quién juega por cada equipo en los juegos con un protagonista. Cada ronda empieza un equipo distinto. */
+fun Esmorga.speakers(skip: Set<Int> = emptySet()) = heads.let { all -> List(all.size) { all[(round - 1 + it) % all.size] } }.map { sides[speaker(it, skip)].player }
 
 /**
- * A los [bots] no les toca dibujar ni dar pistas: lo hace una persona de su equipo o, si no puede, otra, y se van turnando.
+ * A los [bots] no les toca dibujar ni dar pistas: lo hace una persona de su equipo o, si no hay equipos, otra, y se van turnando.
  */
 fun createRoomMini(esmorga: Esmorga, decks: Decks, bots: Set<Int> = emptySet()): RoomGame {
+    val game = esmorga.game!!
+    if (RoomMinis[game]?.relay != true) return createMini(esmorga, decks, esmorga.active, emptyList(), bots)
+    if (!esmorga.teams) {
+        val people = esmorga.names.indices - bots
+        val active = if (bots.isEmpty() || esmorga.active in people || people.isEmpty()) esmorga.active else people[esmorga.played % people.size]
+        return createMini(esmorga, decks, active, emptyList(), bots)
+    }
+    val teamNames = decks.resources.getStringArray(R.array.team_names)
+    return RelayRoom(esmorga.names, esmorga.teamOf, teamNames.toList(), esmorga.speakers(bots)) { active ->
+        createMini(esmorga, decks, active, esmorga.teamOf.let { teams -> esmorga.names.indices.filter { teams[it] == teams[active] } }, bots)
+    }
+}
+
+/** Un minijuego en el que [active] es el protagonista. Por equipos, [team] es el suyo. */
+private fun createMini(esmorga: Esmorga, decks: Decks, active: Int, team: List<Int>, bots: Set<Int>): RoomGame {
     val names = esmorga.names
-    val own = esmorga.side.members
-    val starring = bots.isNotEmpty() && esmorga.game in StarringGames
-    // Hace falta una pareja de personas. Si no la hay en ningún equipo, juegan todos contra todos.
-    val crew = if (esmorga.teams && starring) (listOf(own) + esmorga.sides.map { it.members }).firstOrNull { (it - bots).size > 1 } else own
-    val teams = esmorga.teams && crew != null
-    val team = crew ?: own
-    val people = (if (teams) team - bots else (own - bots).ifEmpty { names.indices - bots })
-    val active = if (!starring || esmorga.active in people || people.isEmpty()) esmorga.active else people[esmorga.played % people.size]
-    val sides = esmorga.sideOf
-    // Quienes van después de quien ha caído, en orden. Por equipos, solo los suyos.
+    val teams = team.isNotEmpty()
+    val sides = esmorga.teamOf
+    // Quienes van después del protagonista, en orden. Por equipos, solo los suyos.
     val others = List(names.size - 1) { (active + 1 + it) % names.size }.filter { !teams || it in team }
     // Los que pueden dar pistas o vigilar.
     val speakers = peopleIn(others, bots)
-    return when (val game = esmorga.game) {
-        Game.PALABRAS -> RaceRoom(names, active, team, watcher = if (teams || speakers.size < 2) -1 else speakers.random(), bots = bots) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
-        Game.RONDAS -> RaceRoom(names, active, team, bots = bots) { drawMime(decks) }
+    return when (val game = esmorga.game!!) {
+        Game.PALABRAS -> RaceRoom(names, active, team.ifEmpty { listOf(active) }, watcher = if (teams || speakers.size < 2) -1 else speakers.random(), bots = bots) { drawPalabras(decks, PalabrasDeck.CLASSIC) }
+        Game.RONDAS -> RaceRoom(names, active, team.ifEmpty { listOf(active) }, bots = bots) { drawMime(decks) }
         Game.BOMBA -> {
             val syllable = Random.nextBoolean()
             BombaRoom(names, active, syllable, List(BOMBS) { BoardFuse.random() }, sides) { drawBomba(decks, syllable) }
@@ -94,9 +102,94 @@ fun createRoomMini(esmorga: Esmorga, decks: Decks, bots: Set<Int> = emptySet()):
         Game.CATEGORIAS -> CategoriasRoom(names, 1, BOARD_CATEGORIES, BOARD_CATEGORIES_SECONDS, sides) { count ->
             decks.draw("basta", decks.cards(R.raw.basta), count)
         }
-        Game.DIBUJA -> DibujaRoom(names, 1, turns = 1, active, onBoard = true, team = if (teams) team else emptyList()) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+        Game.DIBUJA -> DibujaRoom(names, 1, turns = 1, active, onBoard = true, team = team) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
         Game.FLASH -> BingoFlashRoom(names)
-        else -> createSolo(game!!, names)
+        else -> createSolo(game, names)
+    }
+}
+
+/**
+ * El mismo juego una vez por equipo, con palabras distintas y el mismo tiempo. Antes de cada vez se dice a quién le toca y, al final, cómo
+ * ha quedado. [speakers] es el protagonista de cada equipo, en orden, y [create] prepara su partida.
+ */
+class RelayRoom(
+    private val names: List<String>,
+    /** Equipo de cada persona. */
+    private val teams: List<Int>,
+    private val teamNames: List<String>,
+    private val speakers: List<Int>,
+    private val create: (active: Int) -> RoomGame,
+) : RoomGame {
+    private val scores = mutableListOf<Int>()
+    private var game: RoomGame? = null
+    private var closed = false
+    private val speaker get() = speakers.getOrNull(scores.size)
+
+    override var bots = emptySet<Int>()
+        set(value) {
+            field = value
+            game?.bots = value
+        }
+
+    override val tickMs = MINI_TICK_MS
+
+    /** Cada persona lleva lo que ha conseguido su equipo. */
+    override val coins get() = if (closed) teams.map { team -> scores[speakers.indexOfFirst { teams[it] == team }] } else null
+
+    override val wait: Wait?
+        get() {
+            val step = "relay${scores.size}"
+            game?.let { return it.innerWait?.let { inner -> inner.copy(key = "$step-${inner.key}") } }
+            return if (closed) null else speaker?.let { Wait(step, listOf(it), READY_SECONDS, Wait.Kind.READY) } ?: nextWait(step)
+        }
+
+    override fun botHint(player: Int) = game?.botHint(player)
+
+    override fun tick() {
+        game?.tick()
+        finish()
+    }
+
+    override fun skip(alone: Boolean) {
+        game?.innerSkip(alone) ?: if (speaker == null) closed = true else begin()
+        finish()
+    }
+
+    override fun act(player: Int, action: JSONObject) {
+        val current = game
+        when {
+            current != null -> current.act(player, action)
+            speaker == null -> closed = player == 0 && action.has("next")
+            player == speaker && action.optInt("begin", -1) == scores.size -> begin()
+        }
+        finish()
+    }
+
+    private fun begin() {
+        game = create(speaker!!).also { it.bots = bots }
+    }
+
+    private fun finish() {
+        val coins = game?.coins ?: return
+        scores += coins[speaker!!]
+        game = null
+    }
+
+    override fun view(player: Int): JSONObject = game?.view(player) ?: ScreenBuilder().apply {
+        val next = speaker
+        if (next == null) big("Resultado") else {
+            card(teamNames[teams[next]], if (player == next) "Te toca" else "Juega ${names[next]}", TeamColors[teams[next]], filled = true)
+        }
+        if (scores.isNotEmpty()) panel("", scores.mapIndexed { index, score -> Line(teamNames[teams[speakers[index]]], "$score") })
+        when {
+            next == null -> if (player == 0) main("Siguiente", act("next" to true)) else note("${names[0]} decide cuándo continuar.")
+            player == next -> main("Empezar", act("begin" to scores.size))
+            else -> waiting(listOf(names[next]))
+        }
+    }.build().put("phase", "PLAY").put("step", "relay${scores.size}")
+
+    private companion object {
+        const val READY_SECONDS = 30
     }
 }
 

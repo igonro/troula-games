@@ -432,7 +432,7 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     /** Segundos que tiene cada uno cuando se le espera. */
     protected open val patience get() = TURN_SECONDS
 
-    /** Se decide hablando, así que se puede pedir más tiempo todas las veces que haga falta. */
+    /** Se decide hablando, así que es normal no tocar el móvil. */
     protected open val talks get() = false
 
     /** El juego ya enseña cuánto queda. */

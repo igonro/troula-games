@@ -1,5 +1,6 @@
 package io.github.igonro.troulagames
 
+import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -15,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,9 +62,11 @@ class MiniPlay(
     val names: List<String>,
     /** Quien ha caído en la casilla. */
     val active: Int,
-    /** Bando de cada persona. */
+    /** Equipo de cada persona. */
     val sides: List<Int>,
     val onExit: () -> Unit,
+    /** Quién juega por cada equipo en los juegos con un protagonista, en el orden en que les toca. */
+    val speakers: List<Int> = emptyList(),
     private val onResult: (List<Int>) -> Unit,
 ) {
     val teams get() = sides.distinct().size < sides.size
@@ -73,7 +77,7 @@ class MiniPlay(
 
 /**
  * Versión corta de un juego. [help] explica qué hay que hacer y cuánto se gana, y [teamHelp], lo mismo si se juega por
- * equipos.
+ * equipos. Entonces gana el que mejor media tenga.
  *
  * Nadie debe salir ganando por hacerlo mal a propósito. Por eso, cuando alguien da pistas, cobra por cada acierto lo
  * mismo o menos que quien acierta, y hay varias personas compitiendo por acertar. Siendo dos, solo se ayudaría al rival.
@@ -86,8 +90,14 @@ class Mini(
     val byTeams: Boolean = true,
     /** Falso si todos contra todos no funciona. */
     val byPerson: Boolean = true,
+    /** Si tiene un protagonista. Por equipos juega primero uno y después otro, con palabras distintas y el mismo tiempo. */
+    val relay: Boolean = false,
 ) {
-    fun help(teams: Boolean) = if (teams) teamHelp else help
+    fun help(resources: Resources, teams: Boolean) = when {
+        !teams -> resources.getString(help)
+        relay -> resources.getString(teamHelp)
+        else -> resources.getString(teamHelp) + " " + resources.getString(R.string.mini_team_mean)
+    }
 }
 
 /** Las monedas dependen del puesto, como los puntos de un torneo. */
@@ -106,20 +116,52 @@ val SoloMinis = mapOf(
 
 /** Los juegos que se pueden meter en el tablero cuando hay un solo móvil. */
 val OnePhoneMinis = mapOf(
-    Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras),
+    Game.PALABRAS to Mini(R.string.mini_palabras, 3, R.string.mini_team_palabras, relay = true),
     Game.IMPOSTOR to Mini(R.string.mini_impostor, 3, byTeams = false),
-    Game.RONDAS to Mini(R.string.mini_rondas, 3, R.string.mini_team_rondas),
-    Game.FRENTE to Mini(R.string.mini_frente, 3, R.string.mini_team_frente),
-    Game.SINTONIA to Mini(R.string.mini_team_sintonia, byPerson = false),
+    Game.RONDAS to Mini(R.string.mini_rondas, 3, R.string.mini_team_rondas, relay = true),
+    Game.FRENTE to Mini(R.string.mini_frente, 3, R.string.mini_team_frente, relay = true),
+    Game.SINTONIA to Mini(R.string.mini_team_sintonia, byPerson = false, relay = true),
     Game.BOMBA to Mini(R.string.mini_bomba),
     Game.ARTISTA to Mini(R.string.mini_artista, 4, byTeams = false),
-    Game.PREGUNTAS to Mini(R.string.mini_spoken_preguntas),
-    Game.DIBUJA to Mini(R.string.mini_dibuja, 3, R.string.mini_team_dibuja),
+    Game.PREGUNTAS to Mini(R.string.mini_spoken_preguntas, teamHelp = R.string.mini_team_spoken_preguntas, relay = true),
+    Game.DIBUJA to Mini(R.string.mini_dibuja, 3, R.string.mini_team_dibuja, relay = true),
     Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
 ) + SoloMinis
 
 @Composable
-fun MiniGame(game: Game, mini: MiniPlay) {
+fun MiniGame(game: Game, mini: MiniPlay) = if (mini.teams && OnePhoneMinis.getValue(game).relay) RelayMini(game, mini) else OwnMini(game, mini)
+
+/** El mismo juego una vez por equipo, con quien habla por cada uno. Entre medias se pasa el móvil. */
+@Composable
+private fun RelayMini(game: Game, mini: MiniPlay) {
+    var scores by rememberSaveable { mutableStateOf(emptyList<Int>()) }
+    var playing by rememberSaveable { mutableStateOf(false) }
+    val speaker = mini.speakers.getOrNull(scores.size)
+    if (playing && speaker != null) {
+        key(scores.size) {
+            OwnMini(game, MiniPlay(mini.party, mini.names, speaker, mini.sides, mini.onExit) { coins ->
+                scores = scores + coins[speaker]
+                playing = false
+            })
+        }
+        return
+    }
+    MiniScreen(game, mini, step = scores.size, actions = {
+        if (speaker != null) BigButton(stringResource(R.string.start), { playing = true })
+        else BigButton(stringResource(R.string.next), { mini.finish { scores[mini.speakers.indexOfFirst { speaker -> mini.sides[speaker] == mini.sides[it] }] } })
+    }) {
+        if (speaker != null) {
+            NextTeam(mini.sides[speaker])
+            Hint(stringResource(R.string.mini_team_turn, mini.names[speaker]))
+        } else {
+            Headline(stringResource(R.string.esmorga_reward))
+        }
+        scores.forEachIndexed { index, score -> Headline("${teamName(mini.sides[mini.speakers[index]])}: $score") }
+    }
+}
+
+@Composable
+private fun OwnMini(game: Game, mini: MiniPlay) {
     val decks = mini.party.decks
     when (game) {
         Game.PALABRAS, Game.RONDAS, Game.DIBUJA -> RaceMini(game, mini)

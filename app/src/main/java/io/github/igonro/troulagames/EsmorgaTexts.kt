@@ -21,15 +21,18 @@ class Offer(
     val lands: Int = -1,
     /** Lo que se hace si no se quiere nada más. */
     val leaves: Boolean = false,
+    /** Si lo que se hace es contra la bolsa de un equipo y no contra una persona. */
+    val bag: Boolean = false,
 )
 
 /** Todo lo que se lee sobre el mapa, ya escrito. Se usa igual en la aplicación y en el navegador, para que digan lo mismo. */
 class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) {
     private fun text(@StringRes id: Int, vararg values: Any) = resources.getString(id, *values)
-    private fun name(side: Int) = if (game.teams) resources.getStringArray(R.array.team_names)[side] else game.names[game.sides[side].members.single()]
-    private fun names(sides: List<Int>) = joined(sides.map(::name))
+    /** La persona o, si es cosa de la bolsa, su equipo. */
+    private fun name(side: Int, bag: Boolean) = game.sides[side].let { if (bag && game.teams) resources.getStringArray(R.array.team_names)[it.team] else game.names[it.player] }
+    private fun names(sides: List<Int>, bag: Boolean = false) = joined(sides.map { name(it, bag) })
     private fun joined(list: List<String>) = list.let { if (it.size < 2) it.joinToString() else text(R.string.name_list, it.dropLast(1).joinToString(", "), it.last()) }
-    private fun line(line: Phrase, who: List<Int>, amount: Int) = text(line.text, names(who), amount)
+    private fun line(line: Phrase, who: List<Int>, amount: Int) = text(line.text, names(who, line in BagPhrases), amount)
     private fun note(note: Note) = line(note.line, note.who, note.amount)
 
     val status = game.status?.let(::note).orEmpty()
@@ -60,6 +63,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
                         it.enabled,
                         it.rivals,
                         leaves = it.line == Phrase.LEAVE,
+                        bag = it.line in BagPhrases,
                     )
                 }
                 text(ask.title) to text(ask.text, names(ask.who), ask.amount, ask.more)
@@ -69,8 +73,8 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
             else -> text(R.string.esmorga_turn, game.names[game.active]) to when {
                 game.phase != Phase.TURN -> ""
                 game.side.limit > 0 -> text(R.string.esmorga_limited, game.side.limit)
-                // En el primer turno de cada bando se recuerda qué tiene de especial el mapa.
-                game.round == 1 && game.notes.isEmpty() -> text(game.land.rule)
+                // En el primer turno de cada uno se recuerda qué tiene de especial el mapa.
+                game.round == 1 && game.notes.all { it.line == Phrase.FEWER } -> text(game.land.rule)
                 else -> ""
             }
         }
@@ -100,7 +104,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         Tile.COINS, Tile.LOSE -> text(tile.title) to text(tile.help, game.tileCoins)
         Tile.QUIZ -> text(tile.title) to text(tile.help, QUIZ_PRIZE)
         Tile.DUEL -> text(tile.title) to text(tile.help, DUEL_COINS)
-        Tile.SURPRISE -> text(tile.title) to text(game.surprise!!.text, if (game.rival >= 0) name(game.rival) else "")
+        Tile.SURPRISE -> text(tile.title) to text(game.surprise!!.text, if (game.rival >= 0) name(game.rival, bag = true) else "")
         Tile.GIFT -> text(tile.title) to game.side.items.last().let { "${it.icon} ${text(it.title)}. ${text(it.help)}" }
         Tile.DEAL -> text(game.land.deal?.title ?: tile.title) to text(tile.help)
         Tile.CHEST -> text(tile.title) to text(if (game.notes.any { it.line == Phrase.CHEST }) R.string.esmorga_chest_full else tile.help)
@@ -113,7 +117,7 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         JSONArray(
             offers.map {
                 JSONObject().put("name", it.name).put("action", JSONObject(it.action)).put("icon", it.icon).put("help", it.help).put("price", it.price)
-                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("tiles", JSONArray(it.tiles)).put("lands", it.lands).put("leaves", it.leaves)
+                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("tiles", JSONArray(it.tiles)).put("lands", it.lands).put("leaves", it.leaves).put("bag", it.bag)
             },
         ),
     )

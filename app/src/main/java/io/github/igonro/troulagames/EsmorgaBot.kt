@@ -9,7 +9,7 @@ fun esmorgaPlan(game: Esmorga, random: Random): JSONObject? {
     val side = game.side
     // Molesta a quien va ganando.
     val leader = game.rivals.maxWith(compareBy({ game.sides[it].stars }, { game.sides[it].coins }))
-    val richest = game.rivals.maxBy { game.sides[it].coins }
+    val richest = game.rivalHeads.maxBy { game.sides[it].coins }
     return when (game.phase) {
         Phase.TURN -> {
             val star = game.starSteps

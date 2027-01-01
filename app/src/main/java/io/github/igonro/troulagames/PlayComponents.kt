@@ -6,6 +6,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -66,6 +68,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -187,8 +191,16 @@ class RoomAlarm(val alarm: Alarm, val onVote: () -> Unit)
 
 val LocalRoomAlarm = compositionLocalOf<RoomAlarm?> { null }
 
-/** Al escribir se toca el teclado y no la pantalla, pero también cuenta como señal de que hay alguien. */
-val LocalOnWrite = staticCompositionLocalOf { {} }
+/** Para avisar de que hay alguien cuando no se toca la pantalla de la partida: al escribir con el teclado o dentro de una ventana. */
+val LocalHere = staticCompositionLocalOf { {} }
+
+/** Avisa de cada toque, sin quitárselo a lo que haya debajo. */
+fun Modifier.onTouch(block: () -> Unit) = pointerInput(block) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        block()
+    }
+}
 
 /** Cuántos han acabado, cuántos siguen pensando y quiénes no responden. Si se puede votar para seguir, con su botón. */
 @Composable
@@ -198,7 +210,7 @@ private fun AlarmStrip(room: RoomAlarm) {
     val urgent = alarm.away || alarm.asks || votes && !alarm.voted
     val text = when {
         alarm.away -> stringResource(R.string.alarm_away)
-        alarm.asks && !votes -> stringResource(R.string.alarm_asks)
+        alarm.asks -> stringResource(R.string.alarm_asks)
         alarm.idle.size in 1..2 -> pluralStringResource(R.plurals.alarm_idle, alarm.idle.size, alarm.idle.joined())
         alarm.idles > 0 -> pluralStringResource(R.plurals.alarm_idles, alarm.idles, alarm.idles)
         votes -> stringResource(R.string.alarm_go)
@@ -218,7 +230,7 @@ private fun AlarmStrip(room: RoomAlarm) {
                     if (alarm.idles > 0) CountTag("Zz", alarm.idles, Color(0xFFB9BFCC))
                 }
             }
-            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            Text(text, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
             if (votes && !alarm.away) {
                 SmallButton(room.onVote, enabled = !alarm.voted) {
                     val go = stringResource(R.string.alarm_vote)

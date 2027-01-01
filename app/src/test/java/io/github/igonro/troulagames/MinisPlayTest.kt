@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -20,11 +21,11 @@ import org.junit.Test
 class MinisPlayTest : PlayTest() {
     private var coins: List<Int>? = null
 
-    /** Empieza el minijuego cuando ha caído en la casilla la segunda persona. */
+    /** Empieza el minijuego cuando ha caído en la casilla la segunda persona. Por equipos, después de Leo juega Sabela. */
     private fun play(game: Game, vararg names: String = arrayOf("Ana", "Leo", "Sabela", "Uxía"), teams: Boolean = false) = rule.runOnUiThread {
         val party = Party(rule.activity.application)
         rule.activity.setContent {
-            TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, names.indices.map { if (teams) it % 2 else it }, onExit = {}) { coins = it }) }
+            TroulaTheme(dark = false) { MiniGame(game, MiniPlay(party, names.toList(), 1, names.indices.map { if (teams) it % 2 else it }, onExit = {}, speakers = if (teams) listOf(1, 2) else emptyList()) { coins = it }) }
         }
     }
 
@@ -65,10 +66,17 @@ class MinisPlayTest : PlayTest() {
     @Test
     fun onlyTheTeamGuesses() {
         play(Game.PALABRAS, teams = true)
+        tap("Empezar")
         rule.onNodeWithText("Ana").assertDoesNotExist()
         repeat(2) { tap("¡Ha acertado mi equipo!") }
         wait(46)
-        assertCoins(0, 2, 0, 0)
+        // El otro equipo tiene la misma oportunidad.
+        assertNull(coins)
+        tap("Empezar")
+        tap("¡Ha acertado mi equipo!")
+        wait(46)
+        tap("Continuar")
+        assertCoins(1, 2, 1, 2)
     }
 
     @Test
@@ -95,12 +103,16 @@ class MinisPlayTest : PlayTest() {
     @Test
     fun theTeamGivesCluesOnTheForehead() {
         play(Game.FRENTE, teams = true)
-        wait(5)
-        repeat(2) { tap("¡Acierto!") }
-        wait(46)
-        shows("2 puntos")
+        listOf(2, 3).forEach { hits ->
+            tap("Empezar")
+            wait(5)
+            repeat(hits) { tap("¡Acierto!") }
+            wait(46)
+            shows("$hits puntos")
+            tap("Continuar")
+        }
         tap("Continuar")
-        assertCoins(0, 2, 0, 0)
+        assertCoins(3, 2, 3, 2)
     }
 
     @Test
@@ -131,11 +143,15 @@ class MinisPlayTest : PlayTest() {
     @Test
     fun guidesTheNeedle() {
         play(Game.SINTONIA, teams = true)
-        tap("Ocultar")
-        tap("Ahí se queda")
+        repeat(2) {
+            tap("Empezar")
+            tap("Ocultar")
+            tap("Ahí se queda")
+            tap("Continuar")
+        }
         tap("Continuar")
         rule.waitForIdle()
-        assertCoins(0, coins!![1], 0, 0)
+        assertCoins(coins!![0], coins!![1], coins!![0], coins!![1])
     }
 
     @Test

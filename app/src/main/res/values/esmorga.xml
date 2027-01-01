@@ -36,10 +36,12 @@
         <item>Cada uno juega desde su móvil. Algunos minijuegos cambian, porque hay juegos que solo funcionan así.</item>
         <item>Si no os podéis oír, quitad «Podemos hablar» al preparar la partida. Así solo salen minijuegos en los que no hace falta.</item>
         <item># Por equipos</item>
-        <item>Cada equipo comparte personaje, castañas, vieiras y objetos, y en cada ronda tira una persona distinta.</item>
-        <item>En los minijuegos se suman las castañas de cada equipo. Si uno tiene más gente, solo cuentan sus mejores resultados.</item>
+        <item>Cada uno tiene su ficha, sus objetos y su turno. Las castañas y las vieiras son de la bolsa del equipo: lo que gana o gasta uno es de todos.</item>
+        <item>Los equipos se van alternando. Si uno tiene menos gente, al empezar cada ronda recibe unas castañas, porque tira menos veces.</item>
+        <item>A los compañeros no se les puede robar ni retar, y sus toxos no te pinchan. Si un rival va a por la bolsa, sirve la ristra de ajos de cualquiera del equipo.</item>
+        <item>En los minijuegos se compara la media de cada equipo. El mejor se lleva 10 castañas y, si hay empate, se reparten. Si alguien tiene que explicar, dibujar o adivinar, juega una persona por equipo, primero uno y después otro.</item>
         <item># Premios finales</item>
-        <item>Al terminar se reparten dos vieiras más: una para quien haya ganado más minijuegos y otra para quien haya andado más casillas. Ir en dorna, en trineo o en tractor no cuenta. Podéis quitarlas antes de empezar.</item>
+        <item>Al terminar se reparten dos vieiras más: una para quien haya ganado más minijuegos y otra para quien haya andado más casillas. Por equipos, cuentan las casillas de media por persona. Ir en dorna, en trineo o en tractor no cuenta. Podéis quitarlas antes de empezar.</item>
     </string-array>
 
     <!-- Preparación. -->
@@ -49,6 +51,7 @@
     <string name="esmorga_everyone">Todos contra todos</string>
     <string name="esmorga_by_teams">Por equipos</string>
     <string name="esmorga_teams_need">Para jugar por equipos hacen falta al menos 4 personas.</string>
+    <string name="esmorga_teams_help">Cada uno mueve su ficha y el equipo comparte castañas y vieiras.</string>
     <string name="esmorga_bonus">Vieiras de premio al final</string>
     <string name="esmorga_bonus_help">Una más para quien gane más minijuegos y otra para quien ande más casillas.</string>
     <string name="esmorga_map">Mapa</string>
@@ -192,6 +195,7 @@
     <string name="esmorga_star_gone">¡%1$s pierde una vieira!</string>
     <string name="esmorga_star_thief">Se la ha robado %1$s.</string>
     <string name="esmorga_star_count">Ya lleva %1$d 🐚</string>
+    <string name="esmorga_star_count_team">El equipo ya lleva %1$d 🐚</string>
     <string name="esmorga_shop">El furancho de la pulpeira</string>
     <string name="esmorga_shop_landed">Aquí puedes descansar sin que te pase nada.</string>
     <string name="esmorga_deal">Un trato</string>
@@ -298,6 +302,7 @@
     <string name="event_pushed">%1$s sale corriendo %2$d casillas.</string>
     <string name="event_ran">¡Corre! %2$d pasos más.</string>
     <string name="event_blessed">La romeira te acompaña hasta el cruceiro.</string>
+    <string name="event_fewer">%1$s tira menos veces: +%2$d 🌰.</string>
     <string name="event_fed">La avoa te da %2$d 🌰 y un táper.</string>
 
     <!-- Lo que hace el mapa al acabar la ronda. -->
@@ -361,14 +366,17 @@
     <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas.</string>
     <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 castañas.</string>
     <!-- Por equipos. -->
-    <string name="mini_team_palabras">Explica palabras a tu equipo sin decir las prohibidas durante 45 segundos. Los rivales vigilan. Cada acierto os da 1 castaña. Si dices una prohibida, pasa a la siguiente.</string>
-    <string name="mini_team_rondas">Mímica: tienes 45 segundos para representar palabras a tu equipo sin hablar ni hacer sonidos. Cada acierto os da 1 castaña.</string>
-    <string name="mini_team_frente">Ponte el móvil en la frente y adivina lo que pone con las pistas de tu equipo. Tienes 45 segundos y cada acierto os da 1 castaña.</string>
-    <string name="mini_team_sintonia">Ves un punto secreto en una escala y das una pista para que tu equipo lo encuentre. Ganáis hasta 4 castañas según lo cerca que se quede.</string>
-    <string name="mini_team_dibuja">Dibuja para tu equipo durante 90 segundos sin hablar, sin letras y sin números. Cada acierto os da 2 castañas.</string>
-    <string name="mini_team_room_dibuja">Dibuja para tu equipo sin letras ni números. Solo adivina tu equipo y los rivales vigilan. Si alguien acierta, ganáis 4 castañas.</string>
-    <string name="mini_team_room_frente">Todo el mundo ve una palabra menos tú. Tu equipo te da pistas por turnos, de una sola palabra, y respondes después de cada una. Si aciertas, ganáis 4 castañas.</string>
-    <string name="mini_team_room_sintonia">Ves un punto secreto en una escala y tienes 75 segundos para dar una pista en voz alta. Una persona de tu equipo tiene 30 segundos para colocar la aguja con la ayuda del resto. Ganáis hasta 4 castañas según lo cerca que se quede.</string>
+    <string name="mini_team_mean">Por equipos, eso son solo puntos: se compara la media de cada uno y el mejor se lleva 10 castañas.</string>
+    <string name="mini_team_turn">Pásale el móvil a %1$s. Juega por su equipo.</string>
+    <string name="mini_team_spoken_preguntas">Una persona de cada equipo responde en voz alta a tres preguntas, sin opciones para elegir. El equipo que más acierte se lleva 10 castañas.</string>
+    <string name="mini_team_palabras">Una persona de cada equipo explica palabras a los suyos sin decir las prohibidas. Primero un equipo y después otro, 45 segundos cada uno. Los rivales vigilan: si dice una prohibida, pasa a la siguiente. El equipo que más acierte se lleva 10 castañas.</string>
+    <string name="mini_team_rondas">Mímica: una persona de cada equipo representa palabras para los suyos sin hablar ni hacer sonidos. Primero un equipo y después otro, 45 segundos cada uno. El equipo que más acierte se lleva 10 castañas.</string>
+    <string name="mini_team_frente">Una persona de cada equipo se pone el móvil en la frente y adivina lo que pone con las pistas de los suyos. Primero un equipo y después otro, 45 segundos cada uno. El equipo que más acierte se lleva 10 castañas.</string>
+    <string name="mini_team_sintonia">Una persona de cada equipo ve un punto secreto en una escala y da una pista para que los suyos lo encuentren. El equipo que más se acerque se lleva 10 castañas.</string>
+    <string name="mini_team_dibuja">Una persona de cada equipo dibuja para los suyos sin hablar, sin letras y sin números. Primero un equipo y después otro, 90 segundos cada uno. El equipo que más acierte se lleva 10 castañas.</string>
+    <string name="mini_team_room_dibuja">Una persona de cada equipo dibuja sin letras ni números. Solo adivinan los suyos y los rivales vigilan. Primero un equipo y después otro, con palabras distintas. Gana el que acierte y se lleva 10 castañas. Si aciertan varios, se las reparten.</string>
+    <string name="mini_team_room_frente">Una persona de cada equipo tiene que adivinar una palabra que ven todos los demás. Los suyos le dan pistas por turnos, de una sola palabra, y responde después de cada una. Gana el equipo que acierte y se lleva 10 castañas. Si aciertan varios, se las reparten.</string>
+    <string name="mini_team_room_sintonia">Una persona de cada equipo ve un punto secreto en una escala y tiene 75 segundos para dar una pista en voz alta. Otra de los suyos tiene 30 segundos para colocar la aguja con la ayuda del resto. El equipo que más se acerque se lleva 10 castañas.</string>
     <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
     <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
     <string name="mini_team_hit">¡Ha acertado mi equipo!</string>

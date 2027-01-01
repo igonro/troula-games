@@ -55,7 +55,7 @@ class DeadlinesTest {
                 timer = now + delay to block
                 ({ timer = null })
             },
-            onlySilent = onlySilent,
+            onlySilent = { onlySilent },
         ) { made.update() }
         made.update()
         return made
@@ -175,7 +175,7 @@ class DeadlinesTest {
         assertEquals(1, game.round)
         // Sin conexión también se sigue solo una vez votado.
         deadlines.act(game, 0, 1, 2)
-        pass(15.5)
+        pass(5.5)
         assertEquals(2, game.round)
     }
 
@@ -263,7 +263,69 @@ class DeadlinesTest {
         assertNull(deadlines.alarm(0))
         pass(2.0)
         assertTrue(deadlines.alarm(0)!!.needed > 0)
+        // Siguen hablando sin tocar el móvil: ni pierden el turno ni se les molesta.
+        pass(290.0)
         assertEquals(0, game.round)
+        assertFalse(deadlines.alarm(0)!!.asks)
+        // Mucho después se pregunta, y basta con que alguien toque la pantalla.
+        pass(12.0)
+        assertTrue(deadlines.alarm(0)!!.asks)
+        deadlines.here(0)
+        deadlines.update()
+        deadlines.stay(30, 0)
+        assertEquals(0, game.round)
+        deadlines.votes(0)
+        assertEquals(1, game.round)
+    }
+
+    @Test
+    fun aTalkWithNobodyThereEndsAlone() {
+        val game = Clicks(Wait.Kind.GROUP, talk = true, seconds = 90)
+        deadlines(game)
+        pass(90.0 + QUIET_SECONDS)
+        assertEquals(0, game.round)
+        pass(ASK_SECONDS + AWAY_SECONDS + 1.0)
+        assertTrue(game.round > 0)
+    }
+
+    /** Si se va quien faltaba por votar, los votos que ya hay pueden bastar. */
+    @Test
+    fun theVoteIsCountedAgainWhenAVoterLeaves() = listOf(true, false).forEach { offline ->
+        now = 0
+        timer = null
+        presence.fill(Presence.HERE)
+        presence[2] = Presence.BOT
+        val game = Clicks()
+        val deadlines = deadlines(game)
+        deadlines.act(game, 0, 1, 2)
+        pass(76.0)
+        listOf(0, 1).forEach(deadlines::here)
+        deadlines.update()
+        deadlines.votes(0)
+        assertEquals(0, game.round)
+        if (offline) {
+            presence[1] = Presence.OFFLINE
+            deadlines.update()
+        } else {
+            deadlines.stay(90, 0)
+        }
+        assertEquals(1, game.round)
+    }
+
+    @Test
+    fun whenOnlyOnePersonIsLeftNobodyRushesThem() {
+        var alone = false
+        val game = Clicks()
+        lateinit var deadlines: Deadlines
+        deadlines = Deadlines(game, names, presence::get, { now }, { delay, block -> timer = now + delay to block; { timer = null } }, { alone }) { deadlines.update() }
+        deadlines.update()
+        pass(30.0)
+        (1..3).forEach { presence[it] = Presence.BOT }
+        alone = true
+        deadlines.update()
+        pass(600.0)
+        assertEquals(0, game.round)
+        assertTrue(deadlines.away.isEmpty())
     }
 
     @Test
@@ -278,6 +340,9 @@ class DeadlinesTest {
         deadlines.here(0)
         deadlines.update()
         assertEquals(emptyList<String>() to 2, deadlines.alarm(0)!!.let { it.idle to it.idles })
+        // Ni por la lista de la sala ni viendo subir la cuenta.
+        assertEquals(setOf(1, 3) to emptySet<Int>(), deadlines.away to deadlines.shownAway)
+        assertEquals(-1, deadlines.alarm(0)!!.ready)
     }
 
     /** Los relojes que ya enseña un juego se acaban sin votar. Dos seguidos sin tocar nada, y cuenta como ausente. */
@@ -335,8 +400,10 @@ class DeadlinesTest {
     @Test
     fun aStandInNeverDrawsNorGivesClues() {
         repeat(30) { seed ->
-            val start = startEsmorga(names, EsmorgaOptions(teams = if (seed % 2 == 0) 0 else 2)).copy(turn = seed, current = seed % 2, played = seed)
+            val start = startEsmorga(names, EsmorgaOptions()).copy(turn = seed, current = seed % 2, played = seed)
             fun mini(game: Game) = createRoomMini(start.copy(game = game), decks, bots).also { it.bots = bots }
+            // Por equipos, cada uno tiene a su persona.
+            assertEquals(setOf(0, 3), startEsmorga(names, EsmorgaOptions(teams = 2)).copy(turn = seed).speakers(bots).toSet())
             listOf(Game.PALABRAS, Game.RONDAS).forEach { game -> bots.forEach { assertFalse(mini(game).view(it).getBoolean("plays")) } }
             listOf(Game.DIBUJA).forEach { game -> bots.forEach { assertFalse(mini(game).view(it).optBoolean("draws")) } }
             bots.forEach { assertFalse(mini(Game.SINTONIA).view(it).getBoolean("guides")) }

@@ -11,8 +11,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -44,8 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
@@ -214,7 +210,6 @@ fun RoomScreen(
             val bots = state.players.withIndex().filter { it.value.bot }.map { it.index to it.value.name }
             val viewAs = if (room is HostRoom && bots.isNotEmpty()) ViewAs(bots, state.you, room::viewAs) else null
             var people by remember { mutableStateOf(false) }
-            if (people) PeopleDialog(party, state) { people = false }
             val here = remember(room) {
                 var last = -HERE_MS
                 {
@@ -226,16 +221,10 @@ fun RoomScreen(
                 }
             }
             saved.SaveableStateProvider("${state.match}-${state.you}") {
-                CompositionLocalProvider(LocalInRoom provides true, LocalOnWrite provides here, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }, LocalRoomAlarm provides room.alarm?.let { RoomAlarm(it, room::voteOn) }) {
+                CompositionLocalProvider(LocalInRoom provides true, LocalHere provides here, LocalViewAs provides viewAs, LocalShowPeople provides { people = true }, LocalPeople provides state.players.map { it.name }, LocalRoomAlarm provides room.alarm?.let { RoomAlarm(it, room::voteOn) }) {
+                    if (people) PeopleDialog(party, state) { people = false }
                     // Cualquier toque vale para saber que hay alguien delante, aunque solo esté leyendo. No hace falta avisar de todos.
-                    Box(
-                        Modifier.fillMaxSize().pointerInput(room) {
-                            awaitEachGesture {
-                                awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                                here()
-                            }
-                        },
-                    ) { RoomGameScreen(state.game, play) }
+                    Box(Modifier.fillMaxSize().onTouch(here)) { RoomGameScreen(state.game, play) }
                 }
             }
         }
@@ -322,12 +311,13 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
         val quiz = { state: Esmorga ->
             val question = drawQuestion(decks)
             // Un bot no responde en voz alta ni juzga lo que dicen los demás.
-            val spoken = options.esmorga.voice && state.active !in room.bots && (names.indices - state.side.members.toSet() - room.bots).isNotEmpty()
-            StarQuizRoom(names, state.active, state.side.members, question, if (spoken) emptyList() else (question.wrong + question.answer).shuffled())
+            val team = state.mates(state.current).map { state.sides[it].player }
+            val spoken = options.esmorga.voice && state.active !in room.bots && (names.indices - team.toSet() - room.bots).isNotEmpty()
+            StarQuizRoom(names, state.active, team, question, if (spoken) emptyList() else (question.wrong + question.answer).shuffled())
         }
         room = EsmorgaRoom(start, games, decks.resources, quiz) { state ->
             val mini = state.game!!
-            ReadyRoom(names, decks.text(mini.title), decks.text(RoomMinis.getValue(mini).help(state.teams))) { createRoomMini(state, decks, room.bots) }
+            ReadyRoom(names, decks.text(mini.title), RoomMinis.getValue(mini).help(decks.resources, state.teams)) { createRoomMini(state, decks, room.bots) }
         }
         room
     }

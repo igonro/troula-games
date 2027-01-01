@@ -204,7 +204,7 @@ internal fun Island(game: Esmorga, zoom: Zoom?, covered: Int, effects: Effects, 
     val context = LocalContext.current
     val reduced = LocalReducedMotion.current
     val quality = LocalQuality.current
-    val portraits = game.sides.map { side -> portraitOf(game.names[if (side == game.side) game.active else side.members.first()]).avatar }
+    val portraits = game.sides.map { side -> portraitOf(game.names[side.player]).avatar }
     val ground by produceState(lastLand?.takeIf { it.first == game.land }?.second, game.land) {
         // En una sala se puede pasar de una partida a otra sin salir de aquí.
         value = lastLand?.takeIf { it.first == game.land }?.second
@@ -598,6 +598,14 @@ internal class MapPainter(
         if (quality != Quality.LIGHT) gull()?.let(::add)
     }
 
+    /** El color del equipo, a los pies de cada ficha. */
+    private fun ring(x: Float, y: Float, e: Float, color: Int) = listOf(0xFF2B2036.toInt() to 12f, color to 10.5f).forEach { (tone, half) ->
+        val size = half * e * camera.zoom
+        tools.shape.color = tone
+        tools.box.set(screenX(x) - size, screenY(y) - size * 0.45f, screenX(x) + size, screenY(y) + size * 0.45f)
+        canvas.drawOval(tools.box, tools.shape)
+    }
+
     private fun person(index: Int, thing: (Float, () -> Unit) -> Unit) {
         val side = game.sides[index]
         val turn = index == game.current && !event
@@ -615,6 +623,7 @@ internal class MapPainter(
             // Quien consigue una vieira lo celebra a saltos.
             val cheers = turn && game.phase == Phase.PRIZE && scene.age > 1.4f
             val pose = if (cheers) Pose.CHEER else if (turn && scene.lift > 1.5f) Pose.JUMP else Pose.STAND
+            if (game.teams) ring(x, y, e, game.colorOf(index).toArgb())
             val image = sprites.avatar(avatars[index], if (turn) scene.facing else Facing.DOWN, pose).asAndroidBitmap()
             when {
                 riding && scene.vehicle == "tractor" -> {
@@ -681,7 +690,7 @@ private fun crown(canvas: Canvas, tools: Tools, game: Esmorga, scene: Scene, x: 
     if (label.isNotEmpty()) return badge(canvas, tools, label, (x + aside * unit * 6.5f).coerceAtLeast(unit * 4), y + abs(aside) * unit * 6, unit * 3.4f, 0xFFFFCB3D.toInt())
     if (game.phase != Phase.TURN) return
     val drop = sin(scene.time * 5f) * unit * 0.5f
-    tools.shape.color = sideColor(game.current).toArgb()
+    tools.shape.color = game.colorOf(game.current).toArgb()
     val arrow = Path().apply { moveTo(x - unit * 1.8f, y + drop); lineTo(x + unit * 1.8f, y + drop); lineTo(x, y + unit * 2.2f + drop); close() }
     canvas.drawPath(arrow, tools.shape)
 }

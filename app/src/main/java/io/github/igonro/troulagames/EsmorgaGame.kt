@@ -90,12 +90,18 @@ fun EsmorgaSetup(options: EsmorgaOptions, names: List<String>, minis: Map<Game, 
         }
         if (teams > 0) {
             if (maxTeams(names.size) > 2) Stepper(stringResource(R.string.teams), teams, 2..maxTeams(names.size)) { onChange(options.copy(teams = it)) }
-            esmorgaSides(names.size, teams).forEach { members -> Text(members.joinToString(" + ") { names[it] }) }
+            esmorgaTeamsOf(names.size, teams).forEachIndexed { team, members ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(14.dp).background(TeamColors[team], CircleShape))
+                    Text(members.joinToString(" + ") { names[it] })
+                }
+            }
+            Text(stringResource(R.string.esmorga_teams_help), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Stepper(stringResource(R.string.rounds), options.rounds, 3..15) { onChange(options.copy(rounds = it)) }
-        val minutes = (((if (teams > 0) teams else names.size) * TURN_MINUTES + MINI_MINUTES) * options.rounds).roundToInt()
+        val minutes = ((names.size * TURN_MINUTES + MINI_MINUTES) * options.rounds).roundToInt()
         Text(pluralStringResource(R.plurals.esmorga_minutes, minutes, minutes), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (teams == 0 && names.size >= MANY_PLAYERS && options.rounds > 5) Text(stringResource(R.string.esmorga_many), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (names.size >= MANY_PLAYERS && options.rounds > 5) Text(stringResource(R.string.esmorga_many), color = MaterialTheme.colorScheme.onSurfaceVariant)
         // En un solo móvil siempre están juntos.
         if (minis === RoomMinis) {
             Toggle(stringResource(R.string.esmorga_voice), options.voice) { onChange(options.copy(voice = it)) }
@@ -155,7 +161,7 @@ fun EsmorgaGame(party: Party, onExit: () -> Unit) {
         when (current.phase) {
             Phase.MINI -> MiniGame(
                 current.game!!,
-                MiniPlay(party, current.names, current.active, current.sideOf, onExit) { state = current.finishGame(it) },
+                MiniPlay(party, current.names, current.active, current.teamOf, onExit, current.speakers()) { state = current.finishGame(it) },
             )
             Phase.DUEL -> ReflexDuel(listOf(current.active, current.rivalPlayer).map(current.names::get), party.effects, onExit) {
                 state = current.finishDuel(rivalWins = it == 1)
@@ -285,7 +291,7 @@ fun EsmorgaScreen(
                 // De un duelo, solo quienes lo han jugado.
                 val duel = game.tile == Tile.DUEL
                 Headline(stringResource(if (duel) R.string.esmorga_duel_result else R.string.esmorga_reward))
-                Standings(game, gains = game.gains, only = if (duel) listOf(game.current, game.rival) else game.sides.indices.toList())
+                Standings(game, gains = game.gains, only = if (duel) listOf(game.current, game.rival) else game.heads)
             }
             game.phase == Phase.BONUS -> BonusReveal(game)
             game.phase == Phase.END -> {
@@ -295,7 +301,7 @@ fun EsmorgaScreen(
                 Headline(
                     when {
                         leaders.size > 1 -> stringResource(R.string.esmorga_tie, winners.joinToString(", "))
-                        game.teams -> stringResource(R.string.team_winner, teamInText(leaders.single()))
+                        game.teams -> stringResource(R.string.team_winner, teamInText(game.sides[leaders.single()].team))
                         else -> stringResource(R.string.winner, winners.single())
                     },
                 )
@@ -324,7 +330,7 @@ private fun LandActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
                 Hint(stringResource(R.string.esmorga_duel_choose))
                 Rivals(game, game.rivals.toList()) { send("rival" to it) }
             } else {
-                BigButton(stringResource(R.string.esmorga_duel_start, game.sideName(only)), { send("rival" to only) })
+                BigButton(stringResource(R.string.esmorga_duel_start, game.personName(only)), { send("rival" to only) })
             }
         }
         Tile.QUIZ -> BigButton(stringResource(R.string.esmorga_quiz_show), { send("play" to true) })
@@ -332,12 +338,12 @@ private fun LandActions(game: Esmorga, send: (Pair<String, Any>) -> Unit) {
     }
 }
 
-/** Los bandos de [sides], dos por fila, con lo que tienen. */
+/** Las fichas de [sides], dos por fila, con lo que tienen. Si es contra la [bag], se lee el nombre del equipo. */
 @Composable
-private fun Rivals(game: Esmorga, sides: List<Int>, onClick: (Int) -> Unit) {
+private fun Rivals(game: Esmorga, sides: List<Int>, bag: Boolean = false, onClick: (Int) -> Unit) {
     sides.chunked(if (game.sides.size > 7) 3 else 2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            row.forEach { SecondaryButton(game.sideName(it) + " · 🌰${game.sides[it].coins}", { onClick(it) }, Modifier.weight(1f), color = RivalColor) }
+            row.forEach { SecondaryButton((if (bag) game.sideName(it) else game.personName(it)) + " · 🌰${game.sides[it].coins}", { onClick(it) }, Modifier.weight(1f), color = RivalColor) }
         }
     }
 }
@@ -362,7 +368,7 @@ private fun TurnActions(game: Esmorga, send: (Array<out Pair<String, Any>>) -> U
                 row.forEach { SecondaryButton("$it", { send(arrayOf("use" to item.name, "value" to it)) }, Modifier.weight(1f)) }
             }
         }
-        item.needsTarget -> Rivals(game, game.targets(item)) { send(arrayOf("use" to item.name, "target" to it)) }
+        item.needsTarget -> Rivals(game, game.targets(item), item == Item.GULL) { send(arrayOf("use" to item.name, "target" to it)) }
         else -> BigButton(stringResource(R.string.item_use), { send(arrayOf("use" to item.name)) })
     }
     TextButton({ using = null }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
@@ -375,7 +381,7 @@ private fun OfferActions(game: Esmorga, offers: List<Offer>, send: (Map<String, 
     val chosen = against?.let(offers::getOrNull)
     if (chosen != null) {
         Hint(stringResource(R.string.pick_who))
-        Rivals(game, chosen.rivals) { send(chosen.action + ("rival" to it)) }
+        Rivals(game, chosen.rivals, chosen.bag) { send(chosen.action + ("rival" to it)) }
         TextButton({ against = null }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.back)) }
         return
     }
@@ -398,7 +404,7 @@ private fun GameChoice(game: Esmorga, minis: Map<Game, Mini>, chooses: Boolean, 
                 GameIcon(it.icon, Modifier.size(56.dp))
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(it.title), style = MaterialTheme.typography.titleLarge)
-                    Text(stringResource(minis.getValue(it).help(game.teams)), style = MaterialTheme.typography.bodyMedium)
+                    Text(minis.getValue(it).help(LocalResources.current, game.teams), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

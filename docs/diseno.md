@@ -124,7 +124,7 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 | La sexta pringa | Las cuatro filas en el tapete y la mano en abanico. |
 | Menuda trola | El dato y las respuestas en cartas, con el sello de la verdadera y la firma de cada trola. |
 | Minijuegos | Un juguete por prueba: semáforo, botones de colores, cronómetro, trituradora, patata… |
-| Modo Esmorga | Marcador de dos o tres fichas por fila, hasta dos filas. El mapa se puede ampliar y desplazar al abrirlo. Trece paisajes gallegos en 2,5D, dibujados con píxeles, con sombras y con los personajes de cada uno. Los fondos son imágenes ya pintadas (`tools/mapas.py` las trae junto con sus casillas) y encima se mueve lo demás. |
+| Modo Esmorga | Marcador de dos o tres fichas por fila, hasta dos filas. Por equipos, una por equipo con la cara de quien juega o va a jugar, y en el mapa cada personaje pisa un disco del color de su equipo. El mapa se puede ampliar y desplazar al abrirlo. Trece paisajes gallegos en 2,5D, dibujados con píxeles, con sombras y con los personajes de cada uno. Los fondos son imágenes ya pintadas (`tools/mapas.py` las trae junto con sus casillas) y encima se mueve lo demás. |
 | Ojo de lince | Tarjetas redondas con el símbolo repetido marcado al acertar. |
 | Orden en la sala | Tarjetas colgadas de una línea, con huecos donde soltarlas. |
 | Oveja negra | Un prado con corrales. Las respuestas iguales se juntan y la oveja negra se tiñe. |
@@ -143,13 +143,13 @@ La app las pinta con Compose (`Pieces.kt`, `DrawPieces.kt`, `BlocksScreen.kt`) y
 Cada juego de sala dice en `RoomGame.wait` a quién espera y cómo (`Wait`), y en `skip` qué se hace si se sigue sin él. Todo lo demás lo lleva un único mecanismo en el móvil del anfitrión, `Deadlines`: no hay un temporizador por juego. Los `TableGame` ya lo tienen con su `pending` y su `force()`.
 
 - **Nadie que esté pensando pierde su turno solo porque pase el tiempo.** La franja de arriba dice cuántos están listos (✓), pensando (…) y ausentes (Zz), y quiénes no responden.
-- **¿Sigues ahí?** Se pregunta a quien lleva 60 s sin tocar nada cuando se le espera. Si no responde en 15 s, se le da por ausente. A quien pierde la conexión, también a los 15 s. Con cualquier toque, o escribiendo, vuelve. En las esperas en las que se habla (`talk`) no se pregunta.
-- **Votar para seguir.** Se puede si todos los que faltan están ausentes o si han pasado 5 minutos. En los resultados, si el anfitrión no continúa en 40 s, y en las esperas en las que se habla, al agotarse su plazo. Hace falta más de la mitad de las personas presentes, sin contar los bots. Si alguien vuelve, se anula.
+- **¿Sigues ahí?** Se pregunta a quien lleva 60 s sin tocar nada cuando se le espera. Si no responde en 15 s, se le da por ausente. A quien pierde la conexión, también a los 15 s. Con cualquier toque, también dentro de una ventana, o escribiendo, vuelve. En las esperas en las que se habla (`talk`) no se pregunta hasta que alguien vota o hasta que pasan 5 minutos más sin ningún voto.
+- **Votar para seguir.** Se puede si todos los que faltan están ausentes o si han pasado 5 minutos. En los resultados, si el anfitrión no continúa en 40 s, y en las esperas en las que se habla, al agotarse su plazo. Hace falta más de la mitad de las personas presentes, sin contar los bots. Si alguien vuelve, se anula; si se va quien faltaba por votar, se cuenta otra vez.
 - Cuando ya se ha votado seguir sin un ausente, no se vuelve a preguntar: se le esperan 5 s en cada turno hasta que vuelva.
 - El anfitrión no puede saltarse a nadie por su cuenta.
 - Si no queda nadie delante, la partida sigue sola con la jugada neutra de cada juego.
 - Los relojes que son parte del juego (`silent`) se acaban sin votar. Dos seguidos sin tocar nada cuentan como ausencia.
-- Si saber a quién se espera delata un papel, como de noche en La aldea, solo se dice cuántos faltan (`secret`).
+- Si saber a quién se espera delata un papel, como de noche en La aldea, solo se dice cuántos están ausentes (`secret`): ni sus nombres, ni en la lista de la sala, ni cuántos han acabado.
 - En el Modo Esmorga, el movimiento, lo que hace el mapa al acabar la ronda y la celebración de una vieira avanzan solos, y el plazo para elegir minijuego cuenta desde que se quita el aviso.
 - Los bots marcan «Listo» en 1–3 s. Ni votan ni cuentan. Jugando una sola persona con bots no hay esperas.
 - Sin nadie delante, las partidas sin límite de rondas terminan solas. Los juegos en los que todos esperarían para siempre tienen un final propio: en La ruleta se descubre el panel tras dos vueltas saltadas, en ¡Suéltala! acaba la ronda tras seis categorías sin soltar nada, En clave descubre palabras y en La aldea los lobos siempre atacan.

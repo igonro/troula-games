@@ -34,8 +34,13 @@ class EsmorgaRoom(
             mini?.bots = value
         }
 
-    /** Sin nadie que pueda hablar o dibujar, esos juegos no salen. */
-    private val playable get() = if (game.names.size - bots.size >= 2) games else (games - PersonGames).ifEmpty { games }
+    /** Sin nadie que pueda hablar o dibujar, esos juegos no salen. Por equipos, hace falta una pareja de personas en cada uno. */
+    private val playable: List<Game>
+        get() {
+            val pairs = !game.teams || game.heads.all { head -> game.mates(head).count { game.sides[it].player !in bots } >= 2 }
+            val able = if (pairs) games else games.filter { !RoomMinis.getValue(it).relay }.ifEmpty { SoloMinis.keys.toList() }
+            return if (game.names.size - bots.size >= 2) able else (able - PersonGames).ifEmpty { able }
+        }
 
     override fun botHint(player: Int) = mini?.botHint(player)
 
@@ -120,7 +125,7 @@ class EsmorgaRoom(
         }
         val view = JSONObject().put("acts", player == game.active).put("bot", game.active in bots).put("name", game.names[game.active]).put("state", game.toJson())
             .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("landings", JSONArray(game.landings)).put("faces", game.faces.last)
-            .put("usable", JSONArray(game.usable.distinct().map { JSONObject().put("name", it.name).put("rivals", JSONArray(if (it.needsTarget) game.targets(it) else emptyList<Int>())) }))
+            .put("usable", JSONArray(game.usable.distinct().map { JSONObject().put("name", it.name).put("rivals", JSONArray(if (it.needsTarget) game.targets(it) else emptyList<Int>())).put("bag", it == Item.GULL) }))
         mini?.let { view.put("mini", it.view(player)) }
         return view
     }

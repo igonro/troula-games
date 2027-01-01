@@ -24,7 +24,7 @@ class EsmorgaTest {
 
     /** Mapa con la misma casilla en todas partes, salvo en las de [special]. */
     private fun board(tile: Tile, vararg sides: Side, land: Land = Land.ISLA, stars: List<Int> = listOf(30, 31), rounds: Int = 6, bonus: Boolean = false, special: Map<Int, Tile> = emptyMap()) = Esmorga(
-        List(sides.sumOf { it.members.size }) { "J$it" },
+        List(sides.size) { "J$it" },
         sides.toList(),
         land,
         List(land.map.spots.size) { special[it] ?: tile },
@@ -39,8 +39,8 @@ class EsmorgaTest {
 
     private fun Esmorga.pick(line: Phrase, rival: Int = -1) = act("ask" to asking!!.name, "pick" to ask.options.indexOfFirst { it.line == line }, "rival" to rival)
 
-    private val ana = Side(listOf(0), items = listOf(Item.STAFF))
-    private val leo = Side(listOf(1))
+    private val ana = Side(0, items = listOf(Item.STAFF))
+    private val leo = Side(1)
 
     private fun Esmorga.use(item: Item, key: String = "none", value: Int = 0) = act("use" to item.name, key to value)
     private fun Esmorga.walk(steps: Int) = use(Item.STAFF, "value", steps).let { if (it.path.isEmpty()) it.send("arrived").send("path", 0) else it }.send("arrived")
@@ -86,8 +86,7 @@ class EsmorgaTest {
 
     @Test
     fun teamsFollowTheOrderInWhichPeopleSit() {
-        assertEquals(listOf(listOf(0, 2), listOf(1, 3)), esmorgaSides(4, 2))
-        assertEquals(listOf(listOf(0), listOf(1), listOf(2)), esmorgaSides(3, 0))
+        assertEquals(listOf(listOf(0, 2), listOf(1, 3)), esmorgaTeamsOf(4, 2))
         assertEquals(0, esmorgaTeams(EsmorgaOptions(teams = 2), 3))
         assertEquals(3, esmorgaTeams(EsmorgaOptions(teams = 4), 6))
     }
@@ -236,7 +235,7 @@ class EsmorgaTest {
 
     @Test
     fun gorseAndCowsWaitForTheirVictim() {
-        val start = board(Tile.DUEL, ana.copy(square = 2, items = listOf(Item.GORSE, Item.COWS, Item.GORSE)), Side(listOf(1), items = listOf(Item.STAFF)))
+        val start = board(Tile.DUEL, ana.copy(square = 2, items = listOf(Item.GORSE, Item.COWS, Item.GORSE)), Side(1, items = listOf(Item.STAFF)))
         val set = start.use(Item.GORSE)
         assertEquals(listOf(Trap(2, 0)), set.traps)
         // Cada uno puede tener solo uno puesto.
@@ -262,7 +261,7 @@ class EsmorgaTest {
 
     @Test
     fun whoeverIsLastChoosesTheMinigame() {
-        val choosing = choosing(Side(listOf(0), stars = 1), Side(listOf(1), coins = 2), Side(listOf(2)))
+        val choosing = choosing(Side(0, stars = 1), Side(1, coins = 2), Side(2))
         assertEquals(Phase.GAME to 1, choosing.phase to choosing.current)
         assertEquals(2, choosing.choices.toSet().size)
         assertSame(choosing, choosing.send("play", 2))
@@ -272,26 +271,72 @@ class EsmorgaTest {
         assertEquals(listOf(Phase.TURN, 0, 2), listOf(next.phase, next.current, next.round))
     }
 
+    /** Dos contra dos, alternados: 0 y 2 contra 1 y 3. */
+    private fun pair(team: Int, coins: Int = 10, first: List<Item> = emptyList(), second: List<Item> = emptyList()) =
+        listOf(Side(team, coins, items = first + Item.STAFF, team = team), Side(team + 2, coins, items = second, team = team))
+    private fun teams(tile: Tile = Tile.COINS, blue: List<Side> = pair(0), red: List<Side> = pair(1), land: Land = Land.ISLA) = board(tile, blue[0], red[0], blue[1], red[1], land = land)
+
     @Test
-    fun minigamesPayEachSide() {
-        val teams = choosing(Side(listOf(0, 2)), Side(listOf(1, 3), coins = 4))
-        assertEquals(listOf(0, 1, 0, 1), teams.sideOf)
-        val before = teams.coins
-        val paid = teams.send("play", 0).copy(game = Game.PALABRAS).finishGame(listOf(3, 0, 1, 2))
-        assertEquals(listOf(4, 2), paid.gains)
-        assertEquals(listOf(before[0] + 4, before[1] + 2), paid.coins)
-        assertEquals(listOf(1, 0), paid.sides.map { it.wins })
-        // En la ronda siguiente le toca a la otra persona del equipo.
-        assertEquals(listOf(0, 1, 2, 3), (0..3).map { teams.copy(turn = it, current = it % 2).active })
+    fun theBestAverageWinsThePrizeOnce() {
+        val playing = teams(red = pair(1, coins = 4)).copy(phase = Phase.MINI, game = Game.PALABRAS)
+        assertEquals(listOf(0, 1, 0, 1), playing.teamOf)
+        val paid = playing.finishGame(listOf(3, 0, 1, 2))
+        assertEquals(listOf(10, 0, 10, 0), paid.gains)
+        assertEquals(listOf(20, 4, 20, 4), paid.coins)
+        assertEquals(listOf(1, 0, 1, 0), paid.sides.map { it.wins })
+        // El empate reparte y no cuenta como victoria. Sin aciertos no cobra nadie.
+        val tie = playing.finishGame(listOf(3, 2, 1, 2))
+        assertEquals(listOf(5, 5, 5, 5) to listOf(0, 0, 0, 0), tie.gains to tie.sides.map { it.wins })
+        assertEquals(playing.coins, playing.finishGame(listOf(0, 0, 0, 0)).coins)
+        // En la última ronda, el doble.
+        assertEquals(20, playing.copy(rounds = 1).finishGame(listOf(3, 0, 1, 2)).gains.first())
     }
 
     @Test
     fun havingMorePeopleGivesNoAdvantage() {
-        val bomb = choosing(Side(listOf(0, 2, 4)), Side(listOf(1, 3))).send("play", 0).copy(game = Game.BOMBA)
-        // En los demás juegos se suman los dos mejores de cada equipo.
-        assertEquals(listOf(4, 3), bomb.copy(game = Game.PALABRAS).finishGame(listOf(2, 2, 1, 1, 2)).gains)
-        // En la bomba, el equipo cobra lo que quien peor lo ha hecho.
-        assertEquals(listOf(0, 2), bomb.finishGame(listOf(2, 2, 2, 2, 0)).gains)
+        val sides = listOf(0, 1, 0, 1, 0).mapIndexed { player, team -> Side(player, team = team) }
+        val playing = board(Tile.COINS, *sides.toTypedArray()).copy(phase = Phase.MINI, game = Game.ECO)
+        assertEquals(listOf(5, 5, 5, 5, 5), playing.finishGame(listOf(2, 2, 2, 2, 2)).gains)
+        assertEquals(listOf(0, 10, 0, 10, 0), playing.finishGame(listOf(2, 2, 2, 3, 2)).gains)
+        // Cada ronda empieza una ficha después, y todas juegan una vez en cada una.
+        val turns = List(25) { turn -> playing.copy(turn = turn, phase = Phase.REWARD, rounds = 9, tile = Tile.DUEL).let { if (turn % 5 == 4) it.copy(tile = null) else it }.send("next").current }
+        assertEquals(listOf(1, 2, 3, 4), turns.take(4))
+        turns.drop(4).take(20).chunked(5).forEach { assertEquals(setOf(0, 1, 2, 3, 4), it.toSet()) }
+        assertEquals(listOf(1, 2, 3, 4), (0..3).map { turns[4 + it * 5] })
+        assertTrue(playing.helpFor(1) > 0 && playing.helpFor(0) == 0)
+    }
+
+    @Test
+    fun aTeamSharesTheBagButNotTheItems() {
+        // Lo que cobra uno es de los dos, y una vieira cuenta una vez.
+        val landed = teams().walk(1)
+        assertEquals(listOf(13, 10, 13, 10), landed.coins)
+        val bought = teams(Tile.DUEL, pair(0, 15)).copy(stars = listOf(2, 30)).walk(3).pick(Phrase.BUY_STAR)
+        assertEquals(listOf(1, 0, 1, 0) to listOf(3, 10, 3, 10), bought.sides.map { it.stars } to bought.coins)
+        assertEquals(1, bought.placeOf(2))
+        assertEquals(listOf(0), bought.leaders)
+        assertEquals(listOf(0, 1), bought.heads)
+        // La lluvia moja cada bolsa una vez.
+        assertEquals(listOf(13, 13, 13, 13), teams().copy(phase = Phase.LAND, tile = Tile.SURPRISE).surprised(Surprise.RAIN).coins)
+    }
+
+    @Test
+    fun matesAreNotRivals() {
+        val start = teams(Tile.DUEL, pair(0, first = listOf(Item.GULL, Item.COWS)), pair(1, second = listOf(Item.GARLIC)))
+        assertEquals(listOf(1, 3), start.rivals)
+        assertEquals(listOf(1, 3) to listOf(1), start.targets(Item.COWS) to start.targets(Item.GULL))
+        assertSame(start, start.use(Item.COWS, "target", 2))
+        // Los ajos de cualquiera protegen la bolsa, pero no la ficha de otro.
+        val shielded = start.use(Item.GULL, "target", 1)
+        assertEquals(listOf(10, 10, 10, 10) to emptyList<Item>(), shielded.coins to shielded.sides[3].items)
+        assertEquals(3, start.use(Item.COWS, "target", 1).sides[1].limit)
+        // Ni pinchan los toxos propios ni se reta a un compañero.
+        val trapped = start.copy(traps = listOf(Trap(1, 2)))
+        assertEquals(trapped.coins, trapped.walk(1).coins)
+        assertEquals(listOf(5, 15, 5, 15), start.copy(traps = listOf(Trap(1, 3))).walk(1).coins)
+        val duel = start.walk(1)
+        assertSame(duel, duel.send("rival", 2))
+        assertEquals(listOf(5, 15, 5, 15), duel.send("rival", 3).finishDuel(rivalWins = true).coins)
     }
 
     @Test
@@ -542,7 +587,7 @@ class EsmorgaTest {
         val other = game.rivals.random(random)
         val action = JSONObject()
         return when (game.phase) {
-            Phase.TURN -> game.usable.randomOrNull(random)?.takeIf { random.nextBoolean() }?.let { action.put("use", it.name).put("target", other).put("value", game.faces.random(random)) } ?: action.put("roll", true)
+            Phase.TURN -> game.usable.randomOrNull(random)?.takeIf { random.nextBoolean() }?.let { action.put("use", it.name).put("target", game.targets(it).randomOrNull(random) ?: other).put("value", game.faces.random(random)) } ?: action.put("roll", true)
             Phase.MOVE, Phase.PRIZE, Phase.EVENT -> action.put("arrived", game.moves)
             Phase.FORK -> action.put("path", game.routes.indices.filter { game.map.toll(game.side.square, game.routes[it]) <= game.side.coins }.random(random))
             Phase.ASK -> game.ask.options.withIndex().filter { it.value.enabled }.random(random).let { (index, option) -> action.put("ask", game.asking!!.name).put("pick", index).put("rival", option.rivals.randomOrNull(random) ?: -1) }
@@ -583,7 +628,11 @@ class EsmorgaTest {
             assertEquals(game.stars.size, game.stars.toSet().size)
             assertTrue(game.stars.size in 2..4 && game.pots.all { it >= 0 })
             // Nadie se queda sin turno, tampoco tras los duelos y las preguntas de las últimas rondas.
-            if (game.phase == Phase.TURN) assertEquals(game.turn % game.sides.size, game.current)
+            val even = game.heads.map { game.mates(it).size }.distinct().size == 1
+            if (game.phase == Phase.TURN) assertEquals((game.turn + if (even) 0 else game.round - 1) % game.sides.size, game.current)
+            assertEquals(game.sides.indices.toSet(), game.upcoming.toSet())
+            // La bolsa es la misma para todo el equipo.
+            game.heads.forEach { head -> assertEquals(1, game.mates(head).map { game.sides[it].run { Triple(coins, stars, wins) } }.toSet().size) }
             if (game.phase == Phase.REWARD && game.tile != Tile.QUIZ) assertEquals(game.sides.size, game.gains.size)
             if (game.phase == Phase.LAND) assertEquals(game.tile == Tile.SURPRISE, game.surprise != null)
             // Todo lo que se lee está bien escrito.
@@ -599,10 +648,22 @@ class EsmorgaTest {
         val games = 650
         val wins = (0 until games).sumOf {
             val end = simulate(random, 4, EsmorgaOptions(Land.entries[it % Land.entries.size])) { game -> if (game.active == 0) esmorgaPlan(game, random) ?: anything(game, random) else anything(game, random) }
-            val side = end.sideOf[0]
+            val side = end.sides.indexOfFirst { it.player == 0 }
             if (side in end.leaders) 1.0 / end.leaders.size else 0.0
         }
         assertTrue("${wins / games}", wins / games > 0.33)
+    }
+
+    /** Con la misma suerte en los minijuegos, un equipo de dos gana a uno de tres más o menos la mitad de las veces. */
+    @Test
+    fun smallTeamsHaveAChance() {
+        val random = Random(3)
+        val games = 650
+        val wins = (0 until games).sumOf {
+            val end = simulate(random, 5, EsmorgaOptions(Land.entries[it % Land.entries.size], teams = 2)) { game -> esmorgaPlan(game, random) ?: anything(game, random) }
+            if (end.leaders.size > 1) 0.5 else if (end.sides[end.leaders.single()].team == 1) 1.0 else 0.0
+        }
+        assertTrue("${wins / games}", wins / games in 0.42..0.58)
     }
 
     /** Hay juegos que solo funcionan por equipos y otros que solo todos contra todos. */

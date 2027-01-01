@@ -2,6 +2,12 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Modo Esmorga por equipos, renovado: cada uno mueve su propia ficha y guarda sus objetos, y el equipo comparte castañas y vieiras.
+- En los minijuegos por equipos, cada equipo tiene su oportunidad, con otra palabra y el mismo tiempo. El mejor se lleva el premio y, si hay empate, se reparte.
+- Ya no perdéis por ser menos: el equipo con menos gente recibe unas castañas en cada ronda.
+
 ### 🚀 Mejoras
 
 - Con un móvil por persona, ya no se te pasa el turno mientras piensas. Arriba ves cuántos están listos, cuántos siguen pensando y quién no responde.
