@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.52.1] - 2027-01-01
+
 ### 🚀 Mejoras
 
 - En Sintonía de Esmorga con varios móviles tienes 45 segundos para dar la pista y un minuto para colocar la aguja.
