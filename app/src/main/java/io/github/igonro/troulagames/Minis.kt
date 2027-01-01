@@ -34,7 +34,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 const val MINI_SECONDS = 45
-private const val DRAW_SECONDS = 60
+private const val DRAW_SECONDS = 90
 const val BOMB_COINS = 2
 const val GROUP_COINS = 3
 const val IMPOSTOR_COINS = 5

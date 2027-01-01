@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 import org.json.JSONObject
 
-const val DIBUJA_SECONDS = 90
+const val DIBUJA_SECONDS = 120
 private const val MAX_GUESS = 40
 private const val SHOWN_GUESSES = 6
 

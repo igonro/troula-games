@@ -334,7 +334,7 @@ data class Esmorga(
     private fun roll(count: Int, random: Random) = List(count) { faces.random(random) }.let { go(it, it.sum(), random) }
 
     private fun go(dice: List<Int>, steps: Int, random: Random) =
-        change(current) { copy(limit = 0) }.copy(dice = dice, left = steps).advance(random)
+        change(current) { copy(limit = 0) }.copy(dice = dice, left = steps, path = emptyList()).advance(random)
             .let { if (it.phase == Phase.MOVE) it.copy(rolling = true) else it.copy(phase = Phase.MOVE, rolling = true, moves = moves + 1) }
 
     /** Sigue andando desde donde está hasta algo que haga parar. [first] es la ruta elegida en un cruce. */

@@ -42,7 +42,7 @@ class Cell(
 )
 
 /** Una persona en el marcador: su puesto, su sitio en la mesa (que da el color de su ficha) y lo que lleva. */
-class Standing(val name: String, val value: String, val place: Int, val seat: Int, val me: Boolean = false, val gain: Int = 0)
+class Standing(val name: String, val value: String, val place: Int, val seat: Int, val me: Boolean = false, val gain: Int = 0, val penalty: Boolean = false)
 
 /** Una línea de un panel: lo de la izquierda, lo de la derecha y si es la de quien mira. [gain] sale aparte, con un saltito. */
 class Line(val text: String, val value: String = "", val strong: Boolean = false, val gain: Int = 0)
@@ -158,7 +158,7 @@ class ScreenBuilder {
         "limit" to limit,
         "lines" to JSONArray(
             people.map {
-                act("text" to it.name, "value" to it.value, "place" to it.place, "strong" to it.me, "gain" to it.gain, "color" to sideColor(it.seat % SideCount).css())
+                act("text" to it.name, "value" to it.value, "place" to it.place, "strong" to it.me, "gain" to it.gain, "penalty" to it.penalty, "color" to sideColor(it.seat % SideCount).css())
             },
         ),
     )
@@ -508,14 +508,14 @@ abstract class TableGame(protected val names: List<String>, protected val rounds
     protected fun List<Int>.names() = map(this@TableGame.names::get).joined()
 
     /** Clasificación, del primero al último. Con [gains], lo que acaba de sumar cada uno, sobran los «puntos» o las «monedas». */
-    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false, limit: Int = if (podium) 3 else 6) {
+    protected fun ScreenBuilder.ranking(player: Int, title: String = "Clasificación", gains: List<Int>? = null, podium: Boolean = false, limit: Int = if (podium) 3 else 6, penalties: Boolean = false) {
         val standing = standing()
         // Sin puntos todavía, nadie va primero.
         val blank = scores.all { it == 0 }
         scores(
             title,
             names.indices.sortedByDescending { standing[it] }.map {
-                Standing(names[it], "${scores[it]}${if (gains != null && " €" !in unit) "" else if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), if (blank) 0 else standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0)
+                Standing(names[it], "${scores[it]}${if (gains != null && " €" !in unit) "" else if (scores[it] in listOf(1, -1)) unit.removeSuffix("s") else unit}".replace('-', '−'), if (blank) 0 else standing.count { other -> other > standing[it] } + 1, it, !onePhone && it == player, gains?.get(it) ?: 0, penalties)
             },
             podium,
             limit,

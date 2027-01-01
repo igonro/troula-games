@@ -1011,7 +1011,7 @@ fun Confetti(id: String, onEnd: () -> Unit) {
 
 /** Lo que se acaba de ganar, que aparece con un pequeño salto. */
 @Composable
-fun GainChip(gain: Int, id: String) {
+fun GainChip(gain: Int, id: String, penalty: Boolean = false) {
     val reduced = LocalReducedMotion.current
     val seen = LocalSeen.current
     val start = remember(id) { !reduced && seen.first("gain:$id") }
@@ -1022,7 +1022,7 @@ fun GainChip(gain: Int, id: String) {
         if (positive) "+$gain" else "−${-gain}",
         Modifier
             .scale(scale.value)
-            .background(if (positive) GoColor else WaitColor, RoundedCornerShape(50))
+            .background(if (positive && !penalty) GoColor else WaitColor, RoundedCornerShape(50))
             .padding(horizontal = 8.dp, vertical = 1.dp),
         color = Ink,
         fontWeight = FontWeight.Bold,

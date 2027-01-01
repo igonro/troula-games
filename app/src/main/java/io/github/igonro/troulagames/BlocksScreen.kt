@@ -559,10 +559,9 @@ private fun Letters(words: List<String>) = BoxWithConstraints(
                     key(at, index) {
                         val hidden = letter == '_'
                         var was by remember { mutableStateOf(hidden) }
-                        val turn = remember { Animatable(1f) }
+                        val turn = remember(hidden) { Animatable(if (was && !hidden && !reduced) 0f else 1f) }
                         LaunchedEffect(hidden) {
-                            if (was && !hidden && !reduced) {
-                                turn.snapTo(0f)
+                            if (turn.value == 0f) {
                                 turn.animateTo(1f, tween(380, delayMillis = 60 * index, easing = FastOutSlowInEasing))
                             }
                             was = hidden

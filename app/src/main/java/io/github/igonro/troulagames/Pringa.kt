@@ -162,7 +162,7 @@ class PringaRoom(names: List<String>, rounds: Int, private val random: Random = 
             sound("hit", "end$round")
             big("Se acabaron las cartas")
             hint(news)
-            ranking(player, "Puntos malos", names.indices.map { scores[it] - before[it] })
+            ranking(player, "Puntos malos", names.indices.map { scores[it] - before[it] }, penalties = true)
             between(player)
             return
         }

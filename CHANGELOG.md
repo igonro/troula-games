@@ -2,6 +2,18 @@
 
 ## [Sin publicar]
 
+### 🚀 Mejoras
+
+- En Sintonía de Esmorga con varios móviles tienes 45 segundos para dar la pista y un minuto para colocar la aguja.
+- Garabato da dos minutos para dibujar. En Esmorga con un solo móvil, el turno pasa de un minuto a minuto y medio.
+- Las reglas de Bingo flash aclaran que la línea y el bingo valen el doble en la última ronda.
+
+### 🐛 Correcciones
+
+- Si el tractor te deja en un cruce, al tirar el dado ya no repites el viaje a pie.
+- En La sexta pringa, los puntos malos que sumas en cada ronda se ven en rojo.
+- En La ruleta, las letras descubiertas ya no vuelven a girar en el navegador y las nuevas aparecen al girar la casilla.
+
 ## [0.52.0] - 2027-01-01
 
 ### ✨ Nuevo

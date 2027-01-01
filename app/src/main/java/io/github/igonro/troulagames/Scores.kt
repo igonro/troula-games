@@ -72,6 +72,7 @@ private class Entry(line: JSONObject) {
     val place = line.getInt("place")
     val me = line.optBoolean("strong")
     val gain = line.optInt("gain")
+    val penalty = line.optBoolean("penalty")
     val color = Color(line.getString("color").toColorInt())
     val says = if (place > 0) "$place.º $name, $value" else "$name, $value"
 }
@@ -150,7 +151,7 @@ private fun ScoreChip(entry: Entry, step: String) = Row(
         Text(entry.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (entry.me) FontWeight.Bold else null, style = MaterialTheme.typography.labelLarge)
         PixelText(entry.value, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
     }
-    if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
+    if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}", entry.penalty)
 }
 
 private val StepHeights = listOf(96.dp, 66.dp, 44.dp)
@@ -176,7 +177,7 @@ private fun Podium(top: List<Entry>, step: String) {
                 else PlayerToken(entry.name, entry.color, if (entry.place == 1) 64.dp else 52.dp, me = entry.me)
                 Text(entry.name, Modifier.padding(top = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 PixelText(entry.value, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-                if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}")
+                if (entry.gain != 0) GainChip(entry.gain, "$step/${entry.name}", entry.penalty)
                 Box(
                     Modifier
                         .padding(top = 6.dp)

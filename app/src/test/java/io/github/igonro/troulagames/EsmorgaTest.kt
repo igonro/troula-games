@@ -176,6 +176,28 @@ class EsmorgaTest {
     }
 
     @Test
+    fun rollingAtAForkAfterDrivingDoesNotReplayTheTractorPath() {
+        val map = Land.ISLA.map
+        val fork = map.spots.indices.first { map.next(it).size > 1 }
+        val driver = ana.copy(square = map.back(fork, 1), items = listOf(Item.TRACTOR))
+        val driven = board(Tile.COINS, driver, leo, stars = listOf(map.next(fork).first())).use(Item.TRACTOR)
+        assertEquals(fork, driven.side.square)
+        val roll = driven.send("roll")
+        assertTrue(roll.path.isEmpty())
+        val choice = roll.send("arrived")
+        assertEquals(Phase.FORK, choice.phase)
+        assertEquals(roll.dice.sum(), choice.left)
+        assertEquals(driver.coins, choice.side.coins)
+    }
+
+    @Test
+    fun flashPrizesDoubleOnlyInTheLastRound() {
+        val flash = board(Tile.COINS, ana, leo).copy(phase = Phase.MINI, game = Game.FLASH)
+        assertEquals(listOf(10, 0), flash.finishGame(listOf(10, 0)).gains)
+        assertEquals(listOf(20, 0), flash.copy(rounds = 1).finishGame(listOf(10, 0)).gains)
+    }
+
+    @Test
     fun coinTilesCountDoubleInTheLastRound() {
         assertEquals(13, board(Tile.COINS, ana, leo).walk(1).side.coins)
         assertEquals(16, board(Tile.COINS, ana, leo, rounds = 1).walk(1).side.coins)

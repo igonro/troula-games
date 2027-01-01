@@ -25,7 +25,7 @@ fun DibujaGame(party: Party, onExit: () -> Unit) {
     var pen by rememberSaveable { mutableIntStateOf(DefaultPen) }
     var teams by rememberSaveable { mutableIntStateOf(2) }
     var rounds by rememberSaveable { mutableIntStateOf(3) }
-    var seconds by rememberSaveable { mutableIntStateOf(90) }
+    var seconds by rememberSaveable { mutableIntStateOf(DIBUJA_SECONDS) }
 
     fun draw(): String {
         strokes = emptyList()

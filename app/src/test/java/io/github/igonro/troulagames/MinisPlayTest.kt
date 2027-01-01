@@ -88,7 +88,7 @@ class MinisPlayTest : PlayTest() {
         tap("Ana")
         // La siguiente palabra vuelve a ser secreta.
         shows("Ocultar y dibujar")
-        wait(61)
+        wait(91)
         assertCoins(2, 2, 0, 0)
     }
 

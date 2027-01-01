@@ -22,7 +22,7 @@ class DibujaPlayTest : PlayTest() {
         rule.onNodeWithContentDescription("Deshacer").assertIsNotEnabled()
         tap("¡Acierto!")
         shows("Ocultar y dibujar")
-        wait(91)
+        wait(DIBUJA_SECONDS + 1)
         shows("1 punto en este turno")
     }
 }
