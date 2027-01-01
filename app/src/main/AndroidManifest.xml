@@ -48,15 +48,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Desde la página de los invitados, con «Abrir en la aplicación». -->
+            <!-- Desde la página, con «Abrir en la aplicación». -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="troula" android:host="sala" />
+                <data android:scheme="troula" android:host="personaje" />
             </intent-filter>
-            <!-- Desde el propio enlace. A partir de Android 12 solo si se activa en los ajustes de Android. -->
-            <intent-filter>
+            <!-- Desde el propio enlace. Android comprueba que la página es nuestra con /.well-known/assetlinks.json, en el repositorio igonro.github.io. -->
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />

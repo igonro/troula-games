@@ -2,6 +2,14 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- Comparte tus personajes con un enlace: en Predefinidos, toca los tres puntos del que quieras y dale a «Compartir». Quien tenga la aplicación lo guarda con un toque y quien juegue desde el navegador, también.
+
+### 🚀 Mejoras
+
+- En los móviles con Android 12 o posterior, las invitaciones a una sala abren la aplicación directamente, sin pasar por el navegador.
+
 ## [0.51.0] - 2027-01-01
 
 ### ✨ Nuevo

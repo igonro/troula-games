@@ -38,6 +38,16 @@ Una sala pública se anuncia cada pocos segundos en los tres buzones públicos, 
 
 El nombre, el personaje y el usuario de X se guardan en el móvil de cada uno y solo se envían a la sala en la que se entra. La foto de X se descarga con [unavatar.io](https://unavatar.io), que recibe el usuario y la dirección IP, y solo cuando se elige usarla. Su plan gratuito permite 25 descargas al día por conexión. Después, la foto queda guardada y se pasa de móvil a móvil. **No se comprueba que la cuenta sea de quien la escribe.**
 
+## Compartir un personaje
+
+El personaje entero va dentro del enlace, así que no se guarda en ningún servidor ni caduca: `https://igonro.github.io/troula-games/p/#nombre.código`. Es el mismo enlace para todos:
+
+- **Con la aplicación**, se abre directamente el personaje, para guardarlo o ponérselo.
+- **Sin ella**, se abre una página que lo enseña y lo guarda en ese navegador. Aparece en los predefinidos al entrar en una sala por internet.
+- **En una sala por wifi**, el navegador entra por otra dirección y no ve lo guardado. Ahí se usa **Predefinidos → + → Pegar un enlace**.
+
+Siempre usa nuestra página, aunque en los ajustes haya otra. Android solo abre la aplicación desde una dirección que la reconozca como suya, y eso lo dice [un archivo](https://igonro.github.io/.well-known/assetlinks.json) del repositorio [igonro.github.io](https://github.com/igonro/igonro.github.io). Si cambia la clave con la que se firma la aplicación, hay que cambiarlo también.
+
 ## Montar tu propio servidor
 
 No hace falta para jugar. Si algún día fallan los buzones normales, o si prefieres usar uno tuyo, puedes montar tu propio servidor sin programar. Hace falta una cuenta gratuita de [Cloudflare](https://dash.cloudflare.com/sign-up) y otra de GitHub.
@@ -65,6 +75,7 @@ Ese servidor es a la vez página y buzón. No sirve para anunciar salas pública
 |---|---|
 | [`online/public/js/online.js`](../online/public/js/online.js) | La conexión: buzones, cifrado, reenvíos y WebRTC. Lo usan la página y la aplicación, que lo ejecuta en un navegador oculto para no añadir una biblioteca de varios megas |
 | [`online/public/index.html`](../online/public/index.html) | La página de los invitados |
+| [`online/public/p/`](../online/public/p) | La página de los enlaces de personajes. `personajes.js` sale de la aplicación, y una prueba avisa si se queda antiguo |
 | [`online/worker.js`](../online/worker.js) | El servidor opcional de Cloudflare |
 
 ```sh

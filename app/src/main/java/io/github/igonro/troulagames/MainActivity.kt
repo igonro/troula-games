@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.keepScreenOn
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
@@ -84,7 +85,9 @@ class MainActivity : ComponentActivity() {
     private fun openInvitation(intent: Intent) {
         // Al volver desde la lista de aplicaciones recientes, Android repite el enlace con el que se abrió.
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
-        party.invited = intent.dataString?.let(::parseInvitation) ?: return
+        val link = intent.dataString ?: return
+        val character = findLinkCode(link)
+        if (character != null) party.gift = character else party.invited = parseInvitation(link) ?: return
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -104,6 +107,7 @@ private const val MATCH = "match"
 private const val FINDER = "finder"
 private const val PROFILE = "profile"
 private const val AVATAR = "avatar"
+private const val GIFT = "gift:"
 private const val SETTINGS = "settings"
 private const val NEWS = "news"
 private const val ABOUT = "about"
@@ -111,7 +115,7 @@ private const val PLAY = "play:"
 private const val SETUP = "setup:"
 
 /**
- * La pila son nombres de pantalla o de [License]. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida en este
+ * La pila son nombres de pantalla o de [License], o [GIFT] con el personaje que han pasado. Los demás valores son el nombre de un [Game], con [PLAY] delante si es la partida en este
  * móvil y con [SETUP] si se prepara para la sala.
  */
 @Composable
@@ -183,6 +187,13 @@ private fun TroulaApp(party: Party) {
             party.isIn(invited) || party.room == null && settings.playerName.isNotBlank() -> accept(invited)
             else -> open(CONNECT)
         }
+    }
+    val gift = party.gift
+    val context = LocalContext.current
+    LaunchedEffect(gift) {
+        if (gift == null) return@LaunchedEffect
+        party.gift = null
+        if (readLinkCode(gift) == null) context.say(R.string.characters_link_broken) else open(GIFT + gift)
     }
     UpdateDialog(party.updater)
 
@@ -259,7 +270,7 @@ private fun TroulaApp(party: Party) {
                 NEWS -> NewsScreen(settings, ::back)
                 ABOUT -> AboutScreen(::back) { open(it.name) }
                 in License.entries.map { it.name } -> LicenseScreen(License.valueOf(screen), ::back)
-                else -> {
+                else -> if (screen.startsWith(GIFT)) GiftScreen(settings, screen.removePrefix(GIFT), ::back) else {
                     val game = Game.valueOf(screen.substringAfter(':'))
                     when {
                         screen.startsWith(PLAY) -> PlayGame(game, party, ::back)

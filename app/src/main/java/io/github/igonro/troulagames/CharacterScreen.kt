@@ -2,6 +2,7 @@ package io.github.igonro.troulagames
 
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -90,7 +92,7 @@ private val TileShape = RoundedCornerShape(14.dp)
 /** Lo que cabe en un archivo de personajes de sobra. */
 private const val MAX_FILE = 1_000_000
 
-private fun Context.say(@StringRes text: Int, vararg values: Any) = Toast.makeText(this, getString(text, *values), Toast.LENGTH_SHORT).show()
+fun Context.say(@StringRes text: Int, vararg values: Any) = Toast.makeText(this, getString(text, *values), Toast.LENGTH_SHORT).show()
 
 /** Guarda [look] con el nombre [name], si no hay ya uno igual. */
 private fun Context.keep(settings: Settings, name: String, look: Avatar) {
@@ -100,16 +102,14 @@ private fun Context.keep(settings: Settings, name: String, look: Avatar) {
     say(R.string.characters_saved, name)
 }
 
-/** Editor del personaje, sus predefinidos y lo que se importa de un archivo. */
+/** Editor del personaje, sus predefinidos y lo que se importa de un archivo o de un enlace. */
 @Composable
 fun AvatarScreen(settings: Settings, onBack: () -> Unit) {
     var presets by rememberSaveable { mutableStateOf(false) }
-    // Lo que trae el archivo que se está importando.
-    var file by remember { mutableStateOf<String?>(null) }
-    val imported = remember(file) { file?.let(::readCharacters) }
+    var imported by remember { mutableStateOf(emptyList<Character>()) }
     when {
-        imported != null -> ImportScreen(settings, imported) { file = null }
-        presets -> PresetsScreen(settings, { file = it }) { presets = false }
+        imported.isNotEmpty() -> ImportScreen(settings, imported) { imported = emptyList() }
+        presets -> PresetsScreen(settings, { imported = it }) { presets = false }
         else -> EditorScreen(settings, { presets = true }, onBack)
     }
 }
@@ -159,7 +159,7 @@ private fun EditorScreen(settings: Settings, onPresets: () -> Unit, onBack: () -
 }
 
 @Composable
-private fun Stage(avatar: Avatar, turn: Int, modifier: Modifier) {
+private fun Stage(avatar: Avatar, turn: Int, modifier: Modifier, zoom: Int = 1) {
     var hop by remember { mutableStateOf(false) }
     val reduced = LocalReducedMotion.current
     // Da un saltito cada vez que cambia, menos con los colores, que se prueban muchos seguidos.
@@ -172,7 +172,7 @@ private fun Stage(avatar: Avatar, turn: Int, modifier: Modifier) {
     Box(modifier.height(164.dp).clip(CardShape).background(Meadow), Alignment.BottomCenter) {
         AvatarSprite(
             avatar,
-            Modifier.padding(bottom = 12.dp).size(112.dp, 142.dp).graphicsLayer {
+            Modifier.padding(bottom = 12.dp * zoom).size(112.dp * zoom, 142.dp * zoom).graphicsLayer {
                 translationY = if (hop) -10.dp.toPx() else 0f
                 scaleX = if (turn % 4 == 3) -1f else 1f
             },
@@ -384,6 +384,23 @@ private fun NameDialog(onClose: () -> Unit, onName: (String) -> Unit) {
     )
 }
 
+@Composable
+private fun PasteDialog(onClose: () -> Unit, onLink: (String) -> Unit) {
+    var link by rememberSaveable { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.characters_paste)) },
+        text = { OutlinedTextField(link, { link = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.characters_link)) }, singleLine = true, shape = CardShape) },
+        confirmButton = { TextButton({ onClose(); onLink(link) }, enabled = link.isNotBlank()) { Text(stringResource(R.string.characters_open)) } },
+        dismissButton = { TextButton(onClose) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+private fun Context.share(one: Character) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, getString(R.string.characters_message, one.name, one.link))
+    startActivity(Intent.createChooser(send, null))
+}
+
 /** Los tres puntos y lo que se despliega. */
 @Composable
 private fun Dots(says: String, modifier: Modifier = Modifier, icon: Dp = 24.dp, entries: List<Pair<Int, () -> Unit>>) = Box(modifier) {
@@ -401,11 +418,12 @@ private fun Entries(open: Boolean, onClose: () -> Unit, entries: List<Pair<Int, 
 }
 
 @Composable
-private fun PresetsScreen(settings: Settings, onImport: (String) -> Unit, onBack: () -> Unit) {
+private fun PresetsScreen(settings: Settings, onImport: (List<Character>) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val characters = settings.characters
     var naming by rememberSaveable { mutableStateOf(false) }
+    var pasting by rememberSaveable { mutableStateOf(false) }
     var clearing by rememberSaveable { mutableStateOf(false) }
     // Lo que se va a escribir en cuanto se elija dónde.
     var text by rememberSaveable { mutableStateOf("") }
@@ -414,15 +432,15 @@ private fun PresetsScreen(settings: Settings, onImport: (String) -> Unit, onBack
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
-            val found = readFile(context, uri)
-            if (found.isNullOrEmpty() || readCharacters(found).isNullOrEmpty()) context.say(R.string.characters_unreadable) else onImport(found)
+            val found = readFile(context, uri)?.let(::readCharacters)
+            if (found.isNullOrEmpty()) context.say(R.string.characters_unreadable) else onImport(found)
         }
     }
     // Hay aparatos sin nada con lo que elegir archivos.
     fun pick(launch: () -> Unit) = try { launch() } catch (_: ActivityNotFoundException) { context.say(R.string.characters_no_files) }
-    fun export(chosen: List<Character>, name: String) {
-        text = writeCharacters(chosen)
-        pick { save.launch("$name.json") }
+    fun export() {
+        text = writeCharacters(characters)
+        pick { save.launch("personajes.json") }
     }
     BackHandler(onBack = onBack)
     Page(stringResource(R.string.avatar_presets), onBack, {
@@ -430,7 +448,7 @@ private fun PresetsScreen(settings: Settings, onImport: (String) -> Unit, onBack
             stringResource(R.string.more),
             Modifier.size(48.dp),
             entries = buildList {
-                if (characters.isNotEmpty()) add(R.string.characters_export_all to { export(characters, "personajes") })
+                if (characters.isNotEmpty()) add(R.string.characters_export_all to ::export)
                 add(R.string.characters_restore_all to {
                     settings.changeCharacters(exampleCharacters(context).let { examples -> examples + characters.filter { examples.like(it.look) == null } })
                     context.say(R.string.characters_restored)
@@ -471,7 +489,7 @@ private fun PresetsScreen(settings: Settings, onImport: (String) -> Unit, onBack
                             Modifier.size(32.dp).align(Alignment.TopEnd),
                             18.dp,
                             listOf(
-                                R.string.characters_export to { export(listOf(one), one.name) },
+                                R.string.characters_share to { context.share(one) },
                                 R.string.characters_delete to { settings.changeCharacters(settings.characters - one) },
                             ),
                         )
@@ -481,13 +499,21 @@ private fun PresetsScreen(settings: Settings, onImport: (String) -> Unit, onBack
                     var menu by remember { mutableStateOf(false) }
                     Box(Modifier.height(cell)) {
                         Option(false, stringResource(R.string.characters_add), Modifier.fillMaxSize(), { menu = true }) { PixelIcon("ui.mas", 36.dp) }
-                        Entries(menu, { menu = false }, listOf(R.string.characters_save_current to { naming = true }, R.string.characters_import_file to { pick { open.launch(arrayOf("*/*")) } }))
+                        Entries(menu, { menu = false }, listOf(
+                            R.string.characters_save_current to { naming = true },
+                            R.string.characters_paste to { pasting = true },
+                            R.string.characters_import_file to { pick { open.launch(arrayOf("*/*")) } },
+                        ))
                     }
                 }
             }
         }
     }
     if (naming) NameDialog({ naming = false }) { context.keep(settings, it, settings.avatar) }
+    if (pasting) PasteDialog({ pasting = false }) { link ->
+        val found = findLinkCode(link)?.let(::readLinkCode)
+        if (found == null) context.say(R.string.characters_link_broken) else onImport(listOf(found))
+    }
     if (clearing) AlertDialog(
         onDismissRequest = { clearing = false },
         title = { Text(stringResource(R.string.characters_delete_all)) },
@@ -525,9 +551,45 @@ private suspend fun readFile(context: Context, uri: Uri) = withContext(Dispatche
     }.getOrNull()
 }
 
+/** Un personaje que han pasado, con [code] sacado de un enlace. */
+@Composable
+fun GiftScreen(settings: Settings, code: String, onBack: () -> Unit) {
+    remember(code) { readLinkCode(code) }?.let { OneScreen(settings, it, onBack) }
+}
+
+@Composable
+private fun OneScreen(settings: Settings, one: Character, onBack: () -> Unit) {
+    val twin = settings.characters.like(one.look)
+    val worn = one.look.visible == settings.avatar.visible
+    var turn by rememberSaveable { mutableIntStateOf(0) }
+    BackHandler(onBack = onBack)
+    Page(stringResource(R.string.characters_new), onBack) {
+        Column(Modifier.widthIn(max = 600.dp).weight(1f).padding(16.dp, 4.dp), Arrangement.spacedBy(10.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+            Stage(one.look, turn, Modifier.weight(1f, fill = false).heightIn(max = 330.dp).aspectRatio(0.9f).clickable(onClickLabel = stringResource(R.string.avatar_turn)) { turn++ }, zoom = 2)
+            Text(one.name, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineMedium)
+            Text(
+                when (twin?.name) {
+                    null -> stringResource(R.string.characters_new_help)
+                    one.name -> stringResource(R.string.characters_saved, one.name)
+                    else -> stringResource(R.string.characters_repeated, twin.name)
+                },
+                // Con sitio para dos líneas, para que nada se mueva al guardarlo.
+                Modifier.heightIn(min = 48.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 10.dp), Arrangement.spacedBy(8.dp)) {
+            BigButton(stringResource(if (twin == null) R.string.characters_keep else R.string.characters_kept), { settings.changeCharacters(settings.characters + one) }, enabled = twin == null, icon = "guardar")
+            SecondaryButton(stringResource(if (worn) R.string.characters_worn else R.string.characters_wear), { settings.changeAvatar(one.look) }, enabled = !worn)
+        }
+    }
+}
+
 /** Los personajes de un archivo, para elegir cuáles se quedan. */
 @Composable
 private fun ImportScreen(settings: Settings, found: List<Character>, onBack: () -> Unit) {
+    found.singleOrNull()?.let { return OneScreen(settings, it, onBack) }
     val context = LocalContext.current
     val missing = found.filter { settings.characters.like(it.look) == null }
     BackHandler(onBack = onBack)

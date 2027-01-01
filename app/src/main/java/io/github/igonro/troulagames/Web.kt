@@ -346,7 +346,19 @@ val WebStrings = mapOf(
     "characters_save_current" to R.string.characters_save_current,
     "characters_import_file" to R.string.characters_import_file,
     "characters_options" to R.string.characters_options,
-    "characters_export" to R.string.characters_export,
+    "characters_share" to R.string.characters_share,
+    "characters_copied" to R.string.characters_copied,
+    "characters_copy_failed" to R.string.characters_copy_failed,
+    "characters_paste" to R.string.characters_paste,
+    "characters_link" to R.string.characters_link,
+    "characters_open" to R.string.characters_open,
+    "characters_link_broken" to R.string.characters_link_broken,
+    "characters_new" to R.string.characters_new,
+    "characters_new_help" to R.string.characters_new_help,
+    "characters_keep" to R.string.characters_keep,
+    "characters_kept" to R.string.characters_kept,
+    "characters_wear" to R.string.characters_wear,
+    "characters_worn" to R.string.characters_worn,
     "characters_delete" to R.string.characters_delete,
     "characters_delete_all" to R.string.characters_delete_all,
     "characters_delete_all_ask" to R.string.characters_delete_all_ask,
@@ -509,7 +521,7 @@ private fun looksData(resources: Resources): JSONObject {
     }
     return JSONObject().put("drawings", resources.openRawResource(R.raw.dibujos).bufferedReader().use { it.readText() })
         .put("features", JSONArray(features)).put("groups", JSONArray(groups)).put("skins", JSONArray(SkinColors.map { it.css() }))
-        .put("onePiece", JSONArray(OnePiece))
+        .put("onePiece", JSONArray(OnePiece)).put("page", CHARACTER_PAGE)
         .put("old", JSONObject().put("eyes", JSONArray(EyeColors.map { it.css() })).put("hair", JSONArray(HairColors.map { it.css() })).put("cloth", JSONArray(ClothColors.map { it.css() })))
        .put("characters", resources.openRawResource(R.raw.personajes).bufferedReader().use { it.readText() }).put("colors", JSONObject(FixedColors.entries.associate { "${it.key}" to it.value.css() }))
 }

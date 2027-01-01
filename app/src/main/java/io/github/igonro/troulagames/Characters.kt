@@ -1,6 +1,7 @@
 package io.github.igonro.troulagames
 
 import android.content.Context
+import android.net.Uri
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -33,3 +34,26 @@ fun readCharacters(text: String): List<Character>? = runCatching {
 
 /** Los que trae la aplicación. */
 fun exampleCharacters(context: Context) = context.resources.openRawResource(R.raw.personajes).bufferedReader().use { readCharacters(it.readText()) }.orEmpty()
+
+/**
+ * La página que enseña el personaje a quien no tiene la aplicación. Es la misma aunque se use otro servidor, porque Android solo abre
+ * directamente la aplicación con esa dirección.
+ */
+const val CHARACTER_PAGE = "https://$DEFAULT_PAGE/p/#"
+private val CharacterLink = Regex("""(?:/p/#|troula://personaje/)(\S*)""")
+
+/** El personaje entero, para ponerlo en un enlace. El código va al final para que ninguna aplicación de mensajes corte el enlace antes. */
+val Character.linkCode
+    get() = name.toByteArray().joinToString("") { byte ->
+        val letter = byte.toInt().toChar()
+        if (letter in 'a'..'z' || letter in 'A'..'Z' || letter in '0'..'9') "$letter" else "%%%02X".format(byte)
+    } + "." + look.code
+
+val Character.link get() = CHARACTER_PAGE + linkCode
+
+/** El [linkCode] de un enlace o del mensaje en el que ha llegado, o nada si no es de un personaje. Puede no entenderse. */
+fun findLinkCode(text: String) = CharacterLink.find(text)?.groupValues?.get(1)
+
+fun readLinkCode(code: String): Character? = Avatar.parse(code.substringAfterLast('.'))?.let { look ->
+    Character(cleanName(Uri.decode(code.substringBeforeLast('.', ""))).ifEmpty { "?" }, look)
+}

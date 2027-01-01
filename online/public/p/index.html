@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un personaje de Troula Games</title>
+<meta name="description" content="Ábrelo con Troula Games o guárdalo para jugar desde el navegador.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Un personaje de Troula Games">
+<meta property="og:description" content="Ábrelo con la aplicación o guárdalo para jugar desde el navegador.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://igonro.github.io/troula-games/p/personajes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icono.png">
+<style>
+/* Los mismos colores y botones que la aplicación (web.html). */
+@font-face { font-family: Lilita; src: url(../letra.ttf); }
+:root { color-scheme: light dark; --ink: #1B1240; --main: #FFCB3D; --background: #F5F2FC; --text: #1B1240; --soft: #5B5478; --second: #6242C2; --link: #4B2FBF; }
+@media (prefers-color-scheme: dark) { :root { --background: #150C33; --text: #fff; --soft: #DCD3F7; --second: #5B3DB8; --link: #FFCB3D; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.4 system-ui, sans-serif; }
+main { min-height: 100vh; min-height: 100dvh; max-width: 480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px; text-align: center; }
+h1 { margin: 0; font: 30px/1.15 Lilita, sans-serif; overflow-wrap: anywhere; }
+p { margin: 0; color: var(--soft); text-wrap: balance; }
+#scene { width: min(290px, 78vw, 42vh); aspect-ratio: .9; padding: 0 0 20px; border: 0; border-radius: 20px; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); }
+#scene canvas { height: 84%; image-rendering: pixelated; animation: hop .32s ease-out; }
+@keyframes hop { 40% { transform: translateY(-16px); } }
+@media (prefers-reduced-motion: reduce) { #scene canvas { animation: none; } }
+/* Botón grueso que se hunde al pulsarlo. */
+.thick {
+  --face: var(--second); --shade: color-mix(in srgb, var(--face), #1B1240 50%);
+  width: 100%; min-height: 50px; margin-bottom: 6px; padding: 8px 14px 9px; border: 0; border-radius: 16px; background: var(--face); color: #fff; font: 18px/1.15 Lilita, sans-serif; cursor: pointer;
+  box-shadow: inset 0 2.5px 0 #ffffff4d, 0 6px 0 var(--shade); transition: transform .07s, box-shadow .07s;
+}
+.thick:active, .thick:disabled { transform: translateY(4px); box-shadow: inset 0 2.5px 0 #ffffff26, 0 2px 0 var(--shade); }
+.thick:disabled { opacity: .45; cursor: default; }
+.main { --face: var(--main); color: var(--ink); }
+a { color: var(--link); padding: 8px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div id="scene"></div>
+  <h1 id="name">Un momento…</h1>
+  <p id="text" role="status"></p>
+  <button id="open" class="thick main" hidden>Abrir en Troula Games</button>
+  <button id="save" class="thick" hidden>Guardar en este navegador</button>
+  <a id="download" href="https://github.com/igonro/troula-games/releases/latest" hidden>Descargar para Android</a>
+</main>
+<noscript>Hace falta JavaScript para ver el personaje.</noscript>
+<script src="personajes.js"></script>
+<script>
+'use strict'
+// Enseña el personaje que va en el propio enlace, que no llega a ningún servidor: lo que hay tras la almohadilla se queda en el navegador.
+const get = id => document.getElementById(id)
+const android = /Android/.test(navigator.userAgent)
+const one = readLink('/p/' + location.hash)
+/** Lo guarda donde lo busca la página de las salas (../index.html), que está en la misma dirección. */
+const kept = () => readCharacters(localStorage.getItem('characters')) || readCharacters(looks.characters)
+const twinOf = look => kept().find(it => visibleLook(it.look) === visibleLook(look))
+
+function saved() {
+  get('save').disabled = true
+  get('save').textContent = 'Guardado en este navegador'
+  get('text').textContent = 'Lo verás en tus predefinidos al entrar en una sala. Si es por wifi, pega allí este enlace.'
+}
+
+get('download').hidden = false
+if (one) {
+  document.title = one.name + ' · Troula Games'
+  get('name').textContent = one.name
+  get('scene').append(avatarDrawing(one.look))
+  get('text').textContent = 'Te han pasado un personaje de Troula Games.'
+  get('open').hidden = !android
+  get('save').hidden = false
+  if (!android) get('save').classList.add('main')
+  get('open').onclick = () => {
+    const releases = encodeURIComponent(get('download').href)
+    location.href = `intent://personaje/${linkCode(one)}#Intent;scheme=troula;package=io.github.igonro.troulagames;S.browser_fallback_url=${releases};end`
+  }
+  get('save').onclick = () => {
+    try {
+      if (!twinOf(one.look)) localStorage.setItem('characters', writeCharacters([...kept(), one]))
+      saved()
+    } catch (_) { get('text').textContent = 'Este navegador no deja guardar nada. Prueba fuera del modo privado.' }
+  }
+  try { if (twinOf(one.look)) saved() } catch (_) { /* Se avisa al intentar guardarlo. */ }
+} else {
+  get('scene').hidden = true
+  get('name').textContent = 'No se ve el personaje'
+  get('text').textContent = 'El enlace no está entero o es de una versión más nueva. Pide que te lo envíen otra vez y ábrelo entero.'
+}
+addEventListener('hashchange', () => location.reload())
+</script>
+</body>
+</html>

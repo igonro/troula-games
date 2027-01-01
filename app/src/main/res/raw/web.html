@@ -307,8 +307,15 @@ header .menu > div button span { margin-left: auto; }
 .import b { flex: 1; }
 .import .thick { width: auto; min-height: 42px; font-size: 16px; }
 .import img { width: 48px; height: 64px; }
+.gift { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.gift .scene { flex: 0 1 330px; min-height: 0; width: auto; aspect-ratio: .9; padding: 0 0 20px; border: 0; display: flex; align-items: flex-end; justify-content: center; border-radius: 20px; background: linear-gradient(#9ADBF5, #C9EFC2, #7CC576); }
+.gift img { height: 256px; max-height: 88%; aspect-ratio: 3 / 4; }
+.gift .mirrored { transform: scaleX(-1); }
+.gift h2 { font-size: 30px; text-align: center; }
+.gift .hint { min-height: 2.9em; }
 .modal { position: fixed; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0008; }
 .modal > form { width: 100%; max-width: 360px; margin: 0; padding: 20px; border-radius: 20px; background: var(--panel); display: flex; flex-direction: column; gap: 14px; }
+.modal .pair > button { flex: 1; width: auto; min-height: 50px; margin-bottom: 6px; font-size: 18px; }
 .toast { position: fixed; pointer-events: none; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 7; width: max-content; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 20px; background: #2A2058; color: #fff; text-align: center; font-size: 15px; box-shadow: 0 4px 14px #0007; }
 .player { display: flex; align-items: center; gap: 12px; padding: 2px 0; min-height: 48px; border: 0; text-align: left; font-weight: normal; }
 .player .ptoken { width: 44px; height: 44px; }
@@ -1133,6 +1140,30 @@ function partUrl(code, [x, y, width, height]) {
   return faces[key] = part.toDataURL()
 }
 
+/** Lo mismo que nameLetters() en Profile.kt: ni emojis ni caracteres invisibles. */
+const nameLetters = text => text.replace(/[\p{C}\p{So}\p{Me}\p{Zl}\p{Zp}\uFE00-\uFE0F\u{10000}-\u{10FFFF}]/gu, '')
+/** Los de un archivo, sin los que no se entienden, o nada si no es de los nuestros. */
+function readCharacters(text) {
+  try {
+    const file = JSON.parse(text)
+    if (file.type !== 'troula-characters') return null
+    return file.characters.slice(0, 500).filter(it => it && validLook(it.look)).map(it => ({ name: nameLetters(String(it.name)).trim().slice(0, 20) || '?', look: it.look, group: String(it.group || '').slice(0, 40) }))
+  } catch (_) { return null }
+}
+const writeCharacters = all => JSON.stringify({ type: 'troula-characters', version: 1, characters: all.map(({ name, group, look }) => ({ name, group: group || undefined, look })) }, null, 1)
+/** Lo que dice el enlace de un personaje, como en Characters.kt: su nombre y su código, que va al final. */
+const linkCode = ({ name, look }) => encodeURIComponent(name).replace(/[^\w%]|_/g, it => '%' + it.charCodeAt(0).toString(16).toUpperCase()) + '.' + look
+/** El personaje de un enlace, o del mensaje en el que ha llegado. */
+function readLink(text) {
+  const [, code] = /(?:\/p\/#|troula:\/\/personaje\/)(\S*)/.exec(text) || [], dot = code ? code.lastIndexOf('.') : -1
+  if (dot < 0 || !validLook(code.slice(dot + 1))) return null
+  let name = ''
+  try { name = decodeURIComponent(code.slice(0, dot)) } catch (_) { /* El nombre no se entiende, pero el personaje sí. */ }
+  return { name: nameLetters(name).trim().slice(0, 20) || '?', look: code.slice(dot + 1) }
+}
+
+// ——— Hasta aquí lo usa también la página de los enlaces de personajes (online/public/p) ———
+
 /** Fotos de quienes están en la sala, por su clave. */
 const photos = {}
 const personOf = name => (room ? room.players : []).find(it => it.name === name)
@@ -1379,8 +1410,7 @@ function closeProfile() {
   if (room && socket && socket.readyState === 1) socket.send(JSON.stringify({ profile: introduction() }))
   render()
 }
-/** Lo mismo que nameLetters() en Profile.kt: ni emojis ni caracteres invisibles. */
-const nameLetters = text => text.replace(/[\p{C}\p{So}\p{Me}\p{Zl}\p{Zp}\uFE00-\uFE0F\u{10000}-\u{10FFFF}]/gu, '')
+
 const nameField = props => field(t.connect_name, playerName, 20, it => { playerName = nameLetters(it) }, { autocomplete: 'nickname', ...props })
 
 function profileScreen() {
@@ -1405,7 +1435,7 @@ function profileScreen() {
 }
 
 /** Creador de personajes. Mientras se arrastra un color, draft es cómo queda sin guardarlo todavía. */
-const maker = { turn: 0, group: '', free: '', draft: '', page: 'edit', found: [], menu: '', naming: false, clearing: false, note: '' }
+const maker = { turn: 0, group: '', free: '', draft: '', page: 'edit', found: [], menu: '', naming: false, pasting: false, clearing: false, note: '' }
 const go = change => { Object.assign(maker, change); render() }
 let noteTimer = 0
 /** Un aviso que se va solo. */
@@ -1416,15 +1446,6 @@ function say(note) {
 }
 const wear = avatar => { maker.draft = ''; changeProfile({ avatar }) }
 
-/** Los de un archivo, sin los que no se entienden, o nada si no es de los nuestros. */
-function readCharacters(text) {
-  try {
-    const file = JSON.parse(text)
-    if (file.type !== 'troula-characters') return null
-    return file.characters.slice(0, 500).filter(it => it && validLook(it.look)).map(it => ({ name: nameLetters(String(it.name)).trim().slice(0, 20) || '?', look: it.look, group: String(it.group || '').slice(0, 40) }))
-  } catch (_) { return null }
-}
-const writeCharacters = all => JSON.stringify({ type: 'troula-characters', version: 1, characters: all.map(({ name, group, look }) => ({ name, group: group || undefined, look })) }, null, 1)
 let characters = readCharacters(stored('localStorage', 'characters')) || readCharacters(looks.characters)
 function changeCharacters(all) {
   characters = all
@@ -1438,11 +1459,22 @@ function keepCharacter(name, look) {
   changeCharacters([...characters, { name, look }])
   say(f(t.characters_saved, name))
 }
-function saveFile(all) {
+/** Sin la forma moderna de copiar, que no existe en el wifi ni dentro de otra página. */
+function copyLink(it) {
+  const box = document.createElement('textarea')
+  box.value = looks.page + linkCode(it)
+  box.style.cssText = 'position:fixed;opacity:0'
+  document.body.append(box)
+  box.select()
+  const copied = document.execCommand('copy')
+  box.remove()
+  say(copied ? t.characters_copied : t.characters_copy_failed)
+}
+function saveFile() {
   // El juego que llega por internet va aislado y no puede descargar nada: lo hace la página que lo contiene.
-  if (online) return tell({ save: writeCharacters(all) })
+  if (online) return tell({ save: writeCharacters(characters) })
   const link = document.createElement('a')
-  link.href = URL.createObjectURL(new Blob([writeCharacters(all)], { type: 'application/json' }))
+  link.href = URL.createObjectURL(new Blob([writeCharacters(characters)], { type: 'application/json' }))
   link.download = 'personajes.json'
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 60000)
@@ -1473,6 +1505,13 @@ function avatarScreen() {
       if (name) { maker.naming = false; keepCharacter(name, profile.avatar) }
     } }, h('label', null, t.characters_name, h('input', { type: 'text', maxlength: 20, autocomplete: 'off', after: el => el.value || el.focus() })),
       h('div', { class: 'pair' }, h('button', { type: 'button', class: 'text', onclick: () => go({ naming: false }) }, t.cancel), h('button', { class: 'thick main' }, t.avatar_save)))),
+    maker.pasting && h('div', { class: 'modal', key: 'pasting' }, h('form', { onsubmit: e => {
+      e.preventDefault()
+      const text = e.target.elements[0].value, one = readLink(text)
+      if (one) go({ pasting: false, page: 'import', found: [one] })
+      else if (text.trim()) say(t.characters_link_broken)
+    } }, title(t.characters_paste), h('label', null, t.characters_link, h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', after: el => el.value || el.focus() })),
+      h('div', { class: 'pair' }, h('button', { type: 'button', class: 'text', onclick: () => go({ pasting: false }) }, t.cancel), h('button', { class: 'thick main' }, t.characters_open)))),
     maker.clearing && h('div', { class: 'modal', key: 'clearing', role: 'dialog' }, h('form', { onsubmit: e => { e.preventDefault(); maker.clearing = false; changeCharacters([]) } },
       title(t.characters_delete_all), h('p', null, t.characters_delete_all_ask),
       h('div', { class: 'pair' }, h('button', { type: 'button', class: 'text', onclick: () => go({ clearing: false }) }, t.cancel), h('button', { class: 'thick rival' }, t.characters_delete_all)))),
@@ -1566,21 +1605,38 @@ function presetsScreen() {
     title: t.avatar_presets,
     back: () => go({ page: 'edit', menu: '' }),
     menu: dots('all', t.more, [
-      characters.length && [t.characters_export_all, () => saveFile(characters)],
+      characters.length && [t.characters_export_all, saveFile],
       [t.characters_restore_all, () => { const mine = characters; characters = readCharacters(looks.characters); changeCharacters([...characters, ...mine.filter(it => !twinOf(it.look))]); say(t.characters_restored) }],
       characters.length && [t.characters_delete_all, () => { maker.clearing = true }],
     ].filter(Boolean)),
     content: h('div', { class: 'samples people' },
       characters.map((it, i) => h('div', { class: Math.floor(i / 4) === rows - 1 && rows > 1 ? 'mini low' : 'mini', key: it.look },
         h('button', { class: visibleLook(it.look) === visibleLook(profile.avatar) ? 'chosen' : '', onclick: () => { maker.page = 'edit'; maker.menu = ''; wear(it.look) } }, h('img', { src: avatarUrl(it.look, true), alt: '' }), h('span', null, it.name)),
-        dots(it.look, f(t.characters_options, it.name), [[t.characters_export, () => saveFile([it])], [t.characters_delete, () => changeCharacters(characters.filter(other => other !== it))]]))),
+        dots(it.look, f(t.characters_options, it.name), [[t.characters_share, () => copyLink(it)], [t.characters_delete, () => changeCharacters(characters.filter(other => other !== it))]]))),
       h('div', { class: rows > 1 ? 'mini low' : 'mini', key: 'add' }, h('button', { 'aria-label': t.characters_add, onclick: e => { e.stopPropagation(); go({ menu: maker.menu === 'add' ? '' : 'add' }) } }, pix('ui.mas')),
-        maker.menu === 'add' && h('div', { class: 'menu plus' }, h('div', null, h('button', { onclick: () => go({ menu: '', naming: true }) }, t.characters_save_current), h('button', { onclick: () => { go({ menu: '' }); openFile() } }, t.characters_import_file))))),
+        maker.menu === 'add' && h('div', { class: 'menu plus' }, h('div', null, h('button', { onclick: () => go({ menu: '', naming: true }) }, t.characters_save_current), h('button', { onclick: () => go({ menu: '', pasting: true }) }, t.characters_paste), h('button', { onclick: () => { go({ menu: '' }); openFile() } }, t.characters_import_file))))),
+  }
+}
+
+/** Un personaje que han pasado. */
+function oneScreen(one) {
+  const twin = twinOf(one.look), worn = visibleLook(one.look) === visibleLook(profile.avatar)
+  return {
+    title: t.characters_new,
+    back: () => go({ page: 'presets', found: [] }),
+    content: h('div', { class: 'gift' },
+      h('button', { class: 'scene', 'aria-label': t.avatar_turn, onclick: () => go({ turn: maker.turn + 1 }) }, h('img', { src: avatarUrl(one.look, true, ['down', 'side', 'up', 'side'][maker.turn % 4]), alt: '', class: maker.turn % 4 === 3 ? 'mirrored' : '' })),
+      h('h2', null, one.name), hint(!twin ? t.characters_new_help : f(twin.name === one.name ? t.characters_saved : t.characters_repeated, twin.name))),
+    actions: [
+      mainButton(twin ? t.characters_kept : t.characters_keep, () => changeCharacters([...characters, { name: one.name, look: one.look }]), !!twin, 'guardar'),
+      button(worn ? t.characters_worn : t.characters_wear, () => wear(one.look), { disabled: worn }),
+    ],
   }
 }
 
 /** Los personajes de un archivo, para elegir cuáles se quedan. */
 function importScreen() {
+  if (maker.found.length === 1) return oneScreen(maker.found[0])
   const missing = maker.found.filter(it => !twinOf(it.look)), groups = [...new Set(maker.found.map(it => it.group))]
   return {
     title: t.characters_import_title,

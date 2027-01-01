@@ -15,6 +15,7 @@ Tu nombre, tus personajes, tus ajustes y, si los pones, tu usuario y tu foto de 
 | Al jugar por internet | Tu dirección IP | A Cloudflare y Google, que ayudan a conectar los móviles directamente, y a los demás móviles de la sala |
 | Al abrir una sala pública | El nombre y el personaje del anfitrión, cuánta gente hay y a qué se juega, **sin cifrar** | A cualquiera que mire la lista |
 | Al entrar desde el navegador con un enlace | Tu dirección IP | A GitHub, donde está la página |
+| Al abrir en el navegador el enlace de un personaje | Tu dirección IP. El personaje va en el enlace y no se envía | A GitHub, donde está la página |
 | Al poner tu foto de X | Tu usuario y tu dirección IP | A [unavatar.io](https://unavatar.io) |
 | Al buscar actualizaciones | Tu dirección IP | A GitHub. Se puede desactivar en Ajustes |
 

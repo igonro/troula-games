@@ -197,6 +197,35 @@ class CapturasMenus : Capturas() {
         shot("MENU/personaje")
     }
 
+    /** Lo que se hace con los personajes guardados, y uno que llega por un enlace. */
+    @Test
+    fun characters() = step("PERSONAJES") {
+        icon("Tu perfil")
+        tap("Cambiar personaje")
+        tap("Predefinidos")
+        shot("PERSONAJES/predefinidos")
+        press(rule.onAllNodesWithContentDescription("Opciones de", substring = true).onFirst())
+        shot("PERSONAJES/opciones")
+        rule.onAllNodesWithText("Borrar").onLast().let(::press)
+        rule.onAllNodesWithContentDescription("Añadir personaje").onFirst().performScrollTo()
+        icon("Añadir personaje")
+        shot("PERSONAJES/mas")
+        // El cursor no para de parpadear, así que no se puede esperar a que se quede quieta.
+        rule.mainClock.autoAdvance = false
+        tap("Pegar un enlace")
+        repeat(5) { rule.mainClock.advanceTimeByFrame() }
+        shot("PERSONAJES/pegar")
+    }
+
+    @Test
+    fun gift() = step("PERSONAJES") {
+        val party = Party(rule.activity.application)
+        show(party) { GiftScreen(party.settings, Character("Uxía", Avatar.of("Uxía")).linkCode) {} }
+        shot("PERSONAJES/nuevo")
+        tap("Guardar")
+        shot("PERSONAJES/guardado")
+    }
+
     /** Los mapas del Modo Esmorga al prepararlo. */
     @Test
     fun lands() = step("MAPAS") {

@@ -49,6 +49,9 @@ class Party(private val application: Application) : ViewModel() {
     /** Invitación que se ha abierto y a la que aún no se ha respondido. */
     var invited by mutableStateOf<Invitation?>(null)
 
+    /** El [linkCode] de un personaje cuyo enlace se acaba de abrir. */
+    var gift by mutableStateOf<String?>(null)
+
     init {
         // La versión de desarrollo se instala aparte y no se puede actualizar desde GitHub.
         if (!BuildConfig.DEBUG) updater.checkIfDue()

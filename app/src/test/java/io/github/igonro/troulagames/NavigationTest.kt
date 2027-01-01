@@ -60,6 +60,22 @@ class NavigationTest {
     }
 
     @Test
+    fun aCharacterLinkOpensIt() {
+        val one = Character("Ana López", Avatar.of("Ana López"))
+        fun open(link: String) = rule.activityRule.scenario.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, Intent(Intent.ACTION_VIEW, link.toUri())) }
+        open(one.link.dropLast(2))
+        shows("Competiciones")
+        open(one.link)
+        shows("Ana López")
+        tap("Guardar")
+        shows("Guardado")
+        rule.activityRule.scenario.recreate()
+        shows("Ana López")
+        back()
+        shows("Competiciones")
+    }
+
+    @Test
     fun filtersGamesByDevices() {
         find("Varios")
         tap("Varios")

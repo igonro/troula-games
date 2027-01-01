@@ -73,7 +73,7 @@ if [[ -n $CAPTURAS_WEB ]]; then
 else
   # Solo las clases que hacen falta: abrir la aplicación en cada una lleva su tiempo.
   clases=()
-  menus='^(MENU|MAPAS|SALA|UNMOVIL|FICHA)(/|$)'
+  menus='^(MENU|PERSONAJES|MAPAS|SALA|UNMOVIL|FICHA)(/|$)'
   [[ ${#pantallas[@]} -gt 0 ]] || clases=(--tests '*.CapturasMenus' --tests '*.CapturasJuegos*')
   for cada in "${pantallas[@]}"; do
     if [[ $cada =~ $menus ]]; then clases+=(--tests '*.CapturasMenus'); else clases+=(--tests '*.CapturasJuegos*'); fi
