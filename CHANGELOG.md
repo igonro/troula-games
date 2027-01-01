@@ -2,6 +2,8 @@
 
 ## [Sin publicar]
 
+## [0.53.0] - 2027-01-01
+
 ### ✨ Nuevo
 
 - En Esmorga, toca «Ver el mapa» para acercar una zona con un toque o dos dedos y recorrerla arrastrando. Al volver, la cámara sigue a tu personaje.
