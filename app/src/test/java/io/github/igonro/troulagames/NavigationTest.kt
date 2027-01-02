@@ -228,7 +228,7 @@ class NavigationTest {
         rule.onNodeWithContentDescription("Leo").performClick()
         guests[0].send("target", 0)
         guests[1].send("target", 1)
-        until { guests[0].phase() == "OUT" }
+        until { guests.all { it.phase() == "OUT" } }
         assertEquals("Leo", guests[1].state?.view?.getString("name"))
         tapButton("Continuar")
         until { guests[0].phase() != "OUT" }
