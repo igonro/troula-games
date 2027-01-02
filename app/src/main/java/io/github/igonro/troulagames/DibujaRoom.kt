@@ -65,6 +65,7 @@ class DibujaRoom(
     private val drawer get() = (first + turn) % names.size
 
     override val coins get() = if (phase == Phase.END) scores.toList() else null
+    override val lead get() = first
     private val guessers get() = team.ifEmpty { names.indices.toList() } - drawer
     private val winners get() = guesses.filter { it.hit }.map { it.player }
 

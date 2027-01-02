@@ -22,7 +22,9 @@ private const val CATCH_STEPS = 6
 private const val CATCH_STEPS_FEW = 8
 private const val FIRE_COINS = 2
 private const val FIRE_STEPS = 3
-private const val GHOST_STEPS = 4
+
+/** Lo que anda la Santa Compaña cada ronda. Nunca se sabe cuánto, así que hay peligro hasta donde más lejos puede llegar. */
+private val GhostSteps = 3..7
 private const val GHOST_COINS = 3
 private const val POOL_COINS = 2
 private const val POOL_LIMIT = 8
@@ -30,7 +32,9 @@ private const val COCA_COINS = 4
 private const val COCA_START = 12
 private const val COCA_GROWTH = 2
 private const val COCA_LIMIT = 24
-private const val APALPADOR_COINS = 5
+
+/** Lo que deja O Apalpador como mucho. */
+private const val APALPADOR_COINS = 3
 private const val CAPES = 3
 
 private const val MEIGA_COINS = 7
@@ -47,6 +51,7 @@ private const val GRANDMA_FACES = 5
 enum class Phrase(@param:StringRes val text: Int) {
     // Lo que pasa en un turno.
     START(R.string.event_start),
+    LIT(R.string.event_lit),
     BOAT(R.string.event_boat),
     SLED(R.string.event_sled),
     STAR(R.string.event_star),
@@ -130,6 +135,7 @@ enum class Phrase(@param:StringRes val text: Int) {
     RUN(R.string.pick_run),
     NEXT_FIRE(R.string.pick_next_fire),
     NEXT_CROSS(R.string.pick_next_cross),
+    FOLLOW_LIGHT(R.string.pick_follow_light),
     EAT(R.string.pick_eat),
 }
 
@@ -160,14 +166,17 @@ class Ask(@param:StringRes val title: Int, @param:StringRes val text: Int, val o
 private val Leave = Option(Phrase.LEAVE, "ui.seguir")
 
 /** Lo que cuesta la vieira que hay en [spot]. */
-fun Esmorga.starPrice(spot: Int) = if (land == Land.ANCARES && board[spot] == Tile.PLACE || land == Land.COSTADAMORTE && isRich(spot)) CHEAP_STAR_PRICE else STAR_PRICE
+fun Esmorga.starPrice(spot: Int) = if (land == Land.ANCARES && board[spot] == Tile.PLACE || isLit(spot)) CHEAP_STAR_PRICE else STAR_PRICE
 
 /** Si en [spot] las castañas valen el doble. */
 internal fun Esmorga.isRich(spot: Int) = when (land) {
     Land.CATEDRAIS -> map.spots[spot].zone == "praia"
-    Land.COSTADAMORTE -> map.spots[spot].zone == "cabo$level"
+    Land.COSTADAMORTE -> isLit(spot)
     else -> false
 }
+
+/** Si a [spot] le da la luz del faro. */
+internal fun Esmorga.isLit(spot: Int) = land == Land.COSTADAMORTE && map.spots[spot].zone == "cabo$level"
 
 /** El dibujo de cada casilla. */
 val Esmorga.signs
@@ -197,7 +206,7 @@ private val Esmorga.nextAhead: Int?
     }
 
 /** Si la Santa Compaña puede llegar a donde está quien juega. */
-private val Esmorga.isHaunted get() = side.square in map.ahead(level, GHOST_STEPS)
+private val Esmorga.isHaunted get() = side.square in map.ahead(level, GhostSteps.last)
 
 /** Lo que hay que preguntar en la casilla en la que se está, si es que algo. */
 internal fun Esmorga.question(): Asking? {
@@ -258,7 +267,7 @@ private fun Esmorga.deals(): List<Option> {
         )
         Deal.MARUXAINA -> listOf(against(Phrase.BEACH, rivals.filter { map.spots[sides[it].square].zone != "praia" }, amount = TIDE_COINS))
         Deal.MARISCADORA -> listOf(option(Phrase.CROSS_SEA, "ui.barco"))
-        Deal.FARERO -> Capes.mapIndexed { cape, line -> option(line, enabled = pots.first() != cape) }
+        Deal.FARERO -> listOf(option(Phrase.FOLLOW_LIGHT))
         Deal.XACIA -> listOf(against(Phrase.RIVER_PUSH, rivals.filter { map.spots[sides[it].square].zone != "rio" }))
         Deal.LOBISHOME -> listOf(option(Phrase.HOWL, amount = WOLF_STEPS))
         Deal.LUPA -> listOf(option(Phrase.RAISE, "ui.ruta.agua", LUPA_LEVELS, !moved && level < FLOOD_LEVEL), option(Phrase.LOWER, "ui.ruta.agua", LUPA_LEVELS, !moved && level > 0))
@@ -268,6 +277,23 @@ private fun Esmorga.deals(): List<Option> {
         Deal.ROMEIRA -> listOf(option(Phrase.NEXT_CROSS))
         Deal.AVOA -> listOf(option(Phrase.EAT, "ui.castana", GRANDMA_COINS, enabled = side.limit == 0))
     }
+}
+
+/** A qué casilla lleva de un tirón lo que se elige, si es que lleva a alguna. */
+private fun Esmorga.goalOf(option: Option): Int? = when (option.line) {
+    Phrase.CROSS_SEA -> map.farthest(side.square, map.zone("muelle"))
+    Phrase.NEXT_CROSS, Phrase.NEXT_FIRE -> map.way(side.square, map.places).last()
+    Phrase.FOLLOW_LIGHT -> map.way(side.square, map.zone("cabo$level")).last()
+    Phrase.CATCH -> sides[option.who.single()].square
+    else -> null
+}
+
+/** Dónde se puede caer con cada respuesta, si alguna lleva a otro sitio o da más pasos. Las que no cambian nada, como seguir, también se cuentan, para comparar. */
+internal fun Esmorga.askLandings(): List<List<Int>> {
+    val options = ask.options
+    fun extra(option: Option) = if (option.line in setOf(Phrase.HOWL, Phrase.RUN, Phrase.JUMP)) option.amount else 0
+    if (options.none { goalOf(it) != null || extra(it) > 0 }) return emptyList()
+    return options.map { if (it.rivals.isEmpty()) map.reach(goalOf(it) ?: side.square, left + extra(it)) else emptyList() }
 }
 
 private fun Esmorga.shove(target: Int, spot: Int, line: Phrase, amount: Int = 0) = attack(target) { change(target) { copy(square = spot) }.note(line, listOf(target), amount) }
@@ -286,10 +312,9 @@ internal fun Esmorga.settle(option: Option, target: Int, random: Random): Esmorg
         Phrase.RIVER_PUSH -> shove(target, map.beside(sides[target].square, map.zone("rio")), Phrase.TO_RIVER).resume(random)
         Phrase.RAM -> shove(target, map.back(sides[target].square, BULL_STEPS), Phrase.RAMMED, BULL_STEPS).resume(random)
         Phrase.PUSH -> shove(target, map.ahead(sides[target].square, PUSH_STEPS).last(), Phrase.PUSHED, PUSH_STEPS).resume(random)
-        Phrase.CROSS_SEA -> note(Phrase.CROSSED).leapTo(map.farthest(here, map.zone("muelle")))
-        Phrase.NEXT_CROSS -> note(Phrase.BLESSED).leapTo(map.way(here, map.places).last())
-        Phrase.NEXT_FIRE -> leapTo(map.way(here, map.places).last())
-        in Capes -> copy(pots = listOf(Capes.indexOf(option.line))).resume(random)
+        Phrase.CROSS_SEA -> note(Phrase.CROSSED).leapTo(goalOf(option)!!)
+        Phrase.NEXT_CROSS -> note(Phrase.BLESSED).leapTo(goalOf(option)!!)
+        Phrase.NEXT_FIRE, Phrase.FOLLOW_LIGHT -> leapTo(goalOf(option)!!)
         Phrase.HOWL -> copy(left = left + WOLF_STEPS).note(Phrase.HOWLED, amount = WOLF_STEPS).resume(random)
         Phrase.RUN -> copy(left = left + RUN_STEPS).note(Phrase.RAN, amount = RUN_STEPS).resume(random)
         Phrase.RAISE -> water(option.amount).resume(random)
@@ -297,7 +322,7 @@ internal fun Esmorga.settle(option: Option, target: Int, random: Random): Esmorg
         Phrase.EAT -> change(current) { earn(GRANDMA_COINS).copy(limit = GRANDMA_FACES) }.note(Phrase.FED, amount = GRANDMA_COINS).resume(random)
         Phrase.WARM -> change(current) { earn(FIRE_COINS) }.copy(once = true).note(Phrase.WARMED, amount = FIRE_COINS).resume(random)
         Phrase.JUMP -> copy(left = left + FIRE_STEPS, once = true).note(Phrase.JUMPED, amount = FIRE_STEPS).resume(random)
-        Phrase.CATCH -> option.who.single().let { copy(once = true).note(Phrase.CAUGHT, listOf(it)).leapTo(sides[it].square) }
+        Phrase.CATCH -> option.who.single().let { copy(once = true).note(Phrase.CAUGHT, listOf(it)).leapTo(goalOf(option)!!) }
         Phrase.HALF -> change(current) { earn(option.amount) }.fill(here, -option.amount, BURATO_LIMIT).note(Phrase.BURATO_HALF, amount = option.amount).resume(random)
         Phrase.ALL -> if (DieFaces.random(random) >= BURATO_NEEDS) {
             change(current) { earn(pot) }.fill(here, -pot, BURATO_LIMIT).note(Phrase.BURATO_ALL, amount = pot).resume(random)
@@ -330,7 +355,7 @@ internal fun Esmorga.passCoca(): Esmorga {
 /** Cómo empieza cada mapa. */
 internal fun Esmorga.settled(random: Random) = when (land) {
     Land.AROUSA -> copy(pots = map.places.map { BATEA_START })
-    Land.COSTADAMORTE -> random.nextInt(CAPES).let { copy(level = it, pots = listOf(otherCape(it, random))) }
+    Land.COSTADAMORTE -> copy(level = random.nextInt(CAPES))
     Land.BURATO -> copy(pots = listOf(BURATO_START))
     Land.ANCARES -> copy(stars = map.places)
     // Sale lejos, para que se la vea venir.
@@ -339,25 +364,31 @@ internal fun Esmorga.settled(random: Random) = when (land) {
     else -> this
 }
 
-private fun otherCape(cape: Int, random: Random) = (cape + random.nextInt(1, CAPES)) % CAPES
-
 /** Lo que hace el mapa al acabar la ronda. No activa las casillas a las que lleva a nadie. */
 internal fun Esmorga.roundPasses(random: Random): Esmorga {
     val changed = when (land) {
         Land.CATEDRAIS -> if (isBigRound) tide() else this
         Land.AROUSA -> copy(pots = pots.map { (it + BATEA_GROWTH).coerceAtMost(BATEA_LIMIT) })
-        Land.COSTADAMORTE -> pots.first().let { cape -> copy(level = cape, pots = listOf(otherCape(cape, random))).note(Capes[cape]) }
+        Land.COSTADAMORTE -> ((level + random.nextInt(1, CAPES)) % CAPES).let { cape -> copy(level = cape).note(Capes[cape]) }
         Land.MINO -> river()
         Land.EZARO -> copy(level = (level + 1).coerceAtMost(FLOOD_LEVEL)).let { if (it.level == FLOOD_LEVEL) it.flood() else it }
-        Land.TEIXIDO -> ghosts()
+        Land.TEIXIDO -> ghosts(random)
         Land.COCA -> random.nextInt(2).let { awake ->
             copy(level = awake, pots = pots.map { (it + COCA_GROWTH).coerceAtMost(COCA_LIMIT) }).let { if (awake == level) it else it.note(if (awake == 1) Phrase.COCA_WAKES else Phrase.COCA_SLEEPS) }
         }
         else -> this
     }
-    if (!isBigRound) return changed
-    val helped = lasts(if (heads.size >= 7) 2 else 1)
-    return changed.changeAll(helped) { earn(APALPADOR_COINS) }.note(Phrase.APALPADOR, helped, APALPADOR_COINS)
+    return if (isBigRound) changed.apalpador() else changed
+}
+
+/** O Apalpador ayuda a quien va último, o a los dos últimos si son muchos, pero nunca tanto como para adelantar a quien tiene delante. */
+private fun Esmorga.apalpador(): Esmorga {
+    val worst = lasts(heads.size)
+    return (if (heads.size >= 7) 1 downTo 0 else 0..0).fold(this) { game, place ->
+        val (side, ahead) = game.sides[worst[place]] to game.sides[worst[place + 1]]
+        val gift = if (ahead.stars > side.stars) APALPADOR_COINS else (ahead.coins - side.coins).coerceIn(0, APALPADOR_COINS)
+        if (gift == 0) game else game.change(worst[place]) { earn(gift) }.note(Phrase.APALPADOR, listOf(worst[place]), gift)
+    }
 }
 
 private fun Esmorga.within(zone: String) = sides.indices.filter { map.spots[sides[it].square].zone == zone }
@@ -382,8 +413,8 @@ private fun Esmorga.flood(): Esmorga {
 }
 
 /** La Santa Compaña sigue siempre recto. En un cruceiro o en la salida no puede hacer nada. */
-private fun Esmorga.ghosts(): Esmorga {
-    val walk = map.ahead(level, GHOST_STEPS)
+private fun Esmorga.ghosts(random: Random): Esmorga {
+    val walk = map.ahead(level, GhostSteps.random(random))
     val met = sides.indices.filter { sides[it].square in walk && board[sides[it].square] != Tile.PLACE && sides[it].square != EsmorgaMap.START }
     return copy(level = walk.last(), path = walk).changeAll(met) { earn(-GHOST_COINS) }
         .note(if (met.isEmpty()) Phrase.GHOSTS_EMPTY else Phrase.GHOSTS, met, GHOST_COINS)
@@ -404,6 +435,6 @@ val Esmorga.danger: List<Int>
     get() = when {
         isLastRound -> emptyList()
         land == Land.EZARO && level >= FLOOD_LEVEL - 1 -> map.zone("canon")
-        land == Land.TEIXIDO -> map.ahead(level, GHOST_STEPS).filter { board[it] != Tile.PLACE && it != EsmorgaMap.START }
+        land == Land.TEIXIDO -> map.ahead(level, GhostSteps.last).filter { board[it] != Tile.PLACE && it != EsmorgaMap.START }
         else -> emptyList()
     }

@@ -75,7 +75,14 @@ data class Impostor(
     val impostors get() = names.filterIndexed { player, _ -> roles[player] != ImpostorRole.INNOCENT }
 
     /** El impostor ha ganado porque quedan pocos inocentes, no por adivinar la palabra. */
-    val outnumbered get() = !groupWins && mode != ImpostorMode.SPY && roles[out.last()] == ImpostorRole.INNOCENT
+    val outnumbered get() = !groupWins && mode != ImpostorMode.SPY && out.isNotEmpty() && roles[out.last()] == ImpostorRole.INNOCENT
+
+    /** Lo que gana cada persona. */
+    val points: List<Int>
+        get() {
+            val caught = mode != ImpostorMode.SPY && out.isNotEmpty() && roles[out.last()] == ImpostorRole.BLANK
+            return roles.map { hiddenCoins(it != ImpostorRole.INNOCENT, !groupWins, caught) }
+        }
 
     /** Si quien empezaba está eliminado, empieza la siguiente persona. */
     val nextToTalk get() = names.indices.map { (starter + it) % names.size }.first { it in alive }
@@ -117,6 +124,9 @@ data class Impostor(
 
     /** Vuelve a la conversación, o a la votación si ya no queda tiempo. */
     fun resume() = copy(phase = if (timeUp) Phase.VOTE else Phase.TALK)
+
+    /** Empate: no sale nadie. Si no se puede votar más, gana el impostor. */
+    fun nobodyOut() = if (timeUp || singleVote) copy(phase = Phase.END, groupWins = false) else copy(phase = Phase.TALK)
 
     private fun keepPlaying(): Impostor {
         val impostors = alive.count { roles[it] != ImpostorRole.INNOCENT }

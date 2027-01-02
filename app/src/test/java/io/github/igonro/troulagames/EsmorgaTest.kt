@@ -85,6 +85,32 @@ class EsmorgaTest {
     }
 
     @Test
+    fun aForkShowsEveryPlaceWhereTheStepsCanEnd() = Land.entries.forEach { land ->
+        val map = land.map
+        map.spots.indices.forEach { from ->
+            (0..8).fold(listOf(from)) { ends, steps ->
+                assertEquals("$land $from $steps", ends.toSet(), map.reach(from, steps).toSet())
+                ends.flatMap(map::next)
+            }
+        }
+    }
+
+    /** Quien lleva a otro sitio enseña dónde se cae si se acepta y si no. */
+    @Test
+    fun aRideShowsWhereItLeads() {
+        val map = Land.COSTADAMORTE.map
+        val keeper = map.spots.indices.first { map.spots[it].tile == Tile.DEAL }
+        val asked = at(Land.COSTADAMORTE, keeper).copy(level = 1).walk(3)
+        val cape = map.zone("cabo1").minBy { map.way(keeper, listOf(it)).size }
+        assertEquals(listOf(map.reach(cape, 2), map.reach(keeper, 2)), asked.landings)
+        val there = asked.pick(Phrase.FOLLOW_LIGHT)
+        assertEquals(listOf(cape, 2, 5), listOf(there.path.single(), there.left, there.side.coins))
+        // Los tratos que no mueven a nadie no enseñan nada.
+        val meiga = Land.ISLA.map.spots.indices.first { Land.ISLA.map.spots[it].tile == Tile.DEAL }
+        assertEquals(emptyList<List<Int>>(), at(Land.ISLA, meiga).walk(3).landings)
+    }
+
+    @Test
     fun teamsFollowTheOrderInWhichPeopleSit() {
         assertEquals(listOf(listOf(0, 2), listOf(1, 3)), esmorgaTeamsOf(4, 2))
         assertEquals(0, esmorgaTeams(EsmorgaOptions(teams = 2), 3))
@@ -294,6 +320,27 @@ class EsmorgaTest {
         assertEquals(20, playing.copy(rounds = 1).finishGame(listOf(3, 0, 1, 2)).gains.first())
     }
 
+    /** Gana quien queda primero. Con más gente, también se llevan algo los siguientes. */
+    @Test
+    fun theWinnerTakesThePrize() {
+        fun gains(points: List<Int>, lead: Int = -1, game: Game = Game.ECO) =
+            board(Tile.COINS, *Array(points.size) { Side(it) }).copy(phase = Phase.MINI, game = game).finishGame(points, lead).gains
+        assertEquals(listOf(5, 0), gains(listOf(2, 1)))
+        assertEquals(listOf(0, 5, 0, 5), gains(listOf(1, 3, 2, 3)))
+        assertEquals(listOf(5, 1, 0, 1, 0), gains(listOf(9, 4, 3, 4, 0)))
+        assertEquals("Con dos ganadores no hay segundo", listOf(5, 5, 0, 0, 0), gains(listOf(9, 9, 3, 2, 1)))
+        assertEquals(listOf(5, 2, 1, 0, 0, 0, 0, 0, 0), gains(listOf(9, 8, 7, 6, 5, 4, 3, 2, 1)))
+        assertEquals("Sin puntos no hay premio", listOf(0, 0, 0), gains(listOf(0, 0, 0)))
+        // Quien da las pistas no compite: cobra lo suyo.
+        assertEquals(listOf(3, 0, 5), gains(listOf(3, 1, 2), lead = 0, game = Game.PALABRAS))
+        assertEquals(listOf(5, 5, 0), gains(listOf(8, 7, 1), lead = 0, game = Game.PALABRAS))
+        // En La bomba, si a cada uno le explota una vez, es un empate.
+        assertEquals(listOf(5, 5), gains(listOf(0, 0), game = Game.BOMBA))
+        assertEquals(listOf(5, 0, 0), gains(listOf(4, 0, 0), game = Game.BOMBA))
+        // En los de fingir ya se sabe lo que gana cada uno.
+        assertEquals(listOf(2, 2, 2), gains(listOf(2, 2, 2), game = Game.IMPOSTOR))
+    }
+
     @Test
     fun havingMorePeopleGivesNoAdvantage() {
         val sides = listOf(0, 1, 0, 1, 0).mapIndexed { player, team -> Side(player, team = team) }
@@ -378,6 +425,21 @@ class EsmorgaTest {
     }
 
     @Test
+    fun everyoneWhoTiesForAFinalStarGetsOne() {
+        val last = board(Tile.COINS, ana.copy(wins = 2, steps = 9), leo.copy(wins = 2, steps = 9), Side(2, wins = 1, steps = 3), rounds = 1, bonus = true).copy(phase = Phase.REWARD, turn = 2, current = 2, game = Game.BOMBA)
+        val end = generateSequence(last) { it.send("next") }.first { it.phase == Phase.END }
+        assertEquals(listOf(2, 2, 0), end.sides.map { it.stars })
+    }
+
+    /** O Apalpador nunca hace que el último adelante a alguien, pero quien tiene menos vieiras no adelanta a nadie por muchas castañas que reciba. */
+    @Test
+    fun theApalpadorNeverChangesTheOrder() {
+        fun gift(last: Side, ahead: Side) = board(Tile.DUEL, last, ahead).endRound(3).sides[0].coins - last.coins
+        assertEquals(listOf(3, 2, 0), listOf(19, 17, 15).map { gift(ana.copy(coins = 15), leo.copy(coins = it)) })
+        assertEquals(3, gift(ana.copy(coins = 20), leo.copy(coins = 2, stars = 1)))
+    }
+
+    @Test
     fun giftsAreCoinsWhenTheyWouldBeOfNoUse() {
         assertEquals(Tile.COINS to emptyList<Item>(), board(Tile.GIFT, ana, leo, rounds = 1).walk(3).let { it.tile to it.side.items })
         assertEquals(Tile.GIFT to 1, board(Tile.GIFT, ana, leo, rounds = 2).walk(3).let { it.tile to it.side.items.size })
@@ -428,16 +490,27 @@ class EsmorgaTest {
     fun theLighthouseMovesAround() {
         val map = Land.COSTADAMORTE.map
         val cape = map.zone("cabo1").first { map.spots[it].tile != Tile.PLACE }
-        val start = at(Land.COSTADAMORTE, cape).copy(level = 1, pots = listOf(2), stars = listOf(cape))
+        val start = at(Land.COSTADAMORTE, cape).copy(level = 1, stars = listOf(cape))
         assertEquals(CHEAP_STAR_PRICE, start.starPrice(cape))
-        assertEquals(1 to 2, start.walk(1).pick(Phrase.BUY_STAR).let { it.side.stars to it.side.coins })
+        assertEquals(1 to 2 + LIGHT_COINS, start.walk(1).pick(Phrase.BUY_STAR).let { it.side.stars to it.side.coins })
         val next = start.endRound()
-        assertEquals(2, next.level)
-        assertTrue(next.pots.single() in 0..1)
+        assertTrue(next.level in listOf(0, 2))
         assertEquals(STAR_PRICE, next.starPrice(cape))
-        val keeper = at(Land.COSTADAMORTE, map.spots.indices.first { map.spots[it].tile == Tile.DEAL }).copy(level = 1, pots = listOf(2)).walk(2)
-        assertEquals(listOf(0) to 5, keeper.pick(Phrase.CAPE_0).let { it.pots to it.side.coins })
-        assertSame(keeper, keeper.pick(Phrase.CAPE_2))
+    }
+
+    @Test
+    fun theLightPaysForEveryStep() {
+        val map = Land.COSTADAMORTE.map
+        val cape = map.zone("cabo1")
+        val before = map.back(cape.first(), 1)
+        // Con lo que gana por el camino le llega justo para la vieira.
+        val poor = ana.copy(coins = CHEAP_STAR_PRICE - 2 * LIGHT_COINS, square = before)
+        val lit = at(Land.COSTADAMORTE, cape.first()).copy(sides = listOf(poor, leo), level = 1, stars = listOf(cape[1]))
+        val offered = lit.walk(4)
+        assertEquals(Asking.STAR to CHEAP_STAR_PRICE, offered.asking to offered.side.coins)
+        assertEquals(listOf(Phrase.LIT to 2 * LIGHT_COINS), offered.notes.map { it.line to it.amount })
+        val dark = lit.copy(level = 0, stars = emptyList()).walk(2)
+        assertTrue(dark.notes.none { it.line == Phrase.LIT })
     }
 
     @Test
@@ -578,8 +651,9 @@ class EsmorgaTest {
 
     @Test
     fun theOneWhoIsLastGetsSomeHelp() {
-        val helped = board(Tile.DUEL, ana.copy(coins = 20), leo).endRound(3)
-        assertEquals(listOf(20, 15), helped.coins)
+        assertEquals(listOf(20, 13), board(Tile.DUEL, ana.copy(coins = 20), leo).endRound(3).coins)
+        // Nunca tanto como para adelantar a nadie: ganar un minijuego no puede salir mal.
+        assertEquals(listOf(12, 12), board(Tile.DUEL, ana.copy(coins = 12), leo.copy(coins = 11)).endRound(3).coins)
         val last = board(Tile.DUEL, ana, leo).endRound(5)
         assertTrue(last.isLastRound && last.stars.size == 3)
     }
@@ -681,7 +755,7 @@ class EsmorgaTest {
 
     @Test
     fun sharedCoinsDependOnTheShareOfPeople() {
-        assertEquals(listOf(0, 1, 2, 2, 4), listOf(0 to 5, 1 to 9, 1 to 2, 2 to 4, 9 to 9).map { (hits, guessers) -> sharedCoins(hits, guessers) })
+        assertEquals(listOf(0, 1, 3, 3, 5), listOf(0 to 5, 1 to 9, 1 to 2, 2 to 4, 9 to 9).map { (hits, guessers) -> sharedCoins(hits, guessers) })
     }
 
     /** Siendo dos no sirven los que consisten en ayudar a otra persona, porque solo se ayudaría al rival. */

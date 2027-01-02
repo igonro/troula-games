@@ -10,7 +10,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Pista única con un móvil por persona: todas las pistas se escriben a la vez. */
-class PistaRoom(private val names: List<String>, private val rounds: Int, private val draw: () -> String) : RoomGame {
+class PistaRoom(private val names: List<String>, private val rounds: Int, /** Quién adivina en la primera ronda. */ private val first: Int = 0, private val draw: () -> String) : RoomGame {
     private enum class Phase { WRITE, REVIEW, GUESS, RESULT, END }
 
     private var phase = Phase.WRITE
@@ -19,7 +19,7 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
     private var clues = emptyList<Clue>()
     private var hits = 0
     private var lastHit = false
-    private var guesser = 0
+    private var guesser = first
 
     /** Un bot no puede ni adivinar en voz alta ni dar una pista que sirva, así que se queda fuera mientras haya con quien jugar. */
     override var bots = emptySet<Int>()
@@ -35,7 +35,7 @@ class PistaRoom(private val names: List<String>, private val rounds: Int, privat
     private val cluesEach get() = if (writers.size <= 2) 2 else 1
 
     private fun chooseGuesser() {
-        guesser = names.indices.map { (round + it) % names.size }.let { if (names.size - bots.size < 2) it.first() else it.first { player -> player !in bots } }
+        guesser = names.indices.map { (first + round + it) % names.size }.let { if (names.size - bots.size < 2) it.first() else it.first { player -> player !in bots } }
     }
 
     private fun closeClues(force: Boolean = false) {

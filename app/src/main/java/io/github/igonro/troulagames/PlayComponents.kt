@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
@@ -187,7 +188,10 @@ private fun ViewAsStrip(viewAs: ViewAs) = Surface(Modifier.fillMaxWidth(), color
 }
 
 /** Lo que avisa la sala de las esperas. [onVote] vota seguir sin esperar más. */
-class RoomAlarm(val alarm: Alarm, val onVote: () -> Unit)
+class RoomAlarm(val alarm: Alarm, val onVote: () -> Unit) {
+    /** Solo lleva la cuenta: no pide nada ni falta nadie. */
+    val calm get() = !alarm.away && !alarm.asks && alarm.needed == 0 && alarm.idles == 0
+}
 
 val LocalRoomAlarm = compositionLocalOf<RoomAlarm?> { null }
 
@@ -202,48 +206,62 @@ fun Modifier.onTouch(block: () -> Unit) = pointerInput(block) {
     }
 }
 
-/** Cuántos han acabado, cuántos siguen pensando y quiénes no responden. Si se puede votar para seguir, con su botón. */
+/**
+ * Cuántos han acabado, cuántos siguen pensando y quiénes no responden, o el botón de votar para seguir sin esperar.
+ * Mide siempre lo mismo y va donde no mueve nada: aparece en mitad de un trazo o justo cuando se va a pulsar un botón.
+ */
 @Composable
-private fun AlarmStrip(room: RoomAlarm) {
+private fun AlarmTag(room: RoomAlarm, modifier: Modifier = Modifier, floats: Boolean = false) {
     val alarm = room.alarm
-    val votes = alarm.needed > 0
-    val urgent = alarm.away || alarm.asks || votes && !alarm.voted
-    val text = when {
-        alarm.away -> stringResource(R.string.alarm_away)
-        alarm.asks -> stringResource(R.string.alarm_asks)
-        alarm.idle.size in 1..2 -> pluralStringResource(R.plurals.alarm_idle, alarm.idle.size, alarm.idle.joined())
-        alarm.idles > 0 -> pluralStringResource(R.plurals.alarm_idles, alarm.idles, alarm.idles)
-        votes -> stringResource(R.string.alarm_go)
-        else -> ""
-    }
-    Surface(
-        Modifier.fillMaxWidth(),
-        color = if (urgent) SoonColor else MaterialTheme.colorScheme.surfaceContainerHighest,
-        contentColor = if (urgent) Ink else MaterialTheme.colorScheme.onSurface,
-    ) {
-        Row(Modifier.heightIn(min = 40.dp).padding(start = 16.dp, end = 8.dp, top = 2.dp, bottom = 2.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-            if (alarm.ready >= 0 && !alarm.away) {
-                val says = stringResource(R.string.alarm_counts, alarm.ready, alarm.thinking, alarm.idles)
-                Row(Modifier.clearAndSetSemantics { contentDescription = says }, Arrangement.spacedBy(6.dp)) {
-                    CountTag("✓", alarm.ready, GoColor)
-                    if (alarm.thinking > 0) CountTag("…", alarm.thinking, Color.White)
-                    if (alarm.idles > 0) CountTag("Zz", alarm.idles, Color(0xFFB9BFCC))
-                }
+    val fits = TextAutoSize.StepBased(11.sp, 15.sp, .5.sp)
+    // Al lado del reloj solo cabe lo imprescindible.
+    val brief = !floats && LocalClock.current.value != null
+    val few = alarm.idle.size in 1..2
+    val news = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+
+    @Composable
+    fun Sign(text: String, color: Color, ink: Color, modifier: Modifier = Modifier) =
+        Box(modifier.fillMaxSize().padding(vertical = 2.dp).cartel(color, 12.dp, 3.dp, lerp(color, Color.White, .3f)).padding(horizontal = 8.dp, vertical = 1.dp), Alignment.Center) {
+            Text(text, news, ink, fits, lineHeight = 1.05.em, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
+
+    Box(modifier.heightIn(AlarmHeight, AlarmHeight).padding(horizontal = 4.dp), Alignment.CenterStart) {
+        when {
+            alarm.away -> Sign(stringResource(if (brief) R.string.alarm_away_brief else R.string.alarm_away), SoonColor, Ink)
+            alarm.asks -> Sign(stringResource(if (brief) R.string.alarm_asks_brief else R.string.alarm_asks), SoonColor, Ink)
+            alarm.needed > 0 -> {
+                val go = if (brief || alarm.voted) stringResource(R.string.alarm_go_brief) else if (few) stringResource(R.string.alarm_vote, alarm.idle.joined()) else stringResource(R.string.alarm_go)
+                val text = (if (alarm.voted) "✓ " else "") + go + if (alarm.needed > 1) " ${alarm.votes}/${alarm.needed}" else ""
+                Sign(text, if (alarm.voted) Noche else SoonColor, if (alarm.voted) Color.White else Ink, Modifier.clickable(enabled = !alarm.voted, role = Role.Button, onClick = room.onVote))
             }
-            Text(text, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium)
-            if (votes && !alarm.away) {
-                SmallButton(room.onVote, enabled = !alarm.voted) {
-                    val go = stringResource(R.string.alarm_vote)
-                    Text((if (alarm.voted) "✓ " else "") + if (alarm.needed > 1) "$go ${alarm.votes}/${alarm.needed}" else go)
+            else -> Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+                val says = stringResource(R.string.alarm_counts, alarm.ready, alarm.thinking, alarm.idles)
+                if (!floats) Row(Modifier.clearAndSetSemantics { contentDescription = says }, Arrangement.spacedBy(if (brief) 2.dp else 4.dp)) {
+                    // Si hay que decir quién falta, las demás cuentas le dejan el sitio.
+                    if (alarm.ready >= 0 && (brief || alarm.idles == 0)) {
+                        CountTag("✓", alarm.ready, GoColor, brief)
+                        if (alarm.thinking > 0 && !(brief && alarm.idles > 0)) CountTag("…", alarm.thinking, Color.White, brief)
+                    }
+                    if (alarm.idles > 0) CountTag("Zz", alarm.idles, Color(0xFFB9BFCC), brief)
                 }
+                if (alarm.idles > 0 && !brief) Text(
+                    if (few) pluralStringResource(R.plurals.alarm_idle, alarm.idle.size, alarm.idle.joined()) else pluralStringResource(R.plurals.alarm_idles, alarm.idles, alarm.idles),
+                    if (floats) news.background(Noche, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 5.dp) else news.weight(1f),
+                    autoSize = fits, lineHeight = 1.1.em, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
 }
 
+private val AlarmHeight = 42.dp
+
+/** Con [small], siempre del mismo tamaño, sin crecer con la letra, para que quepa al lado del reloj. */
 @Composable
-private fun CountTag(icon: String, count: Int, color: Color) =
-    PixelText("$icon $count", Modifier.background(color, CircleShape).padding(horizontal = 9.dp, vertical = 2.dp), color = Ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+private fun CountTag(icon: String, count: Int, color: Color, small: Boolean) = PixelText(
+    "$icon $count", Modifier.background(color, CircleShape).padding(horizontal = if (small) 5.dp else 9.dp, vertical = 2.dp), color = Ink, fontWeight = FontWeight.Bold,
+    style = MaterialTheme.typography.bodyMedium.let { if (small) it.copy(fontSize = with(LocalDensity.current) { 12.dp.toSp() }) else it },
+)
 
 private val LocalCheer = staticCompositionLocalOf<(String) -> Unit> { {} }
 
@@ -360,11 +378,12 @@ private fun PlayFrame(
                             MoreMenu(onHelp, slim)
                             return@Row
                         }
+                        val alarm = LocalRoomAlarm.current
                         // Con el reloj en marcha, el icono le deja el sitio.
-                        if (LocalClock.current.value == null) Box(Modifier.padding(start = 4.dp).size(28.dp).background(game.color, CircleShape), Alignment.Center) {
+                        if (LocalClock.current.value == null && (alarm == null || alarm.calm)) Box(Modifier.padding(start = 4.dp).size(28.dp).background(game.color, CircleShape), Alignment.Center) {
                             GameIcon(game.icon, Modifier.size(19.dp))
                         }
-                        Text(
+                        if (alarm != null) AlarmTag(alarm, Modifier.weight(1f)) else Text(
                             stringResource(game.title),
                             Modifier.weight(1f).padding(start = 10.dp, end = 6.dp).semantics { heading() },
                             autoSize = TextAutoSize.StepBased(13.sp, 19.sp, 1.sp),
@@ -378,7 +397,6 @@ private fun PlayFrame(
                     }
                 }
                 LocalViewAs.current?.takeIf { it.current != 0 }?.let { ViewAsStrip(it) }
-                LocalRoomAlarm.current?.let { AlarmStrip(it) }
                 if (team != null) TeamBar(team)
                 if (turn != null) TurnStrip(turn)
                 if (pinned != null) Column(Modifier.widthIn(max = 600.dp).padding(16.dp, 8.dp), Arrangement.spacedBy(8.dp), content = pinned)
@@ -451,6 +469,8 @@ private fun PlayFrame(
                             }
                         }
                     }
+                    // En el mapa, la cabecera es de los jugadores: flota por encima, sin tapar sus botones, y solo si falta alguien.
+                    LocalRoomAlarm.current?.takeIf { bar != null && !it.calm }?.let { AlarmTag(it, Modifier.padding(start = 16.dp, top = 50.dp, end = 16.dp).widthIn(max = 320.dp).fillMaxWidth(), floats = true) }
                 }
                 Column(
                     Modifier

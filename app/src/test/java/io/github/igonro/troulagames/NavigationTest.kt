@@ -226,6 +226,8 @@ class NavigationTest {
         tapButton("Votar")
         until { rule.onAllNodesWithContentDescription("Leo").fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithContentDescription("Leo").performClick()
+        guests[0].send("target", 0)
+        guests[1].send("target", 1)
         until { guests[0].phase() == "OUT" }
         assertEquals("Leo", guests[1].state?.view?.getString("name"))
         tapButton("Continuar")
@@ -240,16 +242,19 @@ class NavigationTest {
     fun drawsWithOnePhoneEach() = host("Trazo sospechoso", "Leo", "Sol", "Uxía") { guests ->
         guests.forEach { it.send("done") }
         tapButton("Listo")
-        until { rule.onAllNodesWithContentDescription("Dibujo").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithContentDescription("Dibujo").performTouchInput { swipeRight() }
-        until { guests[0].state?.view?.getJSONArray("draft")?.length() == 1 }
-        tapButton("Listo")
-        until { guests[0].state?.view?.getBoolean("draws") == true }
-        // Leo repite el trazo del anfitrión con su color, que es el del segundo jugador.
-        val stroke = strokesFromJson(guests[0].state!!.view!!.getJSONArray("strokes")).single()
-        guests[0].send("done", strokesToJson(listOf(PenStroke(1, stroke.points))))
-        until { guests[1].state?.view?.getBoolean("draws") == true }
-        assertEquals(2, guests[1].state?.view?.getJSONArray("strokes")?.length())
+        // El orden sale al azar: cada uno dibuja cuando le toca.
+        repeat(4) { turn ->
+            until { guests.all { it.state?.view?.optInt("turn", -1) == turn } }
+            val player = guests[0].state!!.view!!.getInt("player")
+            if (player == 0) {
+                until { rule.onAllNodesWithText("Deshacer").fetchSemanticsNodes().isNotEmpty() }
+                rule.onNodeWithContentDescription("Dibujo").performTouchInput { swipeRight() }
+                tapButton("Listo")
+            } else {
+                guests[player - 1].send("done", strokesToJson(listOf(PenStroke(player, floatArrayOf(0f, 0f, 1f, 1f)))))
+            }
+        }
+        until { guests.all { it.state?.view?.getJSONArray("strokes")?.length() == 4 } }
     }
 
     @Test

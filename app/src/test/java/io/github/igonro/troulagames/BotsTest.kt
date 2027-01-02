@@ -88,7 +88,10 @@ class BotsTest {
                         hostTries = 0
                     } else if (now - since > 4_000) {
                         host(engine.view(0), now, now - since, hostTries++, random)?.let {
-                            engine.act(0, it)
+                            // Donde se vota en los móviles, tienen que votar todos.
+                            val view = engine.view(0)
+                            val everyone = it.has("target") && (view.optJSONObject("mini") ?: view).has("voters")
+                            for (seat in if (everyone) names.indices else 0..0) engine.act(seat, it)
                             changed()
                         }
                     }
@@ -124,7 +127,7 @@ class BotsTest {
                 else -> null
             }
         }
-        val targets = inner.optJSONArray("targets")?.objects()?.map { it.getInt("id") } ?: inner.optJSONArray("names")?.let { List(it.length()) { index -> index } }
+        val targets = inner.optJSONArray("targets")?.let { all -> if (all.optJSONObject(0) == null) all.ints() else all.objects().map { it.getInt("id") } } ?: inner.optJSONArray("names")?.let { List(it.length()) { index -> index } }
         // Lo que da por terminado el tiempo o sigue sin los que faltan, solo después de esperar un buen rato.
         val tried = listOfNotNull(
             act("next" to true),
@@ -166,8 +169,8 @@ class BotsTest {
             val players = 2 + seed % 5
             BingoFlashRoom(List(players) { "P$it" }, Random(seed)).also { play(Game.FLASH, players, RoomOptions(Game.FLASH), seed, engine = it) }.coins!!
         }
-        val bingos = games.count { coins -> coins.any { it >= 7 } }
-        println("Bingo flash: $bingos bingos de ${games.size}, ${games.count { coins -> 10 in coins }} con línea y bingo de la misma persona")
+        val bingos = games.count { coins -> coins.any { it >= 5 } }
+        println("Bingo flash: $bingos bingos de ${games.size}, ${games.count { coins -> 7 in coins }} con línea y bingo de la misma persona")
         assertTrue("Solo hay $bingos bingos", bingos >= 32)
     }
 

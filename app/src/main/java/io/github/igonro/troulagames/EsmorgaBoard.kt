@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -37,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
 val Gold = Color(0xFFFFCB3D)
 
@@ -67,6 +69,19 @@ fun Standings(game: Esmorga, gains: List<Int>? = null, podium: Boolean = false, 
         Standing(name, "🐚${side.stars} 🌰${side.coins}", if (podium) game.placeOf(index) else 0, game.seatOf(index), gain = gains?.get(index) ?: 0)
     }
     Scores(ScreenBuilder().apply { scores("", people, podium, limit = if (podium) 3 else 4) }.build().getJSONArray("ui").getJSONObject(0), "esmorga")
+}
+
+/** Lo que ha hecho cada uno para ganar el premio final [bonus]. Por equipos, la media, con un decimal si hace falta. */
+@Composable
+fun BonusScores(game: Esmorga, bonus: Bonus) {
+    val people = game.heads.sortedByDescending { game.scoreOf(it, bonus) }.map { index ->
+        val score = game.scoreOf(index, bonus)
+        val rounded = (score * 10).roundToInt()
+        val shown = if (rounded % 10 == 0) "${rounded / 10}" else "${rounded / 10},${rounded % 10}"
+        val name = if (game.teams) game.mates(index).joinToString(" + ") { game.personName(it) } else game.sideName(index)
+        Standing(name, pluralStringResource(bonus.count, if (rounded == 10) 1 else 2, shown), 1 + game.heads.count { game.scoreOf(it, bonus) > score }, game.seatOf(index))
+    }
+    Scores(ScreenBuilder().apply { scores("", people, limit = 5) }.build().getJSONArray("ui").getJSONObject(0), bonus.name)
 }
 
 /**

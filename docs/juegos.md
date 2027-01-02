@@ -15,35 +15,39 @@ Se da prioridad a los juegos divertidos para toda la familia. Quedan fuera los d
   | Isla de la Esmorga | La dorna ataja por 3 castañas. | A meiga quita 7 castañas a un rival por 4, o una vieira por 20. |
   | As Catedrais | En la playa las castañas valen el doble. Cada pocas rondas sube la marea y cuesta 5. El fareiro dice en cuáles al empezar, y ya no se repite. | A Maruxaina lleva a un rival a la playa. |
   | As bateas de Arousa | Las bateas ganan 2 castañas por ronda, hasta 10, para quien se plante en ellas. | A mariscadora cruza la ría. |
-  | A Costa da Morte | En el cabo iluminado las castañas valen el doble y la vieira cuesta 8. | O fareiro elige el próximo cabo. |
+  | A Costa da Morte | En el cabo iluminado cada casilla que se pisa da 1 castaña, las de castañas valen el doble y la vieira cuesta 8. La luz cambia en cada ronda. | O fareiro lleva al cabo iluminado. |
   | O Miño das xacias | El río arrastra 3 casillas al acabar la ronda. | A xacia tira a un rival al agua. |
   | Os Ancares | En la cumbre siempre hay una vieira por 8 y se puede bajar en trineo por 3. | O lobishome da 5 pasos más. |
   | O Ézaro e o Pindo | El embalse sube en cada ronda. Al rebosar, cuesta 5 a quien esté en el cañón. | A raíña Lupa lo sube o lo baja dos niveles. |
   | O Burato do Inferno | Lo que quita la lluvia cae al Burato. Se coge la mitad o se arriesga por todo. | O touro echa a un rival 5 casillas atrás. |
   | O Entroido de Laza | En una choca se alcanza gratis al rival de delante, si está cerca. | O peliqueiro empuja a un rival o da 3 pasos más. |
   | San Xoán en Riazor | En la primera hoguera del turno se ganan 2 castañas o se pagan 2 para avanzar 3 más. | A sardiñeira lleva a la siguiente hoguera. |
-  | Santo André de Teixido | La Santa Compaña avanza 4 casillas por ronda y quita 3. Los cruceiros protegen. | A romeira lleva al siguiente cruceiro. |
+  | Santo André de Teixido | La Santa Compaña avanza de 3 a 7 casillas por ronda, sin que se sepa cuántas, y quita 3. Los cruceiros protegen. | A romeira lleva al siguiente cruceiro. |
   | As termas de Ourense | En una poza se ganan 2 castañas por paso sobrante, hasta 8. | A avoa da 4 castañas, pero la próxima tirada no pasa de 5. |
   | A Coca de Redondela | Despierta, cobra 4 a todo el que pasa. Dormida, el primero se lleva su cofre. | La propia Coca, que no negocia. |
 
 - **Personajes.** Cada persona va con su personaje. Por equipos, lleva a los pies el color del suyo. La cámara se acerca y lo sigue mientras salta de casilla en casilla. En «Ver el mapa» se puede tocar una zona para acercarla, pellizcar o arrastrar. Al cerrar se vuelve al personaje.
-- **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo qué casillas vienen y a cuántas queda la vieira por cada uno.
+- **Turno.** Se tira un dado del 1 al 10 y antes se puede usar un objeto. En los cruces se elige camino sabiendo en qué casillas se puede caer, que se marcan en el mapa, y a cuántas queda la vieira por cada uno. Con los tratos y las casillas que llevan a otro sitio o dan más pasos también se ve dónde se cae si se acepta y si no.
 - **Vieiras.** Siempre hay dos en el mapa, tres si son siete personas o más, y una más en la última ronda. Cuestan 12 castañas. Se compran al pasar y después aparecen en otro sitio. Gana quien tenga más y las castañas desempatan.
 - **Furancho.** Basta con pasar por él. Se llevan hasta tres objetos: licor café (dos dados), bastón de peregrino (elegir el número), frisonas (un rival tira hasta 3), gaviota (robar 8 castañas), toxo (una trampa), ristra de ajos (protege), tractor (hasta la vieira) y pimientos de Padrón (4 pasos más o la mitad).
 - **Tratos.** Nadie castiga por no querer nada: se paga por el favor o se sigue el camino.
 - **Arca.** Da 9 castañas a quien se plante en ella y se vuelve a llenar en cada ronda.
-- **O Apalpador.** Cada tres rondas, o cada dos en partidas cortas, deja 5 castañas a quien va último.
+- **O Apalpador.** Cada tres rondas, o cada dos en partidas cortas, deja hasta 3 castañas a quien va último, pero nunca tantas como para adelantar a nadie: si no, ganar un minijuego podría salir mal.
 - **Casillas.** Dan o quitan 3 castañas, regalan un objeto, esconden una sorpresa del trasno, abren un duelo de reflejos o hacen una pregunta de 8 castañas. Con un móvil por persona, los rivales deciden si la respuesta vale. Si no se puede hablar, sale con opciones.
 - **Ronda.** Al terminar los turnos se juega un minijuego. Elige entre dos quien va último, para que pueda remontar.
 - **Minijuegos.** Son versiones de uno o dos minutos de los demás juegos. Se juega uno por ronda. Quien no pueda hablar con los demás puede quitar «Podemos hablar», y solo salen los que se juegan en silencio.
+  - **Premios.** El primero gana 5 castañas y, si hay empate, todos los que empatan. Con cinco personas o más, el segundo gana 1. Con nueve o más, el segundo 2 y el tercero 1. El resto, nada.
+  - Quien da las pistas juega con todos, así que no compite: gana según los aciertos, hasta 5.
+  - En El impostor y Trazo sospechoso, si no le pillan gana 5 quien fingía. Si le pillan y acierta el secreto, 2 cada uno. Si no lo acierta, 5 cada uno de los demás.
+  - En Bingo flash, la línea da 2 y el bingo, 5.
   - **Incentivos.** Nadie debe salir ganando por hacerlo mal a propósito. Cuando alguien da pistas, cobra por cada acierto, y hay varias personas compitiendo por acertar. Frenar entre todos a quien va ganando sí forma parte del juego.
   - Con un móvil: Censurados, El impostor, De más a menos (solo mímica), En la frente, La bomba, Trazo sospechoso, Garabato, Sabelotodo y ¿Qué prefieres? Por equipos, también Sintonía.
   - Con un móvil por persona: los mismos, Sintonía, Menuda trola, Oveja negra, Tutti frutti y Gatillo rápido.
-  - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Gana una castaña por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases.
+  - En Censurados, todos contra todos, una persona al azar vigila en vez de adivinar. Suma un punto por cada palabra prohibida que oiga y por cada carta que se pase, con un máximo de tres pases, y compite con los que adivinan.
   - En la frente, todos contra todos o con un móvil por persona, es una sola palabra. Los demás dan por turnos una pista de una palabra, y cobran quien adivina y quien ha dado la pista buena.
   - En ¿Qué prefieres?, quien ha elegido el juego responde en secreto y los demás intentan adivinarlo. Cobra según cuánta gente acierte, así que le conviene ser sincero.
-  - En Sintonía con varios móviles hay 75 segundos para dar la pista y 30 para colocar y fijar la aguja. En Garabato, cada móvil puede acercar la hoja hasta cuatro veces. Al marcar un acierto oral se cierra la palabra y se conservan los aciertos escritos anteriores. Si el primer acierto es oral, quien dibuja recibe 4 castañas y quien acierta, 3 en individual.
-  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 4 castañas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
+  - En Sintonía con varios móviles hay 75 segundos para dar la pista y 30 para colocar y fijar la aguja. En Garabato, cada móvil puede acercar la hoja hasta cuatro veces. Al marcar un acierto oral se cierra la palabra y se conservan los aciertos escritos anteriores.
+  - En Sintonía y en Garabato con varios móviles, todos responden a la vez y quien ha elegido el juego gana hasta 5 castañas según qué parte del grupo acierte, para que dé igual cuánta gente juegue.
   - Solo salen los que tienen sentido con la gente que hay. Si son dos, con un móvil quedan La bomba y Sabelotodo, y con dos móviles se añaden Tutti frutti y Gatillo rápido. En los de dar pistas hacen falta al menos tres personas.
   - Por equipos, los juegos con un protagonista se juegan una vez por equipo, con palabras distintas y el mismo tiempo, y solo adivina el suyo. Quien habla por su equipo va cambiando, y también qué equipo empieza. No salen El impostor, Trazo sospechoso, Oveja negra ni ¿Qué prefieres? En Gatillo rápido, si alguien falla, su equipo ya no puede responder. En Tutti frutti, las protestas cuentan por equipos.
   - Por equipos se compara la media por persona. El mejor se lleva un premio fijo de 10 castañas, y los empates lo reparten. Con bots, los juegos con un protagonista solo salen si hay al menos dos personas en cada equipo.
@@ -120,7 +124,7 @@ Las reglas se aprenden enseguida. La variedad de los mazos y evitar repeticiones
 - **Encubierto.** Recibe una palabra parecida, como «piscina» si el resto tiene «playa». Puede tardar en descubrir que es el impostor.
 - **El espía.** Todos conocen una ubicación salvo el espía. Se hacen preguntas como «¿Qué ropa llevas aquí?» para descubrirlo sin revelar el lugar, y él intenta adivinar dónde están entre una lista que ven todos. Solo hay una votación, así que al espía le conviene arriesgarse antes de que le descubran.
 
-Con un móvil por persona, cada uno recibe su carta a la vez y puede volver a mirarla. Se sigue hablando y votando en persona.
+Con un móvil por persona, cada uno recibe su carta a la vez y puede volver a mirarla. Se sigue hablando en persona y cada uno vota en su móvil, igual que en Trazo sospechoso. Si hay empate, se vota otra vez solo entre los empatados. Si se repite, no se señala a nadie.
 
 ### De más a menos
 
@@ -154,7 +158,7 @@ Por ejemplo, para un 70 sobre 100 entre «pésimo plan» y «planazo», la pista
 
 ### Trazo sospechoso
 
-**4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía. Con un móvil por persona, cada uno dibuja en el suyo y el dibujo crece en todos.
+**4–12.** Todos conocen el dibujo secreto salvo una persona. Cada participante añade un solo trazo al lienzo compartido por turno. El falso artista intenta deducir el tema y disimular. Al final se vota quién fingía. Con un móvil por persona, cada uno dibuja en el suyo, en un orden al azar, y los demás no ven el trazo hasta que le da a «Listo»: si no, podría hacer varios para dar pistas.
 
 ### Sabelotodo
 
@@ -233,7 +237,7 @@ Los juegos nuevos describen su pantalla una sola vez, con piezas comunes que pin
 
 ### Bingo flash
 
-**2–20 · Un móvil por persona · Solo en el Modo Esmorga.** Un bingo de 30 bolas que dura menos de un minuto. Cada uno tiene un cartón de nueve números y salen dos bolas cada 4 segundos. La línea da 3 castañas y el bingo, 7: entre los dos suman lo máximo que se gana en un minijuego. Se canta solo al marcar el último número. Como el cartón es gratis, equivocarse se paga: quien canta una línea falsa se queda sin poder cantarla, y quien canta un bingo falso queda descalificado.
+**2–20 · Un móvil por persona · Solo en el Modo Esmorga.** Un bingo de 30 bolas que dura menos de un minuto. Cada uno tiene un cartón de nueve números y salen dos bolas cada 4 segundos. La línea da 2 castañas y el bingo, 5. Se canta solo al marcar el último número. Como el cartón es gratis, equivocarse se paga: quien canta una línea falsa se queda sin poder cantarla, y quien canta un bingo falso queda descalificado.
 
 ### Del 1 al 10 · 9,2
 

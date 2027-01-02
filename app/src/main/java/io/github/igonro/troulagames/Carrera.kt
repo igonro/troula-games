@@ -32,7 +32,7 @@ class CarreraRoom(names: List<String>, rounds: Int, private val random: Random =
     private var waiting = Racers.indices.toMutableList()
     private val legBets = mutableListOf<Bet>()
     private val finalBets = mutableListOf<Bet>()
-    private var turn = 0
+    private var turn = random.nextInt(names.size)
     private var moves = 0
     private var news = ""
 

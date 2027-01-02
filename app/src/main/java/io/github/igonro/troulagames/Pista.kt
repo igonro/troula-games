@@ -71,6 +71,8 @@ data class Pista(
     val names: List<String>,
     val rounds: Int,
     val round: Int = 0,
+    /** Quién adivina en la primera ronda. */
+    val first: Int = 0,
     val hits: Int = 0,
     val phase: Phase = Phase.READY,
     val word: String = "",
@@ -80,7 +82,7 @@ data class Pista(
 ) : Serializable {
     enum class Phase { READY, WRITE, REVIEW, GUESS, RESULT, END }
 
-    val guesser get() = round % names.size
+    val guesser get() = (first + round) % names.size
 
     /** Con tres jugadores, cada persona da dos pistas seguidas, para que no se queden en nada. */
     val writers: List<Int>
@@ -122,7 +124,7 @@ fun PistaGame(party: Party, onExit: () -> Unit) {
         step = current?.let { it.phase to it.clues.size },
         actions = {
             when (current?.phase) {
-                null -> BigButton(stringResource(R.string.start_match), { state = Pista(names, rounds) })
+                null -> BigButton(stringResource(R.string.start_match), { state = Pista(names, rounds, first = names.indices.random()) })
                 Pista.Phase.READY -> BigButton(
                     stringResource(R.string.pista_not_looking, current.names[current.guesser]),
                     { state = current.start(cardTitle(party.decks.draw("temas", party.decks.themed(SimpleThemes)))) },

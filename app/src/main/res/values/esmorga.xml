@@ -6,9 +6,10 @@
         <item>Tirad el dado por turnos para recorrer el mapa. Gana quien tenga más vieiras al final. Si hay empate, cuentan las castañas.</item>
         <item>Siempre hay dos vieiras a la vista y cuestan 12 castañas cada una. Al pasar por una, puedes comprarla. Después aparece en otro sitio.</item>
         <item>En los cruces eliges por dónde seguir. Verás qué casillas vienen por cada camino y a cuántos pasos queda la vieira más cercana.</item>
-        <item>Al final de cada ronda se juega un minijuego para ganar castañas. Quien va último elige entre dos.</item>
+        <item>Al final de cada ronda se juega un minijuego y quien lo gana se lleva 5 castañas. Si hay empate, todos los que empatan. Quien va último elige entre dos.</item>
+        <item>Si sois cinco o más, el segundo se lleva 1 castaña. Si sois nueve o más, el segundo 2 y el tercero 1.</item>
         <item>Cada vez que pasas por la salida ganas 5 castañas. En la última ronda sale otra vieira, y las casillas de castañas y el minijuego dan el doble.</item>
-        <item>De vez en cuando aparece O Apalpador y le deja 5 castañas a quien va último, a ver si espabila.</item>
+        <item>De vez en cuando aparece O Apalpador y le deja hasta 3 castañas a quien va último, pero nunca tantas como para adelantar a nadie.</item>
         <item># Los mapas</item>
         <item>Hay trece mapas y podéis elegir uno o dejarlo a la suerte. Cada uno tiene su regla, que se explica al escogerlo y al empezar.</item>
         <item>En casi todos hay alguien del lugar con el que se puede hacer un trato. Si no te interesa, sigues tu camino y tan amigos.</item>
@@ -70,7 +71,7 @@
     <string name="land_arousa">As bateas de Arousa</string>
     <string name="land_arousa_rule">Las bateas engordan 2 castañas en cada ronda, hasta 10. Plántate en una y te las llevas todas.</string>
     <string name="land_costadamorte">A Costa da Morte</string>
-    <string name="land_costadamorte_rule">En el cabo que ilumina el faro las castañas valen el doble y la vieira cuesta solo 8. La luz cambia en cada ronda.</string>
+    <string name="land_costadamorte_rule">En el cabo iluminado cada paso te da 1 castaña, las castañas valen el doble y la vieira cuesta 8. La luz cambia en cada ronda.</string>
     <string name="land_mino">O Miño das xacias</string>
     <string name="land_mino_rule">Al acabar la ronda, el río arrastra 3 casillas a quien esté en el agua.</string>
     <string name="land_ancares">Os Ancares</string>
@@ -84,7 +85,7 @@
     <string name="land_riazor">San Xoán en Riazor</string>
     <string name="land_riazor_rule">En la primera hoguera de cada turno, caliéntate y gana 2 castañas, o paga 2, sáltala y avanza 3 casillas más.</string>
     <string name="land_teixido">Santo André de Teixido</string>
-    <string name="land_teixido_rule">Al acabar la ronda, la Santa Compaña avanza 4 casillas y le quita 3 castañas a quien se cruce. En un cruceiro no puede tocarte.</string>
+    <string name="land_teixido_rule">Al acabar la ronda, la Santa Compaña avanza entre 3 y 7 casillas y le quita 3 castañas a quien se cruce. En un cruceiro no puede tocarte.</string>
     <string name="land_termas">As termas de Ourense</string>
     <string name="land_termas_rule">En una poza puedes plantarte y ganar 2 castañas por cada paso que te sobre, hasta 8.</string>
     <string name="land_coca">A Coca de Redondela</string>
@@ -122,7 +123,7 @@
     <string name="deal_mariscadora">A mariscadora</string>
     <string name="deal_mariscadora_help">«¿Te cruzo al otro lado? Sube, que hay sitio». Tienes %2$d 🌰.</string>
     <string name="deal_farero">O fareiro</string>
-    <string name="deal_farero_help">«¿Qué cabo quieres que ilumine en la próxima ronda?». Tienes %2$d 🌰.</string>
+    <string name="deal_farero_help">«Sube a la barca, que te acerco a donde da la luz». Tienes %2$d 🌰.</string>
     <string name="deal_xacia">A xacia</string>
     <string name="deal_xacia_help">«Ese de ahí, ¿sabe nadar?». Tienes %2$d 🌰.</string>
     <string name="deal_lobishome">O lobishome</string>
@@ -184,7 +185,8 @@
         <item quantity="many">Te quedan %1$d pasos. ¿Por dónde vas?</item>
         <item quantity="other">Te quedan %1$d pasos. ¿Por dónde vas?</item>
     </plurals>
-    <string name="esmorga_fork_lands">En dorado, dónde caes por cada camino.</string>
+    <string name="esmorga_fork_lands">En dorado, dónde puedes caer por cada camino.</string>
+    <string name="esmorga_or">o</string>
     <string name="esmorga_star_far">🐚 a %1$d</string>
     <string name="esmorga_star_here">¡Una vieira!</string>
     <string name="esmorga_star_won">¡%1$s consigue una vieira!</string>
@@ -240,6 +242,7 @@
     <string name="pick_run">Correr yo y avanzar %2$d más</string>
     <string name="pick_next_fire">Ir a la siguiente hoguera</string>
     <string name="pick_next_cross">Ir al siguiente cruceiro</string>
+    <string name="pick_follow_light">Ir al cabo con luz</string>
     <string name="pick_eat">Comer y ganar %2$d</string>
     <string name="pick_who">¿A quién?</string>
 
@@ -264,6 +267,7 @@
 
     <!-- Lo que pasa de camino. El primer hueco son los nombres y el segundo, las castañas o los pasos. -->
     <string name="event_start">Pasas por la salida: +%2$d 🌰</string>
+    <string name="event_lit">Te da la luz del faro: +%2$d 🌰</string>
     <string name="event_boat">Pagas la dorna: −%2$d 🌰</string>
     <string name="event_sled">Pagas el trineo: −%2$d 🌰</string>
     <string name="event_star">¡Compras una vieira! 🐚</string>
@@ -340,30 +344,41 @@
     <!-- Premios finales. -->
     <string name="bonus_wins">Más minijuegos ganados</string>
     <string name="bonus_steps">Más casillas andadas</string>
+    <!-- Lo que ha hecho cada uno. Por equipos es la media, así que puede llevar decimales. -->
+    <plurals name="bonus_wins_count">
+        <item quantity="one">%1$s minijuego</item>
+        <item quantity="many">%1$s minijuegos</item>
+        <item quantity="other">%1$s minijuegos</item>
+    </plurals>
+    <plurals name="bonus_steps_count">
+        <item quantity="one">%1$s casilla</item>
+        <item quantity="many">%1$s casillas</item>
+        <item quantity="other">%1$s casillas</item>
+    </plurals>
 
     <!-- Minijuegos: qué se hace y cuánto se gana. -->
-    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Cada acierto da 1 castaña a ti y otra a quien lo adivine. Alguien vigila y gana 1 castaña si dices una prohibida o pasas. Solo puedes pasar 3 veces.</string>
-    <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad una sola vez. Si le pilláis y no adivina la palabra, 3 castañas para cada uno. Si no, 5 para él.</string>
-    <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Cada acierto os da 1 castaña a ti y a quien lo adivine.</string>
-    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan por turnos pistas de una sola palabra y respondes después de cada una. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 3 castañas.</string>
-    <string name="mini_bomba">Responded por turnos y pasad el móvil antes de que explote. Hay dos explosiones. En cada una, quien lo tenga pierde 2 castañas y los demás ganan 2.</string>
-    <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si le pilláis y no lo adivina, 3 castañas para cada uno. Si no, 5 para él.</string>
-    <string name="mini_dibuja">Dibuja durante 90 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Cada acierto os da 2 castañas a ti y a quien lo adivine.</string>
-    <string name="mini_prefieres">Elige en secreto la opción que prefieres. Los demás intentan adivinarla y ganan 2 castañas si aciertan. Tú ganas hasta 4, según cuánta gente te conozca.</string>
+    <string name="mini_palabras">Explica palabras sin decir las prohibidas durante 45 segundos. Ganas 1 castaña por acierto, hasta 5. Alguien vigila y se apunta 1 punto si dices una prohibida o pasas. De los demás, quien más acierte o vigile mejor gana 5 castañas. Solo puedes pasar 3 veces.</string>
+    <string name="mini_impostor">Todos menos el impostor ven la misma palabra. Decid por turnos una palabra relacionada y votad. Si no le pilláis, gana 5 castañas. Si le pilláis y adivina la palabra, 2 para cada uno. Si no la adivina, 5 para cada uno de los demás.</string>
+    <string name="mini_rondas">Mímica: tienes 45 segundos para representar palabras sin hablar ni hacer sonidos. Adivina todo el mundo. Ganas 1 castaña por acierto, hasta 5, y quien más adivine gana 5.</string>
+    <string name="mini_frente">Ponte el móvil en la frente con una palabra que no ves. Los demás te dan por turnos pistas de una sola palabra y respondes después de cada una. Si aciertas, inclina el móvil hacia el suelo. Si no, hacia el techo. Tú y quien dé la pista buena ganáis 5 castañas.</string>
+    <string name="mini_bomba">Responded por turnos y pasad el móvil antes de que explote. Hay dos explosiones. Quien se libre de las dos gana 5 castañas.</string>
+    <string name="mini_artista">Dibujad algo entre todos, con un trazo cada uno. Alguien no sabe qué es. Si no le pilláis, gana 5 castañas. Si le pilláis y lo adivina, 2 para cada uno. Si no lo adivina, 5 para cada uno de los demás.</string>
+    <string name="mini_dibuja">Dibuja durante 90 segundos sin hablar, sin letras y sin números. Adivina todo el mundo. Ganas 2 castañas por acierto, hasta 5, y quien más adivine gana 5.</string>
+    <string name="mini_prefieres">Elige en secreto la opción que prefieres. Los demás intentan adivinarla y ganan 5 castañas si aciertan. Tú ganas hasta 5, según cuánta gente te conozca.</string>
     <!-- Lo mismo, pero con un móvil por persona. -->
-    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Hay dos explosiones. En cada una, quien la tenga pierde 2 castañas y los demás ganan 2.</string>
-    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. El primero que acierte gana 3 castañas, el segundo 2 y los siguientes 1. Tú ganas hasta 4, según cuánta gente acierte. Si marcas un acierto en voz alta, se cierra la palabra. Si es el primero, ganas 4.</string>
-    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 3 castañas.</string>
-    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 75 segundos para dar una pista en voz alta. Los demás tienen 30 segundos para colocar su aguja y ganan de 1 a 3 castañas según lo cerca que se queden. Tú ganas hasta 4, según cuánta gente se acerque.</string>
-    <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada persona que se crea vuestra mentira.</string>
-    <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 3 castañas. Si solo hay una persona con una respuesta única, pierde 2.</string>
-    <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 castañas, y las repetidas, 1.</string>
-    <string name="mini_flash">Un cartón de 9 números y 30 bolas, que salen de dos en dos cada 4 segundos. El primero que complete una fila gana 3 castañas y el primero que complete el cartón, 7. En la última ronda ambos premios valen el doble. Si cantas línea sin tenerla, ya no puedes cantarla. Si cantas bingo sin tenerlo, te quedas fuera.</string>
-    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. El primer puesto gana 5 castañas, el segundo 3 y el tercero 1.</string>
-    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas.</string>
-    <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 castañas.</string>
+    <string name="mini_room_bomba">La bomba va de móvil en móvil. Responde y pásala antes de que explote. Hay dos explosiones. Quien se libre de las dos gana 5 castañas.</string>
+    <string name="mini_room_dibuja">Dibuja sin letras ni números. Los demás lo ven en directo y escriben qué es. El primero que acierte gana 5 castañas. Tú ganas hasta 5, según cuánta gente acierte. Si marcas un acierto en voz alta, se cierra la palabra.</string>
+    <string name="mini_room_frente">Todo el mundo ve una palabra menos tú. Los demás te dan pistas por turnos, de una sola palabra, y respondes después de cada pista. Si aciertas, tú y quien dé la pista buena ganáis 5 castañas.</string>
+    <string name="mini_room_sintonia">Ves un punto secreto en una escala y tienes 75 segundos para dar una pista en voz alta. Los demás tienen 30 segundos para colocar su aguja, y quien más se acerque gana 5 castañas. Tú ganas hasta 5, según cuánta gente se acerque.</string>
+    <string name="mini_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Son 2 puntos por encontrarla y 1 por cada persona que se crea vuestra mentira. Quien más sume gana 5 castañas.</string>
+    <string name="mini_rebano">Responded lo mismo que creáis que va a responder la mayoría. Los de la mayoría ganan 5 castañas.</string>
+    <string name="mini_categorias">Tenéis 60 segundos para rellenar 3 categorías con la misma letra. Cada respuesta que no haya puesto nadie más da 2 puntos, y las repetidas, 1. Quien más sume gana 5 castañas.</string>
+    <string name="mini_flash">Un cartón de 9 números y 30 bolas, que salen de dos en dos cada 4 segundos. El primero que complete una fila gana 2 castañas y el primero que complete el cartón, 5. En la última ronda ambos premios valen el doble. Si cantas línea sin tenerla, ya no puedes cantarla. Si cantas bingo sin tenerlo, te quedas fuera.</string>
+    <string name="mini_preguntas">Tres preguntas a la vez para todo el mundo. Cuanto antes aciertes, más puntos. Quien más sume gana 5 castañas.</string>
+    <string name="mini_gatillo">Tres preguntas a la vez para todo el mundo. Solo puntúa el primero que acierte cada una. Quien más sume gana 5 castañas.</string>
+    <string name="mini_spoken_preguntas">Te leen tres preguntas y respondes en voz alta, sin opciones para elegir. Cada acierto te da 2 castañas, hasta 5.</string>
     <!-- Por equipos. -->
-    <string name="mini_team_mean">Por equipos, eso son solo puntos: se compara la media de cada uno y el mejor se lleva 10 castañas.</string>
+    <string name="mini_team_mean">Por equipos es distinto: se compara la media de puntos de cada uno y el mejor se lleva 10 castañas.</string>
     <string name="mini_team_turn">Pásale el móvil a %1$s. Juega por su equipo.</string>
     <string name="mini_team_spoken_preguntas">Una persona de cada equipo responde en voz alta a tres preguntas, sin opciones para elegir. El equipo que más acierte se lleva 10 castañas.</string>
     <string name="mini_team_palabras">Una persona de cada equipo explica palabras a los suyos sin decir las prohibidas. Primero un equipo y después otro, 45 segundos cada uno. Los rivales vigilan: si dice una prohibida, pasa a la siguiente. El equipo que más acierte se lleva 10 castañas.</string>
@@ -374,8 +389,8 @@
     <string name="mini_team_room_dibuja">Una persona de cada equipo dibuja sin letras ni números. Solo adivinan los suyos y los rivales vigilan. Primero un equipo y después otro, con palabras distintas. Gana el que acierte y se lleva 10 castañas. Si aciertan varios, se las reparten.</string>
     <string name="mini_team_room_frente">Una persona de cada equipo tiene que adivinar una palabra que ven todos los demás. Los suyos le dan pistas por turnos, de una sola palabra, y responde después de cada una. Gana el equipo que acierte y se lleva 10 castañas. Si aciertan varios, se las reparten.</string>
     <string name="mini_team_room_sintonia">Una persona de cada equipo ve un punto secreto en una escala y tiene 75 segundos para dar una pista en voz alta. Otra de los suyos tiene 30 segundos para colocar la aguja con la ayuda del resto. El equipo que más se acerque se lleva 10 castañas.</string>
-    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. El primero que acierte cada una gana 3 castañas para su equipo. Si alguien falla, su equipo ya no puede responder.</string>
-    <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Ganáis 2 castañas por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
+    <string name="mini_team_gatillo">Tres preguntas a la vez para todo el mundo. Solo puntúa el primero que acierte cada una. Si alguien falla, su equipo ya no puede responder.</string>
+    <string name="mini_team_respuestas">Inventad una respuesta falsa que parezca verdad y buscad la verdadera. Son 2 puntos por encontrarla y 1 por cada rival que se crea vuestra mentira.</string>
     <string name="mini_team_hit">¡Ha acertado mi equipo!</string>
     <string name="mini_watch_words">Explica %1$s. Vigila que no diga ninguna de las prohibidas.</string>
     <string name="mini_watch_mime">Mímica de %1$s. Vigila que no hable ni haga sonidos.</string>
@@ -424,14 +439,14 @@
     <string name="duel_wait">Espera…</string>
     <string name="duel_now">¡Ya!</string>
     <string name="duel_early">%1$s ha tocado antes de tiempo.</string>
-    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro, y le quema a quien la tenga cuando se acabe el tiempo. Son tres patatas. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 castañas y el último, ninguna.</string>
-    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 castañas y el último, ninguna.</string>
+    <string name="mini_salida">Tocad la pantalla en cuanto se ponga verde, pero nunca antes. El mejor gana 5 castañas.</string>
+    <string name="mini_tramposos">Leed bien lo que se pide, porque la respuesta fácil suele ser la mala. El mejor gana 5 castañas.</string>
+    <string name="mini_patata">Quien tenga la patata busca un dibujo para pasársela a otro, y le quema a quien la tenga cuando se acabe el tiempo. Son tres patatas. El mejor gana 5 castañas.</string>
+    <string name="mini_diferente">Encontrad el dibujo que no es como los demás. El mejor gana 5 castañas.</string>
+    <string name="mini_cuenta">Fijaos bien en los dibujos: después se pregunta cuántos había de uno. El mejor gana 5 castañas.</string>
+    <string name="mini_expres">Tocad los números y las letras en orden, lo más rápido que podáis. El mejor gana 5 castañas.</string>
+    <string name="mini_memoria">Memorizad las casillas que se iluminan y tocadlas cuando se apaguen. El mejor gana 5 castañas.</string>
+    <string name="mini_eco">Mirad en qué orden se encienden los colores y repetidlo. El mejor gana 5 castañas.</string>
+    <string name="mini_crono">Parad el reloj en un segundo exacto contando en la cabeza. El mejor gana 5 castañas.</string>
+    <string name="mini_trituradora">El premio sube y sube. Cobradlo antes de que la máquina lo destroce. El mejor gana 5 castañas.</string>
 </resources>

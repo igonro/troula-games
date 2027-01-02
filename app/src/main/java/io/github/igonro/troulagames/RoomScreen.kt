@@ -327,16 +327,16 @@ private fun createOwnRoom(game: Game, names: List<String>, options: RoomOptions,
         val draw = { decks.draw("rebano", decks.cards(R.raw.rebano)) }
         if (options.table.variant == PAIRS) OndaRoom(names, options.table.rounds, draw = draw) else RebanoRoom(names, single = short, goal = options.table.rounds, draw)
     }
-    Game.DIBUJA -> DibujaRoom(names, options.table.rounds) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
+    Game.DIBUJA -> DibujaRoom(names, options.table.rounds, first = names.indices.random()) { cardTitle(decks.draw("temas", decks.themed(DrawingThemes))) }
     Game.ALDEA -> AldeaRoom(names, roomRoles(names.size).shuffled())
     Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO || options.quiz.race, options.quiz.count, options.quiz.seconds) {
         drawQuestion(decks, options.quiz.categories)
     }
-    Game.PISTA -> PistaRoom(names, options.table.rounds) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
+    Game.PISTA -> PistaRoom(names, options.table.rounds, first = names.indices.random()) { cardTitle(decks.draw("temas", decks.themed(SimpleThemes))) }
     Game.CATEGORIAS -> CategoriasRoom(names, options.table.rounds) { count -> decks.draw("basta", decks.cards(R.raw.basta), count) }
     Game.CAOS -> CaosRoom(names.size) { count -> decks.draw("mandos", decks.cards(R.raw.mandos), count) }
     Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, options.impostor, decks))
-    Game.ARTISTA -> ArtistaRoom(dealArtista(names, options.artista, decks))
+    Game.ARTISTA -> ArtistaRoom(dealArtista(names, options.artista, decks).shuffled())
     Game.CODIGO -> CodigoRoom(names) { codeWords(decks) }
     else -> error("$game no se juega con varios móviles")
 }
@@ -669,11 +669,6 @@ fun HostNext(play: RoomPlay, label: Int = R.string.next, canFinish: Boolean = tr
         Hint(stringResource(R.string.host_continues, play.hostName))
     }
 }
-
-/** Se vota en persona y el anfitrión marca el resultado. */
-@Composable
-fun RoomVoteHint(play: RoomPlay) =
-    Hint(if (play.isHost) stringResource(R.string.room_vote_host) else stringResource(R.string.room_vote_hint, play.hostName))
 
 /** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
 @Composable

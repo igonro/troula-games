@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
@@ -134,17 +135,20 @@ private fun RowScope.Label(text: String, icon: String, textDecoration: TextDecor
     PixelText(text, Modifier.weight(1f, fill = false), textAlign = TextAlign.Center, textDecoration = textDecoration, style = ButtonStyle)
 }
 
-/** Un camino, un objeto… con su dibujo, qué es y lo que cuesta. [tiles] son los dibujos de las casillas a las que lleva. */
+/** Un camino, un objeto… con su dibujo, qué es y lo que cuesta. [ends] son los dibujos de las casillas en las que se puede caer. */
 @Composable
-fun OfferButton(icon: String, title: String, help: String, price: String, onClick: () -> Unit, enabled: Boolean, color: Color = MaterialTheme.colorScheme.tertiaryContainer, tiles: List<String> = emptyList(), lands: Int = -1) =
+fun OfferButton(icon: String, title: String, help: String, price: String, onClick: () -> Unit, enabled: Boolean, color: Color = MaterialTheme.colorScheme.tertiaryContainer, ends: List<String> = emptyList()) =
     ThickButton(onClick, Modifier.fillMaxWidth(), enabled, color, Color.White, PaddingValues(12.dp, 6.dp), Arrangement.spacedBy(10.dp)) {
         if (icon.isNotEmpty()) PixelIcon(PixelIcons[icon] ?: icon, 34.dp)
         Column(Modifier.weight(1f)) {
             Text(title, style = ButtonStyle)
             if (help.isNotEmpty()) PixelText(help, style = MaterialTheme.typography.bodySmall)
-            // Las casillas que vienen, en orden, con un fondo dorado en la que se cae. Si son muchas, encogen.
-            if (tiles.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                tiles.forEachIndexed { i, tile -> PixelIcon(tile, 24.dp, Modifier.weight(1f, fill = false).then(if (i == lands) Modifier.background(Color(0xFFFFCB3D), RoundedCornerShape(5.dp)) else Modifier).padding(1.dp)) }
+            // Si son muchas, encogen.
+            if (ends.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                ends.forEachIndexed { i, tile ->
+                    if (i > 0) Text(stringResource(R.string.esmorga_or), style = MaterialTheme.typography.bodySmall)
+                    PixelIcon(tile, 28.dp, Modifier.weight(1f, fill = false).background(Color(0xFFFFCB3D), RoundedCornerShape(5.dp)).padding(2.dp))
+                }
             }
         }
         PixelText(price, style = ButtonStyle)

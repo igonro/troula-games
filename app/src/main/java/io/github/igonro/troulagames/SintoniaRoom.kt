@@ -40,6 +40,7 @@ class SintoniaRoom(
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = if (closed) scores() else null
+    override val lead get() = guide
 
     private fun scores(): List<Int> {
         val points = names.indices.map { player -> needles[player]?.let { zonePoints(it, card.second) } ?: 0 }

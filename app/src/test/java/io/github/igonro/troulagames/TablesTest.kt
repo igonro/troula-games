@@ -283,7 +283,7 @@ class TablesTest {
             flash.draw()
             card.filter { it in flash.called }.forEach { flash.mark(0, it) }
         }
-        assertEquals(listOf(10, 0), flash.coins())
+        assertEquals(listOf(7, 0), flash.coins())
     }
 
     @Test
@@ -301,7 +301,7 @@ class TablesTest {
             flash.draw()
             flash.card(0).filter { it in flash.called }.forEach { flash.mark(0, it) }
         }
-        assertEquals(listOf(7, 0), flash.coins())
+        assertEquals(listOf(5, 0), flash.coins())
     }
 
     @Test

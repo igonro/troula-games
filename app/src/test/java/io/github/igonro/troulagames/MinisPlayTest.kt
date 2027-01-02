@@ -127,7 +127,7 @@ class MinisPlayTest : PlayTest() {
         tap("¡Acierto!")
         shows("¿Con la pista de quién ha acertado?")
         tap("Continuar")
-        assertCoins(3, 3, 0, 0)
+        assertCoins(5, 5, 0, 0)
     }
 
     @Test
@@ -137,7 +137,7 @@ class MinisPlayTest : PlayTest() {
         repeat(cluesFor(2)) { tap("Pasar") }
         tap("Sabela")
         tap("Continuar")
-        assertCoins(0, 3, 3)
+        assertCoins(0, 5, 5)
     }
 
     @Test
@@ -203,7 +203,7 @@ class MinisPlayTest : PlayTest() {
         tap("Votar")
         tap("Ana")
         finish()
-        assertTrue("$coins", coins == listOf(0, 3, 3) || coins == listOf(0, 5, 0) || coins == listOf(0, 0, 5))
+        assertTrue("$coins", coins == listOf(0, 5, 5) || coins == listOf(0, 5, 0) || coins == listOf(0, 0, 5))
     }
 
     @Test
@@ -219,6 +219,6 @@ class MinisPlayTest : PlayTest() {
         }
         tap("Ana")
         finish()
-        assertTrue("$coins", coins == listOf(0, 3, 3, 3) || coins!!.sum() == 5)
+        assertTrue("$coins", coins == listOf(0, 5, 5, 5) || coins!!.sum() == 5)
     }
 }

@@ -9,21 +9,23 @@ class PistaPlayTest : PlayTest() {
     fun hidesRepeatedCluesFromTheGuesser() {
         open("Pista única")
         tap("Empezar partida")
-        shows("Adivina Jugador 1")
-        tap("Jugador 1 no está mirando")
+        // Empieza cualquiera y se sigue según se sientan.
+        val first = (1..4).single { isShown("Adivina Jugador $it") }
+        fun seat(steps: Int) = (first - 1 + steps) % 4 + 1
+        tap("Jugador $first no está mirando")
         listOf("xilófono", "Xilófonos", "zigzag").forEachIndexed { index, clue ->
-            tap("Soy Jugador ${index + 2}")
+            tap("Soy Jugador ${seat(index + 1)}")
             rule.onNodeWithText("Pista de una palabra").performTextInput(clue)
             tap("Listo")
         }
         shows("Revisad las pistas")
-        tap("Enseñar a Jugador 1")
-        tap("Soy Jugador 1")
+        tap("Enseñar a Jugador $first")
+        tap("Soy Jugador $first")
         shows("zigzag")
         rule.onNodeWithText("xilófono").assertDoesNotExist()
         tap("Ha acertado")
         shows("Lleváis 1 acierto.")
         tap("Siguiente ronda")
-        shows("Adivina Jugador 2")
+        shows("Adivina Jugador ${seat(1)}")
     }
 }

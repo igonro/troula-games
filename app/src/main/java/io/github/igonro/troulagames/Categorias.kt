@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -115,14 +114,24 @@ class CategoriasRoom(
         }
     }
 
+    /** Un bot no sabe si una respuesta vale, así que no cuenta. */
+    override var bots = emptySet<Int>()
+
     private val sideCount = sides.distinct().size
 
-    /** Se anula si protesta más de la mitad de los demás bandos. Si solo hay dos, tienen que estar de acuerdo. */
-    private fun valid(player: Int): Boolean {
-        val against = objections[player].map(sides::get).toSet()
-        val rejected = if (sideCount == 2) against.size == 2 else (against - sides[player]).size * 2 > sideCount - 1
-        return startsWith(answers[player][category], letter) && !rejected
-    }
+    /** Los bandos que pueden anular una respuesta de [player]: todos menos el suyo. Si solo hay dos, los dos. */
+    private fun judges(player: Int) = peopleIn(names.indices, bots).map(sides::get).toSet().let { if (sideCount == 2) it else it - sides[player] }
+
+    /** Cuántos tienen que protestar: más de la mitad. Si solo hay dos bandos, tienen que estar de acuerdo. */
+    private fun needed(player: Int) = judges(player).size.let { if (sideCount == 2) it else it / 2 + 1 }
+
+    /** Los bandos que protestan. */
+    private fun against(player: Int) = (objections[player].map(sides::get).toSet() intersect judges(player)).size
+
+    /** Se anula con protestas de sobra o si lo pide quien la escribió. */
+    private fun rejected(player: Int) = player in objections[player] || against(player) >= needed(player)
+
+    private fun valid(player: Int) = startsWith(answers[player][category], letter) && !rejected(player)
 
     private fun points(player: Int): Int {
         if (!valid(player)) return 0
@@ -166,8 +175,10 @@ class CategoriasRoom(
                                 .put("name", names[it])
                                 .put("text", answers[it][category])
                                 .put("points", points(it))
-                                .put("objections", objections[it].size)
-                                .put("canObject", sides[it] != sides[player] || sideCount == 2)
+                                .put("objections", against(it))
+                                .put("needed", needed(it))
+                                .put("rejected", rejected(it))
+                                .put("canObject", it == player || sides[it] != sides[player] || sideCount == 2)
                         },
                     ),
                 )
@@ -280,18 +291,20 @@ private fun LetterTile(letter: Char, size: Dp = 88.dp) = Box(Modifier.size(size)
     Text("$letter", color = Ink, style = MaterialTheme.typography.displaySmall.copy(fontSize = height, lineHeight = height))
 }
 
-/** Una respuesta con los puntos que vale. Se toca para protestar, y las protestas la tachan. */
+/** Una respuesta con los puntos que vale. Se toca para protestar. Solo se tacha cuando ya hay protestas de sobra para anularla. */
 @Composable
 private fun ReviewedAnswer(answer: JSONObject, seat: Int, small: Boolean, modifier: Modifier, onObject: () -> Unit) {
     val text = answer.getString("text")
     val points = answer.getInt("points")
     val objections = answer.getInt("objections")
     val name = answer.getString("name")
-    val struck = objections > 0
+    val needed = answer.getInt("needed")
+    val struck = answer.getBoolean("rejected")
+    val against = struck || objections > 0
     val enabled = text.isNotEmpty() && answer.getBoolean("canObject")
     Row(
         modifier
-            .cartel(rim = if (struck) RivalColor else NocheBorde, edge = 4.dp)
+            .cartel(rim = if (against) RivalColor else NocheBorde, edge = 4.dp)
             .then(if (enabled) Modifier.clickable(onClick = onObject) else Modifier)
             .heightIn(min = if (small) 48.dp else 56.dp)
             .padding(horizontal = if (small) 8.dp else 12.dp, vertical = 6.dp),
@@ -306,8 +319,8 @@ private fun ReviewedAnswer(answer: JSONObject, seat: Int, small: Boolean, modifi
                 textDecoration = if (struck) TextDecoration.LineThrough else null,
             )
             Text(
-                if (struck) "$name · " + pluralStringResource(R.plurals.categorias_objections, objections, objections) else name,
-                color = if (struck) Color(0xFFFF9C92) else MaterialTheme.colorScheme.onSurfaceVariant,
+                if (struck) "$name · " + stringResource(R.string.categorias_rejected) else if (against) "$name · " + stringResource(R.string.categorias_objections, objections, needed) else name,
+                color = if (against) Color(0xFFFF9C92) else MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.labelMedium,
             )
         }

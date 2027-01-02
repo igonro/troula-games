@@ -83,8 +83,8 @@ class EsmorgaRoomTest {
             assertEquals("RESULT", phase())
             send(0, "next")
         }.coins
-        assertEquals(listOf(4, 2, 2, 2), play(1, 1, 1, 1))
-        assertEquals(listOf(1, 0, 0, 2), play(1, 0, 0, 1))
+        assertEquals(listOf(5, 2, 2, 2), play(1, 1, 1, 1))
+        assertEquals(listOf(2, 0, 0, 2), play(1, 0, 0, 1))
         assertEquals(listOf(0, 0, 0, 0), play(1, 0, 0, 0))
         val room = PrefieresRoom(names, 0, "Volar: ser invisible")
         listOf(1, 2, 3).forEach { room.send(it, "choice", 0) }
@@ -110,7 +110,7 @@ class EsmorgaRoomTest {
         room.clue(0, "hit")
         assertTrue(room.view(1).has("word"))
         room.send(0, "next")
-        assertEquals(listOf(3, 3, 0, 0), room.coins)
+        assertEquals(listOf(5, 5, 0, 0), room.coins)
 
         val missed = room()
         missed.wait(CLUE_SECONDS * 6)
@@ -121,7 +121,7 @@ class EsmorgaRoomTest {
         val team = room(teams = true)
         team.clue(3, "hit")
         team.send(0, "next")
-        assertEquals(listOf(0, 4, 0, 0), team.coins)
+        assertEquals(listOf(0, 5, 0, 0), team.coins)
     }
 
     @Test
@@ -164,7 +164,7 @@ class EsmorgaRoomTest {
         drawing.send(3, "guess", "casa")
         assertEquals("RESULT", drawing.phase())
         drawing.send(0, "next")
-        assertEquals(listOf(0, 4, 0, 0), drawing.coins)
+        assertEquals(listOf(0, 5, 0, 0), drawing.coins)
 
         val race = QuizRoom(names, race = true, 1, 10, Random(1), sides) { Question(QuizCategory.ARTS, "¿Qué?", "Sí", listOf("No", "Ni", "Na")) }
         val choices = race.view(0).getJSONArray("choices").strings()
@@ -379,7 +379,7 @@ class EsmorgaRoomTest {
         val room = ImpostorRoom(impostor)
         room.send(0, "force")
         room.send(0, "vote")
-        room.send(0, "target", innocent)
+        names.indices.forEach { room.send(it, "target", if (it == innocent) (it + 1) % names.size else innocent) }
         repeat(2) { room.send(0, "next") }
         assertEquals(impostor.roles.map { if (it == ImpostorRole.INNOCENT) 0 else 5 }, room.coins)
     }

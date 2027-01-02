@@ -96,6 +96,15 @@ private val Eraser = penOf(CardPaper, 3)
 /** Trazo con su color de [PenColors] o su lápiz de [penOf], y sus puntos (x, y seguidos) entre 0 y 1, para que se vea igual en cualquier pantalla. */
 class PenStroke(val color: Int, val points: FloatArray) : Serializable
 
+/** Un toque sin querer no es un trazo: casi no se ve. */
+private const val DOT = 0.03f
+val PenStroke.isDot: Boolean
+    get() {
+        val xs = points.filterIndexed { i, _ -> i % 2 == 0 }
+        val ys = points.filterIndexed { i, _ -> i % 2 == 1 }
+        return xs.max() - xs.min() + ys.max() - ys.min() < DOT
+    }
+
 /** Separación mínima entre puntos. Evita guardar cientos por trazo sin que se note en el dibujo. */
 private const val MIN_STEP = 0.006f
 

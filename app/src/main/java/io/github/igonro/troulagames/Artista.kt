@@ -26,6 +26,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import java.io.Serializable
 
@@ -46,6 +50,8 @@ data class Artista(
     val word: String,
     /** Trazos que dibuja cada persona. */
     val laps: Int,
+    /** En qué orden dibujan. */
+    val order: List<Int> = names.indices.toList(),
     val phase: Phase = Phase.DEAL,
     val player: Int = 0,
     /** Turnos de dibujo que ya han pasado. */
@@ -65,22 +71,27 @@ data class Artista(
     fun secretOf(player: Int) = if (player in fakes) "" else word
 
     fun hideAndPass() = if (player == names.lastIndex) {
-        copy(revealed = false, player = 0, phase = Phase.DRAW)
+        startDrawing()
     } else {
         copy(revealed = false, player = player + 1)
     }
+
+    fun startDrawing() = copy(revealed = false, player = order.first(), phase = Phase.DRAW)
 
     /** Pasa a la siguiente persona con el trazo del turno, si lo hay. */
     fun confirmStroke() = copy(
         strokes = strokes + listOfNotNull(draft),
         draft = null,
-        player = (player + 1) % names.size,
+        player = order[(turn + 1) % order.size],
         turn = turn + 1,
         phase = if (turn + 1 == names.size * laps) Phase.VOTE else Phase.DRAW,
     )
 
-    /** Si se acusa a un inocente ganan los falsos. Si no, aún pueden salvarse adivinando el dibujo. */
-    fun accuse(player: Int) =
+    /** Lo que gana cada persona. */
+    val points get() = names.indices.map { hiddenCoins(it in fakes, fakesWin, caught = accused in fakes) }
+
+    /** Si se acusa a un inocente, o a nadie, ganan los falsos. Si no, aún pueden salvarse adivinando el dibujo. */
+    fun accuse(player: Int?) =
         if (player in fakes) copy(accused = player, phase = Phase.GUESS) else copy(accused = player, phase = Phase.END, fakesWin = true)
 
     fun guess(right: Boolean) = copy(phase = Phase.END, fakesWin = right)
@@ -90,7 +101,9 @@ fun dealArtista(names: List<String>, options: ArtistaOptions, decks: Decks): Art
     val word = decks.draw("temas", decks.themed(DrawableThemes))
     val theme = decks.sections(R.raw.temas).entries.first { word in it.value }.key
     val fakes = names.indices.shuffled().take(options.fakes.coerceAtMost(maxFakes(names.size)))
-    return Artista(names, fakes.toSet(), theme, cardTitle(word), options.laps)
+    // Empieza cualquiera y se sigue según se sientan, para pasar bien el móvil.
+    val first = names.indices.random()
+    return Artista(names, fakes.toSet(), theme, cardTitle(word), options.laps, names.indices.map { (first + it) % names.size })
 }
 
 @Composable
@@ -165,7 +178,7 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
                 DrawingPad(
                     current.strokes + listOfNotNull(current.draft),
                     pen = current.player,
-                    onStroke = if (current.draft == null) ({ state = current.copy(draft = it) }) else null,
+                    onStroke = if (current.draft == null) ({ if (!it.isDot) state = current.copy(draft = it) }) else null,
                 )
                 Hint(stringResource(R.string.artista_draw))
             }
@@ -173,19 +186,19 @@ fun ArtistaGame(party: Party, onExit: () -> Unit, start: Artista? = null, onEnd:
                 Headline(stringResource(R.string.vote_title))
                 Hint(stringResource(R.string.vote_hint))
                 Sketch(current.strokes)
-                ArtistaNames(current.names) { state = current.accuse(it) }
+                ArtistaNames(current.names, order = current.order) { state = current.accuse(it) }
             }
             Artista.Phase.GUESS -> {
                 Headline(stringResource(R.string.artista_caught, current.names[current.accused!!]))
                 Hint(stringResource(R.string.impostor_guess_hint))
                 Sketch(current.strokes)
-                ArtistaNames(current.names)
+                ArtistaNames(current.names, order = current.order)
             }
             Artista.Phase.END -> {
                 Cheer()
                 ArtistaResult(current.fakesWin, current.names[current.accused!!], current.word, current.fakeNames)
                 Sketch(current.strokes)
-                ArtistaNames(current.names, fakes = current.fakeNames)
+                ArtistaNames(current.names, fakes = current.fakeNames, order = current.order)
             }
         }
     }
@@ -210,43 +223,63 @@ fun ArtistaTurn(player: Int, name: String) {
 }
 
 @Composable
-private fun PenDot(player: Int) = Box(Modifier.size(24.dp).background(PenColors[player], CircleShape))
+private fun PenDot(player: Int, size: Dp = 24.dp) = Box(Modifier.size(size).background(PenColors[player], CircleShape))
 
 /** El dibujo de todos, más pequeño, para que quepa lo demás. */
 @Composable
 fun Sketch(strokes: List<PenStroke>) = BoxWithConstraints(Modifier.fillMaxWidth(), Alignment.Center) { DrawingPad(strokes, Modifier.width(rememberFill(160.dp, minOf(maxWidth, 420.dp)))) }
 
-/** De quién es cada color. [now] es quien dibuja y [fakes], los falsos artistas. Con [onPick], además se puede elegir a alguien. */
+/**
+ * De quién es cada color, en el orden en que dibujan. [now] es quien dibuja y [fakes], los falsos artistas. Con [onPick], además se puede elegir
+ * a alguien de [targets]. [chosen] es a quien se ha votado, [voters], quienes ya lo han hecho, y [votesFor], los votos que se lleva cada persona.
+ */
 @Composable
-fun ArtistaNames(names: List<String>, now: Int = -1, fakes: List<String> = emptyList(), onPick: ((Int) -> Unit)? = null) =
+fun ArtistaNames(
+    names: List<String>,
+    now: Int = -1,
+    fakes: List<String> = emptyList(),
+    order: List<Int> = names.indices.toList(),
+    targets: List<Int> = names.indices.toList(),
+    chosen: Int = -1,
+    voters: List<Int> = emptyList(),
+    votesFor: (Int) -> List<Int> = { emptyList() },
+    onPick: ((Int) -> Unit)? = null,
+) =
     FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(8.dp)) {
-        names.forEachIndexed { player, name ->
+        order.forEach { player ->
+            val name = names[player]
             val fake = name in fakes
+            val by = votesFor(player)
+            val votedBy = if (by.isEmpty()) "" else stringResource(R.string.aldea_voted_by, by.joinToString(", ") { names[it] })
             Row(
                 Modifier
                     .clip(CircleShape)
-                    .background(if (fake) WaitColor else CardPaper)
+                    .background(if (fake) WaitColor else if (player == chosen) Gold else CardPaper)
                     .then(if (player == now) Modifier.border(3.dp, Gold, CircleShape) else Modifier)
-                    .then(if (onPick != null) Modifier.clickable(role = Role.Button) { onPick(player) } else Modifier)
+                    .then(if (onPick != null && player in targets) Modifier.clickable(role = Role.Button) { onPick(player) } else Modifier)
+                    .semantics { if (player == chosen) selected = true }
                     .heightIn(min = if (onPick != null) 48.dp else 36.dp)
                     .padding(start = 8.dp, end = 14.dp),
                 Arrangement.spacedBy(8.dp),
                 Alignment.CenterVertically,
             ) {
                 PenDot(player)
-                Text(if (fake) "🎭 $name" else name, color = Ink, style = MaterialTheme.typography.titleMedium)
+                Text((if (fake) "🎭 " else "") + name + if (player in voters) " ✓" else "", color = Ink, style = MaterialTheme.typography.titleMedium)
+                // Una ficha del color de cada persona que lo ha votado.
+                if (by.isNotEmpty()) Row(Modifier.semantics { contentDescription = votedBy }, Arrangement.spacedBy(3.dp)) { by.forEach { PenDot(it, 14.dp) } }
             }
         }
     }
 
 @Composable
-fun ArtistaResult(fakesWin: Boolean, accused: String, word: String, fakes: List<String>) {
+fun ArtistaResult(fakesWin: Boolean, accused: String?, word: String, fakes: List<String>) {
     Headline(
         if (fakesWin) pluralStringResource(R.plurals.artista_fakes_win, fakes.size) else stringResource(R.string.impostor_group_wins),
     )
     Hint(
         when {
             !fakesWin -> stringResource(R.string.artista_missed)
+            accused == null -> stringResource(R.string.ballot_nobody)
             accused in fakes -> stringResource(R.string.artista_guessed)
             else -> stringResource(R.string.artista_wrong, accused)
         },

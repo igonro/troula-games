@@ -264,11 +264,14 @@
     <string name="room_open_browser">Entrar desde el navegador</string>
     <string name="room_full">La sala está llena.</string>
     <string name="room_wait_game">Hay una partida en curso. Entrarás en la siguiente.</string>
-    <string name="alarm_away">Te hemos dado por ausente. Toca la pantalla para volver.</string>
+    <string name="alarm_away">Estás ausente. Toca la pantalla.</string>
     <string name="alarm_asks">¿Sigues ahí? Toca la pantalla.</string>
+    <string name="alarm_away_brief">Toca para volver</string>
+    <string name="alarm_asks_brief">¿Sigues ahí?</string>
+    <string name="alarm_go_brief">Seguir</string>
     <string name="alarm_counts">Listos: %1$d. Pensando: %2$d. Ausentes: %3$d.</string>
-    <string name="alarm_go">¿Seguimos?</string>
-    <string name="alarm_vote">Seguir</string>
+    <string name="alarm_go">Seguir sin esperar</string>
+    <string name="alarm_vote">Seguir sin %1$s</string>
     <plurals name="alarm_idle">
         <item quantity="one">%1$s no responde</item>
         <item quantity="many">%1$s no responden</item>

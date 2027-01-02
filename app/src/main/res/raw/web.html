@@ -122,6 +122,10 @@ canvas { display: block; width: 100%; aspect-ratio: 1; background: #FFFCF3; bord
 .author .ptoken { width: 30px; height: 30px; font-size: 15px; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .legend > span { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 8px; border-radius: 99px; background: #FFFCF3; color: var(--ink); font: 17px Lilita, sans-serif; }
+.legend > button { display: flex; width: auto; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px 0 8px; border: 0; border-radius: 99px; background: #FFFCF3; color: var(--ink); font: 17px Lilita, sans-serif; cursor: pointer; }
+.legend > .chosen { background: #FFCB3D; }
+.legend .votes { display: flex; gap: 3px; }
+.legend .votes .dot { width: 14px; height: 14px; }
 .legend > .now { box-shadow: 0 0 0 3px #FFCB3D; }
 .legend > .fake { background: #E8857F; }
 .answer { color: #FFCB3D; text-align: center; font: 27px/1.1 Lilita, sans-serif; margin: 0; }
@@ -225,10 +229,9 @@ canvas.draws { touch-action: none; cursor: crosshair; }
 button.item { padding: 6px 4px; min-height: 48px; font-size: 14px; }
 .thick.offer { justify-content: flex-start; gap: 10px; padding: 6px 12px; text-align: left; }
 .offer > .pix { height: 34px; width: 34px; object-fit: contain; }
-.offer i { display: flex; gap: 2px; }
-.offer i span { flex: 0 1 26px; min-width: 0; padding: 2px; border-radius: 5px; }
-.offer i .lands { background: #FFCB3D; }
-.offer i .pix { width: 100%; }
+.offer i { display: flex; align-items: center; gap: 2px; font-style: normal; }
+.offer i span { flex: 0 1 28px; min-width: 0; padding: 2px; border-radius: 5px; background: #FFCB3D; }
+.offer i .pix { width: 100%; height: auto; }
 .offer > span, .pickgame > span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
 .offer small { font: 13px/1.25 system-ui, sans-serif; }
 .offer > b { flex: none; font-weight: normal; white-space: nowrap; }
@@ -363,21 +366,28 @@ button.option:not(:disabled) { border: 1.5px solid var(--line); }
 .option svg { position: absolute; left: 12px; top: calc(50% - 14px); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--primary); }
 .pinned { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--background); display: flex; flex-direction: column; gap: 8px; }
-.alarm { background: var(--strong-panel); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 2px 4px 2px 16px; font-size: 16px; }
-.alarm[hidden], .alarm [hidden] { display: none; }
-.alarm.soon { background: #FFCB3D; color: var(--ink); }
-.alarm span { flex: 1 1 130px; }
-.alarm span:empty { flex-basis: 0; }
-.alarm .counts { flex: none; gap: 6px; }
+/* Ocupa el sitio del título y siempre mide lo mismo: si moviera lo de debajo, estropearía un trazo o haría pulsar otro botón. */
+.alarm { flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.1; }
+.alarm[hidden], .alarm [hidden], .alarmed > h1, .pressed > .badge { display: none; }
+.alarm span { min-width: 0; max-height: 2.2em; overflow: hidden; }
+.alarm .counts { flex: none; gap: 4px; max-height: none; }
 .alarm .counts:not([hidden]) { display: flex; }
-.alarm b { padding: 2px 9px; border-radius: 20px; color: var(--ink); }
-.alarm button { width: auto; min-height: 36px; margin: 0; padding: 4px 12px; font-size: 16px; }
-.night .alarm button:not(:disabled), .alarm button:not(:disabled) { background: #5A3CC0; border-color: #8B70E0; color: #fff; }
+.alarm b { padding: 2px 8px; border-radius: 20px; color: var(--ink); font-size: 15px; line-height: 1.4; white-space: nowrap; }
+.alarm.soon .says { flex: 1; max-height: none; padding: 5px 10px; border-radius: 12px; background: #FFCB3D; color: var(--ink); text-align: center; }
+.alarm button { flex: 1; min-width: 0; min-height: 38px; max-height: 40px; margin: 0; padding: 3px 8px; overflow: hidden; font-size: 15px; line-height: 1.05; }
+.night .alarm button, .alarm button { background: #FFCB3D; border-color: #FFE08A; color: var(--ink); }
+.night .alarm button:disabled, .alarm button:disabled { opacity: 1; background: #241552; border-color: #6E52D6; color: #fff; }
+/* En el mapa no hay título: flota por encima, sin tapar sus botones. */
+.withbar { position: relative; }
+.withbar > .alarm { position: absolute; z-index: 2; top: calc(100% + 50px); left: 50%; width: min(320px, 100% - 32px); margin-left: max(-160px, -50% + 16px); justify-content: center; }
+.withbar > .alarm .says { padding: 5px 10px; border-radius: 12px; background: #241552; }
+.withbar > .alarm.soon .says { background: #FFCB3D; }
 .strip { align-self: center; max-width: calc(100% - 32px); margin: 4px 16px; padding: 5px 16px 6px; border: 2px solid #6E52D6; border-radius: 14px; background: #241552; color: #fff; box-shadow: 0 3px 0 #150C33; text-align: center; font: 17px/1.25 Lilita, sans-serif; position: sticky; top: 4px; z-index: 1; }
 .strip.you { background: #3FD3A5; border-color: #8CE5CB; color: var(--ink); }
 .strip.soon { background: #FFCB3D; border-color: #FFE08A; color: var(--ink); }
 /* Piezas de los juegos que describe el anfitrión. */
 .card .big, .panel h2 { white-space: pre-line; }
+.card > h2 { text-shadow: none; }
 .card .sub { text-align: center; white-space: pre-line; margin-top: 8px; }
 .meter { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; margin-top: 4px; }
 .meter div { height: 100%; background: var(--primary); transition: width .4s; }
@@ -393,11 +403,10 @@ button.cell { border: 1.5px solid var(--line); touch-action: manipulation; }
 .cell.chosen { background: var(--primary); color: var(--on-primary); }
 .cell.right { background: #3FD3A5; color: var(--ink); }
 .cell.wrong { background: #E8857F; color: var(--ink); }
-.balls { --ball: 84px; display: flex; align-items: center; justify-content: center; gap: 12px; white-space: pre-line; }
+.balls { display: flex; align-items: center; justify-content: center; gap: 12px; white-space: pre-line; }
 .balls b { flex: none; width: var(--ball); height: var(--ball); border: calc(var(--ball) * .14) solid; border-radius: 50%; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: calc(var(--ball) * .43); box-shadow: 0 3px 6px rgba(0,0,0,.3), inset 0 0 0 1px rgba(0,0,0,.08); }
 .balls b:first-child { animation: ball .48s ease-out; }
 .balls b + b { width: calc(var(--ball) * .72); height: calc(var(--ball) * .72); border-width: calc(var(--ball) * .1); font-size: calc(var(--ball) * .29); }
-.balls.small { --ball: 56px; }
 /* Si salen de dos en dos, son iguales y el texto va debajo. */
 .balls.pair b + b { width: var(--ball); height: var(--ball); border-width: calc(var(--ball) * .14); font-size: calc(var(--ball) * .43); animation: ball .48s ease-out; }
 .balls.pair > div:empty { display: none; }
@@ -511,7 +520,7 @@ ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 
 .said small { color: var(--soft); font-weight: 500; font-size: 13px; }
 .said i { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--strong-panel); color: #fff; display: flex; align-items: center; justify-content: center; font: 21px Lilita, sans-serif; }
 .said .p10 { background: #3FCF9B; color: var(--ink); } .said .p5 { background: #FFCB3D; color: var(--ink); }
-.said .struck { border-color: #C93B47; } .said .struck b { text-decoration: line-through; } .said .struck small { color: #FF9C92; }
+.said .against { border-color: #C93B47; } .said .struck b { text-decoration: line-through; } .said .against small { color: #FF9C92; }
 .said.many button { padding: 6px 8px; gap: 6px; } .said.many b { font-size: 17px; } .said.many i { width: 32px; height: 32px; font-size: 17px; } .said.many .ptoken { width: 24px; height: 24px; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .answers.many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1329,34 +1338,37 @@ function join() {
   connect()
 }
 
-/** Lo que avisa la sala de las esperas, como en AlarmStrip. Se pinta aparte para no volver a pintar la partida con cada aviso. */
+/** Lo que avisa la sala de las esperas, como en AlarmTag. Se pinta aparte para no volver a pintar la partida con cada aviso. */
 let alarm = null
 function paintAlarm() {
   const strip = document.getElementById('alarm')
   if (!strip) return
   const shown = alarm && status === 'CONNECTED' && room && room.game
-  const fresh = strip.hidden
   strip.hidden = !shown
+  strip.parentNode.classList.toggle('alarmed', !!shown)
+  strip.parentNode.classList.remove('pressed')
   if (!shown) return
   const { ready, thinking, idle, idles, asks, away, votes, needed, voted } = alarm
-  const text = away ? t.alarm_away : asks ? t.alarm_asks
-    : idle.length === 1 || idle.length === 2 ? f(t.alarm_idle[idle.length - 1], idle.join(/^(I|Hi)/.test(idle[1]) ? ' e ' : ' y '))
-      : idles ? plural(t.alarm_idles, idles) : needed ? t.alarm_go : ''
-  strip.className = 'alarm' + (away || asks || needed && !voted ? ' soon' : '')
+  const map = strip.parentNode.classList.contains('withbar'), urgent = away || asks, names = idle.join(/^(I|Hi)/.test(idle[1]) ? ' e ' : ' y '), few = idle.length === 1 || idle.length === 2
+  // Al lado del reloj solo cabe lo imprescindible.
+  const brief = !map && !!clockFace
+  const text = away ? brief ? t.alarm_away_brief : t.alarm_away : asks ? brief ? t.alarm_asks_brief : t.alarm_asks : needed || brief ? '' : few ? f(t.alarm_idle[idle.length - 1], names) : idles ? plural(t.alarm_idles, idles) : ''
+  strip.className = 'alarm' + (urgent ? ' soon' : '')
+  strip.parentNode.classList.toggle('pressed', !!(urgent || needed || idles))
   const [counts, label, go] = strip.children
-  counts.hidden = ready < 0 || away
+  counts.hidden = ready < 0 && !idles || urgent || needed > 0 || map
   counts.setAttribute('aria-label', f(t.alarm_counts, ready, thinking, idles))
-  counts.replaceChildren(...[['✓', ready, '#3FD3A5'], ['…', thinking, '#fff'], ['Zz', idles, '#B9BFCC']].filter((it, i) => !i || it[1]).map(([icon, count, color]) => {
+  counts.replaceChildren(...[['✓', ready, '#3FD3A5', brief || !idles], ['…', thinking, '#fff', !idles], ['Zz', idles, '#B9BFCC', true]].filter((it, i) => it[3] && (i ? it[1] : ready >= 0)).map(([icon, count, color]) => {
     const tag = document.createElement('b')
     tag.textContent = icon + ' ' + count
     tag.style.background = color
     return tag
   }))
   if (label.textContent !== text) label.textContent = text
-  go.hidden = !needed || away
+  label.hidden = !text
+  go.hidden = !needed || urgent
   go.disabled = voted
-  go.textContent = (voted ? '✓ ' : '') + t.alarm_vote + (needed > 1 ? ` ${votes}/${needed}` : '')
-  if (fresh) fit()
+  go.textContent = (voted ? '✓ ' : '') + (brief || voted ? t.alarm_go_brief : few ? f(t.alarm_vote, names) : t.alarm_go) + (needed > 1 ? ` ${votes}/${needed}` : '')
 }
 /** Cualquier toque vale para saber que hay alguien delante, aunque solo esté leyendo. No hace falta avisar de todos. */
 let lastHere = -5000
@@ -1965,6 +1977,10 @@ function result(view) {
 
 /** Algo secreto que solo se enseña cuando se pide, porque durante la partida las pantallas están a la vista. */
 const peek = (key, secret) => [button(read(key) ? t.hide : t.room_peek, () => write(key, !read(key)), { class: 'text' }), read(key) && secret]
+/** Un toque sin querer no es un trazo: casi no se ve. */
+const isDot = ([, ...points]) => [0, 1].reduce((sum, axis) => { const all = points.filter((_, i) => i % 2 === axis); return sum + Math.max(...all) - Math.min(...all) }, 0) < 30
+/** Qué hay que hacer en la votación, y si es la segunda vuelta. */
+const ballotHint = view => [view.tied && hint(t.ballot_tied), hint(!view.targets.length ? t.ballot_wait : view.chosen < 0 ? t.ballot_vote : t.ballot_voted)]
 const judge = view => !view.caught && [
   button(t.impostor_guess_wrong, () => send({ hit: false })), mainButton(t.impostor_guess_right, () => send({ hit: true })),
 ]
@@ -2000,6 +2016,8 @@ const RIDE_MS = 1900
 const LEAP_MS = 1000
 const ARRIVE_MS = 300
 const EVENT_MS = 4500
+/** Si la Santa Compaña anda mucho, se ve algo más. */
+const eventMs = game => Math.max(EVENT_MS, 1000 * (GHOST_DELAY + GHOST_STEP * game.path.length + 0.8))
 /** Lo que tarda en llegar el agua, el río o quien sea al acabar la ronda, y cada paso de la Santa Compaña, en segundos. */
 const EVENT_DELAY = 1.3
 const GHOST_STEP = 0.7
@@ -2089,7 +2107,7 @@ function walk(now) {
   let passed = now - scene.start
   if (game.phase === 'EVENT') {
     if (['TIDE', 'RIVER', 'FLOOD'].some(has)) once('event', 'splash')
-    if (passed > EVENT_MS) arrive()
+    if (passed > eventMs(game)) arrive()
   }
   if (game.phase !== 'MOVE') { scene.view = 'down'; return }
   if (game.rolling) {
@@ -2137,8 +2155,10 @@ function cameraFor(width, height, covered, whole) {
     const night = game.phase === 'EVENT' && scene.ghosts && high * 2 < land.alto, y = night ? clamp(scene.ghosts[1] - 20 * scaleAt(scene.ghosts[1]), high, land.alto - high) : land.alto / 2
     return { x: half * 2 >= land.ancho ? land.ancho / 2 : clamp((left + right) / 2, half, land.ancho - half), y: y + covered / 2 / zoom, zoom }
   }
-  // En un cruce se ven quien juega y a dónde lleva cada camino. Si no, solo quien juega.
-  const fork = game.phase === 'FORK', points = [places[game.current], ...fork ? land.casillas[game.sides[game.current].square].a.map(spotAt) : []]
+  // Se ve a quien juega y, en un cruce, a dónde lleva cada camino. Si caben, también las casillas en las que se puede caer.
+  const fork = game.phase === 'FORK', near = [places[game.current], ...fork ? land.casillas[game.sides[game.current].square].a.map(spotAt) : []]
+  const all = [...near, ...scene.landings.flat().map(spotAt)], heights = all.map(it => it[1])
+  const points = (Math.max(...heights) - Math.min(...heights) + 50 * scaleAt(heights[0])) * over < free ? all : near
   const left = Math.min(...points.map(it => it[0])), right = Math.max(...points.map(it => it[0]))
   const top = Math.min(...points.map(it => it[1] - 34 * scaleAt(it[1]))), bottom = Math.max(...points.map(it => it[1] + 12 * scaleAt(it[1])))
   const zoom = Math.max(over, Math.min(width / (land.ancho * (fork ? FORK_WIDTH : CLOSE_WIDTH)), free * 0.8 / (bottom - top), width * 0.8 / (right - left + 1)))
@@ -2420,7 +2440,7 @@ function effectsOf({ c, width, height, screenX, screenY, stand, outline }) {
   /** Cae la noche alrededor de la Santa Compaña, a escalones. */
   const night = () => {
     if (!event || game.land !== 'TEIXIDO' || !game.path.length) return
-    const dark = part(age, 0, GHOST_DELAY) * (1 - part(age, 3.9, 4.5)), [x, y] = scene.ghosts, shade = c.createRadialGradient(screenX(x), screenY(y), 0, screenX(x), screenY(y), 190 * foam)
+    const dark = part(age, 0, GHOST_DELAY) * (1 - part(age, eventMs(game) / 1000 - 0.6, eventMs(game) / 1000)), [x, y] = scene.ghosts, shade = c.createRadialGradient(screenX(x), screenY(y), 0, screenX(x), screenY(y), 190 * foam)
     for (let i = 0; i < 10; i++) shade.addColorStop(i ? 0.35 + 0.65 * Math.floor((i + 1) / 2) / 5 : 0, `rgba(18,16,54,${dark * (0.12 + 0.56 * Math.floor(i / 2) / 4)})`)
     c.fillStyle = shade
     c.fillRect(0, 0, width, height)
@@ -2623,8 +2643,8 @@ function paintIsland(canvas) {
     if (left > width || left + 28 * pixel < 0 || top > height || top + 20 * pixel < 0) return
     const tile = scenery('casilla.' + scene.signs[i])
     c.drawImage(tile, left, top, tile.width * pixel, tile.height * pixel)
-    // En rojo, donde se corre peligro. En dorado, donde se cae por cada camino del cruce.
-    const lands = scene.landings.includes(i)
+    // En rojo, donde se corre peligro. En dorado, donde se puede caer con cada botón.
+    const lands = scene.landings.flat().includes(i)
     if (!lands && !scene.danger.includes(i)) return
     c.strokeStyle = `rgba(${lands ? '255,203,61' : '255,75,75'},${(lands ? 0.85 : 0.6) + (lands ? 0.15 : 0.4) * Math.sin(time * 4)})`
     c.lineWidth = (lands ? 2.4 : 1.6) * pixel
@@ -2725,10 +2745,11 @@ function paintIsland(canvas) {
     const [x, y] = tesouro || bote || [spot.x, spot.y]
     badge(c, game.pots[i], screenX(x), screenY(y) + (tesouro || bote ? 5 : 15) * spot.e * zoom, size * 0.85, '#FFE7B0')
   })
-  // En un cruce, cada camino lleva la letra de su botón.
-  if (game.phase === 'FORK') land.casillas[game.sides[game.current].square].a.forEach((next, i) => {
-    const { x, y, e } = land.casillas[next]
-    badge(c, 'ABC'[i], screenX(x), screenY(y) - 11 * e * zoom, size * 1.15, YELLOW)
+  // Donde se puede caer van las letras de los botones que llevan allí.
+  const landings = scene.landings.filter(it => it.length)
+  new Set(landings.flat()).forEach(end => {
+    const { x, y, e } = land.casillas[end]
+    badge(c, landings.map((ends, i) => ends.includes(end) ? 'ABC'[i] : '').join(''), screenX(x), screenY(y) - 11 * e * zoom, size * 1.15, YELLOW)
   })
   effects.gains()
 }
@@ -2828,13 +2849,30 @@ function standings(game, gains, podium, only = heads(game)) {
   })
 }
 
+/** Lo que ha hecho cada uno para ganar el premio final bonus. Por equipos, la media, con un decimal si hace falta. */
+function bonusScores(game, bonus) {
+  const [key, forms] = bonus === 'WINS' ? ['wins', t.bonus_wins_count] : ['steps', t.bonus_steps_count]
+  const scores = heads(game).map(i => ({ i, score: Math.round(10 * mates(game, i).reduce((sum, it) => sum + game.sides[it][key], 0) / mates(game, i).length) / 10 })).sort((a, b) => b.score - a.score)
+  return drawn.scores({
+    limit: 5, lines: scores.map(({ i, score }) => ({
+      text: mates(game, i).map(it => personName(game, it)).join(' + '), value: f(forms[score === 1 ? 0 : 1], String(score).replace('.', ',')), place: 1 + scores.filter(it => it.score > score).length, color: sideColor(game, i),
+    })),
+  })
+}
+/** Lo mismo, sin la vieira del premio final que todavía no se ha anunciado. */
+const unspoiled = (game, view) => {
+  if (game.phase !== 'BONUS') return game
+  const teams = view.winners.map(i => game.sides[i].team)
+  return { ...game, sides: game.sides.map(it => teams.includes(it.team) ? { ...it, stars: it.stars - 1 } : it) }
+}
+
 /** Las fichas de los rivales, o solo las de allowed, con lo que tienen. Si es contra la bolsa, se lee el nombre del equipo. */
 const rivals = (game, onSelect, allowed = game.sides.map((_, i) => i).filter(i => game.sides[i].team !== game.sides[game.current].team), bag = false) => h('div', { class: game.sides.length > 7 ? 'two three' : 'two' }, allowed
   .map(i => button(`${bag ? sideName(game, i) : personName(game, i)} · 🌰${game.sides[i].coins}`, () => onSelect(i), { class: 'rival' })))
 const back = onclick => button(t.back, onclick, { class: 'text' })
-/** Un camino, un objeto, un trato… con su dibujo, qué es y lo que cuesta. En un cruce, tiles son los dibujos de las casillas a las que lleva. */
+/** Un camino, un objeto, un trato… con su dibujo, qué es y lo que cuesta. ends son los dibujos de las casillas en las que se puede caer. */
 const offer = (it, onclick, kind = '') => h('button', { class: 'thick offer ' + kind, onclick, disabled: !it.enabled }, it.icon && pix(pixels[it.icon] || it.icon),
-  h('span', null, it.name, it.help && h('small', null, pixelated(it.help)), it.tiles.length > 0 && h('i', null, it.tiles.map((tile, i) => h('span', { class: i === it.lands ? 'lands' : '' }, pix(tile))))), h('b', null, pixelated(it.price)))
+  h('span', null, it.name, it.help && h('small', null, pixelated(it.help)), it.ends.length > 0 && h('i', null, it.ends.map((tile, i) => [i > 0 && h('small', null, t.esmorga_or), h('span', null, pix(tile))]))), h('b', null, pixelated(it.price)))
 
 function turnActions(game, view) {
   const key = 'using' + game.turn + game.used, using = view.usable.find(it => it.name === read(key))
@@ -2856,7 +2894,7 @@ function offers(game, view) {
   if (against) return [hint(t.pick_who), rivals(game, rival => send({ ...against.action, rival }), against.rivals, against.bag), back(() => write(key, ''))]
   return all.map((it, i) => {
     const choose = () => it.rivals.length > 1 ? write(key, String(i)) : send({ ...it.action, rival: it.rivals.length ? it.rivals[0] : -1 })
-    return it.leaves ? button(it.name, choose) : offer(it, choose, game.phase === 'FORK' ? 'move' : 'add')
+    return it.leaves && !it.ends.length ? button(it.name, choose) : offer(it, choose, game.phase === 'FORK' ? 'move' : 'add')
   })
 }
 function mapActions(game, view) {
@@ -2872,7 +2910,8 @@ function mapActions(game, view) {
 /** Lo que está pasando, sobre el mapa. Llega ya escrito, para que diga lo mismo que en la app. */
 const mapCard = ({ title, help, notes }) => h('div', { class: 'mapcard' }, h('b', null, title), help && h('span', null, pixelated(help)), notes.slice(-3).map(it => h('em', null, pixelated('• ' + it))))
 
-function mapScreen(game, view) {
+function mapScreen(real, view) {
+  const game = unspoiled(real, view)
   const key = 'whole' + game.turn, whole = !!read(key), notice = noticeOf(game), event = game.phase === 'EVENT' && !notice, moving = event || game.phase === 'MOVE' || game.phase === 'PRIZE' || notice
   Object.assign(sceneOf(game), { game, signs: view.signs, danger: view.danger, landings: view.landings, acts: view.acts, whole: whole && !moving, fresh: true })
   if (!scene.whole || scene.zoomTurn !== game.turn) scene.zoom = null
@@ -4024,7 +4063,9 @@ const drawn = {
   balls: it => {
     // En las pantallas altas el bombo va encima y crece hasta llenar el hueco.
     const tall = !it.small && innerHeight > 760, pair = !it.small && it.numbers.length > 1, drum = height => drumPiece(it.numbers.join('-'), height)
-    return [tall && h('div', { class: 'bigdrum' }, drum('100%')), h('div', { class: 'balls' + (it.small ? ' small' : pair ? ' pair' : '') }, !tall && drum(it.small ? '64px' : '104px'), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
+    // Si no caben, encogen todas a la vez con el bombo.
+    const count = it.numbers.length, parts = (tall ? 0 : 1.31) + (pair ? count : 1 + .72 * (count - 1)), aside = 32 + 12 * (count + !tall) + (!pair ? 96 : it.before.length ? 60 : 0)
+    return [tall && h('div', { class: 'bigdrum' }, drum('100%')), h('div', { class: 'balls' + (pair ? ' pair' : ''), style: `--ball:min(${it.small ? 56 : 84}px, calc((100vw - ${aside}px) / ${parts}))` }, !tall && drum('calc(var(--ball) * 1.24)'), it.numbers.map(number => h('b', { key: number, style: `border-color:${it.color}` }, number)),
       h('div', null, !pair && h('strong', null, it.text), it.before.length ? h('div', { class: 'before', role: 'img', 'aria-label': 'Antes: ' + it.before.join(', ') }, it.before.map(number => h('i', null, number))) : null)), pair && hint(it.text)].filter(Boolean)
   },
   // Cartón de papel, igual en el tema claro y en el oscuro.
@@ -4160,7 +4201,7 @@ const screens = {
         step,
         content: [
           hint(t.esmorga_final), h('div', { class: 'card center', style: 'border-color:#FFCB3D' }, big(bonus.title), h('span', { class: 'medal' }, icon(bonus.icon, 56))),
-          big(f(t.esmorga_bonus_star, winners)), standings(game),
+          big(f(t.esmorga_bonus_star, winners)), bonusScores(game, game.bonuses[0]),
         ],
         actions: hostContinues(),
       }
@@ -4462,9 +4503,9 @@ const screens = {
       content: [
         hint(view.stoppedBy ? f(t.categorias_stopped, view.stoppedBy, view.letter) : f(t.categorias_time_up, view.letter)),
         h('div', { class: 'row center' }, h('span', { style: 'flex:none' }, letter(false)), big(view.category)), hint(view.two ? t.categorias_review_two : t.categorias_review),
-        h('div', { class: view.answers.length > 8 ? 'said many' : 'said' }, view.answers.map((it, i) => h('button', { class: it.objections > 0 ? 'struck' : '', disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
+        h('div', { class: view.answers.length > 8 ? 'said many' : 'said' }, view.answers.map((it, i) => h('button', { class: it.rejected ? 'against struck' : it.objections > 0 ? 'against' : '', disabled: !it.canObject || !it.text, onclick: () => send({ object: i }) },
           face(it.name, party.sides[i % party.sides.length]),
-          h('span', null, h('b', null, it.text || '—'), h('small', null, it.objections > 0 ? it.name + ' · ' + plural(t.categorias_objections, it.objections) : it.name)),
+          h('span', null, h('b', null, it.text || '—'), h('small', null, it.rejected ? it.name + ' · ' + t.categorias_rejected : it.objections > 0 ? it.name + ' · ' + f(t.categorias_objections, it.objections, it.needed) : it.name)),
           h('i', { class: 'p' + it.points }, it.points)))),
       ],
       actions: hostContinues(),
@@ -4508,6 +4549,7 @@ const screens = {
 
   IMPOSTOR(view) {
     const { phase, word } = view
+    const voted = i => (view.votes || []).filter(it => it.target === i).map(it => it.voter)
     const spy = view.mode === 'SPY'
     const faces = { INNOCENT: '😇', UNDERCOVER: '🎭', BLANK: '🕵️' }
     const face = it => h('span', { class: 'sky', 'aria-hidden': 'true' }, it)
@@ -4518,7 +4560,9 @@ const screens = {
         const tag = impostors.includes(i) ? '🕵️' : revealed && i === last ? faces[revealed] : phase === 'TALK' && i === view.first ? '🎤' : ''
         return {
           name: person.name, color: party.sides[i % party.sides.length], out: person.out && i !== last, me: i === view.me,
-          chosen: phase === 'OUT' && i === last, tag, says: [person.name, tag === '🎤' && f(t.starts, person.name), tag === '🕵️' && t.impostor_tag].filter(Boolean).join('. '),
+          chosen: phase === 'VOTE' ? i === view.chosen : phase === 'OUT' && i === last, tag, marks: voted(i).map(it => party.sides[it % party.sides.length]), check: (view.voters || []).includes(i),
+          onclick: (view.targets || []).includes(i) ? () => send({ target: i }) : null,
+          says: [person.name, tag === '🎤' && f(t.starts, person.name), tag === '🕵️' && t.impostor_tag, voted(i).length && f(t.aldea_voted_by, voted(i).map(it => view.people[it].name).join(', '))].filter(Boolean).join('. '),
         }
       }), 'CHAIR', false, center)
     }
@@ -4544,7 +4588,7 @@ const screens = {
       }
       return {
         content: [
-          spy && clock(view.left), big(f(t.starts, view.starts)), hint(spy ? t.impostor_spy_talk : t.impostor_talk),
+          spy && clock(view.left), view.tie && hint(t.ballot_nobody), big(f(t.starts, view.starts)), hint(spy ? t.impostor_spy_talk : t.impostor_talk),
           table(view.alive ? tableCard(word || (spy ? t.impostor_you_spy : t.impostor_you), word ? '' : view.theme) : face('👀')),
           !view.alive && hint(t.aldea_you_are_out),
           view.alive && spy && !word && button(t.impostor_spy_say, () => write('guessing', true)),
@@ -4554,7 +4598,7 @@ const screens = {
       }
     }
     if (phase === 'VOTE') {
-      return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), spy && hint(t.impostor_spy_one_vote), table(face('👀'))] }
+      return { content: [big(t.vote_title), ballotHint(view), spy && hint(t.impostor_spy_one_vote), table(face('👀'))] }
     }
     if (phase === 'OUT') {
       const roles = { INNOCENT: t.impostor_was_innocent, UNDERCOVER: t.impostor_was_undercover, BLANK: t.impostor_was_blank }
@@ -4570,7 +4614,7 @@ const screens = {
       content: [
         celebrate(), big(view.groupWins ? t.impostor_group_wins : spy ? t.impostor_spy_wins : plural(t.impostor_impostors_win, impostors.length)), view.outnumbered && hint(t.impostor_outnumbered),
         h('p', { class: 'answer' }, view.answer), view.decoy && hint(f(t.impostor_decoy, view.decoy)), hint(spy ? f(t.impostor_spy_was, impostors[0]) : list(t.impostor_were, impostors)),
-        table(face(view.groupWins ? '🎉' : '🕵️'), { impostors: view.impostorIds }),
+        view.tie && hint(t.ballot_nobody), table(face(view.groupWins ? '🎉' : '🕵️'), { impostors: view.impostorIds }),
         view.said && hint(f(t.impostor_spy_said, view.said)),
       ],
       actions: hostContinues(),
@@ -4580,7 +4624,15 @@ const screens = {
   ARTISTA(view) {
     const { phase, word, strokes } = view
     const dot = player => h('span', { class: 'dot', style: `background:${pens[player].color}` })
-    const names = (now, fakes = []) => h('div', { class: 'legend' }, view.names.map((it, i) => h('span', { class: i === now ? 'now' : fakes.includes(it) ? 'fake' : '' }, dot(i), fakes.includes(it) ? '🎭 ' + it : it)))
+    // En el orden en que dibujan. Al votar se tocan y, después, llevan una ficha por cada voto.
+    const names = (now, fakes = []) => h('div', { class: 'legend' }, view.order.map(i => {
+      const it = view.names[i]
+      const by = (view.votes || []).filter(vote => vote.target === i).map(vote => vote.voter)
+      const inside = [dot(i), (fakes.includes(it) ? '🎭 ' : '') + it + ((view.voters || []).includes(i) ? ' ✓' : ''),
+        by.length > 0 && h('span', { class: 'votes', role: 'img', 'aria-label': f(t.aldea_voted_by, by.map(voter => view.names[voter]).join(', ')) }, by.map(dot))]
+      return (view.targets || []).includes(i) ? h('button', { class: i === view.chosen ? 'chosen' : '', 'aria-pressed': String(i === view.chosen), onclick: () => send({ target: i }) }, inside)
+        : h('span', { class: i === now ? 'now' : fakes.includes(it) ? 'fake' : '' }, inside)
+    }))
     const secret = () => [secretCard(word || t.artista_you, view.theme), hint(word ? t.artista_secret : t.artista_secret_fake)]
     if (phase === 'DEAL') {
       if (view.done) return { content: waiting(view.waiting) }
@@ -4588,24 +4640,24 @@ const screens = {
     }
     if (phase === 'DRAW') {
       const key = 'draft' + view.turn
-      const draft = view.draws ? read(key, NO_STROKES) : view.draft
+      const draft = view.draws ? read(key, NO_STROKES) : NO_STROKES
       const change = it => { send({ draft: it }); write(key, it) }
       return {
         turn: view.draws ? { kind: 'YOU', text: t.artista_room_draw } : { kind: 'WAIT', text: f(t.dibuja_draws, view.name) },
         content: [
-          pad([...strokes, ...draft], view.player, view.draws && !draft.length ? it => change([it]) : null),
+          pad([...strokes, ...draft], view.player, view.draws && !draft.length ? it => isDot(it) || change([it]) : null),
           names(view.player), peek('peek', secret()),
         ],
         actions: view.draws && h('div', { class: 'pair' },
           button(t.undo, () => change(NO_STROKES), { disabled: !draft.length }), mainButton(t.done, () => send({ done: draft }), !draft.length)),
       }
     }
-    if (phase === 'VOTE') return { content: [big(t.vote_title), hint(f(t.room_vote_hint, hostName())), pad(strokes, 0, null, true), names()] }
+    if (phase === 'VOTE') return { content: [big(t.vote_title), ballotHint(view), pad(strokes, 0, null, true), names()] }
     if (phase === 'GUESS') return { content: [big(f(t.artista_caught, view.name)), hint(t.impostor_guess_hint), pad(strokes, 0, null, true), names()], actions: judge(view) }
     return {
       content: [
         celebrate(), big(view.fakesWin ? plural(t.artista_fakes_win, view.fakes.length) : t.impostor_group_wins),
-        hint(!view.fakesWin ? t.artista_missed : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), h('p', { class: 'answer' }, view.answer),
+        hint(!view.fakesWin ? t.artista_missed : !view.accused ? t.ballot_nobody : view.fakes.includes(view.accused) ? t.artista_guessed : f(t.artista_wrong, view.accused)), h('p', { class: 'answer' }, view.answer),
         hint(list(t.artista_were, view.fakes)), pad(strokes, 0, null, true), names(-1, view.fakes),
       ],
       actions: hostContinues(),
@@ -4857,13 +4909,13 @@ function render() {
   if (playing) app.className = screen.bar ? 'night map' : 'night'
   else app.removeAttribute('class')
   const extra = editing === 'avatar' ? avatarScreen() : editing ? profileScreen() : person ? personScreen() : null
+  // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
+  const notices = h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', { class: 'counts', role: 'img' }), h('span', { class: 'says', role: 'status' }), h('button', { onclick: () => send({ room: 'vote', id: alarm.id }) }))
   patch(document.getElementById('app'), [
-    screen.bar ? h('header', { class: 'withbar' }, screen.bar, gameMenu())
-    : h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'),
+    screen.bar ? h('header', { class: 'withbar' }, screen.bar, gameMenu(), notices)
+    : h('header', null, game && !clockFace && h('span', { class: 'badge' }, icon(screen.game || room.game, 19)), h('h1', null, game ? game.title : 'Troula Games'), notices,
       clockFace && h('span', { class: 'clock' + (clockFace.low ? ' low' : ''), role: 'timer' }, h('i', { 'aria-hidden': 'true' }, '⏳'), h('b', { class: clockFace.text.includes(':') ? 'minutes' : '' }, clockFace.text)),
       game && gameMenu()),
-    // Siempre está, aunque no se vea, para no cambiar de sitio lo demás.
-    h('div', { id: 'alarm', class: 'alarm', hidden: true }, h('span', { class: 'counts', role: 'img' }), h('span', { role: 'status' }), h('button', { onclick: () => send({ room: 'vote', id: alarm.id }) })),
     screen.turn && h('div', { class: 'strip ' + screen.turn.kind.toLowerCase(), role: 'status' }, screen.turn.text),
     h('main', { key: (room && room.match) + status + (view.phase || '') + (screen.step || '') + !!view.done }, screen.content),
     h('footer', null, screen.actions || null),

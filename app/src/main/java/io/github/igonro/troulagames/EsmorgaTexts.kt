@@ -15,10 +15,8 @@ class Offer(
     val price: String = "",
     val enabled: Boolean = true,
     val rivals: List<Int> = emptyList(),
-    /** En un cruce, los dibujos de las casillas que vienen por ese camino. */
-    val tiles: List<String> = emptyList(),
-    /** Cuál de ellas es en la que se cae, o −1. */
-    val lands: Int = -1,
+    /** Los dibujos de las casillas en las que se puede caer, sin repetir. */
+    val ends: List<String> = emptyList(),
     /** Lo que se hace si no se quiere nada más. */
     val leaves: Boolean = false,
     /** Si lo que se hace es contra la bolsa de un equipo y no contra una persona. */
@@ -48,19 +46,20 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         val (title, help) = when (game.phase) {
             Phase.FORK -> {
                 offers = routes()
-                resources.getQuantityString(R.plurals.esmorga_fork, game.left, game.left) to if (offers.any { it.lands >= 0 }) text(R.string.esmorga_fork_lands) else ""
+                resources.getQuantityString(R.plurals.esmorga_fork, game.left, game.left) to text(R.string.esmorga_fork_lands)
             }
             Phase.ASK -> {
                 val ask = game.ask
                 offers = ask.options.mapIndexed { index, it ->
                     Offer(
-                        it.item?.let { item -> text(item.title) } ?: line(it.line, it.who, it.amount),
+                        letter(index) + (it.item?.let { item -> text(item.title) } ?: line(it.line, it.who, it.amount)),
                         mapOf("ask" to game.asking!!.name, "pick" to index),
                         it.icon,
                         it.item?.let { item -> text(item.help) }.orEmpty(),
                         if (it.price > 0) "${it.price} 🌰" else "",
                         it.enabled,
                         it.rivals,
+                        ends(index),
                         leaves = it.line == Phrase.LEAVE,
                         bag = it.line in BagPhrases,
                     )
@@ -82,19 +81,21 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         this.offers = offers
     }
 
+    /** La letra con la que se señala en el mapa dónde se cae al tocar ese botón. */
+    private fun letter(index: Int) = if (game.landings.getOrNull(index).isNullOrEmpty()) "" else "${"ABC"[game.landings.take(index).count { it.isNotEmpty() }]}. "
+    private fun ends(index: Int) = game.landings.getOrNull(index).orEmpty().map { "map.casilla.${game.signs[it]}" }.distinct()
+
     private fun routes() = game.routes.mapIndexed { index, next ->
         val route = game.map.spots[game.side.square].routes.getOrNull(index)
         val toll = game.map.toll(game.side.square, next)
-        val lands = if (game.landings[index] >= 0) game.left - 1 else -1
         Offer(
-            "${"ABC"[index]}. ${route?.title.orEmpty()}",
+            letter(index) + route?.title.orEmpty(),
             mapOf("path" to index),
             when (route?.icon) { "barco" -> "ui.barco"; "trineo" -> "map.trineo"; null -> ""; else -> "ui.ruta.${route.icon}" },
             if (toll > 0) "$toll 🌰" else "",
             text(R.string.esmorga_star_far, game.map.starDistance(next, game.stars)),
             toll <= game.side.coins,
-            tiles = game.map.branch(next).take(maxOf(SHOWN_TILES, lands + 1)).map { "map.casilla.${game.signs[it]}" },
-            lands = lands,
+            ends = ends(index),
         )
     }
 
@@ -116,13 +117,8 @@ class EsmorgaTexts(private val game: Esmorga, private val resources: Resources) 
         JSONArray(
             offers.map {
                 JSONObject().put("name", it.name).put("action", JSONObject(it.action)).put("icon", it.icon).put("help", it.help).put("price", it.price)
-                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("tiles", JSONArray(it.tiles)).put("lands", it.lands).put("leaves", it.leaves).put("bag", it.bag)
+                    .put("enabled", it.enabled).put("rivals", JSONArray(it.rivals)).put("ends", JSONArray(it.ends)).put("leaves", it.leaves).put("bag", it.bag)
             },
         ),
     )
-
-    private companion object {
-        /** Las que se ven de cada camino. */
-        const val SHOWN_TILES = 8
-    }
 }

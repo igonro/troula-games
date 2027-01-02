@@ -10,16 +10,18 @@ class PreguntasPlayTest : PlayTest() {
         repeat(4) { tapIcon("Reducir: Preguntas por persona") }
         tap("Historia")
         tap("Empezar partida")
-        shows("Responde Jugador 1")
+        // Empieza cualquiera de los dos.
+        val (first, second) = if (isShown("Responde Jugador 1")) 1 to 2 else 2 to 1
+        shows("Responde Jugador $first")
         shows("Historia")
         tap("Ver la solución")
         rule.activityRule.scenario.recreate()
         tap("Ha acertado")
-        shows("Responde Jugador 2")
+        shows("Responde Jugador $second")
         // Al acabarse el tiempo, la solución sale sola.
         wait(31)
         tap("Ha fallado")
-        shows("¡Gana Jugador 1!")
+        shows("¡Gana Jugador $first!")
         tap("Otra partida")
         shows("Jugadores")
     }

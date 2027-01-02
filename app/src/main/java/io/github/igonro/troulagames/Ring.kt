@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +51,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -156,7 +158,7 @@ private fun SeatView(seat: Seat, shape: SeatShape, size: Dp, lit: Boolean, pixel
                     Text(seat.tag.removePrefix(emoji), fontSize = font * 1.4f)
                 }
             } else if (seat.tag.isNotEmpty()) Text(seat.tag, Modifier.align(Alignment.TopEnd).offset(size * 0.14f, -size * 0.12f), fontSize = font * 1.8f)
-            if (seat.check) Text("✓", Modifier.align(Alignment.TopStart).background(Color(0xFF3FCF9B), CircleShape).size(size * 0.3f), color = Ink, fontSize = font, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            if (seat.check) Icon(painterResource(R.drawable.ic_check), null, Modifier.align(Alignment.TopStart).background(Color(0xFF3FCF9B), CircleShape).size(size * 0.3f).padding(2.dp), Ink)
             if (seat.marks.isNotEmpty()) Marks(seat.marks, size, Modifier.align(Alignment.TopCenter).offset(y = -size * 0.1f))
         }
         Text(

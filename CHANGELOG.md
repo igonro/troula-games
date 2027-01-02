@@ -2,6 +2,33 @@
 
 ## [Sin publicar]
 
+### ✨ Nuevo
+
+- En Trazo sospechoso y El impostor con varios móviles, cada uno vota en su pantalla. Si hay empate, se vota otra vez entre los empatados, y al final se ve quién votó a quién.
+- En los cruces de Esmorga ves en qué casillas puedes caer, también si más adelante hay otro cruce. Lo mismo cuando te ofrecen llevarte a otro sitio o avanzar más: dónde caes si aceptas y dónde si sigues tu camino.
+- Al repartir las vieiras del final de Esmorga, ves las casillas andadas y los minijuegos ganados de cada uno.
+
+### 🚀 Mejoras
+
+- En Trazo sospechoso con varios móviles, los demás no ven tu trazo hasta que pulsas «Listo», y el orden sale al azar.
+- Ya no empieza siempre el mismo en Trazo sospechoso, Garabato, Pista única, Sabelotodo, ¡A la carrera! ni El detective.
+- Los minijuegos de Esmorga dan 5 castañas al primero, también si hay empate. Si sois cinco o más, el segundo se lleva 1, y si sois nueve o más, el segundo 2 y el tercero 1.
+- En Trazo sospechoso y El impostor, quien finge gana 5 castañas si no le pilláis. Si le pilláis y acierta, 2 para cada uno, y si falla, 5 para los demás.
+- En Bingo flash, la línea da 2 castañas y el bingo, 5.
+- O Apalpador deja hasta 3 castañas, y nunca tantas como para que el último adelante a alguien.
+- En A Costa da Morte, o fareiro te lleva al cabo iluminado, donde ahora ganas 1 castaña por cada casilla que pises, aunque solo pases por ella.
+- La Santa Compaña avanza entre 3 y 7 casillas, y no sabrás cuántas.
+- En Tutti frutti ves cuántos votos faltan para anular una respuesta, y los bots ya no cuentan. Además, puedes anular tu propia respuesta.
+
+### 🐛 Correcciones
+
+- Los avisos de tiempo y de quien no responde ya no mueven la pantalla mientras dibujas o pulsas un botón.
+- Si los demás siguen sin ti en Trazo sospechoso, no se pierde el trazo que ya habías hecho. Un toque suelto ya no cuenta como trazo.
+- El marcador de Esmorga ya no enseña las vieiras finales antes de repartirlas.
+- Los mapas de Esmorga ya no tienen rayas verticales en los acantilados.
+- Las bolas del bingo siguen siendo redondas con la pantalla ampliada.
+- En Orden en la sala, queda claro que el Olimpo es el de Grecia.
+
 ## [0.54.0] - 2027-01-01
 
 ### ✨ Nuevo

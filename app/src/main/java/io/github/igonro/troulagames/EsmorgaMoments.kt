@@ -53,8 +53,9 @@ import kotlinx.coroutines.delay
 /** Lo que dura celebrar o lamentar una vieira. */
 const val PRIZE_MS = 4_200L
 
-/** Lo que se ve lo que hace el mapa al acabar la ronda. */
-const val EVENT_MS = 4_500L
+/** Lo que se ve lo que hace el mapa al acabar la ronda. Si la Santa Compaña anda mucho, algo más. */
+private const val EVENT_MS = 4_500L
+fun eventMs(game: Esmorga) = EVENT_MS.coerceAtLeast(((GHOST_DELAY + GHOST_STEP * game.path.size + 0.8f) * 1000).toLong())
 
 /** Lo que tarda en irse un aviso con silbato. */
 const val NOTICE_MS = 2_400L

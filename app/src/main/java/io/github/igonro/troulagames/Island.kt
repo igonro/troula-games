@@ -219,7 +219,7 @@ internal fun Island(game: Esmorga, zoom: Zoom?, covered: Int, effects: Effects, 
         scene.drive = emptyList()
         if (game.phase == Phase.EVENT) {
             if (game.notes.any { it.line == Phrase.TIDE || it.line == Phrase.RIVER || it.line == Phrase.FLOOD }) effects.play(Sound.SPLASH)
-            delay(EVENT_MS)
+            delay(eventMs(game))
             return@LaunchedEffect arrived()
         }
         if (game.phase != Phase.MOVE) {
@@ -383,8 +383,9 @@ private fun DrawScope.cameraFor(game: Esmorga, scene: Scene, whole: Boolean, cov
         val middle = if (game.phase == Phase.EVENT && game.land == Land.TEIXIDO && high * 2 < height) (scene.ghosts.second - 20 * scene.scaleAt(scene.ghosts.second)).coerceIn(high, height - high) else height / 2
         return Camera(if (half * 2 >= width) width / 2 else ((left + right) / 2).coerceIn(half, width - half), middle + covered / 2 / zoom, zoom)
     }
-    // En un cruce se ven quien juega y a dónde lleva cada camino. Si no, solo quien juega.
-    val points = listOf(scene.places[game.current]) + game.routes.map(scene::place)
+    // Se ve a quien juega y, en un cruce, a dónde lleva cada camino. Si caben, también las casillas en las que se puede caer.
+    val near = listOf(scene.places[game.current]) + game.routes.map(scene::place)
+    val points = (near + game.landings.flatten().map(scene::place)).takeIf { all -> (all.maxOf { it.second } - all.minOf { it.second } + 50 * scene.scaleAt(all[0].second)) * over < free } ?: near
     val left = points.minOf { it.first }
     val right = points.maxOf { it.first }
     val top = points.minOf { it.second - 34 * scene.scaleAt(it.second) }
@@ -552,8 +553,8 @@ internal class MapPainter(
             tools.matrix.setScale(pixel, pixel)
             tools.matrix.postTranslate(left, top)
             canvas.drawBitmap(sprites.scenery("casilla.${signs[index]}").asAndroidBitmap(), tools.matrix, tools.pixels)
-            // En rojo, donde se corre peligro. En dorado, donde se cae por cada camino del cruce.
-            val lands = index in game.landings
+            // En rojo, donde se corre peligro. En dorado, donde se puede caer con cada botón.
+            val lands = game.landings.any { index in it }
             if (lands || index in danger) {
                 tools.shape.style = Paint.Style.STROKE
                 tools.shape.strokeWidth = (if (lands) 2.4f else 1.6f) * pixel
@@ -676,8 +677,11 @@ internal class MapPainter(
             val y = point?.get(1) ?: map.spots[spot].y
             badge(canvas, tools, "${game.pots[i]}", screenX(x), screenY(y) + (if (point == null) 15 else 5) * map.spots[spot].scale * camera.zoom, size * 0.85f, 0xFFFFE7B0.toInt())
         }
-        // En un cruce, cada camino lleva la letra de su botón.
-        game.routes.forEachIndexed { index, next -> map.spots[next].let { spot -> badge(canvas, tools, "ABC"[index].toString(), screenX(spot.x), screenY(spot.y) - 11 * spot.scale * camera.zoom, size * 1.15f, 0xFFFFCB3D.toInt()) } }
+        // Donde se puede caer van las letras de los botones que llevan allí.
+        val landings = game.landings.filter { it.isNotEmpty() }
+        landings.flatten().distinct().forEach { end -> map.spots[end].let { spot ->
+            badge(canvas, tools, landings.indices.filter { end in landings[it] }.joinToString("") { "ABC"[it].toString() }, screenX(spot.x), screenY(spot.y) - 11 * spot.scale * camera.zoom, size * 1.15f, 0xFFFFCB3D.toInt())
+        } }
     }
 }
 

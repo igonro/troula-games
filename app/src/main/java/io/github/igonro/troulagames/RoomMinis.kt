@@ -93,7 +93,7 @@ private fun createMini(esmorga: Esmorga, decks: Decks, active: Int, team: List<I
         }
         Game.PREFIERES -> PrefieresRoom(names, active, decks.draw("dilemas", decks.cards(R.raw.dilemas)))
         Game.IMPOSTOR -> ImpostorRoom(dealImpostor(names, ImpostorOptions(), decks).copy(singleVote = true))
-        Game.ARTISTA -> ArtistaRoom(dealArtista(names, ArtistaOptions(laps = 1), decks))
+        Game.ARTISTA -> ArtistaRoom(dealArtista(names, ArtistaOptions(laps = 1), decks).shuffled())
         Game.PREGUNTAS, Game.GATILLO -> QuizRoom(names, race = game == Game.GATILLO, BOARD_QUESTIONS, BOARD_QUESTION_SECONDS, sides = sides) { drawQuestion(decks) }
         Game.FRENTE -> FrenteRoom(names, active, speakers, teams, cardTitle(decks.draw("temas", decks.themed(SimpleThemes))))
         Game.SINTONIA -> SintoniaRoom(names, active, if (teams) speakers.take(1) else others, teams) { decks.draw("escalas", decks.cards(R.raw.escalas)) to (5..95).random() }
@@ -247,6 +247,7 @@ class RaceRoom(
 
     override val tickMs = MINI_TICK_MS
     override val coins get() = if (ticks > 0) null else raceCoins(log, names.size, active, watcher)
+    override val lead get() = active
 
     override fun tick() {
         ticks--
@@ -464,6 +465,7 @@ class PrefieresRoom(private val names: List<String>, private val active: Int, ca
 
     override val coins
         get() = if (closed) names.indices.map { if (it == active) sharedCoins(hits.size, names.size - 1) else if (it in hits) KNOWN_COINS else 0 } else null
+    override val lead get() = active
 
     override val wait: Wait?
         get() = if (closed) null else if (shown) nextWait("result") else Wait("write", names.indices - choices.keys, TURN_SECONDS)

@@ -310,7 +310,7 @@ class Bot(
         // Lo que tarda en verse cómo avanza su personaje, con algo de margen por si el móvil va lento.
         if (game.phase == Esmorga.Phase.MOVE) return BotMove(act("arrived" to game.moves), walkMs(game) + 1_500)
         if (game.phase == Esmorga.Phase.PRIZE) return BotMove(act("arrived" to game.moves), PRIZE_MS + 1_500)
-        if (game.phase == Esmorga.Phase.EVENT) return BotMove(act("arrived" to game.moves), EVENT_MS + 1_500)
+        if (game.phase == Esmorga.Phase.EVENT) return BotMove(act("arrived" to game.moves), eventMs(game) + 1_500)
         // Antes de elegir minijuego hay que dejar que se lea el aviso.
         return esmorgaPlan(game, random)?.let { BotMove(it, pause(1.5, 3.0) + if (game.phase == Esmorga.Phase.GAME) NOTICE_MS else 0) }
     }
@@ -454,7 +454,7 @@ class Bot(
             }
             "REVIEW" -> {
                 val answers = view.getJSONArray("answers").objects()
-                val target = answers.indices.filter { answers[it].optBoolean("canObject") && answers[it].getString("text").isNotEmpty() }.randomOrNull(random)
+                val target = answers.indices.filter { it != seat && answers[it].optBoolean("canObject") && answers[it].getString("text").isNotEmpty() }.randomOrNull(random)
                 if (target != null && once("categorias$round-${view.getString("category")}") && chance(0.15)) send(pause(3.0, 6.0), "object" to target) else null
             }
             else -> null

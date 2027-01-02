@@ -145,14 +145,8 @@ class EsmorgaMap(land: Land, json: JSONObject) {
     fun beside(from: Int, goals: List<Int>) = goals.minBy { abs(depth[it] - depth[from]) }
     fun farthest(from: Int, goals: List<Int>) = goals.maxBy { hypot(spots[it].x - spots[from].x, spots[it].y - spots[from].y) }
 
-    /** Lo que se encuentra por un camino hasta que se junta con otro o se vuelve a dividir. */
-    fun branch(first: Int) = buildList {
-        var spot = first
-        while (spot != START && (isEmpty() || before[spot].size == 1)) {
-            add(spot)
-            spot = next(spot).singleOrNull() ?: break
-        }
-    }
+    /** Todas las casillas en las que se puede acabar dando [steps] pasos desde [from], se siga por donde se siga. */
+    fun reach(from: Int, steps: Int) = (1..steps).fold(setOf(from)) { spots, _ -> spots.flatMap(::next).toSet() }.sorted()
 
     /** Las casillas de cada camino se barajan entre ellas, así que cada partida es distinta, pero cada ruta mantiene su carácter. */
     fun board(random: Random): List<Tile> {

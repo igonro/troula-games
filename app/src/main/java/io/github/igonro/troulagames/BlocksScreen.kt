@@ -441,12 +441,26 @@ private fun Balls(block: JSONObject) {
 }
 
 @Composable
-private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean, pair: Boolean) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean, pair: Boolean) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val count = block.getJSONArray("numbers").length()
+    val past = block.getJSONArray("before").length() > 0
+    // Si no caben, encogen todas a la vez con el bombo: si se apretaran, la última quedaría aplastada.
+    val parts = (if (drum) DRUM_WIDTH else 0f) + if (pair) count.toFloat() else 1 + SECOND_BALL * (count - 1)
+    val aside = if (pair) if (past) 60.dp else 0.dp else 96.dp
+    val large = minOf(if (small) 56.dp else 84.dp, (maxWidth - 12.dp * (count + if (drum) 1 else 0) - aside) / parts)
+    BallsRow(block, large, drum, pair)
+}
+
+/** Lo que miden el ancho del bombo y la segunda bola, cuando es menor, respecto a la bola grande. */
+private const val DRUM_WIDTH = 1.31f
+private const val SECOND_BALL = .72f
+
+@Composable
+private fun BallsRow(block: JSONObject, large: Dp, drum: Boolean, pair: Boolean) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
     val color = block.color()!!
     val numbers = block.getJSONArray("numbers").ints()
     val reduced = LocalReducedMotion.current
-    val large = if (small) 56.dp else 84.dp
-    if (drum) Drum(numbers.hashCode(), if (small) 64.dp else 104.dp)
+    if (drum) Drum(numbers.hashCode(), large * DRUM_WIDTH / 1.06f)
     numbers.forEachIndexed { index, number ->
         key(number) {
             // La bola nueva llega rodando desde la izquierda, una vez.
@@ -454,7 +468,7 @@ private fun BallsRow(block: JSONObject, small: Boolean, drum: Boolean, pair: Boo
             LaunchedEffect(Unit) { roll.animateTo(1f, tween(480, easing = FastOutSlowInEasing)) }
             Box(
                 Modifier
-                    .size(if (index == 0 || pair) large else large * 0.72f)
+                    .size(if (index == 0 || pair) large else large * SECOND_BALL)
                     .graphicsLayer {
                         translationX = -size.width * 2.5f * (1 - roll.value)
                         rotationZ = -300f * (1 - roll.value)

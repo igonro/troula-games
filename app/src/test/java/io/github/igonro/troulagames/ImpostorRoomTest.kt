@@ -46,14 +46,15 @@ class ImpostorRoomTest {
     }
 
     @Test
-    fun theHostMarksTheVoteAndTheCaughtPersonCannotJudge() {
+    fun everyoneVotesAndTheCaughtPersonCannotJudge() {
         start(ImpostorMode.CLASSIC, INNOCENT, INNOCENT, BLANK)
         send(1, "vote")
         assertEquals("TALK", phase())
         send(0, "vote")
         send(1, "target", 2)
-        assertEquals("VOTE", phase())
         send(0, "target", 2)
+        assertEquals("VOTE", phase())
+        send(2, "target", 0)
         assertEquals("BLANK", room.view(1).getString("role"))
         send(0, "next")
         send(2, "hit", true)
@@ -81,14 +82,20 @@ class ImpostorRoomTest {
         room.tick()
         send(0, "vote")
         repeat(5) { room.tick() }
-        send(0, "noAgreement")
         send(0, "talk")
         assertEquals(2, room.view(2).getInt("left"))
         repeat(2) { room.tick() }
         assertTrue(room.view(0).getBoolean("timeUp"))
         send(0, "talk")
         assertEquals("VOTE", phase())
-        send(0, "noAgreement")
+        // Empatan dos veces: no se echa a nadie y gana el espía.
+        repeat(2) {
+            assertEquals("VOTE", phase())
+            listOf(1, 2, 0).forEachIndexed { player, target -> send(player, "target", target) }
+        }
+        assertEquals("END", phase())
         assertFalse(room.view(0).getBoolean("groupWins"))
+        send(0, "next")
+        assertEquals(listOf(0, 5, 0), room.coins)
     }
 }

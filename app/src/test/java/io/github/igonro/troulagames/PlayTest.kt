@@ -39,5 +39,6 @@ abstract class PlayTest {
         performClick()
     }
     fun shows(text: String) = rule.onAllNodesWithText(text).onFirst().assertIsDisplayed()
+    fun isShown(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
     fun wait(seconds: Int) = rule.mainClock.advanceTimeBy(seconds * 1000L)
 }

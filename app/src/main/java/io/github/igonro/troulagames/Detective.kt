@@ -11,7 +11,7 @@ class DetectiveRoom(names: List<String>, rounds: Int, private val draw: () -> St
     private val story get() = case[1]
     private val solution get() = case[2]
     private val clues get() = case.drop(3)
-    private var narrator = 0
+    private var narrator = names.indices.random()
     private var shown = 0
 
     /** Estrellas del caso que se acaba de cerrar. */

@@ -113,7 +113,7 @@ class SeriesRoom(
     }
 
     private fun settle() {
-        gains = prizes(match?.places ?: return)
+        gains = (match ?: return).let { it.points ?: prizes(it.places ?: return) }
         gains.forEachIndexed { player, it -> scores[player] += it }
         match = null
         phase = Phase.TABLE

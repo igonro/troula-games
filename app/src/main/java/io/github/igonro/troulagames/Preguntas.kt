@@ -197,7 +197,8 @@ fun PreguntasGame(party: Party, onExit: () -> Unit) {
             step = null,
             actions = {
                 BigButton(stringResource(R.string.start_match), {
-                    names = current
+                    // Empieza cualquiera y se sigue según se sientan.
+                    names = current.indices.random().let { current.drop(it) + current.take(it) }
                     scores = List(current.size) { 0 }
                     turn = 0
                     question = drawQuestion(party.decks, options.categories)

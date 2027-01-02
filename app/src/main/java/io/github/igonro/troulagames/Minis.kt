@@ -38,15 +38,15 @@ import kotlinx.coroutines.delay
 const val MINI_SECONDS = 45
 private const val DRAW_SECONDS = 90
 const val BOMB_COINS = 2
-const val GROUP_COINS = 3
-const val IMPOSTOR_COINS = 5
+private const val HIDDEN_COINS = 5
+private const val GUESSED_COINS = 2
 private const val DRAW_COINS = 2
 
 /** Lo que ganan quien da la pista y quien la acierta en los juegos de una sola palabra. */
-const val CLUE_COINS = 3
+const val CLUE_COINS = 5
 
 /** Máximo que gana quien ha caído cuando todos compiten a la vez por adivinar algo suyo. */
-const val SHARED_COINS = 4
+const val SHARED_COINS = 5
 const val KNOWN_COINS = 2
 
 /** Veces que explota la bomba, porque una sola dura muy poco. */
@@ -92,6 +92,8 @@ class Mini(
     val byPerson: Boolean = true,
     /** Si tiene un protagonista. Por equipos juega primero uno y después otro, con palabras distintas y el mismo tiempo. */
     val relay: Boolean = false,
+    /** Si esa persona juega con todos los demás a la vez cuando no hay equipos, así que no compite con ellos. */
+    val lead: Boolean = relay,
 ) {
     fun help(resources: Resources, teams: Boolean) = when {
         !teams -> resources.getString(help)
@@ -125,7 +127,7 @@ val OnePhoneMinis = mapOf(
     Game.ARTISTA to Mini(R.string.mini_artista, 4, byTeams = false),
     Game.PREGUNTAS to Mini(R.string.mini_spoken_preguntas, teamHelp = R.string.mini_team_spoken_preguntas, relay = true),
     Game.DIBUJA to Mini(R.string.mini_dibuja, 3, R.string.mini_team_dibuja, relay = true),
-    Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false),
+    Game.PREFIERES to Mini(R.string.mini_prefieres, 3, byTeams = false, lead = true),
 ) + SoloMinis
 
 @Composable
@@ -174,13 +176,13 @@ private fun OwnMini(game: Game, mini: MiniPlay) {
             mini.party,
             mini.onExit,
             start = rememberSaveable { dealImpostor(mini.names, ImpostorOptions(), decks).copy(singleVote = true) },
-            onEnd = { end -> mini.finish { player -> hiddenCoins(end.roles[player] != ImpostorRole.INNOCENT, end.groupWins) } },
+            onEnd = { end -> mini.finish { player -> end.points[player] } },
         )
         Game.ARTISTA -> ArtistaGame(
             mini.party,
             mini.onExit,
             start = rememberSaveable { dealArtista(mini.names, ArtistaOptions(laps = 1), decks) },
-            onEnd = { end -> mini.finish { player -> hiddenCoins(player in end.fakes, !end.fakesWin) } },
+            onEnd = { end -> mini.finish { player -> end.points[player] } },
         )
         else -> {
             val table = remember { OnePhoneTable(mini.names, createSolo(game, mini.names)) }
@@ -191,11 +193,14 @@ private fun OwnMini(game: Game, mini: MiniPlay) {
     }
 }
 
-/** En los juegos con alguien que finge, gana el grupo o gana esa persona. */
-fun hiddenCoins(isHidden: Boolean, groupWins: Boolean) = when {
-    isHidden == groupWins -> 0
-    isHidden -> IMPOSTOR_COINS
-    else -> GROUP_COINS
+/**
+ * En los juegos con alguien que finge: si no le pillan, se lleva todo. Si le pillan y adivina el secreto, todos cobran algo, y si no, se lo
+ * llevan los demás.
+ */
+fun hiddenCoins(isHidden: Boolean, hiddenWins: Boolean, caught: Boolean) = when {
+    caught && hiddenWins -> GUESSED_COINS
+    isHidden == hiddenWins -> HIDDEN_COINS
+    else -> 0
 }
 
 /** Lo que gana quien ha caído, según qué parte de los demás acierta. Así da igual cuánta gente juegue. */

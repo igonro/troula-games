@@ -94,8 +94,11 @@
     <!-- Con un móvil por persona. -->
     <string name="room_secret">Que nadie vea tu pantalla.</string>
     <string name="room_peek">Ver mi carta</string>
-    <string name="room_vote_hint">Contad tres y señalad todos a la vez. %1$s tocará en su móvil a quien tenga más votos.</string>
-    <string name="room_vote_host">Contad tres y señalad todos a la vez. Después, toca tú a quien tenga más votos. Si hay empate, seguid hablando.</string>
+    <string name="ballot_vote">Toca a quien creas que es. Votáis todos a la vez y los votos se ven al final.</string>
+    <string name="ballot_voted">Puedes cambiar tu voto hasta que voten todos.</string>
+    <string name="ballot_wait">Están votando.</string>
+    <string name="ballot_tied">¡Empate! Votad otra vez, solo entre quienes han empatado.</string>
+    <string name="ballot_nobody">Empate: no habéis señalado a nadie.</string>
     <string name="room_host_starts_vote">Cuando queráis votar, avisad a %1$s.</string>
     <string name="keep_talking">Seguir hablando</string>
 
@@ -534,13 +537,10 @@
     <string name="categorias_stop">¡Tutti frutti!</string>
     <string name="categorias_stopped">%1$s ha dicho «¡Tutti frutti!» · Letra %2$s</string>
     <string name="categorias_time_up">Se acabó el tiempo · Letra %1$s</string>
-    <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa la mayoría. Las que nadie más ha puesto valen 10 puntos, y las repetidas, 5.</string>
-    <string name="categorias_review_two">Si una respuesta no vale, tocadla los dos para anularla. Si coincidís, vale 5 puntos. Si no, 10.</string>
-    <plurals name="categorias_objections">
-        <item quantity="one">%1$d protesta</item>
-        <item quantity="many">%1$d protestas</item>
-        <item quantity="other">%1$d protestas</item>
-    </plurals>
+    <string name="categorias_review">Toca una respuesta si crees que no vale. Se anula si lo piensa más de la mitad de los demás o si la toca quien la escribió. Las que nadie más ha puesto valen 10 puntos, y las repetidas, 5.</string>
+    <string name="categorias_review_two">Toca una respuesta si crees que no vale. Se anula si la toca quien la escribió. Si coincidís, vale 5 puntos. Si no, 10.</string>
+    <string name="categorias_objections">%1$d de %2$d votos para anularla</string>
+    <string name="categorias_rejected">Anulada</string>
 
     <!-- Caos cooperativo -->
     <string name="caos_level">Nivel %1$d</string>

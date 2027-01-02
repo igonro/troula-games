@@ -28,7 +28,6 @@ class ArtistaPlayTest : PlayTest() {
             tap("Listo")
         }
         rule.activityRule.scenario.recreate()
-        shows("Jugador 3")
         repeat(2) {
             draw()
             tap("Listo")

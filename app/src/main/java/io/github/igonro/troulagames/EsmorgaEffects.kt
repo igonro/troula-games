@@ -267,7 +267,7 @@ private fun MapPainter.river(rushes: Boolean) {
 /** Cae la noche alrededor de la Santa Compaña, a escalones. */
 internal fun MapPainter.paintNight() {
     if (!event || game.land != Land.TEIXIDO || game.path.isEmpty()) return
-    val dark = part(scene.age, 0f, GHOST_DELAY) * (1 - part(scene.age, 3.9f, 4.5f))
+    val dark = part(scene.age, 0f, GHOST_DELAY) * (1 - (eventMs(game) / 1000f).let { part(scene.age, it - 0.6f, it) })
     val (x, y) = scene.ghosts
     // Con anillos lisos, que pesan menos que un degradado con tantos saltos. El último llega hasta donde haga falta.
     tools.shape.color = 0xFF121036.toInt()

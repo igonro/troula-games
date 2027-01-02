@@ -56,11 +56,21 @@ class CategoriasTest {
         game.act(0, JSONObject().put("timeUp", true))
         val objection = JSONObject().put("object", 2)
         game.act(0, objection)
-        game.act(2, objection) // La propia no cuenta.
         assertEquals(10, points()[2])
         game.act(1, objection)
         assertEquals(0, points()[2])
         game.act(1, objection) // Se puede retirar.
+        assertEquals(10, points()[2])
+    }
+
+    @Test
+    fun anyoneCanRejectTheirOwnAnswer() {
+        draft(2, "xyz")
+        game.act(0, JSONObject().put("timeUp", true))
+        val objection = JSONObject().put("object", 2)
+        game.act(2, objection)
+        assertEquals(0, points()[2])
+        game.act(2, objection) // Si se arrepiente, vuelve a valer.
         assertEquals(10, points()[2])
     }
 
@@ -75,6 +85,19 @@ class CategoriasTest {
         assertEquals(10, points())
         pair.act(1, objection)
         assertEquals(0, points())
+    }
+
+    /** Los bots no protestan, así que no se les puede esperar. */
+    @Test
+    fun botsDoNotCountToRejectAnAnswer() {
+        val mixed = CategoriasRoom(listOf("A", "B", "C", "Bot", "Bot 2"), rounds = 1) { count -> List(count) { "Categoría $it" } }.apply { bots = setOf(3, 4) }
+        mixed.act(1, JSONObject().put("draft", JSONArray(listOf(mixed.view(0).getString("letter") + "xyz"))))
+        mixed.act(0, JSONObject().put("timeUp", true))
+        fun answer() = mixed.view(0).getJSONArray("answers").getJSONObject(1)
+        mixed.act(0, JSONObject().put("object", 1))
+        assertEquals(listOf(10, 1, 2), listOf("points", "objections", "needed").map(answer()::getInt))
+        mixed.act(2, JSONObject().put("object", 1))
+        assertEquals(0, answer().getInt("points"))
     }
 
     @Test

@@ -7,9 +7,9 @@ private const val BALLS = 30
 private const val AT_ONCE = 2
 private const val SIDE = 3
 
-/** Las castañas de cada premio. Entre los dos suman 10, que es lo máximo que se gana en un minijuego. */
-private const val LINE_COINS = 3
-private const val BINGO_COINS = 7
+/** Las castañas de cada premio. Completar el cartón vale lo mismo que ganar cualquier otro minijuego. */
+private const val LINE_COINS = 2
+private const val BINGO_COINS = 5
 
 /** Lo que se ve el cartón antes de empezar, lo que tarda cada pareja de bolas y lo que queda para repasar después de la última. */
 private const val LOOK_SECONDS = 5

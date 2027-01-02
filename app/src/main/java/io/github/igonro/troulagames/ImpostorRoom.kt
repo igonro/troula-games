@@ -22,10 +22,7 @@ import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
-/**
- * El impostor con un móvil por persona. Cada uno ve lo suyo en su pantalla, pero se habla y se vota en persona: el
- * anfitrión marca a quien haya señalado la mayoría.
- */
+/** El impostor con un móvil por persona. Cada uno ve lo suyo y vota en su pantalla, pero se habla en voz alta. */
 class ImpostorRoom(private var game: Impostor) : RoomGame {
     private val names = game.names
     private val ready = mutableSetOf<Int>()
@@ -36,13 +33,23 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
     /** Lugar que ha dicho el espía. */
     private var said = ""
     private var closed = false
+    private var ballot: Ballot? = null
 
-    override val coins get() = if (closed) names.indices.map { hiddenCoins(game.roles[it] != ImpostorRole.INNOCENT, game.groupWins) } else null
+    /** La última votación, y si ha quedado en empate. */
+    private var votes = JSONArray()
+    private var tie = false
+
+    override val coins get() = if (closed) game.points else null
+    override val points get() = coins
 
     /** Un bot no habla, así que no puede fingir: si le ha tocado al repartir, se lo queda una persona. */
     override var bots = emptySet<Int>()
         set(value) {
             field = value
+            ballot?.let {
+                it.voters = peopleIn(game.alive, value)
+                if (game.phase == Phase.VOTE && it.pending.isEmpty()) countVotes()
+            }
             if (game.phase != Phase.DEAL || ready.any { it !in value }) return
             val roles = game.roles.toMutableList()
             for (bot in value) if (roles[bot] != ImpostorRole.INNOCENT) {
@@ -60,7 +67,7 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
                 Phase.DEAL -> Wait(key, names.indices - ready, TURN_SECONDS)
                 // El espía juega contra un reloj, que ya se ve.
                 Phase.TALK -> if (game.mode == ImpostorMode.SPY) null else Wait(key, peopleIn(game.alive, bots), TALK_SECONDS, Wait.Kind.GROUP, talk = true)
-                Phase.VOTE -> Wait(key, listOf(0), TALK_SECONDS / 2, Wait.Kind.GROUP, talk = true)
+                Phase.VOTE -> Wait(key + ballot!!.key, ballot!!.pending, TALK_SECONDS / 2, talk = true)
                 Phase.OUT -> nextWait(key)
                 Phase.GUESS -> Wait(key, peopleIn(names.indices - game.out.last(), bots), WRITE_SECONDS, Wait.Kind.GROUP, talk = true)
                 Phase.END -> null
@@ -71,8 +78,8 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
         when (game.phase) {
             Phase.DEAL -> act(0, act("force" to true))
             Phase.TALK -> act(0, act("vote" to true))
-            // Si nadie marca a quién se echa, sale alguien al azar: así la partida termina.
-            Phase.VOTE -> game = if (game.mode != ImpostorMode.SPY) game.eliminate(game.alive.random()) else if (game.timeUp) game.guess(true) else game.resume()
+            // Si no ha votado nadie, sale alguien al azar: así la partida termina.
+            Phase.VOTE -> if (ballot!!.result().length() > 0) countVotes(last = true) else game = if (game.mode != ImpostorMode.SPY) game.eliminate(game.alive.random()) else if (game.timeUp) game.guess(true) else game.resume()
             Phase.GUESS -> game = game.guess(false)
             Phase.OUT, Phase.END -> act(0, act("next" to true))
         }
@@ -81,7 +88,25 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
     override val tickMs = if (game.mode == ImpostorMode.SPY) 1000L else 0L
 
     override fun tick() {
-        if (game.phase == Phase.TALK && left > 0 && --left == 0) game = game.endTalk()
+        if (game.phase == Phase.TALK && left > 0 && --left == 0) startVote(game.endTalk())
+    }
+
+    private fun startVote(next: Impostor) {
+        game = next
+        ballot = Ballot(peopleIn(game.alive, bots), game.alive.toList())
+        votes = JSONArray()
+        tie = false
+    }
+
+    /** Con [last], ya no se repite aunque haya empate. */
+    private fun countVotes(last: Boolean = false) {
+        val done = ballot ?: return
+        val chosen = done.chosen
+        votes = done.result()
+        ballot = if (last) null else done.again()
+        if (ballot != null) return
+        tie = chosen == null
+        game = if (chosen == null) game.nobodyOut() else game.eliminate(chosen)
     }
 
     override fun act(player: Int, action: JSONObject) {
@@ -97,16 +122,12 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
                     said = place
                     game = game.guess(place == game.word)
                 } else if (isHost && action.has("vote")) {
-                    game = game.copy(phase = Phase.VOTE)
+                    startVote(game.copy(phase = Phase.VOTE))
                 }
             }
-            Phase.VOTE -> if (isHost) {
-                val target = action.optInt("target", -1)
-                when {
-                    target in game.alive -> game = game.eliminate(target)
-                    action.has("noAgreement") && game.timeUp -> game = game.guess(true)
-                    action.has("talk") -> game = game.resume()
-                }
+            Phase.VOTE -> if (isHost && action.has("talk") && !game.timeUp) game = game.resume() else ballot?.let {
+                it.vote(player, action)
+                if (it.pending.isEmpty()) countVotes()
             }
             Phase.OUT -> if (isHost && action.has("next")) game = game.afterElimination()
             // Juzga cualquiera menos quien se la juega. Si solo pudieran quienes saben la palabra, se notaría quién no.
@@ -127,12 +148,11 @@ class ImpostorRoom(private var game: Impostor) : RoomGame {
             .put("people", JSONArray(names.indices.map { JSONObject().put("name", names[it]).put("out", it !in game.alive) }))
         when (phase) {
             Phase.DEAL -> view.put("done", player in ready).put("waiting", JSONArray((names.indices - ready).map(names::get)))
-            Phase.TALK -> view.put("starts", names[game.nextToTalk]).put("left", left).put("places", JSONArray(game.places))
-            Phase.VOTE -> view.put("timeUp", game.timeUp)
-                .put("targets", JSONArray(game.alive.map { JSONObject().put("id", it).put("name", names[it]) }))
-            Phase.OUT -> view.put("name", names[game.out.last()]).put("role", game.roles[game.out.last()].name)
+            Phase.TALK -> view.put("starts", names[game.nextToTalk]).put("left", left).put("places", JSONArray(game.places)).put("tie", tie).put("votes", votes)
+            Phase.VOTE -> ballot!!.put(view, player).put("timeUp", game.timeUp)
+            Phase.OUT -> view.put("votes", votes).put("name", names[game.out.last()]).put("role", game.roles[game.out.last()].name)
             Phase.GUESS -> view.put("name", names[game.out.last()]).put("caught", player == game.out.last())
-            Phase.END -> view.put("groupWins", game.groupWins).put("outnumbered", game.outnumbered).put("answer", game.word).put("decoy", game.decoy)
+            Phase.END -> view.put("tie", tie).put("votes", if (tie) votes else JSONArray()).put("groupWins", game.groupWins).put("outnumbered", game.outnumbered).put("answer", game.word).put("decoy", game.decoy)
                 .put("impostors", JSONArray(game.impostors)).put("said", said)
                 .put("impostorIds", JSONArray(names.indices.filter { game.roles[it] != ImpostorRole.INNOCENT }))
         }
@@ -168,13 +188,7 @@ fun ImpostorScreen(play: RoomPlay) {
                     play.isHost -> BigButton(stringResource(R.string.vote), { send("vote") })
                     else -> Hint(stringResource(R.string.room_host_starts_vote, play.hostName))
                 }
-                Phase.VOTE -> if (play.isHost) {
-                    if (view.getBoolean("timeUp")) {
-                        SecondaryButton(stringResource(R.string.impostor_spy_no_agreement), { send("noAgreement") })
-                    } else {
-                        SecondaryButton(stringResource(R.string.keep_talking), { send("talk") })
-                    }
-                }
+                Phase.VOTE -> if (play.isHost && !view.getBoolean("timeUp")) SecondaryButton(stringResource(R.string.keep_talking), { send("talk") })
                 Phase.OUT -> HostNext(play)
                 Phase.GUESS -> if (!view.getBoolean("caught")) {
                     SecondaryButton(stringResource(R.string.impostor_guess_wrong), { send("hit", false) })
@@ -200,6 +214,7 @@ fun ImpostorScreen(play: RoomPlay) {
                     places.forEachIndexed { index, name -> VoteButton(name, index == place) { place = index } }
                     return@PlayScreen
                 }
+                if (view.getBoolean("tie")) Hint(stringResource(R.string.ballot_nobody))
                 Headline(stringResource(R.string.starts, view.getString("starts")))
                 Hint(stringResource(if (spy) R.string.impostor_spy_talk else R.string.impostor_talk))
                 val alive = view.getBoolean("alive")
@@ -218,9 +233,9 @@ fun ImpostorScreen(play: RoomPlay) {
                 val timeUp = view.getBoolean("timeUp")
                 LaunchedEffect(timeUp) { if (timeUp) play.party.effects.timeUp() }
                 Headline(stringResource(R.string.vote_title))
-                RoomVoteHint(play)
+                BallotHint(view)
                 if (spy) Hint(stringResource(R.string.impostor_spy_one_vote))
-                Table(view, onChoose = if (play.isHost) ({ send("target", it) }) else null) { Text("👀", fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {}) }
+                Table(view, onChoose = { send("target", it) }) { Text("👀", fontSize = 44.sp, modifier = Modifier.clearAndSetSemantics {}) }
             }
             Phase.OUT -> {
                 // Un momento de suspense antes de saber qué era.
@@ -250,6 +265,7 @@ fun ImpostorScreen(play: RoomPlay) {
                     view.getString("decoy"),
                     view.getJSONArray("impostors").strings(),
                 )
+                if (view.getBoolean("tie")) Hint(stringResource(R.string.ballot_nobody))
                 Table(view, impostors = view.getJSONArray("impostorIds").ints()) { Text(if (view.getBoolean("groupWins")) "🎉" else "🕵️", fontSize = 48.sp, modifier = Modifier.clearAndSetSemantics {}) }
                 val said = view.getString("said")
                 if (said.isNotEmpty()) Hint(stringResource(R.string.impostor_spy_said, said))
@@ -276,9 +292,14 @@ private fun Table(
     val first = view.getInt("first")
     val outs = view.getJSONArray("outs").ints()
     val talk = view.getString("phase") == Phase.TALK.name
+    val targets = view.optJSONArray("targets")?.ints()
+    val voters = view.optJSONArray("voters")?.ints().orEmpty()
+    val votedBy = stringResource(R.string.aldea_voted_by)
+    val everyone = view.getJSONArray("people").objects().map { it.getString("name") }
     val people = view.getJSONArray("people").objects().mapIndexed { index, person ->
         val name = person.getString("name")
         val out = person.getBoolean("out")
+        val by = view.votesFor(index)
         val tag = when {
             index in impostors -> "🕵️"
             revealed != null && index == outs.lastOrNull() -> RoleFaces.getValue(revealed)
@@ -288,12 +309,14 @@ private fun Table(
         Seat(
             name,
             sideColor(index % SideCount),
-            listOfNotNull(name, stringResource(R.string.starts, name).takeIf { tag == "🎤" }, stringResource(R.string.impostor_tag).takeIf { tag == "🕵️" }).joinToString(". "),
+            listOfNotNull(name, stringResource(R.string.starts, name).takeIf { tag == "🎤" }, stringResource(R.string.impostor_tag).takeIf { tag == "🕵️" }, by.takeIf { it.isNotEmpty() }?.let { votedBy.format(it.joinToString(", ", transform = everyone::get)) }).joinToString(". "),
             out = out && index != outs.lastOrNull(),
             me = index == me,
-            chosen = !talk && index == outs.lastOrNull() && view.getString("phase") == Phase.OUT.name,
+            chosen = if (targets != null) index == view.getInt("chosen") else index == outs.lastOrNull() && view.getString("phase") == Phase.OUT.name,
             tag = tag,
-            onClick = if (onChoose != null && !out) ({ onChoose(index) }) else null,
+            marks = by.map { sideColor(it % SideCount) },
+            check = index in voters,
+            onClick = if (onChoose != null && targets != null && index in targets) ({ onChoose(index) }) else null,
         )
     }
     Ring(people, SeatShape.CHAIR) { Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally, content = center) }

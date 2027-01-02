@@ -20,7 +20,8 @@
     <string-array name="impostor_steps">
         <item>Todo el grupo comparte un secreto salvo una persona: el impostor. Hay que descubrirlo.</item>
         <item>Cada persona ve su carta a solas. Después, hablad por turnos. Lo que se dice depende de la modalidad.</item>
-        <item>Cuando sospechéis de alguien, votad señalando todos a la vez.</item>
+        <item>Cuando sospechéis de alguien, votad todos a la vez.</item>
+        <item>Si contáis puntos, el impostor gana 5 si no le pilláis. Si le pilláis y adivina la palabra, son 2 para cada uno. Si no la adivina, 5 para cada uno de los demás.</item>
         <item># Clásico</item>
         <item>El grupo ve una palabra, como «playa». El impostor no ve ninguna, solo el tema si dejáis esa opción activada.</item>
         <item>Por turnos, cada persona dice en voz alta una sola palabra relacionada con la secreta. El impostor escucha a los demás y se inventa la suya para disimular.</item>
@@ -121,12 +122,14 @@
         <item>Cada uno mira a solas lo que hay que dibujar. Todos ven lo mismo menos el falso artista, que solo ve el tema.</item>
         <item>El dibujo se hace entre todos. En tu turno añades un solo trazo, sin levantar el dedo.</item>
         <item>Dibuja algo que demuestre que sabes qué es, pero sin ponérselo fácil al falso artista. Él tiene que disimular.</item>
-        <item>Cuando todos han hecho sus trazos, señalad a la vez a quien creáis que fingía.</item>
+        <item>Cuando todos han hecho sus trazos, votad a la vez a quien creáis que fingía.</item>
         <item>Si os equivocáis, gana el falso artista. Si le pilláis, aún puede ganar si adivina qué era el dibujo.</item>
+        <item>Si contáis puntos, el falso artista gana 5 si no le pilláis. Si le pilláis y adivina el dibujo, son 2 para cada uno. Si no lo adivina, 5 para cada uno de los demás.</item>
         <item># Con un móvil</item>
-        <item>Os lo pasáis para mirar el secreto y, después, para dibujar.</item>
+        <item>Os lo pasáis para mirar el secreto y, después, para dibujar. Empieza cualquiera y se sigue en el orden en que os sentáis. Para votar, contad tres y señalad todos a la vez.</item>
         <item># Con un móvil por persona</item>
-        <item>Cada uno dibuja en el suyo y los demás ven crecer el dibujo en directo. Votáis en persona y el anfitrión marca a quien haya señalado la mayoría.</item>
+        <item>Cada uno dibuja en el suyo, en un orden al azar. Los demás ven tu trazo cuando tocas «Listo».</item>
+        <item>Cada uno vota en su pantalla. Si hay empate, se vota otra vez entre quienes han empatado y, si se repite, gana el falso artista.</item>
     </string-array>
     <string name="pista_name">Pista única</string>
     <string name="pista_tagline">Si coincidís, la pista desaparece.</string>
@@ -204,7 +207,7 @@
         <item>Sale una letra y seis categorías, como «animal» o «algo que hay en una cocina».</item>
         <item>Escribe en tu móvil una respuesta para cada una que empiece por esa letra. Tienes dos minutos.</item>
         <item>Cuando alguien las tenga todas puede tocar «¡Tutti frutti!» y se acaba la ronda para todo el grupo.</item>
-        <item>Se revisan entre todos. Toca una respuesta si crees que no vale: se anula si lo piensa la mayoría.</item>
+        <item>Se revisan entre todos. Toca una respuesta si crees que no vale: se anula si lo piensa más de la mitad de los demás. Si solo sois dos, tenéis que estar de acuerdo.</item>
         <item>Una respuesta que no tenga nadie más vale 10 puntos. Si está repetida, vale 5.</item>
     </string-array>
     <string name="caos_name">Caos cooperativo</string>

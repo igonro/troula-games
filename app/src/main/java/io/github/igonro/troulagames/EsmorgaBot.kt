@@ -81,6 +81,7 @@ private fun answer(game: Esmorga, leader: Int, richest: Int): Pair<Int, Int> {
                 rushes || price > spare -> null
                 game.land.deal == Deal.LOBISHOME || game.land.deal == Deal.PELIQUEIRO -> 0.takeIf { game.canBuy && game.starSteps <= game.left + 5 }
                 option(Phrase.CURSE) != null -> option(Phrase.CURSE).takeIf { game.sides[richest].coins >= 6 }
+                game.land.deal == Deal.FARERO -> 0.takeIf { game.stars.any(game::isRich) }
                 game.land.deal == Deal.LUPA -> option(if (game.floods) Phrase.RAISE else Phrase.LOWER)
                 else -> options.indices.firstOrNull { options[it].line != Phrase.LEAVE && options[it].enabled }
             }

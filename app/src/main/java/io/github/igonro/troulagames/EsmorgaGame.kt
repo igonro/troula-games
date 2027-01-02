@@ -161,7 +161,7 @@ fun EsmorgaGame(party: Party, onExit: () -> Unit) {
         when (current.phase) {
             Phase.MINI -> MiniGame(
                 current.game!!,
-                MiniPlay(party, current.names, current.active, current.teamOf, onExit, current.speakers()) { state = current.finishGame(it) },
+                MiniPlay(party, current.names, current.active, current.teamOf, onExit, current.speakers()) { state = current.finishGame(it, if (OnePhoneMinis.getValue(current.game!!).lead) current.active else -1) },
             )
             Phase.DUEL -> ReflexDuel(listOf(current.active, current.rivalPlayer).map(current.names::get), party.effects, onExit) {
                 state = current.finishDuel(rivalWins = it == 1)
@@ -234,7 +234,7 @@ fun EsmorgaScreen(
         onExit,
         // En el mapa la pantalla es siempre la misma, para que la cámara no dé saltos.
         step = if (onMap) "map" else listOf(game.phase, game.turn, game.bonuses.size),
-        bar = if (onMap) ({ SideBar(game) }) else null,
+        bar = if (onMap) ({ SideBar(if (announcing) game.unspoiled else game) }) else null,
         actions = {
             when (if (announcing) Phase.PRIZE else game.phase) {
                 Phase.END -> endActions()
@@ -387,8 +387,8 @@ private fun OfferActions(game: Esmorga, offers: List<Offer>, send: (Map<String, 
     }
     offers.forEachIndexed { index, it ->
         val onClick = { if (it.rivals.size > 1) against = index else send(it.action + ("rival" to (it.rivals.singleOrNull() ?: -1))) }
-        if (it.leaves) SecondaryButton(it.name, onClick) else {
-            OfferButton(it.icon, it.name, it.help, it.price, onClick, it.enabled, if (game.phase == Phase.FORK) MoveColor else AddColor, it.tiles, it.lands)
+        if (it.leaves && it.ends.isEmpty()) SecondaryButton(it.name, onClick) else {
+            OfferButton(it.icon, it.name, it.help, it.price, onClick, it.enabled, if (game.phase == Phase.FORK) MoveColor else AddColor, it.ends)
         }
     }
 }
@@ -425,5 +425,5 @@ private fun BonusReveal(game: Esmorga) {
     Hint(stringResource(R.string.esmorga_final))
     WordCard(stringResource(bonus.title), Gold) { Medal { GameIcon(bonus.icon, Modifier.size(56.dp)) } }
     Headline(stringResource(R.string.esmorga_bonus_star, game.winnersOf(bonus).map { game.sideName(it) }.joinToString(", ")))
-    Standings(game)
+    BonusScores(game, bonus)
 }

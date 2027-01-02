@@ -33,6 +33,8 @@ class FrenteRoom(
             else -> names.indices.map { if (it == guesser || it == winner) CLUE_COINS else 0 }
         }
 
+    override val lead get() = guesser
+
     override fun tick() {
         if (!over && --ticks <= 0) missed()
     }

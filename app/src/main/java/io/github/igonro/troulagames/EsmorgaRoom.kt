@@ -48,7 +48,7 @@ class EsmorgaRoom(
                 // Avanzan solos cuando termina la animación en el móvil de quien juega. Esto es por si está bloqueado.
                 Phase.MOVE -> animation(key, walkMs(game))
                 Phase.PRIZE -> animation(key, PRIZE_MS)
-                Phase.EVENT -> animation(key, EVENT_MS)
+                Phase.EVENT -> animation(key, eventMs(game))
                 // Primero se ve el aviso del minijuego.
                 Phase.GAME -> (NOTICE_MS.toInt() / 1000 + 1).let { Wait(key, listOf(game.active), TURN_SECONDS + it, away = AWAY_SECONDS + it) }
                 else -> Wait(key, listOf(game.active), TURN_SECONDS)
@@ -103,11 +103,12 @@ class EsmorgaRoom(
     }
 
     private fun finishMini() {
-        val coins = mini?.coins ?: return
+        val played = mini ?: return
+        val coins = played.coins ?: return
         game = when (game.phase) {
             Phase.DUEL -> game.finishDuel(rivalWins = if (coins.all { it == 0 }) null else coins[game.rivalPlayer] > 0)
             Phase.QUIZ -> game.finishQuiz(hit = coins[game.active] > 0)
-            else -> game.finishGame(coins)
+            else -> game.finishGame(coins, played.lead)
         }
         mini = null
     }
@@ -119,7 +120,7 @@ class EsmorgaRoom(
             else -> emptyList()
         }
         val view = JSONObject().put("acts", player == game.active).put("name", game.names[game.active]).put("state", game.toJson())
-            .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("landings", JSONArray(game.landings)).put("faces", game.faces.last)
+            .put("winners", JSONArray(winners)).put("map", EsmorgaTexts(game, resources).toJson()).put("signs", JSONArray(game.signs)).put("danger", JSONArray(game.danger)).put("landings", JSONArray(game.landings.map(::JSONArray))).put("faces", game.faces.last)
             .put("usable", JSONArray(game.usable.distinct().map { JSONObject().put("name", it.name).put("rivals", JSONArray(if (it.needsTarget) game.targets(it) else emptyList<Int>())).put("bag", it == Item.GULL) }))
         mini?.let { view.put("mini", it.view(player)) }
         return view

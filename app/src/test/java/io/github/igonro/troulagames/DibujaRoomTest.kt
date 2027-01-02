@@ -89,7 +89,7 @@ class DibujaRoomTest {
         val room = DibujaRoom(List(4) { "J$it" }, 1, turns = 1, onBoard = true) { "Oso" }
         room.act(0, act("hit" to 2))
         room.act(0, act("next" to true))
-        assertEquals(listOf(4, 0, 3, 0), room.coins)
+        assertEquals(listOf(SHARED_COINS, 0, 3, 0), room.coins)
     }
 
     @Test

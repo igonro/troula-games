@@ -1,6 +1,7 @@
 package io.github.igonro.troulagames
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import java.io.Serializable
 import kotlin.random.Random
@@ -20,6 +21,9 @@ const val DUEL_COINS = 5
 
 /** Lo que se cobra al pasar por la salida y por acertar una pregunta. */
 const val START_PASS_COINS = 5
+
+/** Por cada casilla del cabo iluminado de la Costa da Morte que se pisa, aunque solo se pase por ella. */
+const val LIGHT_COINS = 1
 const val QUIZ_PRIZE = 8
 const val ROB_COINS = 8
 const val TRAP_COINS = 5
@@ -29,8 +33,16 @@ const val CHEST_COINS = 9
 const val MAX_ITEMS = 3
 private const val SHOP_ITEMS = 3
 
-/** Máximo que se puede ganar en un minijuego, antes de doblarlo en la última ronda. */
-private const val MAX_PRIZE = 10
+/** Lo que gana el equipo que gana un minijuego, antes de doblarlo en la última ronda. */
+private const val TEAM_PRIZE = 10
+
+/** Lo que gana quien queda primero, si no se juega por equipos. Los demás solo cobran si son muchos. */
+private const val PRIZE = 5
+private const val SOME_SIDES = 5
+private const val MOST_SIDES = 9
+
+/** Los minijuegos que ya dicen cuánto gana cada uno, sin mirar el puesto. */
+private val PaidGames = setOf(Game.IMPOSTOR, Game.ARTISTA, Game.FLASH)
 private const val START_COINS = 10
 
 /** Con dos a la vez, casi siempre hay una a la que merece la pena ir. Si son muchos, o en la última ronda, hay otra más. */
@@ -83,9 +95,9 @@ enum class Surprise(@param:StringRes val text: Int) {
 }
 
 /** Vieiras que se reparten al terminar, como última emoción. Se saben desde el principio. Por equipos cuenta la media de sus fichas. */
-enum class Bonus(@param:StringRes val title: Int, @param:DrawableRes val icon: Int, val score: (Side) -> Int) {
-    WINS(R.string.bonus_wins, R.drawable.game_esmorga, Side::wins),
-    STEPS(R.string.bonus_steps, R.drawable.ic_group, Side::steps),
+enum class Bonus(@param:StringRes val title: Int, @param:DrawableRes val icon: Int, @param:PluralsRes val count: Int, val score: (Side) -> Int) {
+    WINS(R.string.bonus_wins, R.drawable.game_esmorga, R.plurals.bonus_wins_count, Side::wins),
+    STEPS(R.string.bonus_steps, R.drawable.ic_group, R.plurals.bonus_steps_count, Side::steps),
 }
 
 /**
@@ -144,7 +156,7 @@ data class Esmorga(
      * Santa Compaña o, en Redondela, 1 si la Coca está despierta. En los demás no se usa.
      */
     val level: Int = 0,
-    /** Las castañas de cada casilla propia del mapa, si guardan alguna. En la Costa da Morte, el próximo cabo. */
+    /** Las castañas de cada casilla propia del mapa, si guardan alguna. */
     val pots: List<Int> = emptyList(),
     /** Si el embalse ya se ha tocado en esta ronda. */
     val moved: Boolean = false,
@@ -249,8 +261,8 @@ data class Esmorga(
     /** Por dónde se puede seguir en el cruce en el que se está. */
     val routes get() = if (phase == Phase.FORK) map.next(side.square) else emptyList()
 
-    /** Dónde se cae por cada camino, si es antes de que se junte con otro o se vuelva a dividir. Si no, −1. */
-    val landings get() = routes.map { map.branch(it).getOrElse(left - 1) { -1 } }
+    /** Dónde se puede caer por cada camino o, si ofrecen llevar a algún sitio, con cada respuesta. Si hay un cruce antes, son varias. */
+    val landings by lazy(LazyThreadSafetyMode.NONE) { if (phase == Phase.ASK) askLandings() else routes.map { map.reach(it, left - 1) } }
 
     /** Quien va ganando, o varios si empatan: primero cuentan las vieiras y después las castañas. De cada equipo, una ficha. */
     val leaders: List<Int>
@@ -283,10 +295,16 @@ data class Esmorga(
 
     /** Quienes se llevan el premio final [bonus], una ficha de cada equipo. Si nadie ha hecho nada para ganarlo, nadie. */
     fun winnersOf(bonus: Bonus): List<Int> {
-        val scores = heads.associateWith { head -> mates(head).map { bonus.score(sides[it]) }.average() }
+        val scores = heads.associateWith { scoreOf(it, bonus) }
         val best = scores.values.max()
         return if (best == 0.0) emptyList() else scores.filterValues { it == best }.keys.toList()
     }
+
+    /** Lo que ha hecho cada bando para ganar [bonus]: por equipos, la media de sus fichas. */
+    fun scoreOf(side: Int, bonus: Bonus) = mates(side).map { bonus.score(sides[it]) }.average()
+
+    /** Lo mismo, sin la vieira del premio final que todavía no se ha anunciado. */
+    val unspoiled get() = if (phase == Phase.BONUS) changeAll(winnersOf(bonuses.first())) { copy(stars = stars - 1) } else this
 
     /** Cambia la ficha [side]. Lo que entra o sale de la bolsa se apunta en todo el equipo. */
     internal fun change(side: Int, block: Side.() -> Side): Esmorga {
@@ -383,8 +401,9 @@ data class Esmorga(
             at = next
             path += at
             steps--
-            // Con lo que se cobra en la salida puede llegar para lo que venga después.
+            // Con lo que se cobra en la salida o bajo la luz puede llegar para lo que venga después.
             if (at == EsmorgaMap.START) coins += START_PASS_COINS
+            if (isLit(at)) coins += LIGHT_COINS
             if (change(current) { copy(square = at, coins = coins) }.copy(left = steps).stops || rides) break
         }
         if (path.isEmpty()) return if (steps > 0) copy(phase = Phase.FORK) else land(random)
@@ -404,11 +423,14 @@ data class Esmorga(
         var game = change(current) { copy(square = path.last()) }.copy(path = emptyList(), rolling = false, leap = false)
         for (passed in path) {
             if (passed == EsmorgaMap.START && !leap) game = game.change(current) { earn(START_PASS_COINS) }.note(Phrase.START, amount = START_PASS_COINS)
+            if (isLit(passed)) game = game.change(current) { earn(LIGHT_COINS) }
             if (passed in stars && game.side.coins < starPrice(passed)) game = game.note(Phrase.POOR, amount = starPrice(passed))
             val trap = game.traps.find { it.spot == passed && it.side in rivals } ?: continue
             val paid = TRAP_COINS.coerceAtMost(game.side.coins)
             game = game.copy(traps = game.traps - trap).attack(current, bag = true) { pay(current, trap.side, TRAP_COINS).note(Phrase.TRAPPED, listOf(trap.side), paid) }
         }
+        val lit = path.count(::isLit)
+        if (lit > 0) game = game.note(Phrase.LIT, amount = lit * LIGHT_COINS)
         game = game.passCoca()
         // Tras pincharse con un toxo puede que ya no llegue el dinero.
         val question = game.question() ?: return game.resume(random)
@@ -478,17 +500,41 @@ data class Esmorga(
         }
     }
 
-    /** Termina el minijuego. [coins] son las castañas que se ha ganado cada persona. */
-    fun finishGame(coins: List<Int>): Esmorga {
+    /**
+     * Lo que gana cada persona según los puntos que ha hecho en el minijuego: 5 quien quede primero, y si empatan, todos ellos. Con cinco
+     * personas, el segundo gana 1, y con nueve, el segundo 2 y el tercero 1. [lead] es quien da las pistas en los juegos en los que juegan
+     * todos con una misma persona: no compite con los demás, sino que gana lo que haya hecho, hasta 5.
+     */
+    private fun prizesFor(scores: List<Int>, lead: Int): List<Int> {
+        if (game in PaidGames) return scores
+        // En La bomba, si a los dos les explota una vez, empatan a cero y ganan los dos.
+        val points = if (game == Game.BOMBA) scores.map { it + 1 } else scores
+        val rivals = points.filterIndexed { player, _ -> player != lead }
+        return points.mapIndexed { player, it ->
+            val place = rivals.count { other -> other > it }
+            when {
+                it <= 0 -> 0
+                player == lead -> it.coerceAtMost(PRIZE)
+                place == 0 -> PRIZE
+                place == 1 && points.size >= SOME_SIDES -> if (points.size >= MOST_SIDES) 2 else 1
+                place == 2 && points.size >= MOST_SIDES -> 1
+                else -> 0
+            }
+        }
+    }
+
+    /** Termina el minijuego. [coins] son los puntos que ha hecho cada persona, y [lead], quien da las pistas, si hay alguien. */
+    fun finishGame(coins: List<Int>, lead: Int = -1): Esmorga {
         if (phase != Phase.MINI) return this
+        val prizes = prizesFor(coins, lead)
         // Por equipos se compara la media, para que dé igual cuántos sean, y el que gana se lleva el premio. Si empatan, lo reparten.
-        val scores = sides.indices.map { side -> mates(side).map { coins[sides[it].player] }.average() }
+        val scores = sides.indices.map { side -> mates(side).map { (if (teams) coins else prizes)[sides[it].player] }.average() }
         val best = scores.max()
         // En La bomba no cobrar es perder, así que también vale empatar a cero.
         val pays = best > 0 || teams && game == Game.BOMBA
         val winners = heads.filter { pays && scores[it] == best }
-        val gains = scores.map { score ->
-            if (!teams) score.toInt().coerceAtMost(MAX_PRIZE) * factor else if (pays && score == best) MAX_PRIZE * factor / winners.size else 0
+        val gains = sides.indices.map { side ->
+            if (!teams) scores[side].toInt() * factor else if (pays && scores[side] == best) TEAM_PRIZE * factor / winners.size else 0
         }
         return reward(gains).changeAll(if (winners.size < heads.size) winners else emptyList()) { copy(wins = wins + 1) }
     }

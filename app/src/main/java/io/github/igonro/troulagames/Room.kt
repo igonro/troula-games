@@ -110,6 +110,12 @@ interface RoomGame {
     /** Lo que ordena a cada persona en un torneo, si las monedas no bastan. */
     val places: List<Int>? get() = coins
 
+    /** En los minijuegos en los que una persona da las pistas a todos los demás, quién es. */
+    val lead: Int get() = -1
+
+    /** Los puntos exactos que reparte en un torneo y las castañas que da en el Modo Esmorga, si no dependen del puesto. */
+    val points: List<Int>? get() = null
+
     /**
      * Lo que un bot no puede saber solo con su pantalla: lo que los demás le dirían en voz alta o la respuesta, que él decide si acierta.
      */
